@@ -6,6 +6,7 @@
 本節では，商のYoneda代数がコホモロジー次数1と2で生成されるという
 \(\mathcal K_2\)条件を入力とする．二項係数型の双対と商のHilbert級数が
 与えられれば，\(m\)が偶数，または\(m\geq d\)のときにKoszul性を持ち上げられる．
+さらに双対がFrobeniusなら，後者の範囲を\(2m>d\)まで広げられる．
 特に反標準次数\(m=d\geq3\)では，次数\(2d\)までの乗法の検査が，
 双対の有限検査と合わせてAS正則性を認識する．
 商の\(\mathcal K_2\)性は独立に認証された全次数の入力であり，
@@ -271,6 +272,7 @@ barの余積を双対化したYoneda積は\(E\)の積と一致するので，
 \(m\)が奇数で\(m<d\)の場合には，\eqref{hne-defect-euler}において
 異なる\((\ell,i)\)の欠損が同じ内部次数で逆符号となり得るため，
 本証明だけでは全欠損の消滅を結論できない．この観察は反例の存在を主張しない．
+次の定理では，Frobenius性を用いてこの範囲の一部を扱う．
 
 なお，\(A\)がKoszulで\(g\)が正規正則なら，
 \cite[Theorem~9.1]{CS08}によって\(B\)は\(\mathcal K_2\)である．
@@ -281,11 +283,99 @@ barの余積を双対化したYoneda積は\(E\)の積と一致するので，
 循環なしに得る方法にはならない．
 \end{remark}
 
+\begin{theorem}[Frobenius双対を用いる持上げの強化]
+\label{hne-frobenius-lift}
+\(d\geq1\)，\(m\geq3\)とし，\(g\)が正規正則で，\(B\)が\(\mathcal K_2\)，
+\[
+ H_E(t)=(1+t)^d,\qquad H_B(t)=\frac{1-t^m}{(1-t)^d}
+\]
+であり，さらに\(E\)が最高次数\(d\)の次数付きFrobenius代数であるとする．
+\(m\)が偶数，または\(2m>d\)なら，\(A\)はKoszulである．
+このとき\(u\)は正規正則で，式\eqref{hne-ext-decomposition}も成り立つ．
+\end{theorem}
+
+\begin{proof}
+\(m\)が偶数，または\(m\geq d\)の場合は定理\ref{hne-koszul-lift}による．
+従って\(m\)が奇数で\(m<d<2m\)の場合を考えればよい．
+\[
+ K_\ell=\{e\in E\mid u^\ell e=0\}\qquad(\ell\geq0)
+\]
+と置く．結合則により\(K_\ell\)は\(E\)の次数付き右イデアルであり，
+\(K_0=0\)，\(K_\ell\subset K_{\ell+1}\)である．
+\(E\)は有限次元なので，ある\(L\)と次数付き右イデアル\(K\subset E\)が
+存在し，すべての\(\ell\geq L\)で\(K_\ell=K\)となる．
+安定したイデアルの次数\(a\)成分は\((K)_a=K\cap E_a\)と書く．
+
+まず\(K\cap E_0=0\)である．そうでなければ，ある\(r\)で\(u^r=0\)となる．
+補題\ref{hne-diagonal}と\(\dim E<\infty\)から\(F\)も有限次元となり，
+\(P_B(-1,t)=1/H_B(t)\)が多項式となる．
+これは\((1-t)^d/(1-t^m)\)が1以外の\(m\)乗根で極を持つことに矛盾する．
+
+定理\ref{hne-koszul-lift}の証明で得た欠損のEuler等式は，
+\(m\)の偶奇や\(m,d\)の大小を用いる前に成立している．
+\((K_\ell)_i\)の次元がそこでの\(k_{\ell,i}\)であるから，
+式\eqref{hne-defect-euler}を
+\[
+ 0=\sum_{\ell\geq0}t^{m\ell}H_{K_\ell}(-t)
+  =\sum_{\ell=0}^{L-1}t^{m\ell}H_{K_\ell}(-t)
+     +\frac{t^{mL}H_K(-t)}{1-t^m}
+\]
+と書ける．\(1-t^m\)を掛けてその多項式を法として取ると，
+\(t^{mL}\equiv1\)なので
+\[
+ (1-t^m)\mid H_K(-t)
+\]
+を得る．\(m\)が奇数であることから
+\begin{equation}
+\label{hne-stable-kernel-divisibility}
+ H_K(t)=(1+t^m)Q(t)
+\end{equation}
+となる多項式\(Q(t)\)が存在する．
+
+\(K\ne0\)と仮定する．非零の斉次な元\(x\in(K)_a\)に対して，
+Frobenius対合から\(xy\ne0\)となる\(y\in E_{d-a}\)を取れる．
+右イデアル性により\(xy\in(K)_d\)であるから，\((K)_d\ne0\)であり，
+\(\deg H_K=d\)である．従って
+\[
+ \deg Q=d-m<m,\qquad Q(0)=0.
+\]
+式\eqref{hne-stable-kernel-divisibility}の次数\(m\)の係数は零なので，
+\((K)_m=0\)となる．一方，\(Q\ne0\)なので，ある
+\(1\leq a\leq d-m<m\)で\((K)_a\ne0\)である．
+
+非零な\(x\in(K)_a\)と\(xy\ne0\)となる\(y\in E_{d-a}\)を取る．
+\(E\)は次数1で生成されるので，\(y\)を次数1の元の積の和で表せる．
+その中には
+\[
+ x y_1\cdots y_{d-a}\ne0,\qquad y_b\in E_1
+\]
+を満たす積がある．この積の途中で零になれば最後も零になるため，
+\(x y_1\cdots y_{m-a}\ne0\)である．
+この元は\((K)_m\)に属し，\((K)_m=0\)に矛盾する．
+従って\(K=0\)であり，全\(K_\ell=0\)を得る．
+
+よって補題\ref{hne-diagonal}の全射はすべて同型である．
+定理\ref{hne-koszul-lift}の証明の最後と同様に，\(u\)は正則であり，
+\(G=F/uF\cong E\)から\(A\)のKoszul性と
+式\eqref{hne-ext-decomposition}が従う．
+\end{proof}
+
+\begin{remark}[残る奇数次数の範囲]
+\label{hne-frobenius-limits}
+Frobenius性の役割は，非零な次数付き右イデアルの成分が，その最初の非零次数から
+最高次数\(d\)まで途切れないことにある．
+安定した核のHilbert級数の可除性\eqref{hne-stable-kernel-divisibility}と
+この性質は，\(d<2m\)のときに矛盾する．
+奇数\(m\)で\(2m\leq d\)の場合にはこの証明から矛盾は得られず，
+持上げの成立・不成立はいずれも本節では解決していない．
+商の\(\mathcal K_2\)認証と全対象を覆う商の存在も，引き続き独立の課題である．
+\end{remark}
+
 \subsection{反標準次数を含む有限認識}
 
 \begin{theorem}[高次数の正規拡大の有限認識]
 \label{hne-finite-recognition}
-\(d\geq1\)，\(m\geq3\)とし，\(m\)が偶数，または\(m\geq d\)とする．
+\(d\geq1\)，\(m\geq3\)とし，\(m\)が偶数，または\(2m>d\)とする．
 \(B=A/(g)\)が\(\mathcal K_2\)で
 \[
  H_B(t)=\frac{1-t^m}{(1-t)^d}
@@ -315,11 +405,11 @@ AS--Gorenstein性とFrobenius双対の対応から従う．
 逆に(2)を仮定する．補題\ref{hne-low-tor}により\(g\)は正規正則である．
 \(E\)は次数1で生成されるので，\(E_{d+1}=0\)から
 \(E_i=0\)が全\(i>d\)で従い，\(H_E(t)=(1+t)^d\)となる．
-定理\ref{hne-koszul-lift}により\(A\)はKoszulである．
+さらに乗法の非退化性は\(E\)のFrobenius性を意味する．
+定理\ref{hne-frobenius-lift}により\(A\)はKoszulである．
 その最小分解の第\(i\)項は\(A(-i)^{\binom di}\)となり，
 補題\ref{ne-bimodule}により，非次数付き加群も含めた左右の大域次元は\(d\)である．
-乗法の非退化性は\(E\)のFrobenius性を意味し，
-命題\ref{prop:frobenius-dual}と同じ双対の議論
+既に得たFrobenius性と命題\ref{prop:frobenius-dual}と同じ双対の議論
 （\cite[Proposition~4.1]{BP94}，\cite[Corollary~D]{LPWZ08}）から，
 左右のAS--Gorenstein条件を得る．
 最後に正則元の完全列により

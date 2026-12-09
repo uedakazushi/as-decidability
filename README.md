@@ -27,6 +27,7 @@
 | 有限周期のindexed正規族による認識 | 第10節 `ine-recognition`。Tor₁の頂点置換を記録して上の認識を移す。商の全次数性質は別の認証済み入力 |
 | 二次正規族の被覆制約 | 第10節 `ine-period-obstruction`。次数mの正則正規族はgcd(d,m)周期性を強制。二次族は最小周期4の対象を覆えない |
 | 高次数K₂商からのKoszul持上げ | 第11節 `hne-koszul-lift`。H_B=(1−t^m)/(1−t)^d、H_(A!)=(1+t)^d、正規正則切断を仮定し、mが偶数またはm≥dなら持上げ。新規性未確定 |
+| Frobenius双対による範囲の強化 | 第11節 `hne-frobenius-lift`。双対がFrobeniusならmが偶数または2m>dで持上げ。AS有限認識とindexed版もこの範囲で成立。奇数2m≤dは未解決 |
 | 反標準次数m=dの有限認識 | 第11節 `hne-anticanonical`、`hine-recognition`。通常graded・有限周期indexedでAの幅2d、A!の幅d+1までで認識。d=4では8と5。商のK₂性・全Hilbert式は独立の認証済み入力 |
 | 仮定を外せない具体例 | 第9節。外積代数6変数では二次中心元が次数1,2で単射、次数3で核14。非捩れ楕円Sklyaninは通常gradedの非零二次正規元を持たない |
 
