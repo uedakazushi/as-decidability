@@ -1,8 +1,8 @@
 # 原稿と組版
 
-2026-12-10 / v0.3
+2026-12-10 / v0.4
 
-主原稿は **as-decidability.tex**。日本語LuaLaTeXの研究草稿で、一般次元の全対象の有限認識の解決を主張していない。本文はsections/の有限テンソル模型、有限認識・軌道分類、低次元と有限生成、filtration証明書、楕円障害、記号式によるfiltration、正規拡大、indexed正規族と周期制約へ分け、同一論文として読む。証明の所在は主原稿の定理・節を参照する。
+主原稿は **as-decidability.tex**。日本語LuaLaTeXの研究草稿で、一般次元の全対象の有限認識の解決を主張していない。本文はsections/の有限テンソル模型、有限認識・軌道分類、低次元と有限生成、filtration証明書、楕円障害、記号式によるfiltration、正規拡大、indexed正規族と周期制約、高次数のK₂商と反標準切断の認識へ分け、同一論文として読む。証明の所在は主原稿の定理・節を参照する。高次数の認識は商のK₂性と全Hilbert級数を独立の認証済み入力とする。
 
 repoルートで `latexmk`、または `latexmk papers/as-decidability.tex` を実行する。LuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。出力は `build/as-decidability.pdf`、SyncTeXは同じbuild/。PDFと中間物は追跡しない。
 

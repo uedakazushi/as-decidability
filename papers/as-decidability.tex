@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.3}
+\date{2026年12月10日\quad v0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,6 +53,11 @@ Bondal--PolishchukのFrobenius双対と量子行列式を用い、
 有限認識し，既知のKoszulな二次商から任意次元のAS正則性を認証する。
 有限周期のindexed版も証明するが，次数\(m\)の正則正規族は
 \(\gcd(d,m)\)周期性を強制するため，二次族だけでは一般の被覆を期待できない。
+高次数では，商の\(\mathcal K_2\)性と超曲面型Hilbert級数を入力し，
+\(m\)が偶数または\(m\geq d\)ならKoszul性を持ち上げる．
+特に反標準次数\(m=d\geq3\)では，通常graded・有限周期indexedの双方で，
+\(A\)の幅\(2d\)と\(A^!\)の幅\(d+1\)までの検査で拡大を認識できる．
+商の全次数の性質の有限認証と，この型による全対象被覆は別の課題である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
 \end{abstract}
@@ -137,6 +142,17 @@ Noether性は仮定せず，通常の全加群に対する大域次元も評価�
 （命題\ref{ne-elliptic-normal-obstruction}）．
 これらは証明書の被覆範囲の制約であり，一般の有限認識の不可能性を意味しない．
 
+第六に，高次数の商の\(\mathcal K_2\)性を用いて，反標準切断を認識する．
+\(\mathcal K_2\)性とはYoneda代数がコホモロジー次数1,2で生成されることである．
+\(m>2\)の商では，二次双対\(E=A^!\)に加えて次数\((2,m)\)の正規作用素\(u\)が
+Yoneda代数を生成する．その積\(u^\ell E_i\)の次元の欠損を，Hilbert級数からの
+Euler恒等式に代入する．\(m\)が偶数，または\(m\geq d\)なら欠損は全て零となり，
+\(u\)の正則性と\(A\)のKoszul性を得る（定理\ref{hne-koszul-lift}）．
+これは\(m=d\)の奇数境界も含む．商の認証を入力すれば，
+\(A\)の幅\(2d\)と\(A^!\)の幅\(d+1\)までの有限検査でAS正則性を認識できる
+（系\ref{hne-anticanonical}，定理\ref{hine-recognition}）．
+次数\(d\)の族は既存の\(d\)周期性以上の短周期性を強制しない．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -196,6 +212,13 @@ Cassidy--Shelton\cite[Theorem~1.5]{CS06}は次数1中心拡大の有限判定を
 本稿の正確な仮定・上界・indexedでの周期制約を本文に証明する．
 Noether仮定を置かないFrobenius双対によるAS正則性の判定は
 \cite[Corollary~D]{LPWZ08}にもあり，この対応自体を新規成果としない．
+高次数の議論はCassidy--Shelton\cite[\S6, (6.1), (6.2)]{CS08}の左右の
+環変換長完全列に基づく．同論文Theorem~9.1の
+\(A\)の\(\mathcal K_2\)性から商の\(\mathcal K_2\)性への結果と，
+本稿のHilbert級数と有限双対を併用した逆向きの持上げを区別する．
+三次元の幾何的な基準例には，Chan--Nyman\cite[Theorem~1.2]{CN24}の
+楕円helixと三次の正規正則族がある．その一般のhelix生成条件は全段の
+再帰的rankの正値性を含むため，有限foundation一般の認識とは同一視しない．
 幾何的構成については，大川--植田\cite[Definition~4, Theorem~5]{OU20}の
 spherical helixの全域acyclicityからの認識が基本例である。
 有限foundationのstrong性だけでは同定理の全域消滅仮定を満たさず，
@@ -222,6 +245,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/symbolic-filtrations}
 \input{sections/normal-extensions}
 \input{sections/indexed-normal-extensions}
+\input{sections/higher-normal-extensions}
+\input{sections/higher-normal-indexed}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -282,6 +307,20 @@ $d=4$ではこれに加えて巡回縮約階数と結合性を確認するが，
 核が生じることを確認する．同例の\(\Tor_3^B(\kk,\kk)_5\)の計算は本文の
 環変換スペクトル系列による証明であり，このコードでTorを独立計算したものではない．
 
+\texttt{code/verify\_hypersurface\_tor.py}は，別の基準例として
+\[
+ B=\mathbb Q[x_1,\ldots,x_d]/(x_1^m+\cdots+x_d^m),\qquad
+ (d,m)=(3,3),(4,4)
+\]
+のreduced bar複体を有理数上で構成する．内部次数1から5の全ホモロジー次数で
+微分の二乗とrankを計算し，\eqref{hne-ext-decomposition}の係数と一致することを
+確認する．三次例の\(\Tor_2\)は内部次数2,3に次元3,1，
+\(\Tor_3\)は内部次数3,4に次元1,3を持つ．四次例では
+\(\Tor_2\)が内部次数2,4に次元6,1，
+\(\Tor_3\)が内部次数3,5に次元4,4を持つ．
+これらの全次数の\(\mathcal K_2\)性は可換超曲面の既知理論
+\cite[Corollary~9.2]{CS08}による．有限bar計算からその生成性を推論したものではない．
+
 \section{今後の数学的問題}
 \label{sec:questions}
 
@@ -292,10 +331,15 @@ filtrationだけの族は二次完全交叉の反例を覆わないので，
 正則列や他の構造による証明書を併用する必要がある。
 二次正規拡大の認識はその一つを与えるが，indexed版では2周期を強制するので，
 最小周期がそれより大きい対象には別の方法が必要である．
-次数\(m\)を大きくする場合，補題\ref{ne-regularity}は正則性の有限認識を与えるが，
-商の認証とKoszul性の持上げは二次の場合の証明だけからは従わない．
-\(m=d\)の反標準切断や可逆双加群を用いる構成と，
-全域acyclicityの有限証明書が次の検討対象となる．
+次数\(m=d\geq3\)の反標準切断では，定理\ref{hne-finite-recognition}と
+\ref{hine-recognition}により，\(\mathcal K_2\)商からの有限認識が得られた．
+次の課題は，この商の\(\mathcal K_2\)性と全Hilbert級数を循環せずに保証する
+有限証明書，固定周期表示と両立する正規族，および全対象への被覆である．
+twisted matrix factorizationは，全tailの完全性を有限行列から証明する候補となる
+\cite[Proposition~2.4]{CCKM16}．ただし，同文献Theorem~4.2のtail存在定理は
+ambientの有限大域次元を仮定するので，未知のAS正則性の認証へそのまま使えない．
+可逆双加群を用いる構成と，全域acyclicityの有限証明書も引き続き検討する．
+奇数\(m<d\)の持上げには，定理\ref{hne-koszul-lift}のEuler符号だけでは足りない．
 第三は、双対側の有限長Koszul候補複体のホモロジーを、
 有効に有限生成する構造を与えられるかである。
 これらのどれも、一般候補の有限次元性だけからは従わない。

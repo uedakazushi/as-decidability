@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-10 / v0.3
+2026-12-10 / v0.4
 
 本文の証明を繰り返さず、未完の道筋と今後使える障害をまとめる。最初に[PLAN.md](PLAN.md)を読む。
 
@@ -97,7 +97,7 @@ as4の通常gradedな有限atlasをcanonical四窓へ移すと、全許容幾何
 
 これはfiltrationとは異なる有限証明書である。任意dへの拡張は主原稿 `ne-finite-recognition`、有限周期のindexed版は `ine-recognition` に証明した。最初のann(g)をTorで検出する議論はd・Hilbert級数・Noether性を使わない。H_B(t)=(1−t²)/(1−t)^dなら、b_n=dim(B!)_nはb_n−b_{n−2}=binom(d,n)を満たし、A!の次数d+1までの検査から二行スペクトル系列のd_2の全射性が従う。有限Koszul双加群分解で通常の全加群に対する大域次元を評価し、Noether仮定も不要とした。BのKoszul性・Hilbert級数の認証と、この表示による全被覆は別問題である。
 
-**次数を上げる際の入力。** `ne-regularity` と `ine-general-regularity` は一般次数mの正規元・有限周期族について、t₂,t₃の上界からN=max{0,2−m,t₂,t₃−m}までの左右注入性で全正則性を認識する。これらのTor次数を任意有限表示から計算できるとは主張していない。m=1の中心拡大はCassidy–Sheltonの先行理論と重なり、Tor₃≠0の場合は数値上界も一致する。m>2では商が一般にKoszulではなく、正則性の認識とAのKoszul性の持上げを分ける必要がある。
+**次数を上げる際の入力。** `ne-regularity` と `ine-general-regularity` は一般次数mの正規元・有限周期族について、t₂,t₃の上界からN=max{0,2−m,t₂,t₃−m}までの左右注入性で全正則性を認識する。これらのTor次数を任意有限表示から計算できるとは主張していない。m=1の中心拡大はCassidy–Sheltonの先行理論と重なり、Tor₃≠0の場合は数値上界も一致する。m>2では商が一般にKoszulではない。商のK₂性を入力すればt₂=m、t₃≤m+1となり、N=mで正則性を認識できる。Koszul持上げは下記第9項のHilbert級数を併用した定理による。
 
 **二次族と周期。** 正則正規族g_i∈A_{i,i+m}からa g_j=g_i σ(a)で同型A≅A(m)を得る。binomial型のd周期と合わせてgcd(d,m)周期となる。二次族ではdが奇数なら周期1、偶数なら周期2に限られ、最小周期4の対象を覆えない。g自身が定めるm周期表示ではσ(g_i)=g_{i+m}だが、固定したQ_dの標準d周期表示との両立は別である。詳細は `ine-period-obstruction`、`ine-finite-normalizing-shift`。
 
@@ -108,3 +108,26 @@ as4の通常gradedな有限atlasをcanonical四窓へ移すと、全許容幾何
 **avatarと全helix。** 有限End代数・曲線・線束・mutationから全整数の代数を復元する手法は、無限個のsyzygyを一括して制御する証明書の候補になる。ただし、Okawa–UedaのDefinition 4のacyclicityは全i<jに対する非零次数Homの消滅であり、有限foundationの強例外性だけではない。Theorem 5がspherical helixからexceptional helixへacyclicityを移し、その後のAS-Gorenstein性・有限大域次元の議論へ進む。元の二項係数型の線型分解と多項式増大は別に確認する。
 
 quadricの `lem:qa-as-serre-unique-recovery` と `thm:qa-as-avatar-bijection` は指定square/rotated squareの最小分解型に対して全整数の復元を行う。相対再構成の全整数の双対線束や必要なNoether・AZ条件を有限窓の存在だけで除去しない。またこの二型を、本稿の任意dの二項係数型と同一視しない。一般化の課題は、全域acyclicityを保証する可構成な幾何データの型を定め、各型の正則性と全対象被覆を別々に証明することである。
+
+## 9. 高次数のK₂商と次の有限証明書
+
+**得られた認識。** 主原稿 `hne-koszul-lift`、`hne-finite-recognition`、`hine-recognition`。BがK₂、H_B=(1−t^m)/(1−t)^d、H_(A!)=(1+t)^dのとき、mが偶数またはm≥dなら、高次数の正規正則商からAのKoszul性を持ち上げる。Ext_Bのcanonicalなu∈Ext²の正規性はCS08 §6の二つの片側加群長完全列から得る。左右の係数twistを同一視しない。欠損k_(ℓ,i)のEuler等式における符号を使い、m=dの境界ではuの非冪零性を先に示す。全証明は原稿へ置き、ここに重複させない。
+
+indexed版ではu_i∈e_i Ext^{2,m}e_(i+m)であり、左乗法uは始点をiからi−mへ動かす。各始点のHilbert級数が同一であることを使って行ごとのEuler等式を取る。m=dでは短周期性の制約が増えず、d=4の認識はAの幅8・A!の幅5までで足りる。Q_d上の支持を有限消去で作る際は、標準d周期表示と両立するp周期（d|p）を固定する。
+
+**数値的な限界。** 奇数m<dでは、異なる(ℓ,i)の欠損が同じ内部次数に逆符号で現れ得る。本証明だけから結論せず、反例も主張しない。K₂性によりF=Ext_BはE=A!上のu冪で張られるので、Eが有限次元ならFは左C[z]加群（zがuとして作用）として有限生成である。全Fを表す有限C[z]加群表示が独立に認証されれば、Smith標準形等によってz-torsionを有限判定できる。長完全列から、torsionがなければExt_A=F/(u)=Eとなる。有限関係式からこの全Ext表示を自動計算する手順は未構成であり、有限生成の存在だけを認識アルゴリズムとはしない。
+
+**周期的tailの候補。** CCKM16 Proposition 2.4は、正規正則元gと与えられたtwisted matrix factorizationから商上の全tailの完全性を証明する。有限の前半と接続部の完全性、最小性、Yoneda生成性までを認証できればK₂証明書の候補となる。高いsyzygyが必ずfactorizationから来るという同論文Theorem 4.2は、ambientの有限大域次元を仮定する。これを未知のAに適用してK₂性を得てからAのAS性を認識すると循環する。gの全正則性もProp.2.4の入力であり、K₂性から正則性を認証する経路と循環しない独立の根拠が必要である。
+
+**楕円幾何からの基準族。** CN24のTheorem 1.2（本文ではTheorem 5.4、Proposition 8.5、Theorem 8.7）は、滑らかな楕円曲線上の全period 3 elliptic helixと一定の隣接Hom次元rを入力し、三次正規正則族、Koszul quadratic cover、H_A=(1−rt+rt²−t³)⁻¹を与える。r=3が本研究の二項係数型である。一般のTheorem 7.14の無限rank正値条件を有限認証と読み替えない。
+
+二項係数型の具体的な有限seedとして、直線束L₀,L₁の次数を0,3とし、rank 2・degree 3の単純束F₁を取る。T₀=(L₀,F₁,L₁)はtriadであり、連続するhelix三対象そのものではない。Lemma 7.6による右triad mutationから
+
+\[
+T_n=(L_n,F_{n+1},L_{n+1}),\qquad
+(\operatorname{rk},\deg)=(1,3n),(2,6n+3),(1,3n+3)
+\]
+
+を得る。h(L_n,L_(n+1))=h(F_(n+1),L_(n+1))=3であり、右mutationのrankは3·1−1=2と3·1−2=1で正となる。degreeは6n+9と3n+6に更新され、同じ形が続く。逆向きはT_(n−1)=(L_(L_n)F_(n+1),L_(L_n)L_(n+1),L_n)で、rankは(1,2,1)、degreeは(3n−3,6n−3,3n)となる。左右mutationの逆性で両方向が両立する。CN24 Definition 7.3、Remark 7.5、Theorem 7.14の構成により、全方向のhelixを得る。Riemann–RochからH_(B,i)=1+3t/(1−t)²=(1−t³)/(1−t)³である。これは既知結果の明示的な特殊化で、新しい三次元分類ではない。
+
+ここではAのKoszul性が楕円幾何の既知定理から独立に得られるため、BのK₂性を導くことに循環はない。通常gradedの場合はCS08 Theorem 9.1による。indexedの場合も `hine-normal-operator` の長完全列で、Ext_Aの対角成分G^{p,p}からF^{p−1,p−m}への接続写像はp−m<p−1という内部次数下界により零となる。よってuは正則、F/(u)=Eであり、コホモロジー次数による帰納法からFはE₁とuで生成される。認識対象がまだ未知の一般のAに同じ結論を仮定しない。このseedを楕円曲線・Picard・Hom基底の有限型族として完全に実装する作業や、d=4の商の幾何的証明書は未実施である。

@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.3
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.4
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -26,6 +26,8 @@
 | 任意dの二次正規拡大によるAS認識 | 第9節 `ne-finite-recognition`。Koszul商とH_B=(1−t²)/(1−t)^dを入力し、Aの次数4、A!の次数d+1までで認識。Noether仮定不要 |
 | 有限周期のindexed正規族による認識 | 第10節 `ine-recognition`。Tor₁の頂点置換を記録して上の認識を移す。商の全次数性質は別の認証済み入力 |
 | 二次正規族の被覆制約 | 第10節 `ine-period-obstruction`。次数mの正則正規族はgcd(d,m)周期性を強制。二次族は最小周期4の対象を覆えない |
+| 高次数K₂商からのKoszul持上げ | 第11節 `hne-koszul-lift`。H_B=(1−t^m)/(1−t)^d、H_(A!)=(1+t)^d、正規正則切断を仮定し、mが偶数またはm≥dなら持上げ。新規性未確定 |
+| 反標準次数m=dの有限認識 | 第11節 `hne-anticanonical`、`hine-recognition`。通常graded・有限周期indexedでAの幅2d、A!の幅d+1までで認識。d=4では8と5。商のK₂性・全Hilbert式は独立の認証済み入力 |
 | 仮定を外せない具体例 | 第9節。外積代数6変数では二次中心元が次数1,2で単射、次数3で核14。非捩れ楕円Sklyaninは通常gradedの非零二次正規元を持たない |
 
 分類は有限個の同型類の列挙ではなく、有限個の代数的パラメータ空間と同型の必要十分条件を意味する。indexed同型、通常graded同型、shift同値、Zhang twistを区別する。全自己同型を含むモジュライstackの同値は主張しない。
@@ -40,6 +42,7 @@
 - [厳密計算コード](code/verify_finite_model.py)：有理数演算によるapolar商・二次商・有限bar複体の基準例。
 - [Sklyaninの恒等式検証](code/verify_sklyanin_identity.py)：整数係数多項式によるHesse行列式と消滅イデアル対応。
 - [正規拡大の仮定の検算](code/verify_normal_extensions.py)：外積代数6変数の低次数注入性と高次消滅元を厳密な乗法行列で確認。
+- [三次・四次商のTor検算](code/verify_hypersurface_tor.py)：Fermat超曲面の内部次数1–5の全barホモロジーを有理数上で計算。全次数のK₂認証とは区別。
 
 新規性の網羅的な確認と一般次元の認識定理は未完である。公表用原稿の位置を固定しているが、現段階の成果を完成した新規分類論文として扱わない。
 

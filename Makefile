@@ -7,4 +7,5 @@ verify:
 	python3 code/verify_finite_model.py
 	python3 code/verify_sklyanin_identity.py
 	python3 code/verify_normal_extensions.py
+	python3 code/verify_hypersurface_tor.py
 

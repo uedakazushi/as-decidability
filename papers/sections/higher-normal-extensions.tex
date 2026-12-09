@@ -1,0 +1,357 @@
+% !TeX root = ../as-decidability.tex
+\section{高次数の正規拡大と\texorpdfstring{$\mathcal K_2$}{K2}商}
+\label{hne-section}
+
+正規元の次数が\(m>2\)の場合，商は一般にKoszulではない．
+本節では，商のYoneda代数がコホモロジー次数1と2で生成されるという
+\(\mathcal K_2\)条件を入力とする．二項係数型の双対と商のHilbert級数が
+与えられれば，\(m\)が偶数，または\(m\geq d\)のときにKoszul性を持ち上げられる．
+特に反標準次数\(m=d\geq3\)では，次数\(2d\)までの乗法の検査が，
+双対の有限検査と合わせてAS正則性を認識する．
+商の\(\mathcal K_2\)性は独立に認証された全次数の入力であり，
+本節で任意の商に対するその有限判定を得るわけではない．
+
+先行研究との関係を明示する．Cassidy--Sheltonの環変換長完全列
+\cite[\S6, (6.1), (6.2)]{CS08}と\(\mathcal K_2\)の定義を用いる．
+同論文のTheorem~9.1は，\(A\)が\(\mathcal K_2\)で，特定の接続写像が零なら，
+正規正則商\(B\)も\(\mathcal K_2\)であることを述べる．
+ここでは逆向きのKoszul持上げに必要な条件を，
+有限次元双対とHilbert級数を用いて証明する．
+以下の定式化と有限上界の独立した新規性は未確認である．
+
+本節では\(A=T(V)/(R)\)，\(\dim_\kk V<\infty\)，
+\(R\subset V^{\otimes2}\)，\(\kk=\mathbb C\)とし，
+\(0\ne g\in A_m\)，\(m\geq3\)，\(B=A/(g)\)とおく．
+商の定義では\((g)\)を二側イデアルとする．
+Yoneda代数の内部次数は正の記法
+\[
+ F_C^{p,j}=\Ext_C^p(\kk,\kk)_{-j}
+          \cong\Tor_p^C(\kk,\kk)_j^*,\qquad
+ F_C=\bigoplus_{p,j\geq0}F_C^{p,j}
+\]
+を用いる．積の二重次数は加法的である．
+\(C\)が\emph{\(\mathcal K_2\)代数}であるとは，
+\(F_C\)が\(F_C^1\)と\(F_C^2\)で代数として生成されることをいう
+\cite[Definition~1.1]{CS08}．
+以下では\(F=F_B\)，\(G=F_A\)，\(E=A^!\)と略記する．
+
+\subsection{商の低次Torと正則性の有限検査}
+
+\begin{lemma}[\(\mathcal K_2\)商の最初のTor次数]
+\label{hne-low-tor}
+\(B\)が\(\mathcal K_2\)なら，\(g\)の正規性や正則性を仮定せずに
+\[
+ t_2(B)=m,\qquad t_3(B)\leq m+1
+\]
+が成り立つ．従って，さらに
+\[
+ gV=Vg\subset A_{m+1}
+\]
+と，すべての\(1\leq n\leq m\)における左右乗法
+\[
+ A_n\xrightarrow{\ g\cdot,\ \cdot g\ }A_{n+m}
+\]
+の単射性を仮定すれば，\(g\)は正規正則元である．
+\end{lemma}
+
+\begin{proof}
+\(g\)の持上げ\(\widetilde g\in V^{\otimes m}\)を取ると
+\(B=T(V)/(R,\widetilde g)\)である．
+\(g\ne0\)なので\(\widetilde g\)は\((R)\)から従う関係ではない．
+従って最小関係は二次関係\(R\)と一つの次数\(m\)の関係からなり，
+\[
+ F^{1,j}=0\quad(j\ne1),\qquad
+ F^{2,j}=0\quad(j\notin\{2,m\}),\qquad
+ \dim F^{2,m}=1.
+\]
+\(\mathcal K_2\)性より\(F^3\)は，三つの\(F^1\)の積，
+および\(F^1F^2+F^2F^1\)で張られる．
+従ってその内部次数は3または\(m+1\)に限られ，Torの上界が従う．
+
+\(A\)は\(V\)で生成されるので，\(gV=Vg\)から
+\(gA_n=A_ng\)が全\(n\)で従う．よって\(g\)は正規である．
+補題\ref{ne-regularity}の上界は
+\[
+ \max\{0,2-m,t_2(B),t_3(B)-m\}=m
+\]
+であるから，仮定した有限個の注入性が全次数の正則性を与える．
+\end{proof}
+
+\subsection{Yoneda代数の正規作用素}
+
+次の補題では\(A\)や\(B\)のKoszul性，\(\mathcal K_2\)性を仮定しない．
+左右の環変換長完全列を区別することが必要である．
+
+\begin{lemma}[正規正則商に付随するYoneda作用素]
+\label{hne-normal-operator}
+\(g\)が正規正則元であるとする．
+商写像\(\phi:A\to B\)に対し，非零な元\(u\in F^{2,m}\)が存在し，
+\[
+ uF=\ker(\phi^*:F\to G)=Fu
+\]
+が成り立つ．特に\(u\)は\(F\)の正規元である．
+また，内部次数を固定した長完全列
+\begin{equation}
+\label{hne-right-les}
+ \cdots\longrightarrow F^{p-2,j-m}
+ \xrightarrow{\ u\cdot\ }F^{p,j}
+ \xrightarrow{\ \phi^*\ }G^{p,j}
+ \longrightarrow F^{p-1,j-m}
+ \xrightarrow{\ u\cdot\ }F^{p+1,j}
+ \longrightarrow\cdots
+\end{equation}
+が存在する．\(u\cdot:F\to F\)が単射なら，\(u\)は左右正則であり，
+\(\phi^*\)は二重次数付き代数の同型
+\[
+ F/uF\xrightarrow{\ \sim\ }G
+\]
+を誘導する．
+\end{lemma}
+
+\begin{proof}
+正規正則性により，左右の\(A\)加群としての\(B\)は
+長さ1の自由分解を持つ．従って環変換スペクトル系列は二行に限られる．
+\cite[\S6, (6.1)]{CS08}の右\(F\)加群としての長完全列を取ると，
+二行を結ぶ微分は右\(F\)線型である．
+その次数\((0,0)\)の単位元の像を\(u\)とすれば，微分は左乗法\(u\cdot\)
+となり，正の内部次数の記法では\eqref{hne-right-les}を得る．
+\(G^{1,m}=0\)なので，その低次部分
+\[
+ G^{1,m}\longrightarrow F^{0,0}
+ \xrightarrow{\ u\cdot\ }F^{2,m}
+ \xrightarrow{\ \phi^*\ }G^{2,m}
+\]
+により\(u\ne0\)であり，\(\ker\phi^*\)のコホモロジー次数2の部分は
+\(\kk u\)である．全次数での完全性から\(\ker\phi^*=uF\)を得る．
+
+一方，\cite[\S6, (6.2)]{CS08}は同じ端写像\(\phi^*\)を持つ
+左\(F\)加群としての別の長完全列である．
+その微分は，ある非零\(u'\in F^{2,m}\)による右乗法であり，
+\(\ker\phi^*=Fu'\)となる．
+コホモロジー次数2を比べれば\(\kk u=\kk u'\)であるから，
+\(u'\)は\(u\)の非零スカラー倍である．従って\(uF=Fu\)を得る．
+ここでは二つの長完全列を同じ双加群長完全列と同一視していない．
+
+左乗法\(u\cdot\)が単射なら，\eqref{hne-right-les}の接続写像がすべて零となり，
+\(\phi^*\)は全射である．従って\(F/uF\cong G\)である．
+左\(F\)加群の長完全列においても，同じ\(\phi^*\)の全射性から
+接続写像がすべて零となり，\(u'\)による右乗法が単射となる．
+よって\(u\)は左右正則である．
+\end{proof}
+
+\begin{lemma}[対角部分と\(\mathcal K_2\)生成]
+\label{hne-diagonal}
+\(F\)の対角部分\(\bigoplus_iF^{i,i}\)は自然に\(E=A^!\)と同一視される．
+さらに\(g\)が正規正則で，\(B\)が\(\mathcal K_2\)なら，
+補題\ref{hne-normal-operator}の\(u\)について
+\[
+ F=\sum_{\ell\geq0}u^\ell E
+\]
+が成り立つ．各\(i,\ell\geq0\)に対する写像
+\begin{equation}
+\label{hne-spanning-map}
+ E_i\longrightarrow F^{i+2\ell,i+m\ell},\qquad e\longmapsto u^\ell e
+\end{equation}
+は全射であり，右辺以外の二重次数の成分は零である．
+\end{lemma}
+
+\begin{proof}
+\(m>2\)なので，\(B\)の二次関係は\(A\)の二次関係\(R\)と一致する．
+bar複体の内部次数\(i\)，ホモロジー次数\(i\)の項は\(V^{\otimes i}\)であり，
+この部分には上のホモロジー次数から入る項がない．\(i\geq2\)ではそのサイクル空間は
+\[
+ \bigcap_{a=0}^{i-2}
+ V^{\otimes a}\otimes R\otimes V^{\otimes(i-a-2)}
+       =(E_i)^*
+\]
+であり，\(i=0,1\)ではそれぞれ\(\kk,V\)である．
+barの余積を双対化したYoneda積は\(E\)の積と一致するので，
+対角部分を代数として\(E\)と同一視できる．
+
+\(F^2=F^{2,2}\oplus\kk u\)であり，\(F^{2,2}=E_2\)は\(F^{1,1}=E_1\)の
+積で生成される．従って\(\mathcal K_2\)性は，\(F\)が\(E\)と\(u\)で
+生成されることを意味する．正規性\(Fu=uF\)を二重次数ごとに取ると
+\(E_i u=uE_i\)となるので，どの積も\(u\)を左に集めて\(u^\ell E_i\)の
+元の和に書ける．さらに
+\[
+ (i+2\ell,i+m\ell)=(i'+2\ell',i'+m\ell')
+\]
+なら，二つの成分の差から\((m-2)\ell=(m-2)\ell'\)となり，
+\(m>2\)により\((i,\ell)=(i',\ell')\)である．
+従って各二重次数では\eqref{hne-spanning-map}が全射である．
+\end{proof}
+
+\subsection{Hilbert級数による作用素の正則性}
+
+\begin{theorem}[高次数のKoszul持上げ]
+\label{hne-koszul-lift}
+\(d\geq1\)，\(m\geq3\)とし，\(g\)が正規正則元であるとする．
+さらに
+\[
+ B\text{ は }\mathcal K_2,\qquad
+ H_E(t)=(1+t)^d,\qquad
+ H_B(t)=\frac{1-t^m}{(1-t)^d}
+\]
+を仮定する．\(m\)が偶数，または\(m\geq d\)なら，\(A\)はKoszulである．
+このとき\(u\)は\(F\)の正規正則元であり，二重次数付きベクトル空間として
+\begin{equation}
+\label{hne-ext-decomposition}
+ F=\bigoplus_{\ell\geq0}u^\ell E,\qquad
+ P_B(s,t):=\sum_{p,j}\dim_\kk F^{p,j}s^pt^j
+          =\frac{(1+st)^d}{1-s^2t^m}
+\end{equation}
+が成り立つ．
+\end{theorem}
+
+\begin{proof}
+補題\ref{hne-diagonal}の全射の核の次元を
+\[
+ k_{\ell,i}=\dim_\kk\ker\bigl(E_i
+       \xrightarrow{\ u^\ell\cdot\ }F^{i+2\ell,i+m\ell}\bigr)
+       \qquad(\ell\geq0,\ 0\leq i\leq d)
+\]
+とおく．\(k_{\ell,i}\geq0\)かつ\(k_{0,i}=0\)であり，
+二重次数の一意性から
+\[
+ P_B(s,t)=\sum_{\ell\geq0}\sum_{i=0}^d
+ \left(\binom di-k_{\ell,i}\right)s^{i+2\ell}t^{i+m\ell}
+\]
+である．自明\(B\)加群の最小分解のEuler標数を内部次数ごとに取ると
+\[
+ P_B(-1,t)=\frac1{H_B(t)}=\frac{(1-t)^d}{1-t^m}
+\]
+を得る．各固定内部次数に寄与するホモロジー次数は有限個なので，
+これは形式的冪級数の等式として正当である．従って
+\begin{equation}
+\label{hne-defect-euler}
+ \sum_{\ell\geq0}\sum_{i=0}^d
+            (-1)^i k_{\ell,i}t^{m\ell+i}=0.
+\end{equation}
+
+まず\(m\)が偶数とする．内部次数\(j=m\ell+i\)を固定すると
+\((-1)^i=(-1)^j\)である．
+従って\eqref{hne-defect-euler}の\(t^j\)の係数は，
+すべて同じ符号を持つ非負整数の和である．よって全\(k_{\ell,i}\)が零である．
+
+次に\(m\geq d\)とする．まず全\(\ell\)について\(k_{\ell,0}=0\)を示す．
+もし\(k_{L,0}\ne0\)なら，\(E_0=\kk\)なので\(u^L=0\)である．
+補題\ref{hne-diagonal}と\(\dim E<\infty\)により
+\[
+ F=\sum_{\ell=0}^{L-1}u^\ell E
+\]
+は有限次元となる．従って\(P_B(-1,t)\)は多項式である．
+しかし\((1-t)^d/(1-t^m)\)は，1以外の\(m\)乗根に極を持つので
+\(m>1\)では多項式にならない．これは矛盾である．
+
+\(i=0\)の欠損がないことが分かったので，
+\eqref{hne-defect-euler}では\(1\leq i\leq d\leq m\)だけを考えればよい．
+この範囲で\(m\ell+i=m\ell'+i'\)なら\((\ell,i)=(\ell',i')\)である．
+従って各係数は単一の\((-1)^ik_{\ell,i}\)であり，すべて零である．
+特に\(m=d\)の場合の\(i=d\)と次の\(i=0\)の重なりも，
+既に示した\(k_{\ell,0}=0\)によって除かれている．
+
+どちらの場合も\eqref{hne-spanning-map}はすべて同型である．
+従って\(F=\bigoplus_{\ell\geq0}u^\ell E\)であり，
+左乗法\(u\cdot\)はこの直和の\(\ell\)番目を\(\ell+1\)番目へ単射に写す．
+補題\ref{hne-normal-operator}から
+\[
+ G\cong F/uF\cong E
+\]
+を得る．右辺は対角次数に集中するので，\(A\)はKoszulである．
+同補題から\(u\)の右正則性も従い，次元を数えると
+\eqref{hne-ext-decomposition}を得る．
+\end{proof}
+
+\begin{remark}[必要な入力とEuler標数の限界]
+\label{hne-limits}
+定理\ref{hne-koszul-lift}のKoszul性の結論には\(E\)のFrobenius性を使わない．
+一方，\(B\)のHilbert級数やTorの数値だけから
+\(F=\sum_\ell u^\ell E\)を導いているわけではない．
+この生成には\(\mathcal K_2\)性と\(u\)の正規性が必要である．
+\(m\)が奇数で\(m<d\)の場合には，\eqref{hne-defect-euler}において
+異なる\((\ell,i)\)の欠損が同じ内部次数で逆符号となり得るため，
+本証明だけでは全欠損の消滅を結論できない．この観察は反例の存在を主張しない．
+
+なお，\(A\)がKoszulで\(g\)が正規正則なら，
+\cite[Theorem~9.1]{CS08}によって\(B\)は\(\mathcal K_2\)である．
+同定理の接続写像\(G^2\to F^1\)のshift付きの形は，
+始域の内部次数2と終域の内部次数\(m+1\)が異なるため零である．
+従って本節の商の\(\mathcal K_2\)仮定は，認識される正規正則拡大にとって
+必要条件でもある．ただし，そのことは未知の\(A\)から商の認証を
+循環なしに得る方法にはならない．
+\end{remark}
+
+\subsection{反標準次数を含む有限認識}
+
+\begin{theorem}[高次数の正規拡大の有限認識]
+\label{hne-finite-recognition}
+\(d\geq1\)，\(m\geq3\)とし，\(m\)が偶数，または\(m\geq d\)とする．
+\(B=A/(g)\)が\(\mathcal K_2\)で
+\[
+ H_B(t)=\frac{1-t^m}{(1-t)^d}
+\]
+を満たすことが認証されているとする．このとき次の二条件は同値である．
+\begin{enumerate}
+ \item \(g\)は正規正則元であり，\(A\)は大域次元\(d\)の二項係数型Koszul
+ AS正則代数である．
+ \item 次の有限条件が成り立つ．
+ \begin{enumerate}
+  \item \(gV=Vg\subset A_{m+1}\)である．
+  \item 左右乗法\(A_n\to A_{n+m}\)が\(1\leq n\leq m\)で単射である．
+  \item \(0\leq i\leq d\)で\(\dim E_i=\binom di\)，かつ\(E_{d+1}=0\)である．
+  \item 各\(0\leq i\leq d\)について，乗法
+  \(E_i\otimes E_{d-i}\to E_d\cong\kk\)は非退化である．
+ \end{enumerate}
+\end{enumerate}
+\(A\)の乗法の検査に必要な次数は高々\(2m\)であり，
+\(E\)の検査に必要な次数は高々\(d+1\)である．
+\(A\)，\(B\)のいずれにもNoether性や整域性を仮定しない．
+\end{theorem}
+
+\begin{proof}
+(1)から(2)は正規正則性，最小Koszul分解のBetti数，および
+AS--Gorenstein性とFrobenius双対の対応から従う．
+
+逆に(2)を仮定する．補題\ref{hne-low-tor}により\(g\)は正規正則である．
+\(E\)は次数1で生成されるので，\(E_{d+1}=0\)から
+\(E_i=0\)が全\(i>d\)で従い，\(H_E(t)=(1+t)^d\)となる．
+定理\ref{hne-koszul-lift}により\(A\)はKoszulである．
+その最小分解の第\(i\)項は\(A(-i)^{\binom di}\)となり，
+補題\ref{ne-bimodule}により，非次数付き加群も含めた左右の大域次元は\(d\)である．
+乗法の非退化性は\(E\)のFrobenius性を意味し，
+命題\ref{prop:frobenius-dual}と同じ双対の議論
+（\cite[Proposition~4.1]{BP94}，\cite[Corollary~D]{LPWZ08}）から，
+左右のAS--Gorenstein条件を得る．
+最後に正則元の完全列により
+\[
+ H_A(t)=\frac{H_B(t)}{1-t^m}=\frac1{(1-t)^d}
+\]
+であり，多項式増大が従う．
+有限検査の次数は，各乗法の始域と終域，および双対の消滅条件から明らかである．
+\end{proof}
+
+\begin{corollary}[反標準次数]
+\label{hne-anticanonical}
+\(d\geq3\)，\(0\ne g\in A_d\)とする．
+\(B=A/(g)\)が\(\mathcal K_2\)で
+\(H_B(t)=(1-t^d)/(1-t)^d\)であることが独立に認証されていれば，
+定理\ref{hne-finite-recognition}の有限条件は，
+\(g\)の正規正則性と\(A\)の二項係数型AS正則性を認識する．
+\(A\)では次数\(2d\)まで，\(A^!\)では次数\(d+1\)までの情報で足りる．
+特に\(d=4\)では，それぞれ次数8と次数5までである．
+\end{corollary}
+
+\begin{remark}[商からの二次coverの一意性]
+\label{hne-quadratic-cover}
+\(m>2\)では\(B_1=V\)，\(B_2=A_2\)なので，
+\[
+ R=\ker\bigl(B_1\otimes B_1\longrightarrow B_2\bigr),\qquad
+ A=T(B_1)/(R)
+\]
+である．従って次数付き代数\(B\)を固定すれば，その二次cover\(A\)は
+自然に一意に決まる．二次商の場合に現れる関係空間の超平面の選択は不要である．
+ただし，商がこのcoverの正規正則な一元による商であることと，
+商の\(\mathcal K_2\)性を独立に認証することは，なお入力側の課題である．
+また，すべての二項係数型AS正則代数がこのような商を持つことや，
+商を認証する有限型の族で全対象を覆えることも，本節の結論には含まれない．
+\end{remark}

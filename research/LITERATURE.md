@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.3。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.4。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -99,7 +99,24 @@ Theorem 1.2は、二次DがKoszul、q∈D₂が正則かつ正規ならD/(q)もK
 
 Polishchuk–Positselski, *Quadratic Algebras*, University Lecture Series 37, AMS (2005), [DOI:10.1090/ulect/037](https://doi.org/10.1090/ulect/037), Chapter 2, Corollary 6.3も正規な二次非零因子による**商**のKoszul性を扱う。Chapter 2, Corollary 5.4と直後のExample 1の同値は次数1の場合である。本文は[書籍コピー](https://djvu.online/file/T1DOlccPNeqX0)で確認した。これらは次数2の逆や低次数だけからの正則性を保証する文として引用しない。Backelin–Fröberg原典の該当箇所は今回未取得。
 
-Cassidy–Shelton, *Generalizing the notion of Koszul algebra*, [arXiv:0704.3752v1](https://arxiv.org/pdf/0704.3752v1), Theorem 8.1のK₂性の持上げも、§8冒頭で正規元の**次数1**を仮定している。Theorem 7.4は商のK₂代数性だけでなく、拡大代数上のK₂加群性を要求する。Theorem 9.1は次数>1について拡大から商への降下に追加条件を置くものである。abstractの「regular extensionsに閉じる」という文だけを根拠に二次正規商からの無条件のKoszul性の持上げを引用しない。
+### Cassidy–Shelton (2008)：K₂商と二つのchange-of-rings列
+
+Thomas Cassidy and Brad Shelton, *Generalizing the notion of Koszul algebra*, Math. Z. 260 (2008), 93–114, [DOI:10.1007/s00209-007-0263-8](https://doi.org/10.1007/s00209-007-0263-8)。書誌は[出版社](https://link.springer.com/article/10.1007/s00209-007-0263-8)、以下の番号と本文は[arXiv:0704.3752v1](https://arxiv.org/pdf/0704.3752v1)で確認した。ここでは拡大をA、商をB=A/(g)、deg(g)=mと書く。
+
+- Definition 1.1：K₂とはYoneda代数がExt¹とExt²で生成されること。二次K₂代数はKoszulである。Theorem 4.4の行列条件は全分解段数に及び、一般には有限検査そのものではない。
+- §6, Lemmas 6.1–6.2、Theorem 6.3、式(6.1)–(6.2), 原稿pp.19–20：gが正則正規なら、同一edge map φ*:Ext_B(k,k)→Ext_A(k,k)を持つ右加群・左加群の二つの長完全列がある。この段階でAのKoszul性・K₂性・中心性は仮定しない。両列を同一の双加群長完全列とみなしてはいけない。
+- Theorem 7.4はBのK₂代数性に加えてA上のK₂加群性を要求する。Theorem 8.1によるK₂性の持上げはm=1の場合である。m>1の正則主商ではA上のExt¹(B,k)の内部次数がmなので、Theorem 7.4の加群仮定は自動的には成立しない。
+- Theorem 9.1：m>1、AがK₂、γ:Ext²_A(k,k)→Ext¹_B(k,k(m))が零なら、BはK₂、標準類u∈Ext_B^{2,m}(k,k)は正則正規で、Ext_A≅Ext_B/(u)。直後の次数説明よりAが二次ならγ=0。これは拡大から商への結果であり、無条件の逆ではない。
+
+本稿で使う追加の推論は次の通り。二つの長完全列からuExt_B=ker φ*=Ext_Bu′を得る。m>1ならExt¹_A→k(m)は零で、cohomological degree 2のkernelは1次元だからu′はuの非零スカラー倍となる。したがってuの**正規性だけ**はAのKoszul性なしで得られる。高次数正規拡大の節ではm≥3とし、この事実と商のK₂性、二項係数型双対、超曲面Hilbert式から、m≥dまたはmが偶数の場合にEuler係数の欠損を消し、uの正則性とAのKoszul性を導く。この数値条件付き逆向きの主張は本文で証明するもので、Theorem 9.1自体の主張とは区別する。同形の先行結果の有無と初出は未確定である。
+
+### Cassidy–Conner–Kirkman–Moore (2016)：有限な行列分解と無限分解の認証
+
+Thomas Cassidy, Andrew Conner, Ellen Kirkman, W. Frank Moore, *Periodic free resolutions from twisted matrix factorizations*, J. Algebra 455 (2016), 137–163, [DOI:10.1016/j.jalgebra.2016.01.037](https://doi.org/10.1016/j.jalgebra.2016.01.037)。[著者公開の出版本文](https://users.wfu.edu/moorewf/Papers/twistedMFs.pdf)、[arXiv:1307.8415](https://arxiv.org/abs/1307.8415)。
+
+Definition 2.2とProposition 2.4は、正則正規元fと有限なtwisted matrix factorizationから、商上の全次数で完全な分解を構成する。Lemma 2.11はreduced性と最小性の対応を与える。これらはambient代数の有限大域次元やNoether性を仮定しない。Theorem 4.2による高次syzygyの行列分解の**存在**はambientの有限大域次元を仮定する。Corollary 4.4では剰余体の分解が最終的に2周期となり、正規化自己同型の有限位数は不要である。Theorem 5.8の特異圏との同値には左Noether・AS regular仮定がある。
+
+本研究では外部から与えられた有限行列による分解の末尾を検証する候補としてProposition 2.4を参照する。Theorem 4.2の存在を、認識対象自身の有限大域次元の証明に先取りして使うことはできない。有限な末尾とCassidy–Sheltonの全段数行列条件を結ぶ有効なK₂証明書族の構成・全対象被覆は別の未完課題である。
 
 ### Chirvasitu–Kanda–Smith (2020年改訂)
 
@@ -159,8 +176,26 @@ Shinnosuke Okawa and Kazushi Ueda, *AS-regular algebras from acyclic spherical h
 
 properでSerre関手を持つidempotent-complete pretriangulated dg圏とspherical collectionを入力する。Definition 4のacyclicityは全整数i<jについて非零次数Homが消えるという条件であり、有限foundation内の条件ではない。Theorem 5はこれを対応するexceptional helixへ移す。本稿で目指す二項係数型・線型分解・多項式増大の認識、および全域acyclicityの有限証明書は別途必要である。この文献自体が任意次元の有限判定アルゴリズムを与えるとは扱わない。
 
+## Chan–Nyman (2024)：楕円helixからの三次正規切断
+
+Daniel Chan and Adam Nyman, *Noncommutative linear systems and noncommutative elliptic curves*, Trans. Amer. Math. Soc. 377(3) (2024), 1957–1987, [DOI:10.1090/tran/9051](https://doi.org/10.1090/tran/9051)、[arXiv:2211.12465](https://arxiv.org/abs/2211.12465)。書誌は[著者所属機関](https://research.unsw.edu.au/people/professor-daniel-sai-ping-chan/publications?type=journalarticles)、本文と番号は[著者公開原稿](https://web.maths.unsw.edu.au/~danielch/paper/ncelliptic.pdf)で確認した。
+
+Theorem 1.2、Theorem 5.4、Proposition 8.5、Theorem 8.7は、標数零代数閉体上の滑らかな楕円曲線のperiod 3 elliptic helixで、次数1のHom空間が一定次元rを持つ場合を扱う。quadratic cover AはKoszul・3周期で、H_A=(1−rt+rt²−t³)⁻¹、H_B=(1−t³)H_A、A→Bのkernelは正則正規な三次の族で生成される。二項係数型に一致するのはr=3であり、r>3の場合を本研究の多項式増大を含むAS正則性へそのまま代入しない。
+
+Definition 5.3のhelix条件は全添字に及ぶ。Theorem 7.14は再帰的に定まるrankが全段で正という条件を持ち、一般の有限foundation認識を完了しない。Theorem 7.23の明示有限入力族はr≥5の奇数の場合であり、上記の二項係数型とは異なる。本研究の三次元基準例とindexed三次正規族の既知の供給源として用い、一般次元の全被覆を与える文献とはしない。
+
+### 同著者の後続公開原稿
+
+*Three-periodic helices on elliptic curves and their associated regular algebras*, [著者公開本文](https://faculty.nymana.wwu.edu/three%20periodic%20helices%20on%20elliptic%20curves-ChanNyman.pdf)。[著者ページ](https://faculty.nymana.wwu.edu/)ではsubmittedと表示され、発表年は確認できていない。
+
+Corollary 6.5は三次の正則正規族の存在をequigeneratedでない楕円helixへ拡張する。Proposition 10.2は有限の数値不等式によるhelix生成の十分条件を与える。ただし二項係数型のΔ_i=3では、その条件の一つ3−3/l>lが実数lについて不可能となるため、この判定は本研究の三次元基準例に直接適用できない。一般の全分類・必要十分判定は主張されていない。
+
+Introduction Theorem 1.2のHom次元式と、§8本文の3r_j=Δ_{j−1}には係数3の不整合がある。この部分は無監査で引用せず、必要になった際に本文の導出と照合する。ここで確認した後続稿の結果を本稿の正規拡大定理の証明には使用しない。
+
 ## 新規性の未確認点
 
 固定次元のbar複体からの開条件、Noether空間の可構成性と有限停止、非可算体上の可算可構成被覆の有限化は一般原理である。as4の可構成性からの有限認識、nc-p3の構成可能被覆の有限証明書は既存自研究にあるため、本稿はその抽出・任意次元への整理と追加範囲を明記し、共通部分の独立新規性を主張しない。可算の証明書被覆の有効探索と有限記号式によるfiltration認証が外部文献で同じ形に定式化されているかは未確認。楕円Sklyanin双対の無限filtrationと有限filtrationの不存在については本文に証明を与えたが、Piontkovski03 Question 7.3への既出解決の有無を含めた新規性の調査は継続する。検索で既出例を発見できなかったことを、現在の未解決性や本研究の優先権の根拠にはしない。
 
 正規拡大の有限認識にはLe Bruyn–Smith–Van den Bergh、Cassidy–Shelton、Ardizzoni–Saracco–Ştefanによる先行定理がある。本稿の任意次元二項係数型への適用、一般次数mの非中心正規元の上界、indexed正規族と周期制約は、既存の特殊化・直接の一般化・追加の主張を区別して位置付ける。同じ形の既出定理がないことは確定していない。
+
+高次数の場合の標準Ext類の正規性はCassidy–Shelton §6からの帰結であり、本稿の独立した先行結果とは扱わない。商K₂・二項係数型双対・超曲面Hilbert式とm≥dまたは偶数mからKoszul性を持ち上げる数値条件、および正規元の有限正則性判定との組合せについては、今回の検索と確認では同一の既出定理を特定できていない。これは初出の確認ではない。商のK₂性・全Hilbert式を有限に認証することと、与えられた認証を用いて拡大を有限認識することを区別する。

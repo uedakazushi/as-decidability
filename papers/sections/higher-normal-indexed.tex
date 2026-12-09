@@ -1,0 +1,185 @@
+% !TeX root = ../as-decidability.tex
+
+\subsection{高次数の正規族とindexed反標準認識}
+\label{hine-subsection}
+
+定理\ref{hne-koszul-lift}の議論は，各始点のHilbert級数が一致する
+有限周期の\(\ZZ\)-代数にも適用できる．ここでは正規作用素の頂点と，
+奇数の境界\(m=d\)における各始点での非冪零性を確認する．
+
+\(A\)を指定した\(p\)周期表示を持つ二次\(\ZZ\)-代数，
+\(g_i\in A_{i,i+m}\setminus\{0\}\)を同じ表示について\(p\)周期の族とし，
+\(m\geq3\)，\(B=A/(g_i)\)と置く．折り畳んだ代数を
+\(R\)，\(C=R/(g)\)，\(g=\sum_{\bar i}g_i\)，\(S=R_0=\kk^p\)とする．
+\(C\)が\(\mathcal K_2\)であるとは，\(\Ext_C^*(S,S)\)が
+次数零の\(S\)とコホモロジー次数1,2の成分で生成されることをいう．
+内部次数は前節の正の記法を使う．Yoneda積は
+命題\ref{prop:frobenius-dual}と同じ正向きの規約に取る．
+
+\begin{lemma}[有限頂点での正規作用素]
+\label{hine-normal-operator}
+族\(g_i\)が正規正則であるとする．
+\(\mathcal F=\Ext_C^*(S,S)\)，\(\mathcal G=\Ext_R^*(S,S)\)と置くと，
+二重次数\((2,m)\)の非零成分
+\[
+ u_i\in e_{\bar i}\mathcal F^{2,m}e_{\overline{i+m}},\qquad
+ u=\sum_{\bar i}u_i
+\]
+を選べて，制限写像\(\phi^*:\mathcal F\to\mathcal G\)について
+\[
+ u\mathcal F=\ker\phi^*=\mathcal F u
+\]
+となる．\(u\)が片側正則なら左右正則であり，
+\(\mathcal F/(u)\cong\mathcal G\)である．
+\end{lemma}
+
+\begin{proof}
+補題\ref{ine-general-regularity}の証明にあるように
+\(\Tor_1^R(C,S)={}_{\theta_m}S(-m)\)，
+\(\theta_m(e_{\bar i})=e_{\overline{i+m}}\)であり，
+\(\Tor_q^R(C,S)=0\)が\(q>1\)で成り立つ．
+\(S\)は半単純なので，相対bar分解とYoneda積を用いた
+補題\ref{hne-normal-operator}の二つの環変換長完全列を，
+各単純成分について同じように構成できる．
+係数の可逆\(S\)-双加群は頂点を置換する．
+係数twistを忘れた片側\(\mathcal F\)加群としての同型を選び，
+右\(\mathcal F\)線型な列の接続写像の単位元の像を\(u\)とする．
+この写像は左乗法であり，\(u_i=u e_{\overline{i+m}}\)である．
+左\(\mathcal F\)線型な別の列の接続写像は，ある\(u'\)による右乗法であり，
+\(u'_i=e_{\bar i}u'\)である．具体的な端点は
+\[
+ \begin{aligned}
+ u\cdot &:e_{\overline{i+m}}\mathcal F^{a,n}e_{\bar j}
+       \longrightarrow e_{\bar i}\mathcal F^{a+2,n+m}e_{\bar j},\\
+ \cdot u' &:e_{\bar i}\mathcal F^{a,n}e_{\overline{j-m}}
+       \longrightarrow e_{\bar i}\mathcal F^{a+2,n+m}e_{\bar j}
+ \end{aligned}
+\]
+となる．
+どちらの端写像も\(\phi^*\)なので，完全性から
+\[
+ u\mathcal F=\ker\phi^*=\mathcal F u',\qquad
+ u'=\sum_{\bar i}u'_i
+\]
+である．
+
+\(m>2\)なので，\(C\)の次数\(m\)の最小関係は各始点の\(g_i\)に
+対応する一つだけである．二次関係からは\(g_i\ne0\)により独立である．
+従って\(e_{\bar i}\mathcal F^{2,m}e_{\overline{i+m}}\)は一次元である．
+また\(\mathcal G^{1,m}=0\)なので，長完全列の最初の接続写像は各始点で
+単射となり，\(u_i,u'_i\)はともに非零である．
+よってある\(D\in S^\times\)について\(u'=Du\)である．
+従って\(\mathcal F u'=\mathcal F Du=\mathcal F u\)となり，正規性が従う．
+これは二つの列の係数のtwistを同一視する議論ではない．
+最後の主張は，片側の作用素が単射なら対応する長完全列の接続写像が零となって
+\(\phi^*\)が全射となり，もう一方の列から反対側の単射性も得られることによる．
+\end{proof}
+
+\begin{theorem}[高次数の有限周期正規族による認識]
+\label{hine-recognition}
+\(d\geq1\)，\(m\geq3\)とし，\(m\)が偶数，または\(m\geq d\)とする．
+上の\(A,g_i,B\)について，\(B\)の折り畳みが\(\mathcal K_2\)であり，
+すべての始点で
+\[
+ H_{B,i}(t)=\frac{1-t^m}{(1-t)^d}
+\]
+であることを独立に認証済みとする．さらに次の有限条件を仮定する．
+\begin{enumerate}
+ \item 幅\(m+1\)の正規性
+ \(g_iA_{i+m,i+m+1}=A_{i,i+1}g_{i+1}\)．
+ \item 全始点と\(1\leq n\leq m\)における左右乗法
+ \[
+ A_{i+m,i+m+n}\xrightarrow{\ g_i\cdot\ }A_{i,i+m+n},\qquad
+ A_{i,i+n}\xrightarrow{\ \cdot g_{i+n}\ }A_{i,i+n+m}
+ \]
+ の単射性．
+ \item \(E=A^!\)について，全始点で
+ \(\dim E_{i,i+q}=\binom dq\)（\(0\leq q\leq d\)），
+ \(E_{i,i+d+1}=0\)，および完全双対\eqref{eq:frobenius-pairing}．
+\end{enumerate}
+このとき族\(g_i\)は正規正則であり，\(A\in\mathcal A_d\)である．
+必要な有限幅は\(A\)で\(2m\)，\(A^!\)で\(d+1\)である．
+Noether性や整域性は仮定しない．
+\end{theorem}
+
+\begin{proof}
+各始点の最小関係は次数2の関係と\(g_i\)に対応する次数\(m\)の関係である．
+\(\mathcal K_2\)性から，補題\ref{hne-low-tor}と同じ積の次数計算により
+\(t_2(C)=m\)，\(t_3(C)\leq m+1\)を得る．
+従って補題\ref{ine-general-regularity}を\(N=m\)で適用でき，
+族は左右正則となる．
+
+補題\ref{hine-normal-operator}の\(u\)を用いる．
+\(\mathcal F\)の対角部分は\(E\)の折り畳みであり，
+\(\mathcal K_2\)性と\(u\)の正規性から
+\(\mathcal F=\sum_{\ell\geq0}u^\ell E\)となる．
+始点\(i\)の幅\(m\ell\)の作用素を
+\(u_i^{[\ell]}=u_i u_{i+m}\cdots u_{i+(\ell-1)m}\)と書く．
+\(\ell=0\)では\(u_i^{[0]}=e_i\)とする．
+各\(\ell,q\)について，写像
+\[
+ E_{i+m\ell,i+m\ell+q}\longrightarrow
+ e_{\bar i}\mathcal F^{q+2\ell,q+m\ell}
+ e_{\overline{i+m\ell+q}},\qquad
+ x\longmapsto u_i^{[\ell]}x
+\]
+は全射である．\(m>2\)なので二重次数から\((\ell,q)\)は一意に決まり，
+別の組からの像は混ざらない．核の次元を\(k_{i,\ell,q}\geq0\)とする．
+
+各始点の最小分解のEuler恒等式は
+\[
+ 1=\sum_{a,j}(-1)^a\dim e_{\bar i}\mathcal F^{a,j}
+ e_{\overline{i+j}}\,t^j H_{B,i+j}(t)
+\]
+である．全始点の\(H_{B,i}\)が同じなので，
+\[
+ \sum_{\ell\geq0}\sum_{q=0}^d
+ (-1)^q k_{i,\ell,q}t^{m\ell+q}=0
+ \qquad\text{for every }i
+\]
+となる．\(m\)が偶数なら定理\ref{hne-koszul-lift}と同じ符号の議論で
+全欠損は零である．
+
+\(m\geq d\)の場合は，まず\(k_{i,L,0}=0\)を示す．
+もしこれが非零なら\(u_i^{[L]}=0\)であり，その始点からのすべての
+\(\ell\geq L\)の積も零である．従って\(\sum_{a,j}e_{\bar i}\mathcal F^{a,j}\)は
+有限次元となり，上の始点別Euler恒等式の\(1/H_{B,i}(t)\)は多項式となる．
+これは\((1-t)^d/(1-t^m)\)に1以外の\(m\)乗根で極があることに矛盾する．
+よって\(q=0\)の欠損はなく，\(1\leq q\leq d\leq m\)では指数
+\(m\ell+q\)が重ならないので，全欠損が零となる．
+
+以上より，\(u(u_i^{[\ell]}x)=u_{i-m}^{[\ell+1]}x\)であり，
+左乗法\(u\)は始点を\(i\)から\(i-m\)，指数を\(\ell\)から\(\ell+1\)へ移す．
+全始点で上の全射が同型なので，この乗法は単射である．
+従って\(\mathcal G=\mathcal F/(u)\)は対角部分\(E\)に一致する．
+\(R\)はKoszulであり，fold前後のbar複体の同定により\(A\)もKoszulである．
+完全双対と命題\ref{prop:frobenius-dual}，\ref{prop:binomial-growth}から
+\(A\in\mathcal A_d\)が従う．大域次元の評価には
+注意\ref{ne-semisimple-bimodule}の有限双加群分解を使えるので，Noether性は不要である．
+\end{proof}
+
+\begin{corollary}[indexed反標準次数と証明書の支持]
+\label{hine-anticanonical-support}
+\(d=m\geq3\)では，定理\ref{hine-recognition}は
+\(A\)の幅\(2d\)までと\(A^!\)の幅\(d+1\)までの有限認識を与える．
+特に\(d=4\)では幅8と幅5であり，二次族の認識のような
+余分な2周期性は強制しない．
+
+\(Q_d\)の標準\(d\)周期表示を用い，\(d\mid p\)となる有限周期\(p\)を固定する．
+\(\mathcal K_2\)性・上の全Hilbert級数を保証する
+有効な有限型の商の証明書族を入力すれば，この\(p\)周期の正規族を持つ候補の集合は
+有効可構成な\(K_d\)の部分集合である．
+\end{corollary}
+
+\begin{proof}
+次数の上界は定理の有限条件から従う．
+命題\ref{ine-period-obstruction}による周期は
+\(\gcd(d,m)=d\)なので，既存の\(d\)周期性以上の短周期性は要求しない．
+可構成性は，固定周期の有限個の\(g_i\)と有限幅の関係挿入行列を用い，
+正規性・注入性・双対の次元・完全対合を有限rank条件で記述することによる．
+商の証明書と\(g_i\)の補助変数を消去すれば，認証された部分集合の式を得る．
+\end{proof}
+
+ここでも，正規族が固定した周期表示と両立すること，商の\(\mathcal K_2\)性を
+独立に保証する証明書があること，それらが全対象を覆うことは別の入力・課題である．
+全次数の\(\mathcal K_2\)性を有限回のbar計算だけから推論しない．
