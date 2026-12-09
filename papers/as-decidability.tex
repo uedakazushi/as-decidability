@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.2}
+\date{2026年12月10日\quad v0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,6 +49,10 @@ Bondal--PolishchukのFrobenius双対と量子行列式を用い、
 有限個のイデアルからなるものと，代数的にパラメータ付けた無限族を区別する。
 楕円Sklyanin双対の消滅イデアルの力学と，二次完全交叉の既知反例により，
 これらの証明書の適用範囲と限界を示す。
+別の証明書として，正規拡大の全次数正則性を商の最初の三段のTor次数から
+有限認識し，既知のKoszulな二次商から任意次元のAS正則性を認証する。
+有限周期のindexed版も証明するが，次数\(m\)の正則正規族は
+\(\gcd(d,m)\)周期性を強制するため，二次族だけでは一般の被覆を期待できない。
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
 \end{abstract}
@@ -110,6 +114,29 @@ $d$周期性が従う。量子行列式は$d$個の$d$次元空間上の多重�
 従ってfiltrationの証明書だけでは全分類対象を認識できず，
 より広い十分条件を組み合わせる必要がある。
 
+第五に，正規拡大による有限認識を任意次元で証明する．
+二次代数\(A\)の次数\(m\)の正規元\(g\)と商\(B=A/(g)\)について，
+\(t_i(B)=\sup\{j:\Tor_i^B(\kk,\kk)_j\ne0\}\)が\(i=2,3\)で有限なら，
+\[
+ N=\max\{0,2-m,t_2(B),t_3(B)-m\}
+\]
+までの左右注入性が全次数の正則性を保証する（補題\ref{ne-regularity}）．
+二次のKoszul商なら\(N=2\)としてよい．商のHilbert級数が
+\((1-t^2)/(1-t)^d\)であり，\(A^!\)が二項係数型Frobenius代数であることを
+次数\(d+1\)まで確認すれば，二行の環変換スペクトル系列から
+\(A\)のKoszul性とAS正則性を得る（定理\ref{ne-finite-recognition}）．
+Noether性は仮定せず，通常の全加群に対する大域次元も評価する．
+有限周期の\(\ZZ\)-代数では\(\Tor_1\)の頂点置換を記録して同じ認識を得る
+（定理\ref{ine-recognition}）．
+
+この証明書の存在自体にも制約がある．次数\(m\)の正則正規族は
+\(A\cong A(m)\)を与えるので，二項係数型の\(d\)周期性と合わせて
+\(A\cong A(\gcd(d,m))\)となる（命題\ref{ine-period-obstruction}）．
+従って二次族は，最小正周期が4の対象を認識できない．
+また通常gradedの非捩れ楕円Sklyanin代数は二次正規元を持たない
+（命題\ref{ne-elliptic-normal-obstruction}）．
+これらは証明書の被覆範囲の制約であり，一般の有限認識の不可能性を意味しない．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -160,6 +187,15 @@ $K\subset D$とある$N$での$U_N\subset D$を同値にする有限被覆証明
 二次正規元の低次数の単射性から環変換スペクトル系列を用いて
 全次数の正則性を得る有限ambient認識がある。
 このような構造定理はfiltrationと異なる証明書を与える。
+本稿はこのambient判定を任意次元と有限周期のindexed版へ拡張し，
+商の最初の三段のTorから一般次数の正規元の正則性を評価する．
+正規拡大には既存の豊富な理論があり，
+Le Bruyn--Smith--Van den Bergh\cite[Remark~2.2]{LBSVdB96}は二次の場合を，
+Cassidy--Shelton\cite[Theorem~1.5]{CS06}は次数1中心拡大の有限判定を扱う．
+一般の基底環を持つPBW変形の結果\cite{ASS22}との関係も区別し，
+本稿の正確な仮定・上界・indexedでの周期制約を本文に証明する．
+Noether仮定を置かないFrobenius双対によるAS正則性の判定は
+\cite[Corollary~D]{LPWZ08}にもあり，この対応自体を新規成果としない．
 幾何的構成については，大川--植田\cite[Definition~4, Theorem~5]{OU20}の
 spherical helixの全域acyclicityからの認識が基本例である。
 有限foundationのstrong性だけでは同定理の全域消滅仮定を満たさず，
@@ -184,6 +220,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/filtration-certificates}
 \input{sections/elliptic-obstruction}
 \input{sections/symbolic-filtrations}
+\input{sections/normal-extensions}
+\input{sections/indexed-normal-extensions}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -237,6 +275,13 @@ $d=4$ではこれに加えて巡回縮約階数と結合性を確認するが，
 非捩れ点の存在と無限位数は本文の数学的証明に基づき，
 有限回の数値的な軌道計算で認定してはいない。
 
+\texttt{code/verify\_normal\_extensions.py}は，
+例\ref{ne-exterior-obstruction}の外積代数における左右乗法を
+外積基底から有理数上で構成し，全始域次数\(0,\ldots,6\)の階数と
+商のHilbert関数を厳密に検算する．次数1,2で単射でも次数3に14次元の
+核が生じることを確認する．同例の\(\Tor_3^B(\kk,\kk)_5\)の計算は本文の
+環変換スペクトル系列による証明であり，このコードでTorを独立計算したものではない．
+
 \section{今後の数学的問題}
 \label{sec:questions}
 
@@ -245,6 +290,12 @@ $d=4$ではこれに加えて巡回縮約階数と結合性を確認するが，
 第二は、全対象を覆う可算な代数的証明書の族を構成できるかである。
 filtrationだけの族は二次完全交叉の反例を覆わないので，
 正則列や他の構造による証明書を併用する必要がある。
+二次正規拡大の認識はその一つを与えるが，indexed版では2周期を強制するので，
+最小周期がそれより大きい対象には別の方法が必要である．
+次数\(m\)を大きくする場合，補題\ref{ne-regularity}は正則性の有限認識を与えるが，
+商の認証とKoszul性の持上げは二次の場合の証明だけからは従わない．
+\(m=d\)の反標準切断や可逆双加群を用いる構成と，
+全域acyclicityの有限証明書が次の検討対象となる．
 第三は、双対側の有限長Koszul候補複体のホモロジーを、
 有効に有限生成する構造を与えられるかである。
 これらのどれも、一般候補の有限次元性だけからは従わない。

@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-10 / v0.2
+2026-12-10 / v0.3
 
 本文の証明を繰り返さず、未完の道筋と今後使える障害をまとめる。最初に[PLAN.md](PLAN.md)を読む。
 
@@ -95,7 +95,13 @@ as4の通常gradedな有限atlasをcanonical四窓へ移すと、全許容幾何
 
 **正則正規二次切断。** [nc-quadric-surface, commit 46af62a](https://github.com/uedakazushi/nc-quadric-surface/tree/46af62afb6b490e51b0b9988572e609521c6de79) の `thm:finite-ambient-test` は、既知の左右Noetherな二次Koszul代数B=T(V)/(K)、H_B(t)=(1+t)/(1−t)^3から、関係超平面J⊂KによるA=T(V)/(J)を認識する。g∈K/Jの正規性は次数3、左右注入性はA_i→A_{i+2}のi=1,2、双対の次元列とFrobenius対合は次数0から5で検査する。change-of-ringsスペクトル系列が、高次数で初めて現れるann(g)を排除し、全次数の正則性とKoszul性を保証する。
 
-これはfiltrationとは異なる有限証明書である。一般dへの拡張では、最初のann(g)の内部次数に関するTorの議論自体はd・Hilbert級数・Noether性を使わないことを点検した。またH_B(t)=(1−t²)/(1−t)^dなら、b_n=dim(B!)_nはb_n−b_{n−2}=binom(d,n)を満たし、A!の次数0,…,d+1の二項係数列と最後の零から二行スペクトル系列のd_2の全射性が従う。この一般化の次数計算は点検したが、一般のAS大域次元まで含む本文の定理としては未整備であり、新規性も未調査である。最初の定式化ではNoether仮定を保持し、BのKoszul性を既知入力として認証できること、有限族上の係数条件、通常gradedからindexedのnormal familyへの移行を確認する。任意のAS候補に正則正規二次切断が存在することは仮定しない。
+これはfiltrationとは異なる有限証明書である。任意dへの拡張は主原稿 `ne-finite-recognition`、有限周期のindexed版は `ine-recognition` に証明した。最初のann(g)をTorで検出する議論はd・Hilbert級数・Noether性を使わない。H_B(t)=(1−t²)/(1−t)^dなら、b_n=dim(B!)_nはb_n−b_{n−2}=binom(d,n)を満たし、A!の次数d+1までの検査から二行スペクトル系列のd_2の全射性が従う。有限Koszul双加群分解で通常の全加群に対する大域次元を評価し、Noether仮定も不要とした。BのKoszul性・Hilbert級数の認証と、この表示による全被覆は別問題である。
+
+**次数を上げる際の入力。** `ne-regularity` と `ine-general-regularity` は一般次数mの正規元・有限周期族について、t₂,t₃の上界からN=max{0,2−m,t₂,t₃−m}までの左右注入性で全正則性を認識する。これらのTor次数を任意有限表示から計算できるとは主張していない。m=1の中心拡大はCassidy–Sheltonの先行理論と重なり、Tor₃≠0の場合は数値上界も一致する。m>2では商が一般にKoszulではなく、正則性の認識とAのKoszul性の持上げを分ける必要がある。
+
+**二次族と周期。** 正則正規族g_i∈A_{i,i+m}からa g_j=g_i σ(a)で同型A≅A(m)を得る。binomial型のd周期と合わせてgcd(d,m)周期となる。二次族ではdが奇数なら周期1、偶数なら周期2に限られ、最小周期4の対象を覆えない。g自身が定めるm周期表示ではσ(g_i)=g_{i+m}だが、固定したQ_dの標準d周期表示との両立は別である。詳細は `ine-period-obstruction`、`ine-finite-normalizing-shift`。
+
+**具体的な非被覆と仮定の必要性。** 非捩れ楕円のB(E,L,σ)に正次数正規元fがあれば、fB₁=B₁fの固定因子からdiv(f)=σ*div(f)となり矛盾する。Sklyaninの三次中心商を用いると、通常graded三次元AS例に非零二次正規元がないことが従う。この主張をindexed同型後の任意の族の不存在へ拡張しない。またΛ(C⁶)のg=e₁e₂+e₃e₄+e₅e₆は次数1,2で単射、次数3で核14であり、商のKoszul仮定を削除できない。本文 `ne-exterior-obstruction` は商のTor₃の内部次数5が14次元であることまで示す。コードは乗法の階数を検算し、このTorを独立に計算してはいない。
 
 **幾何条件から明示式へ。** 同repoの `thm:qa-square-explicit-h2-open` と `cor:qa-square-h2-twenty-polynomials` は、square foundationの二つの合成f,gから四つの4×4交差縮約Mを作り、各ker MがSegre二次曲面を避けることによって全H2実現開を認識する。各Mについてdet Mとadj(M)の四列をSegre方程式へ代入した値のいずれかが非零という条件であり、合計20式以内となる。幾何的分類・全被覆から有限式へ進む成功例であって、有限foundation一般のAS性を自動認識する定理ではない。cubic/noncubicの体上分類と相対認識が必要な依存である。
 

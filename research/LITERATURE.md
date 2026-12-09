@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.2。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.3。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -63,6 +63,64 @@ Definition 2.12、Definition–Lemma 2.13、式(2.14)–(2.15)を確認した。
 - Dmitri Piontkovski, *Linear equations over noncommutative graded rings*, [arXiv:math/0404419v2](https://arxiv.org/abs/math/0404419v2), Theorem 1.3 / Corollary 3.17および直後の注意。strongly Noetherian性から生成次数関数の存在を与えるが、一般の評価取得は別問題である。本文の有限ホモロジー生成補題と混同しない。
 - Natalia Iyudu and Stanislav Shkarin, *Three dimensional Sklyanin algebras and Gröbner bases*, J. Algebra 470 (2017), 379–419, [DOI:10.1016/j.jalgebra.2016.08.023](https://doi.org/10.1016/j.jalgebra.2016.08.023)、[著者機関公開原稿](https://pureadmin.qub.ac.uk/ws/portalfiles/portal/117643825/skly3.pdf)。Theorems 1.1–1.2のKoszul性と通常graded PBW性の判定を比較した。indexed基底変更下のPBW性とは区別する。
 
+## 正規拡大の有限認識と既存のPBW判定
+
+以下で拡大代数をD、商をBと書く。各原典のA、Dの文字と区別する。
+
+### Le Bruyn–Smith–Van den Bergh (1996)
+
+Lieven Le Bruyn, S. Paul Smith, Michel Van den Bergh, *Central extensions of three dimensional Artin–Schelter regular algebras*, Math. Z. 222 (1996), 171–212。[著者公開本文](https://sites.math.washington.edu/~smith/Research/Central-extns.pdf)。
+
+- Theorem 2.1, pp.174–175：有限生成二次Dの次数1の正規元zが左右1-regular、B=D/(z)がKoszul、双対Hilbert式とB⊗_D K(D)のホモロジー次数3以上での完全性を満たせば、DはKoszul、zは正則となる。
+- **Remark 2.2, p.175は次数2版をすでに述べる。** 同じKoszul・完全性条件とH_{D!}(t)=(1−t²)H_{B!}(t)から同じ結論を得る。この完全性仮定は全次数に及ぶため、そのまま有限認識定理ではない。
+- Theorem 2.6, pp.179–180：次数1正規元については、正規化写像がDの自己同型へ延長するという仮定の下で、B!→D!の次数3での注入性を含む有限条件と、DのKoszul性・zの正則性を同値にする。次数2版へこの有限条件を無条件に転用しない。
+
+本稿の二次正規拡大の論点は、上記の全次数完全性を前提にせず、annihilatorの最小次数とchange-of-rings spectral sequenceにより低次数注入性から全正則性を得ること、その後の双対Hilbert・Frobenius検査を有限化することである。次数2のKoszul拡大という主題自体を新規としない。
+
+### Cassidy–Shelton (2006年原稿)
+
+Thomas Cassidy and Brad Shelton, *PBW-deformation theory and regular central extensions*, [arXiv:math/0603375v2](https://arxiv.org/abs/math/0603375v2)、[本文](https://arxiv.org/pdf/math/0603375v2)。
+
+Definition 1.4とTheorem 1.5を確認した。標準次数付き代数Bの有限表示を非斉次変形して斉次化する**次数1中心拡大**Dについて、c(B)=sup{n:Ext_B^{3,n}(k,k)≠0}−1が有限なら、zの全正則性はD_{≤c(B)}上の注入性と同値となる。global dimension<3ではc(B)=0と定義する。Koszul商ならc(B)は0または2である。Theorem 3.6は分解の最初の三段から作る行列条件との同値を与える。
+
+今回の一般次数mの正規元に対する上界N=max{0,2−m,t₂(B),t₃(B)−m}との比較では、m=1、D二次、Tor₃^B(k,k)≠0の場合はBも二次なのでN=t₃(B)−1となり、上記の数値と一致する。Tor₃=0の特別な場合は本稿の安全な上界の方が大きく、同定理をすべての場合に厳密に強化したとは主張しない。次数m>1・非中心の正規拡大について、同じ形の先行定理があるかは継続調査する。
+
+### Ardizzoni–Saracco–Ştefan (2022)
+
+Alessandro Ardizzoni, Paolo Saracco, Dragoş Ştefan, *PBW-deformations of graded rings*, Israel J. Math. 249(2) (2022), 769–856, [DOI:10.1007/s11856-022-2325-3](https://doi.org/10.1007/s11856-022-2325-3)。書誌は[著者ページ](https://paolo.saracco.web.ulb.be/research.html)、本文と以下の番号は[arXiv:1710.04444v1](https://arxiv.org/pdf/1710.04444v1)で確認した。
+
+Theorem 3.14は、一般の基底環S上で次数1中心元zによる拡大を扱い、低次数正則性に加えて補助複体のH₁消滅を要求する。Theorem 4.15は、関係双加群・次数1成分の左S-projectivityとfiltered deformationに由来する拡大という条件の下でH₁消滅を保証し、三次syzygyの次数から正則性の有限判定を得る。§5.22–5.23はseparable基底の場合を扱う。したがって半単純次数零への拡張そのものを未着手の新規問題とは扱わない。本稿で必要な次数mの非中心元・可逆双加群・indexed正規族との対応は別に証明する。
+
+### Shelton–Tingey (2001) とKoszul性を持ち上げる際の制限
+
+Brad Shelton and Craig Tingey, *On Koszul Algebras and a New Construction of Artin–Schelter Regular Algebras*, J. Algebra 241(2) (2001), 789–798, [DOI:10.1006/jabr.2001.8781](https://doi.org/10.1006/jabr.2001.8781)。出版社の書誌・要旨と、検索で得た原稿の[本文転記](https://www.docsity.com/en/docs/on-koszul-algebras-and-new-construction-artin-schelter-regular-algebras-math-106/6121170/)を確認した。原稿の[PDFコピー](https://citeseerx.ist.psu.edu/document?doi=6572aab4e46631dc138f48d3f8878e15273da42d&repid=rep1&type=pdf)は検索索引にあるが直接取得が失敗した。Theorem 1.2と直後の議論は転記本文で確認したものであり、出版社PDFを直接読解済みとはしない。
+
+Theorem 1.2は、二次DがKoszul、q∈D₂が正則かつ正規ならD/(q)もKoszul、と述べる。直後には非可換の場合の逆は著者らに不明と明記され、可換の場合の同値はBackelin–Fröbergに帰される。したがって逆を既知の無条件定理として用いない。本稿は追加の双対Hilbert式を明示してKoszul性を持ち上げる。逆の一般問題が現在も未解決かどうかは今回未確認である。
+
+Polishchuk–Positselski, *Quadratic Algebras*, University Lecture Series 37, AMS (2005), [DOI:10.1090/ulect/037](https://doi.org/10.1090/ulect/037), Chapter 2, Corollary 6.3も正規な二次非零因子による**商**のKoszul性を扱う。Chapter 2, Corollary 5.4と直後のExample 1の同値は次数1の場合である。本文は[書籍コピー](https://djvu.online/file/T1DOlccPNeqX0)で確認した。これらは次数2の逆や低次数だけからの正則性を保証する文として引用しない。Backelin–Fröberg原典の該当箇所は今回未取得。
+
+Cassidy–Shelton, *Generalizing the notion of Koszul algebra*, [arXiv:0704.3752v1](https://arxiv.org/pdf/0704.3752v1), Theorem 8.1のK₂性の持上げも、§8冒頭で正規元の**次数1**を仮定している。Theorem 7.4は商のK₂代数性だけでなく、拡大代数上のK₂加群性を要求する。Theorem 9.1は次数>1について拡大から商への降下に追加条件を置くものである。abstractの「regular extensionsに閉じる」という文だけを根拠に二次正規商からの無条件のKoszul性の持上げを引用しない。
+
+### Chirvasitu–Kanda–Smith (2020年改訂)
+
+Alex Chirvasitu, Ryo Kanda, S. Paul Smith, *New Artin–Schelter regular and Calabi–Yau algebras via normal extensions*, [arXiv:1706.05754v3](https://arxiv.org/pdf/1706.05754v3)。
+
+Proposition 2.1は任意正次数mの正規元Ωについて、正則性とH_D(t)=H_{D/(Ω)}(t)/(1−t^m)を同値にし、商がAS regularならDのAS regular性を持ち上げる。Lemma 2.2はtwistを含むchange-of-rings Ext同型、Proposition 2.3は有限GK dimensionと左右Noether性を商から持ち上げる。必要な本文を確認した。本稿で扱う二次超曲面商は一般にはAS regularでないので、Proposition 2.1のAS部分をそのまま使うことはできない。またHilbert級数の全次数一致は、有限次数だけの確認とは区別する。
+
+## Lu–Palmieri–Wu–Zhang (2008)：Noether仮定なしのFrobenius判定
+
+Di Ming Lu, John H. Palmieri, Quan Shui Wu, James J. Zhang, *Koszul equivalences in A∞-algebras*, New York J. Math. 14 (2008), 325–378。[正式公開本文](https://nyjm.albany.edu/j/2008/14-16v.pdf)、[書誌](https://nyjm.albany.edu/j/2008/14-16.html)。
+
+Corollary D、Definition 9.1、§9.3の証明を確認した。connected graded代数Rについて、Ext_R^*(k,k)のFrobenius性とAS regular性を同値にする。Noether仮定はなく、定義は左右の有限injective dimensionと通常のglobal dimensionを含む。ただし有限GK dimensionはこの文献の定義に含まれないので、本稿の二項係数型ではKoszul Hilbert式から別にGKdim=dを得る。
+
+Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras related to elliptic curves*, CMS Conf. Proc. 19 (1996), 315–348, Theorem 4.3 / Proposition 5.10を同論文が挙げる。Smithの[著者PDF](https://sites.math.washington.edu/~smith/Research/mexico.pdf)は取得できたが文字抽出が壊れており、当該箇所の直接読解は今回未完。Noether不要の引用は確認済みのLu–Palmieri–Wu–Zhangに置く。indexed版の積規約・Gorenstein shiftは本稿とBondal–Polishchukで別に扱う。
+
+## 二次正規元による証明書の被覆範囲
+
+三次元楕円Sklyanin Sについて、WWYのDefinition 2.16、Notation 2.17、Lemma 2.19を追加確認した。B(E,L,σ)=S/(g)、deg(g)=3、L=O_E(1)という記述は有限位数の仮定を置く前の箇所である。
+
+ここから非捩れ並進σの場合にSの非零次数1・2正規元が存在しないことを次のように導ける。B内の正次数斉次正規元fがあればfB₁=B₁fとなる。B₁の線型系はbasepoint-freeなので、この二つの線型系の固定因子はそれぞれdiv(f)とσによるその平行移動である。従って正次数有効因子がσ不変となるが、非捩れ並進には有限軌道がなく矛盾する。Sの次数1・2成分はBへ単射なので同じ不存在が従う。これは引用した幾何からの本稿での推論であり、中心がk[g]であることだけから正規元不存在を導くものではない。同じ観察の先行文献上の初出は未確定である。
+
 ## as4：通常graded四次元の有限認識
 
 固定出典は [as4, commit 9197144423f730ba874fda5804a41c6e8bc36a54](https://github.com/uedakazushi/as4/tree/9197144423f730ba874fda5804a41c6e8bc36a54)。現行方針は研究509版・分類本体477・モジュライ31。2026-12-10のrepo APIでpublicを確認した。公開研究草稿であり、全依存の独立監査、人間による数学確認、外部査読の完了を意味しない。
@@ -104,3 +162,5 @@ properでSerre関手を持つidempotent-complete pretriangulated dg圏とspheric
 ## 新規性の未確認点
 
 固定次元のbar複体からの開条件、Noether空間の可構成性と有限停止、非可算体上の可算可構成被覆の有限化は一般原理である。as4の可構成性からの有限認識、nc-p3の構成可能被覆の有限証明書は既存自研究にあるため、本稿はその抽出・任意次元への整理と追加範囲を明記し、共通部分の独立新規性を主張しない。可算の証明書被覆の有効探索と有限記号式によるfiltration認証が外部文献で同じ形に定式化されているかは未確認。楕円Sklyanin双対の無限filtrationと有限filtrationの不存在については本文に証明を与えたが、Piontkovski03 Question 7.3への既出解決の有無を含めた新規性の調査は継続する。検索で既出例を発見できなかったことを、現在の未解決性や本研究の優先権の根拠にはしない。
+
+正規拡大の有限認識にはLe Bruyn–Smith–Van den Bergh、Cassidy–Shelton、Ardizzoni–Saracco–Ştefanによる先行定理がある。本稿の任意次元二項係数型への適用、一般次数mの非中心正規元の上界、indexed正規族と周期制約は、既存の特殊化・直接の一般化・追加の主張を区別して位置付ける。同じ形の既出定理がないことは確定していない。

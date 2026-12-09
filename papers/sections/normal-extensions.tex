@@ -1,0 +1,495 @@
+% !TeX root = ../as-decidability.tex
+\section{正規拡大による有限認識}
+\label{ne-section}
+
+本節では，通常のconnected graded代数について，既知の商のKoszul性を
+入力とする有限認識を証明する．非可換二次曲面の研究
+\cite[\texttt{finite\_ambient\_test.tex}, Theorem
+\texttt{thm:finite-ambient-test}]{QuadricProject}の二次正規拡大の判定を
+任意の大域次元へ拡張し，Noether仮定を用いない形に整理する．
+正規元の最初の消滅元を環変換スペクトル系列で検出する部分と，
+双加群Koszul分解による大域次元の評価を明記する．
+本節の主張には以下に証明を与えるが，これらの定式化の独立した新規性は
+未確認である．
+
+先行研究として，\cite[Remark~2.2]{LBSVdB96}は二次正規拡大について
+双対Hilbert等式と補助Koszul複体の全次数完全性から正則性とKoszul性を導く．
+次数1の中心拡大の有限認識は\cite[Definition~1.4, Theorem~1.5]{CS06}にあり，
+一般基底環上のPBW変形は\cite[Theorems~3.14, 4.15]{ASS22}で扱われる．
+以下では，正規元の次数を任意とする正則性の上界を明示し，二次の場合には
+全次数完全性を低次数注入性で置き換えて有限認識に用いる．
+
+全節を通じて，\(A=T(V)/(R)\)は\(\kk\)上のconnected graded二次代数，
+\(\dim_\kk V<\infty\)，\(R\subset V^{\otimes2}\)とする．
+次数付き加群のshiftは\(M(-m)_n=M_{n-m}\)とし，
+Torにはホモロジー次数と内部次数の双方を付ける．
+正規元とは\(gA=Ag\)を満たす元，正則元とは左右の乗法がともに
+単射である元をいう．Noether性を正規性や正則性の定義に含めない．
+
+\subsection{最初の消滅元の有限次数による検出}
+
+\begin{lemma}[正規元の有限正則性判定]
+\label{ne-regularity}
+\(g\in A_m\setminus\{0\}\)，\(m\geq1\)を正規元とし，
+\(B=A/(g)\)とおく．
+\[
+ t_i(B)=\sup\{j\mid\Tor_i^B(\kk,\kk)_j\ne0\}
+\]
+と書き，零空間の場合のsupは\(-\infty\)とする．
+\(t_2(B),t_3(B)<\infty\)を仮定し，
+\begin{equation}
+\label{ne-cutoff}
+ N=\max\{0,\ 2-m,\ t_2(B),\ t_3(B)-m\}
+\end{equation}
+とおく．すべての\(1\leq i\leq N\)について左右乗法
+\[
+ g\cdot, \cdot g:A_i\longrightarrow A_{i+m}
+\]
+が単射なら，\(g\)は全次数で正則である．
+\end{lemma}
+
+\begin{proof}
+まず\(x\mapsto gx\)の単射性を示す．非零な核があると仮定し，
+その最小内部次数を\(r\)とする．\(g\ne0\)なので次数0の核は零であり，
+仮定から\(r>N\)である．正規性により\((g)=gA\)であるから，
+右\(A\)加群\(B\)の最小自由分解は
+\[
+ \cdots\longrightarrow F_2\longrightarrow A(-m)
+ \xrightarrow{\ g\cdot\ } A\longrightarrow B\longrightarrow0
+\]
+で始まる．従って
+\[
+ \Tor_0^A(B,\kk)=\kk,\qquad
+ \Tor_1^A(B,\kk)=\kk(-m)
+\]
+であり，\(\Tor_2^A(B,\kk)\)の最初の非零内部次数は\(r+m\)である．
+ここで最初の消滅元は正次数の消滅元から生成され得ないので，
+最小自由分解の第二段に非零な生成元を与える．
+
+\(B\)を\((B,A)\)双加群とみなし，内部次数を保つ環変換スペクトル系列
+\begin{equation}
+\label{ne-change-of-rings}
+ E^2_{p,q}=\Tor_p^B\bigl(\kk,\Tor_q^A(B,\kk)\bigr)
+ \quad\Longrightarrow\quad\Tor_{p+q}^A(\kk,\kk)
+\end{equation}
+を用いる．これはbar分解から得られる第一象限のスペクトル系列であり，
+Noether仮定を必要としない．\(\Tor_1^A(B,\kk)\)は内部次数\(m\)だけに
+あるので，正次数の\(B\)の作用は零である．また
+\(\Tor_2^A(B,\kk)\)の最低次数部分は\(B_+\)を掛けた部分に入らない．
+従って\(E^2_{0,2}\)の内部次数\(r+m\)部分は非零である．
+
+ホモロジー型微分を
+\(d_s:E^s_{p,q}\to E^s_{p-s,q+s-1}\)と取ると，
+\((0,2)\)へ入る可能性がある微分の始域は\((2,1)\)と\((3,0)\)のみである．
+\(E^2_{2,1}\)の内部次数は高々\(t_2(B)+m\)，
+\(E^2_{3,0}\)の内部次数は高々\(t_3(B)\)である．
+式\eqref{ne-cutoff}と\(r>N\)から
+\[
+ r+m>t_2(B)+m,\qquad r+m>t_3(B)
+\]
+であり，これらの微分は問題の成分を消せない．
+\((0,2)\)から出る微分もないので，この成分は
+\(\Tor_2^A(\kk,\kk)_{r+m}\)まで生き残る．
+一方，\(A\)は二次代数なので\(\Tor_2^A(\kk,\kk)\)は内部次数2だけにあり，
+\(r+m>2\)であるから矛盾する．
+
+反対代数に同じ議論を適用すると\(x\mapsto xg\)も単射である．
+bar複体の因子の順序を逆転することにより
+\(\Tor_i^{B^{\mathrm{op}}}(\kk,\kk)\)と
+\(\Tor_i^B(\kk,\kk)\)の内部次数ごとの次元は一致するので，
+反対代数にも同じ\(N\)を用いることができる．
+\end{proof}
+
+\begin{corollary}[二次Koszul商の場合]
+\label{ne-quadratic-regularity}
+\(g\in A_2\setminus\{0\}\)について，\(B=A/(g)\)がKoszulであり，
+\[
+ gV=Vg\subset A_3
+\]
+が成り立つとする．左右乗法
+\(A_i\xrightarrow{\ g\cdot,\ \cdot g\ } A_{i+2}\)が\(i=1,2\)で
+単射なら，\(g\)は正規正則元である．
+\end{corollary}
+
+\begin{proof}
+\(A\)は\(V\)で生成されるので，\(gV=Vg\)から次数に関する帰納法で
+\(gA_n=A_ng\)を得る．従って\(g\)は正規である．
+Koszul性から\(t_2(B)\leq2\)，\(t_3(B)\leq3\)であり，
+補題\ref{ne-regularity}の\(N\)は高々2となる．
+\end{proof}
+
+\begin{remark}
+\label{ne-regularity-limits}
+補題\ref{ne-regularity}では，\(t_2(B),t_3(B)\)の有効な上界は入力であり，
+任意の有限表示からこれらを一様に計算できるとは主張しない．
+また\(2-m\)の項は，極限の\(\Tor_2^A(\kk,\kk)\)の内部次数2を
+除くために必要である．たとえば\(A=\kk[x]/(x^2)\)，\(g=x\)なら
+\(B=\kk\)なので\(t_2(B)=t_3(B)=-\infty\)であるが，
+\(g\)は次数1の消滅元を持つ．この場合に次数0だけの検査を用いることはできない．
+\end{remark}
+
+\subsection{二行スペクトル系列とHilbert級数}
+
+\begin{proposition}[数値条件によるKoszul持上げ]
+\label{ne-two-row}
+\(g\in A_2\)が非零な正規正則元であり，\(B=A/(g)\)がKoszulであるとする．
+\(e_n=\dim_\kk A^!_n\)，\(b_n=\dim_\kk B^!_n\)とおき，
+\(n<0\)では\(b_n=0\)とする．このとき次は同値である．
+\begin{enumerate}
+ \item \(A\)はKoszulである．
+ \item すべての\(n\geq0\)について\(e_n=b_n-b_{n-2}\)である．
+ \item \(H_{A^!}(t)=(1-t^2)H_{B^!}(t)\)である．
+\end{enumerate}
+さらに，\(n\geq2\)に対して
+\begin{equation}
+\label{ne-off-diagonal}
+ \dim_\kk\Tor_{n-1}^A(\kk,\kk)_n
+ =b_{n-2}-b_n+e_n
+\end{equation}
+であり，\(\Tor_h^A(\kk,\kk)\)は内部次数\(h,h+1\)以外で零である．
+\end{proposition}
+
+\begin{proof}
+正則性により\(B\)の右\(A\)加群としての自由分解は
+\[
+ 0\longrightarrow A(-2)\xrightarrow{\ g\cdot\ }A\longrightarrow B\longrightarrow0
+\]
+である．従って式\eqref{ne-change-of-rings}は\(q=0,1\)の二行だけを持つ．
+\(B\)のKoszul性から，\(E^2_{p,0}\)は内部次数\(p\)にあり次元\(b_p\)，
+\(E^2_{p,1}\)は内部次数\(p+2\)にあり次元\(b_p\)である．
+零でない可能性がある微分は
+\begin{equation}
+\label{ne-delta}
+ \delta_n=d_2:E^2_{n,0}\longrightarrow E^2_{n-2,1}
+ \qquad(n\geq2)
+\end{equation}
+だけで，両辺の内部次数は\(n\)である．
+
+任意の二次代数について，Koszul性を仮定しなくても
+\[
+ \Tor_n^A(\kk,\kk)_n\cong(A^!_n)^*
+\]
+が成り立つ．実際，reduced bar複体のホモロジー次数\(n\)，
+内部次数\(n\)の項は\(V^{\otimes n}\)であり，そのサイクルは
+\[
+ W_n=\bigcap_{a+b=n-2}V^{\otimes a}\otimes R\otimes V^{\otimes b}
+       =(A^!_n)^*
+\]
+である．同じ内部次数でホモロジー次数\(n+1\)の項は零なので境界はない．
+従って\(\dim\ker\delta_n=e_n\)，
+\(\rank\delta_n=b_n-e_n\)である．余核の次元は
+\(b_{n-2}-b_n+e_n\)であり，これは極限の
+\(\Tor_{n-1}^A(\kk,\kk)_n\)に対応する．
+これで式\eqref{ne-off-diagonal}を得る．
+各全ホモロジー次数には内部次数の異なる二つの項しかないため，
+filtrationのextensionはこの内部次数の判定に影響しない．
+すべての\(\delta_n\)が全射であることと全Torが対角上にあることは同値であり，
+主張が従う．\(n=0,1\)の数値等式は自動的に成り立つ．
+\end{proof}
+
+\begin{remark}[一般の数値的Koszul性との相違]
+\label{ne-hilbert-caveat}
+一般の二次代数では\(H_A(t)H_{A^!}(-t)=1\)からKoszul性は従わない．
+命題\ref{ne-two-row}は，既知のKoszul商と正規正則な次数2の元によって
+環変換スペクトル系列が二行になることを用いている．
+既知の順方向，すなわちKoszul代数の正規正則な次数2の元による商がKoszulであることは
+\cite{ST01}で証明されている．本節では逆方向に追加のHilbert級数条件を
+課しており，この条件を除いた一般の持上げは主張しない．
+\end{remark}
+
+\begin{corollary}[有理Hilbert入力の有限照合]
+\label{ne-rational-certificate}
+命題\ref{ne-two-row}の仮定の下で，
+\(H_{B^!}(t)=P(t)/Q(t)\)，\(P,Q\in\kk[t]\)，\(Q(0)=1\)が
+正しいものとして与えられているとする．ある\(d\)について
+\(A^!_{d+1}=0\)を確認すれば，\(A\)のKoszul性は有限個の条件
+\begin{equation}
+\label{ne-rational-equality}
+ Q(t)\sum_{n=0}^d\bigl(\dim_\kk A^!_n\bigr)t^n
+       -(1-t^2)P(t)=0
+\end{equation}
+と同値である．
+\end{corollary}
+
+\begin{proof}
+\(A^!\)は次数1で生成されるので，\(A^!_{d+1}=0\)から
+\(A^!_n=0\)が全\(n>d\)で従う．よって
+\(H_{A^!}(t)=\sum_{n=0}^d(\dim A^!_n)t^n\)であり，
+式\eqref{ne-rational-equality}は命題\ref{ne-two-row}のHilbert級数等式と同値である．
+\end{proof}
+
+\subsection{Noether仮定を用いない大域次元の評価}
+
+\begin{lemma}[有限Koszul双加群分解]
+\label{ne-bimodule}
+connected graded二次Koszul代数\(A\)について，
+\(A^!_n=0\)が全\(n>d\)で成り立つとする．
+このとき左右の大域次元は，次数付きを仮定しない任意の加群について高々\(d\)である．
+\(A^!_d\ne0\)なら双方とも\(d\)に等しい．
+\end{lemma}
+
+\begin{proof}
+\(W_n=(A^!_n)^*\subset V^{\otimes n}\)，\(W_0=\kk\)，\(W_1=V\)とおく．
+標準Koszul双加群複体の項を
+\[
+ K_n=A\otimes_\kk W_n\otimes_\kk A
+\]
+とする．包含\(W_n\subset V\otimes W_{n-1}\)，
+\(W_n\subset W_{n-1}\otimes V\)を用い，
+最初の因子を左の\(A\)へ掛ける写像を\(d_L\)，
+最後の因子を右の\(A\)へ掛ける写像を\(d_R\)とする．
+\(d_n=d_L+(-1)^n d_R\)と置けば\(d_{n-1}d_n=0\)である．
+これは\(W_n\)の隣接する二因子が常に\(R\)に入ることから
+\(d_L^2=d_R^2=0\)，また左右の乗法から\(d_Ld_R=d_Rd_L\)となるためである．
+次数0からのaugmentationは乗法\(A\otimes A\to A\)とする．
+
+この双加群複体の完全性を確認する．augmentationを除いた複体を取り，
+全内部次数を\(N\)に固定する．右端の\(A\)因子の次数が\(p\)以上の項で
+減少filtrationを定めると，これは\(0\leq p\leq N+1\)の有限filtrationである．
+\(d_L\)は右端の次数を保ち，\(d_R\)はそれを1増やすので，
+associated gradedの微分は\(d_L\)である．
+\(A\)のKoszul性により左Koszul複体
+\(A\otimes W_\bullet\)は\(\kk\)の自由分解であるから，
+associated gradedのホモロジーは正のホモロジー次数で零である．
+ホモロジー次数0では，内部次数\(N\)の唯一の残りは
+\(\kk\otimes A_N\)である．従って\(H_n(K)_N=0\)が\(n>0\)で成り立ち，
+\(\dim H_0(K)_N=\dim A_N\)である．
+乗法は\(H_0(K)\to A\)という全射を誘導するので，
+各内部次数の次元比較から同型である．よって\(K_\bullet\to A\)は完全である．
+
+各\(K_n\)は\(A\)双加群として自由であり，\(n>d\)では零である．
+この分解を右\(A\)加群の分解とみると，augmentation先の\(A\)も自由である．
+短完全列を下から順に分裂させることにより，augmented複体全体が右\(A\)加群として
+分裂する．従って任意の左\(A\)加群\(M\)に対して
+\[
+ K_\bullet\otimes_A M\longrightarrow M
+\]
+は完全であり，各項
+\(A\otimes_\kk W_n\otimes_\kk M\)は自由左\(A\)加群である．
+ここで\(M\)には次数付けも有限生成性も仮定していない．
+従ってすべての左\(A\)加群の射影次元は高々\(d\)である．
+右加群についても同様である．
+最後に\(A^!_d\ne0\)なら\(\Tor_d^A(\kk,\kk)\ne0\)なので，
+左右の大域次元は\(d\)以上でもある．
+\end{proof}
+
+\begin{remark}[有限個の頂点を持つ場合]
+\label{ne-semisimple-bimodule}
+補題\ref{ne-bimodule}の議論は，次数0の代数を
+\(S=\kk e_1\oplus\cdots\oplus\kk e_p\)とする局所有限な二次Koszul代数にも
+適用できる．テンソル積を\(S\)上で取り，
+\(K_n=A\otimes_S W_n\otimes_S A\)とする．
+\(S\)は半単純なので，associated gradedの完全性は同じ議論で従う．
+各\(K_n\)は\(Ae_i\otimes_\kk e_jA\)の直和となる．
+任意の左\(A\)加群\(M\)とテンソルした項は
+\(A\otimes_S(W_n\otimes_S M)\)であり，\(S\)上の全加群が射影なので
+射影左\(A\)加群である．従って有限頂点へのfoldにおいても，
+Noether性を仮定せず，非次数付きの全加群に対する大域次元の上界を得る．
+一方，正規元の族の添字の移動と二行スペクトル系列の端点の整合は，
+この双加群補題だけからは従わず，別途確認する必要がある．
+\end{remark}
+
+\subsection{二項係数型の有限判定}
+
+\begin{theorem}[二次正規拡大の有限認識]
+\label{ne-finite-recognition}
+\(d\geq1\)，\(g\in A_2\setminus\{0\}\)とし，
+二側イデアルによる商\(B=A/(g)\)がKoszulで
+\begin{equation}
+\label{ne-quotient-hilbert}
+ H_B(t)=\frac{1-t^2}{(1-t)^d}
+\end{equation}
+を満たすとする．このとき次の二条件は同値である．
+\begin{enumerate}
+ \item \(g\)は正規正則元であり，\(A\)は大域次元\(d\)の二項係数型Koszul
+ AS正則代数である．すなわち，自明加群の最小分解の第\(i\)項は
+ \(A(-i)^{\binom di}\)であり，左右のAS--Gorenstein条件と多項式増大を満たす．
+ \item 次の有限条件が成り立つ．
+ \begin{enumerate}
+  \item \(gV=Vg\subset A_3\)である．
+  \item 左右乗法\(A_i\to A_{i+2}\)が\(i=1,2\)で単射である．
+  \item \(E=A^!\)について，\(0\leq i\leq d\)で\(\dim E_i=\binom di\)，
+  かつ\(E_{d+1}=0\)である．
+  \item 各\(0\leq i\leq d\)について，乗法
+  \(E_i\otimes E_{d-i}\to E_d\cong\kk\)は非退化である．
+ \end{enumerate}
+\end{enumerate}
+この定理では\(A\)，\(B\)のいずれにもNoether性を仮定しない．
+\end{theorem}
+
+\begin{proof}
+条件(1)から(2)は，正規正則性とKoszul分解のBetti数，および
+AS--Gorenstein性とKoszul双対のFrobenius性の対応から従う．
+
+逆に(2)を仮定する．系\ref{ne-quadratic-regularity}によって
+\(g\)は正規正則元である．\(E\)は次数1で生成されるので，
+\(E_{d+1}=0\)から全\(i>d\)で\(E_i=0\)となり，
+\[
+ H_E(t)=(1+t)^d
+\]
+である．\(B\)がKoszulなので，そのKoszul分解のEuler標数から
+\[
+ H_{B^!}(t)=\frac{1}{H_B(-t)}
+           =\frac{(1+t)^d}{1-t^2}
+\]
+を得る．従って命題\ref{ne-two-row}により\(A\)はKoszulである．
+その最小Koszul分解の第\(i\)項は\(A(-i)^{\binom di}\)であり，
+補題\ref{ne-bimodule}から，非次数付き加群を含む左右の大域次元は\(d\)である．
+
+乗法の非退化性は\(E\)が最高次\(d\)のFrobenius代数であることを意味する．
+有限大域次元のKoszul代数とFrobenius双対の標準対応
+（命題\ref{prop:frobenius-dual}，
+\cite[Proposition~4.1]{BP94}）から，
+\[
+ \Ext_A^i(\kk,A)=
+ \begin{cases}
+  \kk(d)&i=d,\\
+  0&i\ne d
+ \end{cases}
+\]
+および右側の同じ条件が従う．この対応にNoether仮定は不要であり，
+通常graded版のより一般的な定式化は\cite[Corollary~D]{LPWZ08}にもある．
+必要なら，既に得た大域次元の上界と最高次Extの非消滅から，
+左右の入射次元も\(d\)に等しい．
+最後に正則元の完全列から
+\[
+ (1-t^2)H_A(t)=H_B(t),\qquad H_A(t)=(1-t)^{-d}
+\]
+であり，\(\sum_{n=0}^N\dim A_n=\binom{N+d}{d}\)となる．
+従って多項式増大を持ち，\(\operatorname{GKdim}A=d\)である．
+\end{proof}
+
+\begin{corollary}[可構成な証明書の支持]
+\label{ne-constructible-support}
+可換消去を実行できる有効係数体上の有限型パラメータ空間で，
+二次関係\(R\)，非零な\(g\in A_2\)，および
+商\(B=A/(g)\)が代数的に与えられているとする．
+商がKoszulで式\eqref{ne-quotient-hilbert}を満たすことを既に証明した
+有効可構成な部分族に制限すれば，定理\ref{ne-finite-recognition}を満たす
+部分族も有効可構成である．必要な計算は\(A\)の次数4までと
+\(A^!\)の次数\(d+1\)までの有限線型代数に還元される．
+\end{corollary}
+
+\begin{proof}
+次数\(n\)の関係は
+\(\sum_{a+b=n-2}V^{\otimes a}\otimes R\otimes V^{\otimes b}\)の像なので，
+有限行列の像と商で計算できる．必要な階数で有限個のstratumに分ければ，
+次数3の部分空間\(gV,Vg\)の一致，次数1,2からの単射性，
+双対代数の各次数の次元は，いずれも小行列式の零・非零条件になる．
+\(E_d\)の一次元空間を局所的に自明化すれば，Frobenius条件も
+有限個の乗法行列の行列式の非消滅である．
+従って必要な条件は有効可構成である．
+\end{proof}
+
+具体的には，関係の挿入行列を
+\[
+ \rho_n:\bigoplus_{a+b=n-2}V^{\otimes a}\otimes R\otimes V^{\otimes b}
+ \longrightarrow V^{\otimes n}
+\]
+とし，\(g\)のテンソル代表による乗法を\(G_n\)とすれば，単射性は
+\[
+ \rank[\rho_{n+2},G_n]-\rank\rho_{n+2}
+   =\dim A_n=\dim V^{\otimes n}-\rank\rho_n
+\]
+で検査できる．\(n<2\)では\(\rho_n=0\)と約束する．
+商の認証済み関係空間\(K\subset V^{\otimes2}\)から始める場合は，
+超平面\(R\subset K\)と非零元\(g\in K/R\)を相対Grassmann空間で
+パラメータ付ければよい．補助変数の消去により，証明書を持つ\(A\)の集合も
+有効可構成となる．これは各有限次数をrankで層別する議論であり，
+全次数でのflatnessをあらかじめ仮定するものではない．
+
+この系で商のKoszul性とHilbert級数を認識する段階は省略できない．
+それらは既知の構造定理，または別の有効な証明書によって保証する入力である．
+また，すべての二項係数型AS正則代数がこのような二次正規元を持つことは
+仮定しておらず，本節は一般次元の全対象を覆う判定法を与えたものではない．
+
+\subsection{商のKoszul性と正規元の存在に関する障害}
+
+\begin{example}[低次数注入性だけでは正則性は従わない]
+\label{ne-exterior-obstruction}
+\(A=\bigwedge_\kk(e_1,\ldots,e_6)\)を外積代数とし，
+\[
+ g=e_1e_2+e_3e_4+e_5e_6\in A_2
+\]
+とする．\(g\)は中心元であり，左右乗法の階数は始域次数
+\(0,1,2,3,4\)についてそれぞれ
+\[
+ 1,\ 6,\ 15,\ 6,\ 1
+\]
+である．従って次数1,2の注入性を満たすが，次数3に14次元の核を持つ．
+商\(B=A/(g)\)は二次代数であるが，
+\[
+ H_B(t)=1+6t+14t^2+14t^3,\qquad
+ \Tor_3^B(\kk,\kk)_5\cong\kk^{14}
+\]
+でありKoszulでない．この例は系\ref{ne-quadratic-regularity}の
+商のKoszul性を削除できないことを示す．
+\end{example}
+
+\begin{proof}
+\(W_a=\langle e_{2a-1},e_{2a}\rangle\)，
+\(\omega_a=e_{2a-1}e_{2a}\)と書く．
+\(A_2\)は\(\langle\omega_1,\omega_2,\omega_3\rangle\)と
+三つの\(W_a\otimes W_b\)の直和である．
+後者の各4次元部分には残る\(\omega_c\)の乗法だけが作用し，対応する
+\(A_4\)の4次元部分への同型となる．前者から
+\(\langle\omega_1\omega_2,\omega_1\omega_3,\omega_2\omega_3\rangle\)への
+行列は
+\[
+ \begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}
+\]
+で，行列式は\(-2\)である．従って\(A_2\to A_4\)は同型である．
+\(A_1\to A_3\)の単射性は，各\(W_a\)の像
+\(x\mapsto x\omega_b+x\omega_c\)の成分を比較して分かる．
+外積の完全対合に関する転置から\(A_3\to A_5\)の階数は6であり，
+\(A_4\to A_6\)の階数は1である．これで階数と商のHilbert級数を得る．
+
+\(g\)の最初の消滅元は次数3の14次元空間なので，
+式\eqref{ne-change-of-rings}の\(E^2_{0,2}\)の内部次数5は14次元である．
+\(B\)は二次代数なので\(E^2_{2,1}\)は内部次数4に集中し，この成分への
+\(d_2\)は零である．従って消し得る唯一の微分は
+\[
+ d_3:\Tor_3^B(\kk,\kk)_5\longrightarrow\kk^{14}
+\]
+である．始域からの\(d_2\)も内部次数から零であり，始域への入微分はない．
+外積代数\(A\)はKoszulなので，極限の\(\Tor_2^A\)，\(\Tor_3^A\)の
+内部次数5はともに零である．よってこの\(d_3\)は同型である．
+\end{proof}
+
+\begin{proposition}[非捩れ楕円商の正規元]
+\label{ne-elliptic-normal-obstruction}
+\(E\)を滑らかな楕円曲線，\(\sigma\)を非捩れ点による並進，
+\(L\)を次数3の直線束とする．
+twisted homogeneous coordinate ring \(B(E,L,\sigma)\)は，
+正次数の非零斉次正規元を持たない．
+従って，標準的な楕円三次元Sklyanin代数\(S\)で，
+\[
+ S/(c)\cong B(E,L,\sigma),\qquad \deg c=3
+\]
+を満たすものは，非零の次数1または2の斉次正規元を持たない．
+\end{proposition}
+
+\begin{proof}
+\(L_n=L\otimes\sigma^*L\otimes\cdots\otimes(\sigma^{n-1})^*L\)と置き，
+積を\(s\star t=s\otimes(\sigma^m)^*t\)（\(s\in H^0(E,L_m)\)）と取る．
+非零の正規元\(f\in B_m\)，\(m>0\)が存在すると仮定する．
+その零点因子を\(D\)とすれば\(\deg D=3m>0\)である．
+\(fB_1=B_1f\subset H^0(E,L_{m+1})\)に現れる二つの線型系の
+固定因子は，それぞれ\(D\)と\(\sigma^*D\)である．
+これは\(L\)と\((\sigma^m)^*L\)がbasepoint-freeであることによる．
+従って\(D=\sigma^*D\)となる．しかし非捩れ並進には有限軌道がなく，
+非空な有限集合\(\operatorname{Supp}D\)が不変となることは不可能である．
+
+Sklyanin代数についての商の記述は
+\cite[Definition~2.16, Notation~2.17, Lemma~2.19]{WWY17}にあり，
+ここで用いる箇所には並進の有限位数を仮定していない．
+商写像は次数1,2で単射なので，その次数の非零正規元が\(S\)にあれば
+\(B(E,L,\sigma)\)にも存在し，前段落に矛盾する．
+\end{proof}
+
+このSklyanin代数のAS正則性とHilbert級数は\cite[Proposition~2.21]{WWY17}，
+Koszul性は\cite[Theorem~1.1]{IS17}で確認できる．
+従って最後の命題は，通常graded表示における二次正規元だけでは全対象を覆えないことを
+示す．indexed表示で添字に依存する正規族を持つかという問題とは区別する．
+次節ではその正規族を扱い，存在自体が周期を制限することを示す．
+上の固定因子による証明の先行文献上の初出は未確認である．

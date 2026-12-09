@@ -1,0 +1,437 @@
+% !TeX root = ../as-decidability.tex
+
+\section{有限周期の正規族とindexed認識}
+\label{ine-section}
+
+通常次数付きの二次正規拡大の認識を，有限周期の
+\(\ZZ\)-代数に移す．有限周期に折り畳むと次数0の環は
+\(S=\kk^p\)となり，正規元による\(\Tor_1\)には頂点の置換が現れる．
+この置換を明示すれば，前節の二行スペクトル系列の議論は維持される．
+一方，全頂点に正則正規族を持つこと自体が周期を制限する．
+従って，本節の証明書を全indexed対象の被覆と解釈してはならない．
+
+\subsection{正規族と周期の制約}
+
+\begin{definition}[正規族]
+\label{ine-normal-family}
+\(m\geq1\)とする．正向き連結\(\ZZ\)-代数\(A\)の
+次数\(m\)の\emph{正規族}とは，非零元の族
+\(g_i\in A_{i,i+m}\)であって，すべての\(i\leq j\)について
+\begin{equation}
+\label{ine-normality}
+ g_iA_{i+m,j+m}=A_{ij}g_j
+ \quad\text{in }A_{i,j+m}
+\end{equation}
+を満たすものをいう．この族が\emph{正則}であるとは，
+式\eqref{ine-normality}の左右の乗法写像
+\[
+ A_{i+m,j+m}\xrightarrow{\ g_i\cdot\ }A_{i,j+m},
+ \qquad
+ A_{ij}\xrightarrow{\ \cdot g_j\ }A_{i,j+m}
+\]
+がすべて単射であることをいう．
+\end{definition}
+
+\(A\)が幅1の成分で生成されるなら，正規性は
+\begin{equation}
+\label{ine-normality-degree-one}
+ g_iA_{i+m,i+m+1}=A_{i,i+1}g_{i+1}
+ \qquad(i\in\ZZ)
+\end{equation}
+だけから従う．実際，右辺の生成元を順に左へ移せば
+一方の包含を得て，逆の移動で他方の包含を得る．
+幅0では両辺とも\(\kk g_i\)である．生成される両側イデアルは
+\begin{equation}
+\label{ine-ideal}
+ (g)_{ij}=g_iA_{i+m,j}=A_{i,j-m}g_{j-m}\quad(j\geq i+m)
+\end{equation}
+であり，\(j<i+m\)では0である．
+
+\begin{proposition}[正則正規族が与える周期]
+\label{ine-period-obstruction}
+次数\(m\)の正則正規族を持つ\(A\)には，一意なindexed同型
+\(\sigma:A\xrightarrow{\sim}A(m)\)であって
+\begin{equation}
+\label{ine-normalizing-shift}
+ a g_j=g_i\sigma_{ij}(a)
+ \qquad(a\in A_{ij})
+\end{equation}
+を満たすものがある．さらに
+\(\sigma_{i,i+m}(g_i)=g_{i+m}\)である．
+
+特に，\(A\in\mathcal A_d\)が次数\(m\)の正則正規族を持つなら，
+\[
+ A\cong A\bigl(\gcd(d,m)\bigr).
+\]
+二次の族の場合，\(d\)が奇数なら1周期，\(d\)が偶数なら2周期である．
+ここで「2周期」は最小正周期が2であることまでは主張しない．
+\end{proposition}
+
+\begin{proof}
+正規性から式\eqref{ine-normalizing-shift}を満たす
+\(\sigma_{ij}(a)\)が存在し，左乗法の単射性から一意である．
+従って\(\sigma_{ij}\)は線型である．\(\sigma_{ij}(a)=0\)なら
+\(ag_j=0\)なので右乗法の単射性から\(a=0\)である．
+任意の\(b\in A_{i+m,j+m}\)に対し，正規性から
+\(g_i b=a g_j\)となる\(a\in A_{ij}\)があり，従って
+\(\sigma_{ij}(a)=b\)である．よって各成分で全単射である．
+
+\(a\in A_{ij}\)，\(b\in A_{jk}\)について
+\[
+ (ab)g_k=a\bigl(g_j\sigma_{jk}(b)\bigr)
+ =g_i\sigma_{ij}(a)\sigma_{jk}(b)
+\]
+だから，一意性により
+\(\sigma_{ik}(ab)=\sigma_{ij}(a)\sigma_{jk}(b)\)である．
+また\(e_i g_i=g_i e_{i+m}\)なので\(\sigma_{ii}(e_i)=e_{i+m}\)である．
+従って\(\sigma\)は局所単位を保つ代数同型となる．
+\(a=g_i\)を式\eqref{ine-normalizing-shift}に代入し，左からの
+\(g_i\)乗法を消去すると\(\sigma(g_i)=g_{i+m}\)を得る．
+
+最後に
+\[
+ \operatorname{Per}(A)=\{r\in\ZZ\mid A\cong A(r)\}
+\]
+は\(\ZZ\)の部分群である．実際，同型
+\(\phi:A\to A(r)\)，\(\psi:A\to A(s)\)から，添字を\(s\)だけ移した
+\(\phi(s)\)と\(\psi\)の合成で周期\(r+s\)を得る．
+\(\phi(-r):A(-r)\to A\)の逆で周期\(-r\)を得る．
+命題\ref{prop:frobenius-periodicity}による\(d\)と，今得た\(m\)が
+この部分群に属するので，Bezoutの等式から\(\gcd(d,m)\)も属する．
+この議論は\(\phi\)と\(\psi\)の可換性を仮定しない．
+\end{proof}
+
+\begin{lemma}[二次族の有限条件からの正規化同型]
+\label{ine-finite-normalizing-shift}
+\(A=T(U)/(R)\)を二次\(\ZZ\)-代数とし，
+非零の\(g_i\in A_{i,i+2}\)が
+式\eqref{ine-normality-degree-one}を\(m=2\)について満たすとする．
+すべての\(i\)と\(n=1,2\)について
+\begin{align}
+\label{ine-left-low}
+ \ell_{i,n}:A_{i+2,i+2+n}&\longrightarrow A_{i,i+2+n},
+ &a&\longmapsto g_i a,\\
+\label{ine-right-low}
+ r_{i,n}:A_{i,i+n}&\longrightarrow A_{i,i+n+2},
+ &a&\longmapsto a g_{i+n}
+\end{align}
+が単射なら，すでに\(A\cong A(2)\)である．
+この結論に商のKoszul性や全次数の正則性は必要ない．
+\end{lemma}
+
+\begin{proof}
+幅1の正規性と左右の\(n=1\)の単射性から，
+\(a g_{i+1}=g_i\sigma_i(a)\)で定まる線型同型
+\(\sigma_i:U_i\to U_{i+2}\)がある．
+幅2の任意のテンソル\(r\in U_i\otimes U_{i+1}\)について，積を取ると
+\[
+ g_i\bigl((\sigma_i\otimes\sigma_{i+1})(r)\bigr)
+ =r g_{i+2}
+ \quad\text{in }A_{i,i+4}
+\]
+である．\(r\in R_i\)なら右辺が0なので，\(\ell_{i,2}\)の単射性から
+\((\sigma_i\otimes\sigma_{i+1})(r)\in R_{i+2}\)である．
+逆に\((\sigma_i\otimes\sigma_{i+1})(r)\in R_{i+2}\)なら，
+\(r_{i,2}\)の単射性から\(r\in R_i\)である．
+よって\(\sigma_i\otimes\sigma_{i+1}\)は関係空間をちょうど関係空間へ送り，
+生成元上の同型は二次代数の同型\(A\to A(2)\)に延長する．
+式\eqref{ine-normalizing-shift}は生成元の積について帰納的に成立する．
+\end{proof}
+
+\subsection{有限周期への折り畳みと\texorpdfstring{$\Tor_1$}{Tor1}の添字}
+
+以後，\(A\)の表示と二次族\(g\)がともに\(p\)周期であるとする．
+すなわち，指定された同一視の下で
+\(A_{i+p,j+p}=A_{ij}\)，\(g_{i+p}=g_i\)とし，積もこの同一視と両立する．
+\(Q_d\)の候補に適用するときは，標準の\(d\)周期表示を用い，
+\(p\)を\(d\)の倍数としてよい．これは証明書の形式についての仮定であり，
+任意の正規族がこの表示について有限周期になるとは主張しない．
+
+折り畳んだ次数付き代数を
+\begin{equation}
+\label{ine-folding}
+ R_n=\bigoplus_{\bar i\in\ZZ/p\ZZ}A_{i,i+n},
+ \qquad S=R_0=\bigoplus_{\bar i\in\ZZ/p\ZZ}\kk e_{\bar i}
+\end{equation}
+とする．\(A_{i,i+n}\)は\(e_{\bar i}R_n e_{\overline{i+n}}\)に置く．
+整数次数\(n\)は保持し，\(p\)を法とする剰余に置き換えない．
+これにより有限個の頂点を持つ二次代数が得られる．
+\(g=\sum_{\bar i}g_i\in R_2\)と置くと
+\begin{equation}
+\label{ine-idempotent-shift}
+ e_{\bar i}g=g e_{\overline{i+2}},
+ \qquad gS=Sg
+\end{equation}
+が自動的に成立する．幅1の正規性は\(gR_1=R_1g\)となり，
+次数1での生成性から\(gR=Rg\)となる．
+\(C=R/(g)\)は\(B=A/(g_i)\)の折り畳みである．
+
+\begin{lemma}[最初の\(\Tor\)の置換]
+\label{ine-tor-one}
+\(g_i\neq0\)をすべての\(i\)について仮定する．
+\(\theta:S\to S\)を\(\theta(e_{\bar i})=e_{\overline{i+2}}\)とすると，
+\begin{equation}
+\label{ine-tor-one-formula}
+ \Tor_0^R(C,S)=S,\qquad
+ M:=\Tor_1^R(C,S)\cong {}_\theta S(-2)
+\end{equation}
+である．右辺の左\(S\)作用は\(s\cdot x=\theta(s)x\)であり，
+具体的には
+\[
+ e_{\bar i}M e_{\bar j}\cong
+ \begin{cases}
+  \kk(-2),&\bar j=\overline{i+2},\\
+  0,&\text{それ以外}
+ \end{cases}
+\]
+である．左\(C\)作用は\(C\to S\)を経由する．
+この主張にはまだ\(g\)の全次数の正則性を必要としない．
+\end{lemma}
+
+\begin{proof}
+右\(R\)加群\(C\)の最小表示は
+\[
+ {}_\theta R(-2)\xrightarrow{\ g\cdot\ }R\longrightarrow C\longrightarrow0
+\]
+から始まる．ここでは左\(S\)作用と右\(R\)作用を記している．
+左\(S\)線型性は\(g\theta(e_{\bar i})=e_{\bar i}g\)による．
+各\(g_i\)は非零で互いに異なる始点成分に属するので，
+これらは次数2におけるイデアルの最小生成元を与える．
+従って\(\Tor_1^R(C,S)\)はこの生成元空間に等しく，
+式\eqref{ine-tor-one-formula}を得る．
+内部次数が2だけなので，正次数の\(C\)の作用は0である．
+\end{proof}
+
+折り畳みの前後でKoszul性は同値である．実際，
+\(S\)上の相対bar複体を始点\(\bar i\)と内部次数\(n\)で分けると，
+終点は\(\overline{i+n}\)に限られ，その部分複体は
+元の\(\ZZ\)-代数の始点\(i\)，終点\(i+n\)のbar複体そのものである．
+全始点は周期性で尽くされる．
+
+\subsection{一般次数の有限周期族の正則性}
+
+正則性の有限検査自体は二次族に限られない．次の補題では，
+二次代数\(A\)の折り畳みは保持し，正規族の次数を任意の\(m\geq1\)とする．
+
+\begin{lemma}[一般次数の有限周期版の正則性検査]
+\label{ine-general-regularity}
+\(A\)を\(p\)周期表示を持つ二次\(\ZZ\)-代数とし，
+\(g_i\in A_{i,i+m}\setminus\{0\}\)を同じ表示について\(p\)周期の族とする．
+幅1の正規性\eqref{ine-normality-degree-one}を仮定する．
+式\eqref{ine-folding}で\(A\)を\(R\)に折り畳み，
+\(S=R_0\)，\(g=\sum_{\bar i}g_i\in R_m\)，\(C=R/(g)\)と置く．
+\[
+ t_q(C)=\sup\{j\mid\Tor_q^C(S,S)_j\neq0\}
+\]
+と書き，零空間の場合のsupは\(-\infty\)とする．
+\(t_2(C),t_3(C)<\infty\)を仮定し，
+\begin{equation}
+\label{ine-general-cutoff}
+ N=\max\{0,\ 2-m,\ t_2(C),\ t_3(C)-m\}
+\end{equation}
+と置く．全始点と\(1\leq n\leq N\)について
+\[
+ A_{i+m,i+m+n}\xrightarrow{\ g_i\cdot\ } A_{i,i+m+n},
+ \qquad
+ A_{i,i+n}\xrightarrow{\ \cdot g_{i+n}\ } A_{i,i+n+m}
+\]
+が単射なら，族\(g_i\)は全次数で左右正則である．
+\end{lemma}
+
+\begin{proof}
+幅1の正規性から\(gR=Rg\)である．
+\(\theta_m(e_{\bar i})=e_{\overline{i+m}}\)と置くと
+\(e_{\bar i}g=g e_{\overline{i+m}}\)であり，
+補題\ref{ine-tor-one}と同じ最小表示の議論から
+\[
+ \Tor_0^R(C,S)=S,\qquad
+ \Tor_1^R(C,S)\cong {}_{\theta_m}S(-m)
+\]
+を得る．後者の左\(C\)作用は\(C\to S\)を経由する．
+\({}_{\theta_m}S\)は可逆な\(S\)-双加群であり，
+これとのテンソルは頂点を置換するだけで内部次数を変えない．
+
+左からの\(g\)乗法の核が非零と仮定し，その最小内部次数を\(r\)とする．
+各\(g_i\neq0\)なので次数0の核はなく，仮定から\(r>N\)である．
+最小右\(R\)射影分解より，\(\Tor_2^R(C,S)\)の最小内部次数は
+\(r+m\)であり，その次数成分は非零である．
+変環スペクトル系列
+\begin{equation}
+\label{ine-change-of-rings}
+ E^2_{a,b}=\Tor_a^C\bigl(S,\Tor_b^R(C,S)\bigr)
+ \ \Longrightarrow\ \Tor_{a+b}^R(S,S)
+\end{equation}
+を用いる．\(E^2_{0,2}=S\otimes_C\Tor_2^R(C,S)\)には，
+この最小次数\(r+m\)の非零成分が残る．正次数の\(C\)の作用では，
+それより低い次数の成分からこの成分を生成できないためである．
+
+\(E^2_{0,2}\)から出る微分はなく，入る可能性がある微分の始点は
+\((2,1)\)と\((3,0)\)だけである．
+最初の\(\Tor\)の表示により，これらの内部次数はそれぞれ
+\(t_2(C)+m\)以下と\(t_3(C)\)以下である．
+式\eqref{ine-general-cutoff}と\(r>N\)から
+\[
+ r+m>t_2(C)+m,\qquad r+m>t_3(C),\qquad r+m>2
+\]
+であり，内部次数\(r+m\)の成分は極限まで残る．
+しかし\(R\)は二次代数なので\(\Tor_2^R(S,S)\)は内部次数2に集中する．
+これは矛盾である．よって左からの\(g\)乗法は全次数で単射である．
+
+相対bar複体の因子を逆順にすることで，\(C\)と\(C^{\mathrm{op}}\)の
+\(\Tor_q(S,S)\)は内部次数ごとに同じ次元を持つ．
+従って反対代数にも同じ\(N\)を用いることができ，
+同じ議論で右からの乗法も単射となる．
+折り畳んだ写像は始点ごとの写像の直和なので，元の族も左右正則である．
+\end{proof}
+
+この補題では\(t_2(C),t_3(C)\)の有限上界は別途与える入力である．
+任意の有限表示からこれらの上界を一様に計算できるとは主張しない．
+
+\subsection{indexed二次正規拡大の認識}
+
+\begin{corollary}[二次Koszul商の場合]
+\label{ine-regularity}
+\(R\)を式\eqref{ine-folding}の二次代数とし，
+二次族\(g_i\neq0\)が幅1の正規性を満たすとする．
+\(C=R/(g)\)がKoszulで，
+式\eqref{ine-left-low}，\eqref{ine-right-low}が
+全始点と\(n=1,2\)で単射なら，族\(g_i\)は左右正則である．
+\end{corollary}
+
+\begin{proof}
+Koszul性から\(t_2(C)\leq2\)，\(t_3(C)\leq3\)である．
+\(m=2\)に対して式\eqref{ine-general-cutoff}の\(N\)は高々2なので，
+補題\ref{ine-general-regularity}を適用できる．
+\end{proof}
+
+\begin{theorem}[有限周期の二次正規族による認識]
+\label{ine-recognition}
+\(d\geq1\)とし，\(A\)を有限周期の二次\(\ZZ\)-代数とする．
+二次双対\(E=A^!\)について，全始点で
+\begin{equation}
+\label{ine-dual-dimensions}
+ \dim E_{i,i+n}=\binom dn\quad(0\leq n\leq d),
+ \qquad E_{i,i+d+1}=0
+\end{equation}
+と，式\eqref{eq:frobenius-pairing}の完全双対を仮定する．
+\(A\)と共通の有限周期を持つ二次族\(g_i\neq0\)について，次を仮定する．
+\begin{enumerate}
+ \item 幅1の正規性\eqref{ine-normality-degree-one}が成り立つ．
+ \item 左右の写像\eqref{ine-left-low}，\eqref{ine-right-low}は
+       \(n=1,2\)で単射である．
+ \item \(B=A/(g_i)\)はKoszulであり，全始点のHilbert級数が
+ \begin{equation}
+ \label{ine-quotient-hilbert}
+  H_{B,i}(t)=\sum_{n\geq0}\dim B_{i,i+n}t^n
+  =\frac{1-t^2}{(1-t)^d}
+ \end{equation}
+ である．
+\end{enumerate}
+このとき\(A\in\mathcal A_d\)である．さらに
+\(A\cong A(\gcd(d,2))\)である．
+\end{theorem}
+
+\begin{proof}
+系\ref{ine-regularity}により族は左右正則である．
+折り畳み\(R\)と\(C\)を用いると，\(C\)の右\(R\)射影次元は1なので，
+式\eqref{ine-change-of-rings}は\(b=0,1\)の二行だけを持つ．
+\(T_a=\Tor_a^C(S,S)\)と置く．\(C\)はKoszulなので，
+\(T_a\)は内部次数\(a\)に集中し，始点\(\bar i\)の終点は
+\(\overline{i+a}\)である．全始点でのHilbert級数の一致と
+最小線型分解のEuler標数から，この成分の次元\(b_a\)は
+\begin{equation}
+\label{ine-betti-series}
+ \sum_{a\geq0}b_a t^a
+ =\frac{1}{H_{B,i}(-t)}
+ =\frac{(1+t)^d}{1-t^2}
+\end{equation}
+を満たす．より具体的には，各始点\(i\)の分解で得られる恒等式
+\(1=\sum_a(-t)^a b_{i,a}H_{B,i+a}(t)\)の右側の
+Hilbert級数がすべて同じなので，\(b_{i,a}=b_a\)となる．
+
+補題\ref{ine-tor-one}により
+\[
+ E^2_{a,0}=T_a,\qquad E^2_{a,1}=T_a\otimes_S M.
+\]
+後者は内部次数\(a+2\)，始点\(\bar i\)，終点\(\overline{i+a+2}\)に
+次元\(b_a\)の成分を持つ．従って唯一可能な微分
+\[
+ D_n=d_2:E^2_{n,0}\longrightarrow E^2_{n-2,1}
+\]
+は，両側とも始点\(\bar i\)，終点\(\overline{i+n}\)，内部次数\(n\)の
+成分の間の写像である．この一致が\(\Tor_1\)の置換を必要とする箇所である．
+
+\(c_n=\binom dn\)を\(0\leq n\leq d\)で定め，それ以外は0とする．
+二次代数の対角\(\Tor\)は，Koszul性を仮定せずに
+二次双対の対応成分の線型双対に一致する．
+従って式\eqref{ine-dual-dimensions}から，各始点で
+\[
+ \dim\ker D_n
+ =\dim e_{\bar i}\Tor_n^R(S,S)_n e_{\overline{i+n}}
+ =c_n
+\]
+である．ここで\(E\)は次数1で生成されるため，
+幅\(d+1\)の消滅からそれ以上の幅の消滅も従う．
+また，二行の内部次数を比較すると，対角\(\Tor_n^R(S,S)_n\)に
+寄与するのは\(E^\infty_{n,0}=\ker D_n\)だけである．
+
+式\eqref{ine-betti-series}から，\(b_{n-2}=0\)を\(n<2\)で約束すれば
+\[
+ b_n-b_{n-2}=c_n
+\]
+である．従って各\(D_n\)の階数は\(b_n-c_n=b_{n-2}\)で，
+\(D_n\)は全射となる．二行目の極限項はすべて0であり，
+\(R\)の\(\Tor\)は対角に集中する．よって\(R\)，従って\(A\)はKoszulである．
+Koszul双対性と命題\ref{prop:frobenius-dual}により
+\(A\in\mathcal A_d\)を得る．この適用ではnoetherian性を仮定しない．
+大域次元に関する双加群分解の議論は，
+補題\ref{ne-bimodule}および注意\ref{ne-semisimple-bimodule}も参照されたい．
+最後の周期の結論は命題\ref{ine-period-obstruction}による．
+\end{proof}
+
+\subsection{有限証明書としての範囲}
+
+\(Q_d\)の標準\(d\)周期表示では，
+定理\ref{ine-recognition}の双対に関する仮定はすでに確保されている．
+\(p\)を\(d\)の倍数として固定すると，二次族は有限個のベクトル
+\(g_0,\ldots,g_{p-1}\)で指定される．非零性，幅1の正規性，
+\(n=1,2\)の左右単射性は，それぞれ幅2，3，4までの有限次元線型代数で
+検査できる．正規性の幅0の条件\(gS=Sg\)を追加の方程式として
+課す必要はなく，式\eqref{ine-idempotent-shift}から自動的に従う．
+
+\begin{proposition}[商の有限証明書を入力とする可構成部分族]
+\label{ine-constructible-certificates}
+\(d,p\)を固定し，\(d\mid p\)とする．さらに，有限個の係数と
+有限個の多項式の等式・不等式で記述され，式\eqref{ine-quotient-hilbert}と
+商\(B\)のKoszul性を保証する証明書族を一つ固定する．
+この証明書と定理\ref{ine-recognition}の低次数条件を満たす
+\(w\in Q_d\)の集合は，可構成な\(K_d\)の部分集合である．
+係数体が有効な場合には，この部分集合の記述を有限計算で求められる．
+\end{proposition}
+
+\begin{proof}
+必要な有限幅の商空間の次元と基底を，有限個のrank chartで固定する．
+各chartで\(g_i\)は有限個の座標を持ち，積写像の行列は代数的に記述される．
+非零性と単射性はrank条件である．二つの像空間の一致も，
+それぞれのrankと結合した行列のrankを比較して記述できる．
+従って低次数条件と商の証明書条件は有限型の可構成集合を定める．
+\(g_i\)と商の証明書の補助変数を消去すると，可構成集合の像を得る．
+有効性は代数閉体における消去による．
+定理\ref{ine-recognition}がこの像の\(K_d\)への包含を保証する．
+\end{proof}
+
+この命題では商のKoszul性と全Hilbert級数の確定を，
+別の健全な有限証明書の入力として要求している．
+商の低次数Hilbert関数だけで代用することはできない．
+また\(p\)は個々の証明書の有限データであって，その一様上界や，
+すべての正規族が固定した標準\(d\)周期表示と両立する有限周期を持つことは
+証明していない．
+
+より強い制約として，補題\ref{ine-finite-normalizing-shift}により，
+この形式の証明書は商の検査以前に\(A\cong A(2)\)を強制する．
+特に，最小正周期が4である候補を二次の正則正規族で認識することはできない．
+これはそのような候補の存在を本節で主張するものではなく，
+証明書の被覆範囲についての内的な必要条件である．
+奇数\(d\)ではこの形式が認識する対象は1周期に限られ，
+一般のindexed分類への全被覆は，命題\ref{prop:fd-certificates}の
+仮定として別途検討する必要がある．

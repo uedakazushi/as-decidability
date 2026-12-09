@@ -1,6 +1,6 @@
 # 検証範囲
 
-2026-12-10 / v0.2
+2026-12-10 / v0.3
 
 ## 数学的点検
 
@@ -10,7 +10,11 @@
 
 有限filtration・記号式による無限filtrationの十分性と有効可構成性、楕円型の有限filtration障害と無限族のcolon閉性、Sklyaninへの橋、CRV型完全交叉の障害も本文に証明し、AIによる独立の読み合わせで点検した。WWYの有限位数仮定の範囲は引用する定義・補題に限定して確認した。
 
-既存研究との比較では、as4の有限係数像からの可構成性とKoszul開性・cutoffの証明、nc-p3の構成可能被覆とbar小行列式証明書、nc-quadric-surfaceの有限ambient認識と20式以内の開条件の本文を読んだ。as4の全分類依存、quadricの体上分類・相対復元の全依存、各repoの全計算を再監査したものではない。これらの正確な仮定・固定出典・確認範囲はLITERATUREに記す。二次正規拡大の次数論法が一般dへ通ることを独立に点検したが、indexed版を含む一般定理の本文整備は未実施。
+既存研究との比較では、as4の有限係数像からの可構成性とKoszul開性・cutoffの証明、nc-p3の構成可能被覆とbar小行列式証明書、nc-quadric-surfaceの有限ambient認識と20式以内の開条件の本文を読んだ。as4の全分類依存、quadricの体上分類・相対復元の全依存、各repoの全計算を再監査したものではない。これらの正確な仮定・固定出典・確認範囲はLITERATUREに記す。
+
+通常gradedと有限周期indexedの正規拡大について、一般次数mのcutoff、二次Koszul商からの二行スペクトル系列、Frobenius双対による任意dのAS認識、Noether性を使わない全加群の大域次元評価を本文に証明した。複数のAIによる独立の読解で、最初の消滅元の内部次数、入る微分の二つの始域、有限Koszul双加群複体のfiltrationと分裂、foldのTor₁の左右twistと端点を点検した。正規族からのm周期・gcd周期、低次数条件からの2周期、有限rankによる可構成supportも確認した。一般mの商のTor上界は入力であり、m>2へのKoszul持上げは未解決である。
+
+外積代数6変数の例について、左右乗法の階数と、環変換スペクトル系列による商のTor₃の内部次数5が14次元という論証を独立に点検した。非捩れ楕円商の固定因子による正規元不存在、および通常gradedのSklyaninへの適用も確認した。indexed同型後の任意の正規族の不存在は主張していない。Le Bruyn–Smith–Van den Bergh、Cassidy–Shelton、Ardizzoni–Saracco–Ştefan、Lu–Palmieri–Wu–Zhangとの比較を行ったが、同形の先行定理の不存在や新規性の確定を意味しない。
 
 ## 実行した厳密計算
 
@@ -25,15 +29,17 @@
 
 座標flagのcolon条件は全内部次数0,…,dを対象に、d=2,3,4でそれぞれ12,36,80個の包含・次元等式を厳密確認した。d=3対角例では15条件が不成立。証明書の失敗だけで非Koszul性を結論せず、対角例では上のbar H_2を根拠とする。
 
-`python3 code/verify_sklyanin_identity.py` も実行してPASS。整数係数多項式環Z[a,b,c,u,v,s]でHesse行列式と Mq=(0,0,-det M)^T を恒等式として検証した。これら二本は `make verify` から実行できる。非捩れ楕円点の存在は数学的証明であり、有限回の軌道計算から無限位数と判定していない。
+`python3 code/verify_sklyanin_identity.py` も実行してPASS。整数係数多項式環Z[a,b,c,u,v,s]でHesse行列式と Mq=(0,0,-det M)^T を恒等式として検証した。非捩れ楕円点の存在は数学的証明であり、有限回の軌道計算から無限位数と判定していない。
+
+`python3 code/verify_normal_extensions.py` はΛ(C⁶)のg=e₁e₂+e₃e₄+e₅e₆による左右乗法を有理数上で構成し、源次数0,…,6のrankが1,6,15,6,1,0,0、商のHilbert関数が1,6,14,14,0,0,0であることを確認してPASSした。次数1,2で注入的でも次数3の核が14次元となる。このコードは乗法の検算であり、商のTorを独立に実装したものではない。三本すべてを `make verify` から実行し、成功を確認した。
 
 bar複体については微分の二乗が零であることも有理数上で確認した。検算した内部次数の範囲外、全パラメータ、一般次元についての計算的主張はしない。外積代数の全次数Koszul性は既知の数学的証明に基づく。
 
 ## 組版と編集環境
 
-日本語LuaLaTeXとBibTeXをlatexmkから実行し、31頁の主原稿PDF生成を確認した。使用版はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォント。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。最終ログに未解決参照・引用、欠落文字、Overfull/Underfullの警告はない。追加した既存研究比較を含む第4頁を画像表示して確認した。既存内容では概要と楕円型の証明の代表頁を表示確認した。全頁の目視検査は行っていない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行し、45頁の主原稿PDF生成を確認した。使用版はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォント。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。最終ログに未解決参照・引用、欠落文字、Overfull/Underfullの警告はない。二次正規拡大の有限認識定理を含む第34頁と、indexed正規族の周期制約を含む第37頁を画像表示して確認した。全頁の目視検査は行っていない。
 
-TeXの入力先、81個のlabelと参照、12件の引用キー、Markdown内のローカルリンク、VS Code設定JSONの構文を確認した。`git diff --check`も成功した。
+9本のTeXソースの入力先、123個のlabelと参照、18件の引用キー、Markdown内のローカルリンク、VS Code設定JSONの構文を確認した。`git diff --check`も成功した。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 
@@ -41,6 +47,7 @@ PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外で�
 
 - BP94の四標準形を正確な関係式から独立再計算し、数値cutoffを確定する作業。
 - d≥4の全候補を覆う有効なKoszul証明書族、または有限認識の不可能性の証明。
+- 次数m>2の商を用いるKoszul持上げ、固定周期表示との両立、正規族による被覆。一般次数の正則性cutoffはこれらを解決しない。
 - 構成的Rosenlichtの全候補空間に対する実装・実行。現在は既知アルゴリズムへの数学的帰着。
 - 関連文献の網羅的な新規性調査、形式証明器による検証、人間による独立した原稿全体の確認。
 
