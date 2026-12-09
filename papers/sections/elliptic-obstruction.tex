@@ -1,0 +1,353 @@
+% !TeX root = ../as-decidability.tex
+
+\section{楕円曲線上の消滅イデアルの力学と有限filtrationの限界}
+\label{sec:elliptic-obstruction}
+
+有限個の個別イデアルを列挙するKoszul filtrationと，
+代数的なパラメータ空間によって記述される無限個のイデアルの族は異なる．
+本節では，次元3のFrobenius双対において，前者の存在を妨げる
+具体的な条件と，後者の構成を示す．
+Koszul filtrationの定義およびそのKoszul性への帰結は
+\cite[Definition 4, Proposition 2.1]{Piontkovski03}に従う．
+以下の証明は，本稿の周期的な複数頂点の設定に合わせて直接与える．
+ここで得られる障害は，有限filtrationを証明書とする特定の方法に対する
+障害であり，AS正則性の有限認識への障害ではない．
+
+\subsection{定義と次数1で生成されるイデアル}
+
+\(w\in W_3^{\mathrm{geom}}\)とし，\(E=E(w)\)と置く．
+本節では，\(E\)の厳密な3周期表示を固定する．
+一周期の頂点をまとめた次数付き代数を\(B\)と書く．すなわち，
+頂点は\(\ZZ/3\ZZ\)，次数\(n\)の成分は
+\[
+ B_n=\bigoplus_{i\in\ZZ/3\ZZ}E_{i,i+n}
+ \qquad(0\leq n\leq3)
+\]
+であり，乗法は\(E\)から誘導し，次数3を超える部分を0とする．
+\(B_0=\kk^3\)で，各右射影加群\(e_iB\)のHilbert級数は
+\(1+3t+3t^2+t^3\)である．
+\(V_i=e_iB_1\)，\(\mathfrak m_i=e_iB_{>0}\)と置く．
+添字は以下すべて\(3\)を法として解釈する．
+
+\begin{definition}[周期的な射影Koszul filtration]
+\label{def:periodic-koszul-filtration}
+各\(i\)について，\(e_iB\)の次数1で生成される右部分加群からなる
+集合\(\mathcal F_i\)を取る．次の条件を満たすとき，
+\(\mathcal F=(\mathcal F_i)_i\)をKoszul filtrationと呼ぶ．
+\begin{enumerate}
+ \item \(0,\mathfrak m_i\in\mathcal F_i\)である．
+ \item \(0\ne I\in\mathcal F_i\)ごとに，\(J\in\mathcal F_i\)と
+ \(x\in V_i\)が存在し，\(I=J+xB\)，\(x\notin J\)であって，
+ \[
+  (J:x)=\{a\in e_{i+1}B\mid xa\in J\}\in\mathcal F_{i+1}
+ \]
+ となる．
+\end{enumerate}
+\(\bigcup_i\mathcal F_i\)が有限集合ならば\emph{有限}filtrationと呼ぶ．
+ここでは，実際の部分加群と固定した周期表示を使う．
+\end{definition}
+
+\(x\in V_i\setminus\{0\}\)について
+\[
+ \mu_x:V_{i+1}\longrightarrow E_{i,i+2},\qquad y\longmapsto xy
+\]
+とし，\(r_x=\rank\mu_x\)と置く．最高次のtraceで
+\(E_{i,i+2}\cong V_{i+2}^*\)と同一視すると，これはslice行列である．
+従って幾何学性から\(r_x\in\{2,3\}\)となる．
+\[
+ D_i=\{[x]\in\mathbf P(V_i)\mid r_x=2\}
+     =\{\det M_i(w,x)=0\}
+\]
+と置く．以下の有限filtrationに対する定理では，\(D_i\)が
+滑らかな平面3次曲線であると仮定する．
+
+\begin{lemma}[主イデアルと2平面イデアルの次元]
+\label{lem:elliptic-linear-ideals}
+\(0\ne x\in V_i\)に対して，
+\begin{align*}
+ H_{xB}(t)&=t+r_xt^2+t^3,\\
+ H_{\operatorname{ann}_r(x)}(t)&=(3-r_x)t+2t^2+t^3,
+ \qquad
+ \operatorname{ann}_r(x)=\{a\in e_{i+1}B\mid xa=0\}.
+\end{align*}
+\([x]\in D_i\)ならば，\(\ker\mu_x\)はある\(0\ne y\in V_{i+1}\)の張る
+直線であり，\([y]\in D_{i+1}\)および
+\begin{equation}
+\label{eq:elliptic-annihilator}
+ \operatorname{ann}_r(x)=yB
+\end{equation}
+が成り立つ．一方，\(r_x=3\)ならば
+\(\operatorname{ann}_r(x)\)は次数1で生成されない．
+また，任意の2次元部分空間\(U\subset V_i\)について
+\begin{equation}
+\label{eq:elliptic-plane-hilbert}
+ H_{UB}(t)=2t+3t^2+t^3
+\end{equation}
+である．
+\end{lemma}
+
+\begin{proof}
+\(xB\)の次数1，2の次元は定義からそれぞれ1，\(r_x\)である．
+Frobenius完全双対
+\(V_i\otimes E_{i+1,i+3}\to E_{i,i+3}\cong\kk\)
+により，\(xB\)の次数3の成分は1次元である．
+左乗法\(e_{i+1}B\xrightarrow{x\cdot}e_iB\)の核を各次数で計算すると，
+消滅イデアルの表示したHilbert級数が得られる．
+
+\(r_x=2\)ならば\(\ker\mu_x=\kk y\)と書ける．
+\(xy=0\)より，\(y\)を固定したテンソルのsliceは非零の左核\(\kk x\)を持つ．
+従ってそのrankは高々2であり，幾何学性によりちょうど2である．
+よって\([y]\in D_{i+1}\)である．結合則から
+\(yB\subset\operatorname{ann}_r(x)\)であり，前段落の次元公式により
+両辺のHilbert級数は\(t+2t^2+t^3\)で一致する．
+これで式\eqref{eq:elliptic-annihilator}を得る．
+\(r_x=3\)の場合，消滅イデアルは次数1の成分が0であり，
+次数2の成分が2次元なので，次数1では生成されない．
+
+次に\(\dim U=2\)とする．もし\(UV_{i+1}\)が
+\(E_{i,i+2}\)の真の部分空間ならば，Frobenius完全双対により，
+ある\(0\ne z\in V_{i+2}\)について
+\[
+ w_i(u,v,z)=0\qquad(u\in U,\ v\in V_{i+1})
+\]
+となる．この\(z\)のsliceは2次元の左核\(U\)を持つのでrankが高々1となり，
+幾何学性に反する．従って\((UB)_2=E_{i,i+2}\)である．
+次数3の成分は任意の\(0\ne x\in U\)に対する\((xB)_3\)を含むため
+1次元であり，式\eqref{eq:elliptic-plane-hilbert}が従う．
+\end{proof}
+
+\begin{lemma}[消滅イデアルによる曲線の対応]
+\label{lem:elliptic-annihilator-map}
+対応\([x]\mapsto\mathbf P(\ker\mu_x)\)は同型
+\[
+ \alpha_i:D_i\xrightarrow{\sim}D_{i+1}
+\]
+を定める．その逆は，\(y\)の左消滅空間の直線を取る対応である．
+\end{lemma}
+
+\begin{proof}
+\(D_i\)上で\(\mu_x\)のrankは一定の2なので，その核は直線束をなし，
+射影空間への正則写像を与える．前補題により，像は\(D_{i+1}\)に含まれる．
+逆に\([y]\in D_{i+1}\)を固定すると，\(y\)のsliceのrankは2なので，
+\(xy=0\)を満たす\([x]\in\mathbf P(V_i)\)は一意である．
+同じ議論から\([x]\in D_i\)であり，左核もrank一定の核として
+正則に変化する．この対応が逆写像を与える．
+\end{proof}
+
+\subsection{周期点の不存在による有限性の障害}
+
+\begin{theorem}[有限filtrationに対する力学的障害]
+\label{thm:elliptic-finite-obstruction}
+\(D_i\)が滑らかな平面3次曲線であるとする．
+ある\(i\)について，自己同型
+\[
+ T_i=\alpha_{i+2}\alpha_{i+1}\alpha_i:D_i\longrightarrow D_i
+\]
+が周期点を持たなければ，\(B\)には
+定義\ref{def:periodic-koszul-filtration}の有限filtrationは存在しない．
+特に，\(D_i\)を楕円曲線とみたときに\(T_i\)が非捩れ点による
+平行移動であれば，この結論が成り立つ．
+\end{theorem}
+
+\begin{proof}
+有限filtrationが存在すると仮定する．
+\(\mathfrak m_i\)から定義の前駆部分加群\(J\)を繰り返し取ると，
+\(\dim I_1\)が一度に1ずつ減る．従って，ある非零\(x\in V_i\)について
+\(xB\in\mathcal F_i\)となる．
+次数1で1個の元から生成されるイデアルの前駆部分加群は0しかないから，
+\(\operatorname{ann}_r(x)\in\mathcal F_{i+1}\)である．
+この消滅イデアルも次数1で生成されなければならないので，
+補題\ref{lem:elliptic-linear-ideals}から\([x]\in D_i\)であり，
+\(\operatorname{ann}_r(x)=yB\)，\([y]=\alpha_i([x])\)となる．
+\(yB\)も1個の次数1の元から生成されるので，同じ議論を反復できる．
+
+従って，\(\mathcal F_i\)に現れる主イデアルの生成直線の有限非空集合は，
+\(T_i\)によって前向きに閉じている．有限集合上の自己写像の軌道は
+いずれ反復するので，\(T_i\)は周期点を持つ．これは仮定に反する．
+なお，\(T_i\)が同型であることから，最初の点自身も周期点となる．
+
+非捩れ点\(p\)による平行移動ならば，\(T_i^n(q)=q\)は
+\(np=0\)と同値であり，\(n>0\)では起こらない．
+\end{proof}
+
+\subsection{代数的にパラメータ化された無限filtration}
+
+\begin{theorem}[曲線とGrassmann多様体によるfiltration]
+\label{thm:elliptic-infinite-filtration}
+前定理と同じ幾何学的テンソルの設定で，
+\[
+ \mathcal F_i^{\mathrm{alg}}=
+ \{0,\mathfrak m_i\}
+ \ \cup\ \{xB\mid[x]\in D_i\}
+ \ \cup\ \{UB\mid U\in\operatorname{Gr}(2,V_i)\}
+\]
+と置くと，\(\mathcal F^{\mathrm{alg}}\)はKoszul filtrationである．
+従って全てのその構成員は線型分解を持ち，\(B\)はKoszulである．
+この族は有限個の代数多様体によってパラメータ化され，
+filtration条件を有限個の代数的なincidence条件で記述できる．
+\end{theorem}
+
+\begin{proof}
+主イデアル\(xB\)については前駆を0と取り，
+式\eqref{eq:elliptic-annihilator}によってcolonも同じ族に属する．
+
+\(I=UB\)，\(\dim U=2\)の場合を考える．
+射影直線\(\mathbf P(U)\)は平面3次曲線\(D_i\)と交わるので，
+\([x]\in\mathbf P(U)\cap D_i\)を選べる．
+\(z\in U\setminus\kk x\)を取り，\(J=xB\)とすると\(I=J+zB\)である．
+\(N=(J:z)\subset e_{i+1}B\)と置く．次数0の成分は0であり，
+次数1の成分は写像
+\[
+ V_{i+1}\longrightarrow E_{i,i+2}/(xB)_2,
+ \qquad v\longmapsto zv\bmod(xB)_2
+\]
+の核である．標的は1次元であり，\((UB)_2=E_{i,i+2}\)なので
+この写像は全射である．従って\(\dim N_1=2\)となる．
+また\((xB)_3=E_{i,i+3}\)より\(N_2=(e_{i+1}B)_2\)であり，
+幅3を超える積が0なので\(N_3=(e_{i+1}B)_3\)である．
+従って\(H_N(t)=2t+3t^2+t^3\)となる．
+\(N_1B\subset N\)と式\eqref{eq:elliptic-plane-hilbert}を比べると
+\(N=N_1B\)であり，これは族に含まれる2平面イデアルである．
+
+最後に\(I=\mathfrak m_i\)の場合，任意の2次元\(U\subset V_i\)と
+\(z\in V_i\setminus U\)を選び，\(J=UB\)とする．
+\(J\)と\(\mathfrak m_i\)は次数2以上で一致するので，
+\((J:z)=\mathfrak m_{i+1}\)である．これで全てのfiltration条件を得た．
+
+完全性の帰結も確認する．\(S=B_0\)とする．
+filtrationの一段階に対し
+\[
+ 0\longrightarrow J\longrightarrow I
+ \longrightarrow(e_{i+1}B/N)(-1)\longrightarrow0
+\]
+という短完全列がある．\(q\geq1\)について，これから
+\[
+ \Tor_q^B(J,S)_j\longrightarrow\Tor_q^B(I,S)_j
+ \longrightarrow\Tor_{q-1}^B(N,S)_{j-1}
+\]
+が完全となる．最後の項への同一視には，\(e_{i+1}B\)の射影性と
+\(N\subset e_{i+1}B_{>0}\)を用いる．
+\(q\)に関する帰納法を先に行い，同じ\(q\)では\(\dim I_1\)に関して
+帰納すると，\(j\ne q+1\)で両端が0となる．
+\(q=0\)の場合は次数1生成性そのものである．従って全ての\(I\)は線型分解を持つ．
+特に\(\mathfrak m_i\)の線型分解と
+\(0\to\mathfrak m_i\to e_iB\to S_i\to0\)を合わせると，
+全ての単純加群\(S_i\)の分解が線型となり，\(B\)はKoszulである．
+この帰納法は\(\mathcal F^{\mathrm{alg}}\)の有限性を使わない．
+
+パラメータ空間は，各頂点につき二つの点，曲線\(D_i\)，
+および\(\operatorname{Gr}(2,V_i)\)である．
+主イデアルと平面イデアルの各次数の次元は前補題により一定なので，
+乗法行列の像としてこれらの族を代数的に記述できる．
+上で用いた前駆とcolonは，\([x]\in\mathbf P(U)\cap D_i\)，
+\(z\in U\setminus\kk x\)，および有限個の乗法行列の核・像の等式で
+記述される．従ってこの無限集合を，有限個の多項式条件と量化条件に
+よって表せる．全ての\(U\)に対して\(x\)を大域的に一意に選ぶ写像は
+要求していない．
+\end{proof}
+
+\subsection{非捩れSklyanin双対による実例}
+
+\begin{corollary}[有限filtrationと代数的filtrationの差]
+\label{thm:elliptic-filtration-gap}
+複素数体上に，Hilbert級数\((1+t)^3\)を持つ二次Frobenius
+Koszul代数\(C\)であって，無限Koszul filtrationを持つが
+有限Koszul filtrationを持たないものが存在する．
+\(C\)は，非捩れの移動を持つ滑らかな3次元Sklyanin代数の
+二次双対として取れる．また，その\(\ZZ\)-代数の通常の3周期表示にも，
+定義\ref{def:periodic-koszul-filtration}の有限filtrationは存在しない．
+\end{corollary}
+
+\begin{proof}
+\(\lambda^3\ne1\)を満たす\(\lambda\in\kk\)を取り，滑らかなHesse曲線
+\[
+ D=\{[u:v:s]\in\mathbf P^2\mid u^3+v^3+s^3-3\lambda uvs=0\}
+\]
+を考える．原点を\([1:-1:0]\)とする．
+\(D(\kk)\)は非可算であり，捩れ点は可算個，座標軸との交点は有限個なので，
+\(abc\ne0\)を満たす非捩れ点\(p=[a:b:c]\in D(\kk)\)を選べる．
+このとき
+\[
+ a^3+b^3+c^3=3\lambda abc,
+ \qquad (a^3+b^3+c^3)^3\ne(3abc)^3.
+\]
+
+3次元空間\(V\)の座標を\(x_1,x_2,x_3\)とし，巡回的3重形式
+\begin{align*}
+ w(x,y,z)={}&a(x_1y_2z_3+x_2y_3z_1+x_3y_1z_2)\\
+ &+b(x_1y_3z_2+x_3y_2z_1+x_2y_1z_3)
+   +c\sum_{j=1}^3x_jy_jz_j
+\end{align*}
+を取る．第1引数を\(x=(u,v,s)\)に固定し，積の像を第3引数の双対で
+座標表示した行列は
+\[
+ M(x)=
+ \begin{pmatrix}
+ cu&bs&av\\
+ as&cv&bu\\
+ bv&au&cs
+ \end{pmatrix}.
+\]
+その行列式は
+\[
+ \det M(x)=(a^3+b^3+c^3)uvs-abc(u^3+v^3+s^3)
+\]
+であり，その零点曲線は\(D\)である．
+もしある非零\(x\)で\(\rank M(x)\leq1\)ならば全ての2次小行列式が0なので，
+\(\det M\)の全ての1階偏微分も0となる．これは\(D\)の滑らかさに反する．
+巡回性から他の二つの引数でも同じ結論が成り立ち，\(w\)は幾何学的である．
+
+\(w\)は巡回的なので，そのapolar \(\ZZ\)-代数は通常の次数付き代数
+\(C\)から得られる．\(C\)はFrobeniusでHilbert級数\((1+t)^3\)を持ち，
+定理\ref{thm:elliptic-infinite-filtration}の一頂点版からKoszulである．
+その二次双対は
+\[
+ A=\kk\langle X,Y,Z\rangle/
+ (aYZ+bZY+cX^2,\ aZX+bXZ+cY^2,\ aXY+bYX+cZ^2)
+\]
+である．これは\cite[Definition 2.12]{WWY17}のSklyanin代数である．
+
+\(A=T(V^*)/(R)\)とすると，\(C=A^!\)における\(xy=0\)は
+\(x\otimes y\in R^\perp\)，すなわち全ての\(r\in R\)について
+\(r(x,y)=0\)となることと同値である．従って消滅イデアル対応は，
+上の三つの関係式を多重線型化した零点の対応である．
+行列\(M(x)\)の核を取ると，その対応は
+\[
+ [u:v:s]\longmapsto
+ [acv^2-b^2us:\ bcu^2-a^2vs:\ abs^2-c^2uv]
+\]
+で与えられる．この表示の成分が同時に0となるチャートでは，
+別の非零小行列式から核を表示する．
+\cite[Definition--Lemma 2.13, equations (2.14)--(2.15)]{WWY17}により，
+これは\(D\)上の\(p=[a:b:c]\)による平行移動である．
+\(p\)は非捩れなので周期点を持たない．
+
+定理\ref{thm:elliptic-finite-obstruction}の一頂点版により，
+\(C\)には有限filtrationが存在しない．一方，曲線主イデアル，
+全ての2平面イデアル，0と最大斉次イデアルは無限filtrationを与える．
+通常の3周期表示では合成対応は\(3p\)による平行移動であり，
+これも非捩れなので同じ有限性の障害が成立する．
+\end{proof}
+
+\begin{remark}[主張の範囲と先行問題]
+\label{rem:elliptic-obstruction-scope}
+Piontkovskiは\cite[Question 7.3]{Piontkovski03}において，
+無限Koszul filtrationを持つ代数が常に有限なものも持つかを問うている．
+本節では，非周期性を仮定した定理\ref{thm:elliptic-finite-obstruction}と
+定理\ref{thm:elliptic-infinite-filtration}，および
+その条件を満たす実例である系\ref{thm:elliptic-filtration-gap}を証明した．
+この歴史的問題の現在の解決状況および本節の議論の既出性については
+文献照合が完了しておらず，新規な解決とは主張しない．
+
+引用文献\cite{WWY17}の主題はPI Sklyanin代数であるが，
+ここで引用したDefinition 2.12とDefinition--Lemma 2.13には
+有限位数の仮定がない．Section 2.3内の別の結果には個別の有限位数仮定が
+あるが，論文後半全体の常設仮定はHypothesis 3.1で置かれる．
+本節の実例では，逆に無限位数を用いている．
+
+無限族が有限個の代数的パラメータ空間で表されることは，
+有限個の個別イデアルからなる証明書が存在することとは異なる．
+本節の障害が該当する場合でも，このパラメータ化されたfiltrationは
+有限な記述を持つ．従って有限個の個別イデアルの列挙の完全性を
+否定することから，有限記述を持つ全ての証明書の不完全性を結論してはならない．
+\end{remark}

@@ -29,7 +29,7 @@
 \DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\im}{im}
-\title{AS正則$\mathbb Z$代数の有限認識と有効分類}
+\title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
 \date{2026年12月10日\quad v0.1}
 \begin{document}
@@ -45,6 +45,10 @@ Bondal--PolishchukのFrobenius双対と量子行列式を用い、
 有限認識次数を探索できることを示す。
 その後の同型類分類は構成的Rosenlicht定理へ帰着する。
 大域次元三では、既知のslice階数条件による有効認識を明示する。
+具体的な証明書としてKoszul filtrationを代数的条件へ翻訳し，
+有限個のイデアルからなるものと，代数的にパラメータ付けた無限族を区別する。
+楕円Sklyanin双対の消滅イデアルの力学と，二次完全交叉の既知反例により，
+これらの証明書の適用範囲と限界を示す。
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
 \end{abstract}
@@ -96,6 +100,16 @@ $d$周期性が従う。量子行列式は$d$個の$d$次元空間上の多重�
 認識次数を事前に知る必要はない（命題\ref{prop:fd-certificates}）。
 ただし、そのような証明書族が全二項係数型を覆うことは未証明である。
 
+第四に，Koszul filtrationの有限リストと，有限個の式で記述される
+可構成なイデアル族を具体的な証明書として構成する。
+無限位数の楕円並進を持つ三次元Sklyanin代数の双対は，
+後者のfiltrationを持つが有限リストによるfiltrationを持たない。
+また五変数以上の一般の二次完全交叉は，
+二項係数型のKoszul Frobenius代数でありながら，
+いかなるKoszul filtrationも持たない。
+従ってfiltrationの証明書だけでは全分類対象を認識できず，
+より広い十分条件を組み合わせる必要がある。
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -110,6 +124,18 @@ Koszul Gorenstein $\ZZ$代数とFrobenius双対、周期性、量子行列式を
 三重線型形式の全非零sliceの階数が二以上であるという有限消去条件から
 大域次元三の対象を認識できる。
 本稿のこの部分は既知分類のアルゴリズム的な帰結であり、新規な三次元分類ではない。
+
+Piontkovski\cite[Definition 4, Proposition 2.1]{Piontkovski03}の
+非可換Koszul filtrationの十分条件を，頂点付き部分加群と
+可構成な証明書の支持へ拡張して記述する。
+同原稿のQuestion 7.3は，無限Koszul filtrationを持つ代数が
+有限のものも持つかを問う。本稿の楕円例はこの問題への負例となるが，
+後続文献との重複と独立した新規性の確認は未完である。
+点曲線と並進の既知の記述には\cite[Section 2.3]{WWY17}を用い，
+その仮定と消滅イデアルへの接続は本文で明記する。
+一方，五変数の二次完全交叉がfiltrationを持たないことは
+Conca--Rossi--Valla\cite[p.~101]{CRV01}の既知の反例である。
+本稿ではその次元論法と，indexed対象にも同じ障害が残ることを説明する。
 
 Bhatoy--Ingalls--LaRoche--Nookala\cite[Section 2.3]{BILN25}は、
 Hilbert級数$(1+t)^4$を持つFrobenius代数の有限型モジュライを扱うが、
@@ -128,12 +154,15 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 本稿の一般的な位相補題はNoether性と非可算体上の可算被覆の性質に基づく。
 これらの帰着・証明書原理の独立した新規性は未確認である。
 本稿は証明を備えた研究草稿であり、一般次元のKoszul認識問題を解決した
-完成論文として扱わない。公表に向けては、証明書の完全性または
-その成立を妨げる具体的な二項係数型の族を得ることが中心課題となる。
+完成論文として扱わない。公表に向けては，楕円例の先行研究と新規性を
+さらに精査し，filtrationを越える証明書の十分な被覆を得ることが中心課題となる。
 
 \input{sections/finite-model}
 \input{sections/finite-detection}
 \input{sections/low-and-certificates}
+\input{sections/filtration-certificates}
+\input{sections/elliptic-obstruction}
+\input{sections/symbolic-filtrations}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -143,6 +172,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 および有限内部次数の相対bar複体を再構成する。
 次数$d+1$までの二次性の検査と、Koszul性の有限次数検査を区別して出力する。
 bar微分の二乗が零であることも直接確認する。
+さらに，座標flagによるfiltrationのcolon条件を，
+全内部次数\(0,\ldots,d\)における包含と次元の一致として検証する。
 
 \begin{example}[二次性を別に課す必要性]
 \label{ex:diagonal-nonquadratic}
@@ -170,8 +201,20 @@ apolar代数はFrobeniusだが二次ではなく、Koszulでもない。
 barホモロジーの内部次数五までの対角外成分が全て零であることを確認する。
 これらの全次数のKoszul性は外積代数の既知の分解で証明されており、
 有限検算を全次数の証明の代用にはしない。
-$d=4$の交代テンソルでは巡回縮約階数と結合性の確認を行い、
-全候補の認識や全barホモロジーの検算は主張しない。
+$d=2,3,4$の交代テンソルでは，座標flag証明書のcolon条件を
+それぞれ12，36，80個の次数別rank検査で確認する。
+この検査は命題\ref{prop:filtration-sound}に基づく有限の十分証明書である。
+$d=4$ではこれに加えて巡回縮約階数と結合性を確認するが，
+全候補の認識や全barホモロジーを直接計算したとは主張しない。
+対角テンソルでは座標flag証明書の15個の次数別条件が不成立となる。
+一般に特定の証明書が失敗したことだけでは非Koszul性は従わず，
+この例での非Koszul性は前段落の非零barホモロジーによる。
+
+\texttt{code/verify\_sklyanin\_identity.py}は整数係数多項式環
+\(\mathbb Z[a,b,c,u,v,s]\)上で，楕円例の行列式公式と，核の座標ベクトル
+\(q\)に対する\(M q=(0,0,-\det M)^{\mathsf T}\)を恒等式として検証する。
+非捩れ点の存在と無限位数は本文の数学的証明に基づき，
+有限回の数値的な軌道計算で認定してはいない。
 
 \section{今後の数学的問題}
 \label{sec:questions}
@@ -179,6 +222,8 @@ $d=4$の交代テンソルでは巡回縮約階数と結合性の確認を行い
 本稿の帰着により、次の問題をそれぞれ独立に研究できる。
 第一は二項係数型のKoszul locusの有効可構成性である。
 第二は、全対象を覆う可算な代数的証明書の族を構成できるかである。
+filtrationだけの族は二次完全交叉の反例を覆わないので，
+正則列や他の構造による証明書を併用する必要がある。
 第三は、双対側の有限長Koszul候補複体のホモロジーを、
 有効に有限生成する構造を与えられるかである。
 これらのどれも、一般候補の有限次元性だけからは従わない。

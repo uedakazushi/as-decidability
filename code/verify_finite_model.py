@@ -131,6 +131,53 @@ class Apolar:
                                     assert {k:v for k,v in lhs.items() if v} == {
                                         k:v for k,v in rhs.items() if v}
 
+    def coordinate_flag_certificate(self):
+        """Check all colon equalities for I_(s,r)=(x_0,...,x_(r-1))E.
+
+        The proposed predecessor is I_(s,r-1) and the proposed colon is
+        I_(s+1,r).  Both containment and kernel dimension are checked in
+        every internal degree 0,...,d, including the top degree d.
+        This is a finite sufficient certificate, not a completeness claim.
+        """
+        d = self.d
+        assert all(len(self.bases[s,1]) == d for s in range(d))
+
+        def piece(s, r, n):
+            if n < 1 or n > d:
+                return []
+            rows = [self.multiply(s, (1,a), (n-1,b))
+                    for a in range(r)
+                    for b in range(len(self.bases[(s+1) % d,n-1]))]
+            return rref(rows)[1]
+
+        def left_product(s, x, n, v):
+            out = {}
+            for b, c in v.items():
+                for k, a in self.multiply(s, (1,x), (n,b)).items():
+                    out[k] = out.get(k,0) + c*a
+            return {k:a for k,a in out.items() if a}
+
+        failures = []
+        for s in range(d):
+            for r in range(1,d+1):
+                for n in range(d+1):
+                    j = piece(s,r-1,n+1)
+                    colon = piece(s+1,r,n)
+                    source_dim = len(self.bases[(s+1) % d,n])
+                    image = [self.multiply(s,(1,r-1),(n,b))
+                             for b in range(source_dim)]
+                    kernel_dim = source_dim-rank(j+image)+len(j)
+                    in_j = all(rank(j+[left_product(s,r-1,n,v)]) == len(j)
+                               for v in colon)
+                    if len(colon) != kernel_dim or not in_j:
+                        failures.append({'start':s,'flag_size':r,'degree':n,
+                                         'colon_dimension':kernel_dim,
+                                         'proposed_dimension':len(colon),
+                                         'containment':in_j})
+        return {'valid':not failures,'submodules':d*(d+1),
+                'colon_degree_checks':d*d*(d+1),
+                'degree_range':[0,d],'failures':failures}
+
     def quadratic_dimension(self, start, n, dual=False):
         if n < 2:
             return self.d ** n
@@ -228,9 +275,12 @@ def main():
         assert hilbert == [[comb(d+n-1,n) for n in range(6)]]*d
         off = e.bar_off_diagonal(5)
         assert not off
+        certificate = e.coordinate_flag_certificate()
+        assert certificate['valid']
         results.append({'example':f'alternating_d{d}','apolar_dimensions':e.dimensions(),
                         'quadratic_quotient_dimensions':quad,'dual_dimensions_through_5':hilbert,
-                        'off_diagonal_bar_through_5':off})
+                        'off_diagonal_bar_through_5':off,
+                        'finite_filtration_certificate':certificate})
     e = Apolar(3,{(0,0,0):1,(1,1,1):1,(2,2,2):1})
     e.check_associativity()
     assert e.dimensions() == [[1,3,3,1]]*3
@@ -238,13 +288,19 @@ def main():
     assert quad == [[1,3,3,3,3]]*3
     off = e.bar_off_diagonal(3)
     assert off == [{'start':s,'homological':2,'internal':3,'dimension':2} for s in range(3)]
+    certificate = e.coordinate_flag_certificate()
+    assert not certificate['valid']
     results.append({'example':'diagonal_d3_nonquadratic','apolar_dimensions':e.dimensions(),
-                    'quadratic_quotient_dimensions':quad,'off_diagonal_bar_through_3':off})
+                    'quadratic_quotient_dimensions':quad,'off_diagonal_bar_through_3':off,
+                    'coordinate_flag_certificate':certificate})
     e = Apolar(4,determinant_tensor(4))
     e.check_associativity()
     assert e.dimensions() == [[1,4,6,4,1]]*4
+    certificate = e.coordinate_flag_certificate()
+    assert certificate['valid']
     results.append({'example':'alternating_d4','apolar_dimensions':e.dimensions(),
-                    'scope':'flattenings and associativity only'})
+                    'finite_filtration_certificate':certificate,
+                    'scope':'flattenings, associativity and all-degree filtration certificate'})
     print(json.dumps({'arithmetic':'rational, exact','status':'PASS','examples':results},indent=2))
 
 

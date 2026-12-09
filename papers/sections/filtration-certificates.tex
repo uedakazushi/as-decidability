@@ -1,0 +1,331 @@
+% !TeX root = ../as-decidability.tex
+
+\section{有限Koszul filtrationによる可構成証明書}
+\label{sec:filtration-certificates}
+
+本節では，\(Q_d\)上のKoszul性に対する具体的な十分条件を与える．
+基礎となる議論は，Piontkovskiの非可換Koszul filtrationの定義と
+\cite[Proposition 2.1]{Piontkovski03}のTorによる帰納法である．
+同論文の命題は，各次数成分が有限次元で，次数1で生成される連結次数付き代数の
+線型生成右イデアルを対象とする．ここでは次数零が半単純である場合の
+各射影加群の部分加群を使うため，
+必要な拡張を以下で証明する．有限族という制限は可構成な証明書を作るための
+制限であり，原論文のKoszul filtrationの定義に有限性を読み込むものではない．
+
+\subsection{頂点付きの有限filtration}
+
+\(w\in Q_d\)を固定し，周期同型を備えた有限幅の代数\(E=E(w)\)を考える．
+一周期をまとめた次数付き代数を
+\[
+ B=\bigoplus_{i\in\ZZ/d\ZZ}\ \bigoplus_{r=0}^{d}E_{i,i+r},
+ \qquad B_0=R=\kk^d
+\]
+と書く．この表示の各成分の次数は\(r\)である．
+添字\(i\)を法\(d\)で扱っても次数\(r\)は保持する．
+特に，次数\(d\)の\(E_{i,i+d}\)を次数零成分と同一視しない．
+乗法は周期同型を用いて持ち上げてから\(E\)の乗法を使い，
+次数が\(d\)を超える積は零とする．
+\(B\)は有限次元であり，\(E\)のKoszul性と\(B\)のKoszul性は同値である．
+実際，いずれのbar複体も始点，終点，内部次数によって分解され，
+対応する成分と微分は同じである．
+
+\(P_i=e_iB\)，\(V_i=e_iB_1e_{i+1}\)と置く．
+添字\(i+1\)は法\(d\)で解釈する．
+部分空間\(U\subset V_i\)に対し，線型生成右部分加群を\(I(U)=UB\subset P_i\)
+と書く．\(I(U)_1=U\)であり，\(I(V_i)=\operatorname{rad}P_i\)である．
+
+\begin{definition}[有限projective Koszul filtration証明書]
+\label{def:finite-projective-filtration}
+各頂点\(i\)に有限な添字集合\(L_i\)と部分空間
+\(U_a\subset V_i\) \((a\in L_i)\)を与える．
+それぞれの族には\(0\)と\(V_i\)を含める．
+\(I_a=I(U_a)\)と書く．
+各\(U_a\ne0\)について，添字
+\[
+ b(a)\in L_i,\qquad c(a)\in L_{i+1}
+\]
+と元\(x_a\in U_a\)を与え，次を要求する：
+\begin{align}
+ U_a&=U_{b(a)}\oplus\kk x_a,
+ \label{eq:filtration-codim-one}\\
+ (I_{b(a)}:x_a)
+ &:=\{z\in P_{i+1}\mid x_az\in I_{b(a)}\}
+ =I_{c(a)}.
+ \label{eq:filtration-colon}
+\end{align}
+このデータを有限projective Koszul filtration証明書と呼ぶ．
+\end{definition}
+
+式\eqref{eq:filtration-codim-one}からcolonの次数零成分は零である．
+実際，\(x_a\notin U_{b(a)}\)なので，非零の\(\lambda e_{i+1}\)は
+colonに入らない．
+添字\(a\mapsto c(a)\)の有向グラフが非巡回であるとは要求しない．
+次の帰納法は，このグラフに閉路があっても成立する．
+
+\begin{proposition}[証明書の正しさ]
+\label{prop:filtration-sound}
+定義\ref{def:finite-projective-filtration}の証明書が存在するなら，
+各\(I_a\)は次数1から始まる線型射影分解を持つ．
+従って\(B\)，同値に\(E(w)\)はKoszulである．
+\end{proposition}
+
+\begin{proof}
+\(H_p(M)=\Tor_p^B(M,R)\)と書く．
+各\(I_a\)について
+\begin{equation}
+\label{eq:filtration-tor-diagonal}
+ H_p(I_a)_q=0\qquad(q\ne p+1)
+\end{equation}
+を示す．帰納法の順序は，第一に\(p\)，第二に\(\dim U_a\)とする．
+\(p=0\)では線型生成性から従い，\(I_a=0\)の場合も明らかである．
+
+\(I=I_a\)，\(J=I_{b(a)}\)，\(N=I_{c(a)}\)，\(x=x_a\)と置く．
+式\eqref{eq:filtration-codim-one}と\eqref{eq:filtration-colon}から
+\begin{equation}
+\label{eq:filtration-short-exact}
+ 0\longrightarrow J\longrightarrow I
+ \longrightarrow (P_{i+1}/N)(-1)\longrightarrow0
+\end{equation}
+が完全である．ここで\((-1)\)は生成次数を1だけ上げる移動であり，
+商への同型は\(z\mapsto xz\bmod J\)から得られる．
+\(N\subset\operatorname{rad}P_{i+1}\)なので，
+\(N\otimes_B R\to P_{i+1}\otimes_B R\)は零である．
+\(P_{i+1}\)の射影性より，すべての\(p\geq1\)について
+\[
+ H_p(P_{i+1}/N)\cong H_{p-1}(N)
+\]
+を得る．式\eqref{eq:filtration-short-exact}のTor完全列には
+\[
+ H_p(J)_q\longrightarrow H_p(I)_q
+ \longrightarrow H_{p-1}(N)_{q-1}
+\]
+が含まれる．\(q\ne p+1\)なら，左端は
+\(\dim U_{b(a)}=\dim U_a-1\)についての帰納法で零となり，
+右端は同調次数\(p-1\)についての帰納法で零となる．
+従って中央も零である．
+colonへの依存では同調次数が必ず下がるため，
+有限族内の依存グラフの閉路はこの証明を妨げない．
+
+これで各\(I_a\)の線型性を得た．
+全頂点の\(\operatorname{rad}P_i\)が族に含まれるので，
+\(0\to\operatorname{rad}P_i\to P_i\to S_i\to0\)から
+\(H_p(S_i)_q=0\) \((q\ne p)\)が従う．
+従って\(B\)はKoszulである．
+\end{proof}
+
+\subsection{固定した証明書型の可構成性}
+
+証明書の\emph{組合せ型}\(\tau\)とは，有限集合\(L_i\)，
+各\(a\in L_i\)の整数\(t_a=\dim U_a\in\{0,\ldots,d\}\)，
+零部分空間と全空間を表す指定，および\(b(a),c(a)\)の選択である．
+\(b(a)\)については\(t_{b(a)}=t_a-1\)を課す．
+同じ部分空間が異なる添字で現れることは許す．
+この型を固定すると，残る未知数は
+\[
+ U_a\in\operatorname{Gr}(t_a,V_i),\qquad x_a\in V_i
+\]
+だけである．
+
+\begin{proposition}[固定型の有効可構成性]
+\label{prop:filtration-constructible}
+組合せ型\(\tau\)を固定する．
+\(Q_d\)の点\(w\)のうち，型\(\tau\)の証明書を持つものの集合を
+\(C_\tau\)とする．
+\(C_\tau\)は\(G_d\)-不変な可構成集合であり，
+その有限個の多項式等式・不等式による記述を有効に計算できる．
+また\(C_\tau\subset K_d\)である．
+\end{proposition}
+
+\begin{proof}
+\(Q_d\)を有限個の被約な局所閉層とチャートに分け，
+各\(E(w)_{i,i+r}\)とその乗法を有限階数のベクトル束と行列で表す．
+これは式\eqref{eq:binomial-flattening-ranks}の一定rank条件の上で
+apolar核を計算して行える．
+各Grassmannianも有限個の標準アフィンチャートに分ける．
+その上では\(U_a\)の基底行列が有限個の変数で記述され，
+式\eqref{eq:filtration-codim-one}は包含関係とrankの条件である．
+
+colon条件も有限行列のrank条件として記述できることを示す．
+\(a\in L_i\)，\(b=b(a)\)，\(c=c(a)\)を固定する．
+\(0\leq r\leq d\)に対し，
+\[
+ L_{a,r}:e_{i+1}B_r\longrightarrow e_iB_{r+1},\qquad z\longmapsto x_az
+\]
+を考える．\(r=d\)では右辺を零空間とする．
+\(J_{r+1}=(I_b)_{r+1}\)の生成行列を\(D_{b,r+1}\)，
+\((I_c)_r\)の生成行列を\(D_{c,r}\)と書く．
+これらは部分空間\(U_b,U_c\)と\(B\)の乗法行列から計算できる．
+例えば\((I_c)_r\)は\(U_c\otimes e_{i+2}B_{r-1}\)の像である．
+次数零では\(D_{c,0}\)は零空間の生成行列とする．
+
+\(n_r=\dim_\kk e_{i+1}B_r\)とすると，
+\[
+ \dim L_{a,r}^{-1}(J_{r+1})
+ =n_r-\rank[D_{b,r+1},L_{a,r}]+\rank D_{b,r+1}.
+\]
+従って\((I_c)_r=L_{a,r}^{-1}(J_{r+1})\)は，
+\begin{align*}
+ \rank[D_{b,r+1},L_{a,r}D_{c,r}]&=\rank D_{b,r+1},\\
+ \rank D_{c,r}
+ &=n_r-\rank[D_{b,r+1},L_{a,r}]+\rank D_{b,r+1}
+\end{align*}
+という有限個のrank条件に等しい．
+第一式は包含，第二式は次元の一致を表す．
+すべての行列の大きさが固定されているので，取り得るrankを有限個に
+場合分けし，小行列式の等式・不等式に直せる．
+
+この検査は\(r=d\)も含めて行う必要がある．
+実際，\(x_ae_{i+1}B_d=0\)なのでcolonの次数\(d\)部分は
+\(e_{i+1}B_d\)全体である．次数\(d-1\)までの比較だけでは，
+指定した線型生成部分加群がこの最高次部分を含むことを確認できない．
+\(r>d\)の始域は零なので，これ以上の検査は不要である．
+
+以上で，証明書を含む全データの集合は有限個の可構成チャートで表された．
+部分空間と\(x_a\)の変数を射影すると，Chevalleyの定理により
+\(C_\tau\)は可構成である．
+有効な消去と代数閉体上の量化消去により，その定義条件も計算できる．
+証明書の存在は各頂点の基底変更で保たれるので\(G_d\)-不変である．
+最後の包含は命題\ref{prop:filtration-sound}による．
+\end{proof}
+
+\begin{corollary}[可算証明書族と条件付き帰結]
+\label{cor:filtration-countable}
+固定した\(d\)について，すべての有限組合せ型\(\tau\)は有効に列挙できる．
+従って\(C_\tau\)はKoszul性に対する可算個の有効な可構成十分条件を与える．
+もし
+\begin{equation}
+\label{eq:filtration-completeness-question}
+ K_d(\kk)=\bigcup_\tau C_\tau(\kk)
+\end{equation}
+が成り立つなら，命題\ref{prop:fd-certificates}により
+\(Q_d\)上の有効な一様Koszul認識次数が得られる．
+\end{corollary}
+
+\begin{proof}
+各頂点の有限リストの長さ，各部分空間の次元，有限集合間の写像
+\(b,c\)を順に列挙すればよい．
+必要な次元条件を満たさない型は捨てられ，残る各型の存在locusは
+命題\ref{prop:filtration-constructible}で計算できる．
+式\eqref{eq:filtration-completeness-question}を仮定すれば，
+\(Q_d\)の有限個の局所閉層上の代数族に
+命題\ref{prop:fd-certificates}を適用する．
+各層で得られた有限認識次数の最大値が全体の認識次数になる．
+\end{proof}
+
+\begin{remark}[この証明書族の限界]
+\label{rem:filtration-not-complete}
+式\eqref{eq:filtration-completeness-question}は\(d\geq5\)では一般に偽である．
+命題\ref{thm:crv-no-filtration}がこの族に含まれないKoszul点を与える．
+Koszul代数であること，無限個の部分加群からなるKoszul filtrationを
+持つこと，有限型\(\tau\)の証明書を持つことは区別すべきである．
+一般の非可換代数に対する，無限Koszul filtrationから有限のものへの
+移行は\cite[Question 7.3]{Piontkovski03}でも問題として挙げられている．
+この問題は既にfiltrationを持つ代数についてのものであり，
+本節の反例とは区別される．別の種類の可算可構成証明書族によって
+全Koszul点を覆えるかどうかは，これらの結果からは決まらない．
+\end{remark}
+
+\begin{example}[交代テンソルの座標flag証明書]
+\label{ex:alternating-filtration}
+\(w\)を\(d\)変数の行列式テンソルとし，各頂点の\(V_i\)に共通の
+基底\(x_0,\ldots,x_{d-1}\)を使う．この場合，apolar代数の各区間成分と
+積は外積代数のものと同定できる．各頂点\(i\)で
+\[
+ U_{i,r}=\operatorname{span}_\kk(x_0,\ldots,x_{r-1}),
+ \qquad I_{i,r}=U_{i,r}B\qquad(0\leq r\leq d)
+\]
+を取る．\(U_{i,0}=0\)とする．\(r\geq1\)に対して
+\[
+ J=I_{i,r-1},\qquad x=x_{r-1},\qquad
+ (J:x)=I_{i+1,r}
+\]
+が成り立つ．実際，\(x_0,\ldots,x_{r-2}\)で生成される右イデアルを
+除いた商は，\(x_{r-1},\ldots,x_{d-1}\)上の外積代数である．
+この商で\(x_{r-1}\)による左乗法の核は，外積単項式の基底から，
+\(x_{r-1}\)を含む単項式の張る部分空間に等しい．従って商を取る前の
+colonは\(x_0,\ldots,x_{r-1}\)で生成される右部分加群である．
+この等式は最高次数\(d\)を含む全次数で成立する．
+
+従って任意の\(d\geq1\)で有限証明書を得る．
+そのcolonへの依存\((i,r)\mapsto(i+1,r)\)は周期的な閉路を作るので，
+命題\ref{prop:filtration-sound}が非巡回性を仮定しないこともこの例で
+必要になる．周期同型の選択によって積に非零スカラーが掛かる表示を
+用いても，上記の部分空間とcolonの等式は変わらない．
+\end{example}
+
+\subsection{二次完全交叉によるfiltrationの障害}
+
+次の障害の\(d=5\)の場合は，
+Conca--Rossi--Valla\cite[p.~101]{CRV01}に明記されている．
+ここではその次元論法と，頂点付き部分加群の場合への適用を述べる．
+
+\begin{proposition}[二項係数型におけるfiltrationの不完全性]
+\label{thm:crv-no-filtration}
+\(d\geq5\)とする．\(S=\kk[x_1,\ldots,x_d]\)の一般の
+\(d\)次元部分空間\(L\subset S_2\)について，\(E=S/(L)\)は
+Koszul Frobenius代数であり，Hilbert級数は\((1+t)^d\)である．
+対応する周期的\(\ZZ\)-代数には，
+定義\ref{def:finite-projective-filtration}の証明書は存在しない．
+さらに，同じ定義で族の有限性だけを除いても証明書は存在しない．
+その二次双対は本稿の分類対象\(\mathcal A_d\)に属する．
+\end{proposition}
+
+\begin{proof}
+\(m=\dim S_2=d(d+1)/2\)とする．射影空間\(\mathbf P(S_2)\)内で
+rankが高々2の二次形式全体を\(D_2\)と書く．
+\(\kk=\mathbb C\)では，これは二つの一次形式の積で表される二次形式の
+集合に等しく，\(\dim D_2=2d-2\)である．
+Grassmannian \(\operatorname{Gr}(d,S_2)\)上の接触incidence
+\[
+ \{(L,[q])\mid [q]\in\mathbf P(L)\cap D_2\}
+\]
+の次元は\((2d-2)+(d-1)(m-d)\)である．一方，Grassmannianの次元は
+\(d(m-d)\)であり，その差は
+\[
+ m-3d+2=\frac{(d-1)(d-4)}2>0
+\]
+である．射影の像は閉なので，\(\mathbf P(L)\cap D_2=\varnothing\)となる
+\(L\)は非空開集合をなす．
+
+\(L\)が正則列で生成される条件も非空開条件である．
+実際，これは対応する\(d\)個の二次形式が\(\mathbf P^{d-1}\)上に
+共通零点を持たない条件であり，\(L=\langle x_1^2,\ldots,x_d^2\rangle\)
+がその非空性を示す．Grassmannianの既約性から，これら二つの開条件は
+同時に満たされる．以下そのような\(L\)を固定する．
+
+正則列のKoszul分解から
+\[
+ H_E(t)=\frac{(1-t^2)^d}{(1-t)^d}=(1+t)^d
+\]
+となる．また\(E\)は最高次数\(d\)，1次元socleを持つArtin Gorenstein
+代数であるから，最高次成分への積は完全対合を与える．
+二次完全交叉はKoszulである
+\cite[pp.~98,~101]{CRV01}．従って\(E\)は所要のKoszul Frobenius代数である．
+\(\widetilde E_{i,j}=E_{j-i}\)として対応する\(\ZZ\)-代数を作ると，
+命題\ref{prop:frobenius-dual}からその二次双対は\(\mathcal A_d\)に属する．
+
+他方，非零の\(x,y\in E_1=S_1\)について\(xy=0\)となることはない．
+もしそうなら，\(S\)内の非零二次形式\(xy\)が\(L\)に属し，
+そのrankは高々2なので\(\mathbf P(L)\cap D_2=\varnothing\)に反する．
+従って任意の非零\(x\in E_1\)に対し
+\[
+ \operatorname{ann}_E(x)_1=0,
+ \qquad 0\ne E_d\subset\operatorname{ann}_E(x)
+\]
+であり，\(\operatorname{ann}_E(x)\)は次数1では生成されない．
+
+ここで，有限性を仮定しない頂点付きfiltrationが存在したとする．
+ある頂点の\(\operatorname{rad}P_i\)から
+式\eqref{eq:filtration-codim-one}の前段階を繰り返し選ぶと，
+次数1部分の次元が毎回1ずつ下がるため，有限回で非零のprincipal member
+\(xB\)に到達する．その前段階は零であり，colon条件は
+次頂点の\(\operatorname{ann}(x)\)が線型生成されることを要求する．
+上の計算は各頂点でそのまま成り立つので，これは矛盾である．
+この議論は族の濃度にも，頂点ごとの部分空間の選択にも依存しない．
+\end{proof}
+
+従って，このfiltration証明書の添字集合を代数多様体でパラメータ付けされた
+族へ置き換えるだけでは，一般の\(K_d\)を覆うことはできない．
+これはfiltrationという証明手法の限界であり，
+命題\ref{prop:fd-certificates}で用いる他の可構成証明書や，
+Koszul性そのものの有限認識可能性を否定するものではない．

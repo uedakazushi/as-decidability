@@ -1,0 +1,120 @@
+% !TeX root = ../as-decidability.tex
+
+\section{有限記号式で記述するKoszul filtration}
+\label{sec:symbolic-filtrations}
+
+有限リストに含まれる部分空間の数を制限する代わりに，
+その族全体を有限個の多項式条件で記述することもできる．
+この拡張ではfiltration自体は無限集合でよく，
+有限なのはその定義式である．以下では第\ref{sec:filtration-certificates}節の
+周期化代数\(B\)と\(P_i=e_iB\)，\(V_i=e_iB_1e_{i+1}\)を用い，
+\(I(U)=UB\)と書く．
+
+\begin{definition}[可構成なfiltration証明書]
+\label{def:symbolic-filtration}
+\(w\in Q_d\)について，可構成部分集合
+\[
+ Y\subset\coprod_{i\in\ZZ/d\ZZ}\coprod_{r=0}^{d}
+       \operatorname{Gr}(r,V_i)
+\]
+を考え，頂点\(i\)に属する部分を\(Y_i\)と書く．
+各\(Y_i\)は\(0,V_i\)を含むとし，任意の\(0\ne U\in Y_i\)に対して
+\(J\in Y_i\)，\(x\in U\)，\(W\in Y_{i+1}\)が存在して
+\begin{equation}
+\label{eq:symbolic-filtration-axiom}
+ U=J\oplus\kk x,
+ \qquad (I(J):x):=\{z\in P_{i+1}\mid xz\in I(J)\}=I(W)
+\end{equation}
+を満たすとき，\(Y\)を可構成なfiltration証明書と呼ぶ．
+各\(U\)に対する証人\(J,x,W\)を一斉に選ぶ写像は要求しない．
+\end{definition}
+
+\begin{proposition}[無限族にも成り立つ正しさ]
+\label{prop:symbolic-filtration-sound}
+可構成なfiltration証明書が存在するなら，\(B\)はKoszulである．
+この含意には\(Y\)の可構成性も有限性も必要ない．
+\end{proposition}
+\begin{proof}
+すべての\(U\in Y\)について
+\(\Tor_p^B(I(U),B_0)_q=0\) \((q\ne p+1)\)を，
+\((p,\dim U)\)の辞書式順序で同時に帰納する．
+式\eqref{eq:symbolic-filtration-axiom}は
+\(0\to I(J)\to I(U)\to(P_{i+1}/I(W))(-1)\to0\)を与える．
+命題\ref{prop:filtration-sound}のTor完全列で，\(J\)の項では
+\(\dim J=\dim U-1\)，\(W\)の項では同調次数が1だけ小さくなる．
+従って同じ帰納法が任意の大きさの族に適用できる．
+\(V_i\in Y_i\)より全\(\operatorname{rad}P_i\)が線型分解を持ち，結論を得る．
+\end{proof}
+
+\subsection{記号式の型を固定したときの有効性}
+
+\(Q_d\)上の有限個の局所閉チャートで，各\(V_i\)と各次数成分を
+自明化し，Grassmannianにも標準アフィンチャートを取る．
+\emph{記号式の型}\(\tau\)として，各チャートで用いる多項式の
+個数・次数上限と，等式・不等式を結ぶ有限Boolean式を指定する．
+多項式の係数は有限個の自由なパラメータ\(c\)とし，
+この式が定める各チャート内の集合の像の和集合を\(Y(w,c)\)とする．
+重なり上で別々の式が一致することは要求せず，和集合として解釈する．
+多項式には基底\(w\)の座標を含めてもよい．
+
+\begin{proposition}[記号式による証明書の有効可構成性]
+\label{prop:symbolic-filtration-constructible}
+型\(\tau\)を固定する．\(Y(w,c)\)が
+定義\ref{def:symbolic-filtration}を満たす組\((w,c)\)の集合
+\(D_\tau\)は有効に可構成である．従って
+\[
+ C^{\mathrm{sym}}_\tau
+ =\{w\in Q_d\mid \text{ある }c\text{ について }(w,c)\in D_\tau\}
+\]
+も有効に可構成で，\(C^{\mathrm{sym}}_\tau\subset K_d\)である．
+\end{proposition}
+\begin{proof}
+\(0,V_i\in Y_i(w,c)\)は有限個の式である．残る公理は，各\(i,r>0\)で
+\[
+ \forall U\ \bigl(U\in Y_i(w,c)\cap\operatorname{Gr}(r,V_i)
+ \ \Longrightarrow\ \exists J,x,W\ \Psi(w,c,U,J,x,W)\bigr)
+\]
+と書ける．ここで\(\Psi\)は\(J\in Y_i(w,c)\)，\(W\in Y_{i+1}(w,c)\)と
+式\eqref{eq:symbolic-filtration-axiom}を合わせた条件である．
+\(U=J\oplus\kk x\)は\(J\subset U\)，\(\dim J=r-1\)，
+\(x\in U\setminus J\)というrank条件で表せる．
+colonの等式は，命題\ref{prop:filtration-constructible}の行列を用い，
+各内部次数\(0\leq s\leq d\)で逆像の包含と次元一致を検査すればよい．
+最高次数\(s=d\)も検査する．それより高い次数には始域がない．
+従って\(\Psi\)は有限個の小行列式の等式・不等式からなる式である．
+
+全変数は有限個のアフィンチャートの座標であるから，これは
+代数閉体上の有限な一階論理式となる．存在量化は可構成集合の射影，
+全称量化は否定と存在量化で処理できる．有効なChevalleyの定理と補集合を
+交互に適用する量化消去により，\(D_\tau\)の有限定義式を計算できる．
+さらに係数変数\(c\)を射影して\(C^{\mathrm{sym}}_\tau\)を得る．
+Koszul locusへの包含は命題\ref{prop:symbolic-filtration-sound}による．
+\end{proof}
+
+\begin{corollary}[可算個の十分条件]
+\label{cor:symbolic-filtration-countable}
+記号式の型\(\tau\)は有効に可算列挙できる．従って
+\(C^{\mathrm{sym}}_\tau\)は命題\ref{prop:fd-certificates}に適用可能な
+可算個の有効可構成な十分条件を与える．有効可構成な候補部分族\(X\subset Q_d\)の
+全Koszul点がこれらで覆われると証明できれば，\(X\)の有限局所閉分割上で
+有限認識次数を探索し，その最大値を取れる．
+\end{corollary}
+\begin{proof}
+有限個の整数による次数・個数の上限と有限Boolean式を順に列挙する．
+複素数係数そのものを列挙する必要はなく，各型の係数空間全体を
+前命題で射影する．得られる支持に命題\ref{prop:fd-certificates}を適用する．
+\end{proof}
+
+\begin{remark}[適用範囲と完全性の障害]
+\label{rem:symbolic-filtration-scope}
+型を固定した支持の基底変更不変性は主張しない．
+証明書被覆の命題はこの不変性を必要とせず，必要なら
+\(G_d\times C^{\mathrm{sym}}_\tau\to Q_d\)の像を取り有効に飽和できる．
+楕円例の主イデアルを曲線で，二次元生成空間をGrassmannianで
+記述する族は，本節の証明書の具体例となる
+（系\ref{thm:elliptic-filtration-gap}）．
+一方，命題\ref{thm:crv-no-filtration}の二次完全交叉を\(E\)とする例は，
+有限・無限のいずれのKoszul filtrationも持たない．
+従って有限リストから可構成族への拡張だけで，一般次元の
+全Koszul locusを覆う完全な証明書族が得られるわけではない．
+\end{remark}

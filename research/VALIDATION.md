@@ -8,6 +8,8 @@
 
 今回、AIによる独立の読み合わせで、Frobenius周期性、右加群のExt添字、未標識indexed同型とテンソル軌道、複素閉点から全スキーム点への移行、証明書探索の停止、有限ホモロジー生成の基底変換の論理を点検した。これは形式証明器による検証や人間による独立確認ではない。外部定理の適用箇所は[LITERATURE.md](LITERATURE.md)。新規性は未確定。
 
+有限filtration・記号式による無限filtrationの十分性と有効可構成性、楕円型の有限filtration障害と無限族のcolon閉性、Sklyaninへの橋、CRV型完全交叉の障害も本文に証明し、AIによる独立の読み合わせで点検した。WWYの有限位数仮定の範囲は引用する定義・補題に限定して確認した。
+
 ## 実行した厳密計算
 
 `python3 code/verify_finite_model.py` を実行し、全assertionが成功して `status: PASS` を出力した。Python標準ライブラリのFractionを使い、浮動小数点や確率的rank判定は用いていない。
@@ -17,13 +19,19 @@
 | d=2交代テンソル | 巡回flattening列121、二次商1210、双対の次数0–5の次元、結合性、bar内部次数5までの対角外消滅 |
 | d=3交代テンソル | 巡回flattening列1331、二次商13310、双対の次数0–5の次元1,3,6,10,15,21、結合性、bar内部次数5までの対角外消滅 |
 | d=3対角テンソル | apolar列1331、二次商13333、各始点で内部次数3のbar H_2が2次元 |
-| d=4交代テンソル | 巡回flattening列14641と結合性のみ |
+| d=4交代テンソル | 巡回flattening列14641、結合性、有限座標flag証明書 |
+
+座標flagのcolon条件は全内部次数0,…,dを対象に、d=2,3,4でそれぞれ12,36,80個の包含・次元等式を厳密確認した。d=3対角例では15条件が不成立。証明書の失敗だけで非Koszul性を結論せず、対角例では上のbar H_2を根拠とする。
+
+`python3 code/verify_sklyanin_identity.py` も実行してPASS。整数係数多項式環Z[a,b,c,u,v,s]でHesse行列式と Mq=(0,0,-det M)^T を恒等式として検証した。これら二本は `make verify` から実行できる。非捩れ楕円点の存在は数学的証明であり、有限回の軌道計算から無限位数と判定していない。
 
 bar複体については微分の二乗が零であることも有理数上で確認した。検算した内部次数の範囲外、全パラメータ、一般次元についての計算的主張はしない。外積代数の全次数Koszul性は既知の数学的証明に基づく。
 
 ## 組版と編集環境
 
-日本語LuaLaTeXの主原稿、BibTeX書誌、latexmk、VS Code LaTeX Workshopの設定を用意した。組版の実行結果は確認後にこの節へ反映する。現段階ではPDF生成成功をまだ記録しない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行し、30頁の主原稿PDF生成を確認した。使用版はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォント。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。最終ログに未解決参照・引用、欠落文字、Overfull/Underfullの警告はない。第1頁と第26頁を画像として表示し、日本語・数式・見出しの組版を目視確認した。全頁の目視検査は行っていない。
+
+TeXの入力先、81個のlabelと参照、8件の引用キー、Markdown内のローカルリンク、VS Code設定JSONの構文を確認した。`git diff --check`も成功した。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 

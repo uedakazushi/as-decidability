@@ -5,4 +5,5 @@ paper:
 
 verify:
 	python3 code/verify_finite_model.py
+	python3 code/verify_sklyanin_identity.py
 
