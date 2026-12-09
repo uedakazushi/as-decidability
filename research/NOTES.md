@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-10 / v0.1
+2026-12-10 / v0.2
 
 本文の証明を繰り返さず、未完の道筋と今後使える障害をまとめる。最初に[PLAN.md](PLAN.md)を読む。
 
@@ -63,9 +63,17 @@ BP94のTheorem 7.4直後のCorollaryとTheorem 7.6により、K_3は各因子の
 - **一般Frobeniusの遅い非Koszul性はbinomial反例ではない。** McCullough–Seceleanuの固定Hilbert列(1,14,14,1)は、幅3に対する本稿の(1,3,3,1)と異なる。その例を引用するだけでは元の問題を否定できない。
 - **有限群軌道とstackを区別する。** d=1は同型類が一つだが、無標識Z代数には各矢印の独立スカラー倍による無限個の自己同型データがある。有限テンソル軌道の安定化群がこれを全て表すわけではない。
 
-## 6. 最初の未解決次元
+## 6. 四次元の既存研究から有限認識を抽出する
 
-d=4では、通常graded代数をテンソルの一部分として用いることはできるが、一般indexed対象の1周期性を仮定しない。まずF_4のrank一定な具体的な族で、正則性の有限証明書の支持と、非Koszul障害の閉集合列を同じ座標で比較する。有限個の既知良点・低次数一致・一般点の正則性だけで、開近傍や全成分の認識を結論しない。
+**通常gradedのas4。** 固定出典は [as4, commit 9197144](https://github.com/uedakazushi/as4/tree/9197144423f730ba874fda5804a41c6e8bc36a54)。公開研究草稿の `thm:global-classification-atlas` は、全許容点でAS正則な有限個の係数族と、一回の通常自己同型twistで全対象を被覆する。`cor:constructible-as-relation-locus` は、この被覆の像を有限型パラメータからの射で表し、Chevalleyによる可構成性を得る。根・基底変換を補助変数に保持した所属判定式もあり、全係数の必要十分条件を入力として受け入れれば、数値cutoffを先に知らなくても有限多項式系で認識できる。
+
+同repoの `prop:moduli-apolar-open`、`cor:moduli-apolar-cutoff`、`thm:moduli-frobenius-koszul-open` は、その可構成性と有限bar複体からKoszul開性・一様cutoffの存在を導く。したがって本稿の一般原理は、既存の自研究で使っている経路の抽出・任意次元への整理として位置付け、独立の新規性を主張しない。今回この含意と所属判定式を読んだことと、as4の全終端・全特殊係数を独立監査したことは異なる。後者は未実施であり、本稿の一般定理はas4の全分類を仮定しない。成分総数の認証も、この帰着の入力ではない。
+
+具体的な証明書として、as4の `thm:cy-two-squares-finite-regular` は二母数全許容域の13イデアル・12colonを、不要な分母を導入せずに検証する。ほかにOre拡大、中心正則拡大、二次完全交叉双対、twistを用いる終端表示がある。これらを複数の認証型として抽出し、固定した有限係数族ごとの全ファイバーの正則性と、全対象への被覆を分けて監査する。
+
+**indexedのnc-p3。** [nc-p3, commit 3d88120](https://github.com/uedakazushi/nc-p3/tree/3d88120200dba79212727e791daddae371c993f9) の `thm:constructible-cover-finite-certificate` は、任意の可構成Dについて、K⊂Dと、あるNに対するU_N⊂Dが同値であることを証明している。K自身の可構成性は不要である。`prop:bar-minor-cover-certificate` は、この被覆をbar微分の小行列式イデアルと根基所属の有限証明書に変換する。本稿の可算証明書被覆の原理との共通部分はこの既存出典を参照し、追加範囲を区別する。
+
+as4の通常gradedな有限atlasをcanonical四窓へ移すと、全許容幾何点の正則性・全代数閉拡大体上の全被覆という入力の下で、周期1 indexed部分の可構成性が得られる。一般indexed対象の1周期性は仮定できず、全成分の周期1点への接続も、それが得られた場合の全点認識も別の問題である。従って最初の未解決次元d=4では、通常graded部分に既存の認識経路があることを保持しつつ、全indexed候補の被覆を研究する。出典・ラベル・読解範囲は [LITERATURE.md](LITERATURE.md) を参照する。
 
 ## 7. filtrationの三つの範囲
 
@@ -82,3 +90,15 @@ d=4では、通常graded代数をテンソルの一部分として用いるこ�
 **PBWとの比較。** Iyudu–ShkarinのTheorems 1.1–1.2は、通常gradedの三次元Sklyanin代数にKoszulだが基底変更後にもPBWでない例があることを示す。記法Q^{p,q,r}で(1,2,3)はその例である。indexed対象で独立の頂点基底変更を許すPBW証明書の不完全性は、この通常gradedの結果だけからは結論しない。このパラメータの楕円並進が非捩れであることを今回確認したわけではない。
 
 可構成な無限filtrationの証明書は、∀U∃J,x,Wという有限変数の式を量化消去して認証できる。複素係数を列挙するのでなく、次数・式の数・Boolean構造の有限の型を列挙し、各型の係数空間を射影する。この拡張でも完全交叉の障害は残るため、正則列等の別種の証明書との併用が必要である。
+
+## 8. 非可換del Pezzo曲面から得る幾何的証明書
+
+**正則正規二次切断。** [nc-quadric-surface, commit 46af62a](https://github.com/uedakazushi/nc-quadric-surface/tree/46af62afb6b490e51b0b9988572e609521c6de79) の `thm:finite-ambient-test` は、既知の左右Noetherな二次Koszul代数B=T(V)/(K)、H_B(t)=(1+t)/(1−t)^3から、関係超平面J⊂KによるA=T(V)/(J)を認識する。g∈K/Jの正規性は次数3、左右注入性はA_i→A_{i+2}のi=1,2、双対の次元列とFrobenius対合は次数0から5で検査する。change-of-ringsスペクトル系列が、高次数で初めて現れるann(g)を排除し、全次数の正則性とKoszul性を保証する。
+
+これはfiltrationとは異なる有限証明書である。一般dへの拡張では、最初のann(g)の内部次数に関するTorの議論自体はd・Hilbert級数・Noether性を使わないことを点検した。またH_B(t)=(1−t²)/(1−t)^dなら、b_n=dim(B!)_nはb_n−b_{n−2}=binom(d,n)を満たし、A!の次数0,…,d+1の二項係数列と最後の零から二行スペクトル系列のd_2の全射性が従う。この一般化の次数計算は点検したが、一般のAS大域次元まで含む本文の定理としては未整備であり、新規性も未調査である。最初の定式化ではNoether仮定を保持し、BのKoszul性を既知入力として認証できること、有限族上の係数条件、通常gradedからindexedのnormal familyへの移行を確認する。任意のAS候補に正則正規二次切断が存在することは仮定しない。
+
+**幾何条件から明示式へ。** 同repoの `thm:qa-square-explicit-h2-open` と `cor:qa-square-h2-twenty-polynomials` は、square foundationの二つの合成f,gから四つの4×4交差縮約Mを作り、各ker MがSegre二次曲面を避けることによって全H2実現開を認識する。各Mについてdet Mとadj(M)の四列をSegre方程式へ代入した値のいずれかが非零という条件であり、合計20式以内となる。幾何的分類・全被覆から有限式へ進む成功例であって、有限foundation一般のAS性を自動認識する定理ではない。cubic/noncubicの体上分類と相対認識が必要な依存である。
+
+**avatarと全helix。** 有限End代数・曲線・線束・mutationから全整数の代数を復元する手法は、無限個のsyzygyを一括して制御する証明書の候補になる。ただし、Okawa–UedaのDefinition 4のacyclicityは全i<jに対する非零次数Homの消滅であり、有限foundationの強例外性だけではない。Theorem 5がspherical helixからexceptional helixへacyclicityを移し、その後のAS-Gorenstein性・有限大域次元の議論へ進む。元の二項係数型の線型分解と多項式増大は別に確認する。
+
+quadricの `lem:qa-as-serre-unique-recovery` と `thm:qa-as-avatar-bijection` は指定square/rotated squareの最小分解型に対して全整数の復元を行う。相対再構成の全整数の双対線束や必要なNoether・AZ条件を有限窓の存在だけで除去しない。またこの二型を、本稿の任意dの二項係数型と同一視しない。一般化の課題は、全域acyclicityを保証する可構成な幾何データの型を定め、各型の正則性と全対象被覆を別々に証明することである。

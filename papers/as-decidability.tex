@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.1}
+\date{2026年12月10日\quad v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -144,6 +144,27 @@ Ingalls\cite[Remark 9.4, Section 14(4)]{Ingalls26}も、
 正則locusの可構成性とKoszul認識次数を独立の問題として明示している。
 これらの通常graded代数のモジュライと、
 本稿のindexed $\ZZ$代数の同型類の集合は区別する。
+
+関連する既存の研究草稿との関係も明記する。
+as4の現行稿\cite{AS4Project}は，通常graded四次元の全許容係数族による被覆から，
+関係空間の有効可構成性，Hilbert級数$(1+t)^4$のFrobenius代数の
+Koszul開性と有限次数認識を導く。
+nc-p3\cite{NCP3Project}には，構成可能集合$D$について
+$K\subset D$とある$N$での$U_N\subset D$を同値にする有限被覆証明書がある。
+本稿の位相的帰着はこれらと共通する原理の任意次元での整理であり，
+独立した新規性を主張しない。as4の全係数被覆を入力すれば通常graded部分の認識に
+利用できるが，その大きな分類依存の独立監査は本稿の一般原理の証明とは別である。
+また通常graded atlasの像が覆う周期一部分と，全indexed対象を区別する。
+
+非可換二次曲面の研究\cite{QuadricProject}では，既知の二次Koszul商を入力し，
+二次正規元の低次数の単射性から環変換スペクトル系列を用いて
+全次数の正則性を得る有限ambient認識がある。
+このような構造定理はfiltrationと異なる証明書を与える。
+幾何的構成については，大川--植田\cite[Definition~4, Theorem~5]{OU20}の
+spherical helixの全域acyclicityからの認識が基本例である。
+有限foundationのstrong性だけでは同定理の全域消滅仮定を満たさず，
+今回要求する二項係数型・多項式増大の照合も別途必要である。
+固定した出典，使用する命題，未監査の依存は研究ノートと文献比較に記録する。
 
 McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 二次Artin Gorenstein代数について任意に長い初期線型分解の後に

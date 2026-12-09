@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.1。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。
+確認日 2026-12-10 / v0.2。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -63,6 +63,44 @@ Definition 2.12、Definition–Lemma 2.13、式(2.14)–(2.15)を確認した。
 - Dmitri Piontkovski, *Linear equations over noncommutative graded rings*, [arXiv:math/0404419v2](https://arxiv.org/abs/math/0404419v2), Theorem 1.3 / Corollary 3.17および直後の注意。strongly Noetherian性から生成次数関数の存在を与えるが、一般の評価取得は別問題である。本文の有限ホモロジー生成補題と混同しない。
 - Natalia Iyudu and Stanislav Shkarin, *Three dimensional Sklyanin algebras and Gröbner bases*, J. Algebra 470 (2017), 379–419, [DOI:10.1016/j.jalgebra.2016.08.023](https://doi.org/10.1016/j.jalgebra.2016.08.023)、[著者機関公開原稿](https://pureadmin.qub.ac.uk/ws/portalfiles/portal/117643825/skly3.pdf)。Theorems 1.1–1.2のKoszul性と通常graded PBW性の判定を比較した。indexed基底変更下のPBW性とは区別する。
 
+## as4：通常graded四次元の有限認識
+
+固定出典は [as4, commit 9197144423f730ba874fda5804a41c6e8bc36a54](https://github.com/uedakazushi/as4/tree/9197144423f730ba874fda5804a41c6e8bc36a54)。現行方針は研究509版・分類本体477・モジュライ31。2026-12-10のrepo APIでpublicを確認した。公開研究草稿であり、全依存の独立監査、人間による数学確認、外部査読の完了を意味しない。
+
+- [research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex)、`thm:global-classification-atlas`：有限個の全許容係数族Cと通常自己同型HからC^Hを構成して全対象を覆い、最終関係六平面で全同型を判定する。対象は標数零の通常graded標準14641型。domain・Noether・PBWは追加仮定でない。主定理の証明経路を読んだが、各終端の全閉係数の正則性と全被覆を支える依存全体は今回未監査。
+- [papers/sections/as4-consequences.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/papers/sections/as4-consequences.tex)、`cor:constructible-as-relation-locus` と「有限個の代数的存在条件による所属判定」：有限型の係数・自己同型・基底変換の空間の像から可構成性を得る。補助変数を含む多項式可解性も明示され、数値cutoffを知らない直接認識の形となる。この系と証明・所属判定式を確認した。入力は前項の全係数被覆であり、成分総数の定理ではない。
+- [research/proofs/MODULI_APOLAR_OPENNESS.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/MODULI_APOLAR_OPENNESS.tex)、`prop:moduli-apolar-open`、`cor:moduli-apolar-cutoff`、`thm:moduli-frobenius-koszul-open`：可構成性と有限bar複体から、一定縮約階数の族の開性、さらにHilbert級数(1+t)^4の通常graded Frobenius族のKoszul開性・有限判定を導く。全文を確認した。cutoffの数値は与えず、分類入力の独立検証を代替しない。
+- [research/proofs/CY_ONE_COMMUTATOR_TWO_SQUARES_FINITE_REGULAR.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/CY_ONE_COMMUTATOR_TWO_SQUARES_FINITE_REGULAR.tex)、`thm:cy-two-squares-finite-regular`：全許容係数での13イデアル・12colonを用いる個別認証。定理・証明を読んだが、検証コードは今回再実行していない。[TERMINAL_FAMILY_PRESENTATIONS.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/TERMINAL_FAMILY_PRESENTATIONS.tex) の `prop:cy-ore-terminal-unified`、`prop:cy-central-terminal-unified`、`prop:clifford-ore-terminal-unified` は、Ore・中心拡大・二次完全交叉双対・twistによる別種の証明書を与える。
+
+これらはas-decidabilityの一般原理の既存内部出典・具体的試験例である。本稿の任意次元定理にas4の全分類を無条件の前提として追加せず、通常gradedの認識と全indexedの認識を区別する。
+
+## nc-p3：indexed候補の有限被覆証明書
+
+固定出典は [nc-p3, commit 3d88120200dba79212727e791daddae371c993f9](https://github.com/uedakazushi/nc-p3/tree/3d88120200dba79212727e791daddae371c993f9)、[sections/global_component_coverage.tex](https://github.com/uedakazushi/nc-p3/blob/3d88120200dba79212727e791daddae371c993f9/sections/global_component_coverage.tex)。
+
+- `thm:constructible-cover-finite-certificate`：標準14641型の有限Frobenius候補X、全幾何点でのAS locus K=∩U_N、任意の可構成Dについて、K⊂DとあるNでのU_N⊂Dの同値。Kの可構成性は不要。局所閉分割の一般点を用いる証明を確認した。
+- `prop:bar-minor-cover-certificate`：bar微分の小行列式イデアルJ_Nを使い、補集合V(a)∩D(b)の排除をbJ_N⊂√aという根基所属へ変換する。定理と証明を確認した。被覆が真のとき停止する探索であり、偽のときの停止や全AS locusの可構成性を結論しない。
+- `cor:period-one-component-finite-certificate` と直後の条件付き移植：周期1 incidence全体の有限排除を扱う。as4由来atlasの全許容幾何点でのAS性と全代数閉拡大体上の被覆を入力すれば、周期1 AS部分が可構成となる。全indexed対象や全成分の周期1接続はこの入力だけでは得られない。
+
+本稿の有限cutoffと証明書被覆の共通部分は、この既存自研究からの抽出・一般化として扱う。nc-p3の全分類・計算資産は今回独立監査していない。
+
+## nc-quadric-surface：有限ambientと幾何的認証
+
+固定出典は [nc-quadric-surface, commit 46af62afb6b490e51b0b9988572e609521c6de79](https://github.com/uedakazushi/nc-quadric-surface/tree/46af62afb6b490e51b0b9988572e609521c6de79)。指定した強いH2クラスとsquare/rotated squareのAS型を扱う公開研究草稿である。
+
+- [papers/sections/finite_ambient_test.tex](https://github.com/uedakazushi/nc-quadric-surface/blob/46af62afb6b490e51b0b9988572e609521c6de79/papers/sections/finite_ambient_test.tex)、`thm:finite-ambient-test`：Bが左右Noetherな二次Koszul代数、H_B(t)=(1+t)/(1−t)^3であることを入力する。関係超平面によるAと次数二の元gについて、次数3の正規性、次数1・2の左右注入性、A!の次数0,…,5の列146410とFrobenius対合から全次数AS性・gの左右正則性を認識する。定理とchange-of-ringsによる全証明を確認した。BのKoszul性を認識するアルゴリズム、全候補の二次切断の存在、一般dまたはindexed版はこの定理の結論ではない。
+- [papers/good-moduli/square_explicit_h2_open.tex](https://github.com/uedakazushi/nc-quadric-surface/blob/46af62afb6b490e51b0b9988572e609521c6de79/papers/good-moduli/square_explicit_h2_open.tex)、`thm:qa-square-explicit-h2-open`、`cor:qa-square-h2-twenty-polynomials`：標数零でsquare foundationの二積から作る四つの交差縮約のkernelがSegre曲面を避けることによる全H2開の認識。determinantとadjugate列の二次式で20式以内に表す。定理・有限線型代数部分を確認した。cubic geometric quintuple、noncubicの体上分類、論文Bの相対開認識の全依存は今回独立再監査していない。
+- [papers/moduli/finite_foundation_recognition.tex](https://github.com/uedakazushi/nc-quadric-surface/blob/46af62afb6b490e51b0b9988572e609521c6de79/papers/moduli/finite_foundation_recognition.tex)、`thm:qa-intrinsic-h2-open-in-foundation-stack`、`cor:qa-realizable-foundation-finite-open-criterion`：有限foundation内の実現開と、有限式の存在・有効計算の区別。今回の担当別読解で確認し、前項の明示式と比較した。
+- [papers/quiver-avatar/as_helix_classification.tex](https://github.com/uedakazushi/nc-quadric-surface/blob/46af62afb6b490e51b0b9988572e609521c6de79/papers/quiver-avatar/as_helix_classification.tex)、`lem:qa-as-serre-unique-recovery`、`thm:qa-as-avatar-bijection`、`prop:qa-as-avatar-noetherian`：指定最小分解型から有限EndとSerreによる全整数復元、avatarとの相互逆構成、Noether性の回収。[canonical_helix_complexes.tex](https://github.com/uedakazushi/nc-quadric-surface/blob/46af62afb6b490e51b0b9988572e609521c6de79/papers/quiver-avatar/canonical_helix_complexes.tex) の `prop:qa-core-forward-ext-vanishing` と `rem:qa-core-helix-not-as` は、全整数の消滅と、曲線上の完全列だけではAS性が完結しないことを区別する。今回は必要部分の担当別読解であり、avatar全分類・相対再構成の全依存を独立監査したとはしない。
+
+有限foundationから全整数の完成へ進む際のAS-Gorenstein・全域acyclicity・必要なNoether/AZ条件を保持する。これらの数値型と任意dの二項係数型の一致は仮定しない。
+
+## Okawa–Ueda (2020)：acyclic spherical helix
+
+Shinnosuke Okawa and Kazushi Ueda, *AS-regular algebras from acyclic spherical helices*, [arXiv:2007.07620v1](https://arxiv.org/abs/2007.07620v1)。公開本文のDefinition 1、Definitions 3–4、Theorem 5と直後のAS-Gorenstein性・有限大域次元の議論を確認した。
+
+properでSerre関手を持つidempotent-complete pretriangulated dg圏とspherical collectionを入力する。Definition 4のacyclicityは全整数i<jについて非零次数Homが消えるという条件であり、有限foundation内の条件ではない。Theorem 5はこれを対応するexceptional helixへ移す。本稿で目指す二項係数型・線型分解・多項式増大の認識、および全域acyclicityの有限証明書は別途必要である。この文献自体が任意次元の有限判定アルゴリズムを与えるとは扱わない。
+
 ## 新規性の未確認点
 
-固定次元のbar複体からの開条件、Noether空間の可構成性と有限停止、非可算体上の可算可構成被覆の有限化は一般原理である。証明書被覆の有効探索原理と、有限記号式によるfiltration認証が既存文献で同じ形に定式化されているかは未確認。楕円Sklyanin双対の無限filtrationと有限filtrationの不存在については本文に証明を与えたが、Piontkovski03 Question 7.3への既出解決の有無を含めた新規性の調査は継続する。検索で既出例を発見できなかったことを、現在の未解決性や本研究の優先権の根拠にはしない。
+固定次元のbar複体からの開条件、Noether空間の可構成性と有限停止、非可算体上の可算可構成被覆の有限化は一般原理である。as4の可構成性からの有限認識、nc-p3の構成可能被覆の有限証明書は既存自研究にあるため、本稿はその抽出・任意次元への整理と追加範囲を明記し、共通部分の独立新規性を主張しない。可算の証明書被覆の有効探索と有限記号式によるfiltration認証が外部文献で同じ形に定式化されているかは未確認。楕円Sklyanin双対の無限filtrationと有限filtrationの不存在については本文に証明を与えたが、Piontkovski03 Question 7.3への既出解決の有無を含めた新規性の調査は継続する。検索で既出例を発見できなかったことを、現在の未解決性や本研究の優先権の根拠にはしない。

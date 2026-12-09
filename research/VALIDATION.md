@@ -1,6 +1,6 @@
 # 検証範囲
 
-2026-12-10 / v0.1
+2026-12-10 / v0.2
 
 ## 数学的点検
 
@@ -9,6 +9,8 @@
 今回、AIによる独立の読み合わせで、Frobenius周期性、右加群のExt添字、未標識indexed同型とテンソル軌道、複素閉点から全スキーム点への移行、証明書探索の停止、有限ホモロジー生成の基底変換の論理を点検した。これは形式証明器による検証や人間による独立確認ではない。外部定理の適用箇所は[LITERATURE.md](LITERATURE.md)。新規性は未確定。
 
 有限filtration・記号式による無限filtrationの十分性と有効可構成性、楕円型の有限filtration障害と無限族のcolon閉性、Sklyaninへの橋、CRV型完全交叉の障害も本文に証明し、AIによる独立の読み合わせで点検した。WWYの有限位数仮定の範囲は引用する定義・補題に限定して確認した。
+
+既存研究との比較では、as4の有限係数像からの可構成性とKoszul開性・cutoffの証明、nc-p3の構成可能被覆とbar小行列式証明書、nc-quadric-surfaceの有限ambient認識と20式以内の開条件の本文を読んだ。as4の全分類依存、quadricの体上分類・相対復元の全依存、各repoの全計算を再監査したものではない。これらの正確な仮定・固定出典・確認範囲はLITERATUREに記す。二次正規拡大の次数論法が一般dへ通ることを独立に点検したが、indexed版を含む一般定理の本文整備は未実施。
 
 ## 実行した厳密計算
 
@@ -29,9 +31,9 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 組版と編集環境
 
-日本語LuaLaTeXとBibTeXをlatexmkから実行し、30頁の主原稿PDF生成を確認した。使用版はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォント。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。最終ログに未解決参照・引用、欠落文字、Overfull/Underfullの警告はない。第1頁と第26頁を画像として表示し、日本語・数式・見出しの組版を目視確認した。全頁の目視検査は行っていない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行し、31頁の主原稿PDF生成を確認した。使用版はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォント。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。最終ログに未解決参照・引用、欠落文字、Overfull/Underfullの警告はない。追加した既存研究比較を含む第4頁を画像表示して確認した。既存内容では概要と楕円型の証明の代表頁を表示確認した。全頁の目視検査は行っていない。
 
-TeXの入力先、81個のlabelと参照、8件の引用キー、Markdown内のローカルリンク、VS Code設定JSONの構文を確認した。`git diff --check`も成功した。
+TeXの入力先、81個のlabelと参照、12件の引用キー、Markdown内のローカルリンク、VS Code設定JSONの構文を確認した。`git diff --check`も成功した。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 

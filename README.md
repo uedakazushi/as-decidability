@@ -1,12 +1,14 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.1
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.2
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
 ## 現在の結論
 
 有限テンソルによる候補の表示とindexed同型類の群軌道表示を明示した。一般次元で残る核心は、候補の**Koszul性を全次数にわたって有限認識できるか**である。この問題は未解決であり、一般次元の分類アルゴリズムを完成したとは主張していない。
+
+本研究は、既存の **as4の有限係数被覆と通常graded四次元の有限認識**、**nc-p3の有限bar被覆証明書**、**非可換二次曲面の有限ambient認識**を、任意次元の証明書の枠組みへ抽出する研究でもある。対応する現行原稿の仮定・固定出典・今回の確認範囲は[文献比較](research/LITERATURE.md)と[研究ノート](research/NOTES.md)に記す。as4の全分類依存を今回独立監査したわけではなく、その通常graded対象を全indexed対象と同一視しない。
 
 | 主張 | 状態と証明先 |
 | --- | --- |
@@ -44,4 +46,4 @@ latexmk
 
 計算はPython 3標準ライブラリだけを使う。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
 
-全体の位置付けは[research-hub](https://github.com/uedakazushi/research-hub)を参照する。as4・nc-p3との関係は研究方針に記し、それらの未監査の分類を本稿の証明の前提にはしない。
+全体の位置付けは[research-hub](https://github.com/uedakazushi/research-hub)を参照する。既存研究の構造定理を有限証明書として利用する際は、必要な全被覆・全許容点での十分性・同型の範囲を個別に確認する。本稿の一般原理はそれらの全分類を前提とせず、既存成果との重複と一般化の範囲を明記する。
