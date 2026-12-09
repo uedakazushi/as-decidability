@@ -1,0 +1,199 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\kk}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\title{AS正則$\mathbb Z$代数の有限認識と有効分類}
+\author{}
+\date{2026年12月10日\quad v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つ
+AS正則$\mathbb Z$代数の有限計算による分類を研究する。
+Bondal--PolishchukのFrobenius双対と量子行列式を用い、
+有限テンソルによる候補の記述とindexed同型類の軌道表示を明示する。
+固定次元の有限次元次数付き代数族では、Koszul locusの可構成性、
+開性、一様な有限内部次数による認識が同値になる。
+さらに、有効に列挙できる可構成な十分条件の族が全Koszul点を覆えば、
+有限認識次数を探索できることを示す。
+その後の同型類分類は構成的Rosenlicht定理へ帰着する。
+大域次元三では、既知のslice階数条件による有効認識を明示する。
+任意次元における正則locusの有効可構成性は未解決であり、
+本稿はその解決を主張するものではない。
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+\label{sec:introduction}
+
+有限個の可換多項式で定義される代数集合の既約成分は、適切な有効係数体上で
+有限計算により求められる。しかし、非可換代数の分類対象が有限個の構造定数で
+表示されることから、その正則性を有限個の代数的条件で認識できることは
+直ちには従わない。有限長の自由複体でも、その各項が無限次元なら、
+完全性は全ての内部次数にわたる条件である。
+
+本稿の対象は、各単純加群の最小分解が多項式環と同じ二項係数型の
+線型分解となるAS正則$\ZZ$代数である。
+大域次元を$d$とし、AS正則性にnoetherian性や整域性を含めない。
+大域次元、Gorenstein条件、成長条件、および同型の意味は
+定義\ref{def:binomial-as}に固定する。
+目的は、任意の$d$に対して、対象を有限個の代数的パラメータ空間と
+同型の必要十分条件で記述するアルゴリズムを構成することである。
+
+\subsection{本稿で証明する帰着}
+
+第一に、無限個の添字を持つ$\ZZ$代数から有限テンソルへ移る。
+Koszul双対は幅$d$のFrobenius $\ZZ$代数となり、Frobenius対合から
+$d$周期性が従う。量子行列式は$d$個の$d$次元空間上の多重線型形式である。
+その縮約階数と次数$d+1$までの二次性検査によって、
+候補空間$Q_d$を有効に構成できる。
+これはBondal--Polishchukの既知理論\cite{BP94}を、
+認識問題に必要な有限条件とindexed同型の規約に合わせて記述したものである。
+
+第二に、$Q_d$内のKoszul locusを$K_d$とする。
+有限内部次数までのbarホモロジー消滅を課す開集合$U_{d,N}$により
+\[
+ K_d=\bigcap_{N\ge1}U_{d,N}
+\]
+と書ける。有限型であることは、この減少する開集合列の停止を保証しない。
+本稿では、固定rankの代数族について、可構成性と有限停止の関係を
+全スキーム点と複素閉点の双方で証明する
+（定理\ref{thm:fd-scheme}、定理\ref{thm:fd-complex}）。
+有効な可構成性と計算可能なcutoffの同値も明示する
+（系\ref{cor:fd-effective}）。
+
+第三に、全対象を覆う証明書の族による十分条件を与える。
+可算個の可構成な十分条件$C_m\subset K_d$が全Koszul点を覆えば、
+有限個の$C_m$と有限次数の非Koszul障害で候補空間全体を覆える。
+定義式を有効に列挙できれば、被覆の成立を可換消去で探索できるので、
+認識次数を事前に知る必要はない（命題\ref{prop:fd-certificates}）。
+ただし、そのような証明書族が全二項係数型を覆うことは未証明である。
+
+最後に、$K_d$の有効可構成性が得られれば、
+Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
+有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
+ここで得られるのはindexed同型類の集合の分類であり、
+無標識$\ZZ$代数の全自己同型を記録するモジュライstackとの同値ではない。
+
+\subsection{先行研究と未解決範囲}
+
+Bondal--Polishchuk\cite[Proposition 4.1, Section 5]{BP94}は、
+Koszul Gorenstein $\ZZ$代数とFrobenius双対、周期性、量子行列式を結び付けた。
+同論文の三次元のgeometricity判定を用いると、
+三重線型形式の全非零sliceの階数が二以上であるという有限消去条件から
+大域次元三の対象を認識できる。
+本稿のこの部分は既知分類のアルゴリズム的な帰結であり、新規な三次元分類ではない。
+
+Bhatoy--Ingalls--LaRoche--Nookala\cite[Section 2.3]{BILN25}は、
+Hilbert級数$(1+t)^4$を持つFrobenius代数の有限型モジュライを扱うが、
+Koszul性はその定義から除いている。
+Ingalls\cite[Remark 9.4, Section 14(4)]{Ingalls26}も、
+正則locusの可構成性とKoszul認識次数を独立の問題として明示している。
+これらの通常graded代数のモジュライと、
+本稿のindexed $\ZZ$代数の同型類の集合は区別する。
+
+McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
+二次Artin Gorenstein代数について任意に長い初期線型分解の後に
+非線型syzygyが現れる例を与える。そのHilbert列は本稿の二項係数型とは異なる。
+従って一般のFrobenius代数で有限段検査が成立しないことを、
+本稿の対象の決定不能性と読み替えてはならない。
+
+本稿の一般的な位相補題はNoether性と非可算体上の可算被覆の性質に基づく。
+これらの帰着・証明書原理の独立した新規性は未確認である。
+本稿は証明を備えた研究草稿であり、一般次元のKoszul認識問題を解決した
+完成論文として扱わない。公表に向けては、証明書の完全性または
+その成立を妨げる具体的な二項係数型の族を得ることが中心課題となる。
+
+\input{sections/finite-model}
+\input{sections/finite-detection}
+\input{sections/low-and-certificates}
+
+\section{基準例の厳密計算と再現範囲}
+\label{sec:verification}
+
+同梱の\texttt{code/verify\_finite\_model.py}はPython標準ライブラリの
+有理数演算だけで、巡回縮約行列、apolar商の積、二次関係からの各次数の商、
+および有限内部次数の相対bar複体を再構成する。
+次数$d+1$までの二次性の検査と、Koszul性の有限次数検査を区別して出力する。
+bar微分の二乗が零であることも直接確認する。
+
+\begin{example}[二次性を別に課す必要性]
+\label{ex:diagonal-nonquadratic}
+$d=3$とし、各因子の座標を$x_0,x_1,x_2$と同一視して
+\[
+ w=\sum_{a=0}^2 x_a^*\otimes x_a^*\otimes x_a^*
+\]
+を考える。全ての巡回flatteningのrankは$1,3,3,1$である。
+apolar代数の二次関係は異なる文字の積を零にする関係であり、
+それだけから作った二次商には各正次数に三つの純冪が残る。
+従って二次商の次元列は$1,3,3,3,3,\ldots$であり、
+最高次を一次元に同一視する二本の三次関係が必要である。
+apolar代数はFrobeniusだが二次ではなく、Koszulでもない。
+始点を\(i\)に固定した相対bar複体の内部次数三の部分を
+\(C^{(i)}_{\bullet,3}\)と書くと，最小関係の三次部分から
+\[
+ \dim H_2\bigl(C^{(i)}_{\bullet,3}\bigr)=2
+\]
+となる。
+同梱計算は各始点でこのbarホモロジー次元を確認する。
+\end{example}
+
+交代テンソル$d=2,3$では、二次商が幅$d+1$で消滅すること、
+双対の幅五までの次元が多項式環と一致すること、
+barホモロジーの内部次数五までの対角外成分が全て零であることを確認する。
+これらの全次数のKoszul性は外積代数の既知の分解で証明されており、
+有限検算を全次数の証明の代用にはしない。
+$d=4$の交代テンソルでは巡回縮約階数と結合性の確認を行い、
+全候補の認識や全barホモロジーの検算は主張しない。
+
+\section{今後の数学的問題}
+\label{sec:questions}
+
+本稿の帰着により、次の問題をそれぞれ独立に研究できる。
+第一は二項係数型のKoszul locusの有効可構成性である。
+第二は、全対象を覆う可算な代数的証明書の族を構成できるかである。
+第三は、双対側の有限長Koszul候補複体のホモロジーを、
+有効に有限生成する構造を与えられるかである。
+これらのどれも、一般候補の有限次元性だけからは従わない。
+
+正則性の認識が確立した後の軌道分類は既知の有効不変式論に帰着するため、
+主たる研究上の資源は全次数条件の有限化へ向ける。
+一般の非可構成性の例、単なる数値的Koszul性、または特定の低次数での一致を、
+二項係数型の一般問題の解決として扱わない。
+
+\section*{AIによる支援}
+本稿の文献調査、議論の整理、草稿の執筆、計算コードの作成および検算には
+OpenAIのChatGPTを用いた。原稿内の証明、今回の論理点検、有限計算、
+形式証明器による検証、人間による独立確認を区別する。
+本版では形式証明器による検証と人間による独立した全体確認は行っていない。
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

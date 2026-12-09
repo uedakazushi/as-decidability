@@ -1,0 +1,421 @@
+% !TeX root = ../as-decidability.tex
+
+\section{Koszul条件の可構成性と有限認識}
+\label{sec:finite-detection}
+
+有限個の構造定数で候補を表示できることと、その候補のKoszul性を
+有限個の条件で認識できることを区別する。本節では、固定された有限次元の
+次数付き代数族について、後者の問題を可構成性と同値な形にする。
+ここで示す位相的補題は一般的なNoether性と複素数体の非可算性の帰結であり、
+補題自体の新規性は主張しない。本研究の対象となる二項係数型の族への適用と、
+有効性を含む定式化については先行研究との同定を継続する。
+
+\subsection{bar複体による有限次数の開条件}
+
+$X$をNoetherスキームとし、
+\[
+  \mathcal E=\bigoplus_{a=0}^{D}\mathcal E_a,
+  \qquad \mathcal E_0=\mathcal R=\mathcal O_X^r
+\]
+を増大次数を持つ結合的な$\mathcal O_X$-代数とする。
+各$\mathcal E_a$、より正確には各冪等元成分
+$e_u\mathcal E_a e_v$が有限階数局所自由であると仮定する。
+次数零への射影をaugmentationとし、
+$\mathcal E_+=\bigoplus_{a>0}\mathcal E_a$と置く。
+この設定には、周期的なFrobenius $\ZZ$-代数を一周期にまとめた
+有限次元次数付き代数の族が含まれる。
+
+相対的な被約bar複体の項は
+\[
+  C_i(\mathcal E)=
+  \underbrace{\mathcal E_+\otimes_{\mathcal R}\cdots
+  \otimes_{\mathcal R}\mathcal E_+}_{i\text{個}},
+  \qquad C_0(\mathcal E)=\mathcal R
+\]
+であり、微分は隣接する二因子を掛け合わせる写像の交代和である。
+内部次数$j$の部分$C_{i,j}$は有限階数局所自由であり、
+$j<i$なら零である。各点$s\in X$について
+\[
+  H_i\bigl(C_{\bullet,j}\otimes\kappa(s)\bigr)
+  =\Tor_i^{\mathcal E_s}(\mathcal R_s,\mathcal R_s)_j.
+\]
+ここでは複体のファイバーのホモロジーを取っており、
+ホモロジー層の形成と任意の基底変換が可換であるとは仮定しない。
+
+\begin{proposition}[有限次数のKoszul条件]
+\label{prop:fd-open}
+各$1\le i<j$について、
+\[
+  Z_{i,j}=\{s\in X\mid
+  \Tor_i^{\mathcal E_s}(\mathcal R_s,\mathcal R_s)_j\ne0\}
+\]
+は閉集合である。従って
+\[
+  Z_N=\bigcup_{1\le i<j\le N}Z_{i,j},
+  \qquad U_N=X\setminus Z_N
+\]
+は、それぞれ増大する閉集合列と減少する開集合列である。
+各ファイバーのKoszul locusを全スキーム点の集合として
+\[
+  K=\{s\in X\mid\mathcal E_s\text{はKoszul}\}
+\]
+と定義すると、$K=\bigcap_{N\ge1}U_N$である。
+構造定数と基底が有効に与えられていれば、各$Z_N,U_N$も
+有限個の多項式条件として有効に計算できる。
+\end{proposition}
+
+\begin{proof}
+局所的に$C_{i,j}$を自由にし、その階数を$m$とする。
+複体であることから
+\[
+  \rank d_{i,j}(s)+\rank d_{i+1,j}(s)\le m
+\]
+であり、$i$番目のホモロジーが非零であることは、この不等号が
+真の不等号となることと同値である。従ってその集合は
+\[
+  \bigcup_{\substack{a,b\ge0\\a+b\le m-1}}
+  \{\rank d_{i,j}\le a\}\cap
+  \{\rank d_{i+1,j}\le b\}
+\]
+と書ける。各条件は小行列式の消滅であり、和集合は有限個である。
+これらの局所閉条件は同じ集合を定義するので貼り合わさる。
+Koszul性はbarホモロジーの対角外成分の消滅と同値であり、
+$j<i$の成分は既に零なので、表示した可算個の条件で尽くされる。
+最後の主張は、有限の$j$に対してbarの項と微分行列を列挙し、
+小行列式を計算することで従う。
+\end{proof}
+
+\subsection{全スキーム点に対する同値}
+
+\begin{lemma}[減少する開集合列の有限化]
+\label{lem:fd-noetherian}
+$X$をNoetherスキーム、$U_1\supset U_2\supset\cdots$を開集合列とし、
+$K=\bigcap_N U_N$と置く。次の三条件は同値である。
+\begin{enumerate}
+  \item $K$が可構成集合である。
+  \item $K$が開集合である。
+  \item ある$N_0$について$K=U_{N_0}$である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(3)から(2)、(2)から(1)は直ちに従う。
+(1)を仮定し、$F=X\setminus K$、$Z_N=X\setminus U_N$と置く。
+$F$は可構成集合で、$F=\bigcup_N Z_N$である。
+$\overline F$の各既約成分$Y$の生成点$\eta_Y$は$F$に属する。
+実際、$F$は$\overline F$で稠密な可構成集合なので、
+各既約成分の非空開部分を含む。
+従ってある$N(Y)$について$\eta_Y\in Z_{N(Y)}$となり、
+$Z_{N(Y)}$の閉性から$Y\subset Z_{N(Y)}$を得る。
+既約成分は有限個なので、その$N(Y)$の最大値を$N_0$とすれば
+\[
+  \overline F\subset Z_{N_0}\subset F\subset\overline F.
+\]
+従って$F=Z_{N_0}$、すなわち$K=U_{N_0}$である。
+\end{proof}
+
+\begin{theorem}[全点での可構成性と一様有限次数認識]
+\label{thm:fd-scheme}
+命題\ref{prop:fd-open}の族について、次の三条件は同値である。
+\begin{enumerate}
+  \item Koszul locus $K\subset X$が可構成である。
+  \item $K\subset X$が開である。
+  \item ある整数$N_0$が存在して、全ての$s\in X$について
+  \[
+    \mathcal E_s\text{がKoszul}
+    \quad\Longleftrightarrow\quad
+    \Tor_i^{\mathcal E_s}(\mathcal R_s,\mathcal R_s)_j=0
+    \quad(1\le i<j\le N_0)
+  \]
+  となる。
+\end{enumerate}
+この主張に基礎体の非可算性は必要ない。
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:fd-open}と補題\ref{lem:fd-noetherian}を適用する。
+\end{proof}
+
+\subsection{複素点だけを分類する場合}
+
+分類の対象を複素点に限る場合、生成点を用いた証明をそのまま使うことは
+できない。複素数体の非可算性がこの差を埋める。
+
+\begin{lemma}[可算な可構成被覆の有限化]
+\label{lem:fd-countable-cover}
+$X$を非可算な代数閉体$k$上の有限型スキームとし、
+$Y\subset X$を可構成集合とする。可構成集合$C_1,C_2,\ldots\subset X$が
+$Y(k)\subset\bigcup_m C_m(k)$を満たすならば、
+既に有限個の$C_m(k)$が$Y(k)$を覆う。
+\end{lemma}
+
+\begin{proof}
+まず、既約$k$-多様体の$k$-点全体は、可算個の真の閉部分集合では
+覆えないことを確認する。それらの閉部分集合と多様体の定義に現れる
+可算個の係数を含む可算な部分体$k_0\subset k$を取る。
+必要ならその$k$内での代数閉包も含めてよい。
+非空アフィン開部分の$k_0$-モデルの関数体を$k$へ埋め込めば、
+全ての真の閉部分集合を避ける$k$-点が得られる。
+この埋め込みは、$k_0$が可算、$k$が非可算かつ代数閉であることから、
+必要な有限個の代数的独立元を$k$内に選ぶことで構成できる。
+
+$Y$を有限個の局所閉多様体に分割すれば、次元に関する帰納法により
+既約多様体の場合に帰着できる。その場合、全ての$C_m\cap Y$の閉包が
+真に小さければ前段落に矛盾する。従ってある$C_m\cap Y$は稠密であり、
+その可構成性から$Y$の非空開部分$V$を含む。
+閉集合$Y\setminus V$は次元が小さいので、帰納法により有限個の
+$C_m(k)$で覆われる。これに$V$を含む一つを加えればよい。
+\end{proof}
+
+\begin{theorem}[複素点での可構成性と有限認識]
+\label{thm:fd-complex}
+$X$を$\kk$上の有限型スキームとし、
+命題\ref{prop:fd-open}の族を考える。次の条件は同値である。
+\begin{enumerate}
+  \item Koszulファイバーを持つ複素点の集合$K(\kk)$が可構成である。
+  \item 全スキーム点で定義した$K\subset X$が可構成である。
+  \item 全ての複素ファイバーのKoszul性を判定する一様な有限内部次数
+  $N_0$が存在する。
+\end{enumerate}
+いずれかが成立すれば、$K=U_{N_0}$は開であり、
+同じ$N_0$が生成点を含む全スキーム点に対して有効である。
+\end{theorem}
+
+\begin{proof}
+(2)から他の主張は定理\ref{thm:fd-scheme}より従い、
+(3)から(1)は$U_{N_0}$の開性から従う。
+(1)を仮定する。可構成集合$F(\kk)=X(\kk)\setminus K(\kk)$は
+増大する閉集合$Z_N(\kk)$で覆われる。
+補題\ref{lem:fd-countable-cover}より、ある$N_0$で
+$F(\kk)=Z_{N_0}(\kk)$、従って$K(\kk)=U_{N_0}(\kk)$となる。
+任意の$M\ge N_0$について、可構成集合$U_{N_0}\setminus U_M$には
+複素点がない。有限型$\kk$-スキームの非空可構成集合は複素点を持つので、
+この差集合は空である。従って$U_{N_0}=U_M$が全ての$M\ge N_0$で成り立ち、
+$K=U_{N_0}$を得る。
+\end{proof}
+
+\begin{example}[可算体上では閉点だけの議論は不十分]
+\label{ex:fd-countable-field}
+$k=\overline{\mathbf Q}$の元を$\alpha_1,\alpha_2,\ldots$と列挙し、
+$X=\mathbf A^1_k$、
+$U_N=X\setminus\{\alpha_1,\ldots,\alpha_N\}$とする。
+このとき$\bigcap_N U_N(k)=\varnothing$は可構成であるが、
+どの有限段階も空ではない。全スキーム点の共通部分には生成点が残る。
+これは定理\ref{thm:fd-scheme}への反例ではなく、
+定理\ref{thm:fd-complex}で閉点から全点へ移る際の仮定を示す例である。
+\end{example}
+
+\begin{example}[生成点での成立は一様な開近傍を与えない]
+\label{ex:fd-generic-point}
+$X=\mathbf A^1_{\kk}$とし、
+\[
+  U_N=\{t\mid(t-1)(t-2)\cdots(t-N)\ne0\}
+\]
+と置く。生成点は全ての$U_N$に属するが、
+$\bigcap_N U_N(\kk)=\kk\setminus\{1,2,3,\ldots\}$は可構成ではない。
+従って、各有限次数について一般点で条件が成立することや、
+生成点で全条件が成立することだけでは、一様な有限認識次数は得られない。
+この例は開集合列に関する推論の限界を示すものであり、
+二項係数型のFrobenius代数族を構成した例ではない。
+\end{example}
+
+\subsection{有限認識次数の存在と有効性}
+
+ここでいう有効な入力とは、基礎となる有限型スキーム、各次数の基底、
+積の構造定数が、例えば$\overline{\mathbf Q}$のような有効な係数体上の
+有限データで与えられていることを指す。複素係数はその有限型空間の
+座標として動かす。個別の任意の複素数を、その零判定法を指定せずに
+計算機へ入力することは意味しない。
+
+\begin{corollary}[有効可構成性と有効有限認識]
+\label{cor:fd-effective}
+命題\ref{prop:fd-open}の有効な族のクラスにおいて、次は同値である。
+\begin{enumerate}
+  \item 入力された族に対し、そのKoszul locusを定義する有限個の
+  多項式等式・不等式のBoolean結合を出力するアルゴリズムがある。
+  \item 入力された族に対し、定理\ref{thm:fd-scheme}の意味で有効な
+  有限認識次数$N_0$を出力するアルゴリズムがある。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(2)から(1)は命題\ref{prop:fd-open}による。
+(1)で得た可構成集合を$K$とする。$N=1,2,\ldots$について$U_N$を計算し、
+$K$と$U_N$の対称差が空であるかを判定する。
+可構成集合の空性は、等式と不等式を有限個の局所閉条件に分け、
+不等式$f\ne0$を追加変数による$zf-1=0$に置き換え、
+Gr\"obner基底を用いて判定できる。
+定理\ref{thm:fd-scheme}または定理\ref{thm:fd-complex}により、
+この探索はいずれ終了する。
+\end{proof}
+
+\begin{remark}[非有効な存在証明の限界]
+\label{rem:fd-noneffective}
+各入力について有限認識次数が存在することと、その次数を入力から
+一様に計算できることは異なる。一般の計算可能な閉集合列に対しては、
+この差は停止問題によって明確に示せる。
+入力$e$をTuring機械の番号とし、$X=\Spec\kk$に対して
+\[
+  Z_N(e)=
+  \begin{cases}
+    X,&e\text{が空の入力から}N\text{ステップ以内に停止する場合},\\
+    \varnothing,&\text{それ以外の場合}
+  \end{cases}
+\]
+と定める。各$Z_N(e)$は有効に計算でき、各$e$について列は有限段階で
+安定する。極限の補集合も常に開かつ可構成である。
+しかし、安定化次数を$e$から一様に出力できれば、その次数まで機械を
+実行することで停止問題を判定できてしまう。
+
+この例はAS正則性の決定不能性を示すものではない。
+可構成性の存在証明だけから、任意次元を入力とするアルゴリズムを
+取り出す際には、有効化の議論が別に必要であることを示している。
+固定された一つの次元に対して、未知の有限定数をアルゴリズムに
+埋め込めるという非一様な存在主張とも区別する。
+\end{remark}
+
+\subsection{有限証明書を与える族による十分条件}
+
+\begin{proposition}[可算個の可構成な十分条件による被覆]
+\label{prop:fd-certificates}
+$X$を$\kk$上の有限型スキームとし、命題\ref{prop:fd-open}の族を考える。
+可構成集合$C_1,C_2,\ldots\subset X$について
+\[
+  C_m(\kk)\subset K(\kk)\quad(m\ge1),
+  \qquad K(\kk)=\bigcup_{m\ge1}C_m(\kk)
+\]
+が成り立つと仮定する。このときある$M,N$について
+\[
+  K(\kk)=U_N(\kk)=\bigcup_{m=1}^{M}C_m(\kk)
+\]
+となり、Koszul locusは開である。
+さらに各$m$から$C_m$の定義式を出力する全域的なアルゴリズムがあり、
+各十分条件の正しさが保証されて
+いれば、有効な有限認識次数$N$を計算できる。
+\end{proposition}
+
+\begin{proof}
+$X(\kk)$は可算個の可構成集合$C_m(\kk)$と$Z_N(\kk)$で覆われる。
+補題\ref{lem:fd-countable-cover}により有限部分被覆があり、
+$Z_N$が増大することから
+\[
+  X(\kk)=Z_N(\kk)\cup\bigcup_{m=1}^{M}C_m(\kk)
+\]
+とできる。各$C_m(\kk)$は$K(\kk)$に含まれ、
+$K(\kk)\subset U_N(\kk)$であるから、この等式の$Z_N$の補集合を
+取れば複素点について主張を得る。全スキーム点についても、
+任意の$L\ge N$に対して可構成集合$U_N\setminus U_L$は複素点を持たず，
+従って空である。よって$K=U_N$である。
+
+有効性については、$q=1,2,\ldots$に対して
+\[
+  X(\kk)=Z_q(\kk)\cup\bigcup_{m=1}^{q}C_m(\kk)
+\]
+が成り立つかを可構成集合の空性判定で調べればよい。
+有限部分被覆の存在により探索は停止し、その$q$が認識次数になる。
+全域的な番号付けではなく証明書の列挙ストリームが与えられる場合も，
+出力済みの有限個の証明書と$Z_N$による被覆を並行探索すればよい。
+\end{proof}
+
+\begin{remark}
+\label{rem:fd-certificates-scope}
+命題\ref{prop:fd-certificates}では、十分条件の支持$C_m$が開であること
+までは要求していない。可構成性、可算性、全Koszul点を覆うことの三つが
+本質である。全スキーム点について同じ被覆が与えられる場合には、
+Noetherスキームの構成可能位相の準コンパクト性から同じ証明ができ、
+基礎体の非可算性も不要である。
+
+例えば、各PBW型の証明書が可構成な十分条件を与えるとしても、
+それらが全ての対象を覆うことは別途証明しなければならない。
+また、各個別代数に何らかの有限な数学的証明が存在するという主張は、
+パラメータに関して一様に有効な可構成集合$C_m$の列の存在を意味しない。
+従って本命題は、現時点で二項係数型の全ての代数の有限認識を
+証明したものではなく、そのための具体的な十分条件を与える。
+\end{remark}
+
+\section{有効可構成性から同型類の有限分類へ}
+\label{sec:effective-orbits}
+
+前節までの有限テンソル表示においては、同型類は基底変換群の軌道となる。
+ここでは、有効に可構成な正則locusが得られた後の軌道分類を扱う。
+既約成分の計算だけで軌道を分類したとみなすことはしない。
+
+\begin{theorem}[条件付きの有効軌道分類]
+\label{thm:fd-orbits}
+有効に与えられた有限型アフィン$\kk$-多様体$W$に、連結線型代数群$G$が
+有効に与えられた代数的作用を持つとする。
+$U\subset W$が有効に与えられた$G$-不変可構成集合ならば、
+有限計算で有限個の不変局所閉集合$S_1,\ldots,S_a$と幾何学的商
+\[
+  q_\nu:S_\nu\longrightarrow Q_\nu
+\]
+を求め、
+\[
+  U=\coprod_{\nu=1}^{a}S_\nu,
+  \qquad
+  U(\kk)/G(\kk)\ \cong\
+  \coprod_{\nu=1}^{a}Q_\nu(\kk)
+\]
+と表示できる。従って、同型が$G$-軌道に対応する有限テンソル表示において、
+有効可構成な対象locusの同型類はこの意味で有限計算により分類できる。
+\end{theorem}
+
+\begin{proof}
+Kemperの構成的Rosenlicht定理\cite[Algorithm~3.1]{Kemper07}は、
+既約アフィン$G$-多様体の不変稠密開部分と、その幾何学的商を
+有効に構成する。$Y=\overline U\subset W$と置く。
+$U$は$Y$で稠密な可構成集合なので
+$Y\setminus\overline{Y\setminus U}$は$U$に含まれる不変稠密開集合である。
+さらに異なる既約成分の交わりを除く。$G$が連結なので、
+$Y$の各既約成分は不変である。
+
+各既約成分にKemperのアルゴリズムを適用し、得られた不変稠密開部分と
+前段落の開部分との共通部分を取る。幾何学的商において、不変開部分は
+商の開部分の逆像であり、その開部分への制限も幾何学的商である。
+従って$U$に含まれる、互いに交わらない有限個の不変局所閉集合と
+それらの商が得られる。それらを除いた$U$の残りは、$Y$の各成分で
+真に小さい閉集合に含まれる。閉包、差集合、商の像は有効な消去で
+計算できるので、残りに同じ手順を適用できる。
+次元が低下するため、この操作は有限回で終了する。
+このような反復による全軌道の分離は\cite[\S3末尾]{Kemper07}にも
+明記されている。
+各商の複素点のファイバーは正確に$G(\kk)$-軌道なので、
+最後の集合としての全単射が従う。
+\end{proof}
+
+\begin{remark}[この分類が出力するもの]
+\label{rem:fd-quotient-scope}
+定理\ref{thm:fd-orbits}の出力は、有限個の同型類や合理的な標準形とは
+限らない。有限個の代数的パラメータ空間と、場合分けを伴う完全不変量である。
+単一のアフィンGIT商では異なる非閉軌道が同じ点に移ることがあるため、
+全同型類を分離するにはこのような分割が必要になる。
+また、この主張は同型類の集合に関するもので、全自己同型を記録する
+モジュライスタックの同値を自動的に与えるものではない。
+\end{remark}
+
+\begin{proposition}[正則性が保証された対象間の同型判定]
+\label{prop:fd-promised-isomorphism}
+有限テンソル表示において同型が
+$G=\prod_{a=1}^{r}\GL(V_a)$の軌道に対応しているとする。
+二つの対象のテンソル$w,w'$が有効な係数で与えられ、
+両者が分類対象に属することが既に保証されていれば、
+両者の同型性は有限計算で判定できる。
+\end{proposition}
+
+\begin{proof}
+未知行列$g_a$と追加変数$z$を導入し、
+\[
+  g\cdot w=w',
+  \qquad z\prod_{a=1}^{r}\det(g_a)-1=0
+\]
+を課す。作用に逆行列が現れる場合には分母を払うか、
+逆行列の成分を追加して$g_ah_a=h_ag_a=1$を課せばよい。
+これは有限個の可換多項式方程式であり、その代数閉体上の可解性は
+Gr\"obner基底により判定できる。
+\end{proof}
+
+従って、本研究の有限テンソル候補空間について残る核心は、
+正則locusの有効可構成性、同値に有効な一様Koszul認識次数である。
+この性質が得られれば、定理\ref{thm:fd-orbits}が全同型類の有限分類を与える。
+一方、命題\ref{prop:fd-promised-isomorphism}は正則locus全体を
+認識できなくても適用できる。両者は異なる決定問題である。

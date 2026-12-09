@@ -1,0 +1,412 @@
+% !TeX root = ../as-decidability.tex
+
+\section{有限テンソルによる候補と同型類の記述}
+\label{sec:finite-model}
+
+本節では，二項係数型の線型分解を持つAS正則\(\ZZ\)-代数を，
+有限個の係数を持つテンソルから復元する．
+主要な構造結果はBondal--Polishchukの二次双対と量子行列式の理論
+\cite[Proposition 4.1, Section 5, Proposition 5.6]{BP94}の帰結である．
+ここでは，後の有効性の議論に必要な添字，同型の意味，
+有限次数の検査範囲を明示する．
+有限パラメータによる記述だけから，AS正則な点の集合の可構成性を
+結論することはしない．
+
+\subsection{対象と二次双対}
+
+\(d\geq 1\)を固定する．
+正向きの連結局所有限\(\ZZ\)-代数とは，
+\[
+ A=\bigoplus_{i,j\in\ZZ}A_{ij},\qquad
+ A_{ii}=\kk e_i,\qquad A_{ij}=0\quad(j<i),
+\]
+および乗法\(A_{ij}\otimes A_{jk}\to A_{ik}\)を持ち，
+各\(A_{ij}\)が有限次元である代数をいう．
+右射影加群を\(P_i=e_iA\)，その単純商を\(S_i\)と書く．
+本稿の同型は，すべての\(A_{ij}\)を同じ添字の成分へ送る
+\emph{indexed同型}とする．添字の平行移動は，同型の定義に含めない．
+
+\begin{definition}[分類対象]
+\label{def:binomial-as}
+\(\mathcal A_d\)を，次の条件を満たす\(\kk\)上の
+正向き連結局所有限\(\ZZ\)-代数のindexed同型類の集合とする．
+各\(S_i\)の最小射影分解は
+\begin{equation}
+\label{eq:binomial-resolution}
+ 0\longrightarrow P_{i+d}
+ \longrightarrow P_{i+d-1}^{\binom d{d-1}}
+ \longrightarrow\cdots\longrightarrow P_{i+1}^{d}
+ \longrightarrow P_i\longrightarrow S_i\longrightarrow0
+\end{equation}
+という線型分解であり，AS--Gorenstein条件
+\begin{equation}
+\label{eq:as-gorenstein-indexed}
+ \Ext^q_A(S_i,P_j)\cong
+ \begin{cases}
+  \kk,&q=d,\ j=i+d,\\
+  0,&\text{それ以外}
+ \end{cases}
+\end{equation}
+および左側の対応する条件を満たす．
+大域次元は\(d\)とし，多項式増大を要求する．
+noetherian性，整域性，PBW性，1周期性は要求しない．
+\end{definition}
+
+実際には，式\eqref{eq:binomial-resolution}から後述のHilbert級数が
+従うので，多項式増大はこの分解型の下で自動的である．
+線型性から\(A\)はKoszulかつ二次代数である．
+二次双対を同じ正向きの添字で表し，\(E=A^!\)と書く．
+すなわち，\(A=T(U)/(R)\)なら
+\[
+ E=T(U^*)/(R^\perp),\qquad
+ E_{i,i+1}=U_i^*.
+\]
+ここで各因子を同じ順に評価する双対性を用いる．
+この記法では\(E_{ij}\)はYoneda積を備えた
+\(\Ext_A^{j-i}(S_i,S_j)\)に対応する．
+
+\begin{proposition}[Frobenius双対]
+\label{prop:frobenius-dual}
+\(A\)が定義\ref{def:binomial-as}の条件を満たすなら，\(E=A^!\)は
+\[
+ \dim_\kk E_{i,i+r}=\binom dr\quad(0\leq r\leq d),
+ \qquad E_{i,i+r}=0\quad(r>d)
+\]
+を満たす．さらに，各\(i\)について同型
+\(\lambda_i:E_{i,i+d}\xrightarrow{\sim}\kk\)を選ぶと，乗法は完全双対
+\begin{equation}
+\label{eq:frobenius-pairing}
+ E_{ij}\otimes E_{j,i+d}
+ \longrightarrow E_{i,i+d}\xrightarrow{\lambda_i}\kk
+ \qquad(i\leq j\leq i+d)
+\end{equation}
+を与える．逆に，この次元条件と完全双対を持つKoszul
+\(\ZZ\)-代数\(E\)の二次双対\(E^!\)は\(\mathcal A_d\)に属する．
+\end{proposition}
+
+\begin{proof}
+最初の次元公式は最小線型分解のBetti数から従う．
+Koszulかつ有限大域次元の場合のAS--Gorenstein条件と
+二次双対のFrobenius性の同値が
+\cite[Proposition 4.1]{BP94}である．原論文は積と二次双対の向きに
+異なる規約を用いるので，反対代数と添字を本稿の規約へ変換して適用する．
+
+逆向きには，Koszul双対性により\(A=E^!\)もKoszulであり，
+\(E\)の各成分の双対が\(A\)の単純加群の最小線型分解の係数空間になる．
+従ってその分解は式\eqref{eq:binomial-resolution}の形である．
+標準Koszul双加群複体も長さ\(d\)の分解となる．
+その各項は\(Ae_i\otimes_\kk e_jA\)の直和であり，
+片側で分裂する射影分解を任意の加群とテンソルすることにより，
+左右の大域次元は高々\(d\)である．
+一方，最高次のBetti数が1なので大域次元は\(d\)に等しい．
+再び\cite[Proposition 4.1]{BP94}を適用するとAS--Gorenstein性を得る．
+多項式増大は命題\ref{prop:binomial-growth}で確認する．
+\end{proof}
+
+\begin{proposition}[Hilbert級数と増大]
+\label{prop:binomial-growth}
+式\eqref{eq:binomial-resolution}がすべての\(i\)で成り立つなら，
+\[
+ \dim_\kk A_{i,i+n}=\binom{n+d-1}{d-1}\quad(n\geq0),
+ \qquad
+ \sum_{n\geq0}\dim_\kk A_{i,i+n}t^n=(1-t)^{-d}.
+\]
+特に，\(\sum_{n=0}^N\dim_\kk A_{i,i+n}=\binom{N+d}{d}\)であり，
+必要な多項式増大が従う．
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:binomial-resolution}の\(j\)成分を取りEuler標数を計算すると，
+\[
+ \sum_{r=0}^{\min(d,j-i)}(-1)^r\binom dr
+ \dim_\kk A_{i+r,j}=\delta_{ij}
+\]
+を得る．\(j-i\)についての帰納法により，
+次元は\(j-i\)だけに依存し，その生成関数は
+\((1-t)^dH(t)=1\)を満たす．二項級数とその部分和を計算すればよい．
+\end{proof}
+
+\subsection{周期性と量子行列式}
+
+\begin{proposition}[Frobenius性からの周期性]
+\label{prop:frobenius-periodicity}
+式\eqref{eq:frobenius-pairing}を持ち，幅が\(d\)である
+Frobenius \(\ZZ\)-代数\(E\)には，同型\(\nu:E\xrightarrow{\sim}E(d)\)がある．
+従って\(A\in\mathcal A_d\)なら\(A\cong A(d)\)である．
+ここで\(E(d)_{ij}=E_{i+d,j+d}\)とする．
+\end{proposition}
+
+\begin{proof}
+\(x\in E_{ij}\)に対し，\(\nu(x)\in E_{i+d,j+d}\)を
+\begin{equation}
+\label{eq:nakayama-periodicity}
+ \lambda_i(xy)=\lambda_j\bigl(y\nu(x)\bigr)
+ \qquad(y\in E_{j,i+d})
+\end{equation}
+で定める．完全双対により，これは一意に定まる線型同型である．
+\(x\in E_{ij}\)，\(x'\in E_{jk}\)，\(y\in E_{k,i+d}\)について
+\[
+ \lambda_i(xx'y)
+ =\lambda_j\bigl(x'y\nu(x)\bigr)
+ =\lambda_k\bigl(y\nu(x)\nu(x')\bigr)
+\]
+だから，非退化性より\(\nu(xx')=\nu(x)\nu(x')\)となる．
+添字の幅が\(d\)を超える積については両辺とも0である．
+また\(\nu\)は局所単位を保ち，
+\(x\in E_{i,i+d}\)に対して
+\(\lambda_{i+d}(\nu(x))=\lambda_i(x)\)を満たす．
+従って\(\nu\)は\(\ZZ\)-代数同型である．
+二次双対と添字の移動は可換なので，\(A\)の周期性も従う．
+これは\cite[Section 5, equation (5.1)]{BP94}の構成を
+本稿の添字で書いたものである．
+\end{proof}
+
+\(V_0,\ldots,V_{d-1}\)をそれぞれ\(\kk^d\)とし，
+\(V_{i+d}=V_i\)と置く．テンソル空間を
+\[
+ W_d=(V_0\otimes\cdots\otimes V_{d-1})^*
+\]
+と書く．\(w\in W_d\)から，因子を巡回的に並べ替えた形式
+\(w_i\in(V_i\otimes\cdots\otimes V_{i+d-1})^*\)を作る．
+これは\(w_{i+d}=w_i\)を満たし，
+\[
+ w_i(v_i,\ldots,v_{i+d-1})
+ =w_{i+1}(v_{i+1},\ldots,v_{i+d-1},v_i)
+\]
+となる．この巡回的な並べ替えには符号を付けない．
+
+テンソル\(\ZZ\)-代数を
+\[
+ T_{ij}=V_i\otimes\cdots\otimes V_{j-1}\quad(i<j),
+ \qquad T_{ii}=\kk
+\]
+とし，\(0\leq r\leq d\)についてflattening
+\begin{equation}
+\label{eq:cyclic-flattening}
+ C_{i,r}(w):T_{i,i+r}\longrightarrow T_{i+r,i+d}^*,
+ \qquad C_{i,r}(w)(x)(y)=w_i(x\otimes y)
+\end{equation}
+を定める．
+
+\begin{proposition}[Apolar商による復元]
+\label{prop:apolar-reconstruction}
+\(w\)が各因子について非退化，すなわち
+\(\rank C_{i,1}(w)=d\)であるとする．
+\[
+ I(w)_{i,i+r}=
+ \begin{cases}
+  \ker C_{i,r}(w),&0\leq r\leq d,\\
+  T_{i,i+r},&r>d
+ \end{cases}
+\]
+は\(T\)の両側イデアルである．商\(E(w)=T/I(w)\)は
+次数1で生成されるFrobenius \(\ZZ\)-代数であり，
+\begin{equation}
+\label{eq:apolar-dimension}
+ \dim_\kk E(w)_{i,i+r}=\rank C_{i,r}(w)
+ \quad(0\leq r\leq d)
+\end{equation}
+を満たす．逆に，次数1で生成される幅\(d\)のFrobenius
+\(\ZZ\)-代数で各次数1成分の次元が\(d\)であるものは，
+ある\(w\in W_d\)について\(E(w)\)とindexed同型である．
+\end{proposition}
+
+\begin{proof}
+右からの乗法についてのイデアル性はflatteningの定義から従う．
+左からの乗法については，\(w_i\)の巡回性によって左端の因子を右端へ
+移せば同じ議論になる．幅が\(d\)を超える部分は定義によりすべて
+イデアルに含まれる．
+\(w_i\)は\(E(w)_{i,i+d}\cong\kk\)を与える．
+\(T_{ij}\)と\(T_{j,i+d}\)の積を\(w_i\)で評価する双線型形式の
+左核は\(I(w)_{ij}\)であり，巡回性により右核も対応する
+\(I(w)_{j,i+d}\)である．従って商の乗法は完全双対である．
+次元公式は商の定義による．
+
+逆に，\(E\)の最高次成分のtrace\(\lambda_i\)を選び，
+命題\ref{prop:frobenius-periodicity}の\(\nu\)を用いて
+次数1成分を\(d\)周期に同一視する．
+連続する\(d\)個の次数1成分の積を\(\lambda_0\)で評価した形式を
+\(w\)とする．式\eqref{eq:nakayama-periodicity}により，他の始点での
+形式はちょうど\(w\)の巡回的な並べ替えとなる．
+次数1での生成性と完全双対により，\(T_{ij}\to E_{ij}\)の核は
+\(I(w)_{ij}\)に等しい．従って\(E\cong E(w)\)である．
+この復元は\cite[Proposition 5.6]{BP94}の具体形である．
+\end{proof}
+
+\subsection{二項係数型と二次性の有限検査}
+
+\begin{definition}
+\label{def:finite-tensor-loci}
+\(F_d\subset W_d\)を，すべての\(0\leq i<d\)，\(0\leq r\leq d\)に
+対して
+\begin{equation}
+\label{eq:binomial-flattening-ranks}
+ \rank C_{i,r}(w)=\binom dr
+\end{equation}
+を満たす点の集合とする．
+\(Q_d\subset F_d\)を\(E(w)\)が二次代数となる点の集合，
+\(K_d\subset Q_d\)を\(E(w)\)がKoszulとなる点の集合とする．
+\end{definition}
+
+\(F_d\)の条件は有限個の行列のrank条件である．
+最高次のrank条件も含めたので，\(w=0\)は含まれない．
+二次性も次の有限検査で判定できる．
+
+\begin{proposition}[二次性の検査範囲]
+\label{prop:quadratic-finite-test}
+\(w\in F_d\)とし，\(R_i=I(w)_{i,i+2}\)と置く．
+\(d=1\)の場合には\(R_i=T_{i,i+2}\)である．
+\(r\geq2\)について
+\[
+ L_{i,r}=
+ \sum_{s=0}^{r-2}
+ T_{i,i+s}\otimes R_{i+s}\otimes T_{i+s+2,i+r}
+ \subset T_{i,i+r}
+\]
+と定める．このとき\(w\in Q_d\)であるための必要十分条件は，
+\(0\leq i<d\)および\(2\leq r\leq d+1\)について
+\begin{equation}
+\label{eq:quadratic-rank-test}
+ \dim_\kk(T_{i,i+r}/L_{i,r})=
+ \begin{cases}
+  \binom dr,&r\leq d,\\
+  0,&r=d+1
+ \end{cases}
+\end{equation}
+が成り立つことである．従って\(Q_d\)は有効に記述できる可構成集合である．
+\end{proposition}
+
+\begin{proof}
+二次代数\(D=T/(R_i\mid i\in\ZZ)\)から\(E(w)\)への自然な全射を考える．
+\(D_{i,i+r}=T_{i,i+r}/L_{i,r}\)である．
+条件\eqref{eq:quadratic-rank-test}のうち\(r\leq d\)の部分は，
+この全射が該当する各成分で同型であることと同値である．
+\(r=d+1\)の条件から\(D\)のその幅のすべての成分は0になる．
+\(D\)は次数1で生成されるので，さらに大きい幅の成分もすべて0である．
+従って\(D\to E(w)\)は同型となる．必要性は明らかである．
+
+有効性について，式\eqref{eq:binomial-flattening-ranks}を
+小行列式の消滅と非消滅で表す．そのrankが一定の有限個の
+小行列式チャート上では，各\(R_i\)の基底を有理式として計算できる．
+これを使って\(L_{i,r}\)の生成行列を作り，分母を払って
+式\eqref{eq:quadratic-rank-test}を小行列式の条件に直す．
+チャート数と検査する\(i,r\)は有限なので，可構成な記述を得る．
+\end{proof}
+
+\begin{remark}
+上の\(d+1\)という検査範囲は，幅\(d\)のapolar商の
+\emph{二次性}に対するものである．Koszul性を同じ次数までの検査で
+認識できるとは主張していない．
+また，\(E(w)\)自身は無限個の頂点を持つので有限次元代数ではない．
+有限なのは，一周期に含まれる成分と乗法のデータである．
+族として扱う際は，rank条件を満たす被約局所閉部分と
+小行列式チャートを用いる．その上で各apolar成分はベクトル束となり，
+積も正則に定義される．可構成集合\(Q_d\)を必要に応じて有限個の
+被約局所閉層へ分ければ，次節の局所自由な代数族の仮定を満たす．
+非被約な基礎上でファイバーのrankが一定という条件だけから
+局所自由性を推論しているわけではない．
+\end{remark}
+
+\subsection{indexed同型類と群軌道}
+
+\(G_d=\prod_{i=0}^{d-1}\GL(V_i)\)を\(W_d\)に自然に作用させる．
+この作用は\(F_d,Q_d,K_d\)を保つ．
+
+\begin{theorem}[同型類の有限テンソル表示]
+\label{thm:tensor-orbit-classification}
+集合の間の全単射
+\begin{equation}
+\label{eq:orbit-classification}
+ \mathcal A_d\ \longleftrightarrow\ K_d(\kk)/G_d(\kk)
+\end{equation}
+がある．対応は\(w\mapsto E(w)^!\)で与えられる．
+さらに，\(w,w'\in Q_d\)から得られる二次代数
+\(E(w)^!,E(w')^!\)のindexed同型の有無は，有限個の多項式方程式と
+非消滅条件で決定できる．
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:frobenius-dual}および
+命題\ref{prop:apolar-reconstruction}により，
+\(\mathcal A_d\)のすべての対象は\(w\in K_d\)から得られ，
+逆に\(w\in K_d\)から得られる二次双対は\(\mathcal A_d\)に属する．
+
+\(E(w)\cong E(w')\)というindexed同型を\(\alpha\)とする．
+最初の\(d\)個の次数1成分への制限を\(g_i:V_i\to V_i\)と書く．
+最高次成分は1次元なので，ある\(c\in\kk^\times\)について
+\[
+ w'(g_0v_0,\ldots,g_{d-1}v_{d-1})
+ =c\,w(v_0,\ldots,v_{d-1})
+\]
+となる．\(g_0\)を\(c^{-1}g_0\)に置き換えれば，右辺の係数を1にできる．
+従って\(w,w'\)は同じ\(G_d\)-軌道に属する．
+ここでは\(\alpha\)が選んだtraceや周期同型を保つとは仮定していない．
+
+逆に，このテンソルの等式を満たす\((g_i)\in G_d\)があれば，
+\(g_{i+d}=g_i\)として全次数1成分へ延長する．
+得られるテンソル\(\ZZ\)-代数の同型はすべてのapolar核を保ち，
+\(E(w)\cong E(w')\)を与える．
+二次双対は二次代数上で対合であるから，\(E(w)^!\)の同型についても
+同じ条件となる．これで全単射を得る．
+
+最後に，未知行列\(g_i\)について上のテンソル等式を係数比較し，
+補助変数\(z_i\)を用いて\(z_i\det(g_i)-1=0\)を加える．
+これは有限個の可換多項式方程式である．
+従って代数閉体上の消去・可解性判定によって同型の有無を決定できる．
+具体的な入力についての計算可能性は，係数が有効に与えられていることを
+前提とする．任意の複素数を小数近似だけで入力する意味ではない．
+\end{proof}
+
+\begin{remark}[群oidやstackとの区別]
+\label{rem:orbit-stack-caution}
+式\eqref{eq:orbit-classification}は\emph{同型類の集合}についての主張である．
+traceを忘れた\(\ZZ\)-代数の全自己同型を含む群oidと
+\([K_d/G_d]\)の同値を主張しない．
+例えば\(d=1\)では非零テンソルは一つの\(\GL_1\)-軌道であり，
+その安定化群は自明である．一方，\(\kk[x]\)の\(\ZZ\)-代数では，
+各矢印\(i\to i+1\)を独立な非零スカラー\(a_i\)倍することにより
+\((\kk^\times)^\ZZ\)のindexed自己同型が得られる．
+この差は，同型類の全単射と両立する．
+
+添字の原点の移動も同一視する別の分類問題では，
+\(d\)周期性によりテンソルの巡回的な因子の移動をさらに考慮する必要がある．
+通常の次数付き代数の次数を保つ同型による分類も，本稿の分類とは区別する．
+\end{remark}
+
+\begin{example}[可換点]
+\label{ex:determinant-point}
+各\(V_i\)を\(\kk^d\)と同一視し，\(w=\det\)とすると，
+\(E(w)\)は外積代数\(\bigwedge^\bullet\kk^d\)に付随する
+\(\ZZ\)-代数である．巡回的な並べ替えによる最高次traceの符号は
+apolar核を変えない．外積の完全双対から
+\(\rank C_{i,r}(w)=\binom dr\)を得る．
+そのKoszul双対は\(\kk[x_1,\ldots,x_d]\)に付随する\(\ZZ\)-代数である．
+従って\(K_d\)はすべての\(d\geq1\)で非空である．
+これは\cite[Example 5.4]{BP94}の可換例でもある．
+\end{example}
+
+\begin{corollary}[大域次元1および2]
+\label{cor:d-one-two}
+\(d=1,2\)では\(F_d=Q_d=K_d\)であり，
+\(\mathcal A_d\)は一つのindexed同型類からなる．
+代表元は\(\kk[x_1,\ldots,x_d]\)に付随する\(\ZZ\)-代数である．
+\end{corollary}
+
+\begin{proof}
+\(d=1\)では非零線型形式の集合に\(\GL_1\)が推移的に作用する．
+\(d=2\)では\(F_2\)は非退化双線型形式の集合であり，
+\(\GL_2\times\GL_2\)が推移的に作用する．
+いずれの軌道も例\ref{ex:determinant-point}の可換点を含むので，
+すべての点のapolar商は二次かつKoszulである．
+\end{proof}
+
+\begin{remark}[残る有限性の問題]
+\label{rem:remaining-koszul-recognition}
+本節で有限計算へ帰着したのは，\(F_d,Q_d\)の記述，
+一つの候補からの再構成，および二つの候補のindexed同型判定である．
+任意の\(d\)で\(K_d\)を有限個の可換多項式条件として有効に記述できるか，
+またKoszul性に有効な有限次数の検査範囲が存在するかは，
+これらの命題からは従わない．
+従って式\eqref{eq:orbit-classification}だけをもって，
+全次元の有限分類計算が完成したと解釈してはならない．
+\end{remark}

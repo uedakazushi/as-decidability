@@ -1,0 +1,12 @@
+# 原稿と組版
+
+2026-12-10 / v0.1
+
+主原稿は **as-decidability.tex**。日本語LuaLaTeXの研究草稿で、一般次元の有限認識の解決を主張していない。本文はfinite-model.tex、finite-detection.tex、low-and-certificates.texの三節群へ分け、同一論文として読む。証明の所在は主原稿の定理・節を参照する。
+
+repoルートで `latexmk`、または `latexmk papers/as-decidability.tex` を実行する。LuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。出力は `build/as-decidability.pdf`、SyncTeXは同じbuild/。PDFと中間物は追跡しない。
+
+VS Codeではrepo全体を開き、LaTeX Workshopの既定レシピを使う。分割原稿には `% !TeX root = ../as-decidability.tex` を置く。エンジンを迂回するprogram指定は置かない。テンプレートと設定はresearch-hubの2026-11-20版を参考にした。
+
+引用・書誌はreferences.bib、一次資料確認箇所はresearch/LITERATURE.md、実際の確認範囲はresearch/VALIDATION.mdへ置く。AIによる調査・執筆・計算支援を本文に明記する。
+

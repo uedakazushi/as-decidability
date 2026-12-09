@@ -1,0 +1,260 @@
+% !TeX root = ../as-decidability.tex
+
+\section{大域次元3での有限判定と有限生成による十分条件}
+\label{sec:low-and-certificates}
+
+本節では，前節までの一般的な帰着に対し，二つの具体的な進め方を示す．
+大域次元3ではBondal--Polishchukの幾何学的テンソルの判定によって，
+正則locusの有効な開集合としての記述が得られる．
+これは既知の定理の有効計算への帰結であり，新しい分類定理とは主張しない．
+後半では，任意次元に対して，有限Koszul候補複体のホモロジーの
+有限生成性から一様な有限判定を導く十分条件を証明する．
+その仮定が普遍的な候補族に成立することは，ここでは証明しない．
+
+\subsection{三変数テンソルのslice rankによる判定}
+
+\(d=3\)とし，命題\ref{prop:apolar-reconstruction}の記号を用いる．
+\(V_0,V_1,V_2\)は3次元であり，
+\[
+ W_3=(V_0\otimes V_1\otimes V_2)^*.
+\]
+\(w\in W_3\)，\(a\in\{0,1,2\}\)，\(u\in V_a\)に対し，
+\(u\)を第\(a\)引数へ代入した残りの二引数の双線型形式を
+\(w_{a,u}\)と書く．その行列表現を\(M_a(w,u)\)とする．
+\(M_a(w,u)\)は\(3\times3\)行列であり，その成分は\(w\)の係数と
+\(u\)の座標について双線型である．
+
+\begin{definition}
+\label{def:geometric-three-tensor}
+\(w\)が\emph{幾何学的}であるとは，すべての\(a\in\{0,1,2\}\)と
+\(0\ne u\in V_a\)について
+\begin{equation}
+\label{eq:geometric-slice-condition}
+ \rank M_a(w,u)\geq2
+\end{equation}
+が成り立つことをいう．その集合を\(W_3^{\mathrm{geom}}\)と書く．
+\end{definition}
+
+\begin{theorem}[Bondal--Polishchukの判定の適用]
+\label{thm:three-dimensional-recognition}
+\(K_3=W_3^{\mathrm{geom}}\)である．特に，\(w\in F_3\)について，
+次の条件は同値である．
+\begin{enumerate}
+ \item \(E(w)\)はKoszulである．
+ \item \(E(w)^!\)は定義\ref{def:binomial-as}の次元3の対象である．
+ \item 式\eqref{eq:geometric-slice-condition}が成り立つ．
+\end{enumerate}
+条件(3)は，二次性を別途仮定せずに\(E(w)\)の二次性も含意する．
+\end{theorem}
+
+\begin{proof}
+\(w\in F_3\)のapolar商\(E(w)\)は，次数1で生成され，幅3であり，
+次数1の各成分が3次元であるFrobenius \(\ZZ\)-代数である．
+\cite[Theorem 7.4の直後のCorollary, p.~254]{BP94}は，
+この条件の下で量子行列式が幾何学的ならば代数がKoszulであることを示す．
+逆向きは\cite[Theorem 7.6, p.~254]{BP94}である．
+従って(1)と(3)は同値である．(1)から(2)は
+命題\ref{prop:frobenius-dual}による．逆に(2)を仮定すると，
+\(A=E(w)^!\)の二次双対\(A^!\)は同命題により二項係数型の次元を持つ．
+ここで\(E(w)\)がまだ二次とは限らない場合の\(E(w)^!\)は，
+その次数1の生成元と次数2の関係から定義する二次双対を意味する．
+自然な全射\(A^!\to E(w)\)は，各幅の両辺の次元が
+\(1,3,3,1\)で一致し，幅3を超える部分がともに0なので同型である．
+従って\(E(w)\cong A^!\)もKoszulであり，(1)を得る．
+
+式\eqref{eq:geometric-slice-condition}を満たすテンソルは
+各引数について非退化である．3次元の場合，幅1と幅2のflatteningは
+互いに転置なので，この非退化性は\(w\in F_3\)と同値である．
+従って\(W_3^{\mathrm{geom}}\subset F_3\)であり，前段落と合わせて
+\(K_3=W_3^{\mathrm{geom}}\)を得る．Koszul代数は二次代数であるから，
+最後の主張も従う．
+\end{proof}
+
+\begin{proposition}[開性と具体的な有限計算]
+\label{prop:three-dimensional-effective-open}
+\(K_3\)は\(W_3\)の\(G_3\)-不変な開集合であり，
+有限個の可換多項式条件として有効に記述できる．
+有効な係数で与えられた\(w\)の所属判定には，
+9個のアフィンチャート上のイデアルの単位性判定で十分である．
+従って\(\mathcal A_3\)は，定理\ref{thm:fd-orbits}の意味で
+有限計算により分類できる．
+\end{proposition}
+
+\begin{proof}
+各\(a\)について閉部分集合
+\[
+ \Sigma_a=\{(w,[u])\in W_3\times\mathbf P(V_a)
+       \mid \text{\(M_a(w,u)\)の全ての\(2\times2\)小行列式が0}\}
+\]
+を考える．\(u\)に関して斉次な方程式なので，これは射影空間上で
+定義される．射影\(\pi_a:W_3\times\mathbf P(V_a)\to W_3\)は固有であり，
+\(D_a=\pi_a(\Sigma_a)\)は閉集合である．定理
+\ref{thm:three-dimensional-recognition}より
+\[
+ K_3=W_3\setminus(D_0\cup D_1\cup D_2).
+\]
+条件は基底変換に不変であるから，この開集合は\(G_3\)-不変である．
+射影消去，または各アフィンチャートにおける可構成像の有効計算によって，
+\(D_a\)と\(K_3\)を有限個の多項式条件として求められる．
+
+具体的な\(w\)については，各\(a\)に対し\(\mathbf P(V_a)\)の
+3個のチャート\(u_b\ne0\)を用い，\(u_b=1\)と置く．
+残り2変数の多項式環で，\(M_a(w,u)\)の全ての\(2\times2\)小行列式が
+生成するイデアルを\(J_{a,b}(w)\)とする．代数閉性と
+Hilbertの零点定理により，そのチャートに悪いsliceが存在しないことは
+\(1\in J_{a,b}(w)\)と同値である．従って
+\[
+ w\in K_3
+ \quad\Longleftrightarrow\quad
+ J_{a,b}(w)=(1)\qquad(0\leq a,b\leq2)
+\]
+となる．9個のGr\"obner基底を計算すれば判定できる．
+最後に，定理\ref{thm:tensor-orbit-classification}と
+定理\ref{thm:fd-orbits}をこの有効な開集合へ適用する．
+\end{proof}
+
+\begin{remark}[有限次数の判定との関係]
+\label{rem:three-dimensional-cutoff}
+命題\ref{prop:three-dimensional-effective-open}と
+系\ref{cor:fd-effective}を合わせると，\(F_3\)上のbar複体についても
+一様な有限内部次数を有効に求めるアルゴリズムが得られる．
+これは，得られた幾何学的locusと有限次数のKoszul locusの一致を
+順に調べることで停止する探索であり，具体的な小さい数値を
+あらかじめ与える主張ではない．
+
+より短い判定を検討する際には，\cite[Lemma 7.7および
+Theorem 7.6の証明, pp.~254--256]{BP94}の仮定の区別が有用である．
+Lemma 7.7は，幅3の\emph{二次}Frobenius \(\ZZ\)-代数\(E\)に対し，
+\(E^!\)の次数1の元が非零の左零因子と右零因子を同時に持つことを
+排除する．この補題にKoszul性の仮定はない．
+Theorem 7.6の証明で非幾何学的テンソルを四つの形へ帰着する際の，
+rank 1の二つのsliceに対応する\(uv\ne0\)の場合，
+\(W\cap(x\otimes V^*)\ne0\)の場合，および
+\(\dim(W\cap P\otimes Q)=2\)の場合の排除は，いずれもこの補題による．
+従ってこの帰着は二次性を持つ候補全体に適用できる．
+この観察だけから特定の内部次数を認識範囲として採用することはせず，
+各形の双対の低次数次元とbar条件との対応を別途確認する必要がある．
+\end{remark}
+
+\subsection{有限Koszul候補複体のホモロジーによる十分条件}
+
+以下の補題は，一つの有界複体に関する主張である．
+二次代数\(A=E^!\)に対して，\(E\)の幅が\(d\)ならば，
+\(E\)から作られる\(A\)上のKoszul候補複体は長さ\(d\)である．
+augmentationを含めたその複体が完全であることがKoszul性に対応する．
+周期的な\(\ZZ\)-代数の場合は一周期をまとめ，
+次数零部分に有限個の冪等元を持つ通常の次数付き代数として扱える．
+
+\begin{lemma}[有限ホモロジー生成からの一様有限判定]
+\label{lem:homology-generation-cutoff}
+\(R\)を可換Noether環，\(A=\bigoplus_{n\geq0}A_n\)を
+\(R\)を中心に持つ非負次数付き代数とする．
+\(K_\bullet\)を次数付き右\(A\)-加群の有界複体とし，微分は内部次数0とする．
+次を仮定する．
+\begin{enumerate}
+ \item ある整数\(n_0\)について\((K_i)_n=0\)が全ての\(i\)と
+ \(n<n_0\)で成り立つ．各\((K_i)_n\)は有限生成射影\(R\)-加群である．
+ \item 各\(H_i(K_\bullet)\)は次数付き右\(A\)-加群として有限生成である．
+ \item 整数\(B\geq n_0\)が，全ての\(H_i(K_\bullet)\)の
+ 斉次生成元の次数の上界として与えられている．
+\end{enumerate}
+このとき，任意の\(\mathfrak p\in\Spec R\)について，次は同値である．
+\begin{enumerate}
+ \item \(K_\bullet\otimes_R\kappa(\mathfrak p)\)は全ての内部次数で完全である．
+ \item \(n_0\leq n\leq B\)の全ての\(n\)について，
+ \((K_\bullet)_n\otimes_R\kappa(\mathfrak p)\)は完全である．
+\end{enumerate}
+従って，この複体のファイバーが完全となる点の集合は開である．
+\end{lemma}
+
+\begin{proof}
+(1)から(2)は明らかである．(2)を仮定して\(R_{\mathfrak p}\)へ
+局所化する．以下ではこの局所環を\(R'\)，その剰余体を\(k'\)と書く．
+固定した\(n\)について，\((K_\bullet)_n\otimes_RR'\)は
+有限生成自由\(R'\)-加群の有界複体である．
+その\(k'\)への還元が完全ならば，元の複体も分裂完全である．
+実際，最も右の非零項への写像は還元後に全射なので，
+Nakayamaの補題により全射である．標的が自由なので分裂し，
+この分裂した二項複体を取り除いて帰納的に繰り返せばよい．
+
+従って，\(n_0\leq n\leq B\)について
+\[
+ H_i(K_\bullet)_n\otimes_R R'=0
+\]
+となる．局所化は完全関手であり，内部次数ごとのホモロジーと可換である．
+仮定(3)の斉次生成元は全てこの範囲の次数に属するので，
+\(H_i(K_\bullet)\otimes_RR'=0\)が全ての\(i\)で成り立つ．
+従って\(K_\bullet\otimes_RR'\)は完全である．
+
+この段階で任意の剰余体への基底変換を行うには，平坦性を使う必要がある．
+各項は射影\(R'\)-加群の直和なので\(R'\)-平坦である．
+有界な完全複体の右端から帰納すると，全てのcycleも平坦となる．
+すなわち，右端のcycleから始めて
+\[
+ 0\longrightarrow Z_i\longrightarrow K_i\otimes_RR'
+       \longrightarrow Z_{i-1}\longrightarrow0
+\]
+を用い，中央と右端が平坦ならば左端も平坦であることを適用する．
+これらの短完全列を\(k'\)とテンソルしても完全性は保たれるので，
+\(K_\bullet\otimes_R k'\)は完全である．これで(1)を得る．
+
+最後に，有限生成射影加群の有界複体のファイバー完全性は開条件である．
+各項を自由にする開集合上で，ある項での完全性は
+隣り合う二つの微分行列のrankの和がその項の階数と等しいことに対応する．
+複体の条件によりrankの和は階数を超えないから，この等式は
+有限個の小行列式の非消滅条件の和集合で表せる．
+検査する内部次数と複体の項は有限個なので，所要の集合は開である．
+\end{proof}
+
+\begin{corollary}[右coherent性の下での存在と有効化]
+\label{cor:coherent-koszul-certificate}
+補題\ref{lem:homology-generation-cutoff}の\(A\)について，各\(A_n\)が
+有限生成射影\(R\)-加群であると仮定する．
+\(K_\bullet\)が有限個の内部次数シフトを持つ有限生成自由右\(A\)-加群の
+有界複体であり，必要に応じて有限表示のaugmentation項を含むとする．
+augmentation項も内部次数ごとに有限生成射影\(R\)-加群と仮定する．
+\(A\)が右coherentならば，ある\(B\)が存在して
+補題\ref{lem:homology-generation-cutoff}の有限判定が成り立つ．
+特に，右Noether性はその十分条件である．
+
+さらに，この複体のホモロジーの有限斉次生成系を証明書付きで
+計算できる場合には，その生成次数の最大値として\(B\)を計算できる．
+基礎環，複体および必要な有限個の内部次数の成分が有効に与えられていれば，
+完全性のlocusを有限個の多項式条件として計算できる．
+\end{corollary}
+
+\begin{proof}
+右coherent環上の有限表示右加群の圏は核と余核に関して閉じている．
+従って\(K_\bullet\)の各ホモロジーは有限表示，特に有限生成である．
+複体と写像は次数付きなので，有限生成元をその有限個の斉次成分に
+置き換えれば，有限斉次生成系を取れる．複体は有界であるから，
+全ホモロジーの生成次数に共通する有限の上界\(B\)が存在する．
+補題\ref{lem:homology-generation-cutoff}を適用する．
+
+有効性の追加仮定の下では，この生成系から\(B\)を読み取れる．
+各内部次数の有限行列を作り，証明の最後のrank条件を
+小行列式によって記述すればよい．有限生成射影加群については，
+有限個の自由化する開集合上でこの計算を行う．
+\end{proof}
+
+\begin{remark}[普遍族への適用に残る仮定]
+\label{rem:homology-certificate-limitations}
+この十分条件でcoherent性またはNoether性を要求する代数は，
+有限幅のFrobenius双対\(E\)ではなく，その無限次元二次双対\(A=E^!\)である．
+一周期にまとめた\(E\)が有限次元，従ってNoether的であることは，
+\(A\)上の有限Koszul候補複体のホモロジーの有限生成性を含意しない．
+
+また，\(E\)の各成分の次元が一定であることから，\(A\)の全ての
+次数成分の局所自由性が従うわけではない．普遍候補族でこの議論を使うには，
+全次数にわたる\(R\)-平坦性，\(A\)上の必要な有限生成性，
+および生成次数の有効な取得を，それぞれ証明する必要がある．
+個々のファイバーのNoether性や，有限個の次数での平坦性だけでは
+これらの仮定を満たさない．coherent性から得られる上界の存在と，
+その上界を計算するアルゴリズムも別の主張である．
+
+有限Gr\"obner基底，有限syzygy計算，Koszul filtrationなどによって
+証明書を構成できる部分族では，この補題や
+命題\ref{prop:fd-certificates}が有効化の道筋を与える．
+それらの証明書が全ての二項係数型候補を覆うことは未証明である．
+従って本節は，次元3を超える一般の有限認識を結論するものではない．
+\end{remark}
