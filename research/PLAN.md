@@ -1,6 +1,6 @@
 # AS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-10 / v0.4
+2026-12-10 / v0.5
 
 ## 研究固有の目標
 
@@ -23,8 +23,13 @@
 - **任意次元とindexed版・本文に証明：** 既知Koszul商H_B=(1−t²)/(1−t)^dと、次数d+1までの二項係数型Frobenius双対からAS正則性を認識する。有限Koszul双加群分解によりNoether性を仮定せず通常の大域次元まで評価する。有限周期版はTor₁の頂点置換を明示する。`ne-finite-recognition`、`ine-recognition`。商の性質と全対象への被覆は入力であって結論ではない。
 - **被覆の構造的制約・本文に証明：** 正則正規次数m族はA≅A(m)を与え、binomial型ではgcd(d,m)周期性が従う。二次族は最小正周期4の対象を扱えず、通常gradedの非捩れ楕円Sklyaninにも二次正規元はない。`ine-period-obstruction`、`ne-elliptic-normal-obstruction`。外積代数6変数の例は商のKoszul入力を除けないことを示し、低次数乗法を厳密検算した。
 - **高次数の持上げ・本文に証明、新規性未確定：** m≥3の正規正則商BがK₂、H_B=(1−t^m)/(1−t)^d、H_(A!)=(1+t)^dなら、mが偶数またはm≥dのときAはKoszul。Extの正規作用素uと欠損のEuler恒等式を用い、奇数の境界m=dも扱う。`hne-koszul-lift`。Frobenius性はKoszul持上げ自体には不要。
-- **Frobenius性による強化・本文に証明：** 双対EがFrobeniusなら、mが偶数または2m>dまでKoszul持上げとAS認識の範囲が広がる。安定したu-torsion核KのHilbert多項式の(1+t^m)による整除性と、非零右イデアルの最高次数への積を使う。`hne-frobenius-lift`。indexed版でも成立し、奇数2m≤dは残る。
+- **Frobenius性による強化・本文に証明：** 双対EがFrobeniusなら、mが偶数または2m>dまでKoszul持上げとAS認識の範囲が広がる。安定したu-torsion核KのHilbert多項式の(1+t^m)による整除性と、非零右イデアルの最高次数への積を使う。`hne-frobenius-lift`。indexed版でも成立し、奇数2m≤dには以下の追加条件を用いる。
 - **反標準切断の有限認識・追加入力付きで本文に証明：** m=d≥3では、商のK₂性と全Hilbert式を独立に認証すれば、Aの幅2dとA!の幅d+1までで正規正則性とAS性を認識できる。通常gradedと有限周期indexedの双方を証明し、d=4は幅8と幅5。`hne-anticanonical`、`hine-recognition`。m=dは余分な短周期性を強制しない。固定周期で有効な商証明書族があれば支持は有効可構成。三次・四次Fermat商の内部次数1–5のTorを有理数上で独立検算したが、全K₂生成性の有限判定とは区別する。
+- **全奇数次数の追加十分条件・本文に証明：** 安定核Kは両側イデアルであり、奇数mでは(1+t^m)|H_K(t)。indexed版では始点置換Pを保ちh_K(t)∈(I+t^mP)Z[t]^pとなる。この条件のイデアルの不存在は有限個のGrassmann多様体上の有効開条件であり、K=0とAS認識を保証する。`tic-finite-recognition`、`tic-indexed-recognition`。全対象で不存在が成立するとは主張しない。
+- **境界d=2mの簡約・本文に証明：** 全非零の次数一元xについてrank(x·:E_(m−1)→E_m)≥2なら上記のイデアルは存在しない。indexed版は各始点で同じ型の乗法を調べる。外積代数で成立し、その周囲の開集合を認証する。`tic-boundary-rank`。rank条件の自動性は未証明。
+- **商の有限認証・本文に証明：** 有限の代数Gröbner基底と必要な像の加群Gröbner基底から全Hilbert有理関数を計算し、周期的分解の完全性を有限検査する。Cassidy–Shelton行列も一周期のrank検査に帰着する。固定した型の支持は有効可構成。`k2-periodic-certificate`、`k2-constructible-certificates`。未知のambient AS性は用いないが、全商がこの型を持つことは未証明。
+- **全係数の基準例・既知理論の明示化と厳密計算：** 任意の非零可換斉次超曲面のTate分解、Yoneda chain map、全K₂生成性を明示。d=m=4の35係数普遍式とFermat式に対し16×16行列恒等式を整数多項式環で検証した。量子多項式環の正規超曲面もFerraro–Mooreのcolor DG理論により有限係数比較で認証できる。`tate-commutative-certificate`、`tate-quantum-certificate`。周期1・PBW coverの基準例であり、一般被覆ではない。
+- **証明書の適用制限・本文に証明：** Phanの本質的Gröbner基底によるK₂証明書を高次数商へ適用できれば、二次coverは既にPBWである。`k2-essential-pbw-obstruction`。通常のGröbner基底を用いる周期分解証明書には本質性を課さない。
 
 これらの一般帰着は公開一次文献と本文内の議論に基づく。as4には通常graded四次元の有限係数被覆・Koszul開性・有限判定、nc-p3には構成可能被覆の有限bar証明書が既に記載されている。本研究の一般原理はそれらと照合して任意次元へ抽出するもので、独立した新規性を主張しない。一般次元の有限認識は未解決。既存分類の大きな依存網を今回独立監査したとは扱わず、一般原理そのものは他repoの全分類を前提にしない。
 
@@ -34,12 +39,12 @@
 
 ## 優先課題と着手方法
 
-一般次元の停止は未証明である。既存の非可換del Pezzo・as4・nc-p3研究から認識法を抽出する方針の下で、二次商の認識に加え、K₂商を入力する反標準次数m=dの認識を得た。二次族の短周期性の障害を避けて高次数へ進む理由は保たれ、Koszul持上げはこの入力の下で解決した。核心は商の全次数性質を循環せず有限に認証することと、全対象被覆である。filtrationと楕円障害の成果を保持する。
+一般次元の停止は未証明である。既存の非可換del Pezzo・as4・nc-p3研究から認識法を抽出し、反標準次数m=dの持上げと、商の全次数性質を循環せずに認証する周期的有限証明書を得た。二次族の短周期性の障害を避けて高次数へ進む理由は保たれている。現在の核心は、この有限証明書を非PBW・非周期1の商で実現することと、複数の証明書型による全対象被覆である。filtrationと楕円障害の成果を保持する。
 
-1. **反標準商のK₂性を独立に有限認証する。** `hne-koszul-lift`、`hine-recognition`を使うための入力証明書を構成する。Cassidy–Sheltonの最小分解の行列判定と、有限に記述した周期的なtailを比較する。CCKM16 Proposition 2.4は正規正則元と与えたtwisted matrix factorizationから全tailの完全性を保証するが、Theorem 4.2によるtailの存在はambientの有限大域次元を仮定するため、未知のAS性の認証へ循環して用いない。三次楕円商を基準に、d=m=4の商の有限データへ進む。全Extを表す有限C[u]加群表示が独立に認証されればu-torsionの判定に使えるが、その表示を任意有限関係から計算できるとは仮定しない。
+1. **非PBW・非周期1の商で有限証明書を実現する。** `k2-periodic-certificate` の入力は代数・像の有限Gröbner基底、有限な前半、自己同型で輸送される周期行列である。d=m=4の既知非PBW族を一つ選び、各入力が実際に有限に得られるかを調べる。有限二側基底から有限加群基底は自動的には従わず、Phanの本質的基底はPBW制限を持つ。周期1での実現と一般indexed版への拡張を別に行う。CCKM16 Proposition 2.4を別のtail証明書として使う場合も、gの正則性を独立に保証する。Theorem 4.2のtail存在はambient有限大域次元を仮定するため、未知AS性の認証へ循環して使わない。
 2. **既存の有限認識の最小入力を抽出する。** as4の `cor:constructible-as-relation-locus` と `thm:moduli-frobenius-koszul-open`、nc-p3の `thm:constructible-cover-finite-certificate` を固定出典で照合する。as4から必要なのは各係数族の全許容点のAS性と全対象被覆であり、277成分の分解全体は認識の入力ではない。全分類を用いる前に必要依存を確認し、個別のOre・中心拡大・filtration証明は独立に利用する。
 3. **幾何的証明書と全indexed被覆。** 有限foundation、avatar、spherical helixの認識を有限型の係数空間と候補テンソルへの可構成対応に翻訳する。全helixのacyclicity、heart・ampleness、二項係数型と多項式増大を有限foundationだけから仮定しない。二次正規族の認証済み支持は周期2部分に限られるため、最小周期4を扱うには次数4の族、可逆双加群による切断、または非正規の構成が必要になる。固定したd周期表示と正規族自身のm周期表示の両立も別途確認する。
-4. **証明書の組合せと楕円障害の公表可能性。** PBW、Ore、正則列、有限・記号式filtration、幾何的復元を組み合わせる。全次数平坦性＋ホモロジー有限生成の道筋も保持する。楕円型の消滅イデアル対応・colon閉性を監査し、Piontkovski03 Question 7.3の後続研究・ATV原典を追う。新規性が確定するまでは新しい解決の優先権を主張しない。
+4. **双対イデアル条件と証明書の被覆範囲。** 奇数m、d=2mの境界では `tic-boundary-rank` の射影rank locusを調べる。最初はm=3,d=6の二次Frobenius族で、rank条件の自動性または反例を探索する。検査対象のイデアルが存在しても実際のu-torsionとは限らない。PBW、Ore、正則列、filtration、周期的分解、幾何的復元の型を併用し、全次数平坦性＋ホモロジー有限生成の道筋も保持する。楕円型のcolon閉性とPiontkovski03 Question 7.3の後続研究・ATV原典を精査し、新規性確定までは優先権を主張しない。
 5. **三次元の数値cutoffと効果性。** BP94 §7の四標準形の関係を正確に転記し次数4・5を再計算する。cutoffの存在と一様計算、正則性の認識と保証付き同型判定、集合とstackを区別する。
 
 具体的計算は `code/`、未完の道筋と方法の障害は [NOTES.md](NOTES.md)、一次資料は [LITERATURE.md](LITERATURE.md)。必要な箇所だけ読んで再開できる構成を維持する。

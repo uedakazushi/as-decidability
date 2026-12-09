@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.4。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.5。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -103,7 +103,9 @@ Polishchuk–Positselski, *Quadratic Algebras*, University Lecture Series 37, AM
 
 Thomas Cassidy and Brad Shelton, *Generalizing the notion of Koszul algebra*, Math. Z. 260 (2008), 93–114, [DOI:10.1007/s00209-007-0263-8](https://doi.org/10.1007/s00209-007-0263-8)。書誌は[出版社](https://link.springer.com/article/10.1007/s00209-007-0263-8)、以下の番号と本文は[arXiv:0704.3752v1](https://arxiv.org/pdf/0704.3752v1)で確認した。ここでは拡大をA、商をB=A/(g)、deg(g)=mと書く。
 
-- Definition 1.1：K₂とはYoneda代数がExt¹とExt²で生成されること。二次K₂代数はKoszulである。Theorem 4.4の行列条件は全分解段数に及び、一般には有限検査そのものではない。
+- Definition 1.1：K₂とはYoneda代数がExt¹とExt²で生成されること。二次K₂代数はKoszulである。
+- Theorem 4.4, 原稿p.9：最小graded自由分解Qの微分の自由代数への斉次持上げをM̂_n、I′=VI+IVとする。L_nはM̂_nの線型部分、E_nはM̂_n M̂_{n−1}のI/I′への像である。代数がK₂であることと、すべての2<n≤pd(k)についてQ_nが有限生成で、連結行列[L_n:E_n]の行が体上線型独立であることが同値。これは**完全な最小分解**を入力とする全段数条件であり、単なる複体や初期行列からの無条件の有限判定ではない。
+- Theorem 5.3, 原稿pp.14–15：有限個の単項式関係について、関係の有限なproper left endsから最小左annihilatorを再帰的に構成する有限のK₂判定を与える。Phanの判定と組み合わせる場合の単項式側の有限計算に用いる。
 - §6, Lemmas 6.1–6.2、Theorem 6.3、式(6.1)–(6.2), 原稿pp.19–20：gが正則正規なら、同一edge map φ*:Ext_B(k,k)→Ext_A(k,k)を持つ右加群・左加群の二つの長完全列がある。この段階でAのKoszul性・K₂性・中心性は仮定しない。両列を同一の双加群長完全列とみなしてはいけない。
 - Theorem 7.4はBのK₂代数性に加えてA上のK₂加群性を要求する。Theorem 8.1によるK₂性の持上げはm=1の場合である。m>1の正則主商ではA上のExt¹(B,k)の内部次数がmなので、Theorem 7.4の加群仮定は自動的には成立しない。
 - Theorem 9.1：m>1、AがK₂、γ:Ext²_A(k,k)→Ext¹_B(k,k(m))が零なら、BはK₂、標準類u∈Ext_B^{2,m}(k,k)は正則正規で、Ext_A≅Ext_B/(u)。直後の次数説明よりAが二次ならγ=0。これは拡大から商への結果であり、無条件の逆ではない。
@@ -116,7 +118,39 @@ Thomas Cassidy, Andrew Conner, Ellen Kirkman, W. Frank Moore, *Periodic free res
 
 Definition 2.2とProposition 2.4は、正則正規元fと有限なtwisted matrix factorizationから、商上の全次数で完全な分解を構成する。Lemma 2.11はreduced性と最小性の対応を与える。これらはambient代数の有限大域次元やNoether性を仮定しない。Theorem 4.2による高次syzygyの行列分解の**存在**はambientの有限大域次元を仮定する。Corollary 4.4では剰余体の分解が最終的に2周期となり、正規化自己同型の有限位数は不要である。Theorem 5.8の特異圏との同値には左Noether・AS regular仮定がある。
 
-本研究では外部から与えられた有限行列による分解の末尾を検証する候補としてProposition 2.4を参照する。Theorem 4.2の存在を、認識対象自身の有限大域次元の証明に先取りして使うことはできない。有限な末尾とCassidy–Sheltonの全段数行列条件を結ぶ有効なK₂証明書族の構成・全対象被覆は別の未完課題である。
+本研究では外部から与えられた有限行列による分解の末尾を検証する候補としてProposition 2.4を参照する。Theorem 4.2の存在を、認識対象自身の有限大域次元の証明に先取りして使うことはできない。有限な周期末尾とCassidy–Sheltonの行列条件を結ぶ証明書は、下記の加群Gröbner基底から完全性を独立に認証する形で本稿に与える。その証明書を全対象が持つという被覆は未証明である。
+
+### Bergman (1978)：有限な代数・加群還元による完全性の認証
+
+George M. Bergman, *The diamond lemma for ring theory*, Adv. Math. 29 (1978), 178–218, [DOI:10.1016/0001-8708(78)90010-5](https://doi.org/10.1016/0001-8708(78)90010-5)。[出版本文](https://jthartwig.net/F20-699/papers/Bergman-1978.pdf)、[著者による訂正](https://math.berkeley.edu/~gbergman/papers/updates/diamond.html)。
+
+Theorem 1.2, pp.181–182は、降鎖条件を持つ両側積と両立する順序について、包含・重なりambiguityの解消と既約語の基底性を同値にする。§9.4–9.5, pp.203–204はk線型圏と有限生成自由加群の商へ同じ議論を拡張し、代数還元と加群還元の混合ambiguityを明示する。著者訂正のLemma 1.1(ii)の帰納法補強も確認した。
+
+本稿では有限斉次代数Gröbner基底に加え、有限個の微分像の加群Gröbner基底と所属の証人を入力する。既約な加群語は有限個の禁止部分語と端の条件で記述できるので、そのHilbert級数を有限オートマトンから有理式として計算できる。複体条件とH(P_n)=H(im d_n)+H(im d_{n+1})を合わせて全内部次数の完全性を保証し、自己同型で捩れた周期末尾へ移す。このHilbert計算と周期化は本稿で説明する帰結であり、Bergmanの定理自体がK₂性や周期分解の存在を主張するわけではない。
+
+参考として、Seok-Jin Kang and Kyu-Hwan Lee, *Gröbner–Shirshov bases for representation theory*, J. Korean Math. Soc. 37(1) (2000), 55–72の[著者公開本文](https://www2.math.uconn.edu/~khlee/Papers/GS-pair.pdf)、Definition 2.5とTheorems 3.1–3.2にも加群のComposition Lemmaがある。一方Green–Solberg, *An algorithmic approach to resolutions*, J. Symbolic Comput. 42 (2007), 1012–1033, [DOI:10.1016/j.jsc.2007.05.002](https://doi.org/10.1016/j.jsc.2007.05.002)、[arXiv:math/0509020v1](https://arxiv.org/pdf/math/0509020v1)の§5は一般の加群計算に有限なright tip-reduced Gröbner基底rt(G)を仮定する。有限な両側Gröbner基底だけから、任意の加群syzygy計算の停止を結論しない。本稿の証明書は必要な有限加群基底そのものを入力・検証するため、この存在問題を先取りしない。
+
+### Phan (2009)：essential Gröbner基底によるK₂性と二次coverの制限
+
+Christopher Phan, *Generalized Koszul properties for augmented algebras*, J. Algebra 321 (2009), 1522–1537, [DOI:10.1016/j.jalgebra.2008.12.011](https://doi.org/10.1016/j.jalgebra.2008.12.011)。公刊書誌は[著者CV](https://blog.chrisphan.com/cv/)、本文と番号は[arXiv:0711.3480v1](https://arxiv.org/pdf/0711.3480v1)で確認した。
+
+- Definition 3.5, 原稿p.10：essential generating setは、各元がI/(VI+IV)で非零であることに加え、真部分集合ではIを生成しないことを要求する。直後にその元数がdim I/(VI+IV)に等しいと記す。各関係が個別に非零という弱い条件で代用できない。
+- Lemma 3.9：essential Gröbner基底の先頭単項式は互いに両側整除されない。
+- Theorem 1.7 / Theorem 3.13, 原稿pp.11–12：essential Gröbner基底が存在すること、Ext²の次元が単項式退化で保存されること、比較写像Λ²の全射性が同値であり、さらに単項式退化がK₂なら元の代数もK₂である。逆方向はExample 3.15で否定される。Example 3.14は、essential条件を落として単項式退化のK₂性だけを用いることができない例である。
+
+有限なessential Gröbner基底とCassidy–Shelton Theorem 5.3を組み合わせれば、独立した有限K₂証明書となる。ただしB=T(V)/(R₂,g_m)、m≥3、g_mの二次cover A=T(V)/(R₂)での像が非零の場合、この証明書が存在すると同じ生成元・順序でAは二次Gröbner基底を持つ。m>3では二次関係の重なりの次数3にg_mを使えず、m=3でもI/(VI+IV)での三次関係の独立性により、二次関係のS多項式の降順還元で三次関係を使う係数は零となる。この制限は本稿で証明する帰結であり、Phanの主張そのものとは区別する。したがってこの方法だけでは非PBWの二次coverへ認識範囲を広げられない。有限な通常のGröbner基底を使う周期分解証明書にはessential条件を課さない。
+
+### Tate (1957) とFerraro–Moore (2020)：独立に構成できる超曲面商のK₂入力
+
+John Tate, *Homology of Noetherian rings and local rings*, Illinois J. Math. 1(1) (1957), 14–27, [DOI:10.1215/ijm/1255378502](https://doi.org/10.1215/ijm/1255378502)、[出版本文](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-1/issue-1/Homology-of-Noetherian-rings-and-local-rings/10.1215/ijm/1255378502.pdf)。Theorem 4, pp.20–21は、可換Noether環の二つの正則列と包含関係から、次数1の外積変数と次数2のdivided-power変数を用いる明示自由分解を構成する。Theorem 6, p.23は局所完全交叉の最小性とPoincaré級数を与える。本稿の多項式超曲面に対する分解はこの既知構成の斉次版である。TorのDG代数構造だけからYoneda Extの生成を結論せず、本稿では明示chain mapからK₂性を確かめる。
+
+Luigi Ferraro and W. Frank Moore, *Differential graded algebra over quotients of skew polynomial rings by normal elements*, Trans. Amer. Math. Soc. 373(11) (2020), 7755–7784, [DOI:10.1090/tran/8132](https://doi.org/10.1090/tran/8132)。巻号頁は[Ferraroの著者ページ](https://faculty.utrgv.edu/luigi.ferraro/index.html)、DOIは[Mooreの著者ページ](https://sites.google.com/wfu.edu/frank-moore/research)のリンクで確認した。本文・以下の番号は[arXiv:1902.06607v1](https://arxiv.org/pdf/1902.06607v1)で確認し、公刊版との番号対応は未確認である。
+
+- Lemma 3.5：skew polynomial環の斉次正規元は、対応するcolor gradingに関して斉次である。
+- Theorem 10.4：次数2以上の斉次正規正則列によるskew complete intersectionで、homological degree 1と2の変数だけを持つacyclic closureを明示する。最小性はTheorem 5.8に従う。
+- Theorem 10.7はYoneda代数の有限表示、Corollary 10.8はPoincaré級数(1+z)^n/(1−z²)^c、Corollary 10.13は次数1生成のskew complete intersectionのK₂性を与える。
+
+skew polynomial環自体のPBW基底・整域性が既知である場合、非零斉次元の正規性を有限な係数比較で確かめれば、超曲面商のK₂性と全Hilbert式を認識対象の未知のAS正則性に依存せずに供給できる。任意のPBW代数にこのcolor構成が適用できるとは主張しない。これらの既知定理を有限入力の基準例として実装・整理することと、未知の非PBW ambient代数を認識することを区別する。
 
 ### Chirvasitu–Kanda–Smith (2020年改訂)
 
@@ -199,3 +233,5 @@ Introduction Theorem 1.2のHom次元式と、§8本文の3r_j=Δ_{j−1}には�
 正規拡大の有限認識にはLe Bruyn–Smith–Van den Bergh、Cassidy–Shelton、Ardizzoni–Saracco–Ştefanによる先行定理がある。本稿の任意次元二項係数型への適用、一般次数mの非中心正規元の上界、indexed正規族と周期制約は、既存の特殊化・直接の一般化・追加の主張を区別して位置付ける。同じ形の既出定理がないことは確定していない。
 
 高次数の場合の標準Ext類の正規性はCassidy–Shelton §6からの帰結であり、本稿の独立した先行結果とは扱わない。商K₂・二項係数型双対・超曲面Hilbert式とm≥dまたは偶数mからKoszul性を持ち上げる数値条件、Frobenius性を加えた2m>dへの強化、および正規元の有限正則性判定との組合せについては、今回の検索と確認では同一の既出定理を特定できていない。これは初出の確認ではない。商のK₂性・全Hilbert式を有限に認証することと、与えられた認証を用いて拡大を有限認識することを区別する。
+
+有限な代数・加群Gröbner基底、周期行列、Cassidy–Sheltonの条件を組み合わせる証明書は、既知の判定法を用いて本稿で完全性と有効性を説明するものである。同じ形の既出定式化の有無は未確認であり、周期分解と有限加群基底の存在を全対象に保証するものではない。Phanのessential基底による方法やTate・Ferraro–Mooreの超曲面分解そのものを新規成果としない。

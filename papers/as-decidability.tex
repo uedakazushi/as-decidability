@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.4}
+\date{2026年12月10日\quad v0.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,7 +58,11 @@ Bondal--PolishchukのFrobenius双対と量子行列式を用い、
 \(m\)が偶数または\(2m>d\)ならKoszul性を持ち上げる．
 特に反標準次数\(m=d\geq3\)では，通常graded・有限周期indexedの双方で，
 \(A\)の幅\(2d\)と\(A^!\)の幅\(d+1\)までの検査で拡大を認識できる．
-商の全次数の性質の有限認証と，この型による全対象被覆は別の課題である．
+奇数\(2m\leq d\)にも，双対の特定の両側イデアルの不存在を
+Grassmann多様体上で検査する追加の有限十分条件を与える．
+商の全次数の性質には，有限Gr\"obner基底と周期的分解を用いる
+独立の有限証明書を構成し，可換・量子多項式超曲面を基準例として扱う．
+これらの証明書による全対象被覆は未証明である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
 \end{abstract}
@@ -157,6 +161,26 @@ Euler恒等式に代入する．\(m\)が偶数，または\(m\geq d\)なら欠�
 （定理\ref{hne-frobenius-lift}）．証明では\(u\)-torsionの安定核のHilbert多項式と，
 非零右イデアルが最高次数まで非零な積を持つことを組み合わせる．
 
+第七に，残る奇数\(2m\leq d\)について，安定核が特定のHilbert多項式を持つ
+両側イデアルとなることから，その不存在を有限認識の追加十分条件とする
+（定理\ref{tic-finite-recognition}，\ref{tic-indexed-recognition}）．
+不存在は有限個の相対Grassmann多様体の閉条件の像を除く開条件であり，
+可換消去で計算できる．境界\(d=2m\)では，全非零の次数一元による
+\(E_{m-1}\to E_m\)の乗法rankが二以上という条件で十分である
+（系\ref{tic-boundary-rank}）．indexed版では始点の置換を保持した
+Hilbertベクトルの整除性を用いる．
+
+第八に，商の\(\mathcal K_2\)性とHilbert級数を独立に認証する有限データを与える．
+有限の代数・加群Gr\"obner基底から，全次数の像のHilbert有理関数を計算し，
+周期的な最小分解の完全性を有限に検査する．
+Cassidy--Sheltonの行列判定も一周期へ帰着する
+（定理\ref{k2-periodic-certificate}）．固定された証明書型の支持は有効可構成である．
+可換超曲面ではTate分解のYoneda chain mapを明示し，
+四変数の全非零四次式について形式的な周期作用素の恒等式を厳密に検算する．
+既知の本質的Gr\"obner基底による別の方法は，この商表示では
+二次cover自体のPBW性を要求することも示す
+（命題\ref{k2-essential-pbw-obstruction}）．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -220,6 +244,12 @@ Noether仮定を置かないFrobenius双対によるAS正則性の判定は
 環変換長完全列に基づく．同論文Theorem~9.1の
 \(A\)の\(\mathcal K_2\)性から商の\(\mathcal K_2\)性への結果と，
 本稿のHilbert級数と有限双対を併用した逆向きの持上げを区別する．
+商の認証には同論文Theorem~4.4の行列判定と，
+Bergman\cite[\S9.5]{Bergman78}の加群版Diamond Lemmaを組み合わせる．
+Phan\cite[Theorem~3.13]{Phan09}の本質的Gr\"obner基底による十分条件も比較するが，
+二次coverに対するPBWの制約を明示する．
+可換超曲面のTate分解\cite{Tate57}と量子多項式超曲面の色付き分解
+\cite[\S10]{FM20}は既知の基準例であり，その分解自体を本研究の新規成果としない．
 三次元の幾何的な基準例には，Chan--Nyman\cite[Theorem~1.2]{CN24}の
 楕円helixと三次の正規正則族がある．その一般のhelix生成条件は全段の
 再帰的rankの正値性を含むため，有限foundation一般の認識とは同一視しない．
@@ -251,6 +281,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/indexed-normal-extensions}
 \input{sections/higher-normal-extensions}
 \input{sections/higher-normal-indexed}
+\input{sections/torsion-ideal-certificates}
+\input{sections/finite-k2-certificates}
+\input{sections/tate-k2-certificates}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -325,6 +358,14 @@ $d=4$ではこれに加えて巡回縮約階数と結合性を確認するが，
 これらの全次数の\(\mathcal K_2\)性は可換超曲面の既知理論
 \cite[Corollary~9.2]{CS08}による．有限bar計算からその生成性を推論したものではない．
 
+\texttt{code/verify\_tate\_certificate.py}は，これと独立に
+四変数のFermat四次式と35係数の普遍四次式について，
+式\eqref{tate-finite-curvature}，\eqref{tate-chainmap-identities}と
+Yoneda生成の基底データを整数係数多項式の有限行列で確認する．
+形式変数\(z\)が全divided-power段に共通の作用素を表すため，
+この恒等式検算は内部次数五までの打切りとは異なる．
+全完全性は定理\ref{tate-commutative-certificate}の証明に基づく．
+
 \section{今後の数学的問題}
 \label{sec:questions}
 
@@ -337,13 +378,20 @@ filtrationだけの族は二次完全交叉の反例を覆わないので，
 最小周期がそれより大きい対象には別の方法が必要である．
 次数\(m=d\geq3\)の反標準切断では，定理\ref{hne-finite-recognition}と
 \ref{hine-recognition}により，\(\mathcal K_2\)商からの有限認識が得られた．
-次の課題は，この商の\(\mathcal K_2\)性と全Hilbert級数を循環せずに保証する
-有限証明書，固定周期表示と両立する正規族，および全対象への被覆である．
-twisted matrix factorizationは，全tailの完全性を有限行列から証明する候補となる
+商の\(\mathcal K_2\)性と全Hilbert級数を循環せずに保証する方法として，
+定理\ref{k2-periodic-certificate}の有限証明書を得た．
+次の課題は，非PBWな四次元の商や最小周期が4のindexed対象で
+この型または別の有限証明書を実現し，その被覆範囲を証明することである．
+有限な代数Gr\"obner基底だけから各像の有限加群基底は従わず，
+可換・量子多項式環のTate証明書もその範囲を越える全被覆を与えない．
+twisted matrix factorizationは，全tailの完全性を別の有限行列から証明する候補となる
 \cite[Proposition~2.4]{CCKM16}．ただし，同文献Theorem~4.2のtail存在定理は
 ambientの有限大域次元を仮定するので，未知のAS正則性の認証へそのまま使えない．
 可逆双加群を用いる構成と，全域acyclicityの有限証明書も引き続き検討する．
-Frobenius性を加えても，奇数\(m\)で\(2m\leq d\)の持上げは本稿の範囲外である．
+奇数\(m\)で\(2m\leq d\)には，双対イデアルの不存在を用いる
+定理\ref{tic-indexed-recognition}の追加十分条件を得た．
+境界\(d=2m\)のrank条件の自動性や，条件を満たさない候補での
+実際の\(u\)-torsionの存在は未解決である．
 第三は、双対側の有限長Koszul候補複体のホモロジーを、
 有効に有限生成する構造を与えられるかである。
 これらのどれも、一般候補の有限次元性だけからは従わない。

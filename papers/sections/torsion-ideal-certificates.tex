@@ -1,0 +1,416 @@
+% !TeX root = ../as-decidability.tex
+\section{双対イデアルの有限検査による高次数持上げ}
+\label{tic-section}
+
+前節の次数だけによる持上げは，Frobenius双対の下でも奇数\(m\)の
+\(2m\leq d\)を残す．本節では，持上げを妨げる安定したYoneda作用素の核が，
+有限次元双対の特定のHilbert多項式を持つ両側イデアルであることを使う．
+そのようなイデアルの不存在は有限個のGrassmann多様体上で判定できる．
+これにより，すべての奇数\(m\geq3\)について追加の有限十分条件を得る．
+商の\(\mathcal K_2\)性と全Hilbert級数は引き続き独立の認証入力である．
+イデアルの検査が全対象を認証することや，検出されたイデアルが実際に
+Yoneda作用素の核となることは主張しない．この定式化の新規性は未確認である．
+
+\subsection{安定した核は両側イデアルである}
+
+まず通常gradedの場合を考える．記号\(A,g,B,E,F,u\)は
+第\ref{hne-section}節のものとし，\(g\in A_m\)，\(m\geq3\)とする．
+
+\begin{lemma}[安定した核のイデアル条件]
+\label{tic-stable-kernel}
+\(g\)は正規正則，\(B\)は\(\mathcal K_2\)，
+\[
+ H_E(t)=(1+t)^d,\qquad
+ H_B(t)=\frac{1-t^m}{(1-t)^d}
+\]
+とし，\(E\)は最高次数\(d\)のFrobenius代数であるとする．
+\[
+ K_\ell=\ker\bigl(u^\ell\cdot:E\longrightarrow F\bigr)
+ \qquad(\ell\geq0)
+\]
+は増大する次数付き\emph{両側}イデアルであり，ある\(L\)以降は
+両側イデアル\(K\subset E\)に安定する．
+\(K\cap E_0=0\)であり，\(K\ne0\)なら
+\[
+ \dim(K\cap E_d)=1,
+ \qquad (1-t^m)\mid H_K(-t).
+\]
+特に\(m\)が奇数なら\((1+t^m)\mid H_K(t)\)である．
+また\(K=0\)なら\(A\)はKoszulである．
+\end{lemma}
+
+\begin{proof}
+右イデアル性は\(u^\ell(ea)=(u^\ell e)a\)から従う．
+左イデアル性には\(u\)の正規性を使う．
+\(uF=Fu\)から\(u^\ell F=Fu^\ell\)である．
+\(a\in E_r=F^{r,r}\)なら\(u^\ell a=b u^\ell\)となる\(b\in F\)があり，
+二重次数\((r+2\ell,r+m\ell)\)の成分だけを取ることで
+\(b\in F^{r,r}=E_r\)とできる．従って\(e\in K_\ell\)なら
+\[
+ u^\ell(ae)=b u^\ell e=0
+\]
+である．よって\(K_\ell\)は両側イデアルである．
+増大性は\(u^{\ell+1}e=u(u^\ell e)\)から従い，
+有限次元性によりこの列は安定する．
+
+\(K\cap E_0\ne0\)なら\(E_0=\kk\)よりある\(r\)で\(u^r=0\)となる．
+\(F=\sum_{\ell\geq0}u^\ell E\)から\(F\)は有限次元となり，
+\(1/H_B(t)=(1-t)^d/(1-t^m)\)が多項式でないことに矛盾する．
+\(K\ne0\)なら，非零の斉次な元をFrobenius対合で最高次数へ掛けることにより
+\(K\cap E_d\ne0\)を得る．\(\dim E_d=1\)なのでその次元は1である．
+
+可除性は，定理\ref{hne-frobenius-lift}の証明で用いた
+\[
+ \sum_{\ell\geq0}t^{m\ell}H_{K_\ell}(-t)=0
+\]
+と安定性から従う．具体的には，\(\ell\geq L\)の尾部を
+\(t^{mL}H_K(-t)/(1-t^m)\)と書き，\(1-t^m\)を掛けて
+その多項式を法として取ればよい．奇数の場合は\(t\)を\(-t\)に置き換える．
+最後に\(K=0\)なら全\(K_\ell=0\)であり，
+補題\ref{hne-diagonal}の全射がすべて同型となる．
+従って\(u\)は正則で，\(F_A=F/(u)\cong E\)からKoszul性を得る．
+\end{proof}
+
+\subsection{有限個のGrassmann多様体による検査}
+
+以後しばらく\(m\geq3\)は奇数とする．
+\(c_q=\binom dq\)と置き，整数列の有限集合
+\begin{equation}
+\label{tic-hilbert-vectors}
+ \mathcal H_{d,m}=
+ \left\{(h_0,\ldots,h_d)\ \middle|\
+ \begin{array}{l}
+  0\leq h_q\leq c_q,\quad h_0=0,\quad h_d=1,\\
+  (1+t^m)\mid\displaystyle\sum_{q=0}^d h_qt^q
+ \end{array}\right\}
+\end{equation}
+を定める．整数多項式の割算により，この集合は有限計算で列挙できる．
+
+\begin{definition}[検査する両側イデアルの空間]
+\label{tic-ideal-space}
+\(h\in\mathcal H_{d,m}\)について，\(\operatorname{Id}_h(E)\)を
+\[
+ \prod_{q=0}^d\operatorname{Gr}(h_q,E_q)
+\]
+の閉部分スキームで，その点\((J_0,\ldots,J_d)\)が
+\begin{equation}
+\label{tic-ideal-incidence}
+ J_qE_1\subset J_{q+1},\qquad
+ E_1J_q\subset J_{q+1}\qquad(0\leq q<d)
+\end{equation}
+を満たすものとする．
+\[
+ \mathcal I_{d,m}(E)=
+ \coprod_{h\in\mathcal H_{d,m}}\operatorname{Id}_h(E)
+\]
+と置く．\(E\)は次数1で生成されるので，これは該当するHilbert列を持つ
+次数付き両側イデアルをすべてパラメータ付ける．
+\end{definition}
+
+閉部分スキームであることは，Grassmann多様体上の普遍部分束と商束を用い，
+\(J_q\otimes E_1\to E_{q+1}/J_{q+1}\)と
+\(E_1\otimes J_q\to E_{q+1}/J_{q+1}\)が零であるという条件から分かる．
+右イデアルの条件だけを課しても以下の十分条件を得るが，
+補題\ref{tic-stable-kernel}により両側の条件を課すことができる．
+これにより，実際の安定核になり得ない右イデアルを検査対象から除ける．
+
+\begin{theorem}[イデアル不存在による有限認識]
+\label{tic-finite-recognition}
+\(d\geq1\)，奇数\(m\geq3\)とする．
+\(A=T(V)/(R)\)，\(0\ne g\in A_m\)，\(B=A/(g)\)について，
+\(B\)の\(\mathcal K_2\)性と
+\[
+ H_B(t)=\frac{1-t^m}{(1-t)^d}
+\]
+が独立に認証されているとする．次を仮定する．
+\begin{enumerate}
+ \item \(gV=Vg\)，および\(1\leq n\leq m\)における
+       左右乗法\(A_n\to A_{n+m}\)の単射性．
+ \item \(E=A^!\)が，次数\(d+1\)までの次元と完全対合の有限検査により，
+       Hilbert級数\((1+t)^d\)のFrobenius代数であること．
+ \item \(\mathcal I_{d,m}(E)=\varnothing\)であること．
+\end{enumerate}
+このとき\(g\)は正規正則であり，\(A\)は大域次元\(d\)の
+二項係数型Koszul AS正則代数である．
+条件(3)は有限個の可換多項式環のGr\"obner基底計算で判定できる．
+必要な情報の幅は，\(A\)で\(2m\)，\(E\)で\(d+1\)のままである．
+\end{theorem}
+
+\begin{proof}
+補題\ref{hne-low-tor}により(1)は正規正則性を与える．
+補題\ref{tic-stable-kernel}の安定した核\(K\)が非零なら，
+そのHilbert列は\(\mathcal H_{d,m}\)に属し，
+\(K\)は\(\mathcal I_{d,m}(E)\)の点となる．
+(3)に反するので\(K=0\)であり，\(A\)はKoszulである．
+Frobenius双対，有限Koszul双加群分解，および
+\(H_A(t)=H_B(t)/(1-t^m)\)を用いた
+定理\ref{hne-finite-recognition}の証明と同じ議論によりAS正則性を得る．
+
+各Grassmann多様体の標準アフィンチャートは有限個である．
+チャート上では部分空間を一部の行が単位行列となる基底行列で表示でき，
+式\eqref{tic-ideal-incidence}は有限個の多項式方程式になる．
+代数閉体上でその解がないことは，方程式のイデアルが単位イデアルであることと
+同値である．有限個の\(h\)とチャートについてこの判定を行えばよい．
+計算の有効性は，入力の係数について有効な体演算ができる場合を意味する．
+検査する積は\(E_qE_1\)と\(E_1E_q\)，\(q<d\)だけなので，
+双対の既存の有限幅を増やさない．
+\end{proof}
+
+\begin{proposition}[族における有効開性]
+\label{tic-effective-open}
+有限型の基礎\(X\)上で，\(E_0,\ldots,E_d\)が階数
+\(c_0,\ldots,c_d\)のベクトル束をなし，積が代数的に与えられた
+二項係数型Frobenius代数の族を考える．このとき
+\[
+ U_{d,m}=\{x\in X\mid\mathcal I_{d,m}(E_x)=\varnothing\}
+\]
+は開集合である．族が有効に与えられれば，この開集合も有限計算で記述できる．
+\end{proposition}
+
+\begin{proof}
+各\(h\)に対して，相対Grassmann多様体の積に
+式\eqref{tic-ideal-incidence}を課す．これは\(X\)上射影的な閉部分スキーム
+\(\mathcal I_h\)であり，\(\mathcal I_h\to X\)の像は閉である．
+有限個の\(h\)に関するこれらの像の和集合の補集合が\(U_{d,m}\)である．
+有効な係数の場合，相対射影消去，または有限個のアフィンチャート上の
+量化消去によってこの像と補集合を求められる．
+束を自明化する有限個のチャートを用いても同じ結論となる．
+\end{proof}
+
+\subsection{indexed版の始点を保つHilbert条件}
+
+有限周期\(p\)の状況と正規族\(g_i\)は
+第\ref{hine-subsection}節のものとする．以下の\(E\)と\(\mathcal F\)は
+\(p\)頂点へ折り畳んだ代数である．
+\(K_\ell=\ker(u^\ell\cdot:E\to\mathcal F)\)は
+補題\ref{tic-stable-kernel}と同じ議論により増大する次数付き両側イデアルであり，
+有限次元性から\(K\)に安定する．
+
+\begin{lemma}[安定核の始点別Hilbert条件]
+\label{tic-indexed-divisibility}
+\(g_i\)が正規正則で，商の折り畳みが\(\mathcal K_2\)，
+各始点の\(E\)と\(B\)のHilbert級数がそれぞれ
+\((1+t)^d\)，\((1-t^m)/(1-t)^d\)であるとする．
+\(E\)には式\eqref{eq:frobenius-pairing}の完全対合を仮定する．
+\(P\)を\(p\)成分のベクトルの置換
+\[
+ (Pv)_i=v_{i+m}\qquad(i\in\ZZ/p\ZZ)
+\]
+とし，安定した核のHilbertベクトルを
+\[
+ \boldsymbol h_K(t)_i=
+ \sum_{q=0}^d\dim_\kk
+   \bigl(e_{\bar i}K\cap E_q\bigr)t^q
+\]
+と置く．このとき\(K\cap E_0=0\)であり，
+\begin{equation}
+\label{tic-matrix-divisibility}
+ \boldsymbol h_K(-t)\in
+ (I-t^mP)\ZZ[t]^p.
+\end{equation}
+特に奇数\(m\)では，ある\(\boldsymbol Q(t)\in\ZZ[t]^p\)について
+\begin{equation}
+\label{tic-matrix-odd}
+ \boldsymbol h_K(t)=(I+t^mP)\boldsymbol Q(t)
+\end{equation}
+である．\(K\ne0\)なら\(\deg\boldsymbol Q\leq d-m\)であり，
+少なくとも一つの始点で\(\dim(e_{\bar i}K\cap E_d)=1\)である．
+\end{lemma}
+
+\begin{proof}
+\(K\cap E_0\ne0\)なら，両側イデアル性からある\(e_{\bar j}\)が\(K\)に属し，
+ある\(L\)で\(u^Le_{\bar j}=0\)となる．
+これは始点\(i=j-mL\)の積\(u_i^{[L]}\)の消滅である．
+同じ始点からのより長い積も零となるので，
+\(\mathcal F=\sum_\ell u^\ell E\)から\(e_{\bar i}\mathcal F\)は有限次元となる．
+始点別Euler恒等式は\(1/H_{B,i}(t)\)を多項式にしてしまい，矛盾する．
+また，非零な\(K\)の成分を始点ごとのFrobenius対合で最高次数へ掛ければ，
+少なくとも一つの最高次数成分が非零となる．各始点のその次元は1である．
+
+\(\boldsymbol h_\ell(t)\)を\(K_\ell\)の始点別Hilbertベクトルとする．
+ここで\(K_\ell\)の始点とは，乗法\(u^\ell\)の\emph{始域側}の始点である．
+第\ref{hine-subsection}節の，\(u_i^{[\ell]}\)を左から掛ける写像の核は
+始域\(E_{i+m\ell,i+m\ell+q}\)にある．従ってそこでの欠損は
+\[
+ k_{i,\ell,q}=
+ \dim\bigl(e_{\overline{i+m\ell}}K_\ell\cap E_q\bigr)
+\]
+であり，始点別Euler等式は
+\begin{equation}
+\label{tic-row-euler}
+ 0=\sum_{\ell\geq0}(t^mP)^\ell\boldsymbol h_\ell(-t)
+\end{equation}
+となる．始点の置換をこの式から除くことはできない．
+
+\(T=t^mP\)と略記し，\(\ell\geq L\)では
+\(\boldsymbol h_\ell=\boldsymbol h_K\)とする．
+式\eqref{tic-row-euler}の安定した尾部をまとめ，\(I-T\)を掛けると
+\[
+ 0=(I-T)\sum_{\ell=0}^{L-1}T^\ell\boldsymbol h_\ell(-t)
+       +T^L\boldsymbol h_K(-t)
+\]
+という多項式ベクトルの等式を得る．
+\(\ZZ[t]^p/(I-T)\ZZ[t]^p\)では\(T\)は恒等写像として作用するので，
+\(T^L\boldsymbol h_K(-t)\)の類は\(\boldsymbol h_K(-t)\)の類と等しい．
+従って\eqref{tic-matrix-divisibility}を得る．
+奇数\(m\)について\(t\mapsto-t\)を施すと\eqref{tic-matrix-odd}となる．
+\(P\)は可逆なので，非零な\(\boldsymbol Q\)の最高次の係数が
+\(t^mP\boldsymbol Q\)から消えることはない．
+従って\(\deg\boldsymbol h_K=\deg\boldsymbol Q+m\leq d\)である．
+\end{proof}
+
+この条件は，すべての始点を合計して得る
+\((1+t^m)\mid\sum_i\boldsymbol h_K(t)_i\)よりも始点を多く記憶している．
+\(p=1\)では通常gradedの場合の可除性そのものとなる．
+
+\begin{definition}[始点別の有限イデアル検査]
+\label{tic-indexed-incidence}
+奇数\(m\geq3\)に対し，\(\mathcal H_{p,d,m}\)を次の整数配列
+\(h=(h_{i,q})\)の有限集合とする．
+\begin{enumerate}
+ \item \(0\leq h_{i,q}\leq\binom dq\)，\(h_{i,0}=0\)であり，
+       少なくとも一つの\(h_{i,d}\)が1である．
+ \item \(\boldsymbol h(t)_i=\sum_qh_{i,q}t^q\)が
+       \(\boldsymbol h(t)=(I+t^mP)\boldsymbol Q(t)\)を満たす
+       整数多項式ベクトル\(\boldsymbol Q\)を持つ．
+\end{enumerate}
+各\(h\)について
+\[
+ \prod_{\bar i\in\ZZ/p\ZZ}\prod_{q=0}^d
+ \operatorname{Gr}\bigl(h_{i,q},E_{i,i+q}\bigr)
+\]
+上で，部分空間\(J_{i,q}\)に
+\begin{align*}
+ J_{i,q}E_{i+q,i+q+1}&\subset J_{i,q+1},\\
+ E_{i-1,i}J_{i,q}&\subset J_{i-1,q+1}
+ \qquad(0\leq q<d)
+\end{align*}
+を課した閉部分スキームを\(\operatorname{Id}_h(E)\)とする．
+その有限直和を\(\mathcal I_{p,d,m}(E)\)と書く．
+\end{definition}
+
+整数配列の条件(2)も有限に検査できる．実際，\(\boldsymbol Q\)が存在すれば
+その次数は高々\(d-m\)であり，定数項から順に
+\[
+ Q_{i,n}=h_{i,n}-Q_{i+m,n-m}
+\]
+で一意に決まる．負の次数の係数を零とし，この候補を
+\(0\leq n\leq d\)で元の等式に代入すればよい．
+\(d<m\)のときは\(\boldsymbol Q=0\)しかなく，条件(1)と両立しない．
+
+\begin{theorem}[全奇数次数の有限周期証明書]
+\label{tic-indexed-recognition}
+奇数\(m\geq3\)と有限周期\(p\)を固定する．
+定理\ref{hine-recognition}の商の\(\mathcal K_2\)性，始点別Hilbert級数，
+正規性，幅\(1,\ldots,m\)の左右単射性，およびFrobenius双対の
+有限条件を仮定する．ただし\(2m>d\)は仮定しない．
+さらに
+\[
+ \mathcal I_{p,d,m}(E)=\varnothing
+\]
+なら，\(A\in\mathcal A_d\)である．
+この追加条件は有限計算で判定でき，固定したFrobenius双対の代数的な族上で
+有効な開集合を定める．必要な幅は\(A\)で\(2m\)，\(A^!\)で\(d+1\)である．
+\end{theorem}
+
+\begin{proof}
+有限条件から正規正則性を得た後，
+補題\ref{tic-indexed-divisibility}を適用する．
+非零な安定核\(K\)があれば，その各成分が
+定義\ref{tic-indexed-incidence}の点を与えるので，空であることに反する．
+従って全\(K_\ell\)が零であり，前節と同様に\(u\)は正則，
+\(\mathcal F/(u)\)は対角部分に集中する．
+これからKoszul性と\(A\in\mathcal A_d\)を得る．
+有限判定と開性は，命題\ref{tic-effective-open}と同じ相対Grassmann多様体の
+閉条件と射影消去の議論による．
+\end{proof}
+
+\subsection{境界\texorpdfstring{$d=2m$}{d=2m}での乗法のrank条件}
+
+\begin{corollary}[境界における有限rank証明書]
+\label{tic-boundary-rank}
+\(m\geq3\)を奇数，\(d=2m\)とする．
+定理\ref{tic-indexed-recognition}の，イデアル不存在を除く仮定の下で，
+各始点\(i\)とすべての\(0\ne x\in E_{i,i+1}\)について
+\begin{equation}
+\label{tic-boundary-rank-condition}
+ \rank\bigl(x\cdot:E_{i+1,i+m}\longrightarrow E_{i,i+m}\bigr)\geq2
+\end{equation}
+なら，\(A\in\mathcal A_d\)である．
+通常gradedの場合は
+\(\rank(x\cdot:E_{m-1}\to E_m)\geq2\)を全\(0\ne x\in E_1\)に要求すればよい．
+この条件は有効な開条件であり，有限個の\(2\times2\)小行列式の
+単位イデアル判定で検査できる．
+\end{corollary}
+
+\begin{proof}
+より強く，条件\eqref{tic-boundary-rank-condition}の下で
+\(\mathcal I_{p,d,m}(E)\)が空であることを示す．
+非零な該当イデアル\(J\)があるとし，そのHilbertベクトルを
+\(\boldsymbol h=(I+t^mP)\boldsymbol Q\)と書く．
+\(d=2m\)なので\(\deg\boldsymbol Q=m\)であり，
+\(\boldsymbol Q(0)=\boldsymbol h(0)=0\)である．
+\(c_i=\dim J_{i,d}\in\{0,1\}\)とすると，係数比較から
+\begin{equation}
+\label{tic-boundary-middle}
+ h_{i,m}=c_{i-m},\qquad
+ h_{i,m+1}=h_{i+m,1}
+\end{equation}
+である．
+
+ある\(c_i=1\)を取る．最初の等式により\(h_{i+m,m}=1\)であり，
+この非零成分を最高次数へ掛けることで\(c_{i+m}=1\)となる．
+有限個の頂点上で繰り返すと，\(i\)を含む\(m\)の平行移動の軌道では
+すべて\(c_j=1\)であり，\(h_{j,m}=1\)である．
+\(J_{j,m}\ne0\)なら，完全対合と幅1生成によって
+\(h_{j,m+1}>0\)でもある．式\eqref{tic-boundary-middle}から，
+この軌道のすべての\(j\)で\(h_{j,1}>0\)を得る．
+
+そのような\(j\)で\(0\ne x\in J_{j,1}\)を選ぶと，右イデアル性から
+\[
+ xE_{j+1,j+m}\subset J_{j,m},\qquad\dim J_{j,m}=1.
+\]
+これは\eqref{tic-boundary-rank-condition}に矛盾する．
+従って該当イデアルは存在せず，定理\ref{tic-indexed-recognition}を適用できる．
+
+最後に，\(\mathbf P(E_{i,i+1})\)上で乗法行列の全\(2\times2\)小行列式が
+零となる閉部分スキームを考える．各始点についてこの射影的なrank locusが空で
+あることが\eqref{tic-boundary-rank-condition}である．
+族においてその像は閉なので，条件は開である．
+各斉次座標を1と置く有限個のアフィンチャートで小行列式のイデアルが
+単位イデアルかを検査すれば，有効判定を得る．
+\end{proof}
+
+\begin{example}[外積代数での境界条件]
+\label{tic-exterior-rank}
+通常gradedの\(E=\bigwedge V\)，\(\dim V=d=2m\)では，任意の
+\(0\ne x\in V\)を\(V\)の基底の最初の元に選べる．
+\(V=\kk x\oplus W\)と書けば，\(x\)による乗法の像は
+\(x\wedge\bigwedge^{m-1}W\)なので
+\[
+ \rank\bigl(x\wedge-:\bigwedge^{m-1}V\to\bigwedge^mV\bigr)
+ =\binom{d-1}{m-1}\geq2.
+\]
+従って境界のrank証明書は少なくともこの点とそれを含む開集合で成立する．
+これは商の存在や\(\mathcal K_2\)性の認証を代替しない．
+\end{example}
+
+\begin{remark}[数値条件だけでは消えない候補]
+\label{tic-numerical-limit}
+奇数\(m\geq3\)，\(d\geq2m\)では，整数多項式
+\[
+ h(t)=t^{d-2m}(t+t^2+\cdots+t^{2m})
+     =t^{d-2m}(1+t^m)(t+t^2+\cdots+t^m)
+\]
+は\(h_0=0\)，\(h_d=1\)，\(0\leq h_q\leq\binom dq\)と
+\((1+t^m)\mid h(t)\)を満たす．非零係数の途中にも欠落はない．
+従って本節で列挙した整数条件だけでは，\(d\geq2m\)の候補をすべて除けない．
+この多項式をHilbert多項式に持つ両側イデアルが，実際の二次Frobenius代数に
+存在するとは主張していない．
+
+また，境界のrank条件\eqref{tic-boundary-rank-condition}が
+二次性と二項係数型Frobenius性だけから自動的に従うことは，ここでは証明していない．
+その自動性，または反例の構成は別の課題である．
+\(\mathcal I_{p,d,m}(E)\ne\varnothing\)の場合も，そのイデアルが実際の
+Yoneda作用素の核になるとは限らず，非Koszul性の結論にはならない．
+\end{remark}

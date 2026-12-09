@@ -1,0 +1,268 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.5
+\subsection{Tate分解による全係数の有限証明書}
+\label{tate-k2-subsection}
+
+商の完全な最小分解とYoneda生成性を，有限個の多項式行列で同時に記述できる
+基準例を与える．以下はTate分解\cite[Theorems~4, 6]{Tate57}の明示的な特殊化であり，
+新しい超曲面の正則性定理を主張するものではない．
+完全性の根拠を，未知のambient代数のAS性ではなく，
+多項式環のKoszul複体の完全性に置く点を明示する．
+
+\begin{theorem}[可換超曲面の有限Tate証明書]
+\label{tate-commutative-certificate}
+\(S=\kk[x_1,\ldots,x_d]\)，\(0\ne f\in S_m\)，\(m\geq3\)，
+\(B=S/(f)\)とする．斉次多項式\(h_i\in S_{m-1}\)，
+\(h_{ij}\in S_{m-2}\)を
+\begin{equation}
+\label{tate-decompositions}
+ f=\sum_i x_ih_i,\qquad h_i=\sum_jx_jh_{ij}
+\end{equation}
+となるように取る．これらは各単項式から変数を一つずつ取り出すことで構成できる．
+次の事項が成り立つ．
+\begin{enumerate}
+\item \(|e_i|=(1,1)\)，\(|\tau|=(2,m)\)とする二重次数付き自由\(B\)-加群
+\[
+ P=B\otimes_\kk\Lambda(e_1,\ldots,e_d)\otimes_\kk\Gamma(\tau)
+\]
+上に，有限個の行列で記述される最小自由分解\(P\to\kk\)が存在する．
+ここで\(\Gamma(\tau)\)はdivided powers \(\tau^{[q]}\)を基底とする．
+\item コホモロジー次数1の\(d\)個の生成元と次数2の一つの生成元について，
+全次数に作用するYoneda liftを有限行列で与えられる．正の内部次数の記法で
+\begin{equation}
+\label{tate-yoneda-algebra}
+ F_B\cong\Lambda_\kk(\xi_1,\ldots,\xi_d)\otimes_\kk\kk[u],
+ \qquad |\xi_i|=(1,1),\quad |u|=(2,m).
+\end{equation}
+特に\(B\)は\(\mathcal K_2\)であり，
+\[
+ H_B(t)=\frac{1-t^m}{(1-t)^d},\qquad
+ P_B(s,t)=\frac{(1+st)^d}{1-s^2t^m}.
+\]
+\item 固定した\(d,m\)について，これらの証明書は
+\(S_m\setminus\{0\}\)の全係数に対して多項式的に構成できる．
+超曲面\(V(f)\)の滑らかさや既約性は仮定しない．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+外積空間上の収縮を\(c_i=\iota_{e_i^*}\)，左外積を\(w_i=e_i\wedge-\)とおく．
+これらは
+\[
+ c_ic_j+c_jc_i=0,\qquad w_iw_j+w_jw_i=0,\qquad
+ c_iw_j+w_jc_i=\delta_{ij}\operatorname{id}
+\]
+を満たす．\(U\tau^{[q]}=\tau^{[q-1]}\)（\(q=0\)なら零）と定め，
+\[
+ \delta=\sum_i x_ic_i,\qquad H=\sum_i h_iw_i,\qquad D=\delta+HU
+\]
+とおく．\(U\)は外積空間への作用と可換であり，
+\begin{equation}
+\label{tate-finite-curvature}
+ \delta^2=H^2=0,\qquad \delta H+H\delta=f\operatorname{id},
+ \qquad D^2=fU
+\end{equation}
+である．従って\(B\)上では\(D^2=0\)となる．
+\(D\)の二重次数は\((-1,0)\)である．
+\(U\)を形式的な中心変数\(z\)で置き換えれば，
+式\eqref{tate-finite-curvature}は\(S[z]\)上の大きさ\(2^d\)の有限行列恒等式である．
+この置換はdivided-power次数を打ち切る操作ではない．
+
+完全性を確認する．\(K_S=(S\otimes\Lambda(e),\delta)\)は\(\kk\)のKoszul分解である．
+\(f\ne0\)は\(S\)で正則なので，複体の短完全列
+\[
+ 0\longrightarrow K_S(-m)\xrightarrow{\ f\ }K_S
+ \longrightarrow K_B\longrightarrow0
+\]
+から
+\[
+ H_a(K_B)=
+ \begin{cases}
+ \kk,&a=0,\\
+ \kk(-m),&a=1,\\
+ 0,&a\geq2
+ \end{cases}
+\]
+を得る．\(w=\sum_i h_ie_i\)は\(K_B\)のcycleであり，
+\(K_S\)への持上げについて\(\delta w=f\)であるため，
+接続写像は\([w]\)を\(H_0(K_S(-m))\)の生成元へ送る．
+従って\([w]\)が\(H_1(K_B)\)を生成する．
+
+\(P\)をdivided-power指数で濾過する．各ホモロジー次数では有限の濾過である．
+第1頁は
+\[
+ (\kk\oplus\kk\cdot[w])\otimes\Gamma(\tau)
+\]
+であり，次の微分は
+\[
+ \tau^{[q+1]}\longmapsto[w]\tau^{[q]},\qquad
+ [w]\tau^{[q]}\longmapsto0.
+\]
+従って\(1=\tau^{[0]}\)以外の項はすべて対になって消え，
+\(H(P)=\kk\)となる．また\(D\)の係数は\(x_i\)と\(h_i\)なので
+すべて\(B_+\)に属し，分解は最小である．この最小性の部分には\(m\geq2\)で十分である．
+
+Yoneda生成性も有限作用素で確認する．
+\begin{equation}
+\label{tate-explicit-lifts}
+ X_i=c_i-\left(\sum_jh_{ij}w_j\right)U
+\end{equation}
+と定めると，\(X_i\)の二重次数は\((-1,-1)\)，\(U\)の二重次数は\((-2,-m)\)であり，
+\begin{equation}
+\label{tate-chainmap-identities}
+ DX_i+X_iD=0,\qquad DU=UD,\qquad X_iU=UX_i.
+\end{equation}
+最初の等式は
+\(\{D,c_i\}=h_iU\)，
+\(\{D,\sum_jh_{ij}w_jU\}=(\sum_jx_jh_{ij})U=h_iU\)
+から従う．従って\(X_i,U\)は，複体のシフトの符号を含めたchain mapであり，
+\(\varepsilon X_i,\varepsilon U\)はそれぞれ\(F_B^{1,1},F_B^{2,m}\)の元を定める．
+ここで\(\varepsilon:P\to\kk\)はaugmentationである．
+
+\(m\geq3\)より\(h_{ij}\in B_+\)なので，augmentation後の\(X_i\)は\(c_i\)である．
+\(I=\{i_1<\cdots<i_r\}\)に対し，
+\[
+ \varepsilon X_{i_r}\cdots X_{i_1}U^q
+\]
+は\(P_{r+2q}\)の基底\(e_I\tau^{[q]}\)に双対なcochainである．
+従ってすべての\(\Hom_B(P,\kk)\)の基底がこれらの積で得られる．
+分解は最小なので\(\Hom_B(P,\kk)\)の微分は零であり，
+これは全次数のYoneda生成性を示す．
+
+さらに有限行列の恒等式
+\[
+ X_i^2=-h_{ii}U,\qquad
+ X_iX_j+X_jX_i=-(h_{ij}+h_{ji})U
+\]
+から，augmentation後には\(\xi_i^2=0\)，
+\(\xi_i\xi_j+\xi_j\xi_i=0\)であり，\(u\)は中心的である．
+上で得た双対基底によって余分な関係がないことも分かり，
+式\eqref{tate-yoneda-algebra}を得る．
+自由分解の項を数えればPoincar\'e級数が従う．
+Hilbert級数は\(0\to S(-m)\xrightarrow{f}S\to B\to0\)から従う．
+
+最後に，式\eqref{tate-decompositions}の分解は，固定した単項式順に従って
+各単項式から変数を取り出せば，\(f\)の係数の線型式として選べる．
+従って全行列と式\eqref{tate-finite-curvature}，
+\eqref{tate-chainmap-identities}は係数に関する多項式式である．
+完全性の議論は各非零\(f\)に適用され，追加の滑らかさ条件を必要としない．
+\end{proof}
+
+\begin{example}[普遍四次式の有限行列検証]
+\label{tate-quartic-benchmark}
+\(d=m=4\)とすると，\(f=\sum_{|\alpha|=4}a_\alpha x^\alpha\)には35個の係数がある．
+\texttt{code/verify\_tate\_certificate.py}は，
+Fermat式\(\sum_i x_i^4\)と，35個の係数を独立変数とした普遍四次式について，
+大きさ16の外積行列を整数係数多項式として構成する．
+分解式，曲率式，chain map式，\(X_i\)の平方と反交換関係，
+最小性，および16個すべての外積双対基底を厳密に検証した．
+Fermatの場合は\(h_i=x_i^3\)，\(h_{ii}=x_i^2\)，\(h_{ij}=0\ (i\ne j)\)である．
+従って
+\[
+ D=\sum_i(x_ic_i+x_i^3w_iU),\qquad X_i=c_i-x_i^2w_iU.
+\]
+この計算は無限tailの有限個の次数を抽出した検算ではなく，
+全tailを記述する有限行列恒等式の検証である．
+完全性については定理\ref{tate-commutative-certificate}の濾過による証明を用いる．
+形式証明器による検証は行っていない．
+\end{example}
+
+\subsubsection{量子多項式環の正規超曲面}
+
+可換公式の係数をそのまま非可換環へ代入することはできない．
+量子多項式環では，Ferraro--Mooreの色付きTate分解によって同じ型の有限証明書を得る
+\cite[Theorems~10.4, 10.7 and Corollary~10.13]{FM20}．
+参照番号は同論文のarXiv:1902.06607v1による．
+次では色の条件を省略しない．
+
+\begin{corollary}[量子多項式正規超曲面の可構成な証明書族]
+\label{tate-quantum-certificate}
+\[
+ Q=\kk\langle x_1,\ldots,x_d\rangle/
+       (x_ix_j-q_{ij}x_jx_i),\qquad
+ q_{ii}=1,\quad q_{ij}q_{ji}=1,\quad q_{ij}\ne0
+\]
+とし，\(0\ne f\in Q_m\)，\(m\geq3\)とする．
+\(\lambda_i\in\kk^\times\)が与えられ，
+\begin{equation}
+\label{tate-quantum-normality}
+ fx_i=\lambda_ix_if\qquad(1\leq i\leq d)
+\end{equation}
+を満たすと仮定する．このとき\(B=Q/(f)\)は\(\mathcal K_2\)であり，
+\[
+ H_B(t)=\frac{1-t^m}{(1-t)^d},\qquad
+ P_B(s,t)=\frac{(1+st)^d}{1-s^2t^m}.
+\]
+固定した\(d,m\)について，仮定は有限個のPBW係数比較と非消滅条件で認証できる．
+従って\(q_{ij}\)，\(f\)の係数，\(\lambda_i\)をパラメータとする
+有効可構成な商の証明書族を得る．
+\end{corollary}
+
+\begin{proof}
+\(Q\)は順序付き単項式\(x_1^{\alpha_1}\cdots x_d^{\alpha_d}\)をPBW基底に持つ．
+三文字の重なりの二つの簡約は同じ可逆スカラーを与えるので，この基底性は有限に確認できる．
+順序付き単項式の積の先頭係数は非零であり，\(Q\)は整域である．
+従って\(f\ne0\)は左右正則であり，
+式\eqref{tate-quantum-normality}は対角自己同型
+\(\sigma(x_i)=\lambda_ix_i\)に関する正規性を与える．
+この正則性は未知の代数のAS性から推論するものではない．
+
+色の設定を明記する．アーベル群\(G\)の元\(g_i,g_f\)と交代的bicharacter
+\(\chi:G\times G\to\kk^\times\)を取り，
+\(\deg_Gx_i=g_i\)，\(\deg_Gf=g_f\)，
+\(\chi(g_i,g_j)=q_{ij}\)，\(\chi(g_f,g_i)=\lambda_i\)とする．
+このような設定は，\(f\)の非零な単項式の指数差を\(\ZZ^d\)で割ることで構成できる．
+式\eqref{tate-quantum-normality}は，それらの指数差が\(\chi\)のradicalに属することを保証する．
+従って\(f\)は\(G\)-斉次となる．これは
+\cite[Lemma~3.5]{FM20}の色付き斉次性と整合する．
+係数のsupportを固定すれば，この群は有限個の指数差で表示される．
+
+\(f=\sum_i a_ix_i\)と分解し，
+\(a_i\)を内部次数\(m-1\)，色\(g_fg_i^{-1}\)の斉次元として選ぶ．
+色付きDG代数
+\[
+ B\langle e_1,\ldots,e_d,\tau\rangle,\qquad
+ de_i=x_i,\quad d\tau=\sum_i a_ie_i
+\]
+において，\(e_i\)のホモロジー次数は1，色は\(g_i\)，
+\(\tau\)のホモロジー次数は2，色は\(g_f\)とし，\(\tau\)にはdivided powersを与える．
+色付き交換則は，斉次元について
+\[
+ uv=(-1)^{|u||v|}\chi(\deg_Gu,\deg_Gv)vu
+\]
+であり，\(e_i^2=0\)とする．特に\(\tau e_i=\lambda_i e_i\tau\)であり，
+\(\tau\)を無条件に中心元と扱わない．
+\cite[Theorems~5.8, 10.4]{FM20}により，これは\(\kk\)の全次数で完全な最小自由分解である．
+同論文Theorem~10.7はそのYoneda代数を，コホモロジー次数1の\(d\)元と
+次数2の一元による有限表示として与え，Corollary~10.13が\(\mathcal K_2\)性を与える．
+左右のExtの規約による交換係数の反転を避けるため，ここではその表示を
+可換の場合の式\eqref{tate-yoneda-algebra}と同一視しない．
+分解の基底は\(e_I\tau^{[q]}\)なのでPoincar\'e級数が従い，
+\(f\)の正則性からHilbert級数も従う．
+
+最後に，次数\(m+1\)のPBW基底で式\eqref{tate-quantum-normality}の係数を比較する．
+式は\(q_{ij}^{\pm1}\)，\(f\)の係数，\(\lambda_i^{\pm1}\)の有限個のLaurent多項式である．
+\(q_{ij},\lambda_i\ne0\)と\(f\ne0\)を課し，必要なら逆元を補助変数にすれば，
+有限多項式条件による可構成なパラメータ空間となる．
+\end{proof}
+
+\begin{remark}[indexedでの適用範囲]
+\label{tate-indexed-scope}
+通常gradedな\(B\)から\(\check B_{ij}=B_{j-i}\)を作ると，
+右単純加群\(S_i\)のTate分解は
+\[
+ P_n(i)=\bigoplus_{r+2q=n}
+       (e_{i+r+mq}\check B)^{\binom dr}
+\]
+となる．可換の場合，作用素\(X_a\)は
+\(P_{\bullet+1}(i)\to P_\bullet(i+1)\)，
+\(U\)は\(P_{\bullet+2}(i)\to P_\bullet(i+m)\)を与える．
+従ってYoneda生成元は
+\(\xi_{i,a}\in\Ext^1(S_i,S_{i+1})\)と
+\(u_i\in\Ext^2(S_i,S_{i+m})\)であり，頂点の移動も有限データに記録できる．
+ただし本項の族は周期1モデルから来る．最小正周期4の対象の被覆を得たことにはならない．
+また\(m>2\)では二次coverは商の二次部分から一意に決まり，
+本項のcoverは多項式環または量子多項式環であって既にPBWである．
+この有限証明書を，全non-PBW対象の認証や全対象への被覆と解釈しない．
+一般のPBW代数の正規超曲面に，色付きTate公式がそのまま適用できるとも主張しない．
+\end{remark}
