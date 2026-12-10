@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.15。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.16。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -263,7 +263,24 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 
 本稿 `ecr-evaluation-lifting` はEuler分解を、各中心元への外導分評価の単射性として整理する。`ecr-effective-as-neighbourhood` は任意次元・固定有限周期において、選択中心の代数化、有限窓でのP自由性、P上の有限Koszulホモロジーの消去に接続する。一般化の新規性・外部先行研究との重複は未確定。nc-p3の全成分・全中心定理の証明依存と全計算を本repoで独立監査したとは主張せず、本稿の一般定理の前提にも用いない。
 
+### nc-p3：Euler認証の入力と独立性
+
+補足の固定出典は [commit a71e413ab5870da7ad809a0483857c867af7ddb7](https://github.com/uedakazushi/nc-p3/tree/a71e413ab5870da7ad809a0483857c867af7ddb7)。2026-12-10に `klein_elliptic_completion`、`quartic_euler_lifting`、`klein_doublet_boundary`、`main_domain_quartic_parameters` の本文と関連コードの入力を確認した。
+
+既存Euler検証の入力は二つの二重文字行列 A=[[1,1],[1,2]]、B=[[-13/14,1/13],[-14,-16/11]]、z=λ=−2で、隣接flatteningのrankは6、反対flatteningのrankは16、後者の行列式は−29506135761/19712である。入力をソースから独立抽出してこの値をQQで検算したが、同入力のEuler・中心商計算は再実行していない。`prop:klein-rational-full-opposite` のAS証明には幾何的な一般AS点からのHilbert下界がある。これを独立のA≤14認証と同一視しない。
+
+本repoの `kpf-euler-at-two` は反対rank10のt=2について、A≤6から四次導分を独立実装し、Der=140、Inn=135、Z₄Euler=5をQQで認証する。したがって `kpf-unrestricted-as-open` は本repoの一点のAS・中心正則性と一般認識定理だけに依存する。同点の全候補上のAS開近傍自体は上記nc-p3の既知結果なので、新しい存在定理とはしない。既存repoの全成分定理の依存関係を再監査したものでもない。
+
+### 中心持上げの外部先行研究
+
+- [Pavel Etingof and Travis Schedler, *Poisson traces and D-modules on Poisson varieties*, arXiv:0908.3868v4](https://arxiv.org/abs/0908.3868v4)、2010-12-22版、Ivan Losevによる付録付き。一次PDFの印刷頁7、Example 2.17(4)–(5)を確認した。平坦形式変形のHochschild spectral sequenceの最初の微分を Z(A₀)=HH⁰(A₀)→HH¹(A₀) とし、中心元の交換子から得る外導分を記述する。本稿の `ecr-evaluation-lifting` の障害原理の先行例である。一般次元AS候補の有限認識を述べた箇所ではない。
+- [Eric M. Rains, *Filtered deformations of elliptic algebras*, arXiv:2107.13540v2](https://arxiv.org/abs/2107.13540v2)、2022-02-17版。一次PDFの印刷頁10–11、Lemma 2.7、式(2.16)–(2.20)、Proposition 2.9、および頁16のTheorem 2.13を確認した。Lemma 2.7の「中心上自明な導分は内導分」は滑らかな楕円曲線上の ⊕Hom(V,V⊗L^i) に関する主張であり、任意代数に適用しない。Proposition 2.9はL ample、Hom(V,V⊗L⁻¹)=0の設定でfiltered変形の中心を扱い、導分の内導分補正と中心上の負次数biderivationの消滅を用いる。Theorem 2.13は標数零で捩れ並進を持つ楕円代数を扱う。この楕円幾何・filtered次数の仮定は本稿の一般の次数付き候補族とは異なる。
+
+Rainsは障害の手法をHayashiおよび上記Etingof–Schedlerへ帰属させている。Hayashiの原文は未確認なので、原理の最初の発見者や新規性を断定しない。本稿で整理したのは、指定中心への正次数評価の単射性、有限交換子核への降下、相対中心を用いた最大認証開集合、可換ホモロジー消去と有限格子による証明書の出力である。これらの組合せの新規性も網羅的には未確認である。
+
 ## 有限中心模型と係数族の可換計算
+
+[Ken A. Brown and Marjory J. Macleod, *The Cohen Macaulay Property for Noncommutative Rings*, Algebras and Representation Theory 20 (2017), 1433–1465](https://link.springer.com/article/10.1007/s10468-017-9694-z)、DOI 10.1007/s10468-017-9694-z。一次PDFのTheorem 3.7と証明、pp.1446–1447を確認した。中心上有限なNoether環Rについて、(i)は正則中心部分環上の有限射影性から中心CM性、(ii)はequicodimensionalかつZ(R)-Macaulayの仮定から、有限加群となる正則可換部分環上の射影性を示す。有限大域次元だけで(ii)の仮定を満たすとはしていない。本稿 `rco-central-finite-regular` は、固定されたgraded AS–Gorenstein条件を有限長加群へ延長し、中心Koszul複体のhyper-Extとgraded Nakayamaを用いてB₀=k^pの場合も直接P自由性を証明する。Cohen–Macaulay性と中心正規化の原理の新規性は主張しない。
 
 [Månsson, On linear equations in some non-commutative algebras (1999)](https://portal.research.lu.se/en/publications/on-linear-equations-in-some-non-commutative-algebras/) は、中心部分環上のNoether加群となる代数の線型方程式を可換syzygyへ帰着する方法を記す。著者所属機関の書誌・要旨を確認したが、本文未入手である。本稿の模型構成・AS認識との定理単位の重複は未確認。この方針自体の新規性を主張しない。
 

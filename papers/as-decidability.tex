@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.15}
+\date{2026年12月10日\quad v0.16}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -125,6 +125,19 @@ Euler導分による中心持上げはこの条件の特別な場合である．
 形式持上げから有限な交換子核への降下，中心上の自由化，
 有限生成なKoszulホモロジーの消去を組み合わせる．
 この導分条件は一般のAS点では自動ではない．
+さらに中心正則列の次数を指定すると，元の係数族の近傍上へ延長する
+その次数の中心正則列を持つAS点を，既知のAS基点も導分条件も入力せずに，
+有効な開集合としてちょうど取り出せる．有限交換子核の生成元，
+有限生成ホモロジーの零化イデアルの縮約，有限格子上の多項式補間によって，
+具体的な中心切断を備えた有限個の認証チャートを出力する．
+特殊fiberにのみ現れる中心はこの相対的な認証の対象に含めない．
+有限交換子行列の階数で層化すれば，fiberごとに指定次数の中心正則列を持つ
+AS点の集合も有効可構成に決定し，局所閉の中心固定証明書で覆える．
+中心上有限なAS代数は斉次中心Noether正規化上自由であることを直接証明する．
+ただし量子平面の根の位数から，必要な中心次数には一般の一様上界がない．
+具体的な四次元族では，\(t=2\)のEuler条件を有理数上で認証する一方，
+最小周期二の点では全ての単一四次中心評価が非単射となる恒等式を得る．
+後者も曲線上の相対中心法では認証できる．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
 \end{abstract}
@@ -437,12 +450,64 @@ Hilbert級数は\((1-u)^{-4}\)である．
 Euler導分の中心倍と内導分が必要な次数の導分全体を張ることは，
 この単射性の有限に検査できる十分条件である．
 Eulerによる形式持上げの原理はnc-p3\cite{NCP3EulerLifting}の既存結果である．
+その背景には，中心の障害を外導分で捉える
+Etingof--Schedler\cite[Example 2.17(4)--(5)]{EtingofSchedler10}と，
+楕円代数のfiltered変形で中心を補正する
+Rains\cite[Lemma 2.7, Proposition 2.9]{Rains22}の先行研究がある．
 ここでは選んだ形式中心を有限交換子核へ降ろし，
 有限幅から相対的な中心自由模型を得て，有限生成Koszulホモロジーの零化イデアルを
 可換Gr\"obner計算で消去する．四次元の深さ二による判定は用いない．
 一般化の新規性は未確定であり，この十分条件を満たさないAS点は残る．
 量子平面の標準例\ref{ecr-quantum-plane-obstruction}で，
 AS性を保つ一次変形でも中心が持ち上がらないことを確認する．
+
+第十七に，指定次数\(\boldsymbol e=(e_1,\ldots,e_d)\)の
+\emph{相対的に延長できる}中心正則列を持つAS点の全体を，
+有効な開集合として構成する（定理\ref{rco-effective-maximal-open}）．
+この算法は，既知のAS点もEuler条件も入力しない．
+\(s=\sum_j(e_j-1)\)，\(N=s+2\)とし，有限bar開集合\(U_N\)の各chartで
+有限交換子行列の核\(M_{e_j}\)を計算する．
+その生成元の普遍線型結合と，有限個の商基底の候補から中心上の自由模型を作る．
+その上の有限Koszul複体のホモロジー\(H_i\)について，完全fiberの集合は厳密に
+\[
+ D\left(\prod_{i>0}
+       \bigl(\operatorname{Ann}_{P_R}(H_i)\cap R\bigr)\right)
+\]
+となる（補題\ref{rco-complex-exact-locus}）．
+係数変数を忘れる開写像は，多項式の係数イデアルの計算と有限格子上の補間で扱え，
+実際の中心切断を固定した有限個の証明書にできる
+（系\ref{rco-finite-fixed-certificates}）．
+これは，特殊fiberが同じ次数の中心を持つだけで十分とする主張ではなく，
+非平坦基底変更で不変なlocusでもない．
+一般の普遍候補上でこの算法全体を実行したものではない．
+さらに，有限交換子行列の階数により候補を有限層化すれば，
+各層上で中心核が任意の基底変更と可換となる．そのため，
+fiberごとに同じ次数型の中心正則列を持つAS点の集合も有効可構成に決定できる
+（系\ref{rco-fibre-constructible}）．
+これは系\ref{icc-constructible-coverage}の有限中心認証を
+自由模型と固定中心切断の出力として具体化した別の構成である．
+中心上有限なAS代数では，中心の斉次Noether正規化\(P\)上の自由性を
+AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
+（命題\ref{rco-central-finite-regular}）．
+従って全次数型の認証域の和は中心有限AS locusに一致する．
+しかし原始\(n\)乗根の量子平面では中心の最小正次数が\(n\)となるので，
+この認証域を一般に有限個の次数型だけで覆うことはできない
+（注意\ref{rco-central-degree-unbounded}）．
+
+具体的な接続として，保持する基点\(t=2\)で
+\(\dim\operatorname{Der}^S_4=140\)，\(\dim\operatorname{Inn}^S_4=135\)，
+\(\dim Z_4=5\)を有理数上で認証し，Euler条件が成り立つことを示す
+（命題\ref{kpf-euler-at-two}）．
+これにより，既存の全成分・全中心定理を入力せずに，
+同点の全候補空間上のAS開近傍を本稿の一般定理から構成できる
+（系\ref{kpf-unrestricted-as-open}）．
+対照的に，最小周期二の点\(c=123/196\)では
+\(\dim\operatorname{HH}^1(B(c))_4=7\)となり，
+任意の四次中心\(g\)における評価の階数は高々6である
+（命題\ref{kpf-period-two-evaluation}）．
+全\(g\)についての主張は225行35列の有理線型系から得る普遍一次syzygyによる．
+五中心の共同評価は階数7なので，中心全体に自明な外導分があるという意味ではない．
+同点も曲線上の相対中心認証域に入るため，二つの十分条件の適用範囲を具体的に分離できる．
 
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
@@ -572,6 +637,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/indexed-quantum-gauge}
 \input{sections/central-family-openness}
 \input{sections/euler-central-recognition}
+\input{sections/relative-centre-open}
 \input{sections/period-four-family}
 \input{sections/klein-parameter-family}
 \input{sections/curve-central-saturation}
@@ -797,9 +863,16 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 可換多項式環上の有限生成Koszulホモロジーの消去を用いる．
 これは四次元固有の深さ二の判定を使わない．
 
-次の優先課題は，この導分条件を具体的な多変数係数族で認証し，
-開近傍の定義不等式を出力することである．
-同時に，その開集合で覆えないAS点に適用する証明書を探す．
+命題\ref{kpf-euler-at-two}によって，保持する基点\(t=2\)では
+導分条件を独立に認証した．さらに定理\ref{rco-effective-maximal-open}は，
+指定次数の中心正則列が元の族上で局所延長するAS点を，
+既知の基点や導分条件なしにちょうど取り出す．
+次の優先課題は，この相対中心算法を多変数の係数chartへ実装し，
+出力される有限認証開集合とその残余域を具体的な方程式で記述することである．
+中心が跳ぶ閉部分族では相対核をその基礎上で計算し直す必要があり，
+固定次数型では系\ref{rco-fibre-constructible}が有限回の階数層化でこの過程を完了する．
+しかし中心次数の一様有界性は一般には成り立たないので，
+全次数型を有限個に抑える方法だけでは全AS点の被覆を得られない．
 量子平面の例\ref{ecr-quantum-plane-obstruction}では，
 AS正則性を保つ変形でも二次中心の持上げが失敗するため，
 導分条件を全点に自動的に拡張することはできない．

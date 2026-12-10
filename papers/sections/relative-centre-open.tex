@@ -1,0 +1,499 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.16
+\subsection{相対中心切断を持つAS点の最大有効開集合}
+\label{rco-section}
+
+前小節の中心持上げの十分条件とは別に，指定された族の上で実際に延長できる
+中心元を有限加群の核として求めることができる．
+中心次数を固定すると，この核の有限生成元から，中心自由模型とKoszul完全性を
+同時に認証する最大の開集合を構成できる．基点の指定もEuler条件も必要ない．
+ここでの「最大」は，\emph{元の基礎上で局所的に延長できる中心正則列}を持つ
+AS点の集合についての主張である．fiberに中心正則列が存在するだけの条件とは区別する．
+中心持上げそのものに関する先行結果は前小節に譲り，
+以下の有効な開集合への組合せの独立した新規性は未確認とする．
+
+\subsubsection{局所的に延長できる中心元の有限判定}
+
+前小節と同じ，標数零の体\(k\)上の有限型スキーム\(X\)と，
+指定された有限周期\(p\)を持つ二次Frobenius候補族
+\(\mathcal A=\mathcal E^!\)を考える．
+各\(\mathcal E_{i,i+r}\)は階数\(\binom dr\)のベクトル束，
+\(\mathcal E_{i,i+d+1}=0\)で，最高次数への積対合は完全とする．
+\(d\geq1\)とし，折り畳みを\(\mathcal B\)，次数零部分を\(\mathcal S\)と書く．
+\(X\)の被約性・整性・滑らかさは仮定しない．
+有効性については，\(k\)の演算と零判定，\(X\)の有限アフィン表示，
+係数束と構造写像の有限表示が与えられるものとする．
+
+次数\(m,m+1\)の道空間を自由化したアフィン開集合
+\(\operatorname{Spec}R\subset X\)上で，交換子写像を
+\begin{equation}
+\label{rco-centre-kernel}
+ \delta_m:W_m=\bigoplus_i e_i\mathcal B_me_i
+ \longrightarrow
+ T_{m+1}=\operatorname{Hom}_{\mathcal S-\mathcal S}
+                  (\mathcal B_1,\mathcal B_{m+1}),
+ \qquad z\longmapsto[z,-]|_{\mathcal B_1}
+\end{equation}
+と置き，\(M_m=\ker_R\delta_m\)とする．
+次数一生成性により，この核が相対的な次数\(m\)の中心全体である．
+\(x\in\operatorname{Spec}R\)に対し
+\begin{equation}
+\label{rco-liftable-image}
+ L_m(x)=\operatorname{im}\bigl(
+ M_m\otimes_R\kappa(x)\longrightarrow\ker\delta_m(x)\bigr)
+       \subset Z(B_x)_m
+\end{equation}
+と定める．一般に，右辺の中心空間全体とは一致しない．
+
+\begin{lemma}[指定された族における中心持上げの必要十分条件]
+\label{rco-liftable-centres}
+\(g\in Z(B_x)_m\)について，次の三条件は同値である．
+\begin{enumerate}
+ \item \(g\in L_m(x)\)である．
+ \item \(x\)のZariski開近傍上に，\(g\)へ特殊化する次数\(m\)の中心切断がある．
+ \item \(\widehat{\mathcal O}_{X,x}\)への基底変更上に，
+       \(g\)へ特殊化する次数\(m\)の中心元がある．
+\end{enumerate}
+有効に与えられた点と中心元に対するこの条件は，
+\(M_m\)の有限生成元の計算と，その値の張る空間への所属判定で決定できる．
+\end{lemma}
+
+\begin{proof}
+\(M_m\)は有限\(R\)-加群であり，局所化は核と可換である．
+従って第1条件から，有限生成元の線型結合の係数を
+\(\kappa(x)\)から\(\mathcal O_{X,x}\)へ持ち上げれば，第2条件を得る．
+有限個の分母を払えば一つの開近傍上の切断となる．
+第2条件から第3条件は明らかである．
+逆に，局所Noether環の完備化の平坦性\cite{StacksCompletion}により
+\[
+ \ker(\delta_m\otimes_R\widehat{\mathcal O}_{X,x})
+   =M_m\otimes_R\widehat{\mathcal O}_{X,x}.
+\]
+形式中心を有限生成元の線型結合で表し，係数を剰余体へ還元すれば第1条件を得る．
+これは補題\ref{ecr-algebraic-centres}の核の議論を必要十分条件として書いたものである．
+可換加群Gr\"obner基底で\(M_m\)を計算し，その生成元を評価すれば最後の主張も従う．
+この条件は指定された族における全ての高次の持上げ条件を含み，
+一次変形だけの障害消滅とは異なる．
+\end{proof}
+
+\subsubsection{中心係数上の完全性の正確な開集合}
+
+\begin{lemma}[斉次自由複体の完全fiberの有効開集合]
+\label{rco-complex-exact-locus}
+\(R\)を有効に有限表示された\(k\)-代数，またはその有限個の元による局所化とし，
+\(P_R=R[T_1,\ldots,T_d]\)，\(\deg T_j>0\)と置く．
+次数付き有限階数自由\(P_R\)-加群の有界複体\(K_\bullet\)が与えられ，
+\(K_i=0\)\ \((i<0)\)，微分は内部次数を保つとする．
+\(H_0(K_\bullet)=S_R\)を与えるaugmentationを指定し，
+\(S_R\)の各内部次数は有限階数自由\(R\)-加群とする．
+完全性は\(\cdots\to K_1\to K_0\to S_R\to0\)について述べる．
+\(i>0\)に対し
+\begin{equation}
+\label{rco-annihilator-ideals}
+ H_i=H_i(K_\bullet),\qquad
+ J_i=\operatorname{Ann}_{P_R}(H_i)\cap R,\qquad
+ J=\prod_{i>0}J_i
+\end{equation}
+と置く．零ホモロジーに対しては\(J_i=R\)とする．
+このとき，augmentation付きのfiber複体が完全となる点の集合は，正確に
+\[
+ \operatorname{Ex}(K_\bullet)=D(J)=\bigcap_{i>0}D(J_i)
+\]
+であり，有効に計算できる．
+この開集合上では相対複体も完全であり，任意の基底変更後にも完全である．
+\end{lemma}
+
+\begin{proof}
+\(\mathfrak p\in\operatorname{Spec}R\)でfiber複体が完全とする．
+内部次数を一つ固定すると，正の重みと有限階数性により，
+augmentationを含めて有限階数自由\(R_{\mathfrak p}\)-加群の有界複体となる．
+剰余体上の完全性から単元成分を順に分裂して除けば，
+局所環上でも分裂完全である\cite{StacksSplitComplex}．
+全内部次数にこの議論を適用すると
+\(H_i\otimes_RR_{\mathfrak p}=0\)を得る．
+
+各\(H_i\)はNoether環\(P_R\)上有限生成であるから，この局所消滅は，
+ある\(f_i\in R\setminus\mathfrak p\)が\(H_i\)全体を零化することと同値である．
+従って\(J_i\not\subset\mathfrak p\)である．
+逆に全ての\(J_i\)が\(\mathfrak p\)で単元を含めば，相対複体は
+\(R_{\mathfrak p}\)上完全となる．
+各\(K_i\)と\(S_R\)は\(R\)-平坦なので，augmentation側から
+短完全列を順に使うと全cycle加群も\(R_{\mathfrak p}\)-平坦となる．
+従って任意の基底変更が完全性を保ち，特にfiber複体も完全である．
+同じ議論を\(D(J)\)上で局所的に行えば，最後の主張を得る．
+
+有限個全てのホモロジーの消滅を課すため，式\eqref{rco-annihilator-ideals}では
+イデアルの\emph{積}を取る．有限交叉でも同じ開集合になるが，和ではない．
+各ホモロジーの有限表示，零化イデアル，および\(T_j\)の消去は
+可換加群Gr\"obner計算で求められる．
+斉次性と正の重みは，各内部次数を有限自由複体として扱うために用いた．
+\end{proof}
+
+\begin{lemma}[係数射影と有限格子]
+\label{rco-coefficient-grid}
+\(Y=\operatorname{Spec}R[c_1,\ldots,c_h]\)，
+\(\pi:Y\to\operatorname{Spec}R\)とし，\(h(c)\in R[c_1,\ldots,c_h]\)とする．
+\(h(c)\)の係数が生成する\(R\)のイデアルを\(I_h\)と書くと
+\[
+ \pi(D(h))=D(I_h).
+\]
+さらに\(D_j\geq\deg_{c_j}h\)を取り，
+\(G=\prod_{j=1}^h\{0,1,\ldots,D_j\}\subset k^h\)とすると，
+\begin{equation}
+\label{rco-grid-cover}
+ I_h=(h(a):a\in G),\qquad
+ \pi(D(h))=\bigcup_{a\in G}D(h(a)).
+\end{equation}
+従って有限個の基本開集合の射影を有効に計算でき，
+その像を係数\(c\)を定数に固定した有限個の基本開集合で覆える．
+\end{lemma}
+
+\begin{proof}
+点\(x\)の上の\(D(h)\)が非空であることは，
+\(h(x,c)\)が\(\kappa(x)[c]\)で零多項式でないことと同値である．
+これは係数の少なくとも一つが\(x\)で非零であることと同値なので最初の式を得る．
+有限格子での値は係数の\(R\)-線型結合である．
+逆に，多変数のVandermonde補間により，各係数は格子の値の\(k\)-線型結合である．
+標数零なので補間行列の行列式は\(k\)で可逆であり，
+この理想の等式は\(R\)が非被約でも成り立つ．
+変数が零個の場合には，一点だけの格子として解釈する．
+\end{proof}
+
+\subsubsection{次数型を固定した最大開集合の構成}
+
+正整数の\(d\)組\(\boldsymbol e=(e_1,\ldots,e_d)\)を固定し，
+\begin{equation}
+\label{rco-window}
+ s=\sum_{j=1}^d(e_j-1),\qquad N=s+2,\qquad
+ q(t)=\prod_{j=1}^d(1+t+\cdots+t^{e_j-1})=\sum_{n=0}^s q_nt^n
+\end{equation}
+と置く．\(x\in X\)が\(\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(X)\)に属するとは，
+\(A_x\in\mathcal A_d\)であり，\(x\)の開近傍上に次数\(e_j\)の中心切断
+\(g_1,\ldots,g_d\)が存在して，その値が\(B_x\)の中心正則列となることと定義する．
+幾何fiberで正則性を調べる場合も，許す各中心値は
+\(L_{e_j}(x)\otimes_{\kappa(x)}\overline{\kappa(x)}\)に属するものとする．
+この意味で幾何fiber上の存在を用いても同じ集合となることは，以下の構成から従う．
+ここで折り畳みでは中心元は頂点冪等元と可換なので，
+非零の正則中心の次数は\(p\)の倍数である．
+いずれかの\(e_j\)がこれを満たさない場合は対象の集合は空であり，
+以下では全ての\(e_j\)が\(p\)の倍数の場合を扱う．
+
+\begin{theorem}[相対中心次数型に対する最大有効AS開集合]
+\label{rco-effective-maximal-open}
+\(\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(X)\)はZariski開集合であり，
+候補族と\(\boldsymbol e\)の有限表示から，停止する計算で正確に構成できる．
+これは指定された族の上で，次数型\(\boldsymbol e\)の中心正則列を局所的に延長できる
+AS点を全て含む最大の開集合である．
+
+さらに，この開集合を有限個のアフィン基本開集合で覆い，各々について
+実際の中心切断，中心多項式環上の道による自由基底，矢の作用行列，
+および全頂点のKoszul複体の完全性の有限証明書を出力できる．
+各始点の行の自由階数は\(\prod_j e_j\)である．
+中心核と自由模型の構成には式\eqref{rco-window}の幅\(N\)で足りるが，
+その後のホモロジーの可換Gr\"obner計算の次数上界を\(N\)と主張するものではない．
+\end{theorem}
+
+\begin{proof}
+\paragraph{有限bar開集合と相対中心の生成元．}
+\(U_N\)を，\(E_x\)の内部次数\(N\)までの対角外barホモロジーが消える開集合とする．
+これは有限個の階数条件で有効に構成でき，全てのAS点を含む．
+補題\ref{cfo-truncated-hilbert}，\ref{ecr-local-flatness}の単元分裂の証明は
+任意の\(d\)で同じであり，\(U_N\)上の各\(\mathcal A_{i,i+n}\)，\(n\leq N\)，は
+基底変更と可換な局所自由加群で，階数は\(a_n=\binom{n+d-1}{d-1}\)である．
+この有限個の束と\(\mathcal E\)の係数束を自由化する有限アフィンチャートを取る．
+
+一つのチャートの係数環を\(R\)とする．
+\(s+2\geq e_j+1\)なので，全ての\(m\in\{e_j\}\)に対して
+式\eqref{rco-centre-kernel}の始域・終域と写像をこの幅の中で計算できる．
+各\(M_m\)の有限生成元を\(v_{m,1},\ldots,v_{m,h_m}\)とし，
+\[
+ R'=R[c_{j,a}:1\leq j\leq d,\ 1\leq a\leq h_{e_j}],\qquad
+ Y=\operatorname{Spec}R',\qquad
+ \gamma_j=\sum_a c_{j,a}v_{e_j,a}
+\]
+を作る．\(Y\to\operatorname{Spec}R\)は自明アフィン束であり，
+\(\gamma_j\)は\(Y\)上の実際の中心切断である．
+\(M_m\)自体の局所自由性やfiberの中心との基底変更可換性は要求しない．
+各fiberでこの構成が動かす中心の値は，正確に\(L_m(x)\)である．
+
+\paragraph{有限個の道模型．}
+各始点と各\(0\leq n\leq s\)に対し，長さ\(n\)の道を\(q_n\)本ずつ選ぶ．
+長さ零では対応する頂点冪等元を選ぶ．
+このような選択\(\mathcal W\)は有限個しかないので全て列挙する．
+\(P_{R'}=R'[T_1,\ldots,T_d]\)，\(\deg T_j=e_j\)とし，
+\[
+ F_{\mathcal W}=
+ \bigoplus_{w\in\mathcal W}P_{R'}(-|w|)b_w,
+ \qquad
+ \varepsilon_{\mathcal W}:F_{\mathcal W}\longrightarrow\mathcal B_{R'},
+ \quad f(T)b_w\longmapsto f(\gamma)w
+\]
+を作る．各始点のHilbert級数の恒等式
+\[
+ \frac{q(t)}{\prod_j(1-t^{e_j})}=(1-t)^{-d}
+\]
+により，次数\(n\leq N\)では評価の始域と終域は同じ階数\(a_n\)の自由加群である．
+その行列式の全始点・全次数での積を\(f_{\mathcal W}\in R'\)と置き，
+\(\Omega_{\mathcal W}=D(f_{\mathcal W})\)とする．
+\(N=s+2\geq\max e_j\)なので，補題\ref{ecr-relative-central-freeness}により，
+\(\Omega_{\mathcal W}\)上で評価は全次数の同型となる．
+従って\(\gamma_j\)は中心正則列であり，\(T_j\mapsto\gamma_j\)は単射である．
+
+\paragraph{全Koszul完全性の正確な開条件．}
+この自由模型から，各頂点のKoszul複体\eqref{icc-folded-koszul}を
+有限階数の次数付き自由\(P\)-加群の複体として構成する．
+長さは\(d\)，\(H_0\)は対応する頂点単純\(R'_{f_{\mathcal W}}\)である．
+補題\ref{rco-complex-exact-locus}を適用し，
+全頂点・全ての正ホモロジーについて零化イデアルの係数環への交叉を計算する．
+その積が定める開集合を\(V_{\mathcal W}\subset\Omega_{\mathcal W}\)とする．
+定理\ref{icc-indexed-recognition}とFrobenius双対により，
+\(V_{\mathcal W}\)は，この中心自由模型を持つAS点の集合と正確に一致する．
+
+\paragraph{中心係数を忘れ，実際の切断を有限個選ぶ．}
+\(V=\bigcup_{\mathcal W}V_{\mathcal W}\)は\(Y\)の有効な開集合である．
+各零化イデアルの有限生成系を取り，局所化の分母を払えば，
+\(V\)を有限個の\(D(h_\beta)\subset Y\)の和として書ける．
+具体的には\(\Omega_{\mathcal W}=D(f_{\mathcal W})\)上の
+\(g/f_{\mathcal W}^r\)に対応する基本開集合を
+\(D(f_{\mathcal W}g)\)と書けばよい．
+補題\ref{rco-coefficient-grid}により，その像は有効な開集合であり，
+各\(h_\beta\)について有限格子で中心係数を固定した基本開集合で覆われる．
+これはアフィン束射影の開性\cite{Stacks01UA}の本設定での明示形でもある．
+
+格子点で係数を固定すれば，元の\(R\)上の中心切断が実際に得られる．
+対応する開集合上の自由模型とKoszul完全性は任意の基底変更を保つので，
+この係数の特殊化でも保存される．
+従って像の全点は\(\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(X)\)に属し，
+有限個の中心切断付き認証チャートを得る．
+
+\paragraph{全ての相対中心正則AS点を尽くすこと．}
+逆に，\(x\in\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(X)\)とする．
+\(x\)は\(U_N\)に入り，その近傍の中心切断の値は
+式\eqref{rco-liftable-image}の像に属する．
+従って上の係数変数のある\(\kappa(x)\)-値で表せる．
+AS性と中心正則列により，中心商の各行のHilbert級数は\(q(t)\)である．
+この商の斉次基底を道から選ぶと，列挙したいずれかの\(\mathcal W\)を得る．
+graded Nakayamaによる\(F_{\mathcal W,x}\to B_x\)の全射とHilbert級数の一致から，
+これは全次数で同型である．
+特に\(f_{\mathcal W}(x,c)\ne0\)であり，AS性からKoszul複体も完全だから，
+対応する点は\(V_{\mathcal W}\)に属する．
+よってこの点は構成した像に含まれる．
+幾何fiber上で条件が成立する場合にも，非空の係数開集合から
+補題\ref{rco-coefficient-grid}が実際の定数係数を選ぶので，同じ結論となる．
+
+最後に有限個のアフィンチャートの出力を合わせる．
+得られた集合は内在的に定義した\(\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(X)\)と等しいため，
+生成元や自由化の選択によらず貼り合う．
+全工程は有限行列またはNoetherな可換加群の計算であり，停止する．
+\end{proof}
+
+\begin{corollary}[有限個の中心固定証明書による被覆]
+\label{rco-finite-fixed-certificates}
+前定理の出力は，単に中心係数を消去した開集合の方程式だけでなく，
+次数型\(\boldsymbol e\)の中心切断を実際に固定した有限個の認証チャートにできる．
+必要な有限格子の大きさは，算法が出力する基本開多項式の各中心係数変数に関する次数から得られる．
+証明書の可算列挙の停止や，計算前のGr\"obner次数上界を別途仮定する必要はない．
+\end{corollary}
+
+\begin{proof}
+各\(D(h_\beta)\)に式\eqref{rco-grid-cover}を適用すればよい．
+有限個の行列式の逆元，作用行列，および各Koszulホモロジーを零化する
+係数環の元とその所属証拠も，同じチャートへ特殊化できる．
+\end{proof}
+
+\begin{corollary}[一般AS点からの有効な非空開集合]
+\label{rco-generic-open}
+\(X\)が整で，一般点\(\eta\)の\(A_\eta\)が独立にASと認証され，
+\(k(X)\)上に次数型\(\boldsymbol e\)の中心正則列を持つとする．
+このとき前定理は，\(\eta\)を含む非空なAS開集合を有効に出力する．
+一般点におけるEuler条件や中心評価の単射性は必要ない．
+\end{corollary}
+
+\begin{proof}
+一般点の有限個の中心元は，係数と中心恒等式の有限個の分母を払えば
+ある非空開集合上の中心切断となる．
+従って\(\eta\in\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(X)\)である．
+前定理はこの集合を正確に計算するので，出力は非空となる．
+\end{proof}
+
+\begin{corollary}[fiberの中心次数型を固定した有効可構成性]
+\label{rco-fibre-constructible}
+幾何点について，
+\[
+ \mathcal C_{\boldsymbol e}(X)=
+ \{x\in X:A_x\in\mathcal A_d,\
+     B_x\text{が次数型 }\boldsymbol e\text{の中心正則列を持つ}\}
+\]
+と置く．この点集合は有効可構成であり，中心切断，中心自由模型，
+全Koszul完全性の証明書を持つ有限個の局所閉チャートで覆える．
+この場合の切断は各局所閉チャート上のものであり，
+元の\(X\)の開近傍上への延長は結論しない．
+\end{corollary}
+
+\begin{proof}
+全AS点を含む\(U_N\)の有限アフィン自由化チャートを用いる．
+各\(m\in\{e_j\}\)と各可能な\(r\)について，\(\delta_m\)の
+\((r+1)\)次小行列式を全て零とし，ある\(r\)次小行列式を可逆にする
+局所閉部分スキームを取る．\(r=0\)では行列の全成分を零とする．
+これらの有限個の条件を全\(m\)で組み合わせれば，\(U_N\)の全幾何点を覆う
+有限個の局所閉チャート\(X_\alpha\)を得る．
+
+可逆小行列の行・列消去後，\((r+1)\)次小行列式の消滅は
+残るSchur complementの全成分が環上で零となることを意味する．
+従って各\(\delta_m|_{X_\alpha}\)は局所的に
+\(\operatorname{diag}(I_r,0)\)と同値である．
+その核は局所自由で任意の基底変更と可換となり，
+\(L_m(x)=Z(B_x)_m\)が全\(x\in X_\alpha\)で成立する．
+従ってこのチャートでは
+\[
+ \mathcal C_{\boldsymbol e}(X)\cap X_\alpha
+       =\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(X_\alpha).
+\]
+右辺を定理\ref{rco-effective-maximal-open}で計算して合併すればよい．
+各出力の中心固定基本開チャートは\(X\)の局所閉チャートとなる．
+非被約な\(X\)では階数条件の閉方程式が無限小方向を除くことがあるが，
+全幾何点を尽くすという点集合の主張とその有効性には影響しない．
+これは系\ref{icc-constructible-coverage}の有限中心認証を，
+正則列の次数型と自由模型に固定して具体化したものである．
+同系より広い入力locusを扱う主張ではなく，
+有限個の中心固定局所閉証明書を出力する別の構成である．
+\end{proof}
+
+\begin{proposition}[中心上有限なAS代数の中心正則正規化]
+\label{rco-central-finite-regular}
+\(A\in\mathcal A_d\)が指定された有限周期表示を持ち，
+その折り畳み\(B\)が中心\(Z=Z(B)\)上有限加群であるとする．
+このとき\(Z\)は有限生成斉次可換代数で\(\dim Z=d\)であり，
+斉次Noether正規化
+\[
+ P=k[z_1,\ldots,z_d]\subset Z,\qquad \deg z_j>0
+\]
+を取れる．その任意の選択について\(B\)は\(P\)上斉次自由で，
+\(z_1,\ldots,z_d\)は中心正則列となる．
+従って，固定候補族の幾何点について
+\[
+ \bigcup_{\boldsymbol e\in\mathbb Z_{>0}^d}\mathcal C_{\boldsymbol e}(X)
+   =\{x\in X:A_x\in\mathcal A_d,
+                    \ B_x\text{が中心上有限}\}.
+\]
+この結論は\(B_0=k\)だけでなく\(B_0=k^p\)にも適用できる．
+\end{proposition}
+
+\begin{proof}
+まず中心版のArtin--Tateの議論を確認する．
+\(1\)を含む\(B\)の有限個の\(Z\)-加群生成元を取り，その積と
+\(B\)の有限個の代数生成元を表すための中心係数を集める．
+これらが生成する有限型可換部分環を\(C\subset Z\)とすれば，
+同じ加群生成元の\(C\)-spanは単位と代数生成元を含み，積で閉じているので\(B\)に等しい．
+従って\(B\)は\(C\)上有限であり，その部分加群\(Z\)も\(C\)上有限である．
+これで\(Z\)の有限生成性を得る．斉次成分を選び直せば斉次生成系となる．
+\(Z\subset B\)と有限加群性による増大の両側比較から
+\(\dim Z=\operatorname{GKdim}B=d\)である．
+斉次Noether正規化により，表示した\(P\)上で\(Z\)も\(B\)も有限となる．
+ここでは正次数の生成元の冪を同次数に揃えた部分環へ有限化し，
+その標準次数付き環で一般線型結合を選ぶ通常の斉次正規化を用いている．
+
+\(K_\bullet=K_\bullet(z_1,\ldots,z_d;B)\)を，
+ホモロジー次数\(0,\ldots,d\)に置いた中心Koszul複体とする．
+各項は有限階数自由右\(B\)-加群であり，そのホモロジーは\(P\)上有限である．
+各\(z_j\)の作用はこの複体上零ホモトピックなので，
+全ての\(H_q(K_\bullet)\)は有限次元の次数付き\(B\)-加群となる．
+
+AS--Gorenstein条件により，任意の有限次元次数付き右\(B\)-加群\(M\)について
+\[
+ \underline{\operatorname{Ext}}_B^a(M,B)=0\quad(a\ne d),
+ \qquad
+ M\ne0\ \Longrightarrow\
+ \underline{\operatorname{Ext}}_B^d(M,B)\ne0.
+\]
+実際，\(M\)は頂点単純の次数shiftによる有限長濾過を持ち，
+\(\underline{\operatorname{Ext}}_B^d(-,B)\)はこの圏上反変完全で，
+各単純を非零の単純へ送る．
+\(K_q\)をコホモロジー次数\(-q\)に置いたhyper-Extスペクトル系列は
+\[
+ E_2^{a,q}=\underline{\operatorname{Ext}}_B^a(H_q(K_\bullet),B)
+ \ \Longrightarrow\
+ H^{a+q}\bigl(\underline{\operatorname{Hom}}_B(K_\bullet,B)\bigr)
+\]
+である．\(a=d\)だけが残るので退化する．
+しかし右辺の複体は次数\(0,\ldots,d\)にしか項を持たない．
+\(q>0\)で\(H_q(K_\bullet)\ne0\)なら総次数\(d+q>d\)に非零項が残り矛盾する．
+従って中心Koszul複体の正ホモロジーは全て零である．
+
+これは\(\operatorname{Tor}_1^P(k,B)=0\)を含意する．
+\(B/P_+B\)の斉次基底を持ち上げ，有限斉次自由加群からの全射\(F\to B\)を取る．
+その核を\(Q\)とすると，\(k\otimes_P-\)の長完全列と
+\(F/P_+F\cong B/P_+B\)から\(Q/P_+Q=0\)となる．
+次数付きNakayamaにより\(Q=0\)なので，\(B\)は\(P\)上自由である．
+中心列の正則性も従う．この証明は，balanced dualizing complexの存在や
+一般の非連結次数付き代数に対するCohen--Macaulay定理を追加仮定していない．
+中心正則性に必要な結論の直接証明であり，独立した新規性は主張しない．
+
+最後に，逆向きではAS代数の長さ\(d\)の中心正則列による商の各行のHilbert級数が
+式\eqref{rco-window}の\(q(t)\)となる．従って商は有限次元であり，
+graded Nakayamaにより\(B\)はその中心部分環上有限となる．これで集合の等式を得る．
+\end{proof}
+
+一般の中心有限Noether環について，中心上のCohen--Macaulay性と
+正則可換部分環上の射影性の関係は文献\cite[Theorem 3.7]{BrownMacleod17}に述べられている．
+同定理の逆向きには極大イデアルの高さの一様性と中心上のCohen--Macaulay性が仮定されており，
+有限大域次元だけから無条件に適用することはしない．
+上の証明では，本稿で固定した次数付きAS条件から必要な中心自由性を直接得ている．
+
+\begin{remark}[中心次数の一様有界性は従わない]
+\label{rco-central-degree-unbounded}
+前命題の和を一般に有限個の次数型へ制限することはできない．
+例えば\(xy=qyx\)の量子平面で\(q\)を原始\(n\)乗根とすると，
+PBW単項式の中心条件から中心は\(k[x^n,y^n]\)である．
+全て二項係数型の二次元AS代数で中心上有限だが，非零の正次数中心の最小次数は\(n\)である．
+従って\(d=2\)，周期1を固定しても必要な中心次数は非有界である．
+この点は命題\ref{ecc-central-nonconstructible}の中心有限性の非可構成性とも整合する．
+次数型ごとの有限認識から，全中心有限AS locusの可構成性は結論しない．
+他の型の証明書で中心非有限のAS点を同時に覆う可能性は残るので，
+全AS分類の不可能性を示すものでもない．
+\end{remark}
+
+\subsubsection{族への依存と適用範囲}
+
+\begin{example}[量子平面の全族・定数族・無限小族]
+\label{rco-quantum-plane-scope}
+\(R=k[q,q^{-1}]\)上の族
+\[
+ \mathcal B=R\langle x,y\rangle/(xy-qyx)
+\]
+を考える．PBW単項式\(x^ay^b\)の係数について，中心条件は
+\((q^a-1)c_{ab}=(q^b-1)c_{ab}=0\)を課す．
+\(a+b>0\)なら少なくとも一方が\(R\)の非零元なので，
+全ての正次数\(m\)で相対中心核\(M_m\)は零である．
+局所化しても同じであり，全fiberはAS正則であるにもかかわらず，
+全ての正の次数組\(\boldsymbol e=(e_1,e_2)\)に対し
+\(\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(\operatorname{Spec}R)=\varnothing\)となる．
+
+一方，\(q=-1\)への閉基底変更後には\(x^2,y^2\)が中心正則列となり，
+\(\boldsymbol e=(2,2)\)の出力は一点全体である．
+同じ\(q=-1\)代数の定数族でも，この中心列は全基礎上に延びるため出力は全基礎となる．
+例\ref{ecr-quantum-plane-obstruction}でEuler条件は失敗しているので，
+本定理の族に依存する条件はEuler条件より弱い．
+
+さらに\(R_\varepsilon=k[\varepsilon]/(\varepsilon^2)\)，\(q=-1+\varepsilon\)では，
+例\ref{ecr-quantum-plane-obstruction}から\(L_2(x)=0\)である．
+従って\(\boldsymbol e=(2,2)\)の相対的な最大開集合は空であるが，
+唯一のfiberは中心正則列を持つAS代数である．
+fiberだけの条件が定める集合もその内部も，この場合は一点全体である．
+従って相対的な最大開集合を，fiberごとの中心有限AS locus，
+またはその内部と同一視できない．非平坦な基底変更では出力が拡大し得る．
+\end{example}
+
+\begin{remark}[局所有効認識との関係]
+\label{rco-scope}
+定理\ref{ecr-effective-as-neighbourhood}の中心評価条件またはEuler条件を満たす点は，
+同じ次数型の\(\mathcal O_{\boldsymbol e}^{\mathrm{rel}}(X)\)に属する．
+これらは所属を保証する有限十分条件として引き続き有用である．
+一方，本定理は相対中心核を直接計算することで，それらの条件を課さずに
+指定次数型の最大開集合全体を得る．
+ここでは算法の停止と出力の正確性を証明したものであり，
+普遍候補空間上でこの算法全体を実行して方程式を出力したとは主張しない．
+有限周期表示と中心次数型は入力の一部であり，中心上有限でないAS代数や，
+どの次数型についても中心が局所延長しない変形を覆うものではない．
+従って全AS候補の有限認識・全分類をこの定理だけで結論しない．
+\end{remark}

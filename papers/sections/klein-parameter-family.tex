@@ -1,5 +1,5 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-10 / v0.14
+% 2026-12-10 / v0.16
 \subsection{同型類が変化する最小周期四の一変数族}
 \label{kpf-section}
 
@@ -219,7 +219,7 @@ rank6の\(16\times16\)行列\(M_p\)の左右核を列に持つ行列を
  L_p^{\mathsf T}\,\dot M_p\,R_p=0\qquad(p=0,1)
 \]
 である．それぞれ100式，合計200式を256変数について並べると，
-\texttt{verify\_klein\_tangent\_space.py}は有理数上でrank180を得る．
+\path{verify_klein_tangent_space.py}は有理数上でrank180を得る．
 同じ座標で作った\(256\times64\)軌道行列はrank61であり，
 200式の全てで零になる．文字別に核を求め，軌道列を除くと上表を得る．
 
@@ -259,6 +259,167 @@ apolar商への全射があり，この最小の商次元を持つことは開�
 
 同出典のEuler導分等式を認証した点は，反対flatteningのrankが16である別の点である．
 本命題の基点\(w(2)\)ではそのrankは10なので，二つの導分計算を同一視しない．
+このrank10の基点そのものについては，次の独立計算でEuler条件を認証する．
 いずれの既存の局所開近傍も，候補成分の全AS点が同じ中心証明書で覆われることや，
 全四次元候補の有限分類を自動的には与えない．
 \end{remark}
+
+\subsubsection{保持する基点でのEuler条件と全候補上の開近傍}
+
+\begin{proposition}[四次導分の独立な有理数認証]
+\label{kpf-euler-at-two}
+\(B=B(2)\)，\(S=\mathbb Q^4\)とする．頂点冪等元を消す四次導分について
+\[
+ \operatorname{Der}^S_4(B)
+ =\operatorname{Inn}^S_4(B)+Z(B)_4\,\mathrm{eu},
+ \qquad \dim_{\mathbb Q}\operatorname{HH}^1(B)_4=5
+\]
+が成り立つ．ここで\(S\)は分離的なので，相対導分の内導分による商を
+通常の\(\operatorname{HH}^1\)と同定した．Klein文字別の次元は次の通りである．
+\[
+\begin{array}{c|rrrr|r}
+ \text{文字}&0&1&2&3&\text{合計}\\\hline
+ \operatorname{Der}^S_4&36&40&32&32&140\\
+ \operatorname{Inn}^S_4&33&38&32&32&135\\
+ Z(B)_4\,\mathrm{eu}&3&2&0&0&5
+\end{array}
+\]
+さらに，任意の\(0\ne g\in Z(B)_4\)に対して
+\(\operatorname{ev}_g:\operatorname{HH}^1(B)_4\to Z(B)_8\)は単射である．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_euler_derivations.py}は，保持する有理入力から
+全関係挿入による\(A_{\leq6}\)の商空間を構成する．
+四次導分は各矢を長さ5の道へ送るので，各文字につき未知数は224個である．
+各二次関係にLeibniz則を適用して次数6の商へ写した線型条件は，
+文字別に496，496，512，512行であり，\(\mathbb Q\)上での階数は
+188，184，192，192となる．従って核の次元は表の第一行である．
+
+次数4の頂点対角成分から交換子で導分を作る写像の階数は
+33，38，32，32であり，その核から中心の3，2，0，0個の基底を得る．
+その中心元をEuler導分に掛けた列と内導分の列を並べると，
+階数は36，40，32，32となる．これらの全列が関係のLeibniz条件を
+消すことも有理数上で再検査する．従って和は導分全体であり，
+両部分の交わりは零となる．有限体からの階数推測は用いていない．
+
+最後の単射性には，命題\ref{kfc-quadric-center-at-two}の
+\(\operatorname{Sym}^2 Z(B)_4\to B_8\)の核が，rank5の二次形式\(q\)の
+張る直線であることだけを使う．\(0\ne g,h\in Z(B)_4\)なら，
+積\(gh\)は対称二次形式としてrankが高々2なので，\(q\)の非零倍にはならない．
+従って\(g\)による\(Z(B)_4\to B_8\)の乗法は単射である．
+\((h\,\mathrm{eu})(g)=4hg\)だから，導分の分解より評価の単射性が従う．
+全中心を五生成元の環と同一視する必要はない．
+\end{proof}
+
+\begin{corollary}[全四次元候補における基点の有効AS開近傍]
+\label{kpf-unrestricted-as-open}
+四周期表示を持つ二項係数型Frobenius候補スキーム\(Q_4\)において，
+\(w(2)\)を含むAS開近傍を有限計算で構成できる．
+この結論は，命題\ref{ike-certified-period-four}の独立AS認証，
+同命題の四つの四次中心正則元，前命題の導分認証，
+および定理\ref{ecr-effective-as-neighbourhood}から従う．
+有限barと作用行列を扱う前半の幅は14である．
+\end{corollary}
+
+\begin{proof}
+ここで\(Q_4\)には，各縮約の正確なrank条件が定める\(F_4\)上で，
+apolar族が二次となる開部分スキームの構造を用いる．
+実際，\(F_4\)上のapolar成分は固定階数のベクトル束であり，
+二次coverからの全射が次数5まで同型となることは開条件である．
+これは命題\ref{prop:quadratic-finite-test}の有限二次性検査をスキーム上で書いたもので，
+一変数切片や任意に選んだ閉層だけの開近傍を取っているわけではない．
+四つの中心の次数は全て4であり，\(s=4(4-1)=12\)である．
+系\ref{ecr-euler-recognition}の入力窓は
+\(\max\{s+2,4+2\}=14\)となる．必要な一点の仮定は，
+上記の独立認証によって全て満たされている．
+\end{proof}
+
+この系は\(t\)だけを動かす切片に限定しない．
+nc-p3\cite{NCP3EulerLifting}には既に同じ基点のAS開近傍があるが，
+ここではその全成分・全中心定理を前提にせず，一点の有限認証を
+本稿の任意次元の定理へ接続した．開近傍を定義する全小行列式・
+消去多項式の展開は未実行であり，基点の導分計算の実行と区別する．
+幅14は前半の窓であって，後半の可換Gr\"obner計算の事前次数上限ではない．
+
+\subsubsection{周期二のAS点で全ての単一中心評価が失敗すること}
+
+\begin{proposition}[単一中心評価による十分条件の限界]
+\label{kpf-period-two-evaluation}
+\(c=123/196\)，\(B=B(c)\)とする．この点は独立に認証済みの
+最小周期二のAS点であり，次が成り立つ．
+\begin{enumerate}
+ \item \(\dim\operatorname{Der}^S_4(B)=142\)，
+ \(\dim\operatorname{Inn}^S_4(B)=135\)，\(\dim Z(B)_4=5\)である．
+ 従って\(\dim\operatorname{HH}^1(B)_4=7\)であり，Euler条件は失敗する．
+ \item 全ての\(g\in Z(B)_4\)について
+ \[
+  \rank\bigl(\operatorname{ev}_g:
+       \operatorname{HH}^1(B)_4\longrightarrow Z(B)_8\bigr)\leq6.
+ \]
+ 特にどの非零四次中心元も評価単射性を満たさない．
+ 一般の\(g\)では階数は厳密に6である．
+ 一方，全ての\(g\in Z(B)_4\)にわたる評価の共同核は零である．
+ \item \(\operatorname{Sym}^2Z(B)_4\to B_8\)の階数は14で，核の二次形式は
+ rank3である．\(Z(B)_8\)には，四次中心の積の張る部分空間に含まれない元がある．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+AS性は命題\ref{kbc-rational-as}，最小周期二は
+命題\ref{kpb-minimal-period-two}で既に認証しており，以下の導分計算からは推論しない．
+\path{code/verify_klein_euler_derivations.py}の\texttt{--period-two}は，
+元の入力から\(A_{\leq6}\)を再構成し，四文字の導分次元を
+\((38,40,32,32)\)，内導分次元を\((33,38,32,32)\)と認証する．
+有理係数行列の法1009の階数による核次元の上界と，
+全関係を消す有理列による下界が一致するので，これは標数零での厳密認証である．
+文字0では内導分とEuler像から独立な二導分\(D_5,D_6\)を有理核から抽出する．
+中心基底を\(z_0,z_1,z_2\)（文字0），\(z_3,z_4\)（文字1）とすると，
+\(z_0\mathrm{eu},\ldots,z_4\mathrm{eu},D_5,D_6\)が
+\(\operatorname{HH}^1(B)_4\)の基底となる．
+
+計算量を抑えるため，次数8の値は頂点0のcornerへ制限する．
+この制限は中心上単射である．実際，\(v\in Z(B)\)が\(ve_0=0\)を満たすと，
+四頂点の向きから全ての長さ3以上の道は頂点0を通るので，\(vB_{\geq3}=0\)となる．
+非零なら有限次元次数付き右イデアル\(vB\)の最高次数に単純socleがあり，
+AS--Gorenstein条件の\(\operatorname{Hom}_B(S,B)=0\)に反する．
+導分の中心値も中心なので，cornerでの等式は全\(B\)の等式となる．
+
+端点0の道商を次数8まで\(\mathbb Q\)で作り，15個の積\(z_iz_j\)を評価すると
+階数14，唯一の二次関係の対称行列の階数は3となる．
+さらに二つの追加導分の五中心への値を加えた像は15次元である．
+基底として，辞書順の最初の14積（\(z_4^2\)を除く）と
+\(\eta=D_5(z_0)\)を取れる．従って\(\eta\)は新しい八次中心方向である．
+ここでは\(Z(B)_8\)の全次元は計算していない．
+
+この15座標で，各\(z_j\)の評価を\(15\times7\)行列\(E_j\)で表す．
+有理数上で
+\begin{gather*}
+ (\rank E_0,\ldots,\rank E_4)=(6,6,6,5,5),\qquad
+ \rank\begin{pmatrix}E_0\\E_1\\E_2\\E_3\\E_4\end{pmatrix}=7,\\
+ \rank(E_0+2E_1+3E_2+5E_3+7E_4)=6
+\end{gather*}
+を得る．さらに\(a=(a_0,\ldots,a_4)\)について一次の七列
+\(u(a)=Ua\)，\(U\in\operatorname{Mat}_{7,5}(\mathbb Q)\)を未知とし，
+\begin{equation}
+\label{kpf-universal-evaluation-syzygy}
+ \left(\sum_{j=0}^4a_jE_j\right)u(a)=0
+\end{equation}
+の全二次係数を零にする．これは225行35列，階数34の有理線型系となり，
+\(u_6\)の\(a_2\)係数を1とする非零解がある．
+コードは式\eqref{kpf-universal-evaluation-syzygy}の全係数を独立に再検査する．
+従って\(\mathbb Q(a)\)上で評価の階数は高々6であり，
+全ての7次小行列式が多項式として恒等的に零である．
+これにより，\(u(a)=0\)となる特殊値も含めて全ての\(g\)で階数は高々6となる．
+上記の一つの階数6の値と共同評価の階数7が残る主張を与える．
+\end{proof}
+
+この命題は中心の持上げ自体が失敗することを意味しない．
+元の曲線族では一般点と\(c\)の四次中心がともに5次元であり，
+\(c\)はAS点なので，\(A_4,A_5\)は\(c\)の開近傍で局所自由となる．
+曲線は既約被約であるから，交換子行列の階数はその近傍で一定にでき，
+\(L_4(c)=Z(B(c))_4\)となる．既認証の四中心正則列はこの曲線の近傍へ延びるので，
+\(c\in\mathcal O^{\mathrm{rel}}_{(4,4,4,4)}(T)\)である．
+相対中心による定理\ref{rco-effective-maximal-open}は，
+全ての単一四次中心評価の十分条件が失敗するこの点も認証する．
+全候補\(Q_4\)上での\(c\)の中心持上げやAS開近傍は，この曲線上の議論だけからは結論しない．

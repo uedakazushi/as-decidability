@@ -16,6 +16,8 @@ verify:
 	python3 code/verify_indexed_klein_certificate.py
 	python3 code/verify_klein_family.py
 	python3 code/verify_klein_tangent_space.py
+	python3 code/verify_klein_euler_derivations.py
+	python3 code/verify_klein_euler_derivations.py --period-two
 	python3 code/verify_euler_center_obstruction.py
 	python3 code/verify_klein_boundary.py
 	python3 code/verify_klein_collision_period.py
