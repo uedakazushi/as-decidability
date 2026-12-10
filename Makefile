@@ -17,3 +17,7 @@ verify:
 	python3 code/verify_klein_family.py
 	python3 code/verify_klein_boundary.py
 	python3 code/verify_klein_collision_period.py
+	python3 code/verify_klein_first_order.py
+	python3 code/verify_klein_obstruction_cycles.py
+	python3 code/verify_klein_obstruction_growth.py
+	python3 code/verify_klein_free_corner.py

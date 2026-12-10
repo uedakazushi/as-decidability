@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.10}
+\date{2026年12月10日\quad v0.11}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -86,6 +86,14 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 一方，七つの表示上の例外点のAS性と，別のAS点の最小周期二への低下を認証する．
 一般点からのHilbert下界と有限中心商を使い，数体の全共役点を
 有限体一点の計算で扱う境界認証も証明する．
+四つの非Koszul点では，次数7の局所torsionが六つの単純因子からなることを
+一次変形で認証し，相対bar複体のBockstein模型へ結び付ける．
+一つの点では六サイクルと右作用から次数8までの最小分解の補正を決定し，
+第三Koszulホモロジーと左Extの同定から，任意の正次数にわたって
+長さ2の中心正則列が存在しないことを示す．
+さらに同点の明示商の一頂点cornerを四生成元自由代数に同定し，
+全次数の指数増大，中心上非有限性，左右Noether性の否定を証明する．
+任意の正次数斉次中心元による商にも指数増大が残る．
 これらの証明書による全対象被覆は未証明である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
@@ -282,6 +290,28 @@ nc-p3の最小周期四の入力\cite{NCP3PeriodFour}を，その族の一般点
 （命題\ref{kbc-rational-as}，\ref{kpb-minimal-period-two}）．
 この境界分析は全候補の一様認識を与えるものではない．
 
+さらに，四点それぞれの局所パラメータ \(u=t-a\) に対し，
+次数7の悪い成分が \(D^{120}\oplus(D/(u))^6\) となることを
+一次normal写像で認証する（命題\ref{klo-first-order-fibers}）．
+自然なtorsion双対と相対barの普遍係数定理から，
+\(t=1/2\) の最初の対角外Torを六つの二項複体
+\([D\xrightarrow{u}D]\) として記述する（系\ref{klo-concrete-bar}）．
+明示サイクルの右作用 \(24\to17\) により，次数8までの
+最小分解の非線型補正も決定する（定理\ref{klo-initial-betti}）．
+同じ点の第三Koszulホモロジーは左単純の \(\Ext^1\) に対応し，
+任意の正次数の中心正則列長2を排除する（系\ref{kod-no-central-depth-two}）．
+これらの局所模型は既知のSmith標準形・普遍係数定理・Bocksteinの
+原理\cite[Theorem~3.2 and \S3.E]{Hatcher02}の適用を含み，
+その原理自体の新規性を主張しない．
+さらに \(t=1/2\) の矢空間を次元 \((2,1,2,4)\) へ商にすると，
+残る関係が各四歩ブロックの内部だけに入る．
+商の一頂点cornerを次数4の四生成元自由代数と同定することで，
+\(\dim A_{2,2+4n}\geq4^n\) と中心上非有限性を証明する
+（定理\ref{kod-free-corner}）．四つの明示語が自由部分代数を生成し，
+任意の正次数斉次中心元による商にも指数増大が残る．
+商とcornerへのNoether性の降下から左右Noether性も否定する
+（系\ref{kod-nonnoetherian}）．有限次数の数値表から増大率を外挿する議論ではない．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -409,6 +439,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/klein-parameter-family}
 \input{sections/curve-central-saturation}
 \input{sections/klein-boundary-certificates}
+\input{sections/klein-local-obstruction}
+\input{sections/klein-obstruction-depth}
 \input{sections/klein-period-boundary}
 
 \section{基準例の厳密計算と再現範囲}
@@ -521,6 +553,17 @@ bar行列や，認証域の例外多項式を展開したとは扱わない．
 認証も出力する．Torへの接続と全AS性は第\ref{ccs-section}節の証明による．
 \path{code/verify_klein_collision_period.py}は，補完衝突点の周期2同型，
 軌道接空間，\(\mathbb F_{9941}\)上の全20点配置と射影写像を厳密検査する．
+\path{code/verify_klein_first_order.py}は四つの非Koszul点の
+双対数環上の関係行列と一次normal写像を検査する．
+\path{code/verify_klein_obstruction_cycles.py}は六つの整数サイクル，
+次数8への右作用，反転双対性，残る三点の次数7までの両Koszul複体を検査する．
+\path{code/verify_klein_obstruction_growth.py}は既定で次数8までの全微分と
+ホモロジーを検査し，\texttt{--maximum 10}で次数10までの表を再生成する．
+\path{code/verify_klein_free_corner.py}は \(\mathbb Q(\sqrt3)\) 上で
+矢射影後の二次関係と16次元ブロックの関係rank12を検査する．
+自由代数cornerの全次数性は，本文の関係ブロックのテンソル分解から従う．
+torsionの標数零への持上げ，最小分解への接続，中心正則列の不存在は
+第\ref{klo-subsection}項と第\ref{kod-section}項の証明を併用する．
 これらは浮動小数点によるrank判定や，形式証明器での検証ではない．
 
 \section{今後の数学的問題}
@@ -551,8 +594,15 @@ Koszul性と正則正規四次族を独立に有限認証した．
 非空開集合へ広がった．第\ref{ccs-section}節では，実際の非Koszul四点，
 AS性を保つ表示上の七例外点，AS性を保つ周期二の点を区別した．
 次の課題は，この族のAS locusと周期低下locusを全て決定すること，
-遅いTor障害の機構を他の次元や族へ移せるかを調べること，
+六サイクルから始まる非線型分解を全次数で記述すること，
+遅いTor障害の初出内部次数を他の次元や族で遅らせられるかを調べること，
 および中心上有限でないindexed対象も含む全対象被覆である．
+今回の分岐置換は局所torsionの指数だけを増やし，内部次数7を遅らせない
+（系\ref{klo-ramified-order}）．また中心正則列長2の不存在は，
+中心上有限性や全次数の増大率の決定とは異なる．
+この点の指数増大と中心上非有限性は，自由cornerの別の論証で決定した．
+残る三つの非Koszul点にも同様の商があるか，元の代数そのものの
+Hilbert級数や全最小分解を有限に記述できるかは未解決である．
 具体的な商の高次ホモトピー行列は，必要な検証例として構成できるが，
 大型行列の出力自体を一般認識問題の解決と扱わない．
 有限な代数Gr\"obner基底だけから各像の有限な語加群基底は従わない

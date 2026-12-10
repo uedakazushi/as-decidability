@@ -1,0 +1,713 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.11
+\subsection{次数七の障害を与える局所torsionと一次変形}
+\label{klo-subsection}
+
+特殊fiberの次元が一般値より六つ大きいという事実だけでは，
+局所係数環上のtorsionが一乗のパラメータで消えるかは決まらない．
+この違いを，次数七の関係行列の一次部分から認証する．
+さらに，元の代数の非平坦性と，平坦な有限双対の対角外Torとの関係を記述する．
+以下の一般論はSmith標準形，普遍係数定理およびBockstein写像に基づくもので，
+これらの原理自体の新規性は主張しない．
+普遍係数定理のPID上の形と，二項複体によるBocksteinの記述については，
+\cite[Theorem~3.2, pp.~195--196; Proposition~3E.3 and Corollary~3E.4,
+pp.~305--306]{Hatcher02}を参照できる．
+本項では，今回必要な有限行列と二次双対への適用を証明する．
+
+\paragraph{一次normal写像とSmith因子．}
+\(D\) を一様化元 \(u\) を持つ離散付値環，
+\(k=D/(u)\)，\(F=\operatorname{Frac}D\) とする．
+有限自由加群の間の写像
+\[
+ M:D^m\longrightarrow D^n
+\]
+を取り，その剰余写像を \(M_0\) と書く．
+\(v\in\ker M_0\) の持上げ \(\widetilde v\in D^m\) に対し，
+\[
+ \nu_M:\ker M_0\longrightarrow\operatorname{coker}M_0,\qquad
+ \nu_M(v)=\left[\frac{M\widetilde v}{u}\bmod u\right]
+\]
+と定める．持上げを \(u w\) だけ変えた差は \(M_0(w\bmod u)\) なので，
+この写像は持上げによらない．
+\(D=k[u]_{(u)}\) の場合に
+\(M=M_0+uM_1+O(u^2)\) と展開すれば，
+\(\nu_M(v)=[M_1v]\) である．
+
+\begin{lemma}[一次normal写像による単純torsionの認証]
+\label{klo-normal-map}
+\[
+ r=\rank_F M,\qquad r_0=\rank_kM_0,\qquad b=r-r_0
+\]
+と置く．ある正整数 \(e_1,\ldots,e_b\) があり，
+\[
+ \operatorname{coker}M
+ \cong D^{n-r}\oplus\bigoplus_{j=1}^bD/(u^{e_j}),\qquad
+ \rank_k\nu_M=\#\{j:e_j=1\}.
+\]
+特に \(\rank\nu_M\leq b\) であり，等号は
+\[
+ u(\operatorname{coker}M)_{\mathrm{tors}}=0
+\]
+と同値である．この条件の下では
+\(\operatorname{coker}M\cong D^{n-r}\oplus k^b\) となる．
+この判定は局所的な自由基底の選び方に依存しない．
+\end{lemma}
+
+\begin{proof}
+Smith標準形で \(M\) の非零対角成分を
+\[
+ \underbrace{1,\ldots,1}_{r_0},
+ u^{e_1},\ldots,u^{e_b}
+\]
+にできる．残る行と列は零であり，余核の表示が従う．
+\(u^{e_j}\) の成分について，\(\nu_M\) は \(e_j=1\) なら恒等写像，
+\(e_j>1\) なら零である．単元成分と零成分は階数に寄与しない．
+従って表示した公式を得る．
+
+基底変更によって \(M\) を \(P M Q\) に置き換えても，
+持上げによる定義は \(P_0,Q_0\) が誘導する核・余核の同型と可換である．
+一次展開で見ると，基底変更の微分に由来する項は
+核上で零となるか \(\im M_0\) に入るので，商で消える．
+\end{proof}
+
+\begin{lemma}[一次認証を良い還元から持ち上げる]
+\label{klo-normal-good-reduction}
+\(O=\mathbb Z_{(\ell)}\)，
+\(T=O[u]_{(\ell,u)}\) とし，\(M\) を \(T\) 係数の有限行列とする．
+\(u=0\) の行列が \(\mathbb Q\) と \(\mathbb F_\ell\) で同じ階数 \(r_0\) を持ち，
+\(\mathbb Q(u)\) 上の階数が \(r_0+b\) であると仮定する．
+\(\mathbb F_\ell[\epsilon]/(\epsilon^2)\) へ \(u\mapsto\epsilon\) で移した
+行列の一次normal写像が階数 \(b\) なら，
+\(D=\mathbb Q[u]_{(u)}\) 上の余核のtorsionは \(u\) で消える．
+\end{lemma}
+
+\begin{proof}
+\(M(0)\) の一般階数と剰余階数が一致するので，
+ある \(r_0\) 次小行列式が \(O\) の単元である．
+それを用いた消去により，\(M(0)\) は \(O\) 上で
+単位行列と零行列の直和になる．
+零ブロックであることは \(\mathbb Q\) 上で成立し，\(O\) が整域なので \(O\) 上でも成立する．
+従ってその核と余核は自由で，基底変更と可換である．
+一次normal写像も \(O\) 係数の行列として定義でき，
+その剰余写像が仮定の有限体上の写像となる．
+
+有限体で階数 \(b\) だから，\(\mathbb Q\) 上の階数は \(b\) 以上である．
+一方，補題\ref{klo-normal-map}により \(b\) 以下なので等号である．
+同補題のtorsion判定を適用すればよい．
+この議論は有限体上で得たSmith因子を無条件に標数零へ移すものではなく，
+特殊点の核・余核の平坦性と，一般階数による上界を併用している．
+\end{proof}
+
+\paragraph{次数七を表す有限行列．}
+二次族 \(\mathcal A\) の矢束と関係束を \(V_i,\mathcal R_i\) と書く．
+次数 \(n\geq2\) の商には右完全な表示
+\begin{equation}
+ \label{klo-suffix-presentation}
+ \mathcal R_i\otimes_D\mathcal A_{i+2,i+n}
+ \longrightarrow
+ V_i\otimes_D\mathcal A_{i+1,i+n}
+ \longrightarrow
+ \mathcal A_{i,i+n}\longrightarrow0
+\end{equation}
+がある．最初の写像は
+\(\sum_{a,b}c_{ab}x_a\otimes x_b\otimes v
+\mapsto\sum_{a,b}c_{ab}x_a\otimes(x_bv)\)
+である．後ろの \(n-1\) 文字に入る関係は既に商で零であり，
+残る先頭二文字の関係をこの写像が尽くすことから，完全性が従う．
+
+四次元二項係数型の族で次数6以下が局所自由なら，
+\(n=7\) の左二項の階数はともに
+\[
+ 6\cdot56=4\cdot84=336
+\]
+である．従って \(336\times336\) の関係行列だけで
+次数七のtorsionを検査できる．文字次数による分解もこの表示と両立する．
+次数6以下の自由性は，補題\ref{cfo-truncated-hilbert}，
+または一般点と特殊点の次元一致および
+補題\ref{ccs-minimal-fibre-free}から得られる．
+有限体から一次計算を持ち上げる場合には，同じ次元一致を
+\(\mathbb Z_{(\ell)}[u]_{(\ell,u)}\) 上で使う．
+
+一次の消去では，定数項が非零のpivotだけを用いる．
+これは上の局所環でも可逆な基底変更であり，
+\(u\) を割る操作や次数七の商の飽和は行わない．
+後者を行うと，ここで検出するtorsionそのものを失うからである．
+
+\paragraph{二次双対のbar複体との関係．}
+\(\mathcal E\) を次数零環 \(S_D\) が有限個の \(D\) の直積である二次代数とし，
+各次数の各頂点成分は有限自由とする．
+二次双対を \(\mathcal A=\mathcal E^!\) と書く．
+双対の添字には本稿の正向きの規約を用いる．
+固定した内部次数 \(N\geq2\) の相対reduced bar複体を
+\[
+ C_h=C_h(N)=
+ \left(\overline{\mathcal E}^{\otimes_{S_D}h}\right)_N,
+ \qquad 1\leq h\leq N
+\]
+と置き，必要に応じて始点・終点の成分を固定する．
+これは有限自由 \(D\)-加群の有限複体である．
+その双対複体 \(\Hom_D(C_\bullet,D)\) は上付き次数で読む．
+
+\begin{proposition}[双対の次数成分と対角外barホモロジーのtorsion]
+\label{klo-bar-torsion}
+自然な同型および短完全列
+\begin{align}
+ \label{klo-top-bar-cokernel}
+ \mathcal A_N&\cong
+ \operatorname{coker}(d_N^\vee:C_{N-1}^\vee\longrightarrow C_N^\vee),\\
+ \label{klo-dual-uct}
+ 0\longrightarrow
+ \Ext_D^1(H_{N-1}(C),D)&\longrightarrow\mathcal A_N
+ \longrightarrow\Hom_D(H_N(C),D)\longrightarrow0
+\end{align}
+がある．短完全列は分裂するが，分裂は一般に自然ではない．
+従って
+\[
+ (\mathcal A_N)_{\mathrm{tors}}
+ \cong \Ext_D^1(H_{N-1}(C),D)
+\]
+であり，右辺は \(H_{N-1}(C)\) のtorsion部分と同じelementary divisorsを持つ．
+特に，一般fiberがKoszulなら \(H_{N-1}(C)\) はtorsionである．
+これらの主張は \(\mathcal A_N\) 自体の平坦性を仮定しない．
+\end{proposition}
+
+\begin{proof}
+最上項は \(C_N=\mathcal E_1^{\otimes N}\) であり，
+\(C_{N-1}\) の各直和成分は一か所だけが \(\mathcal E_2\)，残りが
+\(\mathcal E_1\) のテンソル積である．
+\(d_N\) は隣接二因子の積を符号付きで並べた写像である．
+\(\mathcal E_2\) が自由なので，積
+\(\mathcal E_1\otimes_{S_D}\mathcal E_1\to\mathcal E_2\)
+の核は直和因子であり，その双対の像が \(\mathcal A\) の二次関係となる．
+従って \(d_N^\vee\) の像は二次関係の全位置への挿入であり，
+その余核は \(\mathcal A_N\) である．
+
+式\eqref{klo-dual-uct}をこの場合に直接示す．
+\(Z_h=\ker d_h\)，\(B_h=\im d_{h+1}\) と置く．
+これらは自由加群の部分加群なので自由である．
+特に
+\[
+ 0\to Z_N\to C_N\to B_{N-1}\to0,\qquad
+ 0\to Z_{N-1}\to C_{N-1}\to B_{N-2}\to0
+\]
+は分裂する．前者により，\(C_N^\vee\to Z_N^\vee\) は全射である．
+また \(d_N^\vee\) の像はその核に入り，その核での余核は
+\[
+ \operatorname{coker}
+       (Z_{N-1}^\vee\longrightarrow B_{N-1}^\vee)
+   =\Ext_D^1(H_{N-1}(C),D)
+\]
+となる．最後の等式は
+\(0\to B_{N-1}\to Z_{N-1}\to H_{N-1}(C)\to0\)
+を双対化したものである．
+ここで \(Z_N=H_N(C)\) だから，求める短完全列を得る．
+右端が自由なので分裂し，左端はtorsionである．
+
+各巡回torsionについて，二項自由分解を双対化すると
+\[
+ \Ext_D^1(D/(u^e),D)\cong D/(u^e)
+\]
+を得る．一般にはtorsion部分との同型を標準的な同一視とはしない．
+自然な記述は
+\[
+ \Ext_D^1(T,D)\cong\Hom_D(T,F/D)
+\]
+というtorsion双対である．
+一般fiberのKoszul性は，\(N-1<N\) より
+\(H_{N-1}(C)\otimes_DF=0\) を与える．
+\end{proof}
+
+\paragraph{Bocksteinが測る最初の消滅指数．}
+有限自由複体 \(C\) に対して，短完全列
+\[
+ 0\longrightarrow C\xrightarrow{\,u\,}C
+ \longrightarrow C\otimes_Dk\longrightarrow0
+\]
+の連結写像を剰余体へ戻すことにより，
+\[
+ \beta_h:H_h(C\otimes_Dk)\longrightarrow H_{h-1}(C\otimes_Dk)
+\]
+を定める．これは一次Bockstein写像である．
+剰余体上のサイクル \(x\) を \(\widetilde x\) に持ち上げると，
+\(\beta_h[x]\) は \(d\widetilde x/u\bmod u\) の類である．
+
+\begin{theorem}[隣接する二つのTor跳躍の局所模型]
+\label{klo-bockstein-model}
+上記の内部次数 \(N\) のbar複体について，一般fiberのホモロジーは
+次数 \(N\) の \(F^a\) のみとする．特殊fiberのホモロジーは
+\[
+ H_N(C\otimes k)\cong k^{a+b},\qquad
+ H_{N-1}(C\otimes k)\cong k^b
+\]
+のみであると仮定する．
+このとき，ある \(e_1,\ldots,e_b\geq1\) に対して，複体は
+単元微分による可縮な直和因子を除くと
+\begin{equation}
+ \label{klo-elementary-complex}
+ C\simeq D^a[N]\oplus
+ \bigoplus_{j=1}^b
+ \bigl[D\xrightarrow{\,u^{e_j}\,}D\bigr]_{N\to N-1}
+\end{equation}
+となる．ここで \([N]\) はホモロジー次数 \(N\) に置くことを表す．
+従って
+\[
+ H_N(C)\cong D^a,\qquad
+ T:=H_{N-1}(C)\cong\bigoplus_{j=1}^bD/(u^{e_j}).
+\]
+特殊fiberの最高次の追加 \(b\) 次元は
+\[
+ 0\longrightarrow H_N(C)\otimes k
+ \longrightarrow H_N(C\otimes k)
+ \longrightarrow \Tor_1^D(T,k)\longrightarrow0
+\]
+の右端に由来する．一次Bocksteinの階数は
+\[
+ \rank\beta_N=\#\{j:e_j=1\}
+\]
+であり，これは \(\mathcal A_N\) の任意の有限自由表示に対する
+一次normal写像の階数とも等しい．
+特にその階数が \(b\) なら全ての \(e_j=1\) であり，
+式\eqref{klo-elementary-complex}の全非単元微分は \(u\) である．
+\end{theorem}
+
+\begin{proof}
+複体の微分に単元成分があれば，行・列の可逆操作でそれを単独の
+恒等写像にできる．複体条件 \(d^2=0\) により隣接微分の対応成分は零となり，
+その二項可縮複体を直和因子として除ける．
+有限回繰り返すと，全微分の成分が \((u)\) に入る複体が残る．
+その剰余複体の微分は零なので，各項の階数は特殊fiberのホモロジー次元に等しい．
+仮定により，残るのは
+\[
+ D^{a+b}\longrightarrow D^b
+\]
+という次数 \(N\) から \(N-1\) の写像だけである．
+一般fiberでの完全性からこの写像の階数は \(b\) であり，
+Smith標準形を取れば式\eqref{klo-elementary-complex}を得る．
+表示したホモロジーと普遍係数の短完全列も，各直和因子で直接確認できる．
+
+二項因子 \(D\xrightarrow{u^e}D\) の上側の剰余サイクルを持ち上げて
+微分を \(u\) で割ると \(u^{e-1}\) となる．
+これは \(e=1\) のときだけ剰余体で非零なので，Bocksteinの階数公式を得る．
+自由因子はBocksteinに寄与しない．
+別の自然な記述では，このBocksteinは
+\[
+ H_N(C\otimes k)\longrightarrow T[u]\longrightarrow T/uT
+       \cong H_{N-1}(C\otimes k)
+\]
+の合成である．\(T[u]\) は \(u\) により消える部分加群を表す．
+
+命題\ref{klo-bar-torsion}により，\(\mathcal A_N\) のtorsionも
+同じ \(e_j\) を持つ．補題\ref{klo-normal-map}をその自由表示へ適用すると，
+一次normal写像も \(e_j=1\) の個数を測る．
+二つの写像そのものを，核・余核の異なる表示の間で
+基底を指定せず同一視しているのではない．
+\end{proof}
+
+\begin{remark}[一次の積の変化による記述]
+\label{klo-first-order-product}
+\(D=k[u]_{(u)}\) とし，\(\mathcal E\) の局所自由基底を選ぶ．
+その積を \(\mu_0+u\mu_1+O(u^2)\) と書くと，
+bar微分も \(d_0+u d_1+O(u^2)\) と展開できる．
+\(d_1\) は各隣接積を \(\mu_1\) に置き換えた項の符号付き和である．
+結合律から \(d_0d_1+d_1d_0=0\) が成り立つので，
+\(d_1\) は特殊fiberのホモロジーに写像を誘導し，それが \(\beta\) である．
+一次の基底変更で加わる項は \(d_0\) との交換子となるため，
+ホモロジー上の写像は変わらない．
+この記述は障害を係数族の接方向と結び付けるが，
+一次normal写像を計算するためにbar複体全体を展開する必要はない．
+\end{remark}
+
+\begin{remark}[torsionの指数と行列式イデアルの重複度]
+\label{klo-fitting-multiplicity}
+補題\ref{klo-normal-map}の等号の場合，
+torsionの零化イデアルは \(b>0\) なら \((u)\) だが，
+一般階数の最大小行列式のイデアルは
+\[
+ I_r(M)=\operatorname{Fitt}_{n-r}(\operatorname{coker}M)=(u^b)
+\]
+である．従って指数一のtorsionが六つあることから，
+対応する行列式イデアルまで被約であるとは結論できない．
+ここで認証するのは，指定された曲線方向における一次normal写像の最大階数であり，
+全行列空間の階数層への幾何的横断性ではない．
+また一つの内部次数の局所模型は，高次数の全Tor，局所AS locusの
+任意次元での構造，または一般の一様cutoffを決定するものではない．
+\end{remark}
+
+\paragraph{四つの境界点での一次計算．}
+\(a\in\{1/2,14/25,4/3,25/21\}\)，\(u=t-a\)，
+\(D_a=\mathbb Q[t]_{(t-a)}\) と置く．
+\(\mathcal A\) は式\eqref{kpf-input}の全縮約から定義した族とする．
+各始点 \(i\) の次数7成分を \(M_{a,i}=\mathcal A_{i,i+7}\otimes D_a\) と書く．
+
+\begin{proposition}[六つの単純な局所torsion因子]
+\label{klo-first-order-fibers}
+次の表の例外始点 \(i(a)\) に対し，\(D_a\)-加群として
+\[
+ M_{a,i(a)}\cong D_a^{120}\oplus(D_a/(u))^6,
+ \qquad M_{a,i}\cong D_a^{120}\quad(i\neq i(a))
+\]
+である．例外部分の \(K\) の文字次数は二つに分かれ，各3次元である．
+\[
+\begin{array}{c|c|c|c}
+ a&i(a)&\text{二つの文字}&
+   \text{一次残差の三次小行列式}\pmod{1009}\\ \hline
+ 1/2&2&1,3&429,587\\
+ 14/25&2&1,2&912,415\\
+ 4/3&0&1,3&723,824\\
+ 25/21&0&1,2&649,770
+\end{array}
+\]
+最後の欄は，下の固定した消去法で得る非零小行列式の値であり，
+基底に依存しない不変量としては扱わない．
+\end{proposition}
+
+\begin{proof}
+一般点のAS性と命題\ref{kbc-nonkoszul-boundary}により，
+\(\mathcal A\) の次数6以下の全成分は \(D_a\) 上自由である．
+二次関係を \(R_i\) とすると，次数7には有限自由加群による表示
+\[
+ R_i\otimes_{D_a}\mathcal A_{i+2,i+7}
+ \xrightarrow{\,M(u)\,}
+ \mathcal A_{i,i+1}\otimes_{D_a}\mathcal A_{i+1,i+7}
+ \longrightarrow M_{a,i}\longrightarrow0
+\]
+がある．左二項の階数はいずれも336である．
+関係は最初の二文字に挿入し，残る関係は後続の語商で既に課しているので，
+この表示は二次イデアルの全ての挿入を尽くす．
+一般階数は216，例外始点の特殊階数は210である．
+他の始点は一般・特殊で216となり，余核は自由階数120である．
+
+\path{code/verify_klein_first_order.py}は
+\(t=a+\varepsilon\)，\(\varepsilon^2=0\) として，
+\(\mathbb F_{1009}[\varepsilon]/(\varepsilon^2)\) 上で計算する．
+\(W(a)\) を有限体へ移してから独立な六列を選び，
+同じ列の \(W'(a)\) を一次係数とする．
+次数6までは，定数項が非零のpivotだけで語商を消去する．
+各段で残る一次関係が零であること，射影が元の関係を
+定数項・一次項の両方で消すことも検査する．
+
+次数7では，文字ごとに84行84列の表示行列を得る．
+通常の文字では特殊階数54，例外の二文字では51であり，
+後者には33行33列の一次残差行列が残る．
+各残差の階数は3であり，表の非零三次小行列式がその下界を認証する．
+全始点・全文字を検査し，他の残差の階数は零である．
+
+この有限体計算を標数零へ移す際も，基底変更を先に制御する．
+\(\mathbb Z_{(1009)}[t]_{(1009,t-a)}\) 上で，全縮約の係数の分母は単元である．
+一般点と閉fiberの次数6以下の次元が一致するため，
+補題\ref{ccs-minimal-fibre-free}によりこれらの商は自由となる．
+計算で選んだ単元pivotはこの局所環でも有効であり，
+表示行列とその一次係数が実際に持ち上がる．
+さらに \(M(0)\) の階数は \(\mathbb Q\) と \(\mathbb F_{1009}\) の双方で210なので，
+その核と余核も \(\mathbb Z_{(1009)}\) 上で基底変更と可換である．
+よって有限体での一次正規写像の階数6は，\(\mathbb Q\) 上での階数の下界である．
+一般階数と特殊階数の差が6なので，上界も6となる．
+補題\ref{klo-normal-map}を適用すると，六つの非単元Smith因子はすべて
+\(u\) の単元倍であり，表示した \(D_a\)-加群同型を得る．
+\end{proof}
+
+注意\ref{klo-fitting-multiplicity}により，例外始点では\(\operatorname{Fitt}_{120}(M_{a,i(a)})=(u^6)\)である．
+
+\begin{corollary}[最初のbar障害の局所模型]
+\label{klo-concrete-bar}
+\(a=1/2\) とし，始点2の相対双対 \(\mathcal E=\mathcal A^!\) の
+内部次数7の被約bar複体を \(C\) とする．
+可縮な直和因子を除けば，\(C\) は
+\[
+ D_a^{120}[7]\ \oplus\
+ \bigoplus_{j=1}^{6}\bigl[D_a\xrightarrow{\ u\ }D_a\bigr]_{7\to6}
+\]
+と同型である．従って
+\[
+ H_6(C)\cong(D_a/(u))^6,\qquad H_7(C)\cong D_a^{120},
+\]
+他のホモロジーは零である．特殊fiberの一次Bockstein
+\[
+ \beta:H_7(C\otimes\mathbb Q)\longrightarrow H_6(C\otimes\mathbb Q)
+\]
+は階数6の全射であり，その核の次元は120である．
+\end{corollary}
+
+\begin{proof}
+\(\mathcal E\) の次数0から4は一般点と特殊点で同じ次元を持つので，
+補題\ref{ccs-minimal-fibre-free}により \(D_a\) 上自由である．
+次数5は零であり，二次生成性からそれ以上も零である．
+従って固定内部次数の相対bar複体は有限自由加群の複体となる．
+命題\ref{kbc-first-koszul-obstruction}により，特殊fiberのbarホモロジーは
+ホモロジー次数6に次元6，次数7に次元126を持ち，他は零である．
+一般点はKoszulであり，次数7だけに次元120を持つ．
+前命題の \(\mathcal A_7\) のtorsion因子と
+命題\ref{klo-bar-torsion}により，\(H_6(C)\) の非単元因子は全て \(u\) となる．
+定理\ref{klo-bockstein-model}を適用すれば結論を得る．
+ここでは \(C\otimes\mathbb Q\) の \(\mathbb Q\) は
+\(D_a/(u)\) を意味し，分数体 \(\mathbb Q(t)\) とは区別する．
+\end{proof}
+
+\begin{corollary}[係数方向の厚みと内部次数の違い]
+\label{klo-ramified-order}
+前系の族を \(t=1/2+v^m\)，\(m\geq1\) により引き戻すと，
+\(D'=\mathbb Q[v]_{(v)}\) 上の局所模型は
+\[
+ (D')^{120}[7]\oplus
+ \bigoplus_{j=1}^{6}\bigl[D'\xrightarrow{\,v^m\,}D'\bigr]_{7\to6}
+\]
+となる．従って係数方向のtorsion指数は任意に大きくでき，
+\(m>1\) では一次Bocksteinは零である．
+一方，特殊fiberの最初の対角外Torの内部次数は常に7のままである．
+\end{corollary}
+
+\begin{proof}
+局所環の射 \(D_a\to D'\)，\(u\mapsto v^m\) は有限自由なので，
+前系の複体模型をそのままテンソルできる．
+一次Bocksteinは \(v^m\) を \(v\) で割ってから \(v=0\) とするので，
+\(m>1\) では零である．特殊fiberの代数は同じ \(E(1/2)\) であり，
+その内部次数付きTorは変わらない．
+\end{proof}
+
+この再パラメータ化は係数方向の障害の厚みを変えるが，
+一般の一様Koszul cutoffの下限を増やす構成ではない．
+内部次数の障害を遅らせるには，特殊fiberの代数自体を変える必要がある．
+
+\subsection{障害サイクルの右作用と初期の非線型分解}
+\label{klo-cycles-subsection}
+
+以下では \(A=A(1/2)\)，その4周期の折り畳みを \(B\)，
+二次双対を \(E=A^!\)，次数零環を \(S=B_0\) とする．
+本項の体は \(\mathbb Q\) またはその体拡大 \(\mathbb C\) である．
+次数七の六次元の障害をサイクルとして取り，その右作用を計算すると，
+内部次数8以下の最小分解に必要な追加生成元を全て決定できる．
+全次数の最小分解を計算したという主張ではない．
+
+\begin{proposition}[六つの障害サイクルと一次右作用]
+\label{klo-cycles-action}
+右単純 \(s_2\) のKoszul複体について，
+\[
+ \mathcal H=H_2(\mathsf K^{\mathrm r}(s_2))
+\]
+と置く．その内部次数7の基底を表す六つの整数係数サイクル
+\[
+ z_{h,a}\in
+ \mathsf K^{\mathrm r}_2(s_2)_7
+ =(E_{2,4})^\vee\otimes(e_0B)_5,
+ \qquad h\in\{1,3\},\quad 1\leq a\leq3
+\]
+を有効に構成できる．添字 \(h\) は \(K\) の文字次数である．
+右乗法は全射
+\begin{equation}
+ \label{klo-linear-action}
+ \mu:\mathcal H_7\otimes_S B_1
+       \longrightarrow\mathcal H_8,\qquad
+ [z]\otimes x\longmapsto[zx]
+\end{equation}
+を与え，その次元は
+\[
+ 24\longrightarrow17,\qquad\dim\ker\mu=7
+\]
+である．標的の文字次数 \(0,1,2,3\) ごとの次元と作用の階数は，
+ともに \((2,6,3,6)\) である．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_obstruction_cycles.py}は，特殊化したテンソルから
+道の基底と乗法を有理数上で作り直す．
+各文字について
+\[
+ \ker(d_2:\mathsf K_2{}_7\to\mathsf K_1{}_7)
+ \big/
+ \im(d_3:\mathsf K_3{}_7\to\mathsf K_2{}_7)
+\]
+を厳密に計算する．境界空間の行簡約で商の座標を選び，
+サイクル空間の像の基底を取り，分母と整数の共通因子を払って \(z_{h,a}\) を定める．
+この選択に対する六つの台の大きさは，文字1で \(24,13,10\)，
+文字3で \(22,12,12\) である．
+各代表について \(d_2z_{h,a}=0\) を確認し，境界行列に六列を加えた階数により，
+それらの独立性と商全体を張ることを別に検査する．
+
+次数7の各サイクルの終点は1なので，右から四つの位置1の矢を掛ける．
+元の代数の道の乗法で得た24サイクルを，次数8の境界商へ射影する．
+その作用行列は \(17\times24\) であり，
+文字ごとの階数 \(2,6,3,6\) が標的の次元を尽くす．
+核の基底から七つの独立な原始整数係数関係を取る．
+これらはサイクルの式そのものが零という意味ではなく，
+各一次結合が \(d_3\) の境界となるというホモロジー上の関係である．
+
+再現時には
+\begin{verbatim}
+python code/verify_klein_obstruction_cycles.py \
+  --certificate-json build/klein-obstruction-cycles-certificate.json
+\end{verbatim}
+により，六代表の全係数，作用行列，七つの関係を生成できる．
+出力の \texttt{cycles\_degree\_seven} に各代表の
+\texttt{dual\_word}，\texttt{algebra\_word}，\texttt{coefficient}を，
+\texttt{right\_action\_degree\_eight} に行列・列の意味・核の関係を記録する．
+大きな係数列を本文に複製せず，決定的な基底選択と再生成可能な有限計算を証明書とする．
+\end{proof}
+
+\paragraph{反転対合による二つのKoszul複体の対応．}
+四位置の関係は \(R_{1-i}=\tau R_i\) を満たす．
+従って
+\[
+ \rho(e_i)=e_{3-i},\qquad
+ \rho(x^{(a)}_{i,i+1})=x^{(a)}_{2-i,3-i},\qquad
+ \rho(ab)=\rho(b)\rho(a)
+\]
+は \(A\) の次数を保つ反対合を定める．
+二次関係の直交補にも同じ等式が成り立つので，\(E\) にも同じ反対合がある．
+添字は4を法として読む．
+
+\begin{lemma}[反転によるKoszulホモロジーの完全対合]
+\label{klo-reversal-pairing}
+内部次数 \(n\) と始点 \(p\) を固定し，
+\(q=3-p-n\pmod4\) と置く．このとき
+\[
+ H_r(\mathsf K^{\mathrm r}(s_p;A))_n^\vee
+ \cong H_{n-r}(\mathsf K^{\mathrm r}(s_q;E))_n
+\]
+があり，文字次数も保たれる．
+この同型はAS性やKoszul性を仮定しない．
+\end{lemma}
+
+\begin{proof}
+二つの複体の対応する項は
+\[
+ (E_{p,p+r})^\vee\otimes A_{p+r,p+n},
+ \qquad
+ (A_{q,q+n-r})^\vee\otimes E_{q+n-r,q+n}
+\]
+である．反対合は後者の二つの係数空間を前者の双対に対応させるので，
+\begin{equation}
+ \label{klo-reversal-form}
+ \langle\alpha\otimes a,\ \beta\otimes e\rangle
+   =\alpha(\rho(e))\,\beta(\rho(a))
+\end{equation}
+は完全対合となる．
+Koszul微分は，双対代数の積の双対と元の代数の一次乗法からなる．
+\(\rho(xa)=\rho(a)\rho(x)\) により，式\eqref{klo-reversal-form}の下で
+二つの微分は随伴である．
+従ってサイクル空間は反対側の境界空間の直交補となり，
+ホモロジーに完全対合が降りる．
+道の反転は文字のxorを変えないので，文字次数も保たれる．
+\end{proof}
+
+\(p=2,n=7\) では \(q=2\) となり，
+前命題の \(H_2\) は双対側の \(H_5\) と完全に対合する．
+同じ検証コードは，全四文字における16個の微分随伴等式，
+各項の対合の非退化性，および文字1，3の二つの三行三列の
+ホモロジー対合の非退化性を有理数上で検査する．
+従って二つの複体で観測した六次元の障害には，
+単なる次元の一致より強い，この明示的な対応がある．
+
+\begin{theorem}[内部次数八までの非対角Betti数]
+\label{klo-initial-betti}
+\(B\) に対する非対角Torのうち，内部次数 \(j\leq8\) で非零なのは
+次のものだけである．表の四つ組は始点 \(i=0,1,2,3\) の順とする．
+\[
+ \begin{array}{c|c}
+ (h,j)&
+ \bigl(\dim e_i\Tor^B_{h,j}(S,S)\bigr)_{i=0}^3\\ \hline
+ (3,7)&(0,0,6,0)\\
+ (3,8)&(2,0,0,2)\\
+ (4,8)&(0,7,7,0)
+ \end{array}
+\]
+各成分の終点は \(i+j\pmod4\) である．
+対角Torは二次双対により既知で，始点ごとに
+\(\dim\Tor_{h,h}=\binom4h\ (0\leq h\leq4)\)，それより上では零である．
+
+より具体的に，\(F_\bullet^{(i)}\) を右単純 \(s_i\) の最小分解とし，
+\(F_{r,\leq8}^{(i)}\) を内部次数8以下の生成元に対応する自由直和因子とする．
+\[
+ \begin{split}
+ F_{3,\leq8}^{(i)}
+ &=e_{i+3}B(-3)^4
+   \oplus e_{i+7}B(-7)^{a_i}
+   \oplus e_{i+8}B(-8)^{b_i},\\
+ F_{4,\leq8}^{(i)}
+ &=e_{i+4}B(-4)
+   \oplus e_{i+8}B(-8)^{c_i},
+ \end{split}
+\]
+ただし
+\[
+ (a_i)=(0,0,6,0),\qquad
+ (b_i)=(2,0,0,2),\qquad
+ (c_i)=(0,7,7,0)
+\]
+である．\(r\geq5\) では \(F_{r,\leq8}^{(i)}=0\) である．
+これは内部次数8以下を尽くす記述であり，それより高い次数の生成元については主張しない．
+\end{theorem}
+
+\begin{proof}
+命題\ref{kbc-first-koszul-obstruction}により，Koszul複体は
+内部次数6以下で完全であり，次数7での唯一のホモロジーは
+始点2の \(H_2\) にある六次元である．
+従って始点2について，前命題の六サイクルへ写す自由加群
+\[
+ P=e_1B(-7)^6
+\]
+をホモロジー次数3へ付加する．
+他の始点では \(P=0\) とする．
+\(\mathsf K=\mathsf K^{\mathrm r}(s_i)\) と書くと，
+得られる自由複体 \(L\) の次数3の項は \(\mathsf K_3\oplus P\) であり，
+\(P\to\mathsf K_2\) の微分を選んだサイクルで定める．
+サイクル条件により \(d^2=0\) である．
+短完全列
+\[
+ 0\longrightarrow\mathsf K\longrightarrow L
+ \longrightarrow P[3]\longrightarrow0
+\]
+があり，次数7で \(P_7\to H_2(\mathsf K)_7\) は同型だから，
+\(L\) は全始点で内部次数7以下が完全となる．
+
+同じ検証コードが内部次数8で得る全ホモロジーは，
+\[
+ \bigl(\dim H_2(\mathsf K)_8\bigr)_i=(2,0,17,2),\qquad
+ \bigl(\dim H_3(\mathsf K)_8\bigr)_i=(0,7,0,0),
+ \qquad H_4(\mathsf K)_8=0
+\]
+であり，\(H_0,H_1\) も零である．
+次数8のホモロジー長完全列は
+\begin{equation}
+ \label{klo-extension-les}
+ 0\longrightarrow H_3(\mathsf K)_8
+ \longrightarrow H_3(L)_8
+ \longrightarrow P_8
+ \longrightarrow H_2(\mathsf K)_8
+ \longrightarrow H_2(L)_8\longrightarrow0
+\end{equation}
+となり，\(H_4(L)_8=0\) である．
+始点2における中央の写像は，まさに式\eqref{klo-linear-action}の
+\(24\) 次元から \(17\) 次元への全射である．
+従って
+\[
+ \bigl(\dim H_2(L)_8\bigr)_i=(2,0,0,2),\qquad
+ \bigl(\dim H_3(L)_8\bigr)_i=(0,7,7,0).
+\]
+後者の始点1の七次元は元の \(H_3(\mathsf K)_8\) に由来し，
+始点2の七次元は六サイクルの一次右作用の核に由来する．
+
+ここから最小分解を作る手続きを次数8まで完了させる．
+まず \(H_2(L)_8\) の基底サイクルを殺すため，
+始点0と3のホモロジー次数3に内部次数8の自由生成元を二つずつ加える．
+これらは \(H_2(L)_8\) へ同型に写るので，
+新しい次数8の第三ホモロジーを作らず，元の \(H_3(L)_8\) も変えない．
+次に残る第三ホモロジーの基底を殺すため，
+始点1と2のホモロジー次数4に内部次数8の自由生成元を七つずつ加える．
+その基底への写像も同型なので，新しい第四ホモロジーは生じない．
+もとの \(H_4(L)_8\) は零であるため，内部次数8以下の第五の項は不要である．
+これで内部次数8以下の自由複体は全て完全になる．
+
+全ての追加微分は正次数の係数を持つ．
+次数7の新生成元は次数2の項へ写り，
+次数8の第三項の生成元も次数2の項へ写る．
+次数8の第四項の生成元は，次数3または7の生成元だけを使うサイクルに写せる．
+先に加えた次数8の第三項の生成元は，第三ホモロジーの代表に必要ない．
+従って同じ内部次数の新生成元を結ぶ定数係数は現れず，得た分解はこの範囲で最小である．
+
+その後も内部次数の順に正次数のサイクルを殺して最小分解を延長できる．
+次数9以上の生成元は内部次数8以下の複体を変えないので，
+上で得た数は全最小分解のBetti数そのものである．
+この証明は，最初の障害だけに使える補題\ref{kbc-truncated-koszul}を
+次数8へそのまま適用するものではなく，
+次数7で追加した生成元の右作用とその一次関係を明示的に取り込んでいる．
+\end{proof}

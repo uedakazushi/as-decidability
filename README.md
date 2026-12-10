@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.10
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.11
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -9,6 +9,8 @@
 有限テンソルによる候補の表示とindexed同型類の群軌道表示を明示した。一般次元で残る核心は、候補の**Koszul性を全次数にわたって有限認識できるか**である。この問題は未解決であり、一般次元の分類アルゴリズムを完成したとは主張していない。
 
 具体的には、最小周期4の明示的一変数AS族と、各indexed同型類に属するパラメータの有限性を証明した。同じ族の四つの有理点では、双対の **1,4,6,4,1型Frobenius性を保ちながら非Koszul** となる。t=1/2では内部次数6までのKoszul完全性と、次数7の最初の6次元の対角外Torを厳密計算し、双対が **U₆\U₇** に属すると証明した。一方、中心断面の分母に現れた七つの複素点はAS正則であり、別のAS点t=123/196では **最小周期が2** となる。全境界と全周期低下locusの分類は未完である。
+
+非Koszul四点の局所構造も認証した。次数7の悪い成分は、局所パラメータuについて **D¹²⁰⊕(D/(u))⁶** となる。t=1/2では六つのサイクルと次数8への右作用24→17を構成し、最小分解の対角外Torを次数8まで決定した。さらに第三Koszulホモロジーから左単純の **Ext¹が7次元** となり、折り畳んだ代数に **正次数の中心正則列が長さ2すら存在しない** ことを証明した。さらに別の商の一頂点cornerを、次数4の四生成元自由代数と同定した。これにより **dim A_(2,2+4n)≥4ⁿ**、指数増大、中心上非有限性、左右Noether性の否定を全次数で証明した。四語1200,1210,1300,1310が自由部分代数を生成し、任意の正次数斉次中心元による商にも指数増大が残る。
 
 境界の正の認証には、独立に既知の一般AS点から得る全次数Hilbert下界と、中心商の次数13までの上界を併用する。局所整域上の低次数自由性と中心核の基底変更から、有限体の一点で数体の全共役根を認証できることも証明した。一般点のAS性を入力しない元の認証とは依存を区別する。
 
@@ -55,6 +57,11 @@
 | 既知の一般点からの境界認証と中心の飽和 | 第21節 `ccs-boundary-certificate`、`ccs-saturated-centres`。全次数Hilbert下界とC≤13・E≤5からAS性と中心自由性を認証。PID上の中心格子の飽和で人工的な極を除去。族全体のSmith標準形は未計算 |
 | 正しいFrobenius型を保つ非Koszul四点 | 第21節 `kbc-nonkoszul-boundary`。t=1/2,14/25,4/3,25/21でA≤6は標準、Eは14641型Frobeniusだが、A₇の一始点が120から126へ増加。四次元二項係数型ASへの不所属を認証 |
 | 有限検査U₆を通過する具体的な障害 | 第21節 `kbc-first-koszul-obstruction`。t=1/2の双対はU₆\U₇、最初のTor₆,₇が始点2で6次元。両Koszul複体の全微分・二乗零・rankをQQで計算。共通内部次数cutoffが存在すれば少なくとも7 |
+| 四つの非Koszul点の一次torsion | 第21節 `klo-first-order-fibers`。D=Q[t]_(t−a)上の悪い次数7成分はD¹²⁰⊕(D/(t−a))⁶。F₁₀₀₉の一次normal写像のrank6と良い還元で認証 |
+| 相対bar複体の局所模型 | 第21節 `klo-bar-torsion`、`klo-concrete-bar`。自然なtorsion双対はExt¹_D(H₆,D)、t=1/2で可縮部分を除く模型はD¹²⁰[7]⊕[D→ᵘD]⁶。Fitting理想は(u⁶)であり被約性とは異なる |
+| 六サイクルと最初の最小分解の補正 | 第21節 `klo-cycles-action`、`klo-initial-betti`。H₂の次数7から8への右作用24→17が全射。Tor₃,₈=(2,0,0,2)、Tor₄,₈=(0,7,7,0)を始点順に決定 |
+| 自由代数cornerによる全次数の障害 | 第21節 `kod-free-corner`。Q(√3)上で矢空間を2,1,2,4次元へ商に取り、残存関係を一つの4歩ブロック内に閉じ込める。商のcornerが四生成元自由代数となり、指数増大・GK次元∞・中心上非有限性・任意の正次数中心商の無限性・左右Noether性の否定を証明 |
+| 中心正則列への構造的障害 | 第21節 `kod-homology-ext`、`kod-no-central-depth-two`。t=1/2でH₃(K)_8の7次元を左単純のExt¹に同定し、全正次数の中心正則列長2を排除。中心上有限でないことはこの議論から結論しない |
 | 分母の二次・四次因子の全根のAS認証 | 第21節 `ccs-arithmetic-boundary`、`kbc-algebraic-as`。F₁₀₀₉のt=460、F₁₀₁₃のt=336から各既約因子の全複素根を認証。t=709/588も別中心でAS。最小周期はこの正認証だけから結論しない |
 | AS族内での周期4から2への低下 | 第21節 `kpb-minimal-period-two`。t=123/196で補完交換から周期2同型を明示し、F₉₉₄₁の20点配置で周期1を排除。AS性は中心商で独立認証。この点の軌道rank61・微分追加62も確認 |
 | 仮定を外せない具体例 | 第9節。外積代数6変数では二次中心元が次数1,2で単射、次数3で核14。非捩れ楕円Sklyaninは通常gradedの非零二次正規元を持たない |
@@ -82,6 +89,12 @@
 - [境界の厳密認証](code/verify_klein_boundary.py)：非Koszul四点、最初のTor障害、二有理AS点と二不可約因子の全根の算術認証を再生成。
 - [最小周期2の厳密認証](code/verify_klein_collision_period.py)：補完衝突の明示同型、良い還元での全点配置、周期1の排除と接空間を計算。
 
+- [局所torsionの一次認証](code/verify_klein_first_order.py)：四つの特殊点で双対数環上の全関係を消去し、一次normal写像のrankと小行列式を検査。
+- [明示サイクルと右作用](code/verify_klein_obstruction_cycles.py)：六つの整数サイクル、次数8への作用、反転双対性、残る三点の次数7までの両Koszul複体を有理数上で検査。
+- [高次Koszulホモロジー](code/verify_klein_obstruction_growth.py)：既定では内部次数8までを厳密検査。`--maximum 10`で次数10までの有限表を再生成する。
+
+- [自由代数cornerの認証](code/verify_klein_free_corner.py)：Q(√3)上で明示商の関係rankと16次元ブロックの余次元4を検査。全次数の自由性は原稿のブロック分解による。
+
 新規性の網羅的な確認と一般次元の認識定理は未完である。公表用原稿の位置を固定しているが、現段階の成果を完成した新規分類論文として扱わない。
 
 中心模型の型全体は、有限生成斉次中心部分環上で有限な通常graded・指定有限周期indexed対象を覆う。ただしこの部分クラス自体が非可構成になり得るので、型を有限リストに制限できない。固定Hesse族では幾何的な既知認証と高次ホモトピーにより全族を扱えるが、一般の全indexed被覆は未解決である。
@@ -98,7 +111,7 @@ Clifford例の全係数表は `python3 code/verify_clifford_certificate.py --cer
 
 一変数族の四中心の有理函数係数は `python3 code/verify_klein_family.py --certificate-json build/klein-family-certificate.json` で再生成できる。全AS性の根拠は本文の開認証であり、有限低次数の計算だけで全Koszul性を推論しない。
 
-境界の全rank・有限体の中心係数は `python3 code/verify_klein_boundary.py --certificate-json build/klein-boundary-certificate.json`、周期2の証明書は `python3 code/verify_klein_collision_period.py --certificate-json build/klein-collision-period-certificate.json` で再生成できる。通常の全検査は `make verify`。新たな二本の通し実行と本文の証明監査を区別し、実際の確認範囲はVALIDATIONに記す。
+境界の全rank・有限体の中心係数は `python3 code/verify_klein_boundary.py --certificate-json build/klein-boundary-certificate.json`、周期2の証明書は `python3 code/verify_klein_collision_period.py --certificate-json build/klein-collision-period-certificate.json` で再生成できる。通常の全検査は `make verify`。新たな四本の検査と本文の証明監査を区別し、実際の確認範囲はVALIDATIONに記す。一次torsion・サイクル・高次ホモロジーの各コードも `--certificate-json` で全rankと係数を再生成できる。
 
 従来の八本の計算はPython 3標準ライブラリだけを使う。最小周期4の認証にはSymPy 1.14.0とNumPy 2.3.5を用いる（`requirements.txt`）。浮動小数点によるrank判定は使わない。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
 

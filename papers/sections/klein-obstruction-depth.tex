@@ -1,0 +1,254 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.11
+\subsection{高次Koszulホモロジーと中心有限性への障害}
+\label{kod-section}
+
+内部次数7の最初の障害は，それより高い次数で別の始点や
+第三Koszulホモロジーにも現れる．特に \(t=1/2\) では，
+中心元の選択や次数を変えても，長さ2の中心正則列は得られない．
+この結論は以下の有限な有理数計算と，Frobenius双対による低次Extとの同定から従う．
+
+\begin{proposition}[内部次数十までの正確なホモロジー]
+\label{kod-finite-homology}
+\(A=A(1/2)\)，その4周期の折り畳みを \(B\) とする．
+右単純 \(s_i\) のKoszul複体について
+\[
+ h_{r,i,n}=\dim_{\mathbb C}H_r(\mathsf K^{\mathrm r}(s_i))_n
+\]
+と置くと，次の表が成り立つ．各四つ組の始点の順序は \(0,1,2,3\) である．
+\[
+\begin{array}{c|c|c|c}
+ n&(\dim e_iB_n)_i&(h_{2,i,n})_i&(h_{3,i,n})_i\\\hline
+ 7&(120,120,126,120)&(0,0,6,0)&(0,0,0,0)\\
+ 8&(167,182,182,167)&(2,0,17,2)&(0,7,0,0)\\
+ 9&(260,270,260,244)&(8,2,32,16)&(0,20,0,0)\\
+ 10&(388,388,388,388)&(8,0,28,28)&(4,46,10,8)
+\end{array}
+\]
+この範囲で \(h_{0,i,n}=h_{1,i,n}=h_{4,i,n}=0\) である．
+内部次数1から6の複体は全始点で完全である．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_obstruction_growth.py}は，
+命題\ref{kbc-first-koszul-obstruction}と同じ全関係挿入の語商と
+双対乗法による微分構成を用いる．全計算を有理数上で行い，
+各始点・文字次数で \(d^2=0\) と微分のrankを確認する．
+体拡大でこれらのrankは変わらない．
+二次双対の次元 \(1,4,6,4,1,0\) と全Frobenius対合も再検査するので，
+Koszul複体を長さ4で止める根拠がある．
+内部次数8までが検証コードの既定範囲であり，
+\texttt{--maximum 9}または\texttt{--maximum 10}で表の後半も検査できる．
+この表から全次数のHilbert級数や指数増大を外挿してはいない．
+\end{proof}
+
+\begin{lemma}[第三Koszulホモロジーと左単純のExt]
+\label{kod-homology-ext}
+二次 \(\ZZ\)-代数の二次双対が
+式\eqref{mic-binomial-dual}とFrobenius完全対合を満たすとする．
+4周期で折り畳んだ代数 \(B\) について，次数付き右 \(B\)-加群として
+\begin{align*}
+ H_4(\mathsf K^{\mathrm r}(s_i))
+   &\cong\underline{\Hom}_B({}_Bs_{i+4},B)(-4),\\
+ H_3(\mathsf K^{\mathrm r}(s_i))
+   &\cong\underline{\Ext}^{1}_B({}_Bs_{i+4},B)(-4)
+\end{align*}
+がある．ここで \({}_Bs_j\) は左単純，
+下線は全内部次数の斉次写像による次数付きを表し，
+\(M(a)_n=M_{n+a}\) とする．この同定に \(B\) のKoszul性や
+Hilbert級数の仮定は必要ない．
+\end{lemma}
+
+\begin{proof}
+\(j=i+4\) とし，\(\lambda_i:E_{i,i+4}\xrightarrow{\sim}k\) を固定する．
+完全対合は，各 \(0\leq r\leq4\) について
+\[
+ E_{i+r,i+4}\xrightarrow{\sim}E_{i,i+r}^{\vee},\qquad
+ v\longmapsto\bigl(u\longmapsto\lambda_i(uv)\bigr)
+\]
+を与える．左単純 \({}_Bs_j\) の左Koszul複体の項を
+\[
+ L_s(j)=Be_{j-s}(-s)\otimes_k E_{j-s,j}^{\vee}
+\]
+と書く．上の対合により
+\[
+ \mathsf K_r^{\mathrm r}(s_i)
+ \cong\underline{\Hom}_B(L_{4-r}(j),B)(-4)
+\]
+となる．実際，右辺の項は
+\(E_{i+r,i+4}\otimes e_{i+r}B(-r)\) である．
+微分の一致は \(\lambda_i((u a)v)=\lambda_i(u(a v))\) という結合律による．
+固定した一つのtraceを用い，反対側の左複体と比較しているので，
+この表示では追加の頂点同一視やNakayama捩りを挿入する必要はない．
+
+\(B\) は二次代数だから，
+\(L_2(j)\to L_1(j)\to L_0(j)\to{}_Bs_j\to0\)
+は左単純の射影表示として正しく，\(L_1(j),L_0(j)\) で完全である．
+従って，この三項を双対化した複体のコホモロジー次数0,1は，
+それぞれ表示した \(\underline{\Hom}\)，\(\underline{\Ext}^{1}\) である．
+これらは元の右複体のホモロジー次数4,3に対応する．
+\end{proof}
+
+\begin{corollary}[任意の次数の中心正則列長二の不存在]
+\label{kod-no-central-depth-two}
+\(B\) を \(A(1/2)\) の4周期の折り畳みとすると，
+\[
+ \dim_{\mathbb C}
+ \bigl(\underline{\Ext}^{1}_B({}_Bs_1,B)_4e_1\bigr)=7.
+\]
+特に \(u,v\in B_{>0}\) が中心的で，
+\(u\) が \(B\) 上正則，\(v\) が \(B/uB\) 上正則となる組は存在しない．
+既知の中心四次式を，別の基底や別の正次数の中心式へ
+取り替えることによって中心正則列を得ることもできない．
+\end{corollary}
+
+\begin{proof}
+命題\ref{kod-finite-homology}の \(i=1,n=8\) における
+\(h_{3,1,8}=7\) に，補題\ref{kod-homology-ext}を適用する．
+移動 \((-4)\) を戻すとExtの内部次数は4である．
+左単純の頂点は \(i+4=5\equiv1\pmod4\)，
+右側の終点は \(i+n=9\equiv1\pmod4\) となる．
+有限生成射影加群による上の表示を使うので，
+この斉次Ext類の非零性は次数を忘れても残る．
+長さ2の中心正則列があれば補題\ref{mic-depth-two}により
+全左単純に対する \(\Ext^1_B(-,B)\) が消えるため，矛盾する．
+\end{proof}
+
+\begin{remark}[中心上の有限性との区別]
+前系が排除するのは中心正則列であり，
+特に二つ以上の正次数中心変数が生成する多項式環上の自由模型は存在しない．
+中心上の有限加群模型は深さが小さくても存在し得るので，
+中心上有限でないことまではこの議論から従わない．
+また，有限次数で中心商が非零であることだけから，
+その商が無限次元であるとも結論できない．
+次の定理では別の有限商を構成し，全次数で自由代数となるcornerを用いて，
+この点の中心上の非有限性まで証明する．
+\end{remark}
+
+\begin{theorem}[自由cornerによる指数増大と中心上の非有限性]
+\label{kod-free-corner}
+\(B\) を \(A(1/2)\) の有理数上の4周期の折り畳みとし，
+\(K=\mathbb Q(\sqrt3)\) とする．\(B_K=B\otimes_{\mathbb Q}K\) には
+次数付き商 \(Q\) があり，
+\[
+ e_2Qe_2\cong K\langle u_1,u_2,u_3,u_4\rangle,
+ \qquad \deg u_j=4
+\]
+となる．特に
+\[
+ \dim_{\mathbb Q}A(1/2)_{2,2+4n}\geq4^n\qquad(n\geq0)
+\]
+であり，\(A(1/2)\) は指数増大を持つ．
+\(B\) および \(B\otimes\mathbb C\) は，それぞれの中心上有限加群ではない．
+さらに，任意の正次数斉次中心元の族が生成するイデアルで割った商も
+無限次元であり，上と同じ指数的な下界を持つ．
+\end{theorem}
+
+\begin{proof}
+\(a=\sqrt3\) とし，矢空間 \(V_i=K^4\) の双対に
+\[
+ y=(1,0,a/3,0)^{\mathsf T},\qquad
+ L=\begin{pmatrix}
+ 1&0\\0&1\\-a/6&0\\0&-a/5
+ \end{pmatrix}
+\]
+を取る．\(L\) は二次元部分空間の基底列を表す．
+四位置の線型全射を
+\[
+ \pi_0=L^{\mathsf T},\quad \pi_1=y^{\mathsf T},\quad
+ \pi_2=L^{\mathsf T},\quad \pi_3=I_4
+\]
+とし，商の矢空間を \(U_i\)，関係像を
+\(\overline R_i=(\pi_i\otimes\pi_{i+1})R_i\) とする．
+\path{code/verify_klein_free_corner.py}は \(K\) 上の厳密演算で
+\[
+ (\dim U_0,\ldots,\dim U_3)=(2,1,2,4),\qquad
+ (\dim\overline R_0,\ldots,\dim\overline R_3)=(0,0,4,4)
+\]
+を確認する．これは原代数の矢空間を線型に割った二次商
+\(Q=T(U)/(\overline R_i)\) を与える．
+特に，最初の二位置の関係は完全に零となる．
+
+\[
+ T=U_2\otimes U_3\otimes U_0,\qquad
+ J=(\overline R_2\otimes U_0)+(U_2\otimes\overline R_3),\qquad
+ W=T/J
+\]
+と置く．\(T\) は16次元である．コードは \(J\) の生成行列
+\[
+ \bigl(\overline R_2\otimes I_2\mid
+                 I_2\otimes\overline R_3\bigr)
+\]
+のrankが12であることを確認するので，\(\dim_KW=4\) である．
+各 \(U_i\) に上の射影行列に対応する座標基底を取ると，
+\(W\otimes U_1\) の基底は位置順 \((2,3,0,1)\) の語
+\[
+ (1,2,0,0),\quad(1,2,1,0),\quad
+ (1,3,0,0),\quad(1,3,1,0)
+\]
+の類として選べる．ここで各文字は0から始まる座標番号である．
+
+全次数の主張を確認する．位置2から出る長さ \(4n\) の自由道空間は
+\((T\otimes U_1)^{\otimes n}\) である．
+残る二次関係 \(\overline R_2,\overline R_3\) は，必ず一つの
+四歩ブロックの \(U_2\otimes U_3\otimes U_0\) の内部に入る．
+\(U_0\otimes U_1\) と，ブロック境界の \(U_1\otimes U_2\) では
+関係が零である．従って，この道空間に入る関係イデアルは厳密に
+\[
+ \sum_{b=1}^n
+ (T\otimes U_1)^{\otimes(b-1)}
+ \otimes(J\otimes U_1)
+ \otimes(T\otimes U_1)^{\otimes(n-b)}
+\]
+となる．体上のテンソル積を取って割ると，
+\((e_2Qe_2)_{4n}\cong(W\otimes U_1)^{\otimes n}\) を得る．
+積はブロックの連結なので，これが表示した自由テンソル代数の同型である．
+\(U_1\) は固定した一次元テンソル因子として扱っており，
+その矢を可逆にしてはいない．元の代数からの全射と体拡大で次元が変わらないことから，
+全ての \(n\) について指数的な下界が従う．
+また元の折り畳み代数 \(B\) の始点2の四語 \(1200,1210,1300,1310\) は，
+上の射影によってそのまま自由cornerの四生成元へ写る．
+従ってこれらの有理語は，\(B\) 自身でも四生成元の自由部分代数を生成する．
+
+中心上の非有限性は直接示せる．二つ以上の生成元を持つ自由代数の中心は基礎体である．
+実際，一つの文字 \(u_1\) と可換な有限斉次和では，\(u_1\) 以外の文字を含む語の
+最初の \(u_1\) の個数を最小に選び，\(u_1f=fu_1\) の係数を比較すると矛盾する．
+従ってその中心元は \(K[u_1]\) に入り，\(u_2\) とも可換なら定数である．
+
+もし \(B\) が \(Z(B)\) 上有限なら，\(B_K\) は \(Z(B)\otimes K\) 上有限で，
+商 \(Q\) もその中心的な像上有限である．
+その有限生成元を左右から \(e_2\) で挟むと，\(e_2Qe_2\) は
+\(e_2\operatorname{im}(Z(B)\otimes K)e_2\) 上有限となる．
+この像は自由代数の中心 \(Ke_2\) に含まれるから，
+\(e_2Qe_2\) は有限次元となり矛盾する．
+ここで \(Z(B)\otimes K=Z(B_K)\) は仮定していない．
+複素数体上では \(Q\otimes_K\mathbb C\) に同じ議論を直接適用すればよい．
+
+最後に，正次数斉次中心元 \(z\) の像を \(e_2\) で挟むと，
+自由cornerの中心に属し，かつ正次数なので零である．
+中心性により \(e_2(zQ)e_2=0\) となるから，
+これらの像が生成するイデアルで \(Q\) を割ってもcornerは変わらない．
+元の代数の対応する中心商からこの商への全射があるので，
+任意の正次数中心商にも同じ下界が残る．
+\end{proof}
+
+\begin{corollary}[左右Noether性の不存在]
+\label{kod-nonnoetherian}
+複素数体上の \(A(1/2)\) の折り畳み代数は，右Noetherでも左Noetherでもない．
+\end{corollary}
+
+\begin{proof}
+Noether性は商および冪等cornerへ降りる．後者を右側で確認すると，
+\(eCe\) の右イデアル \(I\) について \((IC)e=I\) なので，
+cornerの右イデアルの昇鎖は \(C\) へ延長した昇鎖から回復できる．
+左側も同様である．
+一方，二つの自由生成元を \(x,y\) と書くと，自由代数内の右イデアル
+\[
+ I_n=\sum_{j=0}^{n}xy^jx\,\mathbb C\langle u_1,u_2,u_3,u_4\rangle
+\]
+は真に増大する．実際，語 \(xy^{n+1}x\) は，
+それまでのどの生成語を接頭語としても持たない．
+語の反転で左イデアルの真の昇鎖も得る．
+定理\ref{kod-free-corner}の複素数体上の商とcornerへ適用すれば結論を得る．
+自由部分代数を含むことだけからNoether性を否定しているのではない．
+\end{proof}

@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.10。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.11。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -267,6 +267,12 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 - [Tag 01WC, Lemma 29.44.5](https://stacks.math.columbia.edu/tag/01WC)：局所射影射の固有性。P(Mat₄)への閉incidenceを用い、配置条件から特異行列を排除した後に、射影同値なfiberの集合が閉と結論する。
 
 有効な行列・消去条件の構成法は本文に記すが、一変数族の完全な例外多項式を実際に展開したとは扱わない。
+
+## Hatcher (2002)：普遍係数定理とBocksteinの局所模型
+
+Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002。[著者公開PDF](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf) のTheorem 3.2（印刷頁195）とPID係数への説明（196頁）、Proposition 3E.3とCorollary 3E.4（305–306頁）を確認した。有限自由複体の双対コホモロジーがExt¹とHomの短完全列で記述されること、Smith型の二項複体でBocksteinがtorsion指数1を検出することが、今回用いる既知原理である。
+
+本稿 `klo-bar-torsion` は二次双対の次数N成分をbar最上微分の双対の余核と同定し、tors(A_N)=Ext¹_D(H_(N−1),D)を自己完結に証明する。`klo-bockstein-model` はDVR上の隣接二次数の跳躍へ適用し、`klo-first-order-fibers` の有限一次計算で本例の指数を確定する。普遍係数定理、Smith標準形、Bockstein写像自体は新規性の対象ではない。四つの具体的indexed fiberへの適用、明示サイクル、中心深さ障害、自由代数cornerを持つ商の同じ組合せが既出かは未確認である。自由cornerの全次数性は関係がブロック境界を跨がないことから直接証明し、有限次数の表からの推論には用いない。
 
 ## nc-quadric-surface：有限ambientと幾何的認証
 
