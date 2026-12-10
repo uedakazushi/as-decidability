@@ -1,0 +1,200 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.24
+\subsection{既約節点型と尖点型への切断証明書の拡張}
+\label{iec-section}
+
+滑らかな楕円曲線について構成した評価核の再帰は，
+既約な節点曲線と尖点曲線にも拡張できる．
+ここでは特異曲線にButlerの定理を適用する代わりに，
+Burban--Kreu\ss lerのspherical対象の分類を用いる．
+同分類と以下の評価核の帰結を分けて記し，
+可約曲線や非被約曲線への拡張は主張しない．
+
+\paragraph{曲線と外部入力の範囲．}
+以下で \(E\subset\mathbb P^3_{\kk}\) は二つの二次式の
+スキーム論的完全交叉であり，\emph{整}であるとする．
+随伴公式と完全交叉のKoszul列から
+\[
+ \omega_E\simeq\mathcal O_E,\qquad
+ h^0(E,\mathcal O_E)=h^1(E,\mathcal O_E)=1
+\]
+であり，\(\deg\mathcal O_E(1)=4\) である．
+この抽象曲線はWeierstrass曲線に同型であることも確認しておく．
+滑らかな点 \(p\in E\) を選び，\(D=\mathcal O_E(3p)\) とする．
+任意の長さ2の閉部分スキーム \(Z\subset E\) に対し，
+\(D\otimes I_Z\) は次数1の階数1 torsion-free層である．
+これから \(\mathcal O_E\) への非零写像は単射となり，
+零次元の余核の長さを次数で数えると矛盾する．
+従ってGorenstein曲線のSerre双対により
+\[
+ H^1(E,D\otimes I_Z)
+ =\Hom_E(D\otimes I_Z,\mathcal O_E)^*=0.
+\]
+\(h^0(E,D)=3\) と合わせて，\(D\) は長さ2の全ての部分スキームを分離し，
+\(E\) を \(\mathbb P^2\) の整な三次曲線として埋め込む．
+標数零では，これは滑らかな楕円曲線，既約節点三次曲線，
+既約尖点三次曲線のいずれかである．この説明は元の四次埋込みを
+三次埋込みへ置き換えて計算するためではなく，次の外部定理の対象を確認するためである．
+
+Burban--Kreu\ss ler\cite[\S4, pp.~1243--1245]{BK06}は，
+この範囲のWeierstrass曲線上でspherical twistを導来自己同値として扱う．
+同論文のProposition~4.13（pp.~1251--1252）は，
+\(D^b\operatorname{coh}(E)\) のspherical対象が，
+simpleなベクトル束のshift，または滑らかな点の長さ1の層のshiftに限られることを示す．
+Corollary~4.5（p.~1247）により，simpleな連接層は安定である．
+ここで安定性の傾きは \(\mu(F)=\deg(F)/\rank(F)\) である．
+特異曲線上の全連接層に完全なSerre双対を仮定するのではなく，
+以下の自己Extの計算では局所自由層だけを用いる．
+
+\begin{lemma}[Spherical twistによる評価核]
+\label{iec-evaluation-kernel}
+\(E\) を上の整な二次完全交叉とし，\(G\) をその上の安定ベクトル束とする．
+\(r=\rank G\)，\(d=\deg G\) と置き，\(d>r\) を仮定する．
+このとき評価写像は全射であり，完全列
+\begin{equation}
+\label{iec-evaluation-sequence}
+ 0\longrightarrow M_G\longrightarrow H^0(E,G)\otimes\mathcal O_E
+ \longrightarrow G\longrightarrow0
+\end{equation}
+の核 \(M_G\) は安定ベクトル束である．また
+\[
+ h^0(E,G)=d,\qquad
+ \rank M_G=d-r,\qquad \deg M_G=-d.
+\]
+\end{lemma}
+
+\begin{proof}
+\(\mathcal O_E\) は安定な次数0の直線束であり，\(\mu(G)>0\) なので
+\(\Hom_E(G,\mathcal O_E)=0\) である．
+\(\omega_E\simeq\mathcal O_E\) とSerre双対から \(H^1(E,G)=0\)，
+Riemann--Rochから \(h^0(E,G)=d\) を得る．
+
+\(G\) は安定なのでsimpleであり，局所自由であることから
+\[
+ \Ext_E^j(G,G)=H^j(E,G^*\otimes G)
+ \simeq
+ \begin{cases}
+ \kk&j=0,1,\\
+ 0&j\notin\{0,1\}
+ \end{cases}
+\]
+となる．次数1の同型には \(\omega_E\simeq\mathcal O_E\) による
+Serre双対を用いた．局所自由層はperfectであり，この双対性は
+spherical条件で要求される合成pairingの非退化性も与える．
+従って \(G\) はsphericalであり，同じ計算で \(\mathcal O_E\) もsphericalである．
+\(T_{\mathcal O_E}\) は導来自己同値だから，
+\(X=T_{\mathcal O_E}(G)\) は再びsphericalである．
+その定義三角は，既に示した \(H^1(E,G)=0\) により
+\[
+ H^0(E,G)\otimes\mathcal O_E
+ \xrightarrow{\mathrm{ev}}G\longrightarrow X\longrightarrow
+ \bigl(H^0(E,G)\otimes\mathcal O_E\bigr)[1]
+\]
+となる．この段階では評価写像の全射性を仮定していない．
+\(X\) の連接層コホモロジーは次数 \(-1,0\) にしかなく，
+その二つはそれぞれ \(\ker(\mathrm{ev})\)，\(\operatorname{coker}(\mathrm{ev})\) である．
+一方，三角におけるrankの加法性から
+\[
+ \rank X=r-d<0
+\]
+を得る．
+
+\cite[Proposition~4.13]{BK06}より，\(X\) はsimpleベクトル束のshift，
+または長さ1の層のshiftである．後者はrankが零なので起こらない．
+前者の非零コホモロジーの位置は \(-1,0\) のいずれかであり，
+次数0ならrankが正となる．従って \(X\simeq M[1]\) で，
+\(M\) はsimpleなベクトル束である．
+これにより評価の余核は零で，\(M=M_G\) となる．
+\cite[Corollary~4.5]{BK06}によって \(M_G\) は安定である．
+最後のrankと次数の式は完全列\eqref{iec-evaluation-sequence}から従う．
+\end{proof}
+
+\begin{theorem}[整な楕円四次曲線上の任意の束列]
+\label{iec-koszul-section-algebra}
+\(E\subset\mathbb P^3\) を整な二次完全交叉とし，
+\(\underline L=(L_i)_{i\in\ZZ}\) を次数4の直線束の任意の列とする．
+式\eqref{esc-section-algebra}で定める切断 \(\ZZ\)-代数
+\(\mathcal S(E,\underline L)\) は次数1生成の二次代数で，左右Koszulである．
+各始点の行Hilbert級数と単純加群の最小線型分解のBetti数は
+\[
+ H(z)=\frac{(1+z)^2}{(1-z)^2},\qquad
+ \beta_0=1,\quad \beta_n=4n\quad(n\geq1)
+\]
+となる．束列の周期性，並進の位数，曲線の滑らかさは仮定しない．
+\end{theorem}
+
+\begin{proof}
+始点 \(i\) を固定し，式\eqref{esc-bundle-recursion}と同じく
+\[
+ M_0=\mathcal O_E,\qquad
+ F_n=M_n\otimes L_{i+n},\qquad
+ M_{n+1}=M_{F_n}
+\]
+と定める．整な曲線上では直線束によるテンソル積は安定性を保つ．
+補題\ref{iec-evaluation-kernel}を帰納的に使うと，全ての \(n\geq0\) で
+\begin{equation}
+\label{iec-recursion-numbers}
+ \rank M_n=2n+1,\qquad \deg M_n=-4n,\qquad
+ \deg F_n=4(n+1),\qquad
+ \mu(F_n)=2+\frac{2}{2n+1}>1
+\end{equation}
+であり，\(M_n,F_n\) は安定ベクトル束，\(F_n\) は大域生成である．
+特に \(h^0(E,F_n)=4(n+1)\) である．
+
+正の長さ \(m=b-a\geq1\) のtailについて，
+\[
+ \mu(M_n\otimes L_{a,b})=4m-\frac{4n}{2n+1}>0
+\]
+となる．安定性，\(\omega_E\simeq\mathcal O_E\)，Serre双対により
+\begin{equation}
+\label{iec-tail-vanishing}
+ H^1(E,M_n\otimes L_{a,b})=0
+ \qquad(b>a)
+\end{equation}
+を得る．
+
+残りのsyzygy構成は定理\ref{esc-koszul-section-algebra}の証明と同一である．
+すなわち式\eqref{esc-syzygy-components}の \(K^n_j\) と
+\(V_n=H^0(E,F_{n-1})\) を用いる．\(j>i+n\) では評価列に
+\(L_{i+n,j}\) をテンソルして切断を取り，
+式\eqref{iec-tail-vanishing}から
+\[
+ 0\longrightarrow K^{n+1}_j\longrightarrow
+ V_n\otimes\mathcal S_{i+n,j}\longrightarrow K^n_j\longrightarrow0
+\]
+を得る．\(j=i+n\) では右の写像が \(V_n\) の恒等写像となり，
+核を零と定めている．従って \(H^1(E,M_n)=0\) を使う必要はない．
+これらの完全列を全成分で接続すると，
+式\eqref{esc-linear-resolution}の最小線型分解を得る．
+次数1生成性，二次性，反対代数による左Koszul性も，同じ証明で従う．
+\(h^0(E,L_{i,i+m})=4m\) と式\eqref{iec-recursion-numbers}から
+Hilbert級数とBetti数を得る．
+\end{proof}
+
+\begin{corollary}[整な四次曲線のグラフ認識]
+\label{iec-finite-graph-recognition}
+命題\ref{esc-finite-graph-recognition}の仮定1を，
+各 \(E_i\subset\mathbb P(V_i^*)\) が整な二次完全交叉である，という条件へ弱めても，
+その全ての結論が成立する．
+従って既約節点型・既約尖点型も，八次元の二次関係が
+指定された同型グラフ上で消えるという有限証明書により認識できる．
+\end{corollary}
+
+\begin{proof}
+同命題の証明では，切断代数の二次性とKoszul性に
+定理\ref{iec-koszul-section-algebra}を使えばよい．
+各 \(\mathcal O_{E_i}(1)\) の全切断空間は4次元であり，
+引き戻した隣接する二つの直線束の積は次数8を持つので切断空間は8次元である．
+乗法の全射性と関係空間の次元8から二次関係の核が一致し，
+二次性により代数全体が同定される．
+\end{proof}
+
+\begin{remark}[先行結果との関係と残る曲線型]
+本節は，Burban--Kreu\ss lerのspherical対象の分類から評価核の安定性を導き，
+既存の評価核によるsyzygy構成へ接続したものである．
+spherical twist，simple層の安定性，spherical対象の分類を
+本研究の新規成果とは扱わない．任意の次数4束列と有限グラフ認識を合わせた
+この定式化の初出は未確認である．
+また同論文の既約性の仮定は本節で維持している．
+可約・非被約の二次完全交叉全体へ同じ論法が適用できるとは結論しない．
+\end{remark}

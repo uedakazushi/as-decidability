@@ -1,8 +1,14 @@
 # 検証範囲
 
-2026-12-11 / v0.23
+2026-12-11 / v0.24
 
 ## 数学的点検
+
+`geometric-incidence.tex` の有限incidence、証明書を忘れる像の有効可構成性、指定候補族の被覆判定をrootと独立したAIが読解した。正規性の次数3所属、四周期fold上の対合、群次数と逆コサイクルによる関係変換、曲線からの全束列の復元、商を先にKoszul認証してからambientへ戻す論理を点検した。全AS候補の被覆、証明書像の開性、一般消去算法の全実装は結論していない。
+
+`gic-exact-graph` ではグラフの包含と零点対応全体の一致を区別し、両方向の飽和イデアル一致と全射影点でのrank≥3から、局所環上のSchur消去でスキーム同型を得ることを確認した。三次式で生成されるイデアルの射影零点が空であることと次数9部分が全体であることの同値には、四つの三次式の正則列とsocle次数8を使う。この9を非可換Koszul複体のcutoffとは扱わない。整性の判定では、完全交叉のCohen--Macaulay性によりembedded成分を排除し、基本サイクルの次数4から直線または平面conicの存在を得る。射影incidenceの固有性と有限Gröbner分割も点検した。
+
+`integral-elliptic-certificates.tex` と長さ2交叉へ拡張した `nodal-elliptic-certificates.tex` をrootと独立したAIが読解した。整な(2,2)曲線からWeierstrass曲線への還元、BK06 Proposition 4.13とCorollary 4.5の対象・仮定、評価coneの負rankと振幅から核の局所自由性・安定性を得る順序、任意の次数4束列の再帰と正のtailのH¹消滅を確認した。二conic型では交叉部分スキームが非被約でも、Cartier長2の制限列、閉点fiberでの生成、Nakayama、成分上の分裂型が使える。節点とtacnodeの局所環、二平面証明書も点検した。BK06の分類を新規成果とはせず、任意束列版の新規性、人間の独立確認、形式証明は未確定・未実施である。
 
 `klein-bivariate-recognition.tex` の全AS locus・最適cutoff・二基本開集合表示の証明をrootと三つの独立したAIが点検した。滑らかな開域、七本の節点開域、残余九交点が候補領域を尽くし、九点が五つのAS点と四つの指数増大点に分かれることを確認した。四点が (Φ,Ψ) の被約零点スキームに等しいこと、余次元2の非空な補集合から単一の基本開集合にならないことを点検した。軌道を除いた二方向の独立性、飽和元、交比も保持し、全同型分離・新規性を結論しない。
 
@@ -111,6 +117,8 @@ nc-p3の固定commit `9cf1a65a747d259e2f2dcf86189775659a1ed654` では、Euler�
 `rco-central-finite-regular` の中心版Artin–Tate、斉次Noether正規化、有限長加群へのAS–Gorenstein条件の延長、hyper-Extの総次数a+q、Tor₁とgraded NakayamaによるP自由性を複数のAIとrootが独立読解した。`kpf-period-two-evaluation` は一corner上の中心の単射性、7代表×5中心の圧縮、225×35系の全係数恒等式から全gの7-minor恒等零への移行、曲線上の相対中心認証への所属を点検した。十分条件の失敗から持上げ不能を推論していない。
 
 ## 実行した厳密計算
+
+`python3 code/verify_geometric_incidence.py --certificate-json build/geometric-incidence-certificate.json` はQQ上で7.527秒、PASS。既約節点・既約尖点・接触二conicの三模型について、通常積と符号対合によるZhang twistの計六例を構成した。全例の両射影で四chartのイデアル一致、三次minorイデアルの次数9余次元0（rank220）、八関係の独立性を検査し、通常の速い次数3・4のrank条件も記録した。節点・尖点の特異性と無限遠点の非特異性、二平面制限の非退化性、三模型の完全交叉も厳密計算した。三次純冪イデアルの次数8余次元1・次数9余次元0、rank2以下の点を持つ行列の失敗、同じ台を持つ厚化イデアルとの不一致を対照として検査した。canonical SHA256は `580830a83b5a69ee5ca8bd71b5ade35c575c5233ca37a3690b07f4bf8d82f5f4`。この実行は商の有限幾何入力の検証であり、任意束列の全Koszul性、ambient AS代数の構成、一般incidenceの存在消去の全実装を計算で確認したとはしない。
 
 現行の全分類入口 `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification-v023.json` を別担当がキャッシュなしで通し実行し、226.439秒でPASSした。滑らかな開域、七節点開域、九交点、四孤立点の自由商と右Koszul複体、負の直線をすべて元テンソルから再生成する。九直線配置の残余交点、七開域の除外因子、(Φ,Ψ)の厳密lex Gröbner基底と平方因子のない四次式、四交点の非零Jacobian、被約な長さ4の零点スキームを検査した。統合証明書は既定で7,658 bytes、canonical SHA256は `3180273b5aec3b23bd4c8a01dbe8b586b7263ff8b22541e3acdb15f19d147bbf`。rootは以下の構成計算と数学的証明を点検し、別担当も配置と組立てを独立監査した。全次数の結論は本文の独立な切断代数・正規拡大認識定理と自由商の証明による。
 
@@ -248,14 +256,16 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 組版と編集環境
 
-日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は249頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。158・161・177・185頁を画像として目視し、新しい退化曲線の証明、全AS locusの定理、二基本開集合表示、最適cutoffの主張と証明が欠けずに表示されることを確認した。既存の数学内容と証明は保持した。全頁の目視検査や既存全コードの一括再実行は行っていない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja、HaranoAjiフォントで確認した。この実行環境のシステムTeXにはformatと一部のfont mapが欠けていたため、既存のTeX Liveパッケージを参照する作業用環境で補い、latexmkを完走した。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。環境固有のformat・cacheは研究ソースに含めない。
 
-TeXソース53本、重複なしlabel602個、参照1013箇所、引用キー47個を確認した。全inputと参照、README・AGENTS・research内のMarkdownローカルリンク84個、Python52本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
+現行原稿は256頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。1・152・159・171・174・176頁を画像として目視し、概要、整な曲線の外部定理と評価核、tacnode、正確なグラフ認識、有限incidence、三模型の式が欠けずに表示されることを確認した。既存本文の数学内容と証明は保持し、概要は現在の中心結果へ整理した。全頁の目視検査や既存全コードの一括再実行は行っていない。
+
+TeXソース55本、54個のinput、重複なしlabel620個、参照1050箇所、引用キー48個を静的に確認した。全inputと参照、README・AGENTS・research内のMarkdownローカルリンク89個、Python53本の構文、VS Code設定JSON2本および `git diff --check` の整合検査が通った。外部リンク119個の網羅的な到達検査はしていない。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 
 ## 未実施・未解決
 
-- 同補完曲線と二変数族の全AS locus、二変数族の右Koszul最適cutoff7、二つのAS基本開集合上の任意基底変更後の線型分解、非AS locus全域の指数増大は証明済み。今回の五種以外の退化曲線型を含む一般の二正規模型の有限被覆、最小周期4枝の高次認識、全同型分離は未決定。全代数的パラメータでの中心有限性・全中心表示・一般の非PI性、一般次元の全対象被覆も残る。新規性の最終確認、人間による独立査読、形式証明は完了していない。
+- 同補完曲線と二変数族の全AS locus、二変数族の右Koszul最適cutoff7、二つのAS基本開集合上の任意基底変更後の線型分解、非AS locus全域の指数増大は証明済み。指定した五つの曲線クラスを用いる有限証明書の存在判定は証明したが、その像が全二正規模型を覆うか、他の退化曲線型をどう含めるか、最小周期4枝の高次認識、全同型分離は未決定。全代数的パラメータでの中心有限性・全中心表示・一般の非PI性、一般次元の全対象被覆も残る。新規性の最終確認、人間による独立査読、形式証明は完了していない。
 
 本ファイルは検証の現在地を記す。main反映とresearch-hub更新の成否は、それぞれ実際のリモート内容で確認する。

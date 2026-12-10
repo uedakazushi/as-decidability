@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.23。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-11 / v0.24。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Etingof (2016)：中心の付値とPoisson障害
 
@@ -17,6 +17,18 @@ Andrew Davies, *Cocycle twists of 4-dimensional Sklyanin algebras*, [arXiv:1512.
 二変数の同補完族も、Daviesの通常graded族と同定したものではない。`biv-complete-as-locus` は、指定した標識付きindexed入力族の全入力域でAS性と増大を判定し、AS locusを直線25u−28=0と明示的な四孤立点の補集合として決定する。九直線の外、七本の節点境界の交点外全域、五つの正の交点を独立に認証し、残る直線と四点では自由cornerによる指数増大を証明した。`biv-optimal-cutoff` はこの族の14641型Frobenius候補上で右A-Koszul複体の最適な一様内部次数cutoffが7であることを与える。`biv-nonprincipal-open` は候補領域上のAS locusが一つの正則函数の非消滅集合ではなく、明示的な二つの基本開集合で覆われることを示す。
 
 この全域判定は明示的な標識付き二係数族の内部での結果であり、全AS正則代数の同型類分類や、二変数の全パラメータ間の同型分離を主張しない。軌道接商での二方向の独立性は証明したが、既知族との重複、全同型分離、新規性は未確定である。低次数単射性を除いた二正規元認識と四次minorだけのグラフ認識も本文内の独立した証明であり、これらの定式化の初出は確定していない。
+
+## Burban–Kreussler (2006)：整な種数一曲線の球面対象と評価核
+
+Igor Burban and Bernd Kreussler, *Derived categories of irreducible projective curves of arithmetic genus one*, Compositio Mathematica 142(5) (2006), 1231–1262. [DOI:10.1112/S0010437X06002090](https://doi.org/10.1112/S0010437X06002090)、[arXiv:math/0503496v2](https://arxiv.org/abs/math/0503496v2)、[一次本文](https://arxiv.org/pdf/math/0503496)。arXiv本文と出版版の該当箇所を確認した。
+
+- §4（出版版pp.1243–1245、arXiv pp.17–20）：Weierstrass曲線に対するOの球面twistとその定義三角、rank・degreeへの作用を確認した。Theorem 2.18はそこで引用する別論文BK05の番号であり、この論文の定理番号として引用しない。
+- Corollary 4.5（出版版p.1247、arXiv p.23）：simpleな連接層はstableである。
+- Proposition 4.13（出版版pp.1251–1252、arXiv pp.28–30）：球面対象はsimpleなベクトル束、または滑らかな点の長さ1の層のshiftである。既約性を維持し、可約・非被約曲線へこの分類を無条件に拡張しない。
+
+本稿 `iec-evaluation-kernel` は安定束Gのd>rに対し、H¹(G)=0とconeのrank=r−d<0から評価写像の全射・核の安定局所自由性を得る。この帰結を評価核の全syzygy構成へ接続して、整な二次完全交叉上の任意の次数4束列の二次性・Koszul性を証明した。球面対象分類、twist、simple層の安定性は既知結果であり、本稿の新規成果とは扱わない。この任意束列版と有限incidenceを組み合わせた定式化の初出は未確認である。
+
+二conicのtacnode型への拡張はこの既約曲線定理には依存しない。交叉スキームの長さ2に対する構造層の完全列と各P¹上の評価核の分裂型を使う。非被約な交叉も扱うが、曲線全体は被約である。有限incidenceの有効性は可換消去と既知のcomprehensive Gröbner手法を用いる一般的帰結であり、消去の一般理論そのものの新規性は主張しない。
 
 ## Butler (1994)：評価束の安定性と全syzygyの構成
 

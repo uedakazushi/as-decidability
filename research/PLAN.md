@@ -1,12 +1,16 @@
 # AS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-11 / v0.23
+2026-12-11 / v0.24
 
 ## 研究固有の目標と現状
 
 複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数について、大域次元dを入力とする有限分類アルゴリズムの存在を研究する。分類とは有限個の代数的パラメータ空間とindexed同型の必要十分条件を与えることで、有限個の同型類を列挙する意味ではない。noetherian性・整域性・周期1を追加仮定しない。graded同型、indexed同型、shift同値、Zhang twist、全自己同型を持つstackを区別する。
 
 **一般次元の有限認識・全分類は未解決である。** 主要な帰着は、有限候補空間のKoszul locusが有効可構成か、または全対象を覆う有効な可構成証明書族を構成できるか、という問題である。肯定的認識、不可能性、成立範囲の特徴付けをいずれも到達点とする。
+
+**二正規切断の有限incidenceと有効な存在判定を構成した。** `gic-effective-incidence` は、一般の四周期14641型Frobenius候補上で、二つの二次正規族・共通対合・固定有限群の捩り・四つの曲線・全八同型グラフを有限データに置く。その像と、任意の指定候補族内での補集合は有効可構成であり、その型の証明書による全点被覆を停止する消去で判定できる。全候補の被覆や補集合の非AS性は結論しない。正規性は次数3、双対は次数5までで表し、グラフには射影イデアルの一致と三次minorの次数9条件を用いる。この9は非可換Koszul cutoffではない。一般の存在量化消去の全実装・全候補上の実行は未完である。
+
+**切断証明書を既約節点・尖点・接触二conicへ拡張した。** 整な二次完全交叉上ではBK06の球面対象分類により評価coneが安定ベクトル束のshiftとなり、任意の次数4束列の全線型分解を得る（`iec-koszul-section-algebra`）。二有理成分は交叉長2だけを仮定でき、tacnodeも含む（`nec-koszul-section-algebra`）。既存の四直線の輪・一頂点型・二重二次曲線と合わせてincidenceへ入力する。整性は直線・平面conicを含む固有incidenceの像の補集合で有効認識する（`gic-integral-pencil`）。新三型の通常積と対合twistに対する実グラフはQQで検証したが、任意束列版の新規性は未確定である。
 
 **独立二係数族の全AS locusを決定した。** U₀₀=u、S₀₀=t、S′=Sの族について、T=D(3t−5)、Σ₄={(294/625,14/25),(8/3,4/3),(7/5,7/10),(10/3,250/63)}と置く。四次元二項係数型の両側AS正則性は、U=T∖(V(25u−28)∪Σ₄)に属することと同値であり、残る全入力は指数増大する。有限GK次元のlocusもUで、そこでのGK次元は4である（`biv-complete-as-locus`）。H=(3t−5)(25u−28)、Φ=(u−2t)(25u−21t)、Ψ=(25u−71t+28)(71u−42t−70)により、U=D(HΦ)∪D(HΨ)を得る。Ω=D(H)上では四つの余次元二の点を除いた非基本開集合であり、一つの正則函数の非消滅条件では表せない（`biv-nonprincipal-open`）。各基本開上の全次数成分は有限射影で、任意の可換基底変更後も正規列とKoszul分解を保つ（`biv-relative-projectivity`）。軌道を除いた二方向の独立性61→63、正規元のu=0での飽和、楕円鉛筆の交比N/DとN+M=Dも保持する。全パラメータの同型分離や既知族との同定は未完である。
 
@@ -50,6 +54,8 @@
 
 | 内容 | 現在の状態・参照 |
 | --- | --- |
+| 有限incidenceと正確なグラフ認識 | `gic-effective-incidence`、`gic-effective-coverage`、`gic-exact-graph`。証明書の存在を有効可構成に決定。全AS被覆と一般消去の全実装は未完 |
+| 整な特異曲線・長さ2交叉の切断代数 | `iec-koszul-section-algebra`、`nec-koszul-section-algebra`。既約節点・尖点・接触二conicを含む任意束列の全線型分解。BK06の既知分類との依存を明示し、新規性未確定 |
 | 二変数族の完全なAS判定と最適cutoff | `biv-complete-as-locus`、`biv-nonprincipal-open`、`biv-optimal-cutoff`。AS locusはTから一本の直線と四孤立点を除いたU=D(HΦ)∪D(HΨ)、有限GK locusも同じ。Ω上の右A-Koszul認識の最小内部次数は7。全同型分離は未完 |
 | 七本の境界と五つの正の特異交点 | `biv-seven-nodal-lines`、`biv-positive-intersections`、`flc-cycle-section-algebra`、`flc-concurrent-section-algebra`、`dec-ribbon-section-algebra`。二conic、四直線の環、共通頂点の四直線、二重二次曲線の独立切断認証を使い全層を被覆。他の退化曲線型の全被覆は主張しない |
 | 認識入力の削減 | `enr-automatic-low-injections`、`esc-quartic-only-graph`。低次数単射性の追加仮定と、非特異鉛筆成分がある場合の三次minor検査を除去 |
@@ -90,14 +96,14 @@
 
 **核心：** 量子行列式の全候補上で、Koszul性を有限認識する計算可能な一様cutoff、または完全な有効証明書族があるか。候補空間の有限型性・Noether性・Frobenius性だけでは、減少する開集合列の停止は従わない。
 
-1. **四次元二正規模型の有限incidenceと被覆を構成する。** 二変数族の全AS locusは決定したため、個別境界の追加計算から、認識条件の一般の有限型パラメータ化へ進む。まず関係空間・二つの二次族・共通自己同型・商の曲線と同型グラフを同じ有限incidenceに置き、実際の関係の所属、Frobenius条件、全八射影のminor条件を係数空間上で表す。滑らかな楕円型、二conic・二節点型、四直線の環、共通頂点の四直線、指定conormalを持つ二重二次曲線には独立な切断代数証明がある。これらの証明書の像を有効に構成し、どの二正規模型を覆うかを判定する。他の退化曲線型、二正規族自体の存在、全四次元候補の被覆は未証明として分ける。余次元二の負点を見落とすため、多変数では単一の除外積やgcdだけで被覆を認証しない。
+1. **構成した有限incidenceを未知候補へ適用し、残余の幾何型を認証する。** 二正規族・共通対合・商曲線・実際のグラフの存在は有限incidenceで決定可能となった。次は具体的な未認証候補族を一つ選び、その有効可構成像と補集合を実際に出力する。既存の明示二変数族を再分類することを主課題にしない。幾何側では直線＋三次曲線、三成分型、より厚い非被約構造等について、所定多重次数の任意束列の全Koszul性を独立に証明できるかを調べる。整な型は線・conicの固有incidence、二conic型は二平面制限、グラフは四chartのイデアル比較と三次minorの次数9条件から着手できる。二正規族自体の一般存在、固定した有限群リストでの捩りの十分性、全四次元候補被覆は未証明として分ける。証明書がない点を負と判定せず、多変数の被覆に単一の除外積やgcdを代用しない。
 2. **高次数の証明書で最小周期4の枝を扱う。** 二次正規族は最小周期4の対象を覆わないので、四次反標準切断など別型との併用を優先する。既存の最小周期4明示族を基準に、商の独立なK₂認証、有限の前半と周期tail、高次ホモトピーの有限データを接続する。ambientの未知のAS性から商の完全性を仮定する循環を避け、既証明の任意次元の正規切断・中心模型・高次ホモトピー定理のどの入力が不足するかを特定する。一般次元の有効可構成性・全対象被覆・有限分類は未解決であり、新規性、既知Sklyanin捩り族との同定、二変数族の全同型分離も未完である。
 
 族の全周期低下locusと入力極の別チャートでの延長は副課題とする。周期4なので最小周期の候補は1,2,4であり、既存の20点配置と全GL₄⁴同値の有限方程式を使えるが、S=S′だけで周期2 locusを決定しない。周期4の商の高次ホモトピーはd=m=4で次数6までの線型代数に帰着済みだが、全行列は未計算である。必要に応じて検証例として作るが、大型行列の生成自体を研究の主目標にしない。失敗した方法・具体入力・再開方法は [NOTES](NOTES.md) の該当項に集約する。
 
 ## 現行資料と再現
 
-正本は本repo/main。主原稿は `papers/as-decidability.tex`、研究ノートは `research/NOTES.md`。日本語LuaLaTeXの研究草稿であり、公表価値・全目標・新規性の確定を意味しない。`python3 -m pip install -r requirements.txt`、`make verify`、`latexmk` で再生成する。二変数族の全認証は `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification.json` から、滑らか域・七直線・九交点・四孤立障害・負の直線をキャッシュなしで再構成する。計算はSymPy・NumPy・python-flintを使い、浮動小数点rank判定は使わない。全中心の追跡入力 `code/data/klein-central-quartics.json` は検証時に中央性を再確認する。PDFとSyncTeXはbuild/に生成し追跡しない。GitHub接続はmain更新に必要で、公開範囲を変更しない。
+正本は本repo/main。主原稿は `papers/as-decidability.tex`、研究ノートは `research/NOTES.md`。日本語LuaLaTeXの研究草稿であり、公表価値・全目標・新規性の確定を意味しない。`python3 -m pip install -r requirements.txt`、`make verify`、`latexmk` で再生成する。新しい幾何的入力は `python3 code/verify_geometric_incidence.py --certificate-json build/geometric-incidence-certificate.json` で、既約節点・尖点・接触二conicと各対合twistを再検証する。一般の存在消去算法の実装とは区別する。二変数族の全認証は `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification.json` から、滑らか域・七直線・九交点・四孤立障害・負の直線をキャッシュなしで再構成する。計算はSymPy・NumPy・python-flintを使い、浮動小数点rank判定は使わない。全中心の追跡入力 `code/data/klein-central-quartics.json` は検証時に中央性を再確認する。PDFとSyncTeXはbuild/に生成し追跡しない。GitHub接続はmain更新に必要で、公開範囲を変更しない。
 
 as4は通常graded四次元、nc-p3はindexed四次元、非可換del Pezzo研究は幾何的復元を担う。本repoは任意次元の認識・効果性の一般原理と証明書を正本とし、分類本体を重複管理しない。
 
