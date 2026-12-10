@@ -1,11 +1,12 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-11 / v0.22
-\subsection{独立な二係数上での幾何的AS認証}
+% 2026-12-11 / v0.23
+\subsection{独立な二係数族の全AS locusと最適な有限認識}
 \label{biv-section}
 
 同補完曲線の認証を，二つの係数が独立に動く平面上で実行する．
-九直線の補集合全体をAS認証し，境界では指数増大する直線と
-AS正則な開部分を持つ二直線を区別する．全AS locusの決定は残る．
+九直線の補集合，七本の節点境界とその交点を有限認証し，
+全入力域のAS locusを一本の直線と四孤立点の補集合として決定する．
+Frobenius候補上の最小の一様内部次数cutoffは7である．
 二つの方向が基底変換で消えないこと，正規元の表示に由来する退化，
 商の鉛筆の退化，選択した小行列式の退化を区別する．
 
@@ -41,6 +42,51 @@ AS正則な開部分を持つ二直線を区別する．全AS locusの決定は�
 四位置の関係空間を，順に \(W,FW,W^{\mathsf T},FW^{\mathsf T}\) の列空間として，
 二次 \(\ZZ\)-代数 \(A^{\mathrm{bi}}(u,t)\) を定める．
 入力の定義域は \(3t-5\ne0\) であり，\(u=1\) で \(A^\circ(t)\) を得る．
+
+\begin{theorem}[二変数族の全AS locus]
+\label{biv-complete-as-locus}
+\(T=D(3t-5)\subset\mathbb A^2_{\mathbb C}\) とし，
+\begin{equation}
+\label{biv-isolated-set}
+ \Sigma_{\mathrm{bi}}=
+ \left\{
+ \left(\frac{294}{625},\frac{14}{25}\right),
+ \left(\frac83,\frac43\right),
+ \left(\frac75,\frac7{10}\right),
+ \left(\frac{10}3,\frac{250}{63}\right)
+ \right\}
+\end{equation}
+と置く．\(A^{\mathrm{bi}}(u,t)\) が四次元二項係数型の両側AS正則
+\(\ZZ\)-代数となるための必要十分条件は
+\[
+ (u,t)\in\mathcal U
+ :=T\setminus\bigl(V(25u-28)\cup\Sigma_{\mathrm{bi}}\bigr)
+\]
+である．\(\mathcal U\) 上では二つの二次正規族は左右正則列であり，
+各行のHilbert級数は \((1-z)^{-4}\) となる．
+残る全ての入力は指数増大する．従って有限GK次元のlocusも
+\(\mathcal U\) に等しく，そこでのGK次元は4である．
+
+さらに
+\begin{equation}
+\label{biv-two-open-polynomials}
+ \begin{split}
+ H&=(3t-5)(25u-28),\\
+ \Phi&=(u-2t)(25u-21t),\\
+ \Psi&=(25u-71t+28)(71u-42t-70)
+ \end{split}
+\end{equation}
+と置くと，\(\Sigma_{\mathrm{bi}}=V(\Phi,\Psi)\) は被約な四点スキームであり，
+\begin{equation}
+\label{biv-two-principal-charts}
+ \mathcal U=D(H\Phi)\cup D(H\Psi)
+\end{equation}
+が明示的な有限開被覆を与える．
+\end{theorem}
+
+この定理の証明は，本節の滑らかな領域・七本の境界・九交点の認証を
+統合して後に与える．二つのパラメータが同型類を重複なく表すという
+主張は含まない．まず族が実際に二つの変形方向を持つことを確認する．
 
 \begin{proposition}[軌道を除いた二方向の独立性]
 \label{biv-two-directions}
@@ -302,7 +348,8 @@ Koszul性，左右大域次元4とAS--Gorenstein性，所要のHilbert級数を�
 この定理は \(D(\Delta_{\mathrm{bi}})\) の全点のAS性を示す十分条件であり，
 その補集合を非AS locusと同一視する主張ではない．
 次に示す通り，境界には指数増大する直線とAS正則な開部分を持つ直線の両方がある．
-二変数族の全AS locus，同型類の全分離，既知Sklyanin捩り族との同定は残る．
+全AS locusは定理\ref{biv-complete-as-locus}で境界も含めて決定する．
+同型類の全分離と既知Sklyanin捩り族との同定は残る．
 
 小行列式を一つずつ固定する独立な実装も
 \path{code/verify_klein_bivariate_open.py} に保持している．
@@ -434,55 +481,234 @@ frameの全列同定，分母，偶位置交換，定数評価行列と核は
 非平坦な境界上で同じ多項式代表が正規となることを区別する必要がある．
 \end{remark}
 
-\begin{theorem}[二本の垂直境界上の正認証]
+\begin{theorem}[七本の境界の交点外全域]
 \label{biv-positive-vertical-lines}
-\path{code/data/klein-bivariate-boundary.json} の
-\texttt{positive\_lines} に記した \(\rho=7/5,10/3\) の
-\texttt{excluded\_factors} の積を \(P_\rho(t)\) とする．
-その因子数と次数は次の通りである．
+\label{biv-seven-nodal-lines}
+次の各直線を右欄の変数 \(s\) で表示する．表の多項式 \(\delta_L(s)\)
+が非零である全ての複素数点で，\(A^{\mathrm{bi}}(u,t)\) は
+四次元二項係数型のKoszul・両側AS正則 \(\ZZ\)-代数である．
+両二次正規族は左右正則列をなす．
 \[
-\begin{array}{c|rr|l}
-\rho&\text{因子数}&\deg P_\rho&\text{節点鉛筆の非退化条件}\\ \hline
-7/5&24&30&(3t-5)(3t-4)(25t-14)(10t-7)\ne0\\
-10/3&20&23&(3t-5)(3t-4)(25t-14)(63t-250)\ne0
+\begin{array}{c|c|l}
+L&s&\delta_L(s)\\ \hline
+t=4/3&u&(3s-10)(3s-8)(5s-7)(25s-28)\\
+t=14/25&u&(3s-10)(5s-7)(25s-28)(625s-294)\\
+u=2t&t&s(3s-5)(3s-4)(10s-7)(25s-14)\\
+u=5t/2&t&s(3s-5)(3s-4)(25s-14)(125s-56)\\
+u=21t/25&t&s(3s-5)(3s-4)(25s-14)(63s-250)\\
+u=7/5&t&(3s-5)(3s-4)(10s-7)(25s-14)\\
+u=10/3&t&(3s-5)(3s-4)(25s-14)(63s-250)
 \end{array}
 \]
-\(P_\rho(2)\ne0\) であり，\(P_\rho(t)\ne0\) なら
-\(A^{\mathrm{bi}}(\rho,t)\) は四次元14641型のKoszul・両側AS正則
-\(\ZZ\)-代数である．両正規元は左右正則正規列となり，
-両元の平方は中心正則列となる．
-これらは十分条件であり，除外点の非AS性や各直線の全AS locusは主張しない．
+この除外集合は，他の判別式直線との交点と入力の極だけである．
 \end{theorem}
 
 \begin{proof}
-各直線について，元のテンソルを \(\mathbb Q(t)\) 上で特殊化した後に
-関係frame，二次商，四つの鉛筆を独立に作り直す．
-各鉛筆の六つの小行列式のうちちょうど一つだけが零であり，
-残る五つの因子の積は表の節点非退化条件を与える．
-全四位置・両方向について，四次小行列式の係数階数19，
-三次小行列式の係数階数20と，回収した二次イデアルとの
-結合階数19を認証する．従って全八射影は同型グラフであり，
-定理\ref{nec-koszul-section-algebra}によって二次商の全Koszul性と
-\((1+z)^2/(1-z)^2\) 型Hilbert級数を得る．
+各直線で元のテンソルを先に特殊化し，\(\mathbb Q[s,\delta_L^{-1}]\)
+上の実際の関係frameと全原始列の展開を作り直す．
+必要な階数の下界は，複数の実小行列式 \(m_\nu(s)\) を選び，
+\(\delta_L\) の因子だけを除いた残余多項式のgcdが1となることで認証する．
+この一変数の単位イデアル判定は全ての複素数点を覆う．
+gcdの既約因子が残る場合には，その厳密な剰余体で新しい行列の行・列番号を
+選び，その小行列式を改めて \(\mathbb Q[s]\) 上で計算する．
+剰余体の計算そのものを標数零の階数の代用にはしない．
 
-同じ入力から，\(A\) と一正規商の次数4までの次元，
-正規化恒等式，共通の対合と交換性，二次双対の次数5までの
-146410型と最高次への全20積対合を認証する．
-実際のpivot小行列式，逆行列と商射影の全分母を記録し，
-選ばなかったものを含む全ての関係行と元列の恒等式を検査する．
-\(t=2\) はpivotの選択にだけ使い，AS性を仮定しない．
-記録した因子の積が \(P_\rho\) である．
-この開集合では有限入力が全て特殊化可能なので，
-系\ref{enr-dimension-recognition}と定理\ref{enr-two-normal-criterion}により結論する．
+四つの原関係空間と十六個の三次色ブロックの階数は全域で一定となる．
+関係の移動24式，正規族の不変性8式，正規化32式について，
+全係数が局所化環に属し，拡大行列の一般階数が元の行列の階数に等しいことを
+全座標で検査する．大きい小行列式は多項式恒等式として零なので，
+元の階数の全域での一定性により，各fiberでもこれらの所属が従う．
 
-自立検査は \path{code/verify_klein_bivariate_boundary.py} である．
-compactな因子リストは計算の入力に使わず，元のテンソルから再計算した
-結果との比較にだけ用いる．
+二正規商から四つの鉛筆を回収し，\(\mathbb Q[s]\) 上でその二行格子を飽和する．
+各鉛筆では六つのPl\"ucker小行列式のうちちょうど一つが恒等的に零で，
+残る五つは局所化環の単元となる．
+補題\ref{nec-diagonal-two-conics}より二conic・二節点型である．
+全八射影の四次小行列式の色別階数 \((7,4,4,4)\) と，
+鉛筆の次数4イデアルとの結合階数19を同じ単位イデアル判定で認証する．
+補題\ref{esc-quartic-only-graph}から全八射影はスキーム同型グラフとなり，
+定理\ref{nec-koszul-section-algebra}により商の独立な全Koszul性を得る．
+鉛筆の飽和で割った因子について，原関係を無条件に割ることはせず，
+回収した鉛筆と実際の小行列式の全域での一致を用いている．
+
+最後に，元の四次テンソルの巡回移動・三次縮約・
+色別交わりの階数 \((7,8,8,8)\)・flatteningの階数 \((4,6,4)\) を
+同様に認証する．定理\ref{biv-full-smooth-locus}の双対の議論により，
+各fiberの双対は146410型Frobenius代数である．
+系\ref{enr-automatic-low-injections}を適用して結論する．
+
+自立検査は \path{code/verify_klein_boundary_locus.py}，
+共通の局所化計算は \path{code/klein_boundary_locus.py} にある．
+七直線で616個の階数被覆と1113個の実小行列式を検証する．
+既知AS fiberや次数4までの \(A/B\) の語基底を入力しない．
+\end{proof}
+
+\subsubsection{五つの正の交点と四つの孤立障害}
+
+\begin{proposition}[退化曲線による五交点の正認証]
+\label{biv-positive-intersections}
+次の五点では \(A^{\mathrm{bi}}(u,t)\) は四次元二項係数型の
+両側AS正則代数であり，両二次正規族は左右正則列をなす．
+二正規商をKleinコサイクルで捩った後の位置0の鉛筆を，
+二次式の対角係数の二行として表に記す．
+\[
+\begin{array}{c|c|c}
+(u,t)&\text{曲線型}&\text{位置0の係数行}\\ \hline
+(7/5,4/3)&\text{四直線の環}&(-2,0,9,0),\ (0,-3,0,35)\\
+(10/3,14/25)&\text{四直線の環}&(0,1,2,0),\ (2,0,0,125)\\
+(7/5,14/25)&\text{二重二次曲線}&(0,0,1,0),\ (14,-75,0,875)\\
+(10/3,4/3)&\text{二重二次曲線}&(-4,9,18,0),\ (0,0,0,1)\\
+(0,0)&\text{一点で交わる四直線}&(0,83,116,0),\ (0,15,0,406)
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+各有理点で元のテンソルを特殊化し，関係基底を選び直す．
+全四位置で原関係は6次元，二正規商の関係は8次元となる．
+移動と正規化の恒等式を元の三次語商で直接確認する．
+双対は次数5まで146410型で，全20Frobenius対合が非退化である．
+表の鉛筆は実際の四次小行列式から回収する．他の三位置の鉛筆にも同じ
+曲線型の条件が成立し，その全係数と小行列式は証明書に含まれる．
+
+四直線の環では四つの非零係数列が二つずつ同じ比例類に分かれる．
+二次式の基底変更により，互いに変数を共有しない二つの二変数二次式となり，
+各式を二つの相異なる一次式へ分解すると環状の四直線を得る．
+二重二次曲線では比例類の大きさが3と1であり，
+一式を一座標の平方，もう一式を残る三座標の非退化二次式にできる．
+その被約部分 \(C\simeq\mathbb P^1\) の二乗零イデアルは
+\(\mathcal O_{\mathbb P^3}(-1)|_C\simeq\mathcal O_{\mathbb P^1}(-2)\) である．
+原点では一係数列だけが零で，他の三列が互いに非比例である．
+従って二次式は三変数内で相異なる四方向を定め，それらへの錐が
+一点で交わる四直線となる．
+
+全八射影で，四次小行列式が回収した完全交叉イデアルの次数4部分を張り，
+三次小行列式が三次式の全20次元空間を張ることを確認する．
+従って非被約型と共通頂点を含め，全射影はスキームとして同型グラフである．
+系\ref{dec-finite-graph-recognition}により，商は独立にKoszulで，
+行Hilbert級数は \((1+z)^2/(1-z)^2\) となる．
+系\ref{enr-automatic-low-injections}から結論する．
+再現は \path{code/verify_klein_boundary_points.py} にある．
+\end{proof}
+
+\begin{proposition}[14641型を保つ四つの孤立指数増大点]
+\label{biv-isolated-negative}
+\(\Sigma_{\mathrm{bi}}\) の全四点で二次双対は146410型Frobeniusであり，
+両二次族は所定の共通自己同型で正規化される．
+しかし，各代数には次数4の少なくとも四生成元の自由代数をcornerに持つ商があり，
+指数増大する．
+\end{proposition}
+
+\begin{proof}
+双対・正規化の条件は，各点を特殊化した元の関係から
+\path{code/verify_klein_boundary_points.py} が直接検証する．
+指数増大は次の評価点で認証する．\(M_p(y)\) は原関係の第一引数を
+\(y\) で評価する \(6\times4\) 行列とする．
+\[
+\begin{array}{c|c|c|c}
+(u,t)&p&y&\operatorname{rank}M_p(y)\\ \hline
+(294/625,14/25)&0,2&(1,0,0,\sqrt{2/125})&2\\
+(8/3,4/3)&0,2&(1,0,\sqrt{2/9},0)&2\\
+(7/5,7/10)&1&(1,0,\sqrt{5/21},0)&2\\
+(10/3,250/63)&3&(1,0,0,1/\sqrt2)&2
+\end{array}
+\]
+全点でflatteningの階数は6，偶位置交換恒等式と
+\(R_1=\tau R_0,\ R_3=\tau R_2\) が成立する．
+後半の二点には補題\ref{kro-rank-free-corner}をそのまま適用できる．
+
+前半の二点では同じ \(y\) が位置0と2の両方で階数2を与えることを用いる．
+\(L_1=\ker M_0(y)\)，\(L_3=\ker M_2(y)\) とし，矢空間の商を
+\[
+ V_0\xrightarrow{\,y\,}\mathbb C,\qquad
+ V_1\twoheadrightarrow L_1^\vee,\qquad
+ V_2\xrightarrow{\,y\,}\mathbb C,\qquad
+ V_3\twoheadrightarrow L_3^\vee
+\]
+と選ぶ．\(R_0,R_2\) の像は核の定義から零，
+\(R_1,R_3\) の像も二因子交換から零である．
+従って全二次関係が消え，矢次元 \((1,2,1,2)\) の自由巡回quiver代数が商となる．
+各cornerは四つの四歩閉路を自由生成元とする．
+これで前半の二点についても全次数の指数増大を得る．
+
+\path{code/verify_klein_isolated_obstructions.py} は各数体で実際の階数2の
+小行列式と全関係像を検査する．偶位置の評価だけに
+補題\ref{kro-rank-free-corner}を直接適用しているのではなく，
+上の同時評価による別の商構成を用いている．
+\end{proof}
+
+\begin{proof}[定理\ref{biv-complete-as-locus}の証明]
+\(\Delta_{\mathrm{bi}}\ne0\) は定理\ref{biv-full-smooth-locus}で認証済みである．
+その補集合のうち，入力の極を除く八直線を考える．
+\(u=28/25\) の全域は定理\ref{biv-negative-line}により指数増大する．
+残る七直線の交点外全域は定理\ref{biv-seven-nodal-lines}でAS認証される．
+九本の直線の全対の交点を列挙し，入力の極と負の直線上の点を除くと，
+命題\ref{biv-positive-intersections}の五点と
+\(\Sigma_{\mathrm{bi}}\) の四点だけが残る．
+前者はAS，後者は命題\ref{biv-isolated-negative}により指数増大する．
+これで入力全域を覆い，AS性と増大の主張を得る．
+
+\(\Phi=0\) の二直線と \(\Psi=0\) の二直線を交差させると，
+四つの組は相異なる四点 \(\Sigma_{\mathrm{bi}}\) を一つずつ与える．
+各点でそれぞれ一つの一次因子だけが消え，その二直線は横断する．
+従って \((\Phi,\Psi)\) は被約な四点のイデアルである．
+これから式\eqref{biv-two-principal-charts}が従う．
+全層の認証と交点列挙を元の入力から再生成する入口は
+\path{code/verify_klein_bivariate_classification.py} である．
+\end{proof}
+
+\begin{corollary}[余次元二の障害と二つの基本開集合]
+\label{biv-nonprincipal-open}
+Frobenius候補空間 \(\Omega=D(H)\) 上で，AS locus \(\mathcal U\) は開集合であるが，
+一つの正則函数の非消滅集合ではない．二つの基本開集合
+\(D(H\Phi),D(H\Psi)\) はこれを覆う．
+\end{corollary}
+
+\begin{proof}
+\(\Omega\) は滑らかな既約アファイン曲面であり，
+\(\Omega\setminus\mathcal U=\Sigma_{\mathrm{bi}}\) は非空な余次元二の有限集合である．
+もし \(\mathcal U=D_\Omega(f)\) なら，非零非単元 \(f\) の零集合が
+余次元二だけからなることになる．これは主イデアル定理に反する．
+二開集合による表示は前定理による．
+\end{proof}
+
+\begin{corollary}[二変数族の最適な一様内部次数cutoff]
+\label{biv-optimal-cutoff}
+入力域 \(T\) のうち，二次双対が146410型Frobenius代数となるlocusは
+\(\Omega=D(H)\) に等しい．この候補上で，右Koszul複体の内部次数7以下での
+完全性はAS正則性と同値であり，一様上限7は最小である．
+\(\Sigma_{\mathrm{bi}}\) の各点で内部次数6以下のKoszul複体は完全で，
+次数7では第二ホモロジーだけが非零となる．
+四始点の次元は，式\eqref{biv-isolated-set}の前半二点で
+\((8,18,8,18)\)，後半二点で \((18,8,18,8)\) である．
+\end{corollary}
+
+\begin{proof}
+\(\Omega\) の正のfiberは前定理により所定型のKoszul・AS正則であり，
+四つの負のfiberも命題\ref{biv-isolated-negative}の有限双対条件を満たす．
+一方，負の直線 \(u=28/25\) では原関係の全域frameがあり，
+一般点で \(\dim A_3=22\) である．
+三次関係の表示行列の階数は特殊化で増えないため，全点で
+\(\dim A_3\ge22\) となる．二次関係の次元は常に6なので，
+\(\dim E_3=\dim A_3-16\ge6\) であり，14641型から外れる．
+従ってFrobenius候補locusはちょうど \(\Omega\) である．
+
+四つの孤立点で，元の語商を次数7まで，双対を次数5まで構成し，
+双対の乗法から右Koszul微分を作る．内部次数ごとの全微分について
+二乗零と階数を \(\mathbb Q\) 上で確認すると，次数6以下の全ホモロジーは零である．
+次数7では主張した第二ホモロジーだけを得る．
+同じ計算で \(A_0,\ldots,A_6\) の行次元は
+\((1,4,10,20,35,56,84)\)，\(A_7\) の四行次元は前半二点で
+\((128,138,128,138)\)，後半二点でその偶奇を交換したものとなる．
+再現は \path{code/verify_klein_isolated_obstructions.py} にある．
+全ての他の候補fiberは全次数でKoszulなので，7で判定でき，
+四つの負のfiberが6まで通過することから最小性が従う．
+ここで直接計算したものは右 \(A\)-Koszul複体であり，
+双対のbar複体や両側の複体を独立に計算したという主張ではない．
 \end{proof}
 
 \begin{proposition}[任意の係数環への基底変更]
 \label{biv-relative-projectivity}
-\(R=\mathbb Q[u,t,\Delta_{\mathrm{bi}}^{-1}]\) と置く．
+\(g=H\Phi\) または \(H\Psi\) とし，\(R=\mathbb Q[u,t,g^{-1}]\) と置く．
 相対二次代数とその正規商を \(A_R,B_R,C_R\)，
 相対二次双対を \(E_R\) と書く．
 各始点・各内部次数の成分は有限生成射影 \(R\)-加群であり，
@@ -518,7 +744,14 @@ Jacobson性と被約性により \(R\) 上で恒等的に零である．
 同じ小行列式の議論から \(E_R\) の各成分も有限生成射影である．
 最高次成分は階数一の射影加群であり，大域的に基底を選ぶ必要はない．
 
-\(\mathbb Q(u,t)\) を \(\mathbb C\) に埋め込んで定理\ref{biv-explicit-open}を
+分数体上では，\(\sigma\) による関係の保存，\(\sigma(q_r)=q_r\)，
+および各 \(q_r\) の正規化恒等式が成立する．
+\((A_R)_2,(A_R)_3\) は既に射影，従ってtorsion-freeなので，
+これらの恒等式は \(R\) 上でも成立する．
+従って各正規元の生成する両側イデアルは対応する片側乗法の像に等しく，
+その余核は順に \(B_R,C_R\) の成分と一致する．
+
+\(\mathbb Q(u,t)\) を \(\mathbb C\) に埋め込んで定理\ref{biv-complete-as-locus}を
 適用し，忠実平坦性で戻すと，正規元による乗法は分数体上で単射である．
 \(R\) は整域で，源は射影，従ってtorsion-freeであるから，
 \(R\) 上でも単射である．余核は既に射影と分かった対応する商の成分なので，

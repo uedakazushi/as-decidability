@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.22}
+\date{2026年12月11日\quad v0.23}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -169,11 +169,15 @@ Kleinコサイクルで捩った正規商全体をこの切断代数へ同定す
 また四次小行列式の空間と非特異な鉛筆成分だけで，同型グラフを認識できる．
 二方向は全基底変換の軌道を除いても一次独立であり，
 曲線束の九直線判別式と交比は三次式の恒等式で表される．
-境界の一本では全入力域で自由cornerにより指数増大し，
-別の二本では二成分節点商により非空開集合をAS認証する．
-この正負の区別は，良い商だけでは正規性を持ち上げられないことも示す．
-九直線の外の全次数成分は有限射影であり，任意の係数環への基底変更後も
-相対Koszul分解は完全である．二変数族の全AS locusの決定は残る．
+七本の境界の交点外全域を二成分節点商で認証し，残る九交点を直接判定する．
+四直線の環，一頂点に集まる四直線，二重二次曲線について，
+任意の所定次数の束列の二次性とKoszul性を独立に証明する．
+これにより，二変数族の非AS locusは一本の直線と四つの孤立点に限られ，
+全ての負のfiberは自由cornerを持つ商により指数増大することを示す．
+Frobenius候補上では四孤立点が次数6までKoszul検査を通過して7で失敗するため，
+最小の一様内部次数cutoffは7である．AS locusは基本開集合ではないが，
+二つの明示的な基本開集合で覆える．その各chartでは全次数成分が有限射影で，
+任意の係数環への基底変更後も正規列と相対Koszul分解が保たれる．
 さらに，この交換子行列のSmith形から，任意の基底変換
 \(h\mapsto f\in R\) 後の四次中心を
 \(R^3\oplus\operatorname{Ann}_R(f)^2\) と明示する．
@@ -630,15 +634,21 @@ AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
 低次数単射性は自動となり，有限認識の入力も削減できる．
 \(u=28/25\) の全入力域では，階数2の定数評価点から自由cornerを構成し，
 指数増大を示す（定理\ref{biv-negative-line}）．
-\(u=7/5,10/3\) には節点商による正認証開域がある
-（定理\ref{biv-positive-vertical-lines}）．
-相対分解は \(D(\Delta_{\mathrm{bi}})\) 上で任意の基底変更後に完全であるが，
+他の七本の境界の交点外全域も認証できる
+（定理\ref{biv-seven-nodal-lines}）．四直線の環，一頂点型，二重二次曲線の
+独立な切断代数定理により五交点がASとなり，別の四交点は
+14641型Frobenius双対を保ったまま指数増大する．
+これにより全AS locusを一本の直線と四孤立点の補集合として決定した
+（定理\ref{biv-complete-as-locus}）．最小の一様内部次数cutoffは7であり，
+認証域は基本開集合ではないが二つの明示基本開集合で覆える
+（系\ref{biv-optimal-cutoff}，系\ref{biv-nonprincipal-open}）．
+相対分解はこの二chart上で任意の基底変更後に完全であるが，
 一変数PIDの場合と異なり，次数成分の結論は有限射影性とする
 （命題\ref{biv-relative-projectivity}）．
 四次元Sklyanin代数のKleinコサイクル捩りとその楕円商は
 Davies\cite{Davies16}が扱っているが，本二変数indexed族との同定は未実施である．
 本節では新しい同型類の族であることを主張せず，独立な二係数上で
-有限認識の十分条件を実際に出力したことを成果とする．
+全AS locusと最適な有限認識幅を実際に出力したことを成果とする．
 
 二曲線を節点 \(R=\mathbb Q[s,t]_{(s,t)}/(st)\) 上で貼ると，
 相対四次中心加群は \(R^3\oplus(s)^2\) となる．
@@ -822,6 +832,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/klein-normal-pencil}
 \input{sections/elliptic-section-certificates}
 \input{sections/nodal-elliptic-certificates}
+\input{sections/degenerate-elliptic-certificates}
 \input{sections/elliptic-normal-recognition}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
@@ -1065,11 +1076,13 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 有限chartの被覆と五つの境界認証により，全入力域がAS locusと分かった．
 命題\ref{enr-geometric-certificate-locus}の原理は，独立な二係数の候補chartで
 定理\ref{biv-full-smooth-locus}として実行し，九直線の補集合全体を覆った．
-一本の境界直線は全域で指数増大し，二本の垂直境界には正認証開域がある．
-次の優先課題は，入力極と負の直線を除く七本の境界とその交点を層化し，
-二変数族の全AS locusを決めることである．
-曲線束の基底を飽和して二成分節点型と追加の退化型を分け，
-良い商に加えて実際の正規性と双対も検査する．
+七本の境界と九交点の層化も完了し，定理\ref{biv-complete-as-locus}で
+全AS locusを，系\ref{biv-optimal-cutoff}で最小認識幅7を決定した．
+次は，二正規族を持つ四次元候補の一般的な有限incidenceに対し，
+今回の五つの曲線型の認証域が覆う範囲を明確にする．
+残る二次完全交叉の退化型，特に既約節点・尖点型と二conicの接触型について，
+実際の束列の多重次数と切断代数のKoszul性を独立に検証する必要がある．
+二次族が覆えない最小周期4の対象には，高次正規切断の証明書を併用する．
 多変数の被覆は除外積のgcdではなく，局所化イデアルで認証する．
 指定証明書の開性と，全候補空間上の無条件のAS開性は区別する．
 滑らかな多変数の独立な係数chartでの相対中心算法は並行課題とする．

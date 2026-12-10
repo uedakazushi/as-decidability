@@ -1,0 +1,584 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.23
+\subsection{四直線型と二重二次曲線の切断証明書}
+\label{flc-section}
+
+楕円四次曲線の退化として，四直線が輪を作る場合，
+四直線が一つの頂点に集まる場合，および二重二次曲線を扱う．
+いずれも，指定した多重次数を持つ任意の直線束列について，
+切断 \(\ZZ\)-代数の二次性と左右Koszul性を独立に証明する．
+四直線の二つの配置では正規化から有限な二次表示を作り，
+二重二次曲線では評価核の再帰を用いる．
+未知のambient代数のAS性を入力とせず，
+特異曲線への安定性定理の拡張も仮定しない．
+
+\begin{lemma}[有限filtrationによるKoszul性の持上げ]
+\label{flc-filtered-bar}
+\(A\) を局所有限な正の \(\ZZ\)-代数，\(A_{ii}=\kk\) とする．
+各成分 \(A_{ij}\) に有限な増大filtrationを与え，
+単位の重みを零，積をfiltrationと両立するものとする．
+随伴次数代数 \(\operatorname{gr}A\) がKoszulなら，\(A\) もKoszulである．
+\end{lemma}
+
+\begin{proof}
+始点と終点 \(i<j\) を固定する．
+正規化bar複体のこの成分の項は，
+\(i=i_0<i_1<\cdots<i_r=j\) にわたる
+\[
+ A_{i_0i_1}\otimes\cdots\otimes A_{i_{r-1}i_r}
+\]
+の直和である．全ての因子は有限次元で，直和の項数も有限である．
+テンソル積に全重みのfiltrationを入れると，
+随伴次数複体は \(\operatorname{gr}A\) の同じbar成分となる．
+この内部次数ではfiltrationが有限なので，そのスペクトル系列は収束する．
+第一頁のホモロジーはホモロジー次数 \(j-i\) にしか存在しないため，
+元の複体のホモロジーも同じ対角上にしか存在しない．
+全始点についてこれを適用すれば右Koszul性を得る．
+反対代数にも同じ議論が適用でき，左側についても同様である．
+\end{proof}
+
+\begin{lemma}[二次単項式関係のbar複体]
+\label{flc-monomial-bar}
+禁止された隣接二文字を零とする関係だけを持つ
+局所有限な次数一生成の \(\ZZ\)-代数は，左右Koszulである．
+\end{lemma}
+
+\begin{proof}
+正規化bar複体を，各因子の語を連結して得る語ごとに分解する．
+長さ \(n\) の語を固定すると，禁止された隣接対の位置には必ず切れ目が入り，
+許された隣接対の位置には切れ目を入れても入れなくてもよい．
+微分は任意の切れ目を符号付きで一つ除く操作であり，
+禁止対の位置の切れ目を除く項は零となる．
+任意の切れ目を許す位置が一つでもあれば，そのうち一つを固定し，
+そこに切れ目を挿入する通常の符号付き写像で複体を縮約できる．
+全位置が禁止対なら，残るbar元は \(n\) 個の一文字因子からなる一つだけで，
+ホモロジー次数は \(n\) である．従ってホモロジーは対角上に限られる．
+語を逆向きに読んでも同じ議論が成り立つ．
+\end{proof}
+
+\paragraph{四直線の輪．}
+\(E\) を四成分 \(C_a\simeq\mathbb P^1\)，\(a\in\ZZ/4\) からなる被約曲線とする．
+相異なる四つの通常二重点 \(v_a\) があり，
+\(C_a\) は \(v_a,v_{a+1}\) を結び，それ以外に交点や特異点はないものとする．
+直線束列 \(\underline L=(L_i)_{i\in\ZZ}\) は
+\[
+ \deg(L_i|_{C_a})=1\qquad(i\in\ZZ,\ a\in\ZZ/4)
+\]
+を満たすとする．束列と節点での貼合せは任意でよい．
+
+\begin{theorem}[四直線の輪の有限二次表示]
+\label{flc-cycle-section-algebra}
+上の曲線と任意の束列について，
+\(\mathcal S(E,\underline L)\) は次数一生成の二次 \(\ZZ\)-代数であり，
+左右Koszulである．各始点の行Hilbert級数は
+\((1+z)^2/(1-z)^2\) である．
+\end{theorem}
+
+\begin{proof}
+各節点の \(L_i\) のfiberに基底を選ぶ．
+\(\mathbb P^1\) 上の次数一の切断は相異なる二点での値から一意に決まるので，
+四節点での評価は
+\[
+ H^0(E,L_i)\xrightarrow{\sim}\bigoplus_{a=0}^3(L_i)_{v_a}
+\]
+となる．対応する基底を \(x_{i,a}\) と書く．
+その切断は \(v_a\) に接する二つの成分にのみ支持を持つ．
+
+頂点 \(a,b\) が対角なら \(x_{i,a}x_{i+1,b}=0\) である．
+隣接する頂点なら，
+\(x_{i,a}x_{i+1,b}\) と \(x_{i,b}x_{i+1,a}\) はともに非零で，
+共通する一成分だけに支持を持ち，その両端点で消える．
+次数二で両端点に消える切断空間は一次元なので，
+この二つの積は非零定数倍で一致する．
+対角頂点の二組について両順序を零とする四関係と，
+四辺についての四つの二項関係，合わせて八関係を得る．
+
+頂点を \(A=\{0,2\}\)，\(B=\{1,3\}\) に分ける．
+各 \(b\in B,a\in A\) について二項関係を
+\[
+ x_{i,b}x_{i+1,a}\ \longmapsto\
+ c_{i,ba}x_{i,a}x_{i+1,b},\qquad c_{i,ba}\in\kk^*
+\]
+と向き付け，同じ組の相異なる隣接二文字を零に還元する．
+非零の還元では，\(B\) の文字が \(A\) の文字より前にある対の数が減るので停止する．
+長さ三の語で二つの交換規則が重なることはない．
+その場合は中央の文字が \(A\) と \(B\) の双方に属さなければならないからである．
+二つの零規則は同じ零へ還元する．
+零規則と交換規則が重なる可能性は，
+相異なる \(A\) の文字を含む \(BAA\)，または相異なる \(B\) の文字を含む \(BBA\)
+に限られる．先に交換を行っても，同じ組の相異なる二文字を隣接させると零になる．
+離れた位置の還元は，係数を含めて可換である．
+従って全ての曖昧さが解消される．この議論は \(c_{i,ba}\) の添字依存を制限しない．
+
+長さ \(n\geq1\) の非零な標準語は，
+一つの \(A\) の文字の反復に，一つの \(B\) の文字の反復が続く形である．
+どちらかのブロックが空でもよく，その個数は
+\[
+ 2+2+4(n-1)=4n
+\]
+となる．実際の切断に写すと，四つの純粋な反復語が四節点の値を与える．
+両ブロックが非空の語は一つの辺だけに支持を持ち，
+各辺についての \(n-1\) 個の語が，両端点で消える次数 \(n\) の切断の基底となる．
+正規化の完全列から
+\(h^0(E,L_{i,i+n})=4n\)，\(H^1(E,L_{i,i+n})=0\)
+でもあるので，これらは全切断の基底である．
+従って八関係による二次代数は切断代数そのものとなる．
+
+最後に，全ての \(B\) の文字を \(A\) の文字より大きくして語順を選ぶ．
+固定した内部次数のbar複体を，各bar因子の標準語を連結した語の順序で濾過する．
+積の還元はこの順序を下げるので，随伴次数複体は，
+上の八規則の先頭二文字を禁止する単項式代数のbar複体となる．
+内部次数ごとの語集合は有限である．
+補題\ref{flc-monomial-bar}と補題\ref{flc-filtered-bar}と同じ
+有限な複体のスペクトル系列の議論により，Koszul性を得る．
+反転した束列も同じ多重次数を持つので，左側も同様である．
+\end{proof}
+
+\paragraph{一つの頂点に集まる四直線．}
+次に，\(\mathbb P^3\) 内の二つの二次式が一つの座標を含まず，
+その共通零点が相異なる四直線の和になる場合を扱う．
+四つの方向は \(\mathbb P^2\) 内の被約な二次完全交叉である．
+三方向が共線なら，両二次式がその直線を因子に持ってしまうので，それは起こらない．
+従って四方向は射影frameをなし，座標変換により曲線を
+\begin{equation}
+\label{flc-concurrent-curve}
+ E=\operatorname{Proj}
+ \kk[z,x,y,w]/(xy-xw,\,xy-yw)
+\end{equation}
+と書ける．頂点は \(v=[1:0:0:0]\) である．
+
+\begin{lemma}[頂点の環とconductor]
+\label{flc-concurrent-conductor}
+正規化 \(\nu:\coprod_{a=1}^4C_a\to E\) の各 \(C_a\simeq\mathbb P^1\) で，
+頂点の逆像を \(p_a\)，その局所座標を \(t_a\) と選び，
+\(z\ne0\) 上で座標函数の制限を
+\[
+ \begin{aligned}
+ z&=(1,1,1,1),&
+ x&=(t_1,0,0,-t_4),\\
+ y&=(0,t_2,0,-t_4),&
+ w&=(0,0,t_3,-t_4)
+ \end{aligned}
+\]
+とできる．このアフィン開集合の座標環の正規化への像は
+\begin{equation}
+\label{flc-concurrent-local-ring}
+ \left\{(f_a)\in\bigoplus_{a=1}^4\kk[t_a]\ \middle|\
+ f_1(0)=\cdots=f_4(0),\
+ \sum_{a=1}^4 f'_a(0)=0\right\}
+\end{equation}
+である．正規化でのconductorは
+\(\bigoplus_a(t_a^2)\) となる．
+\end{lemma}
+
+\begin{proof}
+表示された四直線への制限から，定数項は共通であり，
+一次係数は和が零の三次元空間をなす．
+逆に，次数二の四つの切断
+\[
+ \begin{aligned}
+ x^2-xy&=(t_1^2,0,0,0),&
+ y^2-xy&=(0,t_2^2,0,0),\\
+ w^2-xy&=(0,0,t_3^2,0),&
+ xy&=(0,0,0,t_4^2)
+ \end{aligned}
+\]
+と，それらに \(x,y,w\) を掛けたものから，
+各成分で次数二以上の任意の単項式を得る．
+従って式\eqref{flc-concurrent-local-ring}の右辺全体が像となる．
+二次以上で消えるtupleは，正規化の任意の元を掛けても同じ条件を満たす．
+一方，共通定数が非零なら各成分で独立な定数を掛けることで共通定数条件が破れ，
+一次係数のいずれかが非零なら同じ操作で一次係数の和の条件が破れる．
+よってconductorはちょうど二次以上のtupleである．
+\end{proof}
+
+\begin{lemma}[任意の直線束の切断の記述]
+\label{flc-concurrent-line-bundles}
+\(L\) を式\eqref{flc-concurrent-curve}の曲線上の直線束とし，
+全ての \(C_a\) 上で次数 \(m\geq1\) を持つとする．
+正規化上の \(L\) を各 \(\mathcal O_{\mathbb P^1}(m)\) と同定した後，
+ある \(\lambda\in\kk\) を用いてその切断空間を
+\begin{equation}
+\label{flc-concurrent-sections}
+ \left\{(f_a)\ \middle|\
+ \deg f_a\leq m,\
+ f_1(0)=\cdots=f_4(0)=c,\
+ \sum_a f'_a(0)=\lambda c\right\}
+\end{equation}
+と書ける．特に \(h^0(E,L)=4m\)，\(H^1(E,L)=0\) である．
+
+各 \(L_i\) の多重次数が \((1,1,1,1)\) である束列に対して，
+同定を各 \(L_i\) で選び，積の束ではそのテンソル積を用いれば，
+\(L_{i,j}\) のパラメータは
+\(\lambda_{i,j}=\sum_{r=i}^{j-1}\lambda_r\) となる．
+\end{lemma}
+
+\begin{proof}
+頂点の近傍で \(L\) の局所生成元 \(e\) を取る．
+各正規化成分での \(\mathcal O(m)\) の同定を定数倍して，
+その局所frame \(e_a\) を \(e_a=g_a(t_a)\nu^*e\) と書くときの
+単元 \(g_a(t_a)\) の定数項を全て1にできる．
+切断tupleの降下条件は，\(g_af_a\) が
+式\eqref{flc-concurrent-local-ring}の条件を満たすことである．
+従って定数項は共通であり，
+\[
+ \sum_a f'_a(0)
+    =-\left(\sum_a g'_a(0)\right)c
+\]
+となる．conductorが二次から始まるため，単元の高次係数は条件に関与しない．
+頂点以外では正規化は同型なので，これで切断の降下条件を尽くす．
+\(\lambda=-\sum_a g'_a(0)\) と置けば所要の表示を得る．
+これは代数的なconductor商での条件であり，形式的な貼合せの存在を仮定していない．
+
+\(m\geq1\) では四つの線型条件が独立なので，切断次元は
+\(4(m+1)-4=4m\) である．
+正規化上の \(H^1\) は零であり，長さ4の余核
+\(\nu_*\nu^*L/L\) への切断写像は
+定数項と一次係数を独立に選ぶことで全射となる．
+正規化の完全列から \(H^1(E,L)=0\) も従う．
+積の束の比較単元は \(g_a\widetilde g_a\) となり，
+定数項が1の単元の積の一次係数は加法的である．
+従ってパラメータも加法的となる．
+\end{proof}
+
+\begin{lemma}[随伴次数として用いる可換環]
+\label{flc-concurrent-commutative}
+\[
+ R=\kk[z,x,y,w]/(xy-xw,\,xy-yw)
+\]
+はKoszulであり，\(H_R(z)=(1+z)^2/(1-z)^2\) である．
+\end{lemma}
+
+\begin{proof}
+\(a=x-y+w\)，\(b=-x+y+w\)，\(c=x+y-w\) と置く．
+これは
+\[
+ x=(a+c)/2,\qquad y=(b+c)/2,\qquad w=(a+b)/2
+\]
+を逆変換とする線型変換であり，
+\[
+ a^2-c^2=-4(xy-xw),\qquad b^2-c^2=-4(xy-yw)
+\]
+となる．従って
+\[
+ R\simeq\kk[z,a,b,c]/(a^2-c^2,\,b^2-c^2).
+\]
+二つのmonicな二次式による除法から，この環は
+\(\kk[z,c]\) 上で基底 \(1,a,b,ab\) を持つ自由加群である．
+基底の次数は \(0,1,1,2\) なので，表示したHilbert級数を得る．
+
+\(a,b\) のfiltration重みを1，\(c,z\) の重みを零とする．
+上の自由基底から，随伴次数環は正確に
+\[
+ \kk[z,c,a,b]/(a^2,b^2)
+ \simeq
+ \kk[z,c]\otimes_\kk\kk[a]/(a^2)\otimes_\kk\kk[b]/(b^2)
+\]
+となる．二変数多項式環には通常のKoszul分解があり，
+\(\kk[a]/(a^2)\) には全ての微分が \(a\) による乗法である最小線型分解がある．
+\(\kk[b]/(b^2)\) も同様である．
+これらを体上でテンソルした複体は完全な線型分解なので，
+随伴次数環はKoszulである．
+補題\ref{flc-filtered-bar}を適用して \(R\) のKoszul性を得る．
+\end{proof}
+
+\begin{theorem}[頂点を共有する四直線上の任意の束列]
+\label{flc-concurrent-section-algebra}
+式\eqref{flc-concurrent-curve}の \(E\) 上で，
+各 \(L_i\) の多重次数を \((1,1,1,1)\) とする．
+任意のこのような束列について，
+\(\mathcal S(E,\underline L)\) は次数一生成の二次 \(\ZZ\)-代数であり，
+左右Koszulで，行Hilbert級数は \((1+z)^2/(1-z)^2\) である．
+\end{theorem}
+
+\begin{proof}
+補題\ref{flc-concurrent-line-bundles}の同定を選ぶ．
+各隣接切断空間の基底として
+\[
+ \begin{aligned}
+ x_i&=(t_1,0,0,-t_4),&
+ y_i&=(0,t_2,0,-t_4),\\
+ w_i&=(0,0,t_3,-t_4),&
+ z_i&=(1,1,1,1+\lambda_i t_4)
+ \end{aligned}
+\]
+を取れる．いずれも式\eqref{flc-concurrent-sections}を満たす実際の切断である．
+\(\delta_i=\lambda_{i+1}-\lambda_i\) と置くと，点ごとの乗法から
+次の八つの二次関係を得る．
+\begin{equation}
+\label{flc-concurrent-relations}
+ \begin{gathered}
+ x_iy_{i+1}=y_ix_{i+1},\quad
+ x_iw_{i+1}=w_ix_{i+1},\quad
+ y_iw_{i+1}=w_iy_{i+1},\\
+ x_iy_{i+1}=x_iw_{i+1}=y_iw_{i+1},\\
+ z_iv_{i+1}-v_iz_{i+1}
+       =\delta_i x_iy_{i+1}\qquad(v=x,y,w).
+ \end{gathered}
+\end{equation}
+例えば \(\eta=(0,0,0,t_4)\) と書けば
+\(\eta x=\eta y=\eta w=-xy\) なので，最後の三式の符号も直接確認できる．
+これらの関係で定まる二次代数を \(Q\) とする．
+
+まず切断代数が隣接切断から生成されることを示す．
+長さ \(n\geq1\) の切断空間を，四成分での頂点における同時消滅次数で濾過する．
+対応する次数別の次元は，順に
+\[
+ 1,\quad 3,\quad
+ \underbrace{4,\ldots,4}_{\text{消滅次数 }2,\ldots,n}
+\]
+である．\(z_i\cdots z_{i+n-1}\) は共通定数項1を持つ．
+この積の一因子を \(x,y,w\) のいずれかに替えると，
+消滅次数一の三つの独立な係数を得る．
+消滅次数 \(m\geq2\) では，
+補題\ref{flc-concurrent-conductor}の四つの二次切断と
+その \(x,y,w\) による積から，四成分に独立な次数 \(m\) の係数を得る．
+隣接する \(m\) 個の位置でその積を取り，残る位置では \(z\) を掛ければ，
+全ての \(z\) の定数項が1なので，消滅次数 \(m\) の係数はそのまま保たれる．
+従ってこの消滅次数に関する三角的な生成により，全切断が隣接切断の積で張られる．
+よって \(Q\to\mathcal S\) は全射である．
+
+次に別のfiltrationを用いる．生成元の内部次数は全て1のままとし，
+\(x,y,w\) のfiltration重みを零，\(z\) の重みを1とする．
+式\eqref{flc-concurrent-relations}の最後の三式の随伴次数は通常の交換関係であり，
+残りの五式は重み零である．従って
+\[
+ \check R\twoheadrightarrow\operatorname{gr}Q,\qquad
+ (\check R)_{ij}=R_{j-i}
+\]
+という全射を得る．補題\ref{flc-concurrent-commutative}と
+実際の切断次元から，各始点と \(n\geq1\) について
+\[
+ 4n=\dim\mathcal S_{i,i+n}
+ \leq\dim Q_{i,i+n}
+ =\dim(\operatorname{gr}Q)_{i,i+n}
+ \leq\dim R_n=4n
+\]
+となる．全てが等しいので，
+\(Q\simeq\mathcal S\)，\(\operatorname{gr}\mathcal S\simeq\check R\) を得る．
+これにより，添字ごとに異なる \(\delta_i\) に対しても，
+八関係が全関係を生成することと随伴次数の同定が証明された．
+
+\(\check R\) は前補題によりKoszulなので，
+補題\ref{flc-filtered-bar}から \(\mathcal S\) もKoszulである．
+反転した束列にも同じ構成を適用でき，左右双方の主張を得る．
+行Hilbert級数は補題\ref{flc-concurrent-line-bundles}による．
+\end{proof}
+
+\paragraph{二重二次曲線．}
+\(E\) を射影曲線とし，被約化 \(C=E_{\mathrm{red}}\simeq\mathbb P^1\) と
+冪零イデアル \(J\) が
+\[
+ J^2=0,\qquad
+ J\simeq\mathcal O_C(-2),\qquad
+ 0\longrightarrow J\longrightarrow\mathcal O_E
+ \longrightarrow\mathcal O_C\longrightarrow0
+\]
+を満たすとする．この列が環として分裂するとは仮定しない．
+直線束列は \(L_i|_C\simeq\mathcal O_C(2)\) を満たすものとする．
+特に \(E=V(\ell^2,q)\subset\mathbb P^3\) で，
+\(q|_{\ell=0}\) が滑らかな平面二次曲線を定める場合はこの型に含まれる．
+実際，冪零イデアルは \(\ell\) の像が生成し，
+\((\ell^2,q):\ell=(\ell,q)\) なので，
+\(J\simeq\mathcal O_{\mathbb P^3}(-1)|_C
+\simeq\mathcal O_{\mathbb P^1}(-2)\) となる．
+
+\begin{theorem}[二重二次曲線の全線型分解]
+\label{dec-ribbon-section-algebra}
+上の \(E,\underline L\) に対して，
+\(\mathcal S(E,\underline L)\) は次数一生成の二次 \(\ZZ\)-代数であり，
+左右Koszulである．行Hilbert級数は \((1+z)^2/(1-z)^2\)，
+単純加群の最小線型分解のBetti数は
+\(\beta_0=1\)，\(\beta_n=4n\)（\(n\geq1\)）となる．
+\end{theorem}
+
+\begin{proof}
+任意のベクトル束 \(G\) について，
+構造層の列をテンソルすると
+\begin{equation}
+\label{flc-ribbon-restriction}
+ 0\longrightarrow G|_C\otimes J
+ \longrightarrow G\longrightarrow G|_C\longrightarrow0
+\end{equation}
+を得る．始点 \(i\) を固定し，
+\[
+ M_0=\mathcal O_E,\qquad F_n=M_n\otimes L_{i+n},\qquad
+ M_{n+1}=\ker\bigl(H^0(E,F_n)\otimes\mathcal O_E\to F_n\bigr)
+\]
+と帰納的に定める．以下の分裂型を全 \(n\geq0\) で示す．
+\begin{equation}
+\label{flc-ribbon-splitting}
+ M_n|_C\simeq\mathcal O_C\oplus\mathcal O_C(-1)^{2n},
+ \qquad
+ F_n|_C\simeq\mathcal O_C(2)\oplus\mathcal O_C(1)^{2n}.
+\end{equation}
+最初は明らかである．\(n\) で最初の分裂を仮定すると，
+二番目の分裂を得て，
+\[
+ F_n|_C\otimes J\simeq\mathcal O_C\oplus\mathcal O_C(-1)^{2n}
+\]
+となる．この束と \(F_n|_C\) の \(H^1\) はともに零である．
+式\eqref{flc-ribbon-restriction}から，
+\(H^0(E,F_n)\to H^0(C,F_n|_C)\) は核が一次元の全射で，
+\[
+ H^1(E,F_n)=0,\qquad h^0(E,F_n)=1+(3+4n)=4n+4
+\]
+となる．
+
+\(F_n|_C\) は大域生成され，閉点でのfiberは \(F_n\) と同じなので，
+\(F_n\) も大域生成される．その評価核は局所自由である．
+評価列を \(C\) へ制限しても，\(F_n\) の局所自由性により左端を含む完全性を保つ．
+切断制限の一次元核をベクトル空間として分裂すると，
+制限した評価写像は，完全な評価写像と一つの零写像の直和となる．
+補題\ref{nec-restriction-sequence}の \(\mathbb P^1\) 上の計算から
+\[
+ M_{n+1}|_C\simeq
+ \mathcal O_C\oplus\mathcal O_C(-1)^{2n+2}
+\]
+を得る．従って式\eqref{flc-ribbon-splitting}と
+\(\operatorname{rank}M_n=2n+1\) が全段で成立する．
+
+長さ \(m=b-a\geq1\) の任意のtailに対して，
+\(G=M_n\otimes L_{a,b}\) の \(C\) への制限とその \(J\)-倍は
+\[
+ \begin{aligned}
+ G|_C&\simeq
+ \mathcal O_C(2m)\oplus\mathcal O_C(2m-1)^{2n},\\
+ G|_C\otimes J&\simeq
+ \mathcal O_C(2m-2)\oplus\mathcal O_C(2m-3)^{2n}.
+ \end{aligned}
+\]
+最小の次数は \(-1\) なので双方の \(H^1\) が零となり，
+式\eqref{flc-ribbon-restriction}から \(H^1(E,G)=0\) を得る．
+また直線束に同じ列を用いれば
+\(h^0(E,L_{a,a+m})=(2m-1)+(2m+1)=4m\) である．
+
+ここから実際のsyzygyを構成する．\(n\geq1\) に対して
+\[
+ K^n_j=
+ \begin{cases}
+ H^0(E,M_{n-1}\otimes L_{i+n-1,j})&j\geq i+n,\\
+ 0&j<i+n
+ \end{cases}
+ \qquad
+ V_n=K^n_{i+n}=H^0(E,F_{n-1})
+\]
+と置く．最低成分の乗法写像
+\(V_n\otimes P_{i+n}\to K^n\) は恒等写像である．
+それより大きい成分では，評価列に正の長さのtailを掛けた後，
+上で証明した \(H^1\) 消滅を用いて切断を取ることにより
+\[
+ 0\longrightarrow K^{n+1}\longrightarrow
+ V_n\otimes P_{i+n}\longrightarrow K^n\longrightarrow0
+\]
+を得る．全ての写像は切断の乗法と可換である．
+これらを接続すると単純加群の全成分で完全な最小線型分解となり，
+\(\dim V_n=4n\) である．
+次数一生成と二次性は，
+定理\ref{nec-koszul-section-algebra}の最後の関係生成の帰納法を，
+この完全列の \(n=1,2\) に適用して得る．
+反転した束列についても同じ議論が成立し，左Koszul性も従う．
+\end{proof}
+
+\begin{corollary}[四直線型の実際の最小分解]
+\label{flc-linear-resolutions}
+定理\ref{flc-cycle-section-algebra}と
+定理\ref{flc-concurrent-section-algebra}の切断代数について，
+\(W_i=H^0(E,L_i)\)，
+\(R_i=\ker(W_i\otimes W_{i+1}\to H^0(E,L_iL_{i+1}))\)
+と置く．\(K_{i,0}=\kk\)，\(K_{i,1}=W_i\)，および \(n\geq2\) に対し
+\[
+ K_{i,n}=
+ \bigcap_{r=0}^{n-2}
+ W_i\otimes\cdots\otimes W_{i+r-1}\otimes
+ R_{i+r}\otimes
+ W_{i+r+2}\otimes\cdots\otimes W_{i+n-1}
+\]
+と置くと，右単純 \(S_i\) の最小分解は
+\[
+ \cdots\longrightarrow K_{i,3}\otimes P_{i+3}
+ \longrightarrow K_{i,2}\otimes P_{i+2}
+ \longrightarrow K_{i,1}\otimes P_{i+1}
+ \longrightarrow P_i\longrightarrow S_i\longrightarrow0
+\]
+である．微分は
+\(K_{i,n}\subset K_{i,n-1}\otimes W_{i+n-1}\)
+と隣接切断の乗法から定まり，
+\(\dim K_{i,0}=1\)，\(\dim K_{i,n}=4n\)（\(n\geq1\)）となる．
+\end{corollary}
+
+\begin{proof}
+上の複体は二次表示から作る実際のKoszul複体であり，
+二つの定理のKoszul性により全内部次数で完全である．
+微分は次数一なので分解は最小である．
+全ての行のHilbert級数が同じ \(h(z)=(1+z)^2/(1-z)^2\) なので，
+各内部次数で有限なEuler等式から
+\[
+ \sum_{n\geq0}\dim K_{i,n}\,z^n
+       =\frac{1}{h(-z)}
+       =\frac{(1+z)^2}{(1-z)^2}
+\]
+を得る．これが表示したBetti数である．
+\end{proof}
+
+\begin{corollary}[三つの退化型に対する有限グラフ認識]
+\label{dec-finite-graph-recognition}
+\(Q=T(V)/(R)\) を有限周期の二次 \(\ZZ\)-代数とし，
+\(\dim V_i=4\)，\(\dim R_i=8\) とする．
+各位置に二次完全交叉 \(E_i\subset\mathbb P(V_i^*)\) と
+同型 \(\tau_i:E_i\xrightarrow{\sim}E_{i+1}\) を指定し，
+全ての関係がそのグラフ上で消えるとする．
+曲線は次のいずれかの型とする．
+\begin{enumerate}
+ \item 四直線が四つの通常二重点で輪をなす．
+ \item 四直線が一頂点を共有し，四方向が一般線型位置にある．
+ \item 被約化が滑らかな平面二次曲線で，
+       冪零イデアルが二乗零かつ
+       \(\mathcal O_{\mathbb P^1}(-2)\) である二重曲線．
+\end{enumerate}
+このとき \(Q\) は対応する切断 \(\ZZ\)-代数に同型で，
+左右Koszulかつ行Hilbert級数 \((1+z)^2/(1-z)^2\) を持つ．
+
+グラフの認証には，両射影について三次小行列式が全三次式の20次元空間を張り，
+四次小行列式が \(I(E_i)_4\) の19次元空間と一致する条件を用いてよい．
+鉛筆が非特異な二次形式を含むことを別途確認できれば，
+補題\ref{esc-quartic-only-graph}により三次の条件を省ける．
+一頂点型では全鉛筆成分が特異なので，この省略を行わない．
+有限群のコサイクル捩り後に認証した場合も，
+元の代数のKoszul性とHilbert級数は同じである．
+\end{corollary}
+
+\begin{proof}
+\(E=E_0\)，\(\phi_{i+1}=\tau_i\phi_i\)，
+\(L_i=\phi_i^*\mathcal O_{E_i}(1)\) と置く．
+四直線型では同型は既約成分を置換するので，
+\(L_i\) は全成分で次数一を持つ．
+二重曲線型では被約化上の次数が二となる．
+従って三つの型で，それぞれ
+定理\ref{flc-cycle-section-algebra}，
+定理\ref{flc-concurrent-section-algebra}，
+定理\ref{dec-ribbon-section-algebra}を適用できる．
+二次完全交叉には一次関係がなく \(h^0(E,L_i)=4\) なので，
+\(V_i\) をその切断空間と同定できる．
+グラフ上の零条件は \(R_i\) を切断の二積の核へ写す．
+二積は全射で標的が8次元なので，その核も8次元で \(R_i\) に一致する．
+独立に証明した切断代数の二次性から，代数全体の同型を得る．
+
+小行列式による認証は，
+三次小行列式が非零のchartでの核直線の消去を用いる
+系\ref{esc-finite-minor-certificate}の証明そのものである．
+この局所的な議論は基礎曲線の滑らかさや被約性を必要としない．
+四次式の空間の一致により射影の像をスキームとして同定でき，
+両方向の消去により同型のグラフとなる．
+非特異な鉛筆成分があるときの短縮は
+補題\ref{esc-quartic-only-graph}による．
+コサイクル捩りについては補題\ref{esc-cocycle-koszul}を適用する．
+\end{proof}
+
+ここで扱う一頂点型は，単に四つの枝の定数項を一致させた曲線ではなく，
+式\eqref{flc-concurrent-local-ring}の一次係数の条件を持つ曲線である．
+また任意の四直線配置や任意の非被約曲線を本節の三型に含めない．
+各型での任意の束列という定式化と有限グラフ認識の組合せの既出性は未確認であり，
+新規性は主張しない．
+ambient代数のAS性には，この商の独立な認証に加えて，
+実際の正規化恒等式とFrobenius双対の条件を別途確認する必要がある．
