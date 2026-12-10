@@ -1,12 +1,16 @@
 # 検証範囲
 
-2026-12-11 / v0.21
+2026-12-11 / v0.22
 
 ## 数学的点検
 
-`klein-bivariate-recognition.tex` をrootと二つの独立したAIが全文読解した。入力U,V,SとX,Y、全正規元の係数と飽和恒等式、全四位置の二次鉛筆、九因子とN+M=D、交比、軌道零化線型形式を点検した。原関係の全列展開、語商の全関係行、実際の逆小行列と分母、二次双対の特殊化、全八グラフの階数条件を確認し、有限代数の次元から全Koszul性を推測していない。Pによる十分開域とΔ_biによる曲線の滑らかさを区別し、全AS locusは未決定とする。既知AS点(1,123/196)がPの外に残ることも因子を代入して確認した。一次の二方向独立性から全同型分離やモジュライの滑らかさを結論しない。
+`klein-bivariate-recognition.tex` の現行全文をrootと別のAIが読解した。D(Δ_bi)全域での関係frame、正規恒等式の全座標での所属、32個の幾何的局所化イデアル、K₃/K₄の交差とflatteningからのFrobenius性を点検した。多変数のgcdで被覆を代用せず、余次元2の点も単位イデアル判定で扱う。K₄の環上の生成には一定階数と単元成分を持つ核ベクトルを明記し、K₅=0のrank矛盾は各複素fiberで述べた。軌道を除いた二方向の独立性、飽和元、交比も保持し、全同型分離・新規性を結論しない。
 
-同節 `biv-relative-projectivity` では、係数環のJacobson性・被約性と定閉fiber階数から全次数の有限射影性を得る小行列式の議論、A₂の直和因子からの二次双対の任意基底変更、係数環上の内部次数ごとの正規乗法列の分裂、有限射影Koszul複体の右端からのNakayamaと分裂を確認した。一変数PIDの自由性を多変数へ移しておらず、最高次双対成分も階数1の射影加群として扱う。非体上のAS性、代数加群上の分裂、中心の基底変更可換性を主張しない。
+`enr-automatic-low-injections` はrootと三つの独立したAIが読解した。三つの関係部分空間の包含排除の不等式の向き、K₃/K₄からの交差次元、混合核(q₁,−q₀)の両成分の非零性、A₄の上下界35、核が混合直線に等しいことからの各元の単射性、indexedの端点、σによる左右の比較を確認した。q₀q₁≠0、Koszul性、分配律を途中で追加仮定していない。`esc-quartic-only-graph` も同じ範囲で独立読解し、階数2以下で全最大minorの微分が零になること、非特異な鉛筆成分による矛盾、可逆な三次minor上の消去によるスキームとしての同型を確認した。特異曲線にも適用できるが、鉛筆の条件を省かない。
+
+境界の `biv-negative-line` は、全入力域で有効な六関係frame、実際のWのrank6小行列式、偶位置交換、位置1の定数rank2評価行列、自由corner補題の向きをrootと複数のAIで点検した。u=28/25の指数増大は全t≠5/3の結論である。正の二直線は明示の十分開域にだけ主張する。負の直線の良い節点商からambientのAS性を推論せず、A₃=22と一元商の次元16により正規性そのものの失敗を明記した。
+
+`biv-relative-projectivity` はR=Q[u,t,Δ_bi⁻¹]に拡張した。Jacobson性と被約性、一定閉fiber階数からの有限射影性、A₂の直和因子による二次双対の基底変更、各内部次数のNakayamaと分裂をrootと独立AIが確認した。自由性、非体上のAS性、代数加群上の分裂、中心の基底変更可換性は主張しない。
 
 `elliptic-section-certificates.tex` をrootと二つの独立したAIが全文読解した。Butler Theorem 1.2の一次本文の安定性仮定、全評価核の階数・次数・傾き、最低成分の恒等写像と正のtailのH¹消滅、実際の全syzygyの短完全列、K²からの二次性、反対代数の添字、グラフ上の関係消滅と関係次元8による全代数同定を点検した。M_nそのもののH¹消滅は用いていない。コサイクル捩りのbar鎖写像も係数と向きを確認した。固定直線束の場合の方法はButler §6の既知結果であり、任意束列版の新規性は未確定である。
 
@@ -101,6 +105,12 @@ nc-p3の固定commit `9cf1a65a747d259e2f2dcf86189775659a1ed654` では、Euler�
 `rco-central-finite-regular` の中心版Artin–Tate、斉次Noether正規化、有限長加群へのAS–Gorenstein条件の延長、hyper-Extの総次数a+q、Tor₁とgraded NakayamaによるP自由性を複数のAIとrootが独立読解した。`kpf-period-two-evaluation` は一corner上の中心の単射性、7代表×5中心の圧縮、225×35系の全係数恒等式から全gの7-minor恒等零への移行、曲線上の相対中心認証への所属を点検した。十分条件の失敗から持上げ不能を推論していない。
 
 ## 実行した厳密計算
+
+`python3 code/verify_klein_bivariate_locus.py --certificate-json build/klein-bivariate-locus-certificate.json` はrootの自立した通し実行で48.738秒PASS。幾何・正規性・双対を各々元のテンソルから計算し、領域と依存を一致させた。canonical SHA256は `feb82a390b01cc113ae4a8c57a81730463889be6945dcf2df4b393781928833f`。全次数の結論は本文の商認識・切断代数定理・強化した二正規元認識に依存し、形式証明ではない。
+
+構成部分はそれぞれ別担当の自立実行でも一致した。全グラフ認証は32局所化イデアル・98実minor、SHA256 `22dd1825854b2e069e16d45143211c0bb7db94c664fdf036ca23837bc72132d8`（別担当37.786秒、root単独再実行45.770秒）。正規恒等式は16三次rankブロックと24+8+32所属式、SHA256 `5950b77023299a5a9c492b25edf293482a4093811e64b83f5ecc99800c2d0cb7`（別担当5.322秒、root単独5.062秒）。双対は32局所化イデアル・143実minor、SHA256 `9c8f4ea04ada9840b98e7535680836d23a92b271247737a902c84b63d7d3d0de`（別担当最終コード4.934秒）。各コードの単元除算、全関係の所属、階数上下界、特殊化は複数のAIとrootが独立読解した。一般AS点・有限体標本・保存済み証明書を入力していない。
+
+`python3 code/verify_klein_bivariate_boundary.py --certificate-json build/klein-bivariate-boundary-root.json` はrootの独立通し実行147.458秒PASS、別担当176.105秒PASSで、双方のSHA256は `e2aa9a05764e64ef1240d680c742d3de1fe38e120102f1eda03b15f7d2d4df1e`。u=28/25全域のframeと定数評価点、一般三次の非零正規性欠損、別にその良い節点商の7因子開域を確認した。u=7/5,10/3では全八グラフ、A/B≤4、実正規性とE≤5・全20対合を直接確認した。24因子・次数30、20因子・次数23の条件を `code/data/klein-bivariate-boundary.json` と計算後に完全比較した。compact条件は入力に使わない。
 
 `python3 code/verify_klein_bivariate_open.py --write-open-data --certificate-json build/klein-bivariate-open-certificate.json` はrootの自立通し計算337.579秒でPASSした。QQ(u,t)上で飽和正規族・基点(0,2)を用い、全八楕円グラフ、A/B≤4、双対≤5、全20Frobenius対合、正規性・共通自己同型・交換性、二方向の接独立性を元テンソルから再計算した。71因子・全次数176・個別次数(106,94)の基本開条件を `code/data/klein-bivariate-open.json` に生成し、P(0,2)P(1,2)≠0を検査した。canonical SHA256は `4afddc3035c6702b48cb42dd9a08ed7b559240077a529ce97f9b6ac37aced0e2`。幾何部分は48因子・次数121、有限代数部分は33因子・次数67。全行列の大きなJSONはbuild/で再生成する。保存するcompact JSONは有限な開条件の具体式であり、検証時は元テンソルから得た結果との一致を検査する。
 
@@ -222,14 +232,14 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 組版と編集環境
 
-日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は234頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。新節の168–170頁を画像として目視し、正規族の表、四鉛筆と九因子、AS定理20.90、その証明と相対有限射影性の命題20.92が欠けずに表示されることを確認した。既存の数学内容と証明は保持した。全頁の目視検査や既存全コードの一括再実行は行っていない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は238頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。159・171・173頁を画像として目視し、低次数単射性を入力から除く系とその証明、滑らかな領域全体の認証、負の境界直線の関係frame・階数2の評価行列・自由cornerの証明が欠けずに表示されることを確認した。既存の数学内容と証明は保持した。全頁の目視検査や既存全コードの一括再実行は行っていない。
 
-TeXソース52本、重複なしlabel568個、参照946箇所、引用キー47個を確認した。全inputと参照、Markdown内のローカルリンク90個、Python42本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
+TeXソース52本、重複なしlabel576個、参照963箇所、引用キー47個を確認した。全inputと参照、README・AGENTS・research内のMarkdownローカルリンク77個、Python47本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 
 ## 未実施・未解決
 
-- 同補完曲線の全AS locusと任意基底変更後の線型分解、独立な二変数候補chartの明示AS開集合と相対有限射影性は証明済み。二変数族のD(Δ_bi)全域・全AS locusを覆う消去計算、九直線境界の全層化、追加の退化曲線型、全同型分離は未実施。全代数的パラメータでの中心有限性・全中心表示・一般の非PI性と、一般次元の全対象被覆も残る。
+- 同補完曲線の全AS locusと任意基底変更後の線型分解、二変数族のD(Δ_bi)全域のAS性と相対有限射影性、一本の境界全域の指数増大、二本の境界の正認証開域は証明済み。二変数族の全AS locus、残る境界の全層化、追加の退化曲線型、全同型分離は未決定。全代数的パラメータでの中心有限性・全中心表示・一般の非PI性と、一般次元の全対象被覆も残る。
 
 本ファイルは検証の現在地を記す。main反映とresearch-hub更新の成否は、それぞれ実際のリモート内容で確認する。

@@ -1,5 +1,5 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-10 / v0.20
+% 2026-12-11 / v0.22
 \subsection{二つの二次正規切断からの四次元AS認識}
 \label{enr-section}
 
@@ -9,6 +9,8 @@
 定理\ref{ine-recognition}の有限Frobenius双対の仮定を課すことはしない．
 また，Koszul商を持つ二次正規拡大に，無条件のKoszul持上げを適用しない．
 必要なのは，途中の商の最初の三段のTor次数に対する上界だけである．
+さらに系\ref{enr-automatic-low-injections}では，独立な商のHilbert級数と
+14641型双対の下で，低次数単射性の追加検査を省けることを示す．
 
 \begin{theorem}[二次正規鉛筆による有限認識]
 \label{enr-two-normal-criterion}
@@ -157,6 +159,84 @@
 像の次元が源の次元に等しいため，両元の左右乗法は各行で単射である．
 \(n=0\) は各位置の元の非零性も保証する．
 よって定理\ref{enr-two-normal-criterion}の仮定3を満たす．
+\end{proof}
+
+\begin{corollary}[低次数単射性は他の入力から従う]
+\label{enr-automatic-low-injections}
+定理\ref{enr-two-normal-criterion}では，仮定1，2，4だけで結論が従う．
+すなわち，14641型の二次Frobenius双対，指定された共通の自己同型を持つ
+二つの二次正規族，および商 \(C\) の独立なKoszul性と
+式\eqref{enr-elliptic-hilbert}だけで，四次元AS正則性を認識できる．
+仮定3の低次数単射性，および系\ref{enr-dimension-recognition}の
+\(A/B\) の次数4までの次元を別に入力する必要はない．
+\end{corollary}
+
+\begin{proof}
+各矢空間を \(V_i\)，二次関係空間を \(\mathcal R_i\) と書く．
+双対の次元より \(\dim V_i=4\)，\(\dim\mathcal R_i=6\)，
+\(\dim A_{i,i+2}=10\) である．
+隣接する二つの二次関係の交わりは，対応する二次双対の次数3部分の双対で，
+次元4を持つ．従って
+\[
+ \dim A_{i,i+3}=4^3-2(6\cdot4)+4=20.
+\]
+
+次数4の自由語空間 \(V_i\otimes V_{i+1}\otimes V_{i+2}\otimes V_{i+3}\)
+の中で，二次関係を三つの位置へ挿入した部分空間を \(U_0,U_1,U_2\) とする．
+各次元は96であり，隣接する二つの交わりは次元16，
+\(U_0\cap U_2=\mathcal R_i\otimes\mathcal R_{i+2}\) は次元36である．
+三つの交わりは二次双対の次数4部分の双対なので次元1である．
+一般の三部分空間について
+\[
+ \dim(U_0+U_1+U_2)
+ \leq \sum_j\dim U_j-\sum_{j<k}\dim(U_j\cap U_k)
+                  +\dim(U_0\cap U_1\cap U_2)
+\]
+となる．これは
+\((U_0\cap U_2)+(U_1\cap U_2)\subset(U_0+U_1)\cap U_2\)
+から従い，三部分空間の包含排除が等号であるとは仮定していない．
+よって
+\begin{equation}
+\label{enr-degree-four-lower-bound}
+ \dim A_{i,i+4}\geq256-(288-16-16-36+1)=35.
+\end{equation}
+
+独立に認証した商の次元は \(C_{i,i+2},C_{i,i+3},C_{i,i+4}\) で
+それぞれ8，12，16である．最初の等式から，全位置で
+\(q_{0,i},q_{1,i}\) は \(A_{i,i+2}\) の線型独立な元となる．
+正規性により，\((q_0,q_1)\) の各成分は
+\[
+ F_{i,n}:A_{i+2,i+n}^{\oplus2}\longrightarrow A_{i,i+n},\qquad
+ (x,y)\longmapsto q_{0,i}x+q_{1,i}y
+\]
+の像である．次数3では像の次元が \(20-12=8\) で源の次元と等しいので，
+\(F_{i,3}\) は単射である．
+
+次数4では可換性から
+\[
+ (q_{1,i+2},-q_{0,i+2})\in\ker F_{i,4}
+\]
+であり，このベクトルの両成分は非零である．
+従って像の次元は高々 \(2\cdot10-1=19\) であり，
+\(\dim A_{i,i+4}\leq16+19=35\) を得る．
+式\eqref{enr-degree-four-lower-bound}と合わせて等号となるので，
+\(\ker F_{i,4}\) は上の一つの混合ベクトルが張る直線に等しい．
+この直線はどちらの座標部分空間とも零で交わるため，
+各 \(q_{r,i}:A_{i+2,i+4}\to A_{i,i+4}\) は単射である．
+ここで \(q_0q_1\ne0\) を追加仮定していない．
+
+以上により \(q_0\) の源次数0，1，2の左乗法は単射であり，
+\(B=A/(q_0)\) の行次元は次数0から4まで
+\((1,4,9,16,25)\) となる．さらに
+\[
+ \dim B_{i,i+n+2}-\dim C_{i,i+n+2}
+       =\dim B_{i+2,i+n+2}\qquad(n=0,1,2)
+\]
+と正規性から，\(\overline q_1\) の同じ次数の左乗法も単射である．
+右乗法は \(aq_r=q_r\sigma(a)\) と \(\sigma\) の可逆性から同じ結論となる．
+\(\sigma(q_0)=q_0\) により \(\sigma\) は \(B\) にも降りるので，
+第二の元についてもこの議論は有効である．
+定理\ref{enr-two-normal-criterion}の仮定3が全て従い，同定理を適用できる．
 \end{proof}
 
 \subsubsection{幾何的証明書の有限性と開性の範囲}

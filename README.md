@@ -1,16 +1,25 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.21
+**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.22
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
 ## 現在の結論
 
-**独立な二変数が動く候補平面で、具体的な幾何的AS認証域を得た。** U=[[u,2],[3,5]]、V=[[2,3],[5,7]]、S=S′=[[t,1],[5,3]] とする同補完族 Aᵇⁱ(u,t) を用いる。(1,2)ではGL₄⁴軌道の接階数61に二つのパラメータ微分を加えると63となり、両方向は基底変換を除いて独立である。二つの多項式二次正規族、Klein捩り後の四つの楕円曲線と全八同型グラフをQQ(u,t)上で認証した。[明示因子リスト](code/data/klein-bivariate-open.json)の71既約因子の積 P は全次数176、(u,t)別の次数(106,94)で、P(0,2)P(1,2)≠0。**P(u,t)≠0 なら四次元14641型Koszul・両側AS正則**となる。証明は[二変数認証](papers/sections/klein-bivariate-recognition.tex)、自立した再現は `python3 code/verify_klein_bivariate_open.py --certificate-json build/klein-bivariate-open-certificate.json`。
+**独立な二変数族で、九直線の補集合全体のAS正則性を証明した。** U=[[u,2],[3,5]]、V=[[2,3],[5,7]]、S=S′=[[t,1],[5,3]] とする同補完族 Aᵇⁱ(u,t) を用いる。次の九つの一次因子の積を Δ_bi とすると、**Δ_bi(u,t)≠0 の全点で、四次元14641型Koszul・両側AS正則**となる。
 
-商の対角二次鉛筆の滑らかさは、九直線の積 Δ_bi=(3t−5)(3t−4)(25t−14)(2t−u)(5t−2u)(3u−10)(5u−7)(25u−28)(21t−25u) で表される。N=29(3t−5)(5t−2u)(25u−28)、M=(21t−25u)(25t−14)(3u−10)、D=415(2t−u)(3t−4)(5u−7) はD=N+Mを満たし、四特異二次曲面の交比はN/Dとなる。Δ_bi≠0だけで全AS性を主張せず、Pの追加因子はグラフと有限代数の選択小行列式から来る。既知AS点(1,123/196)もD(P)の外に残る。元のq₀のu=0での零は代表の退化であり、5q₀/uの多項式代表で除いた。
+$$
+\Delta_{\mathrm{bi}}=(3t-5)(3t-4)(25t-14)(2t-u)(5t-2u)
+(3u-10)(5u-7)(25u-28)(21t-25u).
+$$
 
-この二変数認証域上では、全次数のA/B/Cと二次双対が有限**射影**となり、係数環上の各内部次数で相対Koszul複体は分裂完全である。従って任意の可換係数環への基底変更後も完全性と正規列の正則性が保たれる。自由性、非体上のAS正則性、中心の基底変更可換性は主張しない。二変数族の全AS locus・全同型分離と、一般次元の全対象被覆は未解決である。
+二つの正規族、全八同型グラフ、146410型Frobenius双対を元のテンソルから認証した。幾何の32個、双対の32個の局所化小行列式イデアルをQQ上で単位イデアルと判定し、余次元2の残余点まで除いている。二方向の軌道接商での独立性（61→63）と、鉛筆の交比 N/D、D=N+M も保持する。選択小行列式による71因子の開条件に残っていた(1,123/196)も認証域に入る。証明は[二変数認証](papers/sections/klein-bivariate-recognition.tex)、自立した入口は `python3 code/verify_klein_bivariate_locus.py --certificate-json build/klein-bivariate-locus-certificate.json`。
+
+**一般の二正規元認識から、低次数単射性の追加仮定を除いた。** 14641型Frobenius双対、共通の対合を持つ二つの二次正規族、独立に認証したKoszul商のHilbert級数(1+z)²/(1−z)²があれば、必要なA/Bの次数4までの次元と単射性が従う。三つの関係部分空間からA₄≥35、正規商と混合核ベクトル(q₁,−q₀)からA₄≤35を得る。四次積の非零性、Noether性、整域性を追加仮定しない。証明は `enr-automatic-low-injections`。また、非特異な二次曲面を含む鉛筆では、四次小行列式の空間だけで全グラフを認証できる（`esc-quartic-only-graph`）。
+
+**境界には正と負の両方がある。** u=28/25では、全t≠5/3で少なくとも四生成元の自由代数をcornerに持つ商が存在し、指数増大するためAS正則ではない。一方、u=7/5とu=10/3では、二conic・二節点の商を使い、それぞれ24因子・次数30と20因子・次数23の非空開集合をAS認証した。両者ともt=2を含む。[境界条件](code/data/klein-bivariate-boundary.json)と `python3 code/verify_klein_bivariate_boundary.py` で再現できる。負の直線にも一般には良い節点商があるが、表示された二次元の正規性が特殊化しない。商の幾何だけでambientのAS性を判断しない。
+
+D(Δ_bi)上では、全次数のA/B/Cと二次双対が有限射影となり、係数環上の各内部次数で相対Koszul複体は分裂完全である。任意の可換係数環への基底変更後も、完全性と正規列の正則性が保たれる。二変数族の全AS locus・全同型分離、一般次元の全対象被覆は未解決である。
 
 **中心が落ちる同補完曲線の一般点は、AS正則でありながら全中心上有限でない。** 特殊fiberの中心正則列から得る半単純局所化と、既に認証した非零中心Poisson括弧を用いて証明した。一般中心上有限だと仮定すると、中心係数モニック関係の付値還元により特殊中心が形式中心の還元体上代数的となり、標数零では括弧が零となって矛盾する。素性や一般fiberのNoether性は仮定しない。従って高次数の中心正則列へ変更してもこの一般点は認証できず、全てのQ超越的複素fiberでも同じ結論となる。固定中心次数型の認証域は有限個の代数的点に限られるが、その有限集合の具体出力と全代数的パラメータでの中心有限性の分類は未実施。[全中心に対する障害](papers/sections/central-finiteness-obstruction.tex)に証明した。一般fiberの非PI性は主張しない。
 
@@ -75,7 +84,9 @@ $$
 
 | 主張 | 状態と証明先 |
 | --- | --- |
-| 独立な二変数のAS開認証 | `biv-two-directions`、`biv-explicit-open`。軌道61→63、飽和正規族、四楕円鉛筆・全八グラフ、71因子・次数176の十分開条件。全AS locusは未決定 |
+| 独立な二変数のAS開認証 | `biv-two-directions`、`biv-full-smooth-locus`。軌道61→63、九直線補集合D(Δ_bi)全体のAS性。幾何32・双対32局所化イデアル、正規恒等式を厳密認証。全AS locusは未決定 |
+| 二正規元認識の入力削減 | `enr-automatic-low-injections`。Eの14641型と正規性、独立なCのKoszul性・Hilbert式から低単射性は自動。`esc-quartic-only-graph` は非特異鉛筆成分により三次minor検査を省く |
+| 垂直境界の正負 | `biv-negative-line`、`biv-positive-vertical-lines`。u=28/25の全入力域は自由cornerにより指数増大。u=7/5,10/3の非空開域は節点商によるAS認証 |
 | 二変数の幾何と任意基底変更 | `biv-pencil-cross-ratio`、`biv-relative-projectivity`。九直線判別式、交比N/DとD=N+M、全次数有限射影性と係数環上の普遍的なKoszul完全性 |
 | 全次数の中心有限性障害 | `cfo-poisson-excludes-central-finiteness`、`kcd-generic-not-center-finite`。特殊中心の非零Poisson括弧から一般AS fiberの中心上非有限性。固定中心次数型は有限個の代数的点のみ |
 | 二次正規鉛筆と楕円グラフ | `knp-normal-pencil`、`knp-local-regular-sequence`、`knp-twisted-point-curve`。QQ(t)上の正規二族・三中心積、D上正則列、t=2のKlein捩り後の四つの楕円曲線と同型グラフ |
@@ -174,7 +185,9 @@ $$
 - [非PBW Cliffordの証明書](code/verify_clifford_certificate.py)：双対の146410とFrobenius対合、中心模型の20重なり、高次ホモトピー、曲率恒等式と8×8行列因子分解を厳密に構成・検証。
 
 - [同補完曲線の全域認証](code/verify_klein_same_completion_locus.py)：元のテンソルから六つの幾何chart・五つの有限代数chartを再生成し、除外積のgcdと五節点fiberを検査する。`python3 code/verify_klein_same_completion_locus.py --certificate-json build/klein-same-completion-locus-certificate.json`。商の全次数性質は本文の二種類の切断代数定理に依存する。
-- [二変数の幾何的認証](code/verify_klein_bivariate_open.py)：飽和正規族を使い、QQ(u,t)上で全グラフ・有限代数・接方向・[明示開条件](code/data/klein-bivariate-open.json)を元テンソルから再検証する。`--component geometry` または `--component finite` は個別入力だけを検査する。全AS結論には両者と本文の認識定理が必要。大きな行列JSONはbuild/へ再生成し、71因子の有限な定義式だけを正本に保持する。
+- [二変数の全滑らか域認証](code/verify_klein_bivariate_locus.py)：幾何・正規性・双対を元のテンソルから独立に再生成し、九直線補集合全域で認証する。全次数への接続は本文の認識定理による。
+- [二変数の境界認証](code/verify_klein_bivariate_boundary.py)：負の直線全域の自由corner証明書と、二本の正の節点開域を再生成し、[明示条件](code/data/klein-bivariate-boundary.json)と照合する。
+- [一つの基本開集合の直接認証](code/verify_klein_bivariate_open.py)：A/Bの次数4までの語商も直接計算する独立な検算。71因子の[明示開条件](code/data/klein-bivariate-open.json)を持つ。大きな行列JSONはbuild/へ再生成する。
 - [節点境界の独立認証](code/verify_klein_nodal_boundary.py)：五節点とcを各fiberの元の関係から再構成し、八グラフ・二次鉛筆・144注入・双対をQQ検査。一chartの生成には [verify_klein_elliptic_open.py](code/verify_klein_elliptic_open.py)、一点t=2には `verify_klein_normal_pencil.py --as-at-two` も使える。
 - [楕円並進の非捩れ性](code/verify_elliptic_reduction.py)：Weierstrass変換、良い還元5,17、点数と位数を厳密計算。
 - [非中心有限Sklyaninの証明書](code/verify_sklyanin_cubic_certificate.py)：次数4以下の語商から13310双対、二つの高次ホモトピー、8×8曲率式と4×4因子分解を構成・検証。
