@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-10 / v0.16
+2026-12-10 / v0.17
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。明示的なKlein一変数族については、全AS locus、最小認識幅、族内のindexed・shift同型類を決定した。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
 
@@ -10,7 +10,9 @@
 
 [導分による認識](sections/euler-central-recognition.tex)は、一点で評価単射性またはEuler条件を検査することで、相対認証域への所属を保証する。保持するt=2のDer₄=140、Inn₄=135、Z₄Euler=5をQQで独立認証した。再現は `python3 code/verify_klein_euler_derivations.py --certificate-json build/klein-euler-derivations-certificate.json`。既認証のAS・中心正則性と合わせ、同点の全候補上のAS開近傍を本稿の一般定理から得る。開近傍の全不等式の展開は未実行である。
 
-周期二の点の比較は `python3 code/verify_klein_euler_derivations.py --period-two --certificate-json build/klein-period-two-euler-certificate.json` で再生成する。HH¹₄=7、全単一四次中心評価rank≤6を普遍一次syzygyで確認する。この点も曲線の相対中心認証域に含まれる。中心有限AS代数の斉次中心正規化上の自由性と、中心次数の一般の非有界性も同じ第20節に証明した。
+周期二の点の比較は `python3 code/verify_klein_euler_derivations.py --period-two --certificate-json build/klein-period-two-euler-certificate.json` で再生成する。HH¹₄=7、普遍syzygyのrank2・核3、全単一評価rank5/6・共同評価を認証する。[中心変形の節](sections/klein-centre-deformations.tex)は別の同補完曲線の実障害、中心3→5、中心のPoisson構造、二枝の節点での相対中心R³⊕(s)²と認証域D(s)/V(t)を証明する。前者の曲線ではcを相対認証できるが、全候補上では同次数の四中心を延長できない。
+
+実変形の一次認証は `python3 code/verify_klein_center_obstruction.py --certificate-json build/klein-center-obstruction-certificate.json`。一般点のQQ(t)中心とcへの特殊化は `python3 code/verify_klein_center_obstruction.py --generic --certificate-json build/klein-same-completion-centers-certificate.json` で再生成する。一般点ASの証明は独立AS特殊点からのgenerizationにより、有限のHilbert一致だけからは結論しない。中心有限ASの斉次中心正規化上の自由性と、中心次数の一般の非有界性も第20節に証明した。
 
 ## この曲線で完了した分類
 
@@ -82,6 +84,6 @@ python3 code/verify_klein_as_locus.py \
 
 ## 次の課題
 
-優先するのは、t=2における候補空間の接空間からGL₄⁴軌道方向を除き、U,V,Sを動かすKlein構成の方向と比較することである。同時に五つの四次中心元の一次持上げ条件を計算し、中心証明書をより大きい候補成分へ延長できる方向を調べる。既計算の軌道階数61と曲線の微分を加えた階数62は、候補接空間全体の計算を代替しない。接空間の一致だけで成分被覆や高次持上げを結論しない。
+t=2の候補接76・軌道61・商15とKlein商rank4は独立認証済みである。cでは候補接77・軌道61・商16と中心障害を決定した。次は節点模型から滑らかな多変数chartへ相対中心算法を進め、同補完曲線で四次中心以外の証明書を構成する。接空間や一次持上げだけから成分被覆・高次持上げ・全AS開性を結論しない。
 
 各fiberの最小周期の全分類は副課題とする。五つの非Koszul代数の全Hilbert級数・全最小分解、他の族で初出Tor障害を遅らせる機構、中心上有限でないindexed対象を含む全被覆も残る。研究全体の優先順位と具体的な再開先は [研究方針](../research/PLAN.md) を正本とする。

@@ -1,5 +1,5 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-10 / v0.16
+% 2026-12-10 / v0.17
 \subsection{中心評価とEuler導分による任意次元の有効AS開近傍}
 \label{ecr-section}
 
@@ -127,6 +127,186 @@ Euler条件の下では\(D=[v,-]+h\mathrm{eu}\)と書け，
 \(D(z)=m h z\)である．\(m\)が可逆で\(z\)が非零因子なので，
 \(D(z)=0\)なら\(h=0\)であり，評価は単射となる．
 \end{proof}
+
+\subsubsection{交代評価核による中心空間の同時持上げ}
+
+同次数の中心元の障害は，交換子の交代性によって互いに制約される．
+この制約を使えば，単一評価の単射性を含む有限十分条件が得られる．
+障害の外導分による記述は上記の先行原理であり，以下はその有限行列への定式化である．
+独立した新規性は未確認とする．
+
+\(m>0\)，\(W\subset Z(B)_m\)を有限次元部分空間とし，
+\[
+ H_m=\operatorname{Der}^S_m(B)/\operatorname{Inn}^S_m(B),\qquad
+ E:W\otimes H_m\longrightarrow Z(B)_{2m},\quad E(z,[D])=D(z)
+\]
+と置く．これは内導分が中心上零であるため定義される．
+
+\begin{definition}[交代評価核]
+\label{ecr-alternating-kernel}
+\[
+ \mathcal K(W)=\ker\left[
+ \operatorname{Hom}_k(W,H_m)
+ \longrightarrow\operatorname{Hom}_k(\operatorname{Sym}^2W,Z(B)_{2m})
+ \right]
+\]
+と置く．\(\Phi\)の像は
+\((z,w)\mapsto E(w,\Phi(z))+E(z,\Phi(w))\)である．
+標数零なので，\(\Phi\in\mathcal K(W)\)は
+\(E(z,\Phi(z))=0\)が全\(z\in W\)で成り立つことと同値である．
+\end{definition}
+
+\begin{lemma}[有限行列による計算]
+\label{ecr-alternating-finite}
+中心基底を\(z_1,\ldots,z_r\)，外導分基底を\(D_1,\ldots,D_h\)とし，
+\(E_i=(D_a(z_i))_a\)を列行列とする．
+\(\Phi\)の第\(i\)列を\(u_i\in k^h\)と書くと，交代評価核は有限線型系
+\begin{equation}
+\label{ecr-alternating-equations}
+ E_i u_i=0,\qquad E_i u_j+E_j u_i=0\quad(i<j)
+\end{equation}
+の解空間である．
+二次表示の\(B\)について，その計算には
+\(\max\{m+2,2m\}\)までの道空間の有限線型代数で足りる．
+\end{lemma}
+
+\begin{proof}
+式\eqref{ecr-alternating-equations}は，定義の二次式の全係数を零としたものである．
+導分は矢の次数\(m+1\)への像と，次数\(m+2\)の二次関係へのLeibniz則で決まり，
+内導分は対角な次数\(m\)成分から得られる．
+中心には次数\(m+1\)，評価には\(2m\)までで足りる．
+評価先は\(B_{2m}\)としてよく，\(Z(B)_{2m}\)全体の計算は不要である．
+\end{proof}
+
+\begin{lemma}[単一評価と共同評価との比較]
+\label{ecr-alternating-comparison}
+\(W\)のある元\(z_0\)について\(E(z_0,-)\)が単射なら，
+\(\mathcal K(W)=0\)である．
+共同評価\(\rho:H_m\to\operatorname{Hom}(W,Z(B)_{2m})\)の核を\(H_m^0\)とすると，
+\[
+ 0\longrightarrow\operatorname{Hom}(W,H_m^0)
+ \longrightarrow\mathcal K(W)
+ \xrightarrow{\ \Phi\mapsto\beta_\Phi\ }
+ \operatorname{Hom}(\textstyle\bigwedge^2W,Z(B)_{2m}),
+ \qquad \beta_\Phi(z,w)=E(w,\Phi(z))
+\]
+は左完全である．共同評価の単射性だけから交代評価核の消滅は結論できない．
+\end{lemma}
+
+\begin{proof}
+\(E(z_0,\Phi(z_0))=0\)から\(\Phi(z_0)=0\)であり，
+交代式から\(E(z_0,\Phi(w))=0\)，従って全\(w\)で\(\Phi(w)=0\)となる．
+後半は\(\beta_\Phi=0\)と\(\Phi(W)\subset H_m^0\)の同値性による．
+\end{proof}
+
+\(\Lambda\)を剰余体\(k\)の完備局所Noether \(k\)-代数，
+極大イデアルを\(\mathfrak m\)とする．\(\mathcal B\)は頂点分解を保つ次数付き変形で，
+各次数の成分は有限階数自由，特殊fiberは\(B\)と同定されるものとする．
+\(\mathcal B^{(n)}=\mathcal B/\mathfrak m^n\mathcal B\)と書く．
+
+\begin{proposition}[指定された小拡大における同時持上げの障害]
+\label{ecr-simultaneous-obstruction}
+\(n\geq1\)とし，特殊化が包含\(W\hookrightarrow B_m\)となる
+\(k\)-線型写像\(s_n:W\to Z(\mathcal B^{(n)})_m\)を指定する．
+\(I_n=\mathfrak m^n/\mathfrak m^{n+1}\)と置くと，障害
+\[
+ \operatorname{ob}_n(s_n)\in I_n\otimes_k\mathcal K(W)
+\]
+が定まり，その消滅は，\(s_n\)を延長する
+\(s_{n+1}:W\to Z(\mathcal B^{(n+1)})_m\)の存在と同値である．
+障害は次の段への代表の選択には依存しないが，
+既に指定した\(s_n\)自体には依存し得る．
+\end{proposition}
+
+\begin{proof}
+\(s_n\)の頂点対角な線型リフト
+\(\widetilde s_n:W\to(\mathcal B^{(n+1)})_m\)を取る．
+\(z\in W\)，\(b\in B\)に対し，任意の\(b\)のリフト\(\widetilde b\)を用いて
+\[
+ D_z(b)=[\widetilde s_n(z),\widetilde b]
+       \in I_n\otimes_k B
+\]
+と定める．次数別平坦性により
+\(\mathfrak m^n\mathcal B/\mathfrak m^{n+1}\mathcal B=I_n\otimes_k B\)
+と同定した．\(\widetilde b\)の変更は\(\mathfrak m\)を含み，
+\(s_n\)の中心性と\(\mathfrak m I_n=0\)により交換子は変わらない．
+Leibniz則から\(D_z\in I_n\otimes\operatorname{Der}^S_m(B)\)であり，
+\(z\mapsto[D_z]\)は\(I_n\otimes\operatorname{Hom}(W,H_m)\)の元となる．
+
+\(w\)のリフトとして\(\widetilde s_n(w)\)を取れば
+\[
+ D_z(w)=[\widetilde s_n(z),\widetilde s_n(w)]=-D_w(z)
+\]
+である．従って障害は\(I_n\otimes\mathcal K(W)\)に入る．
+\(\widetilde s_n(z)\)を\(\widetilde s_n(z)+v_z\)，
+\(v_z\in I_n\otimes\bigoplus_i e_iB_me_i\)，へ変更すると，
+\(D_z\)は\(D_z+[v_z,-]\)へ変わる．
+このため外導分類は不変であり，中心リフトが存在すれば障害は零である．
+
+逆に障害が零なら，\(I_n\)と\(W\)の基底ごとに，
+\(D_z\)を表す内導分の係数\(v_z\)を選び，線型に延長する．
+\(\widetilde s_n(z)-v_z\)は全ての元と可換であり，求める同時リフトとなる．
+この議論に\(\Lambda\)の被約性は必要ない．
+\end{proof}
+
+\begin{theorem}[交代評価核の消滅による同時形式持上げ]
+\label{ecr-simultaneous-lifting}
+\(\mathcal K(W)=0\)なら，上の任意の完備平坦変形において
+包含\(W\subset Z(B)_m\)は\(W\to Z(\mathcal B)_m\)へ同時に持ち上がる．
+\(W=Z(B)_m\)なら，この次数の中心核全体は
+\(\Lambda\)上自由であり，任意の基底変更と可換である．
+\end{theorem}
+
+\begin{proof}
+命題\ref{ecr-simultaneous-obstruction}で\(n=1,2,\ldots\)と帰納し，
+整合する中心リフトを作る．\(\mathcal B_m\)の有限自由性と完備性から
+逆極限が\(\mathcal B_m\)内に存在し，全\(\mathfrak m^n\)を法として中心なので中心となる．
+
+\(W\)が中心全体なら，その持ち上げた基底は
+有限自由加群\(\bigoplus_i e_i\mathcal B_me_i\)の直和因子を張る．
+特殊fiberの交換子写像の階数を\(r\)とすると，ある\(r\)次小行列式が単元である．
+一方，中心切断の直和因子に対応する列は零であり，残る列の本数は\(r\)である．
+従って交換子写像は局所環上で\(\operatorname{diag}(I_r,0)\)へ分裂し，
+核の自由性と任意の基底変更との可換性が従う．
+\end{proof}
+
+\begin{remark}[実際の障害・中心関係・先行するbiderivationの議論]
+\label{ecr-alternating-scope}
+\(\mathcal K(W)\)は実際の障害が入る有限空間である．
+その非零元が全て変形方向に実現するとは限らず，
+核が非零であることだけから中心持上げの失敗は結論しない．
+これに対して，指定された小拡大の\(\operatorname{ob}_n(s_n)=0\)は
+その段での持上げの必要十分条件である．
+
+一次変形\(a*b=ab+\varepsilon\mu(a,b)\)では，
+\(z\mapsto[\mu(z,-)-\mu(-,z)]\)は
+\(Z(B)\)から\(\operatorname{HH}^1(B)\)への導分となる．
+実際，\(D_{zw}-zD_w-wD_z=-[\mu(z,w),-]\)である．
+従って中心関係\(F(z_1,\ldots,z_r)=0\)から
+\(\sum_i(\partial F/\partial z_i)(z)[D_{z_i}]=0\)という追加の必要条件を得る．
+高次では中心関係自体が変形し得るため，\(W\)のリフトだけを指定して
+未変形の\(F\)を補正なしに課すことはできない．
+交代評価条件は，そのような関係の固定を仮定せず全ての段階で成立する．
+
+評価\(\beta(z,w)=D_z(w)\)は一次には中心上の交代biderivationとなるが，
+双対数環上の一次変形だけではJacobi恒等式は保証されない．
+\(k[t]/(t^3)\)への平坦な延長があれば，交換子のJacobi恒等式を
+\(t^2\)の係数で読むことでJacobiを得る．
+全中心の線型リフトが一定次数まで中心となる形式変形からの
+Poisson構造とHochschild作用は
+\cite[Example 2.17(4)--(5)]{EtingofSchedler10}にあり，
+中心上自明な導分とbiderivationの消滅を組み合わせる方法は
+\cite[Lemma 2.7, Proposition 2.9]{Rains22}にある．
+本結果では楕円幾何による消滅を仮定せず，固定次数の核を実際に計算する．
+
+族の一次障害だけの消滅も，全形式持上げとは異なる．
+例えば量子平面に\(q=-1+t^2\)を代入すると一次変形は自明だが，
+\(t^2\)の係数で例\ref{ecr-quantum-plane-obstruction}の非零障害が現れる．
+以上は数学的な有限判定と持上げの証明であり，
+任意の候補点での評価行列を実行済みとする主張ではない．
+\end{remark}
+
+\subsubsection{選んだ形式中心の代数化}
 
 \begin{lemma}[選んだ形式中心の代数化]
 \label{ecr-algebraic-centres}
@@ -329,6 +509,28 @@ Frobenius双対と命題\ref{prop:frobenius-dual}，
 従って表示した\(N\)がこれらを全て含む．
 最後のホモロジーとその零化イデアルの計算はNoetherな可換環上で停止し，
 基点で非零の元の存在は前補題で証明済みである．
+\end{proof}
+
+\begin{corollary}[同時中心持上げによる有効AS開近傍]
+\label{ecr-alternating-recognition}
+定理\ref{ecr-effective-as-neighbourhood}の独立AS基点で，
+中心正則列の次数が全て \(m\) とする．
+その列を含む有限次元部分空間 \(W\subset Z(B_b)_m\) について
+\(\mathcal K(W)=0\) なら，個々の中心評価の単射性を仮定せずに，
+同じ有効なAS開近傍を構成できる．
+前半の有限行列の入力窓は
+\[
+ \max\{d(m-1)+2,\ m+2,\ 2m\}
+\]
+で足りる．これは後半のGr\"obner計算の次数上界ではない．
+\end{corollary}
+
+\begin{proof}
+定理\ref{ecr-simultaneous-lifting}で選択中心を同時に形式持上げし，
+補題\ref{ecr-algebraic-centres}で代数的中心切断へ降ろす．
+以後は定理\ref{ecr-effective-as-neighbourhood}の自由模型と
+有限ホモロジーの消去の証明をそのまま適用する．
+交代評価核の計算幅は補題\ref{ecr-alternating-finite}による．
 \end{proof}
 
 \subsubsection{全中心空間の維持と適用範囲}

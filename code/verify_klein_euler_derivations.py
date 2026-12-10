@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact degree-four S-derivations at the maintained Klein point t=2.
 
-as-decidability, 2026-12-10 / v0.16.
+as-decidability, 2026-12-10 / v0.17.
 
 The folded algebra has four vertices and four degree-one arrows at
 each vertex.  A degree-four derivation vanishing on S=QQ^4 sends each
@@ -23,9 +23,10 @@ against all relation equations.  No floating-point rank is used.
 With --period-two, certify the AS point 123/196 instead.  Its outer
 derivation space has dimension seven, and a universal linear syzygy
 shows that evaluation at any single quartic center has rank at most
-six.  Their joint evaluation is injective.  This mode preserves exact
-QQ representatives, the five center forms, and the compressed degree-
-eight action matrices in its optional certificate JSON.
+six.  An alternating rank-two normal form determines all single and
+joint evaluation ranks; evaluation at just z0,z1 is injective.  This
+mode preserves exact QQ representatives, the five center forms, and
+the compressed degree-eight action matrices in its optional JSON.
 """
 
 import argparse
@@ -211,6 +212,114 @@ def encode_derivation(positions):
             for p, a in product(range(4), repeat=2)]
 
 
+def period_two_action_normal_form(U, evaluations, quadratic_form, product_coordinates):
+    """Finite QQ identities giving every quartic-center evaluation rank.
+
+    The mathematical conclusion uses one additional elementary argument:
+    a nonzero product of two linear forms has quadratic rank at most two,
+    so it cannot be a nonzero multiple of the unique rank-three relation.
+    Consequently, multiplication by every nonzero quartic center is
+    injective on the five-dimensional space of quartic centers.
+
+    These are identities for actual derivations on central elements.
+    A Poisson structure or realization by a deformation obstruction is
+    not asserted here.
+    """
+    assert U.to_DM().rank() == 2
+    K = rational_kernel(U)
+    assert K.cols == 3
+    k = sp.Matrix([sp.Rational(29452978383750, 111243553349257),
+                   sp.Rational(292387050, 48011891821), 1, 0, 0])
+    assert K == sp.Matrix.hstack(k, sp.eye(5)[:, 3], sp.eye(5)[:, 4])
+
+    # B_ij = ev_zi(U_j).  All twenty-five degree-eight central vectors
+    # are multiples of Theta, which is independent of all quartic products.
+    values = {(i, j): evaluations[i]*U[:, j]
+              for i in range(5) for j in range(5)}
+    assert all(values[i, j] == -values[j, i]
+               for i in range(5) for j in range(5))
+    theta = values[0, 1]
+    assert theta[14] != 0
+    beta = sp.Matrix(5, 5, lambda i, j: values[i, j][14]/theta[14])
+    assert all(values[i, j] == beta[i, j]*theta
+               for i in range(5) for j in range(5))
+    assert beta.to_DM().rank() == 2 and (beta*K).is_zero_matrix
+    assert beta[0, 1] == 1 and beta[0, 2] == -k[1] and beta[1, 2] == k[0]
+    assert quadratic_form.to_DM().rank() == 3
+    assert (beta*quadratic_form).is_zero_matrix
+    assert product_coordinates.to_DM().rank() == 14
+    assert product_coordinates.row_join(theta).to_DM().rank() == 15
+
+    # Nonzero projection to the two non-Euler HH1 coordinates proves
+    # HH1 = Euler(V) direct sum im(U), without choosing inner representatives.
+    extra_minor = U[5:7, 0:2].det()
+    assert extra_minor != 0
+    X, Y = U[:, 1], -U[:, 0]
+    hh_basis = sp.eye(7)[:, :5].row_join(X).row_join(Y)
+    assert hh_basis.det() != 0
+
+    # The rank-three quadratic relation belongs to Sym^2(K).  It splits
+    # over QQ: in the new quartic basis x,y,C,A,B it is lambda*(C^2-A*B).
+    lam = quadratic_form[2, 2]
+    assert lam != 0 and quadratic_form[4, 4] == 1
+    discriminant_root = sp.sqrt(quadratic_form[3, 4]**2-quadratic_form[3, 3])
+    assert discriminant_root.is_Rational
+    mu_plus = quadratic_form[3, 4]+discriminant_root
+    mu_minus = quadratic_form[3, 4]-discriminant_root
+    assert mu_plus == sp.Rational(36125846, 14341933)
+    assert mu_minus == -sp.Rational(7155298, 6242343)
+    ca = sp.Matrix([0, 0, 0, mu_plus, 1])
+    cb = -sp.Matrix([0, 0, 0, mu_minus, 1])/lam
+    T = sp.Matrix.hstack(sp.eye(5)[:, 0], sp.eye(5)[:, 1], k, ca, cb)
+    assert T.det() != 0
+    normal_quadric = T.inv()*quadratic_form*T.inv().T/lam
+    expected_quadric = sp.zeros(5)
+    expected_quadric[2, 2] = 1
+    expected_quadric[3, 4] = expected_quadric[4, 3] = -sp.Rational(1, 2)
+    assert normal_quadric == expected_quadric
+    normal_beta = T.T*beta*T
+    expected_beta = sp.zeros(5)
+    expected_beta[0, 1], expected_beta[1, 0] = 1, -1
+    assert normal_beta == expected_beta
+    new_evaluations = [sum((T[j, i]*evaluations[j] for j in range(5)), sp.zeros(15, 7))
+                       for i in range(5)]
+    for i, matrix in enumerate(new_evaluations):
+        assert matrix*X == (theta if i == 0 else sp.zeros(15, 1))
+        assert matrix*Y == (theta if i == 1 else sp.zeros(15, 1))
+    assert [matrix.to_DM().rank() for matrix in new_evaluations] == [6, 6, 5, 5, 5]
+    assert evaluations[0].col_join(evaluations[1]).to_DM().rank() == 7
+    return {
+        'U_rank': 2, 'U_kernel_basis_columns': serialize_matrix(K),
+        'Euler_and_U_direct_sum_minor': str(extra_minor),
+        'alternating_form_beta': serialize_matrix(beta), 'beta_rank': 2,
+        'B_identity': 'E_i U_j = beta_ij Theta; Theta = E_0 U_1',
+        'theta_coordinates_in_fourteen_products_plus_eta': serialize_matrix(theta),
+        'theta_normalized_eta_coefficient_one': serialize_matrix(theta/theta[14]),
+        'beta_times_quadric_is_zero': True,
+        'new_quartic_basis_order': ['x', 'y', 'C', 'A', 'B'],
+        'new_quartic_basis_columns': serialize_matrix(T),
+        'quadric_scale_lambda': str(lam),
+        'normalized_quadric': 'C^2 - A*B',
+        'normalized_quadric_matrix': serialize_matrix(normal_quadric),
+        'normalized_beta': serialize_matrix(normal_beta),
+        'X_and_Y_HH1_columns': serialize_matrix(X.row_join(Y)),
+        'X_Y_values_on_new_quartic_basis': [['Theta', '0', '0', '0', '0'],
+                                           ['0', 'Theta', '0', '0', '0']],
+        'new_basis_individual_evaluation_ranks': [6, 6, 5, 5, 5],
+        'two_center_joint_evaluation_rank_z0_z1': 7,
+        'rank_strata_consequences': {
+            'zero_center': 0, 'nonzero_center_in_K': 5, 'center_outside_K': 6,
+            'K': 'span(C,A,B) = ker U = radical beta = image quadric',
+            'single_kernel_in_K': 'im U = span(X,Y)',
+            'single_kernel_outside_K': 'span(U(g))',
+            'nonzero_tuple_joint_rank': '5 + dim span(images in V/K)',
+            'two_center_joint_injectivity': 'beta(g,h) != 0'},
+        'scope': 'Finite matrix identities, with all-center conclusions deduced '
+                 'in the paper using injectivity of quartic multiplication and '
+                 'Theta independence. No Poisson extension, Jacobi identity, '
+                 'or realized deformation obstruction is inferred.'}
+
+
 def compute_period_two_certificate(report=lambda _: None):
     """A contrasting AS point where every single quartic evaluation fails.
 
@@ -385,6 +494,9 @@ def compute_period_two_certificate(report=lambda _: None):
             value += evaluations[b]*syzygy_coefficients[:, a]
         assert value.is_zero_matrix
     report('period-two evaluations: universal linear syzygy; rank at most six for every quartic center')
+    action_normal_form = period_two_action_normal_form(
+        syzygy_coefficients, evaluations, quadratic_form, image_coordinates[:, :15])
+    report('period-two action normal form: U rank two, Casimir quadric, exact rank strata')
     return {
         'parameter': str(parameter), 'field': 'QQ',
         'opposite_flattening_rank': 8,
@@ -415,6 +527,7 @@ def compute_period_two_certificate(report=lambda _: None):
         'universal_syzygy_coefficients': serialize_matrix(syzygy_coefficients),
         'universal_syzygy_normalization': 'coefficient of a2 in u6 equals 1',
         'universal_syzygy_system_sha256': matrix_digest(syzygy_system),
+        'center_action_normal_form': action_normal_form,
         'scope': 'Exact characteristic-zero derivations, with modular rank upper '
                  'bounds matched by explicit QQ lower bounds. All center evaluations '
                  'and the universal syzygy are computed over QQ. The independently '

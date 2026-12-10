@@ -1,8 +1,14 @@
 # 検証範囲
 
-2026-12-10 / v0.16
+2026-12-10 / v0.17
 
 ## 数学的点検
+
+`ecr-alternating-kernel`、`ecr-simultaneous-obstruction`、`ecr-simultaneous-lifting` は複数のAIとrootが独立に読解した。各小拡大の障害の代表独立性、内導分補正による必要十分性、同時liftと全中心の場合の任意基底変更、一次中心関係と高次での関係変形を確認した。交代核の非零性と実障害の存在を区別し、一次jetだけからJacobiを結論していない。
+
+`klein-centre-deformations.tex` 全体を複数のAIとrootが独立読解した。Uのrank2と中心作用表から全gの評価rank5/6・共同評価を導く論理、中心生成環の次元から高次の追加関係を排除する論理、中心正規化上自由性からK内の正則対を得る論理を確認した。同補完曲線の一般AS性は各有限bar開のgenerization、全次数DVR自由性は既存補題による。固定した一つのAS開近傍を仮定していない。一次障害rank2とgeneric rank137からSmith因子h,hを得ること、全接障害像rank1と一方向の障害rank2の違いも点検した。
+
+同節のPoisson構造は実際のDVR平坦形式族から構成し、Kの実中心リフトによる全中心に対するCasimir性を確認した。節点Rのfiber productと有限自由な道空間の等化子からM₄=R³⊕(s)²、剰余加群5次元と値像3次元の区別、認証域D(s)/V(t)を確認した。これは具体局所模型の構造計算であり、全候補の多変数Gröbner実装やAS locusの非開性の証明ではない。新規性の確定・形式証明・人間による独立確認は未実施である。
 
 `rco-liftable-centres`、`rco-effective-maximal-open`、`rco-fibre-constructible` の証明を、複数のAIとrootが独立に全文読解した。相対交換子核の特殊化像と局所・形式中心の同値、非負ホモロジー次数に集中する斉次P自由複体の完全fiberがD(∏Ann∩R)となること、H₀のR平坦性による任意基底変更後の完全性、正の重みによる各次数の有限自由性を確認した。さらに有限格子補間による係数イデアルの等式、有限個の道基底による全認証点の網羅、Schur complementがスキーム上零となる階数chartと任意基底変更可換性を点検した。非被約方向を切る層化・元のX上の中心延長・fiberwise点集合を区別する。この一般算法全体の実装・普遍候補上の実行は未実施である。
 
@@ -76,11 +82,15 @@ nc-p3の固定commit `9cf1a65a747d259e2f2dcf86189775659a1ed654` では、Euler�
 
 ## 実行した厳密計算
 
-`verify_klein_euler_derivations.py` のt=2モードは全QQ計算でPASS。各文字224未知数、条件行数(496,496,512,512)、rank(188,184,192,192)。Der=(36,40,32,32)、Inn=(33,38,32,32)、Z₄Euler=(3,2,0,0)と和のrank一致を検査した。統合前の実行は57.549秒、維持版でも再実行して同一証明書を確認した。canonical SHA256は `4d6fb0e6d6bdbb69f443b3c6e8c872ec55cfaab6f2d2c3f67324e137e0321ea5`。
+`verify_klein_euler_derivations.py` のt=2モードは全QQ計算でPASS。各文字224未知数、条件行数(496,496,512,512)、rank(188,184,192,192)。Der=(36,40,32,32)、Inn=(33,38,32,32)、Z₄Euler=(3,2,0,0)と和のrank一致を検査した。維持版を58.383秒で通し実行し、同一の証明書を確認した。canonical SHA256は `4d6fb0e6d6bdbb69f443b3c6e8c872ec55cfaab6f2d2c3f67324e137e0321ea5`。
 
-同じ維持コードの `--period-two --certificate-json build/klein-period-two-euler-certificate.json` は49.189秒でPASS。c=123/196で法1009の核次元上界と有理数列の下界が一致し、Der=(38,40,32,32)、Inn=(33,38,32,32)、HH¹=(5,2,0,0)を標数零で厳密認証した。端点0のA≤8、中心積rank14・二次関係rank3、追加中心ηを含む像rank15、五評価rank(6,6,6,5,5)、共同rank7、混合rank6、普遍一次syzygyの225×35系rank34は全てQQ計算。普遍syzygyを係数行列の恒等式として独立に再検査した。SHA256は `ff6ed4afe7a126fcd04504cd7ea7c1b461a446ac6ba3a2adc33de101e0397a82`。AS性は既存の独立証明を入力にし、全Z₈の次元は計算していない。
+同じ維持コードの `--period-two --certificate-json build/klein-period-two-euler-certificate.json` は49.885秒でPASS。c=123/196で法1009の核次元上界と有理数列の下界が一致し、Der=(38,40,32,32)、Inn=(33,38,32,32)、HH¹=(5,2,0,0)を標数零で厳密認証した。端点0のA≤8、中心積rank14・二次関係rank3、追加中心ηを含む像rank15、五評価rank(6,6,6,5,5)、共同rank7、混合rank6、普遍一次syzygyの225×35系rank34は全てQQ計算。普遍syzygyを係数行列の恒等式として独立に再検査した。さらにUのrank2・核3、全25個のE_iU_j=β_ijΘ、βのrank2、中心二次関係の有理正規形C²−AB、Euler像とimUの直和、二中心の共同評価rank7を全QQで検査した。canonical SHA256は `a5f184a19d2156fd4673b5f474766bdb1058544dad7d4916038632b2112a857f`。AS性は既存の独立証明を入力にし、全Z₈の次元は計算していない。
 
 `python3 code/verify_klein_tangent_space.py --certificate-json build/klein-tangent-certificate.json` は有理数上でPASS。二つの16×16 rank6条件から200×256行列を作りrank180、接核76、GL₄⁴軌道61、商15を確認した。文字別の商次元は5,2,4,4。全12係数のKlein構成への微分rank11、軌道との和65、商4で、U00,U01,V00,S00が独立。12本の座標曲線のrank6・偶位置交換を恒等的に検査し、各始点の双対146410と全Frobenius対合も再検査した。全代表・行列のcanonical SHA256は `5d5a7f7734a706994654cc91b93f5f649f2b33c86edda61cae4c4baf73359799`。一次計算から滑らかさ・全成分被覆・中心の高次持上げを推論しない。次元結果はnc-p3の既知結果の独立検算である。
+
+`python3 code/verify_klein_center_obstruction.py --certificate-json build/klein-center-obstruction-certificate.json` は自立通し実行8.423秒でPASS。QQ(t)上の同補完曲線の全cyclic rank6と偶位置交換・c一致、QQ候補接77・軌道61・商16、全A≤5の双数上の平坦性、δ₀のrank135、δ₁から余核への中心障害rank2・kernel K3を検査した。全関係の一次項を検査し、選んだpivot行だけで終えていない。canonical SHA256は `65e5bc46761e71c234d590abafa147bf88e15b17cfa138d8e72103a6dd876ce6`。全接の障害像rank1・核76は交代評価核の次元1とこの実非零例からの数学的帰結である。
+
+同コードの `--generic --certificate-json build/klein-same-completion-centers-certificate.json` は356.015秒で自立通しPASS。QQ(t)上でA≤5標準、E≤5の146410と全Frobenius対合、全四文字の中心核(1,2,0,0)、三つの正規化中心sectionの全交換子零を検査した。各係数のcでの正則性と、実際のc道基底への再還元後の独立rank3・Kとの一致も検査した。canonical SHA256は `e722491d0948a541ad27895cfc4a5347c6b4cb97e99dd4f62daef6460462f256`。同じ一般中心次元はrootの別実行でも確認した。原稿の全次数DVR平坦性・一般AS性・Smith形・節点模型は有限計算と本文の証明を組み合わせた結論であり、これらを全次数の直接行列計算や形式証明とは扱わない。
 
 `python3 code/verify_euler_center_obstruction.py` は標準ライブラリFractionのみの厳密QQ・双対数演算でPASS。q=−1の量子平面のDer₂=5、Inn₂=1、Z₂Euler=2、その和rank3をPBW乗法から再生成した。q=−1+εで中心障害Z₂→Der₂/Inn₂はrank2・核0で、変形後の二次中心はε〈x²,y²〉、旧中心への還元像0となる。canonical SHA256は `a12df32dc1fac80701c524f50318bc62fdd8d8ddc2bcd24f6b7b1c49e72a9dc9`。全非零qのAS平坦族における中心持上げの失敗を表す標準例であり、一般のAS locusの非開性を示すものではない。
 
@@ -170,9 +180,9 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 組版と編集環境
 
-日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は191頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。119・121・130・131頁を画像化し、相対中心の最大有効AS開集合の定理20.21、中心上有限なAS代数の中心正則正規化の命題20.25、全候補でのAS開近傍の系20.40、周期二で全ての単一中心評価が失敗する命題20.41と普遍syzygy (20.17) の表示を確認した。全AS locus・最適cutoff・族内同型分類、一般中心超曲面、全域GK次元、三次数認証、全域双対、中心模型・周期4認証・境界認証・自由cornerなども追加時に対象頁を画像確認済みである。全頁の目視検査は行っていない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は198頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。114・136・138頁を画像化し、交代評価核の消滅による同時形式持上げの定理20.14、四次中心が落ちる実際のAS局所変形の命題20.51、節点上の相対中心と二つの認証域の定理20.54の表示を確認した。相対中心の最大有効AS開集合、中心正則正規化、全候補でのAS開近傍、周期二での単一中心評価、全AS locus・最適cutoff・族内同型分類、一般中心超曲面、全域GK次元、三次数認証、全域双対、中心模型・周期4認証・境界認証・自由cornerなども追加時に対象頁を画像確認済みである。全頁の目視検査は行っていない。
 
-TeXソース43本、重複なしlabel464個、参照760箇所、引用キー43個を確認した。全inputと参照、Markdown内のローカルリンク、Python30本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
+TeXソース44本、重複なしlabel482個、参照787箇所、引用キー43個を確認した。全inputと参照、Markdown内のローカルリンク、Python31本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 
@@ -182,7 +192,7 @@ PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外で�
 - d≥4の全候補を覆う有効なKoszul証明書族、または有限認識の不可能性の証明。
 - 非PBW Clifford商に加え、中心上有限でないS(1,2,3)の三次商でも有限行列を実現した。非中心正規元・有限周期indexedへの理論拡張も、独立認証済みのambient分解と正則正規元を入力する定理として証明した。最小周期4の具体入力ではAS性・中心四次族・周期両立を独立認証したが、その商の高次ホモトピー全行列は未計算。これらの入力の全対象での有限認証、一般の最小周期d、全対象被覆は未解決。奇数mで2m≤dの追加条件の自動性や必要十分性も未証明。
 - 構成的Rosenlichtの全候補空間に対する実装・実行。現在は既知アルゴリズムへの数学的帰着。
-- 一般次元の相対中心最大開算法・階数層化後の固定次数型認識の具体実装と、得られる認証域で覆えないAS点の認証。t=2の接空間・中心の全成分持上げはnc-p3の既存結果で、接次元とKlein商方向は独立再計算済み。曲線のAS locus・δ全係数・最小内部cutoff7・族内indexed/shift同型分類は決定済みであるが、各fiber自身の全周期、入力極の別チャートでの延長、次数7の障害を任意に遅らせる構造は未解決。
+- 一般次元・全候補での相対中心最大開算法と階数層化後の固定次数型認識の具体実装、得られる認証域で覆えないAS点の認証。二変数節点局所模型では相対中心の有限表示と二つの認証域を明示的に計算済みである。t=2の接空間・中心の全成分持上げはnc-p3の既存結果で、接次元とKlein商方向は独立再計算済み。元の曲線のAS locus・δ全係数・最小内部cutoff7・族内indexed/shift同型分類は決定済みであるが、各fiber自身の全周期、入力極の別チャートでの延長、次数7の障害を任意に遅らせる構造は未解決。
 - 関連文献の網羅的な新規性調査、形式証明器による検証、人間による独立した原稿全体の確認。
 
 本ファイルは検証の現在地を記す。main反映とresearch-hub更新の成否は、それぞれ実際のリモート内容で確認する。

@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.16。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.17。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -260,6 +260,8 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 - `sections/klein_two_doublets.tex`、`thm:klein-two-doublets-generic`：U,V,Sを動かす12入力の有理構成。本稿の接計算では微分rank11、軌道商rank4を再生成する。
 - `sections/twenty_conormal_component.tex`、`thm:full-fifteen-component`：基点の局所一意な滑らかな76次元候補成分と、片側対称因子を扱う。
 - `sections/symmetric_center_cover.tex`、`thm:symmetric-center-cover`：t=2を含む全成分開近傍のAS性、四次中心5本、P自由な全中心P{1,z,y,zy}と関係を扱う。従ってこの基点の全15商方向の中心一次持上げは既知結果の帰結である。
+
+本稿の同時持上げは、上記の外導分障害を同次数中心Wの全体について線型に集め、評価の交代条件で有限核に制限するものである。Rainsの式(2.16)–(2.20)にある内導分補正・中心からHH¹への導分と、Etingof–Schedler Example 2.17(4)の実形式変形からのPoisson作用を一次本文で再照合した。一次双数変形だけにはJacobiを要求せず、同補完曲線については全次数DVR平坦性を別に証明してPoisson構造を得る。cの評価階数層、同補完曲線の中心3→5と節点認証模型は維持入力と有限行列から導くが、同形の既存結果の不存在や初出は主張しない。補完の入力構成自体はnc-p3からの既存入力である。
 
 本稿 `ecr-evaluation-lifting` はEuler分解を、各中心元への外導分評価の単射性として整理する。`ecr-effective-as-neighbourhood` は任意次元・固定有限周期において、選択中心の代数化、有限窓でのP自由性、P上の有限Koszulホモロジーの消去に接続する。一般化の新規性・外部先行研究との重複は未確定。nc-p3の全成分・全中心定理の証明依存と全計算を本repoで独立監査したとは主張せず、本稿の一般定理の前提にも用いない。
 

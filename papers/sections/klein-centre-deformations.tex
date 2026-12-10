@@ -1,0 +1,343 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.17
+\subsection{周期二の中心作用と中心が跳ぶ局所変形}
+\label{kcd-section}
+
+命題\ref{kpf-period-two-evaluation}の普遍syzygyを，
+交代評価核と実際の変形の両方から調べる．
+以下では \(c=123/196\)，\(B=B(c)\)，
+\(V=Z(B)_4\)，\(H=\operatorname{HH}^1(B)_4\) とする．
+保持する曲線 \(w(t)\) と，別の補完を選んだ曲線を同じ点で比較し，
+fiberごとの中心認証と相対中心による開認証を区別する．
+
+\subsubsection{中心作用の正規形と全評価階数}
+
+\begin{proposition}[周期二の点の中心作用]
+\label{kpf-period-two-action-normal-form}
+普遍syzygyの写像 \(U:V\to H\) は階数2を持ち，
+\(\mathcal K=\ker U\) は3次元である．
+\(V\) の有理基底 \(x,y,\alpha,\beta,\gamma\)，
+\(H\) の元 \(\partial_x,\partial_y\)，および
+四次中心の積の張る部分空間に含まれない \(\Theta\in Z(B)_8\) を選んで
+\begin{gather}
+ \mathcal K=\langle\alpha,\beta,\gamma\rangle,\qquad
+ \ker(\operatorname{Sym}^2V\to B_8)=
+       \mathbb Q(\gamma^2-\alpha\beta),\label{kcd-central-quadric}\\
+ H=V\,\mathrm{eu}\oplus\mathbb Q\partial_x\oplus\mathbb Q\partial_y,
+ \label{kcd-action-splitting}\\
+ \partial_x(x)=\Theta,\quad\partial_x(y)=0,\quad
+ \partial_y(x)=0,\quad\partial_y(y)=\Theta,\qquad
+ \partial_x(\mathcal K)=\partial_y(\mathcal K)=0
+ \label{kcd-action-table}
+\end{gather}
+とできる．全ての非零 \(g\in V\) に対して
+\[
+ \rank(\operatorname{ev}_g)=
+ \begin{cases}5&g\in\mathcal K,\\6&g\notin\mathcal K,\end{cases}
+ \qquad
+ \ker(\operatorname{ev}_g)=
+ \begin{cases}\operatorname{im}U&g\in\mathcal K,\\
+ \mathbb Q U(g)&g\notin\mathcal K.
+ \end{cases}
+\]
+少なくとも一つが非零の中心列 \(g_1,\ldots,g_r\) の共同評価の階数は
+\[
+ 5+\dim\langle\overline g_1,\ldots,\overline g_r\rangle_{V/\mathcal K}
+\]
+である．特に \(z_0,z_1\) の二中心の共同評価は単射である．
+定義\ref{ecr-alternating-kernel}の交代評価核は
+\(\mathcal K(V)=\mathbb Q U\) となる．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_euler_derivations.py} の
+\texttt{--period-two} は，命題\ref{kpf-period-two-evaluation}の
+225行35列の系の階数34に加えて，次の有理行列恒等式を検査する．
+\[
+ \rank U=2,\qquad
+ \mathcal K=\left\langle
+ \frac{29452978383750}{111243553349257}z_0+
+ \frac{292387050}{48011891821}z_1+z_2,\ z_3,\ z_4
+ \right\rangle .
+\]
+\(E_i\) を \(z_i\) における評価行列，\(U_j=U(z_j)\) とすると
+\[
+ E_iU_j=-E_jU_i=b_{ij}\Theta,\qquad
+ \Theta=E_0U_1,\qquad \rank(b_{ij})=2,\quad\ker(b_{ij})=\mathcal K.
+\]
+\(\Theta\) の追加中心 \(\eta\) への係数は非零である．
+また \(U_0,U_1\) の非Euler成分は独立なので，
+\(H=V\,\mathrm{eu}\oplus\operatorname{im}U\) である．
+二次関係の対称行列を \(Q:V^*\to V\) とすると，
+\((b_{ij})Q=0\)，\(\rank Q=3\) を得る．
+従ってその像は \(\mathcal K\) であり，関係は
+\(\operatorname{Sym}^2\mathcal K\) 内の非退化二次式となる．
+有理数上の明示的な変数変換で \(\gamma^2-\alpha\beta\) にできることも検査する．
+\(x=z_0,y=z_1,\partial_x=U_1,\partial_y=-U_0\) とすれば
+式\eqref{kcd-action-table}を得る．
+全変数変換と25個の値の係数は，証明書の
+\texttt{center\_action\_normal\_form} から再生成できる．
+
+非零 \(g\in V\) による \(V\to B_8\) の乗法は単射である．
+非零線型式の積は階数高々2なので，
+階数3の唯一の二次関係の非零倍にはなれないからである．
+\(g=u x+v y+k\)，\(k\in\mathcal K\) と書くと
+\[
+ \operatorname{ev}_g(f\,\mathrm{eu}+a\partial_x+b\partial_y)
+       =4gf+(au+bv)\Theta .
+\]
+右辺の二項は独立な部分空間に属し，第一項は \(f\) について単射である．
+従って単一評価の全階数と核が従う．
+\(U(g)=v\partial_x-u\partial_y\) も上の作用表と \(U|_{\mathcal K}=0\) から従う．
+複数の評価を縦に並べれば，追加二導分への条件は
+行ベクトル \((u_j,v_j)\) の張る空間に一致する．
+最後に，交代評価核の方程式は既に認証した225行35列の系そのものである．
+\end{proof}
+
+\begin{corollary}[四次中心生成環と残る正則列の長さ]
+\label{kpf-period-two-quartic-center-ring}
+四次中心が生成する部分環は
+\[
+ R_4=\mathbb Q[Z(B)_4]
+       \simeq\mathbb Q[x,y,\alpha,\beta,\gamma]/(\gamma^2-\alpha\beta)
+\]
+である．\(\mathbb Q[\mathcal K]\) は次元2の二次錐の座標環であり，
+\(\mathcal K\) から取れる中心正則列の最大長は厳密に2である．
+\(R_4\) を全中心とは同一視していない：
+\(\Theta\in Z(B)_8\setminus(R_4)_8\) である．
+\end{corollary}
+
+\begin{proof}
+この点では四つの四次中心からなる正則列とその上の有限自由性を
+独立に認証している．従って \(B\) は \(R_4\) 上有限で，\(\dim R_4=4\) である．
+\(\gamma^2-\alpha\beta\) は既約なので，表示した次元4の整域から
+\(R_4\) への全射に非零核があれば次元が下がる．従って核は零である．
+\(P=\mathbb Q[x,y,\alpha,\beta]\) 上 \(R_4\) は有限であり，
+\(B\) も \(P\) 上有限となる．その部分加群である \(Z(B)\) も \(P\) 上有限なので，
+\(P\) は中心の斉次Noether正規化である．
+命題\ref{rco-central-finite-regular}から \(B\) は \(P\) 上自由であり，
+特に \(\alpha,\beta\) は中心正則対となる．
+一方，正次数の斉次中心正則列は代数的に独立である．
+これは非零斉次多項式関係の最初の変数の最小冪を正則性で消去し，
+その変数で割った商へ移る帰納法で分かる．
+従って次元2の \(\mathbb Q[\mathcal K]\) から長さ3の正則列は取れない．
+\end{proof}
+
+\subsubsection{同じAS点を通る中心降下の実変形}
+
+式\eqref{ike-tensor}の \(U,V\) を固定し，今度は両方の補完を
+\[
+ S(t)=S^\circ(t)=\begin{pmatrix}t&1\\5&3\end{pmatrix}
+\]
+とする．得られるテンソルを \(w^\circ(t)\)，二次代数を \(A^\circ(t)\)，
+折り畳みを \(B^\circ(t)\) と書く．これは保持している \(w(t)\) とは別の曲線であり，
+\(w^\circ(c)=w(c)\) となる．二つのcompletionの選択に由来する曲線という意味で用い，
+全候補の既約成分をこの二曲線だけで分類したとは主張しない．
+
+\begin{proposition}[次数四の中心が落ちるAS局所変形]
+\label{kcd-center-jump}
+\(D=\mathbb Q[t]_{(t-c)}\)，\(h=t-c\)，\(F=\mathbb Q(t)\) とする．
+\(w^\circ\) は \(c\) の開近傍で全候補 \(Q_4\) に属し，
+\(D\) 上の各次数成分は有限自由である．
+特殊fiber \(A(c)\) と一般fiber \(A^\circ_F\) はともにAS正則である．
+四次中心について次が成り立つ．
+\begin{enumerate}
+ \item \(\dim_F Z(B^\circ_F)_4=3\) であり，Klein文字ごとの次元は
+ \(1,2,0,0\) である．特殊fiberの次元は \(3,2,0,0\)，合計5である．
+ \item 相対中心の特殊化像は厳密に \(\mathcal K\) である．
+ 元の曲線では同じ像が \(V\) 全体であったことと対照的である．
+ \item 交換子行列 \(\delta_{4,D}:D^{140}\to D^{896}\) は，
+ 可逆な行列による左右変換で，135個の単位成分，2個の成分 \(h\)，
+ 3個の零列を持つ対角形にできる．
+\end{enumerate}
+従って，この曲線の一般点は次数型 \((4,4,4,4)\) の中心正則列を持たず，
+\(c\) はそのfiberwise認証域に属する．この固定次数型の認証域は開ではない．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_center_obstruction.py} は，
+\(w^\circ\) の全巡回flatteningの階数6，偶位置交換の恒等式，
+および \(c\) での一致を \(\mathbb Q(t)\) 上で検査する．
+\(c\) では双対が146410型で全Frobenius対合が完全である．
+有限二次性検査とapolar成分の階数条件はこの点を含む開条件なので，
+曲線を縮めれば \(Q_4\) への射になる．
+補題\ref{ecr-local-flatness}により \(D\) 上の全次数成分は自由である．
+
+一般点のAS性には，無限個の開条件の共通部分の開性を仮定しない．
+各内部次数 \(N\) の有限bar開集合 \(U_N\) は独立AS点 \(c\) を含むため，
+この整な曲線の一般点も含む．これは全ての \(N\) について個別に成立し，
+一般fiberの全Koszul完全性を与える．Frobenius双対と合わせてAS性を得る．
+この論証は，\(c\) を含む一つの開集合の全複素fiberがASであることまでは与えない．
+
+同コードの \texttt{--generic} は，\(\mathbb Q(t)\) 上で
+\(A^\circ_{\leq5}\)，双対の次数5までと全Frobenius対合，
+交換子核を厳密に計算する．中心の三つの基底を有理函数として正規化すると
+全係数は \(c\) で正則であり，特殊fiberで独立な
+\(\mathcal K\) の基底へ特殊化することを全語で確認する．
+従って \(\mathcal K\) は実際に相対中心の特殊化像に含まれる．
+逆に，DVR上の交換子核は飽和部分加群であり，その階数は一般点の核次元3である．
+よってその特殊化像も3次元で，厳密に \(\mathcal K\) となる．
+
+既定のコードは独立に，\(t=c+\varepsilon\) として全次数5以下の商を
+\(\mathbb Q[\varepsilon]/(\varepsilon^2)\) 上で作る．
+元の関係だけでなく全関係挿入の一次項を検査し，有限自由性を認証する．
+\(\delta_4=\delta_0+\varepsilon\delta_1\) と書くと，
+\[
+ \ker\delta_0\longrightarrow\operatorname{coker}\delta_0,\qquad
+ z\longmapsto[\delta_1z]
+ \tag{\(\ast\)}
+\]
+の階数は2で，核は \(\mathcal K\) となる．
+特殊階数135，一般階数137の間の二つの非単元Smith因子は，
+一次法線写像 \((\ast)\) の階数2により，ともに \(h\) の一次である．
+これで対角形を得る．
+最後に，長さ4の同次数の中心正則列は線型独立でなければならないので，
+一般点の三次元の中心空間からは取れない．
+\end{proof}
+
+\begin{corollary}[全候補での中心障害と相対認証の限界]
+\label{kcd-full-candidate-obstruction}
+\(c\) における全候補 \(Q_4\) のアファインテンソル表示の接次元は77，\(\GL_4^4\)-軌道の接次元は61である．
+全中心の一次持上げ障害写像
+\[
+ T_{w(c)}Q_4\longrightarrow
+       \operatorname{Hom}_{\mathbb Q}(V,H)
+\]
+の像は交代評価核 \(\mathcal K(V)=\mathbb Q U\) 全体であり，
+その階数は1，核の次元は76である．
+一方，\(w^\circ{}'(c)\) という一方向を固定した \(V\to H\) の階数は2である．
+この二つの階数を区別する．
+
+全候補上の相対中心の特殊化像は \(\mathcal K\) に含まれる．従って
+\[
+ c\notin\mathcal O^{\mathrm{rel}}_{(4,4,4,4)}(Q_4),
+ \qquad
+ c\in\mathcal C_{(4,4,4,4)}(Q_4).
+\]
+その相対四次中心から取れる正則列の長さは高々2である．
+この結論は，\(Q_4\) のAS locusの非開性を意味しない．
+\end{corollary}
+
+\begin{proof}
+コードは200行256列のrank条件の接行列を有理数上で構成し，
+階数179を得る．文字別の候補接次元は \(19,18,20,20\)，
+軌道接次元は \(13,16,16,16\) であり，商の次元は \(6,2,4,4\) である．
+ここで候補接には偶位置交換の対称性を課していない．
+
+全候補の任意の接方向は，補題\ref{ecr-local-flatness}により
+次数別平坦な一次変形を与える．
+命題\ref{ecr-simultaneous-obstruction}から，その障害は一次元の
+\(\mathcal K(V)\) に入る．前命題の具体方向の障害は非零なので，
+全写像の像もこの一次元空間全体である．
+\((\ast)\) の余核は内導分による補正を割っており，
+その非零性は外導分としての非零性と同値である．
+
+全候補上へ延長する中心は，その具体曲線の一次方向へも延長するため，
+その値は \(\mathcal K\) に含まれる．
+系\ref{kpf-period-two-quartic-center-ring}が正則列長の上界2を与える．
+一方，特殊fiber自体は既認証の四次中心正則列を持つ．
+全候補上での相対像と \(\mathcal K\) の等号，およびそのAS開近傍の存在は，
+ここでは未決定のままである．
+\end{proof}
+
+\begin{corollary}[中心の非零Poisson構造]
+\label{kcd-center-poisson}
+同補完曲線の \(h\)-進完備化は \(Z(B)\) 上に非零のPoisson括弧を定める．
+その四次中心への制限は，非零定数 \(\lambda\) に対し
+\[
+ \{x,y\}=\lambda\Theta,\qquad
+ \{\mathcal K,Z(B)\}=0
+\]
+を満たす．従って \(\mathbb Q[\alpha,\beta,\gamma]/(\gamma^2-\alpha\beta)\)
+はPoisson中心に含まれる．これは全Poisson中心の決定ではない．
+また \(R_4\) 自体は括弧で閉じない．
+\end{corollary}
+
+\begin{proof}
+次数別平坦な形式変形で，特殊fiberの中心元の任意のリフトを用いて
+\[
+ \{z,w\}=\left.h^{-1}[\widetilde z,\widetilde w]\right|_{h=0}
+\]
+と定義する．リフトの変更に依存しない．任意の \(\widetilde a\) に対して
+\([[\widetilde z,\widetilde w],\widetilde a]\in h^2\mathcal B\) なので，
+値は特殊fiberの全中心に入る．Leibniz則は交換子の積公式から，
+Jacobi恒等式は三重交換子の和を \(h^2\) で割って特殊化することで従う．
+これは\cite[Example 2.17(4)]{EtingofSchedler10}の標準的な構成である．
+今回の障害は非零な \(U\) の倍数であり，その中心評価は
+命題\ref{kpf-period-two-action-normal-form}の交代形式で与えられるから，
+\(\{x,y\}\) は \(\Theta\) の非零倍となる．
+\(\mathcal K\) の全ての元は実際の形式中心へ持ち上がるため，
+任意の特殊中心元との括弧が零となる．
+\(\Theta\notin (R_4)_8\) なので \(R_4\) はPoisson部分代数ではない．
+\end{proof}
+
+\subsubsection{二枝を貼った二変数局所族での認証域の計算}
+
+\begin{theorem}[相対中心認証の明示的な節点模型]
+\label{kcd-nodal-recognition}
+二曲線を \(c\) で貼り合わせた基礎
+\[
+ R=\mathbb Q[s,t]_{(s,t)}/(st),\qquad
+ \widetilde w(s,t)=w(c+s)+w^\circ(c+t)-w(c)
+\]
+を考える．全テンソルの分母はこの局所環で可逆である．
+\(t=0\) が元の曲線，\(s=0\) が同補完曲線である．
+対応する相対四次中心加群 \(M_4\) とその節点での特殊化像は
+\[
+ M_4\simeq R^3\oplus(s)^{\oplus2},
+ \qquad
+ \dim_{\mathbb Q}(M_4\otimes_R\mathbb Q)=5,\qquad
+ L_4(0)=\mathcal K,\quad\dim L_4(0)=3 .
+\]
+この局所族では，次数型 \(\mathbf e=(4,4,4,4)\) の二つの認証域は厳密に
+\[
+ \mathcal O^{\mathrm{rel}}_{\mathbf e}(\operatorname{Spec}R)=D(s),
+ \qquad
+ \mathcal C_{\mathbf e}(\operatorname{Spec}R)=V(t)
+\]
+である．相対中心の有限表示では，五つの生成元のうち最後の二つだけが
+関係 \(t u_4=t u_5=0\) を持ち，その二生成元の中心値は節点で零となる．
+\end{theorem}
+
+\begin{proof}
+この基礎は
+\[
+ R\simeq
+ \mathbb Q[s]_{(s)}
+ \mathbin{\times}_{\mathbb Q}
+ \mathbb Q[t]_{(t)}
+\]
+である．両曲線のrank条件は各枝で成立し，\(R\) は両枝への写像で単射なので，
+貼り合わせたテンソルも同じrank方程式を満たす．
+節点の可逆な小行列式と有限二次性検査により，全候補の局所族になる．
+補題\ref{ecr-local-flatness}から，各次数成分は \(R\) 上有限自由である．
+
+元の枝の四次中心加群を \(M_{\mathrm{old}}\)，
+同補完枝のそれを \(M_{\mathrm{same}}\) と書く．
+有限自由な交換子行列について等化子を取ると
+\[
+ M_4=M_{\mathrm{old}}\mathbin{\times}_{V}M_{\mathrm{same}} .
+\]
+前者は自由階数5で剰余像が \(V\) 全体，後者は自由階数3で剰余像が
+\(\mathcal K\) である．\(\mathcal K\) の基底へのリフトを両枝で揃え，
+\(V/\mathcal K\) の二基底を元の枝でだけ補う．
+前の三つは \(R^3\) を張り，後の二つは剰余値を零にするため \(s\) の倍数で
+なければならない．従って \(M_4\simeq R^3\oplus(s)^2\) となる．
+\((s)\simeq R/(t)\) なので剰余加群自体は5次元だが，
+追加二生成元は道空間へ写すと \(s\) の倍数となり，節点で消える．
+このため剰余加群とその中心値の像を同一視できない．
+
+\(\operatorname{Spec}R\) の三点のうち，元の枝の一般点では
+四次中心正則列が存在して相対的にも延びる．
+同補完枝の一般点は四次中心が3次元であり，この次数型の正則列を持たない．
+節点のfiberは既認証の四次中心正則列を持つ一方，
+相対値は \(\mathcal K\) に限られるため，そのような列を延長できない．
+以上が二つの集合の等式を与える．
+
+これは全候補の多変数Gr\"obner計算を実行したという意味ではない．
+具体的な二枝の局所模型では，計算済みの交換子核と一次法線写像から，
+相対中心の有限表示と開条件 \(s\ne0\)，fiberwise条件 \(t=0\) まで出力した，
+という主張である．有限型の二曲線の和でも，元の枝の既知の非AS点と
+同補完枝の中心階数の他の例外を有限個除いて縮めれば，同じ等式が成立する．
+この最後の縮小に，同補完枝の全fiberのAS性は必要ない．
+\end{proof}

@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.16}
+\date{2026年12月10日\quad v0.17}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -137,7 +137,13 @@ AS点の集合も有効可構成に決定し，局所閉の中心固定証明書
 ただし量子平面の根の位数から，必要な中心次数には一般の一様上界がない．
 具体的な四次元族では，\(t=2\)のEuler条件を有理数上で認証する一方，
 最小周期二の点では全ての単一四次中心評価が非単射となる恒等式を得る．
-後者も曲線上の相対中心法では認証できる．
+後者も元の曲線上では相対中心法で認証できるが，
+同じ点を通る別のAS局所変形では四次中心が五次元から三次元へ落ちる．
+中心の同時持上げを支配する有限な交代評価核を定義し，
+この実変形でその非零障害が実現することを有理数上で認証する．
+二枝を貼った節点局所族では，相対中心の有限表示が
+\(R^3\oplus(s)^2\)，相対認証域が \(D(s)\)，fiberwise域が \(V(t)\) となる．
+実形式変形が全中心に与える非零Poisson構造も記述する．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
 \end{abstract}
@@ -507,7 +513,36 @@ AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
 （命題\ref{kpf-period-two-evaluation}）．
 全\(g\)についての主張は225行35列の有理線型系から得る普遍一次syzygyによる．
 五中心の共同評価は階数7なので，中心全体に自明な外導分があるという意味ではない．
-同点も曲線上の相対中心認証域に入るため，二つの十分条件の適用範囲を具体的に分離できる．
+同点も元の曲線上の相対中心認証域に入る．
+一方，同次数中心空間 \(V\) の同時持上げには，
+中心評価が交代となる写像 \(V\to\operatorname{HH}^1_4\) の有限核
+\(\mathcal K(V)\) を使える（命題\ref{ecr-simultaneous-obstruction}）．
+その消滅は任意の完備平坦変形で全 \(V\) を持ち上げる十分条件となる．
+この周期二の点では \(\mathcal K(V)=\mathbb Q U\)，
+\(\rank U=2\) となり，単一・共同評価の全階数を決定する
+（命題\ref{kpf-period-two-action-normal-form}）．
+
+さらに \(S'=S\) とした別の同補完曲線を構成すると，
+特殊fiberと一般fiberはASのまま，四次中心の次元は特殊で5，一般で3となる．
+次数5までの有理数上の一次計算が階数2の実中心障害を与え，
+函数体上の中心計算が，相対中心の特殊化像を
+\(\mathcal K=\ker U\) と決定する（命題\ref{kcd-center-jump}）．
+全候補接は77次元で，全中心の一次持上げ接は76次元となる．
+従ってこの点では，全候補上へ四次中心正則列を延長できない
+（系\ref{kcd-full-candidate-obstruction}）．
+中心生成部分環は
+\(\mathbb Q[x,y,\alpha,\beta,\gamma]/(\gamma^2-\alpha\beta)\) であり，
+残る三中心から取れる正則列の最大長は2である．
+実形式変形は全中心に非零のPoisson括弧を与え，残る三中心はCasimirとなる．
+
+二曲線を節点 \(R=\mathbb Q[s,t]_{(s,t)}/(st)\) 上で貼ると，
+相対四次中心加群は \(R^3\oplus(s)^2\) となる．
+その剰余加群は5次元でも，中心値の像は3次元である．
+次数型 \((4,4,4,4)\) の相対認証域は \(D(s)\)，
+fiberwise認証域は \(V(t)\) と厳密に計算できる
+（定理\ref{kcd-nodal-recognition}）．
+これは具体的な二枝局所模型の実行であり，
+全候補の多変数Gr\"obner計算やAS locusの非開性の証明ではない．
 
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
@@ -640,6 +675,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/relative-centre-open}
 \input{sections/period-four-family}
 \input{sections/klein-parameter-family}
+\input{sections/klein-centre-deformations}
 \input{sections/curve-central-saturation}
 \input{sections/klein-boundary-certificates}
 \input{sections/klein-local-obstruction}
@@ -867,8 +903,13 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 導分条件を独立に認証した．さらに定理\ref{rco-effective-maximal-open}は，
 指定次数の中心正則列が元の族上で局所延長するAS点を，
 既知の基点や導分条件なしにちょうど取り出す．
-次の優先課題は，この相対中心算法を多変数の係数chartへ実装し，
-出力される有限認証開集合とその残余域を具体的な方程式で記述することである．
+同次数中心の交代評価核の消滅も，系\ref{ecr-alternating-recognition}により
+有効なAS開近傍を与える．周期二の点を通る二枝の節点局所模型では，
+相対中心の有限表示と認証域 \(D(s)\)，\(V(t)\) を実際に得た
+（定理\ref{kcd-nodal-recognition}）．
+次の優先課題は滑らかな多変数の係数chartで同じ算法を実装し，
+同補完曲線で四次中心を失う方向には，別次数の中心・正規切断・
+幾何的証明書を用いて認証域を広げることである．
 中心が跳ぶ閉部分族では相対核をその基礎上で計算し直す必要があり，
 固定次数型では系\ref{rco-fibre-constructible}が有限回の階数層化でこの過程を完了する．
 しかし中心次数の一様有界性は一般には成り立たないので，
