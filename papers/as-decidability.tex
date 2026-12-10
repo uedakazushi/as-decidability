@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.19}
+\date{2026年12月10日\quad v0.20}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -148,12 +148,16 @@ AS点の集合も有効可構成に決定し，局所閉の中心固定証明書
 同補完曲線の一般AS fiberがその全中心上でも有限でないことを証明する．
 従ってどの次数型の中心正則列による有限認証もこの一般点を覆わない．
 代わりに二つの二次正規族を明示し，残る三中心がその二次積であること，
-局所基礎上で二族が正則列をなすことを示す．
+入力曲線の全域で二族が正則列をなすことを示す．
 任意の次数四直線束列の楕円切断代数について，評価核から全最小線型分解を構成し，
 二次性と左右Koszul性を証明する．有限な同型グラフの認証により，
 Kleinコサイクルで捩った正規商全体をこの切断代数へ同定する．
 中間商のKoszul性を仮定しない二段の正規拡大認識と合わせ，
-同補完曲線の明示的非空開集合上でAS性を独立に認証する．
+同補完曲線の全入力域 \(\mathbb C\setminus\{5/3\}\) でAS性を独立に認証する．
+滑らかな商の認証は六つの幾何chartと五つの代数chartで覆い，
+残る五つのfiberは，二つの滑らかな二次曲線が二点で交わる節点曲線の
+切断代数として扱う．この場合も，任意の多重次数 \((2,2)\) の束列について
+評価核の成分ごとの分裂型から全最小線型分解を構成する．
 必要な代数計算は元の代数と中間商の次数四，双対の次数五までであり，
 既知AS特殊点や全次数Hilbert級数を入力しない．
 さらに，この交換子行列のSmith形から，任意の基底変換
@@ -586,9 +590,17 @@ AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
 二つの正規元の次数一・二における左右単射性と有限Frobenius双対を併用すれば，
 中間商のKoszul性を仮定せずに元の代数のAS性へ戻せる
 （定理\ref{enr-two-normal-criterion}）．
-この独立認証を \(t=2\) と，一変数の明示的非空開集合 \(D(P)\) で実行する
+この独立認証を \(t=2\) と，商曲線が滑らかな全開域で実行する
 （定理\ref{ker-independent-at-two}，\ref{ker-explicit-open}）．
-除外根を非ASとする必要十分判定ではなく，指定した幾何的証明書の十分な開域である．
+異なる有限chartの除外積の最大公約数を取ることで，
+証明書の基底選択に由来する例外を全て除く．
+さらに五つの境界fiberでは，商が二つの滑らかな二次曲線の節点和となる．
+任意の多重次数 \((2,2)\) の束列について評価核の分裂型から全線型分解を構成し
+（定理\ref{nec-koszul-section-algebra}），同じ二正規元認識を適用する．
+従って，同補完曲線の全入力域 \(t\ne5/3\) がAS locusである
+（定理\ref{ker-full-as-locus}）．
+これは先の異補完曲線の五つの非AS点と異なる挙動であり，
+両曲線のパラメータと証明書を混同しない．
 
 二曲線を節点 \(R=\mathbb Q[s,t]_{(s,t)}/(st)\) 上で貼ると，
 相対四次中心加群は \(R^3\oplus(s)^2\) となる．
@@ -771,6 +783,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/central-finiteness-obstruction}
 \input{sections/klein-normal-pencil}
 \input{sections/elliptic-section-certificates}
+\input{sections/nodal-elliptic-certificates}
 \input{sections/elliptic-normal-recognition}
 \input{sections/klein-elliptic-recognition}
 \input{sections/central-base-change}
@@ -1008,10 +1021,12 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 同補完曲線の一般点については，非零Poisson括弧から全中心上非有限と分かったので，
 高い次数の中心正則列を探す方法でも認証できない
 （系\ref{kcd-generic-not-center-finite}）．
-この枝では，楕円切断 \(\ZZ\)-代数の全Koszul分解と二段の正規拡大認識を接続し，
-既知AS特殊点に依存しない明示的開証明書 \(D(P)\) を得た．
-次の優先課題は，有限個の除外根で幾何や商基底のchartを取り直して
-真の障害と表示上の例外を分け，同補完曲線の全AS locusを決定することである．
+この枝では，滑らかな楕円曲線と二成分節点曲線の切断 \(\ZZ\)-代数の全Koszul分解を，
+二段の正規拡大認識へ接続した．既知AS特殊点を入力せず，
+有限chartの被覆と五つの境界認証により，全入力域がAS locusと分かった．
+次の優先課題は，命題\ref{enr-geometric-certificate-locus}の有効可構成性を
+独立な複数係数が動く候補chartで実行し，
+二次正規族と四次完全交叉グラフの証明書が覆う範囲を具体式で決定することである．
 指定証明書の開性と，全候補空間上の無条件のAS開性は区別する．
 滑らかな多変数の独立な係数chartでの相対中心算法は並行課題とする．
 中心が跳ぶ閉部分族では相対核をその基礎上で計算し直す必要があり，

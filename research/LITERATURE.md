@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.19。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.20。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Etingof (2016)：中心の付値とPoisson障害
 
@@ -29,6 +29,8 @@ David C. Butler, *Normal generation of vector bundles over a curve*, Journal of 
 具体的な二次表示への適用は別の段階である。`esc-finite-graph-recognition` と `esc-finite-minor-certificate` は、有限周期の滑らかな楕円グラフ上での関係の消滅、八次元の関係空間、切断の乗法全射性、および上記の二次性を合わせて商全体と切断Z代数を同定する。`esc-klein-at-two` はこの認識をKlein二次商へ適用し、indexed代数と四周期折り畳みを区別してKoszul性を得る。これは点スキームの一致だけからの推論でも、ambientのAS性・正規元の全次数正則性を前提にした証明でもない。
 
 評価核の安定性、評価束でsyzygyを構成する方法、次数4以上の固定直線束の場合のKoszul性を新規成果とは扱わない。任意の次数4束列についての同じindexed定式化、有限グラフ認識との組合せ、および具体的なKlein族への適用に同形の先行結果があるかは未確認である。当該節の証明を構成し、独立読解による論理点検を行ったが、これを形式証明や初出・優先権の確認とは区別する。
+
+二成分節点型は [節点曲線の節](../papers/sections/nodal-elliptic-certificates.tex) で別に証明する。二つのP¹が二点で交わる曲線上の多重次数(2,2)の任意の束列について、成分上の評価核O⊕O(−1)^(2n)を直接計算し、全syzygyへ進む。Butlerの滑らかな曲線の安定性定理をこの特異曲線へ適用してはいない。全任意束列版と有限グラフ認識の組合せの既出性は未確認であり、新規性を確定したとは扱わない。
 
 ## Stacks Project：Artin–Reesによる有限jetの停止
 

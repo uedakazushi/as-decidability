@@ -1,5 +1,5 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-10 / v0.19
+% 2026-12-10 / v0.20
 \subsection{二つの二次正規切断からの四次元AS認識}
 \label{enr-section}
 
@@ -131,6 +131,34 @@
 左右大域次元は4であり，Hilbert級数から多項式増大を得る．
 \end{proof}
 
+\begin{corollary}[行次元の差による低次数単射性の認識]
+\label{enr-dimension-recognition}
+定理\ref{enr-two-normal-criterion}の仮定1，2，4を満たすとする．
+仮定3の代わりに，全始点で次数0から4までの行次元が
+\[
+ \bigl(\dim e_iR_n\bigr)_{n=0}^4=(1,4,10,20,35),\qquad
+ \bigl(\dim e_iB_n\bigr)_{n=0}^4=(1,4,9,16,25)
+\]
+であることを検査しても，同定理の結論が従う．
+商 \(C\) の全Hilbert級数は仮定4の独立証明書から用いる．
+\end{corollary}
+
+\begin{proof}
+正規性と自己同型の存在から
+\((q_0)=q_0R=Rq_0\)，\((\overline q_1)=\overline q_1B=B\overline q_1\)
+である．従って左右の乗法写像の像は，それぞれ対応する正規イデアルの成分全体となる．
+全始点で行次元が共通なので，源の始点が2だけ移っても次元は変わらない．
+源次数 \(n=0,1,2\) において
+\[
+ \dim e_iR_{n+2}-\dim e_iB_{n+2}=\dim e_iR_n,\qquad
+ \dim e_iB_{n+2}-\dim e_iC_{n+2}=\dim e_iB_n
+\]
+が成り立つ．後者の \(C\) の数値は独立な全Hilbert式から得る．
+像の次元が源の次元に等しいため，両元の左右乗法は各行で単射である．
+\(n=0\) は各位置の元の非零性も保証する．
+よって定理\ref{enr-two-normal-criterion}の仮定3を満たす．
+\end{proof}
+
 \subsubsection{幾何的証明書の有限性と開性の範囲}
 
 \begin{proposition}[正規鉛筆と幾何的商による可構成な認証域]
@@ -146,7 +174,10 @@
 認証する有限の曲線・グラフ・関係空間のデータを用いてよい．
 特に系\ref{esc-finite-minor-certificate}の両方向の小行列式と
 滑らかな二次完全交叉のデータが，そのような証明書を与える．
-この場合も，点スキームが楕円曲線であることだけを商の証明書の代用にしない．
+また，各位置の座標変換を補助変数として記録した上で，
+対角二次鉛筆に補題\ref{nec-diagonal-two-conics}の条件を課してもよい．
+この二成分節点型では，系\ref{nec-finite-graph-recognition}が商の証明書となる．
+この場合も，点スキームが指定した曲線と一致することだけを商の証明書の代用にしない．
 \end{proposition}
 
 \begin{proof}
@@ -165,6 +196,11 @@
 超平面束，および二次関係空間の同一視を有限データとして記録する．
 商と切断代数の同一視には命題\ref{esc-finite-graph-recognition}を，
 そのKoszul性には定理\ref{esc-koszul-section-algebra}を用いる．
+二成分節点型では，座標変換の可逆性，全係数列の非零性，
+六小行列式の厳密に一つだけの消滅は有限の等式・不等式であり，
+零となる組の六つの選択を有限和として扱える．
+系\ref{nec-finite-graph-recognition}と定理\ref{nec-koszul-section-algebra}が
+全代数同定と全Koszul性を与えるので，同じ消去の議論が適用できる．
 有限群のコサイクル捩りは補題\ref{esc-cocycle-koszul}により
 次数ごとの次元とKoszul性を保つので，
 この独立な幾何認証を元の商へ戻せる．

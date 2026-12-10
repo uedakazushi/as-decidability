@@ -1,0 +1,325 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.20
+\subsection{二つの有理成分を持つ節点四次曲線の証明書}
+\label{nec-section}
+
+滑らかな楕円四次曲線が，二つの滑らかな二次曲線の横断的な和へ退化した場合も，
+切断代数の全最小線型分解を認証できる．
+この場合は評価束を各有理成分へ制限した分裂型を直接計算する．
+滑らかな曲線に対するButlerの安定性定理を特異曲線へ拡張して仮定することはなく，
+以下の証明にPBW基底も必要ない．
+
+\paragraph{曲線と直線束の仮定．}
+\(E=E_1\cup E_2\) を \(\kk=\mathbb C\) 上の被約射影曲線とし，
+\(E_1\simeq E_2\simeq\mathbb P^1\)，
+\(D=E_1\cap E_2=\{p,q\}\) は相異なる二点とする．
+両点は \(E\) の通常二重点であり，それ以外に特異点はないものとする．
+\(j_a:E_a\hookrightarrow E\) を包含とし，
+各成分上で \(D\) を次数2の被約因子とも書く．
+\(\underline L=(L_b)_{b\in\ZZ}\) は
+\begin{equation}
+\label{nec-multidegree}
+ L_b|_{E_1}\simeq\mathcal O_{\mathbb P^1}(2),\qquad
+ L_b|_{E_2}\simeq\mathcal O_{\mathbb P^1}(2)
+ \quad(b\in\ZZ)
+\end{equation}
+を満たす任意の直線束列とする．
+節点での束の貼合せにも，束列の周期性にも条件を加えない．
+\(L_{a,b}=\bigotimes_{r=a}^{b-1}L_r\) と置き，
+\(\mathcal S(E,\underline L)\) を式\eqref{esc-section-algebra}と同じ規約で定める．
+
+\begin{lemma}[二成分への制限と評価写像]
+\label{nec-restriction-sequence}
+\(G\) を \(E\) 上のベクトル束とする．各 \(a\in\{1,2\}\) に対し
+\begin{equation}
+\label{nec-restriction-exact}
+ 0\longrightarrow (j_{3-a})_*\bigl(G|_{E_{3-a}}(-D)\bigr)
+ \longrightarrow G\longrightarrow(j_a)_*(G|_{E_a})
+ \longrightarrow0
+\end{equation}
+は完全である．従って
+\(H^1(E_{3-a},G|_{E_{3-a}}(-D))=0\) なら制限写像
+\(H^0(E,G)\to H^0(E_a,G|_{E_a})\) は全射であり，
+さらに \(H^1(E_a,G|_{E_a})=0\) なら \(H^1(E,G)=0\) である．
+
+また \(d\geq0\) に対し，\(\mathbb P^1\) 上の完全な評価写像
+\(H^0(\mathcal O(d))\otimes\mathcal O\to\mathcal O(d)\)
+の核は \(\mathcal O(-1)^d\) である．
+\end{lemma}
+
+\begin{proof}
+構造層に対する式\eqref{nec-restriction-exact}の核は，
+他方の成分上で二つの交点に消える函数である．
+通常二重点の局所表示 \(xy=0\) でこの記述は直接確認できる．
+\(G\) は局所自由なので，構造層の完全列に \(G\) をテンソルしても完全性を保つ．
+コホモロジーの主張はその長完全列から従う．
+
+最後の評価写像は，斉次座標 \([u:v]\) により
+\((u^d,u^{d-1}v,\ldots,v^d)\) と書ける．
+\(\mathcal O(-1)^d\to\mathcal O^{d+1}\) の第 \(r\) 列を，
+第 \(r\) 成分が \(-v\)，第 \(r+1\) 成分が \(u\)，他が零となる列とする．
+合成は零であり，この行列は \(\mathbb P^1\) の全点で階数 \(d\) を持つ．
+従ってその像が評価核全体である．\(d=0\) では評価写像は恒等写像となる．
+\end{proof}
+
+\begin{lemma}[評価束の成分ごとの分裂型]
+\label{nec-evaluation-splitting}
+始点 \(i\in\ZZ\) を固定し，
+\begin{equation}
+\label{nec-bundle-recursion}
+ M_0=\mathcal O_E,\qquad F_n=M_n\otimes L_{i+n},\qquad
+ M_{n+1}=\ker\bigl(H^0(E,F_n)\otimes\mathcal O_E\to F_n\bigr)
+\end{equation}
+と置く．この再帰は全 \(n\geq0\) で定義され，
+\(F_n\) は大域生成され，\(M_{n+1}\) は局所自由である．
+各 \(a\in\{1,2\}\) について
+\begin{align}
+\label{nec-splitting-type}
+ M_n|_{E_a}&\simeq\mathcal O\oplus\mathcal O(-1)^{2n},&
+ F_n|_{E_a}&\simeq\mathcal O(2)\oplus\mathcal O(1)^{2n},\\
+\label{nec-evaluation-numbers}
+ \rank M_n&=2n+1,&
+ \deg(M_n|_{E_a})&=-2n,\\
+ h^0(E,F_n)&=4(n+1),&H^1(E,F_n)&=0
+ \notag
+\end{align}
+が成り立つ．制限写像
+\(H^0(E,F_n)\to H^0(E_a,F_n|_{E_a})\) は全射であり，その核は1次元である．
+\end{lemma}
+
+\begin{proof}
+\(M_0|_{E_a}=\mathcal O\) から帰納法を始める．
+\(M_n\) が局所自由で式\eqref{nec-splitting-type}の最初の分裂を持つとする．
+式\eqref{nec-multidegree}より二番目の分裂を得る．
+他方の成分上では
+\[
+ F_n|_{E_{3-a}}(-D)\simeq\mathcal O\oplus\mathcal O(-1)^{2n}
+\]
+であり，\(H^1=0\)，\(h^0=1\) である．
+また \(F_n|_{E_a}\) の \(H^1\) も零で，その切断空間の次元は
+\(3+2(2n)=4n+3\) となる．
+補題\ref{nec-restriction-sequence}から
+\[
+ 0\longrightarrow\kk\longrightarrow H^0(E,F_n)
+ \longrightarrow H^0(E_a,F_n|_{E_a})\longrightarrow0,
+ \qquad H^1(E,F_n)=0
+\]
+を得る．従って \(h^0(E,F_n)=4n+4\) である．
+
+両成分への切断制限が全射で，\(F_n|_{E_a}\) は大域生成されるので，
+\(F_n\) の評価写像は全ての閉点のfiberで全射となる．
+節点でも \(F_n|_{E_a}\) と \(F_n\) のその点でのfiberは同じである．
+従って \(F_n\) は大域生成される．
+局所自由束への全射は局所的に分裂するため，その評価核 \(M_{n+1}\) も局所自由で，
+\[
+ \rank M_{n+1}=4n+4-(2n+1)=2n+3
+\]
+となる．
+
+評価列を \(E_a\) へ制限するときも，\(F_n\) の局所自由性により
+\(\operatorname{Tor}_1^{\mathcal O_E}(F_n,\mathcal O_{E_a})=0\) であり，
+左端を含む完全性を保つ．
+上の1次元核を持つ切断制限写像をベクトル空間として分裂させると，
+制限した評価写像は，\(F_n|_{E_a}\) の完全な評価写像と，
+零写像 \(\mathcal O\to F_n|_{E_a}\) の直和になる．
+補題\ref{nec-restriction-sequence}の \(\mathbb P^1\) 上の評価核の計算から
+\[
+ M_{n+1}|_{E_a}\simeq
+ \mathcal O\oplus\mathcal O(-1)^{2+2n}
+\]
+を得る．これが次の帰納仮定である．
+各段の議論は各成分への制限完全列だけを使うため，節点での任意の貼合せに対して成立する．
+\end{proof}
+
+\begin{lemma}[正の長さのtailに対する消滅]
+\label{nec-tail-vanishing}
+前補題の \(M_n\) に対して，\(n\geq0\)，\(b>a\) なら
+\begin{equation}
+\label{nec-tail-cohomology}
+ H^1(E,M_n\otimes L_{a,b})=0
+\end{equation}
+である．また \(m\geq1\) に対して
+\(h^0(E,L_{a,a+m})=4m\) となる．
+\end{lemma}
+
+\begin{proof}
+\(m=b-a\geq1\) と置く．\(G=M_n\otimes L_{a,b}\) の成分への制限は
+\[
+ G|_{E_r}\simeq\mathcal O(2m)\oplus\mathcal O(2m-1)^{2n}
+\]
+であり，他方の成分上で二節点を引いた束は
+\[
+ G|_{E_{3-r}}(-D)
+       \simeq\mathcal O(2m-2)\oplus\mathcal O(2m-3)^{2n}
+\]
+となる．最小の次数は \(m=1\) のときでも \(-1\) なので，
+両者の \(H^1\) は零である．
+補題\ref{nec-restriction-sequence}より式\eqref{nec-tail-cohomology}を得る．
+最後の主張では同じ制限列を直線束 \(L_{a,a+m}\) に用いれば，
+\[
+ h^0(E,L_{a,a+m})=h^0(\mathcal O(2m-2))+h^0(\mathcal O(2m))
+                 =(2m-1)+(2m+1)=4m
+\]
+となる．
+\end{proof}
+
+\begin{theorem}[二成分節点曲線上の任意の束列のKoszul性]
+\label{nec-koszul-section-algebra}
+式\eqref{nec-multidegree}を満たす任意の束列について，
+\(\mathcal S=\mathcal S(E,\underline L)\) は次数1生成の二次
+\(\ZZ\)-代数であり，左右ともKoszulである．
+\(P_a=e_a\mathcal S\)，\(S_i=P_i/(P_i)_{>i}\) とすると，
+右単純 \(S_i\) の最小分解は
+\begin{equation}
+\label{nec-linear-resolution}
+ \begin{gathered}
+ \cdots\longrightarrow V_3\otimes P_{i+3}
+ \longrightarrow V_2\otimes P_{i+2}
+ \longrightarrow V_1\otimes P_{i+1}
+ \longrightarrow P_i\longrightarrow S_i\longrightarrow0,
+ \\ V_n=H^0(E,F_{n-1}),\qquad\dim V_n=4n
+ \end{gathered}
+\end{equation}
+として構成できる．全ての成分で完全であり，各始点のHilbert級数は
+\(H_{P_i}(z)=(1+z)^2/(1-z)^2\) となる．
+\end{theorem}
+
+\begin{proof}
+始点 \(i\) の評価束を用い，式\eqref{esc-syzygy-components}と同じ実加群
+\[
+ K^n_j=
+ \begin{cases}
+ H^0(E,M_{n-1}\otimes L_{i+n-1,j})&j\geq i+n,\\
+ 0&j<i+n
+ \end{cases}
+ \qquad(n\geq1)
+\]
+を，切断の乗法による右作用とともに定める．
+\(K^1=(P_i)_{>i}\)，\(K^n_{i+n}=V_n\) である．
+\(V_n\otimes P_{i+n}\to K^n\) は成分 \(j=i+n\) では恒等写像である．
+\(j>i+n\) では評価列に \(L_{i+n,j}\) を掛け，
+補題\ref{nec-tail-vanishing}を使って切断を取ると
+\[
+ 0\longrightarrow H^0(E,M_n\otimes L_{i+n,j})
+ \longrightarrow V_n\otimes H^0(E,L_{i+n,j})
+ \longrightarrow H^0(E,F_{n-1}\otimes L_{i+n,j})
+ \longrightarrow0
+\]
+を得る．全ての写像は切断の乗法と可換なので，
+\begin{equation}
+\label{nec-syzygy-exact}
+ 0\longrightarrow K^{n+1}\longrightarrow
+ V_n\otimes P_{i+n}\longrightarrow K^n\longrightarrow0
+\end{equation}
+は右加群の完全列である．最低成分の核は恒等写像の核として零であり，
+tailの長さが零のときの \(H^1(M_n)\) 消滅は使っていない．
+
+これらの列を接続して式\eqref{nec-linear-resolution}を得る．
+\(n\geq2\) の微分は，評価核の包含から得る
+\[
+ V_n\hookrightarrow V_{n-1}\otimes H^0(E,L_{i+n-1})
+\]
+を右 \(\mathcal S\)-線型に延長したものであり，\(n=1\) も隣接切断の乗法である．
+従って全微分の係数は次数1で，分解は最小かつ線型となる．
+\(\dim V_n=4n\) は補題\ref{nec-evaluation-splitting}による．
+
+全始点で \(K^1\) が隣接成分から生成されるため，\(\mathcal S\) は次数1生成である．
+さらに \(K^2\) が位置 \(i+2\) で生成されるので，
+隣接二積の核から全関係イデアルを生成できる．
+厳密には，定理\ref{esc-koszul-section-algebra}の証明における
+\(T(W)_{ij}\) の関係を \(R_i\mathcal S_{i+2,j}\) と
+\(W_i\otimes\ker(T(W)_{i+1,j}\to\mathcal S_{i+1,j})\) に分ける帰納法を，
+式\eqref{nec-syzygy-exact}の \(n=1,2\) に適用する．
+この部分は曲線の滑らかさを使わない．従って \(\mathcal S\) は二次である．
+反転した束列 \(L'_a=L_{-a-1}\) も同じ多重次数を持つので，
+反対代数への同じ構成から左Koszul性も従う．
+行Hilbert級数は補題\ref{nec-tail-vanishing}の切断次元から得られる．
+\end{proof}
+
+\begin{lemma}[対角二次鉛筆の二成分節点型]
+\label{nec-diagonal-two-conics}
+\(\mathbb P^3\) 内の二次形式
+\[
+ f=\sum_{r=0}^3a_rx_r^2,\qquad g=\sum_{r=0}^3b_rx_r^2
+\]
+について，係数列 \(v_r=(a_r,b_r)^{\mathsf T}\) は全て非零とする．
+六つの小行列式 \(\det(v_r,v_s)\) のうち厳密に一つが零で，
+残る五つは非零と仮定する．
+このとき \(V(f,g)\) は二つの滑らかな平面二次曲線の和であり，
+相異なる二つの通常二重点で交わる．
+\end{lemma}
+
+\begin{proof}
+唯一従属な組を \(v_0,v_1\) としてよい．
+二次式の基底を変えて，第一式の \(x_0^2,x_1^2\) の係数を零にすると，
+\[
+ f=\alpha x_2^2+\beta x_3^2,\qquad
+ g=A x_0^2+B x_1^2+C x_2^2+D x_3^2
+\]
+と書ける．仮定より \(\alpha,\beta,A,B\) は非零であり，
+\(\alpha D-\beta C\ne0\) である．
+\(\lambda^2=-\beta/\alpha\) と置くと，\(f=0\) は
+二つの相異なる平面 \(x_2=\lambda x_3\)，\(x_2=-\lambda x_3\) の和である．
+各平面への \(g\) の制限は
+\[
+ A x_0^2+B x_1^2+(D-\beta C/\alpha)x_3^2
+\]
+となり，三係数が非零なので滑らかな二次曲線を定める．
+両者の交わりは \(x_2=x_3=0\)，\(A x_0^2+B x_1^2=0\) であり，
+相異なる二点である．その各点で \(dg\) は \(x_0,x_1\) 方向に非零，
+二つの平面の微分は \(x_2,x_3\) 方向に独立である．
+従って滑らかな局所曲面 \(g=0\) の上で両平面切断は横断し，
+\(V(f,g)\) の局所方程式は二つの独立な局所座標の積となる．
+よって交点は通常二重点であり，他に特異点はない．
+\end{proof}
+
+\begin{corollary}[二つの二次曲線からなるグラフの有限認識]
+\label{nec-finite-graph-recognition}
+\(Q=T(V)/(R)\) を \(p\) 周期の二次 \(\ZZ\)-代数で，
+\(\dim V_i=4\)，\(\dim R_i=8\) とする．
+以下の曲線と同型のデータも \(i\bmod p\) ごとに指定する．
+各位置で \(E_i\subset\mathbb P(V_i^*)\) が二次完全交叉として与えられ，
+二つの滑らかな平面二次曲線が相異なる二点で通常二重点を作る和であるとする．
+さらに同型 \(\tau_i:E_i\xrightarrow{\sim}E_{i+1}\) が与えられ，
+全ての \(R_i\) はそのグラフ上で零になるとする．
+このとき \(Q\) は本節の切断 \(\ZZ\)-代数と同型であり，
+定理\ref{nec-koszul-section-algebra}の結論を満たす．
+
+グラフの認証には，系\ref{esc-finite-minor-certificate}の
+三次小行列式の全20次元条件と，四次小行列式の
+\(I(E_i)_4\) との一致条件をそのまま用いてよい．
+そこで課した滑らかさは，本系の二成分節点型の条件へ置き換える．
+対角二次鉛筆なら，補題\ref{nec-diagonal-two-conics}がこの曲線型の有限証明書を与える．
+有限群のコサイクル捩り \(Q^\mu\) に対してこれらを検査した場合，
+切断代数と同型になるのは \(Q^\mu\) である．
+元の \(Q\) にはKoszul性と同じHilbert級数・Betti数が従う．
+\end{corollary}
+
+\begin{proof}
+\(E=E_0\)，\(\phi_0=\operatorname{id}_E\)，
+\(\phi_{i+1}=\tau_i\phi_i\) とし，
+\(L_i=\phi_i^*\mathcal O_{E_i}(1)\) と置く．
+同型は二つの既約成分を置換するだけであり，
+\(\mathcal O_{E_i}(1)\) は各二次曲線上で次数2を持つので，
+\(L_i\) は式\eqref{nec-multidegree}を満たす．
+二次完全交叉には一次関係がなく，\(h^0(E,L_i)=4\) だから
+\(V_i\simeq H^0(E,L_i)\) である．
+グラフ上の零条件は \(R_i\) を切断の二積の核へ写す．
+その二積は前定理より全射で，標的の次元は8なので，
+核も8次元となり \(R_i\) に一致する．
+前定理の二次性により全関係イデアルも一致し，所要の同型を得る．
+
+小行列式による証明では，三次小行列式が消えないchartでの消去によって
+双線型対応が核直線の射影化となる．
+これは基礎の曲線が滑らかであることを必要としない．
+二次完全交叉のイデアルの次数4部分はこの場合も19次元であり，
+両射影について同じ議論を行えばスキームとして同型のグラフを得る．
+従って系\ref{esc-finite-minor-certificate}の有限行列による証明が適用できる．
+コサイクル捩りを戻す際は補題\ref{esc-cocycle-koszul}を用いる．
+\end{proof}
+
+この結果は，二つの有理成分上の分裂型から全分解を直接構成した独立な証明書である．
+任意の多重次数 \((2,2)\) の束列についてのこの定式化と，
+有限グラフ認識との組合せの既出性は未確認であり，初出の主張とはしない．
+具体的な境界fiberへ適用する際は，曲線の二成分節点型，関係空間の次元，
+グラフ条件，および定理\ref{enr-two-normal-criterion}の有限代数入力を別々に確認する．

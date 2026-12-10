@@ -1,13 +1,21 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-10 / v0.19
-\subsection{同補完曲線の楕円商による独立AS認証}
+% 2026-12-10 / v0.20
+\subsection{同補完曲線の全AS locus}
 \label{ker-section}
 
-同補完曲線の \(t=2\) において，楕円切断代数の全次数の定理と，
-有限な二正規元認識を接続する．ここで扱うのは
-\(A^\circ(2)\) であり，他補完曲線の \(A(2)\) とは区別する．
-前節までの幾何的商の認証を用いると，既知のAS特殊点
-\(c=123/196\) を入力しない証明が得られる．
+同補完曲線 \(A^\circ(t)\) は，その定義域
+\[
+ T^\circ=\operatorname{Spec}\mathbb Q[t,(3t-5)^{-1}]
+\]
+の全ての複素fiberでAS正則となる．
+滑らかな楕円商を持つ開域は有限個の証明書で覆い，
+残る五つのfiberには二つの有理成分を持つ節点曲線の証明書を適用する．
+以下では，まず一点での有限認識の具体形を記し，次に全域の被覆を証明する．
+既知のAS特殊点 \(c=123/196\) のAS性は入力しない．
+ここで扱う \(A^\circ(t)\) は，同補完条件 \(S'=S\) による族であり，
+他補完曲線 \(A(t)\) とは別の族である．
+
+\subsubsection{一点での有限認識の具体形}
 
 \begin{theorem}[同補完曲線の一点での有限AS認証]
 \label{ker-independent-at-two}
@@ -75,7 +83,7 @@
 従って \(E\) は14641型のFrobenius双対である．
 次数5の消滅から，二次双対のそれ以上の次数も零となる．
 
-低次数の正則性は，次元差から推測せず，乗法行列で検査する．
+この一点では低次数の正則性を乗法行列で直接検査する．
 具体的には全位置，両側，源次数 \(n=0,1,2\) について
 \[
  R_n\xrightarrow{q_0\cdot,\,\cdot q_0}R_{n+2},\qquad
@@ -90,7 +98,8 @@
 残る独立入力は商 \(C\) の全次数のKoszul性とHilbert級数である．
 系\ref{esc-klein-at-two}は，八関係のKleinコサイクル捩りに対する
 全四位置・両方向の小行列式と，滑らかな楕円四次曲線の検査から，
-商全体を次数4の直線束列の切断代数へ同定している．
+indexed商の捩りを次数4の直線束列の切断代数へ同定し，
+\(C^\mu\) をその四周期折り畳みとして認証している．
 定理\ref{esc-koszul-section-algebra}の全最小線型分解と
 補題\ref{esc-cocycle-koszul}を用いることで，
 \(C\) のKoszul性と式\eqref{enr-elliptic-hilbert}を得る．
@@ -112,84 +121,107 @@ ambientの全次数の情報は有限正則性判定と深さ二の認識定理�
 全次数の定理を形式証明器で検証したという意味ではない．
 
 
-\subsubsection{明示的な一変数開証明書}
+\subsubsection{滑らかな楕円商を持つ開域の有限被覆}
 
-一点で選んだ全ての小行列式を \(\mathbb Q(t)\) 上で保持すると，
-同じ認証をパラメータの開集合へ延ばせる．次の三つの集合を定める．
-\[
- \mathcal F_1=\left\{\begin{array}{lll}
- t & 2 t - 1 & 3 t - 5 \\
- 3 t - 4 & 5 t - 2 & 9 t + 58 \\
- 14 t - 5 & 21 t - 25 & 25 t - 14 \\
- 35 t - 19 & 50 t - 33 & 50 t - 17 \\
- 63 t + 331 & 75 t - 158 & 77 t - 51 \\
- 105 t - 223 & 125 t - 56 & 136 t - 43 \\
- 154 t - 73 & 159 t - 142 & 196 t - 123 \\
- 196 t - 67 & 375 t - 542 & 462 t - 1031 \\
- 525 t - 709 & 980 t - 449 & 
- \end{array}\right\}.
-\]
-\[
- \mathcal F_2=\left\{\begin{array}{ll}
- 3 t^{2} - 2 & 375 t^{2} - 514 t + 157 \\
- 420 t^{2} - 514 t + 127 & 4620 t^{2} - 8758 t + 3049 \\
- 4620 t^{2} - 8308 t + 2299 & 17416 t^{2} - 8456 t - 551 \\
- 24472 t^{2} - 24644 t + 6829 & 35896 t^{2} - 41856 t + 11129 \\
- 52332 t^{2} - 90790 t + 53887 & 77784 t^{2} - 74956 t + 17407
- \end{array}\right\}.
-\]
-\[
- \mathcal F_3=\left\{\begin{array}{l}
- 409920 t^{3} - 794173 t^{2} + 521408 t - 121057 \\
- 452760 t^{3} - 1071854 t^{2} + 792517 t - 201140 \\
- 2100000 t^{3} - 6801398 t^{2} + 5521773 t - 1358662
- \end{array}\right\}.
-\]
 \begin{equation}
 \label{ker-open-factors}
- P(t)=\prod_{f\in\mathcal F_1\cup\mathcal F_2\cup\mathcal F_3}f(t).
+ \Delta(t)=(2t-1)(3t-5)(3t-4)(5t-2)(21t-25)(25t-14)
 \end{equation}
-これは原始整数係数の相異なる既約因子39個の積で，
-\(\deg P=55\)，\(P(2)\ne0\) である．
+と置く．各証明書チャートは，元の関係空間，有限幅の語商，
+および指定した非零小行列式を有理函数で記録したものである．
+チャートの選択点はpivotを選ぶために使い，その点のAS性は仮定しない．
+次の二つの有限リストを用いる．
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{\text{幾何チャート}}
+ &\multicolumn{2}{c}{\text{有限代数チャート}}\\
+ \ell&\text{選択点}&\text{pivot順序}&\text{選択点}&\text{pivot順序}\\ \hline
+ 1&2&\mathrm{natural}&2&\mathrm{natural}\\
+ 2&0&\mathrm{natural}&2&\mathrm{reverse}\\
+ 3&123/196&\mathrm{natural}&2&\mathrm{shuffle{:}1}\\
+ 4&2&\mathrm{reverse}&43/136&\mathrm{natural}\\
+ 5&43/136&\mathrm{natural}&73/154&\mathrm{natural}\\
+ 6&73/154&\mathrm{natural}&\multicolumn{2}{c}{\text{---}}
+\end{array}
+\]
+\(\mathrm{natural}\) はコードで定めた語順，\(\mathrm{reverse}\) はその逆順，
+\(\mathrm{shuffle{:}1}\) は固定seed 1による列の置換である．
+これらは基底と小行列式の選択を変えるだけであり，元の代数を変えない．
+幾何チャートの除外多項式を \(G_1,\ldots,G_6\)，
+有限代数チャートの除外多項式を \(J_1,\ldots,J_5\) と書く．
+いずれも登録した全分母と非零小行列式の分子の既約因子から作る，
+原始整数係数の平方因子を持たない多項式である．
 
-\begin{theorem}[楕円商による明示AS開認証]
+\begin{theorem}[滑らかな開域の全被覆]
 \label{ker-explicit-open}
-任意の \(t\in\mathbb C\) に対し，\(P(t)\ne0\) なら，
-同補完曲線の \(A^\circ(t)\) は四次元二項係数型のKoszul・両側AS正則
-\(\ZZ\)-代数である．二次正規列 \(q_0,q_1\)，中心正則列
-\(q_0^2,q_1^2\)，および式\eqref{ker-all-degree-hilbert}も成立する．
+上の有限証明書について，非零有理定数倍を同一視すると
+\begin{equation}
+\label{ker-cover-gcd}
+ \gcd(G_1,\ldots,G_6)=\Delta,
+ \qquad \gcd(J_1,\ldots,J_5)=\Delta
+\end{equation}
+が成り立つ．従って全ての \(a\in\mathbb C\) で \(\Delta(a)\ne0\) なら，
+\(A^\circ(a)\) は四次元二項係数型のKoszul・両側AS正則
+\(\ZZ\)-代数である．
+命題\ref{knp-normal-pencil}の二次族 \(q_0,q_1\) は左右正則正規列となり，
+その平方は中心正則列で，式\eqref{ker-all-degree-hilbert}も成り立つ．
 indexed商
-\(A^\circ(t)/(q_{0,i},q_{1,i}:i\in\ZZ)\) のKlein捩りは，
-滑らかな楕円曲線上の次数四直線束列の切断 \(\ZZ\)-代数である．
-四周期折り畳みの商 \(C\) の捩りは，その切断代数の折り畳みとなる．
-
-この十分条件は有理函数上の有限行列計算で認証され，
-既知AS特殊点 \(c\)，一般点のAS性，またはambientの全Hilbert級数を入力しない．
-\(D(P)\) は同補完曲線に沿う開集合であり，
-全四次元候補空間上の無条件のAS開性を結論するものではない．
+\[
+ \mathcal C(a)=A^\circ(a)/(q_{0,i}(a),q_{1,i}(a):i\in\ZZ)
+\]
+のKlein捩りは滑らかな楕円曲線上の次数4直線束列の切断
+\(\ZZ\)-代数と同型である．
+その四周期折り畳み \(C(a)^\mu\) は，この切断代数の折り畳みである．
 \end{theorem}
 
 \begin{proof}
-\paragraph{元の入力を特殊化できる有限商へ結び付ける．}
+\paragraph{各チャートの特殊化を正当化する．}
 \path{code/klein_normal_open_inputs.py} は，元のテンソルの四つの
-関係flatteningについて，\(t=2\) で独立な六列を選ぶ．
+関係flatteningについて，指定した選択点と順序で独立な六列を選ぶ．
 選んだ六次小行列式，入力の分母，残る全列の展開係数の分母を非零条件に登録する．
-全列に対する展開恒等式を \(\mathbb Q(t)\) 上で確認するため，
-この開集合では選んだ関係空間が元の関係空間に正確に一致する．
+全列の展開恒等式を \(\mathbb Q(t)\) 上で確認するため，
+記録された開集合の各fiberで選択した関係空間は元の関係空間と正確に一致する．
 
-次数4以下の \(R,B\) と次数5以下の \(E\) の語商にも，
-\(t=2\) に適合したpivotを用いる．各段で実際の階数小行列式を登録し，
+次数4以下の \(R=B^\circ(t)\)，\(B=R/(q_0)\)，
+および次数5以下の二次双対 \(E=A^\circ(t)^!\) の語商にも同じ選択規則を用いる．
+各段で実際の階数小行列式を登録し，
 省いた行を含む全関係行が商射影で零となる恒等式を検査する．
-従って単に一般点のRREFを特殊化するのではなく，
-各fiberの真の語商の基底を得る．二次双対の直交補空間にも同じ認証を行う．
-この基底を用いて正規性，共通involution，二元の可換性を確認し，
-144個の低次数単射性小行列式と20個のFrobenius対合行列式を登録する．
-これら有限な代数入力だけの除外積は30既約因子，次数45である．
+二次双対の直交補空間にも同じ認証を行う．
+これにより，一般点のRREFを単に特殊化するのではなく，
+各fiberの真の語商と双対の基底を得る．
 
-\paragraph{全四位置の楕円曲線とグラフ．}
-\path{code/verify_klein_elliptic_open.py} は同じ元の関係から八関係商を作り，
-Kleinコサイクルを掛けた双線型評価行列を計算する．
-対角二次式として，位置0と2の曲線は
+\paragraph{有限代数チャートを認証する．}
+各有限代数チャートで，全始点について
+\[
+ \bigl(\dim e_iR_n\bigr)_{n=0}^4=(1,4,10,20,35),\qquad
+ \bigl(\dim e_iB_n\bigr)_{n=0}^4=(1,4,9,16,25)
+\]
+を確認する．同じ基底を用いて，関係空間の \(\sigma\) による保存，
+生成矢に対する正規性，共通involution，\(\sigma(q_r)=q_r\)，
+および二元の可換性を検査する．
+二次双対の全四行は146410型であり，
+最高次数への全20個のFrobenius対合について非零行列式を登録する．
+
+この被覆では \texttt{injection\_mode=dimensions} を用いる．
+商 \(C=B/(\overline q_1)\) の全Hilbert級数を独立な幾何証明書から得た後，
+系\ref{enr-dimension-recognition}により上の有限次元列から
+必要な左右単射性を回復する．
+その根拠は正規性が乗法写像の像を正規イデアルの全成分と同定することであり，
+\[
+ \dim e_iR_{n+2}-\dim e_iB_{n+2}=\dim e_iR_n,
+ \qquad
+ \dim e_iB_{n+2}-\dim e_iC_{n+2}=\dim e_iB_n
+ \quad(n=0,1,2)
+\]
+が像と源の次元を等しくする．
+全始点で次元列が同じなので，始点を2移す写像にも同じ議論を使える．
+ここで \(C\) の次元列を未認証の入力として仮定せず，次の幾何チャートと組み合わせる．
+
+\paragraph{幾何チャートを認証する．}
+\path{code/verify_klein_elliptic_open.py} は，元の関係に
+\(q_0,q_1\) を加えた八関係を構成し，
+関係行列の階数8とKlein文字に関する斉次性を認証してからコサイクル捩りを行う．
+位置0と2の曲線は
 \begin{align*}
  -(21t-25)(25t-14)x_0^2+498x_1^2+261x_2^2&=0,\\
  -5(2t-1)(3t-4)x_0^2+21x_1^2+87x_3^2&=0
@@ -201,43 +233,296 @@ Kleinコサイクルを掛けた双線型評価行列を計算する．
 \end{align*}
 で与えられる．位置3は位置1から
 \((x_0,x_1,x_2,x_3)\mapsto(x_1,x_0,x_3,x_2)\) で得る．
-各対角鉛筆の二行四列係数行列の六つの二次小行列式を全て非零にする．
-これにより四つの退化根が相異なり，各曲線は滑らかな楕円四次曲線となる．
-その非零条件の既約因子は全て \(P\) に含まれる．
+各対角鉛筆の二行四列係数行列の六つの二次小行列式が非零となる条件を記録する．
+これにより四つの退化根が相異なり，曲線は滑らかな楕円四次曲線となる．
 
-全四位置・両方向の評価行列について，三次小行列式の係数行列は階数20，
-四次小行列式の係数行列は階数19となる小行列式を記録する．
-さらに四次小行列式と，対応する側の曲線の二次式に全二次単項式を掛けた行を結合した
-係数行列の階数が，\(\mathbb Q(t)\) 上で19であることを検査する．
-実際に出力した二次式の係数は \(\mathbb Q[t]\) に入る．
-従って結合行列の全20次小行列式は多項式恒等式として零であり，
+全四位置・両方向の評価行列について，
+三次小行列式の係数行列が階数20，四次小行列式の係数行列が階数19となる
+実際の小行列式を記録する．
+さらに四次小行列式と，対応する曲線の二次式に全二次単項式を掛けた行を結合した
+行列の階数が \(\mathbb Q(t)\) 上で19であることを検査する．
+出力した二次式は \(\mathbb Q[t]\) 係数であり，
+結合行列の全20次小行列式が多項式恒等式として零になるため，
 この階数上界は特殊化後も成立する．
-一方，記録した19次小行列式と滑らかな二次完全交叉の
-\(\dim I(E_i)_4=19\) から，両方の四次行空間は全fiberで一致する．
+非零19次小行列式と二次完全交叉の \(\dim I(E_i)_4=19\) により，
+両方の四次行空間は各fiberで一致する．
 
-三次小行列式が全20次元を張る条件と合わせ，
-系\ref{esc-finite-minor-certificate}から全四対応がスキームとして同型のグラフとなる．
-命題\ref{esc-finite-graph-recognition}によりindexed商全体を楕円切断代数へ同定し，
-定理\ref{esc-koszul-section-algebra}と補題\ref{esc-cocycle-koszul}から
-捩る前の商の全Koszul性とHilbert級数を得る．
-この幾何入力だけの除外積は18既約因子，次数19である．
+従って系\ref{esc-finite-minor-certificate}から全四対応は
+スキームとして同型のグラフとなる．
+命題\ref{esc-finite-graph-recognition}により \(\mathcal C(t)^\mu\) 全体を
+楕円切断代数へ同定し，定理\ref{esc-koszul-section-algebra}と
+補題\ref{esc-cocycle-koszul}により，捩る前の商のKoszul性と全Hilbert級数を得る．
 
-\paragraph{有限条件をまとめる．}
-両計算の全分母，行の正規化スカラー，指定小行列式を既約因子分解し，
-重複を取り除いた積が式\eqref{ker-open-factors}である．
-各因子は \(t=2\) で非零であり，\(D(P)\) 上で
-定理\ref{enr-two-normal-criterion}の仮定が全て成立する．
-よって同定理を各複素fiberへ適用すれば結論を得る．
+\paragraph{多項式の最大公約数によって被覆する．}
+\path{code/verify_klein_same_completion_locus.py} は，上の六つの幾何チャートと
+五つの有限代数チャートを元の入力から再生成する．
+それぞれの全除外因子を掛け，\(\mathbb Q[t]\) における正確な最大公約数を計算すると，
+式\eqref{ker-cover-gcd}を得る．
+これは有限個のパラメータでの標本検査ではなく，多項式の恒等式である．
+従って
+\[
+ \bigcup_{r=1}^6D(G_r)=D(\Delta),\qquad
+ \bigcup_{s=1}^5D(J_s)=D(\Delta)
+\]
+となる．任意の \(\Delta(a)\ne0\) に対して，
+その点を含む幾何チャートと有限代数チャートをそれぞれ選べる．
+双方で同じ元の関係空間との一致を認証しているので，これらの入力を組み合わせてよい．
+系\ref{enr-dimension-recognition}と定理\ref{enr-two-normal-criterion}を適用し，
+全次数の正則性，Hilbert級数，Koszul性と両側AS正則性を得る．
 \end{proof}
 
-\begin{remark}[認証の補集合と全分類]
-\(V(P)\) は選んだ基底と小行列式による証明書の適用外であり，
-非AS locusと同一視してはならない．例えば \(196t-123\) は \(P\) の因子だが，
-\(c=123/196\) は既に別の証明書でASと認証されている．
-同補完曲線の全AS locusを決定するには，これらの有限個の代数的根で
-基底や幾何chartを取り直し，真の障害と表示上の例外を分ける必要がある．
-また \(D(P)\) の全fiberが中心上非有限であるとは主張しない．
-系\ref{kcd-transcendental-fibres}と合わせると，
-一般fiberと全ての \(\mathbb Q\) 超越的複素fiberについては，
-中心上非有限でありながら本証明書でAS認証される．
-\end{remark}
+\subsubsection{五つの節点fiberと全定義域}
+
+\begin{proposition}[節点境界の独立な有限認証]
+\label{ker-nodal-boundary}
+\[
+ \mathcal N=\left\{\frac12,\frac43,\frac25,\frac{25}{21},\frac{14}{25}\right\}
+\]
+とする．全ての \(a\in\mathcal N\) に対して，
+\(\mathcal C(a)^\mu\) は二つの \(\mathbb P^1\) が二点で通常二重点を作る曲線上の，
+多重次数 \((2,2)\) の直線束列の切断 \(\ZZ\)-代数と同型である．
+\(A^\circ(a)\) は四次元二項係数型のKoszul・両側AS正則であり，
+\(q_0,q_1\) は左右正則正規列，\(q_0^2,q_1^2\) は中心正則列となる．
+式\eqref{ker-all-degree-hilbert}も全始点で成り立つ．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_nodal_boundary.py} は，各 \(a\in\mathcal N\) で
+元の同補完テンソルを有理数上で直接特殊化する．
+一般点で選んだ語商の基底や，既知のAS fiberを入力にせず，
+元の六関係，\(q_0\) を加えた七関係，\(q_0,q_1\) を加えた八関係を構成する．
+全四位置で関係行列の階数は6，7，8であり，
+\(R,B,C\) の次数4までの次元列は式\eqref{ker-finite-dimensions}と一致する．
+関係保存，両元の正規性，共通involution，\(\sigma(q_r)=q_r\)，可換性を検査する．
+左右低次数乗法の144個の非零源ブロックは全て単射であり，
+二次双対は次数5まで146410型で，全20個のFrobenius対合が完全である．
+
+幾何側でも，各fiberの四次小行列式の空間から二次鉛筆を新たに抽出する．
+例えば \(a=2/5\) では，上の一般点の位置1の二式をそのまま代入すると比例するが，
+この抽出は特殊fiberの真の二次関係を回収する．
+各位置の二行四列の対角係数行列は，全ての列が非零であり，
+六つの二次小行列式のうち厳密に一つが零，残る五つが非零である．
+補題\ref{nec-diagonal-two-conics}から，各曲線は二つの滑らかな平面二次曲線が
+相異なる二点で横断的に交わる二次完全交叉である．
+
+全四位置・両方向で，三次小行列式は全20次元の空間を張り，
+四次小行列式の空間は抽出した二次完全交叉イデアルの次数4部分と一致する．
+従って対応はスキームとして同型のグラフである．
+各同型は二つの成分を置換するだけで，超平面束の各成分上の次数は2だから，
+一つの曲線へ引き戻して得る束列の多重次数は全て \((2,2)\) となる．
+系\ref{nec-finite-graph-recognition}と定理\ref{nec-koszul-section-algebra}から，
+\(\mathcal C(a)^\mu\) の全最小線型分解とHilbert級数を得る．
+コサイクル捩りを戻し，四周期で折り畳むと，\(C(a)\) のKoszul性と同じHilbert級数を得る．
+
+これで定理\ref{enr-two-normal-criterion}の全入力が独立に揃い，
+命題の結論が従う．
+同じ検証は \(c=123/196\) でも実行され，そこでは全四鉛筆の六小行列式が非零である．
+従って \(c\) は滑らかな楕円商の証明書によっても独立に認証される．
+\end{proof}
+
+\begin{theorem}[同補完曲線の全AS locus]
+\label{ker-full-as-locus}
+元の同補完テンソルが定義する族の定義域は
+\[
+ T^\circ=\operatorname{Spec}\mathbb Q[t,(3t-5)^{-1}]
+\]
+であり，全ての \(a\in\mathbb C\setminus\{5/3\}\) に対して
+\(A^\circ(a)\) は四次元二項係数型のKoszul・両側AS正則
+\(\ZZ\)-代数である．従ってこの族内のAS locusは正確に
+\[
+ \{a\in T^\circ(\mathbb C):A^\circ(a)\text{ がAS正則}\}
+             =T^\circ(\mathbb C)
+\]
+となる．全てのfiberで命題\ref{knp-normal-pencil}の二次正規列と
+その中心平方二列が正則であり，式\eqref{ker-all-degree-hilbert}が成立する．
+
+\(a=5/3\) はこの族のfiberとして定義されていない．
+元のテンソル \(w^\circ(t)\) の分母を払った射影的極限
+\(\left.(3t-5)w^\circ(t)\right|_{t=5/3}\) は非零だが，
+その \(16\times16\) flatteningの階数は2であり，階数6の候補fiberにはならない．
+\end{theorem}
+
+\begin{proof}
+\path{code/verify_klein_same_completion_locus.py} は元テンソルの全係数から分母の最小公倍式を
+直接計算し，原始化すると \(3t-5\) となることを検査する．
+また分母を払った全係数が多項式であることと，表示した極限のflattening階数2を
+有理数上で検査する．従って定義域と極限についての主張が成り立つ．
+
+この定義域の中で \(\Delta\) が零となる点は厳密に \(\mathcal N\) である．
+定理\ref{ker-explicit-open}はその補集合の全点を認証し，
+命題\ref{ker-nodal-boundary}は残る五点を認証する．
+よって全定義域で結論を得る．
+同コードは六つの幾何チャート，五つの有限代数チャート，
+五つの節点fiberと \(c\) の直接検査を元の入力から再生成し，
+\(\Delta/(3t-5)\) の根集合と \(\mathcal N\) の一致も多項式の等式で確認する．
+\end{proof}
+
+\subsubsection{全入力域での相対自由性と普遍完全性}
+
+\begin{corollary}[全入力域上の自由性と任意基底変更に保たれる分解]
+\label{ker-universal-flatness}
+\[
+ R_0=\mathbb Q[t,(3t-5)^{-1}],\qquad
+ S_0=\bigoplus_{\bar i\in\mathbb Z/4\mathbb Z}R_0e_{\bar i}
+\]
+とする．同補完テンソルをそのまま係数環 \(R_0\) 上で用いた
+四周期折り畳みを \(\mathcal A\) とし，明示二次族の和 \(q_0,q_1\) に対し
+\[
+ \mathcal B=\mathcal A/(q_0),\qquad
+ \mathcal C=\mathcal A/(q_0,q_1),\qquad
+ \mathcal E=\mathcal A^!
+\]
+と置く．二次双対には本稿の正向きの添字規約を用いる．
+次の主張が成り立つ．
+\begin{enumerate}
+ \item 全ての次数成分は有限自由 \(R_0\)-加群であり，各始点における階数は
+ \[
+ \rank_{R_0}e_i\mathcal A_n=\binom{n+3}{3},\qquad
+ \rank_{R_0}e_i\mathcal B_n=(n+1)^2,
+ \]
+ \[
+ \rank_{R_0}e_i\mathcal C_n=
+ \begin{cases}1&n=0,\\4n&n\geq1,\end{cases}
+ \qquad
+ \rank_{R_0}\mathcal E_{i,i+n}=
+ \begin{cases}\binom4n&0\leq n\leq4,\\0&n>4.\end{cases}
+ \]
+ 二次双対の形成は任意の可換 \(R_0\)-代数への基底変更と可換であり，
+ \(\mathcal E\) の最高次数への積対合は \(R_0\) 上で完全である．
+ \item 任意の可換 \(R_0\)-代数 \(T\) に対し，
+ \(q_0,q_1\) の像は \(\mathcal A_T=\mathcal A\otimes_{R_0}T\) の
+ 左右正則正規列であり，その二つの平方は中心正則列である．
+ 商は \(\mathcal A_T/(q_0)=\mathcal B_T\)，
+ \(\mathcal A_T/(q_0,q_1)=\mathcal C_T\) と同一視され，
+ 各次数は上記と同じ階数の有限自由 \(T\)-加群となる．
+ \item 各頂点の増大加群 \(s_i=e_iS_0\) は，右側で線型分解
+ \begin{equation}
+ \label{ker-relative-koszul-resolution}
+ \begin{gathered}
+ 0\longrightarrow e_{i+4}\mathcal A(-4)
+ \longrightarrow e_{i+3}\mathcal A(-3)^4
+ \longrightarrow e_{i+2}\mathcal A(-2)^6
+ \\
+ \longrightarrow e_{i+1}\mathcal A(-1)^4
+ \longrightarrow e_i\mathcal A\longrightarrow s_i\longrightarrow0
+ \end{gathered}
+ \end{equation}
+ を持つ．これは相対二次双対から構成した標準Koszul複体であり，
+ 左側についても同じ結論が成り立つ．
+ 各内部次数の増大複体は \(R_0\)-加群として分裂完全である．
+ 従って任意の可換 \(R_0\)-代数 \(T\) へ基底変更した後も，
+ 同じ線型複体が \(s_i\otimes_{R_0}T\) の完全な分解となる．
+\end{enumerate}
+ここで \(T\) の平坦性，被約性，Noether性は仮定しない．
+主張は係数環上の自由性と分解についてのものであり，
+AS正則性という用語は体上のfiberに対して用いる．
+\end{corollary}
+
+\begin{proof}
+\paragraph{有限表示とPID上の自由性．}
+元のテンソルの係数の分母は \(3t-5\) の冪だけである．
+また \path{code/verify_klein_normal_pencil.py} の
+\texttt{normal\_families} で表示した全ての二次族の係数は
+\(\mathbb Z[t]\) に属し，追加の分母を必要としない．
+従って \(\mathcal A,\mathcal B,\mathcal C\) は上記の \(R_0\) 上で定義される．
+各次数成分は，有限個の語の自由加群を有限個の関係で割った加群であり，
+\(R_0\) 上有限表示である．
+
+\(R_0\) はPIDである．有限生成 \(R_0\)-加群 \(M\) の一般階数を \(r\) とすると，
+構造定理によって \(M\) は自由部分 \(R_0^r\) と有限個のtorsion巡回因子の直和になる．
+非零torsion因子があれば，その支持に属する極大イデアル \(\mathfrak m\) で
+\(\dim_{\kappa(\mathfrak m)}M\otimes\kappa(\mathfrak m)>r\) となる．
+\(R_0\) の全ての極大イデアルの剰余体は数体で，複素数体へ埋め込める．
+従って一般fiberと全複素fiberで次元が \(r\) に等しければ，
+\(M\) は階数 \(r\) の自由加群である．
+
+既に認証した全 \(t\ne5/3\) のfiberのHilbert級数と，
+二正規元の正則性から，この議論を各次数の
+\(e_i\mathcal A_n,e_i\mathcal B_n,e_i\mathcal C_n\) に適用できる．
+一般階数は一般fiber，または \(\mathbb Q\) 上超越的な複素特殊化で同じ値を持つ．
+これで三代数の全次数の自由性と表示した階数を得る．
+
+\paragraph{二次双対の形成と完全対合．}
+\(V=\mathcal A_1\) とし，元のテンソルの関係列が生成する
+部分双加群を \(\mathcal R\subset V\otimes_{S_0}V\) とする．
+既に得た \(\mathcal A_2\) の自由性から，
+\[
+ 0\longrightarrow\mathcal R\longrightarrow V\otimes_{S_0}V
+ \longrightarrow\mathcal A_2\longrightarrow0
+\]
+は各始点・終点成分で \(R_0\)-加群として分裂する．
+従って \(\mathcal R\) は直和因子であり，その直交補
+\(\mathcal R^\perp\) の形成は任意の基底変更と可換である．
+テンソル代数と生成イデアルによる商も基底変更と可換だから，
+相対二次双対 \(\mathcal E\) のfiberは真の二次双対となり，
+任意の可換 \(R_0\)-代数について同じ可換性が成立する．
+
+\(\mathcal E\) の各次数も有限表示である．
+全fiberの双対の次元列 \(1,4,6,4,1,0\) に上のPIDの議論を適用すると，
+次数0から4は所定階数の自由加群で，次数5は零となる．
+一次生成性によってそれ以上の次数も零である．
+各自由階数一の最高成分の基底を選ぶ．
+最高次数への積対合の行列式は全ての極大イデアルで非零となるので，
+\(R_0\) の単元である．従って対合は \(R_0\) 上で完全であり，
+この完全性も任意の基底変更で保たれる．
+
+\paragraph{正規列の普遍的正則性．}
+共通の \(\sigma\) は次数1の文字の置換で与えられる．
+関係保存，\(\sigma^2=1\)，\(\sigma(q_r)=q_r\)，
+生成矢に対する \(a q_r=q_r\sigma(a)\)，および二元の可換性は
+一般fiberで成立する．その値は自由な有限次数成分に属するため，
+一般fiberでの恒等式は \(R_0\) 上でも成立する．
+これで \(\sigma\) は \(\mathcal A\) の自己同型となり，両正規族を保つ．
+
+各次数の左 \(q_0\) 乗法は，一般fiberで単射である．
+源は \(R_0\) 上自由なので，その核は零である．
+正規性から余核は対応する \(\mathcal B\) の成分であり，既に自由である．
+従って各内部次数の列
+\[
+ 0\longrightarrow e_{i+2}\mathcal A_{n-2}
+ \xrightarrow{\ q_{0,i}\cdot\ } e_i\mathcal A_n
+ \longrightarrow e_i\mathcal B_n\longrightarrow0
+\]
+は \(R_0\)-加群として分裂する．負次数の項は零と約束する．
+同様に，\(\mathcal B\) 上の \(\overline q_1\) 乗法の列も
+自由な \(\mathcal C\) の成分を余核として分裂する．
+右乗法も同じである．これらの分裂完全列を任意の \(T\) とテンソルすれば，
+両正規族の左右正則性が基底変更後にも保たれることが分かる．
+商との同一視は生成イデアルによる商と基底変更の可換性による．
+二つの平方の中心性と正則性は，
+定理\ref{enr-two-normal-criterion}の証明における
+\(\sigma^2=1\) と正規元の消去の議論を \(\mathcal A_T\) に適用すれば従う．
+
+\paragraph{Koszul複体の分裂完全性．}
+各 \(\mathcal E_{i,i+r}\) は有限自由であるから，その双対は基底変更と可換である．
+従って相対二次双対の双対乗法から作る標準右Koszul複体の各fiberは，
+そのfiberの標準Koszul複体である．各係数加群の基底を選ぶと，
+この複体の形は式\eqref{ker-relative-koszul-resolution}となる．
+全ての複素fiberは既にKoszulと認証されているので，
+各極大イデアルの剰余体上でもこの複体は完全である．
+ここでは複素数への体拡大の忠実平坦性を用いる．
+
+内部次数 \(N\) を固定すると，増大複体の全項と増大先は
+有限自由 \(R_0\)-加群である．このような有界複体が全極大イデアルの
+剰余体上で完全なら，次の帰納法により \(R_0\) 上分裂完全である．
+まず最も右の写像の余核は有限生成で，全剰余体で零となるから
+Nakayamaの補題により零である．標的が自由なのでこの全射は分裂する．
+その核は有限自由な直和因子であり，核の形成も基底変更と可換となる．
+次の項からこの核への写像について同じ議論を繰り返すと，
+全ての短完全列が分裂する．最後に残る左端の核も有限自由で，
+全剰余体で零なので零である．
+
+従って各 \(N\) で分裂完全性が得られ，任意の \(T\) とのテンソル後も完全である．
+全内部次数にわたる直和を取れば，式\eqref{ker-relative-koszul-resolution}の
+任意基底変更後の完全性を得る．左Koszul複体も全く同じである．
+\end{proof}
+
+\paragraph{結論の範囲．}
+これは指定された同補完一変数族の全AS locusの決定である．
+異なるパラメータのindexed同型やshift同値による同一視，
+および全四次元候補空間の被覆・分類は，この定理の結論に含まれない．
+他補完曲線 \(A(t)\) で得たパラメータ同型分類も \(A^\circ(t)\) へ移していない．
+一般fiberと全ての \(\mathbb Q\) 超越的複素fiberは
+系\ref{kcd-transcendental-fibres}により全中心上有限でない一方，
+本節の有限証明書によってAS認証される．
+中心上有限な全パラメータの集合や，全中心の表示は未決定である．

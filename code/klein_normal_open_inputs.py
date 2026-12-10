@@ -1,29 +1,49 @@
 #!/usr/bin/env python3
 """Specialization-safe finite normal-extension inputs on the Klein curve.
 
-All row and column choices are made at the SAME-COMPLETION point t=2.
+All row and column choices are made at a specified rational point of the
+SAME-COMPLETION curve (t=2 by default).
 Each full relation matrix, including omitted rows, is checked against its
 quotient projection over QQ(t).  Input denominators and actual pivot
 determinants are recorded, not just denominators of a final RREF.
 
 Public API:
-  FactorRecorder(t, base_point=2)
+  FactorRecorder(t, base_point=2, selection_prime=None, ordering='natural')
   nonzero_minor(matrix, rank, recorder, reason)
   adapted_paths(relations, maximum, recorder, label, report)
-  compute_open_inputs(report=...) -> (t, JSON-serializable certificate)
+  compute_open_inputs(report=..., *, base_point=2, selection_prime=None,
+                      ordering='natural', injection_mode='minors')
+      -> (t, JSON-serializable certificate)
+
+The default certificate retains the original t=2 schema.  At another base
+point, rank witnesses use ``*_at_base_point`` and ``specialization_point``;
+``product_at_two`` always means the actual evaluation at 2 and the
+certificate additionally contains ``product_at_base_point``.
+If ``selection_prime=p`` is supplied, pivot choices use GF(p) at the
+reduction of the rational base point.  All actual minors, complete-row
+identities and quotient projections are still computed over QQ(t).
+``ordering='reverse'`` chooses pivots from the opposite end, allowing
+another chart at the same point without changing any rank assertion.
+``ordering='shuffle:N'`` uses a deterministic integer-seeded permutation
+for each column count; the seed affects selection only, never verification.
+With ``injection_mode='dimensions'``, no injection minor is required:
+q_0 injections follow from the verified A/B dimensions, while q_1
+injections are conditional on the independently certified C dimensions.
 
 The helper has no AS input at c=123/196, no old-curve input and no cache
-dependency.  Its inequalities guarantee the finite normality, low
-injections and 14641 Frobenius-dual conditions.  The elliptic geometry is
-certified separately by verify_klein_elliptic_open.py.
+dependency.  It certifies finite normality and the 14641 Frobenius-dual
+conditions, together with either direct low injections or the stated
+geometric dimension criterion.  The elliptic geometry is certified
+separately by verify_klein_elliptic_open.py.
 
-as-decidability, 2026-12-10 / v0.19.
+as-decidability, 2026-12-10 / v0.20.
 """
 
 from functools import cache, reduce
 from itertools import product
 from math import comb
 from operator import xor
+from random import Random
 
 import sympy as sp
 
@@ -33,11 +53,22 @@ import verify_klein_normal_pencil as normal
 
 
 class FactorRecorder:
-    """Primitive irreducible integer factors to exclude; all avoid t=2."""
+    """Primitive irreducible integer factors avoiding the chosen rational point."""
 
-    def __init__(self, parameter, base_point=2):
+    def __init__(self, parameter, base_point=2, selection_prime=None, ordering='natural'):
         self.parameter = parameter
         self.base_point = sp.Rational(base_point)
+        if selection_prime is not None:
+            assert sp.Integer(selection_prime) == selection_prime
+            selection_prime = int(selection_prime)
+            assert sp.isprime(selection_prime)
+        self.selection_prime = selection_prime
+        if ordering not in ('natural', 'reverse'):
+            assert isinstance(ordering, str) and ordering.startswith('shuffle:')
+            int(ordering.removeprefix('shuffle:'))
+        self.ordering = ordering
+        if selection_prime is not None:
+            assert int(self.base_point.q) % selection_prime != 0
         self.field = sp.QQ.frac_field(parameter)
         self._factors = {}
         self._factor_cache = {}
@@ -55,6 +86,8 @@ class FactorRecorder:
         if expression not in self._factor_cache:
             polynomial = sp.Poly(expression, self.parameter, domain=sp.QQ)
             assert not polynomial.is_zero
+            if self.selection_prime is not None:
+                assert self.modular_value(polynomial.eval(self.base_point)) != 0, reason
             factors = []
             for factor, _ in sp.factor_list(polynomial)[1]:
                 _, integral = factor.clear_denoms(convert=True)
@@ -63,6 +96,8 @@ class FactorRecorder:
                     primitive = -primitive
                 assert primitive.degree() > 0
                 assert primitive.eval(self.base_point) != 0
+                if self.selection_prime is not None:
+                    assert self.modular_value(primitive.eval(self.base_point)) != 0, reason
                 factors.append(primitive)
             self._factor_cache[expression] = factors
         keys = []
@@ -97,6 +132,48 @@ class FactorRecorder:
     def specialize(self, matrix):
         return matrix.applyfunc(lambda value: sp.cancel(value).subs(self.parameter, self.base_point))
 
+    def modular_value(self, value):
+        """Reduce a rational number, rejecting a denominator divisible by p."""
+        assert self.selection_prime is not None
+        value = sp.Rational(value)
+        prime = self.selection_prime
+        denominator = int(value.q) % prime
+        assert denominator != 0
+        return (int(value.p) % prime)*pow(denominator, -1, prime) % prime
+
+    def selection_matrix(self, matrix):
+        """DomainMatrix over QQ or GF(p) used solely to choose pivot indices."""
+        specialized = self.specialize(matrix)
+        if self.selection_prime is None:
+            return specialized.to_DM()
+        residues = specialized.applyfunc(self.modular_value)
+        return residues.to_DM().convert_to(sp.GF(self.selection_prime))
+
+    def pivot_indices(self, matrix):
+        """Independent columns, in the configured order and selection field."""
+        specialized = self.selection_matrix(matrix)
+        columns = list(range(matrix.cols))
+        if self.ordering == 'reverse':
+            columns.reverse()
+        elif self.ordering.startswith('shuffle:'):
+            seed = int(self.ordering.removeprefix('shuffle:'))
+            Random(seed+1009*matrix.cols).shuffle(columns)
+        ordered = specialized.extract(list(range(matrix.rows)), columns)
+        return [columns[j] for j in ordered.rref()[1]]
+
+    def evaluation_witness(self, expression, label):
+        """Name a certified evaluation without changing the default t=2 schema."""
+        value = sp.cancel(expression).subs(self.parameter, self.base_point)
+        witness = ({label+'_at_two': str(value)} if self.base_point == 2 else
+                   {label+'_at_base_point': str(value),
+                    'specialization_point': str(self.base_point)})
+        if self.selection_prime is not None:
+            residue = self.modular_value(value)
+            assert residue != 0
+            witness.update({'selection_prime': self.selection_prime,
+                            label+'_mod_selection_prime': residue})
+        return witness
+
     def certificate(self):
         entries = sorted(self._factors.values(),
                          key=lambda row: (row['polynomial'].degree(),
@@ -112,14 +189,32 @@ class FactorRecorder:
                                            for i in range(factor.degree()+1)],
                 'first_reason': entry['first_reason'], 'uses': entry['uses']})
         assert polynomial.eval(self.base_point) != 0
-        return {
+        certificate = {
             'parameter': str(self.parameter), 'base_point': str(self.base_point),
             'excluded_factors': [record['factor'] for record in records],
             'factor_records': records,
             'product_degree': polynomial.degree(),
             'product_coefficients_ascending': [int(polynomial.nth(i))
                                                for i in range(polynomial.degree()+1)],
-            'product_at_two': str(polynomial.eval(self.base_point))}
+            'product_at_two': str(polynomial.eval(2))}
+        if self.base_point != 2:
+            certificate['product_at_base_point'] = str(polynomial.eval(self.base_point))
+        if self.ordering != 'natural':
+            certificate['pivot_ordering'] = self.ordering
+        if self.selection_prime is not None:
+            residue = self.modular_value(polynomial.eval(self.base_point))
+            assert residue != 0
+            certificate.update({
+                'selection_prime': self.selection_prime,
+                'selection_residue': self.modular_value(self.base_point),
+                'selection_field': f'GF({self.selection_prime})',
+                'product_mod_selection_prime': residue,
+                'selection_scope': 'Only pivot indices are selected in the finite field. '
+                                   'All recorded determinants and full relation identities '
+                                   'are verified over QQ(t). The product has nonzero '
+                                   'reduction at the selected residue; thus no primitive '
+                                   'irreducible f with a root at that residue divides it.'})
+        return certificate
 
 
 def domain_matrix(matrix, recorder):
@@ -133,10 +228,9 @@ def matrix_product(left, right, recorder):
 def nonzero_minor(matrix, rank, recorder, reason):
     """Choose and certify a rank-size minor at the base point (a lower bound)."""
     denominator_factors = recorder.add_denominators(matrix, reason+' input denominators')
-    specialized = recorder.specialize(matrix)
-    columns = list(specialized.to_DM().rref()[1])[:rank]
+    columns = recorder.pivot_indices(matrix)[:rank]
     assert len(columns) == rank
-    rows = list(specialized[:, columns].T.to_DM().rref()[1])[:rank]
+    rows = recorder.pivot_indices(matrix[:, columns].T)[:rank]
     assert len(rows) == rank
     minor = matrix[rows, columns]
     determinant = (recorder.field.to_sympy(domain_matrix(minor, recorder).det())
@@ -147,20 +241,18 @@ def nonzero_minor(matrix, rank, recorder, reason):
         'rows': rows, 'columns': columns,
         'input_denominator_factors': denominator_factors,
         'determinant_factors': factors,
-        'determinant_at_two': str(sp.cancel(determinant).subs(
-            recorder.parameter, recorder.base_point)),
+        **recorder.evaluation_witness(determinant, 'determinant'),
         'matrix_sha256': euler.matrix_digest(matrix)}
 
 
 def quotient_projection(matrix, recorder, reason):
     """A basis of a full row quotient, with all omitted relations checked."""
     recorder.add_denominators(matrix, reason+' all relation-row denominators')
-    at_base = recorder.specialize(matrix)
-    pivot_columns = list(at_base.to_DM().rref()[1])
+    pivot_columns = recorder.pivot_indices(matrix)
     rank = len(pivot_columns)
     free_columns = [j for j in range(matrix.cols) if j not in pivot_columns]
     if rank:
-        rows = list(at_base[:, pivot_columns].T.to_DM().rref()[1])
+        rows = recorder.pivot_indices(matrix[:, pivot_columns].T)
         assert len(rows) == rank
         minor = matrix[rows, pivot_columns]
         minor_dm = domain_matrix(minor, recorder)
@@ -185,8 +277,7 @@ def quotient_projection(matrix, recorder, reason):
         'quotient_dimension': len(free_columns), 'minor_rows': rows,
         'minor_columns': pivot_columns, 'free_columns': free_columns,
         'minor_factors': determinant_factors,
-        'minor_at_two': str(sp.cancel(determinant).subs(
-            recorder.parameter, recorder.base_point)),
+        **recorder.evaluation_witness(determinant, 'minor'),
         'all_relation_rows_annihilated': True,
         'relation_matrix_sha256': euler.matrix_digest(matrix),
         'projection_sha256': euler.matrix_digest(projection)}
@@ -214,7 +305,7 @@ def relation_frame(matrix, recorder, label):
 
 
 def adapted_paths(relations, maximum, recorder, label, report=lambda _: None):
-    """All path quotients in a chart selected at t=2; no unrecorded rank choice."""
+    """All path quotients at the chosen point; no unrecorded rank choice."""
     basis = {(p, 0, h): [()] if h == 0 else []
              for p, h in product(range(4), repeat=2)}
     prepend, witnesses = {}, []
@@ -280,9 +371,17 @@ def finite_injections(basis, image, selected, recorder, label):
     return witnesses
 
 
-def compute_open_inputs(report=lambda _: None):
+def compute_open_inputs(report=lambda _: None, *, base_point=2, selection_prime=None,
+                        ordering='natural', injection_mode='minors'):
+    """Certify the finite inputs on a chart containing a rational base point.
+
+    A point where any required input is undefined or has the wrong rank is
+    rejected.  No generic AS regularity or AS property of the point is used.
+    """
+    assert injection_mode in ('minors', 'dimensions')
     parameter, tensor = obstruction.same_completion_curve()
-    recorder = FactorRecorder(parameter)
+    recorder = FactorRecorder(parameter, base_point=base_point,
+                              selection_prime=selection_prime, ordering=ordering)
     gram = sp.Matrix(16, 16, list(tensor))
     flip = [4*b+a for a, b in product(range(4), repeat=2)]
     input_matrices = [gram, gram[flip, :], gram.T, gram.T[flip, :]]
@@ -326,9 +425,29 @@ def compute_open_inputs(report=lambda _: None):
                 == reduce_form(p, normal.word_product(normal_families[1][p],
                                                       normal_families[0][(p+2) % 4])))
     report('normality, common involution and commutation verified over the recorded chart')
-    injections = finite_injections(ab, ai, normal_families[0], recorder, 'A, q0')
-    injections += finite_injections(bb, bi, normal_families[1], recorder, 'B, q1')
-    report('all source-degree 0/1/2 injection minors recorded')
+    if injection_mode == 'minors':
+        injections = finite_injections(ab, ai, normal_families[0], recorder, 'A, q0')
+        injections += finite_injections(bb, bi, normal_families[1], recorder, 'B, q1')
+        report('all source-degree 0/1/2 injection minors recorded')
+    else:
+        injections = []
+        a_profile = [1, 4, 10, 20, 35]
+        b_profile = [1, 4, 9, 16, 25]
+        c_profile = [1, 4, 8, 12, 16]
+        dimension_differences = []
+        for degree in range(3):
+            assert a_profile[degree+2]-b_profile[degree+2] == a_profile[degree]
+            assert b_profile[degree+2]-c_profile[degree+2] == b_profile[degree]
+            dimension_differences.append({
+                'source_degree': degree,
+                'A_target_dimension': a_profile[degree+2],
+                'B_target_dimension': b_profile[degree+2],
+                'required_C_target_dimension': c_profile[degree+2],
+                'A_source_dimension': a_profile[degree],
+                'B_source_dimension': b_profile[degree],
+                'q0_kernel_dimension': 0,
+                'q1_kernel_dimension_if_C_profile_holds': 0})
+        report('low injections from dimension differences: q0 verified; q1 conditional on geometric C profile')
 
     dual, dual_relation_charts = [], []
     for p in range(4):
@@ -385,11 +504,35 @@ def compute_open_inputs(report=lambda _: None):
             'Original W and W^T column spaces specialize to the recorded rank-six relations.',
             'All A and B path quotient bases through degree four are valid, including all omitted relation rows.',
             'The quadratic dual is the fiberwise annihilator and has dimensions 146410 and perfect pairings.',
-            'q0,q1 commute and normalize through the same involution; all required left/right low injections hold.'
+            ('q0,q1 commute and normalize through the same involution; all required left/right low injections hold.'
+             if injection_mode == 'minors' else
+             'q0,q1 commute and normalize through the same involution; q0 low injections follow from A/B dimensions. '
+             'The q1 low injections require the independent geometric C dimensions.')
         ],
         'scope': 'These finite conditions hold on the explicitly recorded principal '
-                 'open and the exclusion polynomial is nonzero at t=2. Geometric '
+                 f'open and the exclusion polynomial is nonzero at t={recorder.base_point}. Geometric '
                  'Koszulity of the two-normal quotient is an independent certificate '
                  'to be combined with this helper; generic AS regularity or the '
                  'AS fiber c are never used.'})
+    if injection_mode == 'dimensions':
+        certificate.update({
+            'injection_mode': 'dimensions',
+            'conditional_low_injection_witnesses': {
+                'verified_A_profile_at_all_four_starts': a_profile,
+                'verified_B_profile_at_all_four_starts': b_profile,
+                'required_C_profile_at_all_four_starts': c_profile,
+                'dimension_differences': dimension_differences,
+                'applies_to': 'Both left and right multiplication at each of the four starts.',
+                'normal_ideal_argument': 'Normality identifies each image with the degree-n+2 part '
+                                        'of the corresponding principal ideal. The target-minus-quotient '
+                                        'dimension equals the source dimension for n=0,1,2. All four '
+                                        'row profiles agree, so both starting-index shifts have these dimensions.',
+                'independent_input_required': 'The elliptic quotient certificate must establish C dimensions '
+                                              '1,4,8,12,16 at all four starts. No C dimension is assumed '
+                                              'to have been independently verified by this helper.'},
+            'scope': 'The recorded open certifies A/B dimensions, normality, the q0 low injections, '
+                     'and the 146410 Frobenius dual. The q1 low injections additionally require the '
+                     'displayed C dimensions from an independent geometric certificate. No injection '
+                     'minor is used or excluded in this mode; the dimension differences then prove '
+                     'all left/right low injections. Generic AS regularity and the AS fiber c are never used.'})
     return parameter, certificate

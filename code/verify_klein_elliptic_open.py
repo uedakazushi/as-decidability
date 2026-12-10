@@ -3,10 +3,11 @@
 
 All eight graph projections are verified over QQ(t). Selected coefficient
 minors and the finite normal-input charts produce a sufficient polynomial
-P with P(2) != 0. The proof of AS regularity on D(P) is in the paper;
+P avoiding the chosen rational base point (2 by default).
+The proof of AS regularity on D(P) is in the paper;
 no previously known AS point or all-degree Hilbert series is an input.
 
-as-decidability, 2026-12-10 / v0.19.
+as-decidability, 2026-12-10 / v0.20.
 """
 import argparse
 from functools import lru_cache
@@ -192,17 +193,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--certificate-json', type=Path)
     parser.add_argument('--geometry-only', action='store_true')
+    parser.add_argument('--base-point', default='2')
+    parser.add_argument('--pivot-ordering', default='natural',
+                        help='natural, reverse, or shuffle:SEED')
+    parser.add_argument('--selection-prime', type=int)
+    parser.add_argument('--injection-mode', choices=('minors', 'dimensions'), default='minors')
     args = parser.parse_args()
     started = perf_counter()
     def report(message):
         print(f'{perf_counter()-started:.3f}s: {message}', flush=True)
     t = sp.Symbol('t')
-    recorder = FactorRecorder(t, base_point=2)
+    options = {'base_point': sp.Rational(args.base_point),
+               'ordering': args.pivot_ordering,
+               'selection_prime': args.selection_prime}
+    recorder = FactorRecorder(t, **options)
     geometric = compute_geometry(recorder, report)
     geometric_open = recorder.certificate()
     certificate = {'geometry': geometric, 'geometry_open': geometric_open}
     if not args.geometry_only:
-        parameter, finite = compute_open_inputs(report)
+        parameter, finite = compute_open_inputs(report, **options,
+                                               injection_mode=args.injection_mode)
         assert parameter == t
         certificate['finite_inputs'] = finite
         # The finite-input certificate's excluded factors already include all

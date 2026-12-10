@@ -1,14 +1,16 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.19
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.20
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
 ## 現在の結論
 
-**中心が落ちる同補完曲線の一般点は、AS正則でありながら全中心上有限でない。** 特殊fiberの中心正則列から得る半単純局所化と、既に認証した非零中心Poisson括弧を用いて証明した。一般中心上有限だと仮定すると、中心係数モニック関係の付値還元により特殊中心が形式中心の還元体上代数的となり、標数零では括弧が零となって矛盾する。素性や一般fiberのNoether性は仮定しない。従って高次数の中心正則列へ変更してもこの一般点は認証できず、全てのQ超越的複素fiberでも同じ結論となる。固定中心次数型の認証域は有限個の代数的点に限られるが、その有限集合の具体出力と全代数的パラメータの分類は未実施。[全中心に対する障害](papers/sections/central-finiteness-obstruction.tex)に証明した。一般fiberの非PI性は主張しない。
+**中心が落ちる同補完曲線の一般点は、AS正則でありながら全中心上有限でない。** 特殊fiberの中心正則列から得る半単純局所化と、既に認証した非零中心Poisson括弧を用いて証明した。一般中心上有限だと仮定すると、中心係数モニック関係の付値還元により特殊中心が形式中心の還元体上代数的となり、標数零では括弧が零となって矛盾する。素性や一般fiberのNoether性は仮定しない。従って高次数の中心正則列へ変更してもこの一般点は認証できず、全てのQ超越的複素fiberでも同じ結論となる。固定中心次数型の認証域は有限個の代数的点に限られるが、その有限集合の具体出力と全代数的パラメータでの中心有限性の分類は未実施。[全中心に対する障害](papers/sections/central-finiteness-obstruction.tex)に証明した。一般fiberの非PI性は主張しない。
 
-**二次正規商の楕円幾何から、既知AS点に依存しない有限認証を得た。** 任意の次数4直線束列の楕円切断Z代数について、評価核から全最小線型分解を構成し、二次性・左右Koszul性を証明した。有限な八関係と全四位置の同型グラフから商全体をこの切断代数へ同定する。さらに中間商のKoszul性を仮定しない二正規元認識により、元の代数と中間商の次数4、双対の次数5までの検査でAS性へ戻す。同補完曲線A°(t)では、t=2の独立認証に加え、39既約因子・次数55の明示多項式P、P(2)≠0を出力し、P(t)≠0ならAS正則と認証した。因子一覧と証明は[楕円商による認証](papers/sections/klein-elliptic-recognition.tex)、全次数の入力は[楕円切断代数](papers/sections/elliptic-section-certificates.tex)、持上げは[二正規元認識](papers/sections/elliptic-normal-recognition.tex)。除外根を非ASとは判定しておらず、同補完曲線の全AS locusは未決定である。一般fiberと全Q超越的fiberでは、上の中心上非有限性とこの有限認証が両立する。
+**同補完曲線の全AS locusを決定した。** A°(t)は、元のテンソルが定義される全入力域 T°=C\{5/3} で四次元14641型AS正則となる。滑らかな楕円商は六つの幾何chartと五つの有限代数chartで覆い、それぞれの除外積のQQ[t]上のgcdが Δ=(2t−1)(3t−5)(3t−4)(5t−2)(21t−25)(25t−14) となることを厳密計算した。残る五点 1/2,4/3,2/5,25/21,14/25 では商が二つの滑らかな二次曲線の二節点での和になるが、各成分の次数が2の任意の直線束列について評価核から全線型分解を構成でき、同じAS認識が通る。証明は[全域認証](papers/sections/klein-elliptic-recognition.tex)、全次数の入力は[滑らかな楕円曲線](papers/sections/elliptic-section-certificates.tex)と[二成分節点曲線](papers/sections/nodal-elliptic-certificates.tex)、持上げは[二正規元認識](papers/sections/elliptic-normal-recognition.tex)。既知AS点や全次数Hilbert級数を計算の入力にせず、途中商のKoszul性も仮定しない。入力極5/3の表示上の極限はflattening rank2であり、この族のAS fiberには数えない。一般点と全Q超越的fiberの中心上非有限性は上の定理と両立する。
+
+**全入力域の相対自由性と普遍的な分解も従う。** R₀=Q[t,(3t−5)⁻¹]上で、A°と二つの正規商、二次双対の全次数成分は有限自由となる。相対14641型Koszul複体は各内部次数でR₀加群として分裂完全なので、平坦でない基底や非被約な基底を含む任意の可換R₀代数への基底変更後も完全である（`ker-universal-flatness`）。二次双対の基底変更には次数2の関係空間が直和因子であることを先に用いる。これは中心の形成と任意基底変更が可換という主張ではなく、中心の跳躍と両立する。
 
 **同補完曲線の任意の基底変更に対して、中心と認証域を決定した。** h=t−cをf∈Rへ送ると、相対四次中心はR³⊕Ann_R(f)²、fiberwise認証域はV(f)、相対認証域はD(Ann_R(f))となる。被約基礎では最後の集合はV(f)の内部だが、非被約基礎では異なり得る。滑らかな局所整基礎でもf≠0なら相対四中心認証域は空である。h=u^rにより、失われる二中心の最初の障害を変形次数rまで遅らせられる。一方、固定した有限交換子行列ではArtin–Reesにより有限jet判定が停止する。[基底変更の節](papers/sections/central-base-change.tex)に証明した。変形次数とKoszul複体の内部次数cutoffを区別し、独立な全変形方向の計算とは扱わない。
 
@@ -18,7 +20,7 @@
 
 **中心の同時持上げと、実際の失敗を分離した。** 同次数の中心空間WからHH¹への写像で、中心評価が交代的になる有限核を定義した。各段階の実障害はこの核に入り、その消滅が指定された同時持上げの必要十分条件となる。核全体が零なら全Wが任意の完備平坦変形へ同時に延びる。最小周期2の点 c=123/196 では核は一次元、生成写像Uはrank2で、その核Kは3次元となる。全単一四次中心評価はK上でrank5、それ以外でrank6、二中心の共同評価は商V/Kで独立ならrank7である。
 
-**同じAS点を通る別の曲線では、中心が実際に五次元から三次元へ落ちる。** S′=Sとした同補完曲線のQQ一次障害rank2と、QQ(t)上の四次中心の次元3を計算した。特殊fiberと一般fiberはASであり、相対中心の特殊化像は厳密にKとなる。全候補接77・軌道61・全中心持上げ接76を得て、全候補上へ四つの四次中心正則元を延ばすことはできないと分かった。四次中心生成環はQ[x,y,α,β,γ]/(γ²−αβ)で、Kからの中心正則列の最大長は2。実形式変形は全中心に非零のPoisson括弧を与え、KはCasimirになる。全中心や全AS locusの決定とは区別する。
+**同じAS点を通る別の曲線では、中心が実際に五次元から三次元へ落ちる。** S′=Sとした同補完曲線のQQ一次障害rank2と、QQ(t)上の四次中心の次元3を計算した。特殊fiberと一般fiberはASであり、相対中心の特殊化像は厳密にKとなる。全候補接77・軌道61・全中心持上げ接76を得て、全候補上へ四つの四次中心正則元を延ばすことはできないと分かった。四次中心生成環はQ[x,y,α,β,γ]/(γ²−αβ)で、Kからの中心正則列の最大長は2。実形式変形は全中心に非零のPoisson括弧を与え、KはCasimirになる。同補完曲線の全AS locusは上記の全域認証で決定したが、全中心の表示は未決定である。
 
 **二変数の節点局所族では認証域を式まで計算した。** 二曲線をR=Q[s,t]_(s,t)/(st)上で貼ると、相対中心はR³⊕(s)²となる。剰余加群自体は5次元だが、節点での中心値の像は3次元である。固定次数(4,4,4,4)の相対認証域はD(s)、fiberwise認証域はV(t)。[中心変形の節](papers/sections/klein-centre-deformations.tex)に証明し、全候補の多変数算法の実装とは区別する。
 
@@ -70,7 +72,9 @@ $$
 | 全次数の中心有限性障害 | `cfo-poisson-excludes-central-finiteness`、`kcd-generic-not-center-finite`。特殊中心の非零Poisson括弧から一般AS fiberの中心上非有限性。固定中心次数型は有限個の代数的点のみ |
 | 二次正規鉛筆と楕円グラフ | `knp-normal-pencil`、`knp-local-regular-sequence`、`knp-twisted-point-curve`。QQ(t)上の正規二族・三中心積、D上正則列、t=2のKlein捩り後の四つの楕円曲線と同型グラフ |
 | 楕円切断Z代数の全Koszul分解 | `esc-koszul-section-algebra`、`esc-finite-graph-recognition`。任意の次数4直線束列で全線型分解、二次性、有限グラフからの全代数同定。Butlerの既知方法を用い、新規性は未確定 |
-| 二正規切断と明示AS開証明書 | `enr-two-normal-criterion`、`ker-independent-at-two`、`ker-explicit-open`。途中商のTor₃≤4から全正則性、中心深さ二と14641双対からAS性。同補完曲線に39因子・次数55の十分開域D(P)、全AS locusは未決定 |
+| 二成分節点曲線の全Koszul分解 | `nec-koszul-section-algebra`、`nec-finite-graph-recognition`。任意の多重次数(2,2)の束列で、評価核の成分上の分裂型から全線型分解と二次性を証明。滑らかな曲線の安定性定理を特異曲線へ移さない |
+| 二正規切断と同補完曲線の全AS locus | `enr-two-normal-criterion`、`enr-dimension-recognition`、`ker-full-as-locus`。商Cの独立な全Koszul性とA/Bの次数4・双対の次数5まででAS認識。六幾何・五代数chartのgcdと五節点fiberにより、全t≠5/3を認証 |
+| 全入力域の自由性と普遍完全性 | `ker-universal-flatness`。A/B/C/Eの全次数がR₀自由、q列は任意基底変更後も正則、相対14641型分解は各内部次数でR₀分裂完全。中心の基底変更可換性は別問題 |
 | 任意基底変更と有限jet | `cbc-base-change`、`cbc-delayed-obstruction`、`cbc-finite-jet-detection`。M₄=R³⊕Ann(f)²、認証域V(f)/D(Ann f)、最初のjet障害ord(f)、固定行列の有効な停止 |
 | 相対中心次数型の最大開認証域 | 第20節 `rco-effective-maximal-open`。元の族上に延長する指定次数の中心正則列を持つAS点を、既知AS基点・導分条件なしに正確に計算。有限格子で実際の中心を固定した有限証明書を出力 |
 | 固定中心次数型のfiberごとの有限認識 | 第20節 `rco-fibre-constructible`。交換子の有限階数層化後に最大開算法を適用し、同次数の中心正則列を持つ全AS fiberを有効可構成に決定。元の基礎上の開性や中心延長とは区別 |
@@ -143,7 +147,7 @@ $$
 
 ## 次の主課題
 
-最優先は、同補完曲線の明示AS開集合D(P)の有限な補集合を調べ、全AS locusを決定することである。39因子ごとに別の商基底・graph minorを選び、滑らかな楕円証明書を再適用できる点と、退化曲線・正規性・Frobenius条件の真の障害を分ける。c=123/196はPの根だが別証明書でASなので、除外根を一律に非ASとしない。次にこの証明書の多変数族への被覆を調べる。任意次元の全候補被覆と計算可能な一様cutoffは未解決であり、固定証明書chart内の開性を全候補上の開性へ拡大しない。
+同補完曲線の全AS locusは完了した。次の最優先は、既証明の有効可構成な幾何的認証域の構成を、独立な複数の係数が動く候補chartで実行し、認証域を具体的な式として決定することである。まず同補完構成のU,V,Sの複数係数を動かし、二次正規鉛筆・四次完全交叉・同型グラフの有限式を作り、今回の滑らかな型と二成分節点型で覆える範囲を調べる。二次正規族には既証明の周期制約があり、最小周期4のindexed対象をこれだけで覆うことはできない。四次反標準切断など他の証明書との併用、任意次元の全候補被覆、計算可能な一様cutoffが核心として残る。
 
 核心は、得られる開認証域が覆わないAS点の扱いである。Euler条件が失敗してもASであり得るため、非中心有限の幾何的証明書や正規切断を組み合わせる必要がある。多変数の正次元の残余を有限個の証明書で覆えるか、次数を固定した中心証明書にどこまで一様性があるかを調べる。全四次元候補・任意次元の有限認識を主目標とし、この曲線の最小周期の全層別は副課題とする。詳細は[研究方針](research/PLAN.md)に記す。
 
@@ -161,7 +165,8 @@ $$
 - [全四次式のTate証明書](code/verify_tate_certificate.py)：35係数の普遍四次式について、全tailを表す有限行列恒等式とYoneda生成の基底を検証。完全性の根拠は本文の濾過の証明。
 - [非PBW Cliffordの証明書](code/verify_clifford_certificate.py)：双対の146410とFrobenius対合、中心模型の20重なり、高次ホモトピー、曲率恒等式と8×8行列因子分解を厳密に構成・検証。
 
-- [同補完曲線の楕円開認証](code/verify_klein_elliptic_open.py)：QQ(t)上の全8グラフと、特殊化に適合した語商・144注入ブロック・20Frobenius対合から39因子のPを出力する。`python3 code/verify_klein_elliptic_open.py --certificate-json build/klein-elliptic-as-open-certificate.json`。一点版は `python3 code/verify_klein_normal_pencil.py --as-at-two`。
+- [同補完曲線の全域認証](code/verify_klein_same_completion_locus.py)：元のテンソルから六つの幾何chart・五つの有限代数chartを再生成し、除外積のgcdと五節点fiberを検査する。`python3 code/verify_klein_same_completion_locus.py --certificate-json build/klein-same-completion-locus-certificate.json`。商の全次数性質は本文の二種類の切断代数定理に依存する。
+- [節点境界の独立認証](code/verify_klein_nodal_boundary.py)：五節点とcを各fiberの元の関係から再構成し、八グラフ・二次鉛筆・144注入・双対をQQ検査。一chartの生成には [verify_klein_elliptic_open.py](code/verify_klein_elliptic_open.py)、一点t=2には `verify_klein_normal_pencil.py --as-at-two` も使える。
 - [楕円並進の非捩れ性](code/verify_elliptic_reduction.py)：Weierstrass変換、良い還元5,17、点数と位数を厳密計算。
 - [非中心有限Sklyaninの証明書](code/verify_sklyanin_cubic_certificate.py)：次数4以下の語商から13310双対、二つの高次ホモトピー、8×8曲率式と4×4因子分解を構成・検証。
 - [最小周期4の独立認証](code/verify_indexed_klein_certificate.py)：四次中心、双対、有限幅の全商次元、二つの良い還元と点配置を厳密計算。入力のAS性を先取りしない。
