@@ -28,3 +28,5 @@ verify:
 	python3 code/verify_klein_parameter_invariants.py
 	python3 code/verify_klein_full_center.py
 	python3 code/verify_klein_center_structure.py
+	python3 code/verify_klein_generic_center_structure.py --certificate-json build/klein-generic-center-structure-certificate.json
+	python3 code/verify_klein_locus_cover.py --generic-certificate build/klein-generic-center-structure-certificate.json

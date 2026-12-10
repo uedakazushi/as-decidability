@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.13}
+\date{2026年12月10日\quad v0.14}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -100,6 +100,10 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 各折り畳みの有限次元加群圏には二生成元自由代数の加群圏が完全充満忠実に埋め込まれる．
 逆に五点の外では，五つの四次中心元による商を次数13で零にできる．
 従って中心上有限なlocusは正確にこの五点の補集合である．
+一般の五中心の二次関係と，一cornerの消滅から得る平方零性により，
+残余の既約因子を算術的に補修して，補集合全域のGK次元が厳密に4であることを示す．
+中心二次関係と五中心商の上界が与えられた場合のAS認証は，
+四中心商の次数9，10，11における三つの上界へ集約できる．
 中心次数と商消滅幅を固定した認識定理を適用すると，この明示曲線全体では
 AS locusが有効可構成となり，有限bar認識幅を停止する探索で求められる．
 その数値やAS locusの全定義式は未計算であり，五点の外が全てASとはまだ結論しない．
@@ -365,7 +369,13 @@ rank6のflatteningと転置対の関係を持つ，偶位置交換に対称な�
 一様な有限bar認識幅を有効に探索できる
 （系\ref{kfc-effective-recognition}）．上の同型分離と合わせ，
 この族内のAS同型類は有限計算で分類可能となる．
-これは一般の全四次元候補の認識ではなく，AS locusの全式を既に計算したという主張でもない．
+さらに，一般の五中心間のrank5二次関係と，一cornerでの中心式の消滅を厳密計算する．
+一cornerの消滅は全foldでの平方零性を与え，有限中心加群性からGK次元を4以下へ抑える．
+残る44既約因子を43個の有限体点で正認証し，一般点からのHilbert下界と合わせ，
+全ての\(t\notin\Sigma\)で\(\operatorname{GKdim}B(t)=4\)を得る
+（定理\ref{kcg-global-growth}）．
+ここでは，中心上有限性やGK次元4だけからKoszul性を推論しない．
+これらの有限認識は一般の全四次元候補の認識ではなく，AS locusの全式を既に計算したという主張でもない．
 
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
@@ -642,6 +652,10 @@ Frobenius対合と次数4の一次normal写像を検査する．
 三つの中心商の次数9までの表示，残る六有理点のAS認証を再生成する．
 \path{code/verify_klein_center_structure.py}は\(t=2\)で五中心の二次関係と
 全中心商の四歩cornerの積対合を有理数上で再生成する．
+\path{code/verify_klein_generic_center_structure.py}は一般の二次中心関係と
+全corner対合，特殊化chartを\(\mathbb Q(t)\)上で再生成する．
+\path{code/verify_klein_locus_cover.py}はその有限例外を原始既約因子に分け，
+各因子の全複素根を有限体上の正認証によって補う．
 これらは具体的な有限証明書を検証するものであり，
 系\ref{kfc-effective-recognition}の\(\delta,N_0\)を出力する全算法を
 既に実行したわけではない．

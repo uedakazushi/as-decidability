@@ -1,0 +1,410 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.14
+\subsection{中心二次関係と全域の増大次元}
+\label{kcg-section}
+
+一般点の中心関係を特殊fiberへ用いる際，一つのcornerでの恒等式と，
+全foldでの恒等式を区別する．次の補題は前者だけから増大を制御する．
+
+\begin{lemma}[一cornerで消える中心式]
+\label{kcg-corner-nilpotence}
+\(B\)を4頂点の次数付き代数とし，\(B_0=\bigoplus_{i\in\mathbb Z/4}ke_i\)，
+次数1の生成元は全て\(e_iB_1e_{i+1}\)に属するとする．
+\(c\in Z(B)_8\)がある頂点で\(ce_0=0\)を満たせば，
+\[
+ cB_{\geq3}=B_{\geq3}c=0,\qquad c^2=0
+\]
+である．また，左の全頂点単純に対する
+\(\operatorname{Hom}_B(s_i,B)\)が零なら\(c=0\)である．
+\end{lemma}
+
+\begin{proof}
+長さ3以上の全ての道は4頂点を全て通るので，\(w=ue_0v\)と書ける．
+中心性により\(cw=u(ce_0)v=0\)であり，道は各次数を張るから最初の消滅を得る．
+\(\deg c=8\)より\(c^2=0\)である．
+
+最後の主張では\(c_i=e_i c e_i\)と置く．
+\(c_i=0\)なら，各\(a\in e_iB_1e_{i+1}\)に対し
+\(a c_{i+1}=c_i a=0\)となる．
+次数1生成性により\(B_+c_{i+1}=0\)であり，\(c_{i+1}\)は左socleに属する．
+仮定から\(c_{i+1}=0\)となり，巡回して全頂点で消える．
+\end{proof}
+
+\begin{proposition}[中心二次式と一次元socle厚化の二択]
+\label{kcg-central-socle-dichotomy}
+前補題の\(B\)において，五つの中心四次式\(z_1,\ldots,z_5\)を取り，
+\[
+ P=k[Z_1,\ldots,Z_5],\quad \deg Z_j=4,\qquad
+ R=k[z_1,\ldots,z_5]\subset Z(B)
+\]
+と置く．\(B\)は\(R\)上有限生成であり，全始点で
+\(\dim_k e_iB_n\geq\binom{n+3}{3}\)が全\(n\geq0\)に対して成り立つとする．
+非零な斉次二次式\(q\in P\)について
+\[
+ c=q(z_1,\ldots,z_5),\qquad ce_0=0
+\]
+を仮定する．このとき
+\[
+ \operatorname{GKdim}B=\operatorname{GKdim}R=4.
+\]
+さらに\(\operatorname{char}k\ne2\)かつ\(\operatorname{rank}q\geq3\)なら，
+指定した写像\(P\to R\)の核は
+\[
+ (q)\quad\text{または}\quad (Z_1,\ldots,Z_5)(q)
+\]
+のいずれかである．前者では\(R\cong P/(q)\)であり，後者では
+\[
+ 0\longrightarrow k(-8)\xrightarrow{\,1\mapsto c\,}
+ R\longrightarrow P/(q)\longrightarrow0
+\]
+が完全で，\(kc\)が\(R\)の正次数極大イデアルに関するsocleである．
+特に，一cornerの消滅だけから後者を除外してはならない．
+\end{proposition}
+
+\begin{proof}
+前補題により\(c^2=0\)なので，\(P\to R\)は\(P/(q^2)\)を経由する．
+従って\(\dim R\leq4\)である．\(R\subset B\)と有限個の斉次\(R\)-加群生成元により
+\(\operatorname{GKdim}R=\operatorname{GKdim}B\)であり，
+仮定したHilbert下界はこの値を4以上にする．
+有限生成可換代数ではKrull次元とGK次元は等しいので，全て4に等しい．
+
+\(q\)が二つの一次式の積ならその行列の階数は高々2である．
+従って階数3以上の仮定の下で\(q\)は既約であり，\(P/(q)\)は4次元整域である．
+\(c\)は冪零なので\(\dim R/(c)=4\)である．
+全射\(P/(q)\to R/(c)\)に非零kernelがあれば，その商の次元は3以下になる．
+ゆえにこの全射は同型である．
+
+\(I=\ker(P\to R)\)，\(\mathfrak n=(Z_1,\ldots,Z_5)\)と置く．
+今示した同型から\(I\subset(q)\)である．一方，\(R_+\subset B_{\geq4}\)なので
+前補題から\(cR_+=0\)，従って\(\mathfrak n(q)\subset I\)となる．
+\((q)/\mathfrak n(q)\cong k(-8)\)は一次元なので，
+中間にある\(I\)は\((q)\)または\(\mathfrak n(q)\)に限られる．
+後者の完全列と\(kc\)のsocle性は直ちに従う．
+逆にsocleの元は\(P/(q)\)へ写すと零になるため，socleはちょうど\(kc\)である．
+\end{proof}
+
+\begin{remark}
+\(B\)が五中心上有限であることは，その五中心による商が有限次元ならば，
+商の基底の持上げと次数帰納から従う．
+本命題は，\(B\)の中心深さ二やKoszul性を結論しない．
+また，\(R\)を\(Z(B)\)全体と同一視しない．
+本稿の族で一般点のAS性を使えば，前補題のsocle消滅により一般点では\(c=0\)となる．
+その一般点の等式を特殊化するには，関係の明示的な証拠または適切な平坦性が別途必要である．
+\end{remark}
+
+\paragraph{一般係数での中心二次式．}
+\(K=\mathbb Q(t)\)とし，\(B_K\)を式\eqref{kpf-input}の折り畳みとする．
+\path{code/data/klein-central-quartics.json}の五つの中心式を
+\(z_0,z_1,z_2,z_3,z_4\)と書く．そのKlein文字は順に\(0,0,0,1,1\)である．
+各式の分母と，語の商の基底を選ぶ際に現れる分母は区別する．
+
+\begin{proposition}[一般点の四次中心部分環]
+\label{kcg-generic-quadric}
+\(R_K=K[z_0,z_1,z_2,z_3,z_4]\subset Z(B_K)\)とすると，
+\[
+ R_K\cong K[Z_0,Z_1,Z_2,Z_3,Z_4]/(q(t;Z)),\qquad \deg Z_i=4
+\]
+である．\(q\)はrank5の二次形式であり，次の九項だけを持つ：
+\[
+ Z_0^2,\ Z_0Z_1,\ Z_0Z_2,\ Z_1^2,\ Z_1Z_2,\ Z_2^2,
+ \ Z_3^2,\ Z_3Z_4,\ Z_4^2.
+\]
+その係数を\(\mathbb Z[t]\)の原始ベクトルに選ぶと，共通多項式因子は1で，
+この順の次数は
+\[
+ (11,11,11,10,10,10,10,10,10)
+\]
+である．\(q=Z^{\mathsf T}Q(t)Z\)となる対称行列について，
+ある\(\kappa\in\mathbb Q^\times\)により
+\begin{equation}
+\label{kcg-quadric-determinant}
+\begin{split}
+ \det Q(t)={}&\kappa(588t-709)^2(159t-142)^2f_2(t)^2f_4(t)^2\\
+ &\quad\cdot(25t-14)^4(196t-123)^4(2t-1)^4\\
+ &\quad\cdot(31164t-36107)^4(21t-25)^4
+              (3t-5)^8(375t-542)^8
+\end{split}
+\end{equation}
+となる．ここで\(f_2,f_4\)は式\eqref{kfc-exception-polynomial}で用いた
+二次・四次の既約多項式である．
+これは一般点の中心部分環の表示であり，全中心との同一視は含まない．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_generic_center_structure.py}は入力テンソルと
+五式から80個の中心性交換子を再検査する．
+次数8の計算には，終点を頂点0に固定した語の商だけを使う．
+次数\(n\)の始点は\(-n\pmod4\)であり，次数7までは四文字成分を全て取り，
+次数8では文字0だけを取る．
+各段では先頭の二次関係を末尾の全商基底に掛け，
+定義イデアルのその成分を完全に反映した商を計算する．
+次数1から7の次元は\(4,10,20,35,56,84,120\)，
+次数8の文字0成分は43次元となる．
+
+九つの中心積をこの43次元空間に写すと階数は8である．
+その一次元核を取り，全43座標で恒等式を確認することで
+\[
+ q(t;z)e_0=0\qquad\text{over }K
+\]
+を得る．係数の分母を払い，共通多項式因子と整数内容を除くと，
+述べた次数の原始係数ベクトルになる．
+検証コードは九つの全多項式係数を出力し，その最大公約数が1であること，
+および式\eqref{kcg-quadric-determinant}を厳密に確認する．
+
+ここで，定理\ref{kpf-open-family}による一般点のAS正則性を使う．
+左右のAS--Gorenstein条件から左socleは零なので，
+補題\ref{kcg-corner-nilpotence}により\(q(t;z)=0\)が全頂点で従う．
+他の三つの次数8成分の大きな消去を省けるのはこのためであり，
+この伝播を未認証の特殊fiberで仮定するわけではない．
+
+五中心商は一般点で次数9以降が零なので，\(B_K\)は\(R_K\)上有限である．
+独立に認証済みのAS性から\(\operatorname{GKdim}B_K=4\)，
+従って\(\dim R_K=4\)である．式\eqref{kcg-quadric-determinant}により
+\(q\)はrank5なので既約であり，\(K[Z_0,\ldots,Z_4]/(q)\)は
+四次元整域である．この環から\(R_K\)への全射に非零kernelがあれば
+次元は3以下に下がるので，kernelは零である．
+従って他の文字を含むものも合わせ，二次関係はこの一本だけであり，
+高次数の追加関係もない．
+\end{proof}
+
+\begin{proposition}[一般点と明示chart上の四歩corner]
+\label{kcg-generic-corners}
+\(C_K=B_K/(z_0,\ldots,z_4)\)とする．各\(i\)について，
+\[
+ D_i=\bigoplus_{n\geq0}e_i(C_K)_{4n}e_i
+\]
+はHilbert級数\(1+30u+u^2\)の可換Artin--Gorenstein代数である．
+次数1の文字別次元は\((6,8,8,8)\)，次数2は文字0の一次元空間であり，
+積対合の四ブロックは全て対称かつ非退化である．
+これらの性質は，文字順\(0123\)で五中心商を次数9まで計算する
+119因子のchart全体に特殊化できる．
+\end{proposition}
+
+\begin{proof}
+同じコードで，五中心を二次関係に追加した全関係商を
+\(K\)上で次数9まで再構成する．全始点で次元列は
+\[
+ (1,4,10,20,30,36,34,20,1,0)
+\]
+であり，各cornerは次数0，1，2だけを持つ．
+商の次数4の基底語どうしを掛け，次数8の商へ写すと，
+各頂点でサイズ\(6,8,8,8\)の四つの対合行列を得る．
+全16行列について，転置との一致と非零な行列式を
+有理函数として検査し，各行列式を既約因子分解する．
+従って一般点で積は可換で，socleは次数2の一次元空間だけである．
+
+例えば頂点0の文字2のブロックの行列式は，非零定数倍を除いて
+\[
+ \frac{(3t-4)^2(21t-25)^2(196t-123)^4(31164t-36107)^6}
+ {(2t-1)^4(3t-5)^6(159t-142)^8}
+\]
+である．他の15個を含む全因子分解も証明書に出力する．
+行列式の分子因子は全て，五中心商の\(0123\) chartの119因子に含まれる．
+そのchartでは補題\ref{kfc-rank-chart}により全基底と積が特殊化できるので，
+対合の非退化性も保たれる．
+基底の特殊化が認証されない点でこの式の分子が零となることだけから，
+真の退化を結論してはいない．
+\end{proof}
+
+\paragraph{一cornerの証明書が有効な開集合．}
+上の次数8の計算で使う入力係数と商射影の分母，および選んだ
+非零な最大小行列式の分子を因数分解し，
+現れる相異なるmonic因子の積を\(\Delta_8(t)\)とする．
+この計算には初めから中心式の分母も含める．
+\path{code/verify_klein_generic_center_structure.py}が出力する
+\texttt{ambient\_corner\_chart\_exclusion\_factors}がその完全なリストである．
+因子数は47で，次数別には
+\[
+\begin{array}{c|rrrrrr}
+ \text{次数}&1&2&3&4&5&20\\\hline
+ \text{因子数}&21&16&5&3&1&1
+\end{array}
+\]
+となり，全因子は\(t=2\)で非零である．
+入力の二極，\(t_*\)，中心式の全分母因子もこのリストに含まれる．
+これは一つの十分なchartであり，その零点集合を実際の障害集合とはみなさない．
+
+\(\Delta_8(a)\ne0\)なら，語の商の同型が特殊化できるので
+\(q(a;z(a))e_0=0\)となる．
+命題\ref{kfl-low-flatness}による次数5の自由性から，
+ここで使う五式は特殊化後も中心的である．
+原始係数の最大公約数が1なので，\(q(a;Z)\)は全ての\(a\)で非零である．
+従って補題\ref{kcg-corner-nilpotence}から
+\[
+ q(a;z(a))^2=0
+\]
+が従う．一般点の式\(q=0\)と，この特殊化で得る式\(q^2=0\)は区別する．
+さらに\(\Delta_{\mathrm{cen}}(a)\ne0\)なら，表示した五中心上の有限性と
+全次数の一般点由来のHilbert下界を合わせ，
+命題\ref{kcg-central-socle-dichotomy}によりGK次元は4である．
+この段階で\(\det Q(a)\ne0\)を仮定する必要はない．
+
+\begin{theorem}[全パラメータにおける増大次元の完全決定]
+\label{kcg-global-growth}
+\[
+ T=\mathbb C\setminus\{5/3,142/159\},\qquad
+ \Sigma=\left\{\frac12,\frac{14}{25},\frac43,
+                    \frac{25}{21},\frac{36107}{31164}\right\}
+\]
+とする．全ての\(a\in T\)に対して
+\[
+ \operatorname{GKdim}B(a)=
+ \begin{cases}
+  4,&a\notin\Sigma,\\
+  \infty,&a\in\Sigma.
+ \end{cases}
+\]
+特に，\(\Sigma\)の外で得られる中心有限性からの上界5は，全域で4へ改善できる．
+この結論だけからAS正則性を推論するものではない．
+\end{theorem}
+
+\begin{proof}
+\(\Delta_8(a)\Delta_{\mathrm{cen}}(a)\ne0\)では，
+一cornerの中心式の二乗零と五中心商の有限性をともに認証できるので，
+前の議論からGK次元は4である．
+残る有限個のパラメータを，数体の既約因子ごとに処理する．
+
+\path{code/verify_klein_locus_cover.py}は，\(\Delta_8\)の47因子と
+\(\Delta_{\mathrm{cen}}\)の17因子の和集合を取り，
+全部で51個の相異なる原始既約因子となることを確認する．
+そのうち五因子は\(\Sigma\)，二因子は入力の極を表す．
+残る44因子は，素数
+\[
+ 1009,\ 1013,\ 1019,\ 1021,\ 1031
+\]
+の上の合計43個の点で，全て正認証される．
+各因子が対応する有限体の点で零となることは，原始整数係数から直接確認する．
+同じ有限体の点が二つの異なる標数零因子を同時に処理する場合もある．
+
+各正認証は，入力テンソルを有限体へ直接特殊化し，
+\(A\)の次数5までの次元，\(E\)の\(146410\)型と全Frobenius対合，
+四次中心の次元と中央性，および選んだ四中心商の次数13までを検査する．
+商の列は
+\[
+ (1,4,10,20,31,40,44,40,31,20,10,4,1,0)
+\]
+である．定理\ref{ccs-arithmetic-boundary}により，この正認証は
+対応する原始既約因子の全ての複素根にAS正則性を与える．
+従ってそれらの根でもGK次元は4である．
+単根であることは要求せず，有限体で失敗した試行から否定判定も行わない．
+
+これで\(T\setminus\Sigma\)が全て覆われた．
+一方，\(\Sigma\)の五点では定理\ref{kod-free-corner}の
+四生成元自由cornerを持つ商が指数増大するので，GK次元は無限である．
+\end{proof}
+
+\subsection{三次数へ縮約したAS認証}
+
+\begin{lemma}[中心二次関係を使う三次数の正認証]
+\label{kfc-three-degree-recognition}
+\(A\)を4周期の二次\(\mathbb Z\)-代数，\(B\)をその4頂点への折畳みとする．
+二次双対\(E=A^!\)は全始点で次元列\(1,4,6,4,1,0\)を持ち，
+最高次数4への積は全て完全対合であるとする．
+また，全始点\(i\)と全\(n\geq0\)について
+\[
+ \dim_k e_iB_n\geq\binom{n+3}{3}
+\]
+を仮定する．この下界は，本稿の曲線族では独立に認証済みの一般AS性から従う．
+
+次数4の中心元\(z_1,\ldots,z_5\)を取り，
+\(C=B/(z_1,\ldots,z_5)\)と置く．各始点の\(C\)の次数0から9の次元列を
+\[
+ 1,4,10,20,30,36,34,20,1,0
+\]
+と仮定する．さらに，五つの形式変数に関する斉次二次式\(q\)が
+\[
+ q(z_1,\ldots,z_5)=0,
+ \qquad q(0,0,0,0,Z_5)=\alpha Z_5^2,
+ \qquad \alpha\ne0
+\]
+を満たすとする．\(D=B/(z_1,\ldots,z_4)\)について全始点で
+\begin{equation}
+ \label{kfc-three-degree-bounds}
+ \dim_k e_iD_9\leq20,\qquad
+ \dim_k e_iD_{10}\leq10,\qquad
+ \dim_k e_iD_{11}\leq4
+\end{equation}
+が成り立てば，\(A\)は四次元二項係数型Koszul・両側AS正則である．
+四つの中心元\(z_1,\ldots,z_4\)は左右の正則列であり，
+各\(e_iB\)は\(k[z_1,\ldots,z_4]\)上自由階数256である．
+
+五中心商の次元列に関する仮定は，表示した列による次数ごとの上界と
+\(C_9=0\)に弱めてもよい．
+\end{lemma}
+
+\begin{proof}
+\(D\)における\(z_5\)の像を\(\varepsilon\)と書く．
+中心二次関係から\(\varepsilon^2=0\)であり，\(D/\varepsilon D=C\)である．
+\(C\)の斉次基底を\(D\)へ持ち上げると，それらの元とその
+\(\varepsilon\)倍が\(D\)を張る．実際，\(D\)の任意の斉次元は
+持上げの線型結合と\(\varepsilon D\)の元との和であり，
+後者に同じ操作を一回施せば\(\varepsilon^2=0\)により停止する．
+従って，始点ごとのHilbert級数に係数ごとの不等式
+\[
+ H_{e_iD}(x)\leq(1+x^4)h(x),\qquad
+ h(x)=1+4x+10x^2+20x^3+30x^4+36x^5+34x^6+20x^7+x^8
+\]
+が成り立つ．特に\(D_n=0\)は\(n\geq13\)で自動的に成立する．
+直接展開すると
+\[
+ (1+x^4)h(x)
+ =(1+x+x^2+x^3)^4+16x^9+24x^{10}+16x^{11}.
+\]
+従って式\eqref{kfc-three-degree-bounds}を加えれば，全次数で
+\[
+ H_{e_iD}(x)\leq(1+x+x^2+x^3)^4
+\]
+となる．ここでは\(D_{12}\)の上界1や\(D_{13}=0\)を別に検査する必要はない．
+
+\(P=k[Z_1,\ldots,Z_4]\)，\(\deg Z_j=4\)とする．
+\(D\)の斉次基底\(\mathcal W_i\)を\(e_iB\)へ持ち上げると，
+中心性と次数帰納により
+\[
+ F_i=\bigoplus_{w\in\mathcal W_i}P(-|w|)
+ \longrightarrow e_iB
+\]
+が全射となる．各次数の次元について
+\[
+ (1-x)^{-4}\leq H_{e_iB}(x)
+ \leq H_{F_i}(x)
+ =\frac{H_{e_iD}(x)}{(1-x^4)^4}
+ \leq\frac{(1+x+x^2+x^3)^4}{(1-x^4)^4}
+ =(1-x)^{-4}
+\]
+を得るので，全て等号である．従って\(F_i\to e_iB\)は同型であり，
+\(P\)の作用は忠実，四中心は左右の正則列となる．
+特に左右の単純加群に対する\(\operatorname{Hom}\)と
+\(\operatorname{Ext}^1\)は消える．
+二次双対のFrobenius仮定と\(H_{e_iB}(x)=(1-x)^{-4}\)に
+命題\ref{mic-four-dimensional-koszul}を適用すれば結論を得る．
+自由階数は\(H_{e_iD}(1)=4^4=256\)である．
+\end{proof}
+
+\begin{remark}
+二次式\(q\)の非退化性は本補題には不要である．
+体が無限で\(q\ne0\)なら，\(q(v)\ne0\)となる\(v\in k^5\)を選び，
+中心元を可逆な一次変換で取り直すことで，最後の変数の平方係数を非零にできる．
+ただし，五中心商の有限性と二次関係だけでは
+式\eqref{kfc-three-degree-bounds}は従わない．
+また，五中心商の四歩cornerのHilbert列\((1,30,1)\)およびその積対合は
+原次数が4の倍数の成分しか制御せず，残る三次数の上界を代替しない．
+係数族へ適用するとき，二次関係そのものと五中心商の上界が
+当該特殊fiberで成立することを別に確認する．
+\end{remark}
+
+\begin{remark}[中心有限性からの自動的なKoszul昇格は使わない]
+\label{kcg-frobenius-not-enough}
+中心有限・Noether・有限GK次元と，有限Frobenius二次双対だけでは，
+一般にはKoszul性は従わない．Walton--Zhangの
+\(A=\mathcal E_3^!\) はこの反例である
+\cite[Theorems 0.3, 3.6, 3.10; arXiv v1]{WZ19}．
+その双対はHilbert列\((1,3,4,3,1)\)のFrobenius代数で，
+\[
+ H_A(u)=\frac{(1+u)(1+u+u^2)}{1-u},\qquad
+ H_A(u)H_{A^!}(-u)=1-u^6
+\]
+となるためKoszulの必要恒等式を満たさない．
+この例は本稿の四生成元・\(14641\)型の反例ではないが，
+中心有限性の一般定理だけで補題\ref{kfc-three-degree-recognition}の
+追加条件を省略する論拠にはならない．
+\end{remark}

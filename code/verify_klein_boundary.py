@@ -201,7 +201,8 @@ def modular_centers(basis, image, prime):
 def algebraic_boundary_certificate(coefficients, prime, value):
     """One modular point certifies every characteristic-zero root of f."""
     variable = sp.Symbol('t')
-    polynomial = sp.Poly.from_list(coefficients, gens=variable, domain=sp.QQ)
+    polynomial = sp.Poly.from_list(coefficients, gens=variable, domain=sp.ZZ)
+    assert polynomial.degree() > 0 and polynomial.content() == 1
     assert polynomial.is_irreducible
     assert sp.isprime(prime)
     assert int(polynomial.eval(value)) % prime == 0

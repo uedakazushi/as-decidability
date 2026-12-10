@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.13。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.14。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -315,9 +315,17 @@ S. P. Smith and J. Tate, *The Center of the 3-Dimensional and 4-Dimensional Skly
 
 固定Hesse曲線C: a³+b³+c³=6abcのU=C∩{abc≠0}上の族S(a,b,c)では、WWY Proposition 2.22により中心上有限な点はU∩C_torsである。Smith–Tateの定理は、その各点が斉次中心部分環上有限な模型を持つことを保証する。一方、この集合は可算無限なので複素既約曲線Uの可構成集合ではない。各固定型の中心模型証明書の支持は可構成であり、torsion集合に含まれる以上有限となる。従って有限個の型では中心上有限な点全体を覆えない。この結論と中心変数の添加による全d≥3への移行は、[楕円三次証明書の節](../papers/sections/elliptic-cubic-certificates.tex)の `ecc-central-nonconstructible` と `ecc-central-nonconstructible-all-d` で証明する。この楕円族での証明書の比較として記す。非可構成性という現象自体は量子平面の一の冪根のパラメータでも起こる既知の障害であり、その新規性は主張しない。固定証明書型の被覆との同じ定式化の既出性は未確認である。この族のAS正則locusはU全体であり、ここからAS正則locusの非可構成性や個別の決定不能性を結論しない。
 
+## Walton–Zhang (2019)：中心有限・Frobenius双対でも非Koszul
+
+Chelsea Walton and James J. Zhang, *On the quadratic dual of the Fomin–Kirillov algebras*, Transactions of the American Mathematical Society **372** (2019), no. 6, 3921–3945, [DOI 10.1090/tran/7781](https://doi.org/10.1090/tran/7781), [arXiv:1806.09263v1](https://arxiv.org/pdf/1806.09263v1)。書誌は著者所属機関と出版版の検索表示で照合し、数学本文はarXiv v1を確認した。以下のページ・番号はこのv1による。
+
+Theorem 0.3（p.2）はA=E₃!の中心有限性、Noether性、GK次元1を与える。Theorem 3.6（p.18）は双対E₃の有限Frobenius性、Theorem 3.10（pp.19–20）はH_A=(1+x)(1+x+x²)/(1−x)を与える。Introduction p.3も非Koszul性を明記する。H_E₃=1+3x+4x²+3x³+x⁴との積はH_A(x)H_E₃(−x)=1−x⁶で、Koszulの必要恒等式を満たさない。
+
+従って中心有限・Noether・有限GK・有限Frobenius二次双対からKoszul性を一般には導けない。本研究で全域GK次元4を得た後も、中心深さや四中心商の追加rankを省略しない。ただしこの例は三生成元・13431型の双対なので、四生成元・14641型で同じ障害が実現するという引用ではない。反例そのものは既知であり、本研究の新規性とは扱わない。
+
 ## 新規性の未確認点
 
-明示的一変数族の全域Frobenius性、中心有限locusの五点補集合としての決定、三trace不変量による全パラメータのindexed・shift同型分離は、本稿の有限表示・有理数上の計算と証明に基づく。Smith型対角化、resultant、第二不変量chart、可換加群による認識の一般手法を新規原理とは扱わない。曲線全体のAS locusの有効可構成性は、固定中心次数・商消滅幅の定理への具体的適用であり、元のnc-p3例や一般四次元分類の新規性とは区別する。これらの具体的な全locusと分離結果に同じ既出定式化があるかは未確認である。
+明示的一変数族の全域Frobenius性、中心有限locusの五点補集合としての決定、三trace不変量による全パラメータのindexed・shift同型分離は、本稿の有限表示・有理数上の計算と証明に基づく。Smith型対角化、resultant、第二不変量chart、可換加群による認識の一般手法を新規原理とは扱わない。一般の中心二次関係、一corner恒等式からの平方零性、全域のGK次元4、三次数のAS十分条件も本文と厳密計算に整理した。一cornerの消滅を全中心恒等式と同一視しない。曲線全体のAS locusの有効可構成性は、固定中心次数・商消滅幅の定理への具体的適用であり、元のnc-p3例や一般四次元分類の新規性とは区別する。これらの具体的な全locusと分離結果に同じ既出定式化があるかは未確認である。
 
 固定次元のbar複体からの開条件、Noether空間の可構成性と有限停止、非可算体上の可算可構成被覆の有限化は一般原理である。as4の可構成性からの有限認識、nc-p3の構成可能被覆の有限証明書は既存自研究にあるため、本稿はその抽出・任意次元への整理と追加範囲を明記し、共通部分の独立新規性を主張しない。可算の証明書被覆の有効探索と有限記号式によるfiltration認証が外部文献で同じ形に定式化されているかは未確認。楕円Sklyanin双対の無限filtrationと有限filtrationの不存在については本文に証明を与えたが、Piontkovski03 Question 7.3への既出解決の有無を含めた新規性の調査は継続する。検索で既出例を発見できなかったことを、現在の未解決性や本研究の優先権の根拠にはしない。
 
