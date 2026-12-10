@@ -2,21 +2,78 @@
 
 2026-12-10 / v0.14
 
-主原稿は **as-decidability.tex**。日本語LuaLaTeXの研究草稿で、一般次元の全対象の有限認識の解決を主張していない。本文はsections/の有限テンソル模型、有限認識・軌道分類、低次元と有限生成、filtration証明書、楕円障害、記号式によるfiltration、正規拡大、indexed正規族と周期制約、高次数のK₂商と反標準切断の認識、双対イデアルの不存在証明書、商の周期的分解とTate証明書へ分け、同一論文として読む。証明の所在は主原稿の定理・節を参照する。高次数の持上げは商のK₂性と全Hilbert級数を独立の入力とし、そのための有限証明書と適用制限も本文に記す。
+主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。明示的なKlein一変数族については、全AS locus、最小認識幅、族内のindexed・shift同型類を決定した。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
+
+## この曲線で完了した分類
+
+入力域と五つの障害点を
+
+$$
+T=\mathbb C\setminus\{5/3,142/159\},\qquad
+\Sigma=\{1/2,14/25,4/3,25/21,36107/31164\}
+$$
+
+とすると、全ての $a\in T$ で、四次元二項係数型AS正則性の必要十分条件は
+
+$$
+\delta_{\mathrm{AS}}(a)=P_\Sigma(a)\ne0,\qquad
+P_\Sigma(t)=(2t-1)(25t-14)(3t-4)(21t-25)(31164t-36107)
+$$
+
+である。展開した原始整数係数も本文と検証器に収録した。各正則fiberでは、四つの四次中心元を選び、各始点の行をその中心多項式環上の自由加群、階数256として認証できる。行のHilbert級数は $(1-u)^{-4}$、四中心商は $(1+u+u^2+u^3)^4$ である。
+
+双対の有限bar条件は $U_7=U_8=\cdots=T\setminus\Sigma$ で安定し、最小の一様内部次数cutoffは **7** である。また、関係の全ての $6\times4$ 評価行列が全射影点でrank 3以上となることも、この族ではAS性と同値になる。異なるパラメータは任意のindex shiftを許しても同型にならないので、$T\setminus\Sigma$ がこの族内のAS同型類を重複なく表す。
+
+これらは [sections/klein-as-locus.tex](sections/klein-as-locus.tex) の `kas-exact-as-locus`、`kas-optimal-cutoff`、`kas-evaluation-criterion`、`kas-family-classification` にまとめた。中心上有限性やGK次元4だけからKoszul性を推論せず、四中心商の有限上界と算術的な全例外認証を使う。全四次元候補、Zhang twist同値、各fiberの最小周期の全分類へは主張を広げない。
+
+## 組版と資料
 
 repoルートで `latexmk`、または `latexmk papers/as-decidability.tex` を実行する。LuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。出力は `build/as-decidability.pdf`、SyncTeXは同じbuild/。PDFと中間物は追跡しない。
 
 VS Codeではrepo全体を開き、LaTeX Workshopの既定レシピを使う。分割原稿には `% !TeX root = ../as-decidability.tex` を置く。エンジンを迂回するprogram指定は置かない。テンプレートと設定はresearch-hubの2026-11-20版を参考にした。
 
-引用・書誌はreferences.bib、一次資料確認箇所はresearch/LITERATURE.md、実際の確認範囲はresearch/VALIDATION.mdへ置く。AIによる調査・執筆・計算支援を本文に明記する。
+引用・書誌は [references.bib](references.bib)、一次資料確認箇所は [研究文献](../research/LITERATURE.md)、実際の確認範囲は [検証状況](../research/VALIDATION.md) に置く。AIによる調査・執筆・計算支援を本文に明記する。本文の証明、有限行列計算、形式証明器による確認、人間による独立確認を区別する。
+
+## 本文の構成
+
+本文は `sections/` に分割するが、同一論文として読む。前半では有限テンソル模型、有限認識・軌道分類、低次元、filtration証明書とその楕円障害、正規拡大、indexed正規族と周期制約、高次数のK₂商と反標準切断、双対イデアルの不存在証明書、商の周期的分解とTate証明書を扱う。高次数の持上げは商のK₂性と全Hilbert級数を独立の入力とし、そのための有限証明書と適用制限を明記する。
 
 第14節は中心上の有限模型、第15節は任意次元・有限周期indexedの高次ホモトピー、第16節は非PBWなClifford例と二次完全交叉の切断、第17節は中心上有限でないSklyanin例、有限体還元、三次商の実際の行列、中心模型の有限型被覆の障害を扱う。完全性を保証する理論証明と、個別の有理係数行列の厳密計算は区別する。
 
-
 第18節は有限中心商からの模型構成と有限周期indexedの直接認識、第19節は中心自由性の有限幅、良い還元による持上げ、最小周期4の具体入力の独立認証、量子交換関係の一周期化を扱う。中心商と低次数の単なる一致ではなく、全次数へ進む論証を本文に含む。具体的indexed商の高次ホモトピー行列はまだ計算していない。
 
-第20節は中心を選んだ族の有効開認証、20点配置の射影非同値性の開性、最小周期4の明示的一変数族を扱う。Q(t)上の中心断面・双対と、有理基点での軌道接空間を厳密計算し、非空開集合上のAS性と各同型類の有限逆像を証明する。認証域の例外多項式の係数展開と全境界の分類は未実行である。
+第20節は中心を選んだ族の有効開認証、20点配置の射影非同値性の開性、明示的一変数族を扱う。Q(t)上の中心断面・双対と、有理基点での軌道接空間を厳密計算し、t=2を含む非空開集合上のAS性と最小周期4を証明する。全AS locusは第22節で決定する一方、最小周期4のlocus全体は別に残る。
 
 第21節は曲線族の境界を扱う。既知一般点のHilbert下界と有限中心商による認証、中心格子の飽和、有限体一点から数体の全共役点への持上げを証明する。同じ一変数族で、正しい14641 Frobenius双対を保つU₆\U₇の四点とU₃\U₄の第五点、ASである七つの分母例外点、ASのまま最小周期2になる点を区別する。評価rank≤2の発生域を五点に決定し、自由corner、局所torsion、有限次元加群の完全充満忠実な埋込みを論証する。さらに全入力点での双対Frobenius性、次数5までの平坦性、三trace不変量による全パラメータのindexed・shift同型分離を証明する。
 
-第22節は全五中心商の三chartと残余点の正認証を用い、中心上有限、多項式増大、左右Noetherという性質のlocusを五障害点の補集合に決定する。さらに一般の五中心の二次関係と一cornerの恒等式を使い、44既約因子の算術的補修によってGK次元が五点の外でちょうど4となることを証明する。四歩cornerの構造、中心の一次元socle厚化の可能性、三次数のAS十分条件も同節に統合する。五中心の次数4・商消滅幅13を固定することにより、この曲線全域のAS locusの定義多項式と有限bar cutoffを出力する停止アルゴリズムを証明する。定義多項式の全係数とcutoffの数値は未計算であり、五点の外が全てASか、各fiber自身の全周期は未決定である。本文の証明、有限行列計算、形式証明器による確認を混同しない。
+第22節は中心上有限性、増大、左右Noether性、AS locusの全域認識を扱う。五中心商と残余点の認証により中心有限locusを決定し、一般の中心二次関係と一cornerの恒等式から、五点の外でGK次元がちょうど4となることも独立に証明する。四歩cornerの構造、中心のsocle厚化の可能性、三次数のAS十分条件を整理した後、四中心商の選択関係行による上界と全残余因子の認証によって、上記の判定多項式と最適cutoff 7を得る。
+
+## AS locusの再現
+
+repoルートで依存ライブラリを導入し、次を実行する。Python、SymPy、NumPy、python-flintを使い、浮動小数点によるrank判定は使わない。
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 code/verify_klein_as_locus.py --certificate-json build/klein-as-locus-certificate.json
+```
+
+既定の実行は、追跡した二次関係と `code/data/klein-central-quartics.json` から四中心商の次数13までをQ(t)上で再生成し、全80交換子を再検査し、chartの全例外因子を算術認証する。最終chartの141因子は、134個の正の因子、五つの否定点、二つの入力極からなる。134因子の全複素根は128個の剰余点の証明書で覆われ、未判定因子は残らない。
+
+長いchart計算と例外認証を分けて再現する場合は、次を使う。
+
+```sh
+python3 code/verify_klein_as_charts.py --certificate-json build/klein-as-chart-certificate.json
+python3 code/verify_klein_as_locus.py \
+  --chart-certificate build/klein-as-chart-certificate.json \
+  --certificate-json build/klein-as-locus-certificate.json
+```
+
+後者は指定したchartを再計算せず、その出典とdigestを記録する。chartの再生成と算術認証の成否は別々に確認する。出力は `build/` に置き、再生成可能な大量JSONは追跡しない。
+
+この検証器は正の全域認証と判定多項式の係数を出力する。定理全体には `verify_klein_flatness.py` の全域Frobenius性、`verify_klein_free_corner.py` の五点の否定証明書、`verify_klein_boundary.py`・`verify_klein_obstruction_cycles.py`・`verify_klein_early_obstruction.py` の最初のTor障害、`verify_klein_rank_locus.py` の全評価rank低下域、`verify_klein_parameter_invariants.py` の同型分離も用いる。各コードは `code/` にあり、依存する数学的証明と実行済み範囲は主原稿の再現節および検証状況に記す。cutoff 7は正の全域認証と五点の障害を合わせた結論であり、普遍bar行列を全パラメータで一括消去したものではない。
+
+## 次の課題
+
+優先するのは、t=2における候補空間の接空間からGL₄⁴軌道方向を除き、U,V,Sを動かすKlein構成の方向と比較することである。同時に五つの四次中心元の一次持上げ条件を計算し、中心証明書をより大きい候補成分へ延長できる方向を調べる。既計算の軌道階数61と曲線の微分を加えた階数62は、候補接空間全体の計算を代替しない。接空間の一致だけで成分被覆や高次持上げを結論しない。
+
+各fiberの最小周期の全分類は副課題とする。五つの非Koszul代数の全Hilbert級数・全最小分解、他の族で初出Tor障害を遅らせる機構、中心上有限でないindexed対象を含む全被覆も残る。研究全体の優先順位と具体的な再開先は [研究方針](../research/PLAN.md) を正本とする。

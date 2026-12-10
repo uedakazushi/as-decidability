@@ -1,0 +1,245 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.14
+\subsection{AS locusの明示的な決定と最適な認識次数}
+\label{kas-section}
+
+この曲線では，系\ref{kfc-effective-recognition}の停止算法を，
+四中心商の上界と有限例外の算術認証によって実際に完了できる．
+中心上有限性やGK次元4からKoszul性を推論する必要はない．
+全ての正のfiberに，同じ次数型の中心自由性の証明書を構成する．
+
+\begin{lemma}[選択した関係行だけによる語商の上界]
+\label{kas-word-upper-bound}
+次数1の矢で生成された有限quiverの斉次表示\(D=kQ/(\rho_1,\ldots,\rho_s)\)を考える．
+次数順の語商計算において，各次数で挿入可能な入力関係の全てを課す代わりに，
+任意に選んだ一部の関係行だけを課してよい．
+得られる計算空間を\(F_{i,n}\)とすると，常に
+\[
+ F_{i,n}\twoheadrightarrow e_iD_n
+\]
+があり，\(\dim e_iD_n\leq\dim F_{i,n}\)となる．
+従って，正のAS認証で必要な中心商の次元上界と消滅は，
+これらの計算空間の次元から認証できる．
+省いた関係行が選んだ行の張る空間に入ることを検査する必要はない．
+\end{lemma}
+
+\begin{proof}
+次数0の計算空間は頂点冪等元とする．
+既に次数\(n-1\)以下の各計算空間に，実際の道でラベルされた基底と，
+その道の像を与える全射があると仮定する．
+次の次数の候補空間は
+\[
+ G_{i,n}=\bigoplus_{a:i\to j} k a\otimes F_{j,n-1}
+\]
+であり，\(a\otimes w\mapsto aw\)により\(e_iD_n\)へ全射する．
+入力関係\(\rho_\alpha\)に適当な終点の低次数基底語\(w\)を右から掛け，
+既に構成した射影でその全ての項を\(G_{i,n}\)へ表す．
+この行の\(D\)への像は\(\rho_\alpha w=0\)である．
+従って，そのような行の任意の部分集合が張る空間\(L_{i,n}\)は
+\(G_{i,n}\to e_iD_n\)の核に含まれる．
+商\(F_{i,n}=G_{i,n}/L_{i,n}\)への因子化は全射であり，
+自由列から選ぶ新しい基底も実際の道で表せる．
+これで次数帰納が閉じる．
+
+各段の語の評価が\(D\)での積を与えることも，同じ帰納で成立する．
+全ての入力関係を既に課した，あるいは中間の計算空間全体が一つの代数である，
+と仮定する必要はない．
+\end{proof}
+
+\begin{remark}[係数族と有限体による行の選択]
+係数が有理函数の場合，各行の分母を一つにまとめ，その分子の多項式行を
+有限体の一点で評価して独立行を選べる．
+これは行番号を選ぶためだけの計算なので，その評価点で元の有理函数の分母が
+消えていても構わない．分子行の独立性は函数体上の元の行の独立性を保証する．
+その後に選択行だけを有理函数上で消去し，必要な分母と非零小行列式を記録する．
+
+特殊化の十分条件も明示できる．選択行の行列を\(M\)，その行数を\(r\)，
+列数を\(m\)とし，語商への射影を\(P\)と書く．
+\(P\)の自由列は単位行列であり，函数体上で\(PM^{\mathsf T}=0\)である．
+入力と以前の射影の全分母，\(M\)の非零な\(r\)次小行列式，
+および\(P\)の全分母が非零な開集合では，\(M\)の階数は\(r\)，
+\(P\)の階数は\(m-r\)である．恒等式も特殊化できるので
+\(\ker P=\operatorname{rowspan}M\)となり，前補題の全射が各fiberでも成り立つ．
+途中の行消去に用いた全ての除数を追加で非零にする必要はない．
+ここで要求しているのは，元の選択行に関する小行列式である．
+
+この手順が直接与えるのは実際の語商の上界である．
+独立に既知の一般AS点のHilbert下界と境界認証を併用した後には，
+結論として実際の中心商の次元が期待値に等しいことも得られる．
+\end{remark}
+
+\begin{theorem}[明示曲線の全AS locus]
+\label{kas-exact-as-locus}
+式\eqref{kpf-input}の族について
+\[
+ T=\mathbb C\setminus\{5/3,142/159\},\qquad
+ \Sigma=\left\{\frac12,\frac{14}{25},\frac43,
+                    \frac{25}{21},\frac{36107}{31164}\right\}
+\]
+と置く．全ての\(a\in T\)に対して，次は同値である．
+\begin{enumerate}
+ \item \(A(a)\)は四次元二項係数型のKoszul・両側AS正則代数である．
+ \item \(a\notin\Sigma\)である．
+ \item 四つの中心四次式\(g_1,\ldots,g_4\in Z(B(a))_4\)を選べて，
+ 各始点\(e_iB(a)\)が\(\mathbb C[g_1,\ldots,g_4]\)上自由階数256となる．
+ この中心部分環は四変数多項式環であり，四式は左右の正則列である．
+\end{enumerate}
+これらの条件の下では，全ての\(i,n\)について
+\[
+ \dim_\mathbb C A(a)_{i,i+n}=\binom{n+3}{3},
+ \qquad H_{e_iB(a)}(u)=(1-u)^{-4}
+\]
+である．各点で選んだ四中心による商のHilbert級数は
+\((1+u+u^2+u^3)^4\)となる．
+
+従って，入力域\(T\)上のAS判定多項式は
+\begin{equation}
+\label{kas-explicit-polynomial}
+ \delta_{\mathrm{AS}}(t)
+  =(2t-1)(25t-14)(3t-4)(21t-25)(31164t-36107)
+\end{equation}
+と取れる．原始整数係数による展開は
+\begin{align*}
+ \delta_{\mathrm{AS}}(t)
+   ={}&98166600t^5-465547446t^4+853537599t^3\\
+      &\quad-751195327t^2+315370882t-50549800
+\end{align*}
+であり，\(\delta_{\mathrm{AS}}(2)=96283512\ne0\)である．
+\end{theorem}
+
+\begin{proof}
+五つの\(a\in\Sigma\)については，定理\ref{kod-free-corner}が指数増大を与える．
+従ってAS正則性の多項式増大条件を満たさず，項目1は項目2を含意する．
+項目3が成り立つ点は中心上有限だから，
+定理\ref{kfc-center-finite-locus}により項目2を満たす．
+残りは，\(T\setminus\Sigma\)の全点で項目1と3を同時に認証することである．
+
+まず，保持した五中心式を\(z_0,z_1,z_2,z_3,z_4\)とし，
+\[
+ g_1=z_0,\quad g_2=z_1,\quad g_3=z_3,\quad g_4=z_4
+\]
+を選ぶ．\path{code/verify_klein_as_charts.py}は，
+元の二次関係とこの四次関係を使い，\(\mathbb Q(t)\)上で
+次数0から13までの計算空間\(F_{i,n}\)を構成する．
+補題\ref{kas-word-upper-bound}の選択行法により，全四始点で
+\begin{equation}
+\label{kas-four-center-profile}
+ \bigl(\dim F_{i,n}\bigr)_{n=0}^{13}
+  =(1,4,10,20,31,40,44,40,31,20,10,4,1,0)
+\end{equation}
+となることを厳密に確認する．この段階で計算するのは真の商の上界であり，
+全ての定義関係を課した商との一致を仮定しない．
+
+各段で残した元の関係行の非零小行列式と，射影・入力の分母を因数分解する．
+その有限個の因子の零点を除く開集合では，全ての計算空間と真の商への
+全射が特殊化できる．五中心の80個の交換子は
+\path{code/verify_klein_as_locus.py}でも\(\mathbb Q(t)\)上で再検査し，
+命題\ref{kfl-low-flatness}と系\ref{kfl-central-specialization}によって
+\(t_*\)と表示上の分母を除く各fiberへ中心性を移す．
+\(t_*\)と入力の二極は，この開集合から明示的に除く．
+
+従ってこの開集合では，実際の四中心商\(D\)について
+\[
+ \dim e_iD_n\leq\dim F_{i,n}=q_n\quad(0\leq n\leq13)
+\]
+が得られる．二次双対の全域Frobenius性は命題\ref{kfl-global-dual}で，
+一般AS点からの全次数Hilbert下界は補題\ref{ccs-specialization-lower-bound}で
+独立に証明済みである．これらを定理\ref{ccs-boundary-certificate}へ代入すると，
+全次数のKoszul性，両側AS正則性，中心上の自由性が従う．
+そこで初めて，実際の中心商の次元が式\eqref{kas-four-center-profile}に等しいことも分かる．
+
+次に，開集合の有限補集合を扱う．
+\path{code/verify_klein_as_locus.py}は，chartの全因子を
+原始整数係数の正次数既約多項式へ正規化する．
+五つの否定点と二つの入力極を取り除き，残る全ての因子\(f\)について，
+適切な素数\(p\)と\(r\in\mathbb F_p\)で
+\[
+ f(r)=0,\qquad 196\cdot8275(3r-5)(159r-142)\ne0
+\]
+を検査する．その剰余点で\(A\)の次数5まで，\(E\)の次数5までと全Frobenius対合，
+四次中心の五次元性，選び直した四中心による商の次数13までを再計算する．
+全ての残余因子に対して式\eqref{kas-four-center-profile}の正認証が得られ，
+未認証の因子がないことを確認する．
+
+定理\ref{ccs-arithmetic-boundary}により，一つの剰余点の証明書は
+対応する\(f\)の全複素根に，AS性と中心自由性を与える．
+同じ剰余点を複数因子に使うときも，各\(f(r)=0\)を整数演算で検査する．
+これは有限体の標本からの外挿ではなく，
+係数環の素イデアル\((f)\subset(p,t-r)\)への一般化を用いた論証である．
+これで\(T\setminus\Sigma\)の全点が正認証され，項目2から1，3が従う．
+Hilbert級数と自由階数も同じ認証定理の結論である．
+最後の多項式表示は，五つの相異なる原始一次因子の積を展開したものである．
+\end{proof}
+
+\begin{corollary}[この曲線における最小一様cutoff]
+\label{kas-optimal-cutoff}
+\(E(a)=A(a)^!\)の四周期の折り畳みと\(S=\mathbb C^4\)について，
+全ての\(a\in T\)で
+\[
+ A(a)\in\mathcal A_4
+ \quad\Longleftrightarrow\quad
+ \Tor_i^{E(a)}(S,S)_j=0\quad(1\leq i<j\leq7)
+\]
+である．すなわち，命題\ref{prop:fd-open}の開集合をこの曲線へ引き戻すと
+\[
+ U_7=U_8=\cdots=T\setminus\Sigma.
+\]
+この判定に共通して使える内部次数cutoffの最小値は\(7\)である．
+全四次元候補あるいは任意次元に共通するcutoffを主張してはいない．
+\end{corollary}
+
+\begin{proof}
+\(a\notin\Sigma\)では前定理により\(A(a)\)はKoszulであり，
+二次双対\(E(a)\)もKoszulなので全\(U_N\)に属する．
+一方，命題\ref{kbc-first-koszul-obstruction}により，四つの遅い障害点は
+\(U_6\setminus U_7\)に属する．第五点\(t_*\)は
+命題\ref{kst-first-obstruction}により\(U_3\setminus U_4\)に属するので，
+やはり\(U_7\)には属さない．従って\(U_7=T\setminus\Sigma\)である．
+さらに\(a=1/2\)は非ASでありながら\(U_6\)に属するため，
+\(6\)以下のcutoffは十分でない．よって最小値は7である．
+\end{proof}
+
+\begin{corollary}[この曲線における評価階数による判定]
+\label{kas-evaluation-criterion}
+第\ref{kro-section}項の評価行列\(M_i(x;a)\)について，
+\(A(a)\)がAS正則であるための必要十分条件は
+\[
+ \rank M_i(x;a)\geq3
+ \qquad\bigl(i=0,1,2,3,\ [x]\in\mathbb P^3\bigr)
+\]
+である．また，この曲線上ではAS locus，中心上有限なlocus，
+有限GK次元locus，左Noether locus，右Noether locusが全て一致する．
+\end{corollary}
+
+\begin{proof}
+定理\ref{kro-rank-locus}は，いずれかの評価階数が2以下となる点が存在する
+パラメータ集合を正確に\(\Sigma\)と同定している．
+定理\ref{kas-exact-as-locus}と合わせれば最初の主張を得る．
+後半は定理\ref{kfc-center-finite-locus}と系\ref{kfc-growth-noether-loci}による．
+これらの同値はこの明示族の全域計算に基づき，一般の代数への含意ではない．
+\end{proof}
+
+\begin{corollary}[族内のAS同型類の重複のない分類]
+\label{kas-family-classification}
+写像\(a\mapsto A(a)\)は，\(T\setminus\Sigma\)から，
+この明示族内の四次元二項係数型AS正則代数のindexed同型類の集合へ全単射を与える．
+任意のindex shiftを許す同値類の集合についても同じ全単射である．
+\end{corollary}
+
+\begin{proof}
+前定理により正則fiberのパラメータ集合は\(T\setminus\Sigma\)であり，
+定理\ref{kti-all-parameters-distinct}が全入力点で
+\(\exists r:A(a)\cong A(b)(r)\Longleftrightarrow a=b\)を与える．
+この二つを合わせればよい．
+\end{proof}
+
+\begin{remark}[分類の範囲と独立に残る問題]
+この分類は式\eqref{kpf-input}の一変数族に関するものである．
+全ての四次元AS正則\(\mathbb Z\)-代数をこの族が覆うという主張ではない．
+各fiber自身の最小周期の全決定，Zhang twist同値，
+自己同型群まで含むモジュライstackも別の問題である．
+例えば\(123/196\)での最小周期2への低下は，
+異なるパラメータを同一視するものではない．
+また，個別の複素係数に計算を適用するときは，
+有効な係数演算と零判定を指定する既存の入力規約を保つ．
+\end{remark}

@@ -1,5 +1,5 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-10 / v0.12
+% 2026-12-10 / v0.14
 \subsection{評価階数の有限消去と五つの増大障害}
 \label{kro-section}
 
@@ -306,8 +306,9 @@ AS正則性の定義に含めた多項式増大とは両立しない．
 この結果は，全パラメータにおける低階数評価の発生域を決定するものである．
 各射影fiberが被約であることは示したが，パラメータも含めた
 全incidenceスキームの被約性までは主張しない．
-また，\(t\notin\Sigma\)からAS正則性が従うとはまだ主張しない．
-評価行列にrank2以下の点が存在しないことと，全次数のKoszul性の認証は
-別の条件である．第五点\(t_*\)では，最初のKoszul障害が内部次数4に
+この消去だけから全次数のKoszul性は従わないが，
+別途定理\ref{kas-exact-as-locus}で全\(t\notin\Sigma\)のAS性を認証する．
+その結果，この曲線上では低階数点の不存在とAS性が同値となる
+（系\ref{kas-evaluation-criterion}）．第五点\(t_*\)では，最初のKoszul障害が内部次数4に
 現れることも独立に計算できる（命題\ref{kst-first-obstruction}）．
 \end{remark}

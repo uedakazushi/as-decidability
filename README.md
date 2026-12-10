@@ -6,17 +6,40 @@
 
 ## 現在の結論
 
-有限テンソルによる候補の表示とindexed同型類の群軌道表示を明示した。一般次元で残る核心は、候補の**Koszul性を全次数にわたって有限認識できるか**である。この問題は未解決であり、一般次元の分類アルゴリズムを完成したとは主張していない。
+**明示一変数族のAS locus、最小認識幅、族内の同型分類を決定した。** 対象は四周期の族 A(t) で、入力域と五つの障害点は
 
-具体的な一変数族 A(t) では、入力域 T=C\{5/3,142/159} の全点で双対が **1,4,6,4,1型の二次Frobenius代数** となることを証明した。さらに **ある整数rについて A(a)≅A(b)(r) となることとa=bは同値** である。ASでないfiberも含め、異なるパラメータのindexed同型・shift同値を全て排除した。t=2を含む非空開集合ではASかつ最小周期4、t=123/196ではASのまま最小周期2となる。各fiber自身の全周期を決定したわけではない。
+$$
+T=\mathbb C\setminus\{5/3,142/159\},\qquad
+\Sigma=\left\{\frac12,\frac{14}{25},\frac43,\frac{25}{21},\frac{36107}{31164}\right\}.
+$$
 
-**この族では、中心上有限となるlocusを五点の補集合に決定し、族全体のAS性の有限認識も証明した。** 五点は Σ={1/2,14/25,4/3,25/21,36107/31164}。T\Σでは五つの四次中心元を選んで商の次数13を零にでき、Σでは任意の正次数中心商にも指数増大が残る。中心次数(4,4,4,4,4)・消滅幅13の普遍有限模型を適用すると、AS locusは有効可構成であり、一様な有限bar認識幅を停止する探索で求められる。具体的なcutoffの数値とAS locusの全定義式はまだ計算していない。**「有限計算で決まる」と「Σ以外は全てASである」は別であり、後者は未証明である。**
+入力域 T 上でのAS判定多項式は、明示的に
 
-**増大については全域で確定した。** 折畳みB(t)のGK次元は、t∉Σで厳密に4、t∈Σで∞である。五中心の二次関係をQQ(t)上で求め、一cornerでの恒等式から中心式の平方零性を導いた。47因子の一般計算chartと既存の全中心商chartを合わせ、残る44個の既約因子を43個の有限体点で正認証して全複素根を補った。一般点の四次中心部分環は非退化二次超曲面となるが、全中心との一致やGK次元4からのAS性は仮定しない。
+$$
+\delta_{\mathrm{AS}}(t)=P_\Sigma(t)
+=(2t-1)(25t-14)(3t-4)(21t-25)(31164t-36107)
+$$
 
-四つの遅い非Koszul点ではE∈U₆\U₇で、次数7成分は局所パラメータuについて **D¹²⁰⊕(D/(u))⁶** となる。t=1/2では六サイクルと次数8への右作用24→17を構成し、最小分解の対角外Torを次数8まで決定した。第三Koszulホモロジーから左単純のExt¹が7次元となり、正次数の中心正則列長2を排除した。
+と取れる。**A(t) が四次元二項係数型AS正則であることと、δ_AS(t)≠0 は同値**である。全ての正のfiberで四つの四次中心元を選べ、各始点の行 e_iB(t) は、それらが生成する四変数多項式環上自由階数256となる。証明には四中心商の次数13までの上界、独立に既知の一般AS点から得る全次数Hilbert下界、残る全既約因子の算術認証を用いる。全域の定理と証明は[AS locusの節](papers/sections/klein-as-locus.tex)にある。
 
-**rank≤2の評価点が存在するlocusもちょうどΣである。** 第五点t*=36107/31164ではE∈U₃\U₄、全始点でA₄の次元は36、局所成分は **D³⁵⊕D/(t−t*)** である。入力域でA≤5が標準次元から外れるのもこの一点だけである。五点全てに、四生成元自由代数をcornerに持つ明示商を構成したため、指数増大、中心上非有限性、左右Noether性の否定が全次数で従う。各foldの通常の有限次元右加群圏には、二生成元自由代数の加群圏が全次元11倍で完全充満忠実に埋め込まれる。この加群圏の主張はAS代数の有限分類の否定を意味しない。
+**この曲線の最小の一様内部次数cutoffは7である。** 全入力域で二次双対は1,4,6,4,1型のFrobenius代数となる。双対を四周期で折り畳んだ E(t) と S=ℂ⁴ について、AS性は
+
+$$
+\operatorname{Tor}^{E(t)}_i(S,S)_j=0
+\quad(1\leq i<j\leq7)
+$$
+
+と同値であり、U₇=U₈=…=T\Σとなる。四つの障害点がU₆を通過するため、6以下のcutoffでは足りない。この値7はこの一変数族の認識幅である。
+
+**族内のAS同型類は T\Σ によって重複なく分類される。** 全a,b∈Tで、ある整数rについて A(a)≅A(b)(r) となることとa=bは同値であり、ASでないfiberも含めて異なるパラメータのindexed同型・shift同値を排除した。t=2を含む非空開集合では最小周期4、t=123/196ではASのまま最小周期2となる。各fiber自身の最小周期の全決定は残っている。
+
+一般の対象については、有限テンソルによる候補の表示とindexed同型類の群軌道表示を明示した。残る核心は、候補の**Koszul性を全次数にわたって有限認識できるか**である。全四次元候補と任意次元の有限認識・全分類は未解決であり、この一変数族による全被覆は主張しない。
+
+**この曲線ではAS、中心上有限、有限GK次元、左右Noetherの各locusが全て T\Σ に一致する。** 折畳みB(t)のGK次元は、t∉Σで厳密に4、t∈Σで∞である。五中心の二次関係をQQ(t)上で求め、一cornerでの恒等式から中心式の平方零性を導く独立の増大証明も保持している。一般点の四次中心部分環は非退化二次超曲面となる。これらの同値はこの明示族の全域計算に基づくもので、一般の代数への含意ではない。
+
+四つの遅い非Koszul点ではE∈U₆\U₇で、該当する始点のA₇は局所パラメータuについて **D¹²⁰⊕(D/(u))⁶** となる。t=1/2では六サイクルと次数8への右作用24→17を構成し、最小分解の対角外Torを次数8まで決定した。第三Koszulホモロジーから左単純のExt¹が7次元となり、正次数の中心正則列長2を排除した。
+
+**評価rankによるAS性の必要十分条件も得た。** 六つの二次関係R_i(t)の第一変数を[x]∈ℙ³で評価した6×4行列をM_i(x;t)とすると、全i=0,1,2,3と全[x]でrank M_i(x;t)≥3であることがAS性と同値となる。rank≤2の評価点が存在するlocusは厳密にΣである。第五点t*=36107/31164ではE∈U₃\U₄、全始点でA₄の次元は36、局所成分は **D³⁵⊕D/(t−t*)** である。入力域でA≤5が標準次元から外れるのもこの一点だけである。五点全てに、四生成元自由代数をcornerに持つ明示商を構成したため、指数増大、中心上非有限性、左右Noether性の否定が全次数で従う。各foldの通常の有限次元右加群圏には、二生成元自由代数の加群圏が全次元11倍で完全充満忠実に埋め込まれる。この加群圏の主張はAS代数の有限分類の否定を意味しない。
 
 境界の正の認証には、独立に既知の一般AS点から得る全次数Hilbert下界と、中心商の次数13までの上界を併用する。局所整域上の低次数自由性と中心核の基底変更から、有限体の一点で数体の全共役根を認証できることも証明した。一般点のAS性を入力しない元の認証とは依存を区別する。
 
@@ -64,16 +87,17 @@
 | 全入力域のFrobenius双対と低次数平坦性 | `kfl-global-dual`、`kfl-low-flatness`。QQ[t]の単元変換を伴う表示行列の対角化とFrobenius対合を検証。全TでEは146410、A≤3は標準、A₄の唯一のtorsion因子はt−t*。A≤5はT\{t*}で平坦 |
 | 全パラメータのindexed・shift同型分類 | `kti-all-parameters-distinct`。全a,b∈Tで、あるrについてA(a)≅A(b)(r) iff a=b。三つのtrace比、二resultantのgcd=P²⁰、I=0の第二chartで全点を分離。C(J₂,J₃)=C(t)かつ全点で族の接方向は軌道に横断 |
 | 中心上有限なlocusの完全決定 | 第22節 `kfc-center-finite-locus`。全五中心商の一般Hilbert列は(1,4,10,20,30,36,34,20,1,0)。三つの有理計算chartと残余点のAS認証で、中心上有限 iff t∉Σ。補集合全域で商の次数13消滅を保証。多項式増大・左右Noetherのlocusも同じ。GK次元の厳密値は `kcg-global-growth` で全域決定 |
-| 中心二次関係と増大の全域分類 | 第22節 `kcg-generic-quadric`、`kcg-global-growth`。QQ(t)上の九項の二次関係はrank5。一cornerの消滅から平方零性を導き、有限例外の全根を算術認証してGKdimB(t)=4 iff t∉Σ、Σでは∞を証明。全AS locusの決定とは区別 |
+| 中心二次関係と増大の全域分類 | 第22節 `kcg-generic-quadric`、`kcg-global-growth`。QQ(t)上の九項の二次関係はrank5。一cornerの消滅から平方零性を導き、有限例外の全根を算術認証してGKdimB(t)=4 iff t∉Σ、Σでは∞を証明。AS性は別の四中心商認証で得る |
 | 五中心商のcornerと三次数認証 | `kcg-generic-corners`、`kfc-three-degree-recognition`。一般の四歩cornerは可換Artin–Gorenstein (1,30,1)。五中心商profileと実際の中心二次関係が与えられれば、四中心商の次数9,10,11の上界20,10,4でAS性を認証。t=2には独立のQQ検証もある |
-| 明示曲線全体の有限認識と族内分類 | 第22節 `kfc-effective-recognition`。五中心の次数・商消滅幅13を固定した認識、または既知AS開集合の残余数体点の個別認識で、AS locusの定義多項式δと有限bar cutoffを出力可能。上の同型分離と合わせ族内のAS同型類を有限計算で分類可能。δ全式とcutoffの数値は未計算 |
+| 明示曲線の全AS locusと族内分類 | 第22節 `kas-exact-as-locus`、`kas-family-classification`。AS iff δ_AS(t)=P_Σ(t)≠0を証明し、五つの一次因子を明示。全ての正のfiberに四中心四次式上の自由階数256の認証を与え、T\Σが族内のindexed同型類・任意shiftを許す同値類を重複なく表す |
+| 明示曲線の最適な有限認識 | 第22節 `kas-optimal-cutoff`。双対の有限bar条件はU₇=U₈=…=T\Σで安定する。四つの非AS点がU₆に属するため、この曲線の一様内部次数cutoffの最小値は7 |
 | 正しいFrobenius型を保つ非Koszul四点 | 第21節 `kbc-nonkoszul-boundary`。t=1/2,14/25,4/3,25/21でA≤6は標準、Eは14641型Frobeniusだが、A₇の一始点が120から126へ増加。四次元二項係数型ASへの不所属を認証 |
-| 有限検査U₆を通過する具体的な障害 | 第21節 `kbc-first-koszul-obstruction`。t=1/2の双対はU₆\U₇、最初のTor₆,₇が始点2で6次元。両Koszul複体の全微分・二乗零・rankをQQで計算。共通内部次数cutoffが存在すれば少なくとも7 |
+| 有限検査U₆を通過する具体的な障害 | 第21節 `kbc-first-koszul-obstruction`。四点1/2,14/25,4/3,25/21の双対はいずれもU₆\U₇で、最初のTor₆,₇が一始点で6次元。両Koszul複体の全微分・二乗零・rankをQQで計算。この曲線のcutoff7の最適性と、全四周期候補の共通cutoffが存在する場合の下限7を与える |
 | 四つの非Koszul点の一次torsion | 第21節 `klo-first-order-fibers`。D=Q[t]_(t−a)上の悪い次数7成分はD¹²⁰⊕(D/(t−a))⁶。F₁₀₀₉の一次normal写像のrank6と良い還元で認証 |
 | 相対bar複体の局所模型 | 第21節 `klo-bar-torsion`、`klo-concrete-bar`。自然なtorsion双対はExt¹_D(H₆,D)、t=1/2で可縮部分を除く模型はD¹²⁰[7]⊕[D→ᵘD]⁶。Fitting理想は(u⁶)であり被約性とは異なる |
 | 六サイクルと最初の最小分解の補正 | 第21節 `klo-cycles-action`、`klo-initial-betti`。H₂の次数7から8への右作用24→17が全射。Tor₃,₈=(2,0,0,2)、Tor₄,₈=(0,7,7,0)を始点順に決定 |
 | 自由代数cornerによる五点の全次数障害 | 第21節 `kod-free-corner`。五点それぞれの二次または四次数体で明示的な矢商を作り、四歩ブロック商を四生成元自由代数に同定。指数増大・GK次元∞・中心上非有限性・任意の正次数中心商の指数増大・左右Noether性の否定 |
-| rank≤2 locusの完全消去 | 第21節 `kro-rank-locus`。評価rank≤2点が存在するパラメータは厳密に1/2,14/25,4/3,25/21,36107/31164。rank6等の明記した仮定を満たす対称テンソルについて、rankから自由cornerへの構成も証明。五点以外のAS性は未証明 |
+| rank≤2 locusの完全消去とAS判定 | `kro-rank-locus`、`kas-evaluation-criterion`。評価rank≤2点が存在するパラメータは厳密にΣ。この曲線では、全四位置の全射影点で評価rank≥3であることとAS性が同値。rank6等の明記した仮定を満たす対称テンソルについて、rankから自由cornerへの構成も証明 |
 | 第五点の早いKoszul障害と局所模型 | 第21節 `kst-first-obstruction`、`kst-simple-torsion`。E∈U₃\U₄、各始点のTor₃,₄が1次元。A₄=D³⁵⊕D/(u)、相対barはD³⁵[4]⊕[D→ᵘD]。Ext¹による中心深さ障害も認証 |
 | 五点の任意shift非同型性と加群埋込み | 第21節 `kbi-five-distinct`、`kbi-wild-embedding`。四次相対不変量と勾配からGL₄⁴不変量を作り四つの遅い点を区別。第五点はHilbert関数で区別。各foldへのmod_fd C〈X,Y〉の完全充満忠実関手、次元ベクトル(n,2n,4n,4n)を構成 |
 | 中心正則列への構造的障害 | 第21節 `kod-homology-ext`、`kod-no-central-depth-two`。t=1/2でH₃(K)_8の7次元を左単純のExt¹に同定し、全正次数の中心正則列長2を排除。中心上有限でないことはこの議論から結論しない |
@@ -82,6 +106,12 @@
 | 仮定を外せない具体例 | 第9節。外積代数6変数では二次中心元が次数1,2で単射、次数3で核14。非捩れ楕円Sklyaninは通常gradedの非零二次正規元を持たない |
 
 分類は有限個の同型類の列挙ではなく、有限個の代数的パラメータ空間と同型の必要十分条件を意味する。indexed同型、通常graded同型、shift同値、Zhang twistを区別する。全自己同型を含むモジュライstackの同値は主張しない。
+
+## 次の主課題
+
+一変数族で得た認証を、多変数の候補成分へ広げる。まずt=2で二つのrank6 flatteningの接条件を計算し、GL₄⁴軌道方向を除いた候補接空間と、U,V,Sを動かすKlein構成の変形方向を比較する。同時に五つの四次中心の一次持上げ条件を求め、中心による認証が保たれる方向を特定する。
+
+接空間の一致だけで候補成分の全被覆や高次の中心持上げを結論しない。次に検討するのは、得られた方向を実際の係数chartへ伸ばし、中心次数と商消滅幅を一様に保てるかである。多変数では例外が正次元となるため、曲線で使った有限個の因子根の補修に代わる構造的な認証が必要になる。全四次元候補・任意次元の有限認識を主目標とし、この族の最小周期の全層別は副課題とする。詳細は[研究方針](research/PLAN.md)に記す。
 
 ## 現行資料
 
@@ -118,6 +148,8 @@
 - [基点の中心とcornerの構造](code/verify_klein_center_structure.py)：t=2で五中心の唯一の二次関係と、全五中心商の各cornerの対称非退化積対合をQQで再生成する。
 - [一般中心二次関係とcorner](code/verify_klein_generic_center_structure.py)：QQ(t)上で二次関係、rank5行列式、四cornerの全対合、特殊化chartを再生成する。
 - [有限例外の算術的被覆](code/verify_klein_locus_cover.py)：一般中心chartと全中心商chartの例外を原始既約因子へ分け、有限体点で全共役根を認証し、GK次元4の全域を確定する。
+- [四中心商の厳密な上界chart](code/verify_klein_as_charts.py)：選択した真の関係行をQQ(t)上で消去し、全四始点の次数13までの上界と、その特殊化に十分な因子を再生成する。
+- [AS locusと最適認識次数の出力](code/verify_klein_as_locus.py)：四中心上界と全残余因子の算術認証を再生成し、既知の五点障害と合わせてδ_ASとcutoff7を出力する。中心の交換子も再検査する。
 
 新規性の網羅的な確認と一般次元の認識定理は未完である。公表用原稿の位置を固定しているが、現段階の成果を完成した新規分類論文として扱わない。
 
@@ -133,7 +165,26 @@ latexmk
 
 Clifford例の全係数表は `python3 code/verify_clifford_certificate.py --certificate-json build/clifford-certificate.json`、Sklyanin例は `python3 code/verify_sklyanin_cubic_certificate.py --certificate-json build/sklyanin-cubic-certificate.json` で再生成できる。最小周期4の全中心係数と検査結果は `python3 code/verify_indexed_klein_certificate.py --certificate-json build/indexed-klein-certificate.json` で再生成できる。
 
-一変数族の四中心の有理函数係数は `python3 code/verify_klein_family.py --certificate-json build/klein-family-certificate.json` で再生成できる。全AS性の根拠は本文の開認証であり、有限低次数の計算だけで全Koszul性を推論しない。
+一変数族の四中心の有理函数係数は `python3 code/verify_klein_family.py --certificate-json build/klein-family-certificate.json` で再生成できる。全入力域のAS判定は、本文の四中心商認証と有限例外の算術認証による。有限低次数の計算だけで全Koszul性を推論しない。
+
+AS locusの全認証を一般chartの再生成から実行するには、次を使う。
+
+```sh
+python3 code/verify_klein_as_locus.py \
+  --certificate-json build/klein-as-locus-certificate.json
+```
+
+二段階で実行する場合は次の通りであり、`make verify`もこの順序を使う。
+
+```sh
+python3 code/verify_klein_as_charts.py \
+  --certificate-json build/klein-as-chart-certificate.json
+python3 code/verify_klein_as_locus.py \
+  --chart-certificate build/klein-as-chart-certificate.json \
+  --certificate-json build/klein-as-locus-certificate.json
+```
+
+後段だけの実行はchartを読み込み、そのdigestを記録するもので、一般chartの再計算とは区別する。現行の再生成ではchartの141因子を五つの障害点・二つの入力極・134個の正の因子に分け、正の因子全てを128個の有限体剰余点で認証した。未認証の因子はない。全域双対・五点の否定認証・最適cutoffの依存計算も含む確認範囲は[VALIDATION](research/VALIDATION.md)に記す。
 
 境界の全rank・有限体の中心係数は `python3 code/verify_klein_boundary.py --certificate-json build/klein-boundary-certificate.json`、周期2の証明書は `python3 code/verify_klein_collision_period.py --certificate-json build/klein-collision-period-certificate.json` で再生成できる。通常の全検査は `make verify`。各有限計算と本文の証明監査を区別し、実際の確認範囲はVALIDATIONに記す。一次torsion・サイクル・高次ホモロジーの各コードも `--certificate-json` で全rankと係数を再生成できる。
 

@@ -30,3 +30,5 @@ verify:
 	python3 code/verify_klein_center_structure.py
 	python3 code/verify_klein_generic_center_structure.py --certificate-json build/klein-generic-center-structure-certificate.json
 	python3 code/verify_klein_locus_cover.py --generic-certificate build/klein-generic-center-structure-certificate.json
+	python3 code/verify_klein_as_charts.py --certificate-json build/klein-as-chart-certificate.json
+	python3 code/verify_klein_as_locus.py --chart-certificate build/klein-as-chart-certificate.json --certificate-json build/klein-as-locus-certificate.json
