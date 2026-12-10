@@ -24,3 +24,7 @@ verify:
 	python3 code/verify_klein_rank_locus.py
 	python3 code/verify_klein_early_obstruction.py
 	python3 code/verify_klein_boundary_invariants.py
+	python3 code/verify_klein_flatness.py
+	python3 code/verify_klein_parameter_invariants.py
+	python3 code/verify_klein_full_center.py
+	python3 code/verify_klein_center_structure.py

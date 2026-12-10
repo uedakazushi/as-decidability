@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.12
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.13
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -8,11 +8,13 @@
 
 有限テンソルによる候補の表示とindexed同型類の群軌道表示を明示した。一般次元で残る核心は、候補の**Koszul性を全次数にわたって有限認識できるか**である。この問題は未解決であり、一般次元の分類アルゴリズムを完成したとは主張していない。
 
-具体的には、最小周期4の明示的一変数AS族と、各indexed同型類に属するパラメータの有限性を証明した。同じ族の四つの有理点では、双対の **1,4,6,4,1型Frobenius性を保ちながら非Koszul** となる。t=1/2では内部次数6までのKoszul完全性と、次数7の最初の6次元の対角外Torを厳密計算し、双対が **U₆\U₇** に属すると証明した。一方、中心断面の分母に現れた七つの複素点はAS正則であり、別のAS点t=123/196では **最小周期が2** となる。全境界と全周期低下locusの分類は未完である。
+具体的な一変数族 A(t) では、入力域 T=C\{5/3,142/159} の全点で双対が **1,4,6,4,1型の二次Frobenius代数** となることを証明した。さらに **ある整数rについて A(a)≅A(b)(r) となることとa=bは同値** である。ASでないfiberも含め、異なるパラメータのindexed同型・shift同値を全て排除した。t=2を含む非空開集合ではASかつ最小周期4、t=123/196ではASのまま最小周期2となる。各fiber自身の全周期を決定したわけではない。
 
-四つの遅い非Koszul点の次数7成分は、局所パラメータuについて **D¹²⁰⊕(D/(u))⁶** となる。t=1/2では六サイクルと次数8への右作用24→17を構成し、最小分解の対角外Torを次数8まで決定した。第三Koszulホモロジーから左単純のExt¹が7次元となり、正次数の中心正則列長2を排除した。
+**この族では、中心上有限となるlocusを五点の補集合に決定し、族全体のAS性の有限認識も証明した。** 五点は Σ={1/2,14/25,4/3,25/21,36107/31164}。T\Σでは五つの四次中心元を選んで商の次数13を零にでき、Σでは任意の正次数中心商にも指数増大が残る。中心次数(4,4,4,4,4)・消滅幅13の普遍有限模型を適用すると、AS locusは有効可構成であり、一様な有限bar認識幅を停止する探索で求められる。具体的なcutoffの数値とAS locusの全定義式はまだ計算していない。**「有限計算で決まる」と「Σ以外は全てASである」は別であり、後者は未証明である。**
 
-**rank≤2の評価点が存在するパラメータを、全入力開域で五点に決定した。** 第五点は **t*=36107/31164** で、14641 Frobenius双対を保ちながら **U₃\U₄** に属する。全始点でA₄の次元は36、局所成分は **D³⁵⊕D/(t−t*)** である。五点全てに、四生成元自由代数をcornerに持つ明示商を構成した。したがって指数増大、中心上非有限性、左右Noether性の否定が全次数で従い、任意の正次数斉次中心元による商にも指数増大が残る。GL₄⁴の有理テンソル不変量とA₄次元により、五点は **任意のindexed同型・shiftでも互いに異なる**。各foldの通常の有限次元右加群圏には、二生成元自由代数の加群圏が全次元11倍で完全充満忠実に埋め込まれる。五点以外のAS性は未決定であり、この加群圏の主張もAS代数の有限分類の否定とは異なる。
+四つの遅い非Koszul点ではE∈U₆\U₇で、次数7成分は局所パラメータuについて **D¹²⁰⊕(D/(u))⁶** となる。t=1/2では六サイクルと次数8への右作用24→17を構成し、最小分解の対角外Torを次数8まで決定した。第三Koszulホモロジーから左単純のExt¹が7次元となり、正次数の中心正則列長2を排除した。
+
+**rank≤2の評価点が存在するlocusもちょうどΣである。** 第五点t*=36107/31164ではE∈U₃\U₄、全始点でA₄の次元は36、局所成分は **D³⁵⊕D/(t−t*)** である。入力域でA≤5が標準次元から外れるのもこの一点だけである。五点全てに、四生成元自由代数をcornerに持つ明示商を構成したため、指数増大、中心上非有限性、左右Noether性の否定が全次数で従う。各foldの通常の有限次元右加群圏には、二生成元自由代数の加群圏が全次元11倍で完全充満忠実に埋め込まれる。この加群圏の主張はAS代数の有限分類の否定を意味しない。
 
 境界の正の認証には、独立に既知の一般AS点から得る全次数Hilbert下界と、中心商の次数13までの上界を併用する。局所整域上の低次数自由性と中心核の基底変更から、有限体の一点で数体の全共役根を認証できることも証明した。一般点のAS性を入力しない元の認証とは依存を区別する。
 
@@ -56,7 +58,12 @@
 | 中心を選んだ族の有効開認証 | 第20節。有限双対のbar内部次数14までの完全性と、四中心商の次数13までの次元上界からAS性と中心自由性を認証。中心方程式のrank一定層では、中心選択を忘れた像も開 |
 | 最小周期4を保つ開近傍 | 第20節 `pff-period-four-open`。被約20点の有限エタール近傍とP(Mat₄)の特異行列の排除により、二つの奇配置の射影非同値性が開となる |
 | 同型類が変化する有理一変数族 | 第20節 `kpf-open-family`。t=2を含む有効構成可能な開集合でAS正則・最小周期4。Q(t)上の四中心断面と双対を実計算し、軌道rank61・微分追加rank62から各indexed同型類の逆像が有限 |
-| 既知の一般点からの境界認証と中心の飽和 | 第21節 `ccs-boundary-certificate`、`ccs-saturated-centres`。全次数Hilbert下界とC≤13・E≤5からAS性と中心自由性を認証。PID上の中心格子の飽和で人工的な極を除去。族全体のSmith標準形は未計算 |
+| 既知の一般点からの境界認証と中心の飽和 | 第21節 `ccs-boundary-certificate`、`ccs-saturated-centres`。全次数Hilbert下界とC≤13・E≤5からAS性と中心自由性を認証。PID上の中心格子の飽和で人工的な極を除去。中心核全体のSmith基底は未計算 |
+| 全入力域のFrobenius双対と低次数平坦性 | `kfl-global-dual`、`kfl-low-flatness`。QQ[t]の単元変換を伴う表示行列の対角化とFrobenius対合を検証。全TでEは146410、A≤3は標準、A₄の唯一のtorsion因子はt−t*。A≤5はT\{t*}で平坦 |
+| 全パラメータのindexed・shift同型分類 | `kti-all-parameters-distinct`。全a,b∈Tで、あるrについてA(a)≅A(b)(r) iff a=b。三つのtrace比、二resultantのgcd=P²⁰、I=0の第二chartで全点を分離。C(J₂,J₃)=C(t)かつ全点で族の接方向は軌道に横断 |
+| 中心上有限なlocusの完全決定 | 第22節 `kfc-center-finite-locus`。全五中心商の一般Hilbert列は(1,4,10,20,30,36,34,20,1,0)。三つの有理計算chartと残余点のAS認証で、中心上有限 iff t∉Σ。補集合全域で商の次数13消滅を保証。多項式増大・左右Noetherのlocusも同じで、GK≤5 |
+| 基点の四次中心部分環 | 第22節 `kfc-quadric-center-at-two`。t=2でC[Z(B)₄]は五変数の非退化二次超曲面。全五中心商の各四歩cornerはHilbert列(1,30,1)の可換Artin–Gorenstein代数。QQの積計算と既知GK次元を用いる。全中心との一致や全族の同じ構造は未証明 |
+| 明示曲線全体の有限認識と族内分類 | 第22節 `kfc-effective-recognition`。五中心の次数・商消滅幅13を固定した認識、または既知AS開集合の残余数体点の個別認識で、AS locusの定義多項式δと有限bar cutoffを出力可能。上の同型分離と合わせ族内のAS同型類を有限計算で分類可能。δ全式とcutoffの数値は未計算 |
 | 正しいFrobenius型を保つ非Koszul四点 | 第21節 `kbc-nonkoszul-boundary`。t=1/2,14/25,4/3,25/21でA≤6は標準、Eは14641型Frobeniusだが、A₇の一始点が120から126へ増加。四次元二項係数型ASへの不所属を認証 |
 | 有限検査U₆を通過する具体的な障害 | 第21節 `kbc-first-koszul-obstruction`。t=1/2の双対はU₆\U₇、最初のTor₆,₇が始点2で6次元。両Koszul複体の全微分・二乗零・rankをQQで計算。共通内部次数cutoffが存在すれば少なくとも7 |
 | 四つの非Koszul点の一次torsion | 第21節 `klo-first-order-fibers`。D=Q[t]_(t−a)上の悪い次数7成分はD¹²⁰⊕(D/(t−a))⁶。F₁₀₀₉の一次normal写像のrank6と良い還元で認証 |
@@ -102,6 +109,10 @@
 - [低階数評価の全消去](code/verify_klein_rank_locus.py)：全パラメータの構造恒等式と十二候補の全射影層で、80個の三次小行列式のイデアルを計算。
 - [第五点の最初の障害](code/verify_klein_early_obstruction.py)：QQ上の双対・両Koszul複体・中心次元と、F₁₀₀₉上の一次normal写像。既定は次数6、`--maximum 7`で有限表の次項も検証。
 - [境界の同型不変量](code/verify_klein_boundary_invariants.py)：相対不変量と全勾配の独立な二通りの計算、GL共変性、shift2、E₄双対線を検査。
+- [全パラメータの同型分離](code/verify_klein_parameter_invariants.py)：多項式テンソルの相対不変量・勾配・三trace比、二つのresultantとI=0の冪基底をQQで検証。
+- [全域双対と低次数平坦性](code/verify_klein_flatness.py)：入力極を除く全パラメータの双対、Frobenius性、A≤5の平坦性と唯一の低次数障害を検証。
+- [全四次中心による有限性](code/verify_klein_full_center.py)：追跡した五中心の式を再検証し、三chartの全中心商と残余の正認証を計算。生成済みキャッシュを入力にしない。
+- [基点の中心とcornerの構造](code/verify_klein_center_structure.py)：t=2で五中心の唯一の二次関係と、全五中心商の各cornerの対称非退化積対合をQQで再生成する。全族のClifford表示への外挿はしない。
 
 新規性の網羅的な確認と一般次元の認識定理は未完である。公表用原稿の位置を固定しているが、現段階の成果を完成した新規分類論文として扱わない。
 
@@ -121,6 +132,6 @@ Clifford例の全係数表は `python3 code/verify_clifford_certificate.py --cer
 
 境界の全rank・有限体の中心係数は `python3 code/verify_klein_boundary.py --certificate-json build/klein-boundary-certificate.json`、周期2の証明書は `python3 code/verify_klein_collision_period.py --certificate-json build/klein-collision-period-certificate.json` で再生成できる。通常の全検査は `make verify`。各有限計算と本文の証明監査を区別し、実際の確認範囲はVALIDATIONに記す。一次torsion・サイクル・高次ホモロジーの各コードも `--certificate-json` で全rankと係数を再生成できる。
 
-従来の八本の計算はPython 3標準ライブラリだけを使う。最小周期4の認証にはSymPy 1.14.0とNumPy 2.3.5を用いる（`requirements.txt`）。浮動小数点によるrank判定は使わない。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
+従来の八本の計算はPython 3標準ライブラリだけを使う。最小周期4の認証にはSymPy 1.14.0・NumPy 2.3.5、全パラメータの計算にはpython-flint 0.9.0も用いる（`requirements.txt`）。浮動小数点によるrank判定は使わない。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
 
 全体の位置付けは[research-hub](https://github.com/uedakazushi/research-hub)を参照する。既存研究の構造定理を有限証明書として利用する際は、必要な全被覆・全許容点での十分性・同型の範囲を個別に確認する。本稿の一般原理はそれらの全分類を前提とせず、既存成果との重複と一般化の範囲を明記する。

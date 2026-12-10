@@ -1,0 +1,222 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.13
+\subsection{全パラメータを分離する不変量とshift同型の判定}
+\label{kti-section}
+
+四つの境界点を分離した前項の不変量を，入力開集合
+\[
+ T=\mathbb A^1_{\mathbb C}\setminus\{5/3,142/159\}
+\]
+全体へ拡張する．三つのtrace不変量と，それらの分母が零となる場所の
+別の不変量を使うと，この一変数族内のindexed同型とshift同値を
+完全に判定できる．AS正則なパラメータを全て認識する問題は，これと別に残る．
+
+\paragraph{巡回する四つのテンソル直線．}
+\(w(t)\) を式\eqref{kpf-input}の四階テンソル，\(W(t)\) をその
+\((01)\mid(23)\) flatteningとする．\(P_{\mathrm{sw}}\) は
+\(a\otimes b\mapsto b\otimes a\) の \(16\times16\) 置換行列とする．
+\(w_{ijkl}=w_{kjil}\) から，四つの巡回flatteningは順に
+\begin{equation}
+ \label{kti-cyclic-flattenings}
+ W,\quad P_{\mathrm{sw}}WP_{\mathrm{sw}},\quad
+ W^{\mathsf T},\quad P_{\mathrm{sw}}W^{\mathsf T}P_{\mathrm{sw}}
+\end{equation}
+である．例えば一歩移動後の成分は
+\(w_{ijkl}=W_{(k,j),(i,l)}\) と書ける．
+
+\begin{lemma}[全位置の双対直線とtrace不変量]
+\label{kti-cyclic-lines}
+全ての \(t\in T\) で，四つの巡回テンソルはそれぞれ
+\((E(t)_{i,i+4})^\vee\) を張る．
+式\eqref{kbi-epsilon-invariant}の四次相対不変量を \(I\)，
+その勾配を \(G\)，\(C=WG^{\mathsf T}\) とし，
+\[
+ p_k=\operatorname{tr}(C^k)\qquad(k\geq1)
+\]
+と置く．\(I\ne0\) 上の \(J_k=p_k/I^k\) は，射影的な
+\(\mathrm{GL}_4^4\) 基底変更と任意の巡回移動に不変である．
+\(p_2\ne0\) 上では
+\[
+ K=\frac{p_4}{p_2^2},\qquad L=\frac{I p_3}{p_2^2}
+\]
+も同じ意味で不変である．
+\end{lemma}
+
+\begin{proof}
+二次双対の次数4成分の双対は，四つの矢のテンソル積内で
+三つの位置の二次関係空間を挿入した部分空間の交叉である．
+\(w\) は定義により位置01の \(R_0\) と位置23の \(R_2\) に属する．
+偶位置交換により位置12では \(R_1=\tau R_0\)，位置30では
+\(R_3=\tau R_2\) に属する．従って全巡回テンソルは対応する交叉に入る．
+命題\ref{kfl-global-dual}によって全入力点で \(\dim E_{i,i+4}=1\) であり，
+flatteningのrank6から \(w\ne0\) なので，各直線を張る．
+この議論にKoszul性は使っていない．
+
+補題\ref{kbi-covariance}の証明は，任意の \(k\) に対して
+\(I\mapsto\chi I\)，\(C\mapsto\chi HCH^{-1}\) を与える．
+従って \(p_k\mapsto\chi^k p_k\) であり，表示した各比は不変である．
+体積縮約は四因子の置換に不変であり，\(w\) が偶位置交換で固定されるので
+その勾配 \(G\) も同じ交換で固定される．
+式\eqref{kti-cyclic-flattenings}は \(G\) にも成り立つ．
+二歩移動では \(C\) を \(W^{\mathsf T}G\) に取り替えるが，
+転置とtraceの巡回性から
+\[
+ \operatorname{tr}\bigl((W^{\mathsf T}G)^k\bigr)
+ =\operatorname{tr}\bigl((G^{\mathsf T}W)^k\bigr)
+ =\operatorname{tr}\bigl((WG^{\mathsf T})^k\bigr)
+\]
+である．一歩・三歩ではさらに \(P_{\mathrm{sw}}\) による共役が入るだけである．
+従って全巡回移動で各不変量は保たれる．
+\end{proof}
+
+\paragraph{二つのresultantによる全パラメータの消去．}
+次の原始四次多項式を使う．
+\begin{equation}
+ \label{kti-denominator-polynomial}
+ \begin{split}
+ P(t)={}&195721787001888t^4+984726821173536t^3\\
+        &-6028269253558542t^2+8664450056479071t-3746132230959835.
+ \end{split}
+\end{equation}
+これは重根を持たず，入力の二つの極でも零にならない．
+テンソルを多項式係数にするため
+\[
+ d(t)=1621900(3t-5)(159t-142),\qquad \widetilde w=d(t)w(t)
+\]
+と置く．直接の多項式縮約により
+\begin{equation}
+ \label{kti-I-factor}
+ I(\widetilde w(t))=
+ 12799513894377000000(3t-5)^2(159t-142)^3P(t)
+\end{equation}
+となる．従って \(T\) 上では \(I=0\) と \(P(t)=0\) が同値である．
+
+\begin{proposition}[trace比の有限消去証明書]
+\label{kti-elimination-certificate}
+\(k=2,3,4\) に対して，次数 \(4k\) の整数係数多項式 \(N_k(t)\) があり，
+\[
+ J_k(w(t))=\frac{N_k(t)}{P(t)^k},\qquad \gcd(N_k,P)=1
+\]
+となる．次の多項式を非零有理定数倍を除いて原始化する．
+\[
+ F_k(t,s)=
+ \frac{N_k(t)P(s)^k-N_k(s)P(t)^k}{t-s}.
+\]
+このとき
+\[
+ \gcd_{\mathbb Q[t,s]}(F_2,F_3)=1.
+\]
+さらに
+\[
+ R_{23}(s)=\operatorname{Res}_t(F_2,F_3),\qquad
+ R_{24}(s)=\operatorname{Res}_t(F_2,F_4)
+\]
+の次数はそれぞれ154，210であり，非零有理定数倍を除いて
+\begin{equation}
+ \label{kti-resultant-gcd}
+ \gcd(R_{23},R_{24})=P(s)^{20}
+\end{equation}
+である．また \(K(w(t))\) を \(\mathbb Q[t]/(P)\) 上で読むと，
+\[
+ 1,\ K,\ K^2,\ K^3
+\]
+はこの四次元代数の基底になる．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_parameter_invariants.py}は，追跡された入力式から
+\(W(t)\) を再構成する．分母を払った多項式係数テンソルについて，
+四つの交代記号の縮約と全256成分の勾配を有理数上で計算する．
+Klein文字が零でない位置ではテンソル成分が零である．
+縮約の三因子がこの支持に入れば，四つの置換それぞれの文字の総和が零であることから，
+残る一因子も同じ支持に入る．従って支持外の偏微分は零であり，
+支持を用いた計算は全勾配を与える．
+Euler恒等式 \(\langle\widetilde W,G\rangle=4I\)，
+式\eqref{kti-cyclic-flattenings}と勾配の同じ式，
+および式\eqref{kti-I-factor}を多項式恒等式として検査する．
+得られた \(p_k P^k/I^k\) が整数係数多項式であることを確認して
+\(N_k\) を作る．全係数は証明書出力から再生成できる．
+浮動小数点による補間や有限個のパラメータでの推測を用いていない．
+
+\(F_k\) は二変数多項式として構成し，\(t-s\) による完全除算を検査する．
+二つのresultantとその一変数多項式gcdを有理数上で計算すると，
+表示した次数と式\eqref{kti-resultant-gcd}を得る．
+\(F_2,F_3\) の二変数gcdも定数であることを確認する．
+
+\(I=0\) のchartでは，\(J_4/J_2^2\) という未定義な比を代入するのではなく，
+\(K=p_4/p_2^2\) を用いる．\(\gcd(N_2,P)=1\) なのでこれは正則であり，
+\[
+ K\equiv N_4(N_2^2)^{-1}\pmod P.
+\]
+この剰余の四つの冪を基底 \(1,t,t^2,t^3\) で展開した行列は，
+有理数上で非零行列式を持つ．その分母は1009で可逆であり，
+行列式の同法での剰余は753である．従って表示した冪は基底になる．
+\end{proof}
+
+\begin{theorem}[一変数族内の全indexed同型とshift同値]
+\label{kti-all-parameters-distinct}
+全ての \(a,b\in T(\mathbb C)\) について，次の三条件は同値である．
+\begin{enumerate}
+ \item \(a=b\)．
+ \item \(A(a)\cong A(b)\) がindexed同型として成り立つ．
+ \item ある \(r\in\mathbb Z\) に対して
+ \(A(a)\cong A(b)(r)\) がindexed同型として成り立つ．
+\end{enumerate}
+この結論は，AS正則でないfiberも含む入力開集合全体について成立する．
+\end{theorem}
+
+\begin{proof}
+\(1\Rightarrow2\Rightarrow3\) は明らかである．条件3のもとで，
+補題\ref{kti-cyclic-lines}により対応するテンソル直線は
+\(\mathrm{GL}_4^4\) と巡回移動で結ばれる．
+同型の全矢空間の基底変更に周期性を仮定する必要はなく，
+該当する連続四矢上の制限を使えばよい．
+
+まず \(P(a)P(b)\ne0\) とする．もし \(a\ne b\) なら
+三つの不変量の一致から \(F_k(a,b)=0\) が \(k=2,3,4\) で成り立つ．
+従って \(R_{23}(b)=R_{24}(b)=0\) である．共通の有限根があれば
+resultantは零になるため，ここで最高次係数の非消滅を追加する必要はない．
+式\eqref{kti-resultant-gcd}から \(P(b)=0\) となり，矛盾する．
+
+\(P\) の零・非零は相対不変量 \(I\) の零・非零で識別されるので，
+一方だけが零である二点も同型にならない．最後に \(P(a)=P(b)=0\) とする．
+\(P\) は重根を持たないので，\(\mathbb C[t]/(P)\) は四つの点の函数環である．
+\(1,K,K^2,K^3\) がその基底であることは，\(K\) がその函数環を生成し，
+四点で相異なる値を取ることを意味する．\(K(a)=K(b)\) から \(a=b\) を得る．
+これで全ての場合に条件1が従う．
+\end{proof}
+
+\begin{corollary}[有理的な復元と全点での非自明な変動]
+\label{kti-recovery-transversality}
+\[
+ \mathbb C(J_2,J_3)=\mathbb C(t).
+\]
+また，全ての入力点で，パラメータ方向のテンソルの微分は
+射影的な \(\mathrm{GL}_4^4\) 軌道の接空間に含まれない．
+\end{corollary}
+
+\begin{proof}
+\(J_2\) は非定数なので，\(\mathbb C(t)/\mathbb C(J_2,J_3)\) は有限拡大である．
+\(t\) の最小多項式は，変数 \(X\) の二つの多項式
+\(N_k(X)-J_k(t)P(X)^k\)，\(k=2,3\)，を割る．
+前命題のgcd計算により，\(\mathbb C(t)[X]\) におけるそれらのgcdは
+非零定数倍を除いて \(X-t\) である．従って最小多項式の次数は1である．
+
+\(P(a)\ne0\) で三つの \(J_k\) の微分が全て零なら，対角上の
+\(F_k(a,a)\) が全て零となる．前定理と同じresultantの議論で
+\(P(a)=0\) を得て矛盾する．従って少なくとも一つの微分が非零である．
+\(P(a)=0\) では，その近傍で正則な不変量 \(L\) を用いると
+\[
+ L(w(t))=\frac{P(t)N_3(t)}{N_2(t)^2},\qquad
+ \left.\frac{dL}{dt}\right|_{t=a}
+ =\frac{P'(a)N_3(a)}{N_2(a)^2}\ne0.
+\]
+最後の非消滅は，\(P\) の重根の不存在と \(\gcd(N_2N_3,P)=1\) による．
+不変函数の微分は軌道接空間上で零なので，主張が従う．
+\end{proof}
+
+この結果で決まったのは，指定した一変数族の異なるパラメータ間の同一視である．
+\(A(a)\) 自身が持つ全ての周期，すなわち
+\(A(a)\cong A(a)(r)\) となる \(r\) の集合は別に調べる必要がある．
+またAS正則性の全locusや，一般の二項係数型候補の全被覆は，
+この不変量による分離からは結論しない．

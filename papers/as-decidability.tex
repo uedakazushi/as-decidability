@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.12}
+\date{2026年12月10日\quad v0.13}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -79,8 +79,9 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 既存の最小周期四の有理入力をこの方法で独立に認証する．
 さらに中心を選んだ族上で有限の開認証を与え，この入力を含む一変数族の
 非空Zariski開集合上でAS性と最小周期四を証明する．
-最大次元軌道を横切る接方向を厳密計算し，各indexed同型類に属する
-パラメータが有限個であることも示す．
+さらに全入力域で二次双対が14641型Frobeniusであることを証明し，
+三つの有理不変量の消去により，異なるパラメータの代数は
+任意のindex shiftを許しても同型にならないことを示す．
 同じ族の四点では，二項係数型Frobenius双対を保ったまま非Koszulとなり，
 一つの点で内部次数6までの完全性と次数7の最初の対角外Torを厳密認証する．
 一方，七つの表示上の例外点のAS性と，別のAS点の最小周期二への低下を認証する．
@@ -96,8 +97,12 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 五点全てに四生成元自由代数のcornerを持つ商を構成し，
 全次数の指数増大，中心上非有限性，左右Noether性の否定を証明する．
 任意の正次数斉次中心元による商にも指数増大が残る．
-テンソルの有理不変量により五点は任意のindexed同型とshiftでも区別され，
 各折り畳みの有限次元加群圏には二生成元自由代数の加群圏が完全充満忠実に埋め込まれる．
+逆に五点の外では，五つの四次中心元による商を次数13で零にできる．
+従って中心上有限なlocusは正確にこの五点の補集合である．
+中心次数と商消滅幅を固定した認識定理を適用すると，この明示曲線全体では
+AS locusが有効可構成となり，有限bar認識幅を停止する探索で求められる．
+その数値やAS locusの全定義式は未計算であり，五点の外が全てASとはまだ結論しない．
 これらの証明書による全対象被覆は未証明である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
@@ -278,7 +283,8 @@ nc-p3の最小周期四の入力\cite{NCP3PeriodFour}を，その族の一般点
 （定理\ref{kpf-open-family}）．さらに\(\GL_4^4\)の軌道接行列の階数61と，
 族の微分を加えた階数62を有理数上で計算し，
 この族の各indexed同型類の逆像が有限であることを示す．
-認証域の存在と有効構成，例外多項式の実際の展開，全係数域の分類は区別する．
+この有限性は後述の有理不変量により，全入力域で逆像が一点であることへ強められる．
+認証域の有効構成と，AS locusの全定義式の実際の計算は区別する．
 
 第十三に，この一変数族の境界を調べる．四つの有理点では双対が
 \(1,4,6,4,1\)型Frobeniusであり，元の代数のHilbert関数も次数6まで
@@ -331,6 +337,35 @@ rank6のflatteningと転置対の関係を持つ，偶位置交換に対称な�
 二生成元自由代数の有限次元右加群圏から五つのfoldの加群圏へ
 完全充満忠実な関手を構成する（系\ref{kbi-wild-embedding}）．
 これは次数を忘れた加群の主張で，AS代数自体の有限分類の否定ではない．
+
+第十四に，この明示曲線の全入力域
+\(T=\mathbb A^1\setminus\{5/3,142/159\}\)を扱う．
+双対の有限表示を \(\mathbb Q[t]\) 上で単元変換を伴って対角化し，
+全Frobenius対合も計算することで，全 \(T\) が14641型候補空間に入ることを示す
+（命題\ref{kfl-global-dual}）．元の代数の次数5までの平坦性が破れる点は，
+上の \(t_*\) だけである（命題\ref{kfl-low-flatness}）．
+体積縮約 \(I\)，その勾配 \(G\)，\(C=WG^{\mathsf T}\) から作る
+\(J_k=\operatorname{tr}(C^k)/I^k\)，\(k=2,3,4\)，の二つのresultantのgcdを
+有理数上で計算し，\(I=0\) には別の不変量chartを用いる．
+これにより，全 \(a,b\in T(\mathbb C)\) について
+\[
+ \bigl(\exists r\in\mathbb Z:\ A(a)\cong A(b)(r)\bigr)
+ \quad\Longleftrightarrow\quad a=b
+\]
+を得る（定理\ref{kti-all-parameters-distinct}）．
+この同型分離にはAS性を仮定しない．
+
+中心上有限性についても全域を決定する．五つの四次中心による商を
+\(\mathbb Q(t)\) 上の三つの計算chartで扱い，残る有限個の点を
+独立な中心認証で補うと，五障害点の外では商の次数13を零にできる
+（定理\ref{kfc-center-finite-locus}）．従って，その補集合は
+系\ref{icc-constructible-coverage}の
+\(\boldsymbol m=(4,4,4,4,4)\)，\(N=13\) の証明書で覆われる．
+五障害点は全て非ASなので，この曲線全体のAS locusが有効可構成となり，
+一様な有限bar認識幅を有効に探索できる
+（系\ref{kfc-effective-recognition}）．上の同型分離と合わせ，
+この族内のAS同型類は有限計算で分類可能となる．
+これは一般の全四次元候補の認識ではなく，AS locusの全式を既に計算したという主張でもない．
 
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
@@ -466,9 +501,12 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/klein-local-obstruction}
 \input{sections/klein-obstruction-depth}
 \input{sections/klein-rank-obstructions}
+\input{sections/klein-flatness}
 \input{sections/klein-early-obstruction}
 \input{sections/klein-boundary-invariants}
+\input{sections/klein-parameter-invariants}
 \input{sections/klein-period-boundary}
+\input{sections/klein-full-center}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -595,6 +633,18 @@ bar行列や，認証域の例外多項式を展開したとは扱わない．
 Frobenius対合と次数4の一次normal写像を検査する．
 \path{code/verify_klein_boundary_invariants.py}は四つの遅い障害点で
 体積縮約と勾配を二つの方法で計算し，双対の直線および基底変更の恒等式を検査する．
+\path{code/verify_klein_flatness.py}は係数環上の双対表示と全Frobenius対合，
+元の代数の次数5までの三つの計算chartと残余点を検査する．
+\path{code/verify_klein_parameter_invariants.py}は多項式テンソルから
+三つのtrace比と二つのresultantを計算し，第二不変量chartと合わせて
+全パラメータを分離する恒等式を認証する．
+\path{code/verify_klein_full_center.py}は追跡した五中心式の全交換子と，
+三つの中心商の次数9までの表示，残る六有理点のAS認証を再生成する．
+\path{code/verify_klein_center_structure.py}は\(t=2\)で五中心の二次関係と
+全中心商の四歩cornerの積対合を有理数上で再生成する．
+これらは具体的な有限証明書を検証するものであり，
+系\ref{kfc-effective-recognition}の\(\delta,N_0\)を出力する全算法を
+既に実行したわけではない．
 torsionの標数零への持上げ，最小分解への接続，中心正則列の不存在は
 第\ref{klo-subsection}項と第\ref{kod-section}項の証明を併用する．
 これらは浮動小数点によるrank判定や，形式証明器での検証ではない．
@@ -626,7 +676,12 @@ Koszul性と正則正規四次族を独立に有限認証した．
 定理\ref{kpf-open-family}によって，この認証は同型類が変化する一変数の
 非空開集合へ広がった．第\ref{ccs-section}節では，実際の非Koszul五点，
 AS性を保つ表示上の七例外点，AS性を保つ周期二の点を区別した．
-次の課題は，この族のAS locusと周期低下locusを全て決定すること，
+この曲線では，五障害点の外で中心上有限となることにより，
+AS locusを有限計算で決定する方法が得られた
+（系\ref{kfc-effective-recognition}）．全パラメータ間のindexed・shift同型も
+定理\ref{kti-all-parameters-distinct}で決定した．
+次の課題は，この停止する方法からAS locusの全定義式または小さい認識幅を実際に出力すること，
+各fiberの全周期低下locusを決定すること，
 六サイクルから始まる非線型分解を全次数で記述すること，
 遅いTor障害の初出内部次数を他の次元や族で遅らせられるかを調べること，
 および中心上有限でないindexed対象も含む全対象被覆である．
