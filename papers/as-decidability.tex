@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.8}
+\date{2026年12月10日\quad v0.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -77,6 +77,10 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 有限周期indexed代数の直接認識へ拡張する．四次元では中心商の次数13，
 元の代数の次数14，双対の次数5までによる認証を与え，良い還元から標数零へ持ち上げる．
 既存の最小周期四の有理入力をこの方法で独立に認証する．
+さらに中心を選んだ族上で有限の開認証を与え，この入力を含む一変数族の
+非空Zariski開集合上でAS性と最小周期四を証明する．
+最大次元軌道を横切る接方向を厳密計算し，各indexed同型類に属する
+パラメータが有限個であることも示す．
 これらの証明書による全対象被覆は未証明である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
@@ -249,6 +253,16 @@ nc-p3の最小周期四の入力\cite{NCP3PeriodFour}を，その族の一般点
 （命題\ref{ike-certified-period-four}）．一方，量子交換係数だけを周期的に変化させる表示は，
 三次の次元条件から対角基底変更で一周期化できる（命題\ref{iqg-cubic-gauge}）．
 
+中心の有限認証を係数族へ移す際には，低次数Hilbert関数の一致を
+そのまま開条件と扱わない．有限双対の内部次数14までのbar完全性と
+中心商の上半連続な次元上界を組み合わせ，中心を選んだ基礎上の開認証を得る．
+点配置の射影非同値性の開性も別に証明する．これにより，既認証点を通る
+明示的な有理一変数族に，AS正則性と最小周期四を満たす非空開集合を与える
+（定理\ref{kpf-open-family}）．さらに\(\GL_4^4\)の軌道接行列の階数61と，
+族の微分を加えた階数62を有理数上で計算し，
+この族の各indexed同型類の逆像が有限であることを示す．
+認証域の存在と有効構成，例外多項式の実際の展開，全係数域の分類は区別する．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -367,6 +381,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/modular-indexed-certificates}
 \input{sections/indexed-klein-example}
 \input{sections/indexed-quantum-gauge}
+\input{sections/central-family-openness}
+\input{sections/period-four-family}
+\input{sections/klein-parameter-family}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -463,6 +480,14 @@ Yoneda生成の基底データを整数係数多項式の有限行列で確認�
 全AS性は有限中心自由性，四次元のKoszul判定，有限双対からの持上げの証明に従う．
 この入力の高次ホモトピーの全行列は未計算である．
 
+\path{code/verify_klein_family.py}は，\(S_{00}=t\)とした有理一変数族を
+\(\mathbb Q(t)\)上で扱う．次数5までの元の代数と双対，Frobenius対合，
+四次中心の五次元空間，既存の四中心へ特殊化する有理断面を厳密計算する．
+また\(t=2\)で軌道接行列と族の微分を作り，階数61，62と
+式\eqref{kpf-conormal}の値を確認する．全次数のAS性と族の非定数性は
+第\ref{kpf-section}項の証明に従う．\(\mathbb Q(t)\)上の巨大な次数14の
+bar行列や，認証域の例外多項式を展開したとは扱わない．
+
 \section{今後の数学的問題}
 \label{sec:questions}
 
@@ -487,8 +512,12 @@ filtrationだけの族は二次完全交叉の反例を覆わないので，
 独立に認証したKoszul入力から任意次元・有限周期indexedで商の全分解を構成する．
 命題\ref{ike-certified-period-four}により，最小周期4の具体入力でも
 Koszul性と正則正規四次族を独立に有限認証した．
-次の課題は，この入力の商の行列を明示し，認証範囲を係数族へ広げること，
+定理\ref{kpf-open-family}によって，この認証は同型類が変化する一変数の
+非空開集合へ広がった．次の課題は，残る係数境界で認証が失敗する理由を分け，
+必要なら中心の選び直しや別の証明書で覆うこと，
 および中心上有限でないindexed対象も含む全対象被覆である．
+具体的な商の高次ホモトピー行列は，必要な検証例として構成できるが，
+大型行列の出力自体を一般認識問題の解決と扱わない．
 有限な代数Gr\"obner基底だけから各像の有限な語加群基底は従わない
 （例\ref{cmc-word-module-obstruction}）．
 中心模型はこの特定の障害を解消するが，全対象への有限性は保証しない．

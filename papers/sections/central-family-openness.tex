@@ -1,0 +1,350 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.9
+\section{中心四次式を伴う係数族の明示的な開認証域}
+\label{cfo-section}
+
+系\ref{mic-quartic-certificate}の有限認証を係数族へ移す．
+双対の有限bar条件から元の代数の低次数の平坦性を得た後，
+四つの中心四次式による商の次元に上界を課す．
+これらは有限個の小行列式の非消滅条件であり，
+未知の一般AS点からのHilbert下界を用いない．
+中心元の選択を忘れるときは，四次中心の次元が一定の層上で開性を主張する．
+
+\subsection{有限bar条件から低次数のHilbert級数を得る}
+
+\(X\)を\(\mathbb C\)上の有限型スキームとし，
+\(\mathcal E\)を指定された4周期表示を持つ二次\(\ZZ\)-代数の族とする．
+各始点 \(i\in\ZZ/4\ZZ\) で
+\[
+ \mathcal E_{i,i+j}\quad(0\leq j\leq4)
+\]
+は階数 \(\binom4j\) のベクトル束，
+\(\mathcal E_{i,i+5}=0\) とし，最高次数への乗法対合は全て完全とする．
+二次双対を \(\mathcal A=\mathcal E^!\) と書く．
+この段階では \(\mathcal A\) のKoszul性や全次数での局所自由性を仮定しない．
+双対の添字は命題\ref{prop:frobenius-dual}と同じ規約で対応させる．
+
+命題\ref{prop:fd-open}の開集合を
+\[
+ U_N=\{x\in X:
+ \Tor_h^{E_x}(S_x,S_x)_n=0
+ \text{ for }1\leq n\leq N,\ h<n\}
+\]
+とする．ここで \(E_x\) は \(\mathcal E_x\) の折り畳み，
+\(S_x=(E_x)_0\) であり，各始点・終点を保って条件を課す．
+正次数で生成された代数のbar複体では \(h>n\) の項は零なので，
+表示した条件が内部次数 \(N\) までの対角外消滅を尽くす．
+
+\begin{lemma}[有限bar条件による低次数の局所自由性]
+\label{cfo-truncated-hilbert}
+\(U_N\) 上で，\(0\leq n\leq N\) の各
+\(\mathcal A_{i,i+n}\) は局所自由で，基底変更と可換であり，
+\[
+ \rank\mathcal A_{i,i+n}=a_n,\qquad
+ a_n=\binom{n+3}{3}
+\]
+となる．\(U_N\) は \(\mathcal E\) の構造定数から有限個の行列の階数条件として
+有効に構成できる．
+\end{lemma}
+
+\begin{proof}
+内部次数 \(n\) の相対reduced bar複体は有限個のベクトル束からなる．
+\(U_N\) 上では各幾何ファイバーのホモロジーが最高ホモロジー次数 \(n\) にしかない．
+従って，低いホモロジー次数から単元小行列を使って分裂部分を除くと，
+複体は局所的に最高次数のベクトル束だけへ縮約される．
+この束と縮約は任意の基底変更と可換である．
+
+最高次数のbar項は次数一成分の \(n\) 重テンソル積である．
+そこから次の項への微分は隣接二因子の乗法を並べた写像であり，
+その双対の余核は，二次双対の定義により
+\(\mathcal A_{i,i+n}\) である．上の分裂により，
+この余核は最高barホモロジーの双対となる．
+ここでは，元の代数の局所自由性を先に仮定して双対を取っているのではない．
+
+各始点で \(\mathcal E\) のHilbert多項式は \((1+t)^4\) である．
+bar項の階数の交代和を形式的に足すと
+\[
+ \sum_{h\geq0}(-1)^h\bigl((1+t)^4-1\bigr)^h
+       =(1+t)^{-4}
+\]
+を得る．固定内部次数では有限和である．
+次数 \(n\) のホモロジーが最高次数だけに残るため，
+その階数は \((-1)^n[t^n](1+t)^{-4}=a_n\) となる．
+始点によらず各次数の階数が同じなので，この計算は各始点に適用できる．
+開性と有効性は，有限bar複体の完全性を小行列式で表す
+命題\ref{prop:fd-open}による．
+\end{proof}
+
+\subsection{四つの中心四次式を選ぶincidence}
+
+以下では基底を \(U_{14}\) に制限する．
+\(\mathcal A\) の折り畳みを \(\mathcal B\) と書き，
+次数 \(n\leq14\) の各始点の成分は前補題のベクトル束として扱う．
+\[
+ \mathcal W_4=\bigoplus_{i\in\ZZ/4\ZZ}\mathcal A_{i,i+4},
+ \qquad
+ \mathcal T_5=
+ \bigoplus_{i\in\ZZ/4\ZZ}
+ \mathcal{H}om(\mathcal A_{i,i+1},\mathcal A_{i,i+5})
+\]
+と置く．これらの階数はそれぞれ140と896である．
+4周期の同定を用いて，交換子の束写像を
+\begin{equation}
+\label{cfo-commutator}
+ \delta:\mathcal W_4\longrightarrow\mathcal T_5,\qquad
+ \delta(z)_i(a)=z_i a-a z_{i+1}
+\end{equation}
+と定める．最初の積では \(a\) を位置 \(i+4\) の矢として読む．
+次数4の元は冪等元と可換なので，\(\delta(z)=0\) は
+折り畳み代数における中心性と同値である．
+
+\begin{definition}[中心四次式のincidence]
+\label{cfo-center-incidence}
+\(\mathfrak Z\) をベクトル束
+\(\operatorname{Tot}(\mathcal W_4^{\oplus4})\to U_{14}\) 内で
+\[
+ \delta(z_\alpha)=0\qquad(1\leq\alpha\leq4)
+\]
+により定義される閉部分スキームとする．
+その点は，候補代数と順序付きの四つの中心四次式の組を表す．
+中心式の独立性や正則性は，この定義には含めない．
+\end{definition}
+
+\(\mathfrak Z\) 上の普遍的な中心商を
+\(\mathcal C=\mathcal B/(z_1,\ldots,z_4)\) とする．
+中心性により，その次数 \(n\) の始点 \(i\) の成分は
+\begin{equation}
+\label{cfo-central-quotient-matrix}
+ \mathcal C_{i,n}=\operatorname{coker}\Phi_{i,n},\qquad
+ \Phi_{i,n}:
+ \bigoplus_{\alpha=1}^4\mathcal A_{i+4,i+n}
+ \longrightarrow\mathcal A_{i,i+n},\qquad
+ (b_\alpha)\longmapsto\sum_{\alpha=1}^4z_{\alpha,i}b_\alpha
+\end{equation}
+である．\(n<4\) では始域を零とする．
+\(n\leq13\) のこの写像の始域・終域はベクトル束である．
+
+\begin{theorem}[四次中心商による明示的な開認証域]
+\label{cfo-open-certificate}
+\[
+ q(t)=(1+t+t^2+t^3)^4=\sum_{n=0}^{12}q_n t^n,
+ \qquad q_{13}=0
+\]
+とする．\(\mathfrak Z\) 内で
+\begin{equation}
+\label{cfo-quotient-upper-bounds}
+ \dim_{\kappa(\xi)}(\mathcal C_{i,n}\otimes\kappa(\xi))
+       \leq q_n
+ \qquad(i\in\ZZ/4\ZZ,\ 4\leq n\leq13)
+\end{equation}
+を満たす点の集合を \(\Omega\) とする．
+これは有限個の明示的な階数条件
+\[
+ \rank\Phi_{i,n}\geq a_n-q_n
+\]
+で定義される開部分スキームである．
+\(\Omega\) の全幾何ファイバーで \(\mathcal A\) は
+二項係数型のKoszul・両側AS正則代数となり，
+四つの指定した中心式は中心正則列となる．
+中心商の次元列は実際に \(q_0,\ldots,q_{12},0,\ldots\) に等しい．
+
+さらに \(\Omega\) 上で局所的に，各始点の折り畳み代数は
+\(\mathcal O_\Omega[Z_1,\ldots,Z_4]\)，\(\deg Z_\alpha=4\)，
+上自由階数256である．自由基底の次数別個数は \(q_n\) となる．
+逆に，候補代数が二項係数型AS正則で，指定した四式が中心正則列なら，
+その点は \(\Omega\) に入る．
+\end{theorem}
+
+\begin{proof}
+式\eqref{cfo-central-quotient-matrix}の余核次元に対する上界は開条件であり，
+構造定数と中心式の係数から有限の小行列式で書ける．
+次数0から3では商は元の代数と同じで，
+\(q_n=a_n\) なので条件は自動的である．
+
+まず一つの幾何ファイバーを固定する．式\eqref{cfo-quotient-upper-bounds}の
+次数13の条件は \(C_{13}=0\) であり，次数一生成性から全ての高次も零となる．
+各始点で \(C\) の次数12以下の基底を道から選び，
+その次数を持つ形式基底により
+\[
+ P=k[Z_1,\ldots,Z_4],\quad \deg Z_\alpha=4,\qquad
+ F_i=\bigoplus_{w\in\mathcal W_i}P(-|w|)b_w
+\]
+を作る．中心性と次数帰納から評価 \(F_i\to e_iB\) は全射である．
+従って，\(0\leq n\leq14\) について
+\[
+ a_n=\dim_k e_iB_n
+ \leq\dim_k(F_i)_n
+ \leq [t^n]\frac{q(t)}{(1-t^4)^4}=a_n.
+\]
+左の等号は補題\ref{cfo-truncated-hilbert}による．
+右の不等号は商の各次元の上界から従う．
+よって次数14までの評価は全て同型である．
+定理\ref{mic-bounded-central-freeness}の
+\(s=12,r=2,e_\alpha=4\) の場合を適用すると，
+評価は全次数で同型となる．
+次数12までの
+\(H_{C_i}(t)=(1-t^4)^4H_{F_i}(t)\) を比較すれば
+\(\dim C_{i,n}=q_n\) が従い，これで商の全級数が確定する．
+従って全次数で \(H_{e_iB}(t)=(1-t)^{-4}\) となる．
+中心正則二元による低次Ext消滅とFrobenius双対を使う
+命題\ref{mic-four-dimensional-koszul}から，求めるAS性を得る．
+
+相対的な自由性も確認する．次数13以下で四中心式の通常のKoszul複体を取ると，
+各項は既知のベクトル束であり，全幾何ファイバーで正のホモロジーが消える．
+単元小行列による局所分裂から，商 \(\mathcal C_{i,n}\) は局所自由で
+基底変更と可換となり，\(\mathcal C_{i,13}=0\) である．
+次数12以下の商の基底を局所的に選び，元の代数へ持ち上げる．
+これにより相対的な自由加群 \(F_i\) と評価写像が得られる．
+次数14以下では同じ階数のベクトル束間のファイバー同型なので，評価は同型である．
+定理\ref{mic-bounded-central-freeness}の矢作用と空語への中心作用による証明は，
+この低次数の同型を使えば基礎環が \(\mathcal O_\Omega\) でもそのまま成立する．
+従って相対的な全次数の自由性を得る．
+
+逆の主張では，AS性から双対のKoszul性を得るので全ての \(U_N\) に属する．
+四中心式が正則列なら商のHilbert級数は
+\((1-t^4)^4(1-t)^{-4}=q(t)\) であり，
+式\eqref{cfo-quotient-upper-bounds}を満たす．
+\end{proof}
+
+\begin{corollary}[認証済み入力を含む係数近傍]
+\label{cfo-open-neighbourhood}
+係数族と四つの中心四次式の選択が \(\mathfrak Z\) への射を与え，
+ある点で系\ref{mic-quartic-certificate}の認証が成立しているとする．
+その点を含む非空Zariski開部分で，全ファイバーが同じAS認証を持つ．
+特に命題\ref{ike-certified-period-four}の四中心式を伴う入力は \(\Omega\) に属する．
+\end{corollary}
+
+\begin{proof}
+認証済み点では双対がKoszulであり，全ての有限bar条件を満たす．
+中心商の級数も \(q(t)\) である．従ってその点は \(\Omega\) に入り，
+開集合の逆像を取ればよい．
+\end{proof}
+
+この非空性を示すために，係数体の有理関数体上で次数14までの全経路空間や
+巨大なbar行列を実計算する必要はない．有限行列条件の構成法と次数は既に指定されており，
+認証済み点がそれらを満たすことが非空性を保証する．
+開集合を定義する全多項式の展開や例外点の列挙を実行したこととは区別する．
+
+\subsection{商の上界を終端の四次数に集約する}
+
+商の全次数列の上界の代わりに，形式自由加群の終端の次元を使うこともできる．
+\(P=k[Z_1,\ldots,Z_4]\)，\(\deg Z_\alpha=4\) とし，
+\[
+ p_m=\dim_k P_m=
+ \begin{cases}
+ \binom{m/4+3}{3},&m\in4\mathbb Z_{\geq0},\\
+ 0,&\text{それ以外}
+ \end{cases}
+\]
+と置く．あるファイバーの中心商の次元を \(c_{i,j}=\dim_k C_{i,j}\) と書く．
+\(C_{13}=0\) の下で，次数12以下の商基底から作る形式自由加群 \(F_i\) について
+\[
+ b_{i,n}:=\dim_k(F_i)_n=\sum_{j=0}^{12}p_{n-j}c_{i,j}
+\]
+である．これは基底の選び方に依存しない．
+
+\begin{proposition}[終端次元和による同値な開条件]
+\label{cfo-terminal-window}
+\(\mathfrak Z\) の点が \(\Omega\) に属することは，各始点 \(i\) において
+\begin{equation}
+\label{cfo-terminal-bound}
+ C_{i,13}=0,\qquad
+ \sum_{n=11}^{14}b_{i,n}\leq2059
+\end{equation}
+が成り立つことと同値である．
+ここで
+\[
+ a_{11}+a_{12}+a_{13}+a_{14}
+       =364+455+560+680=2059.
+\]
+式\eqref{cfo-terminal-bound}も有限行列の階数による開条件である．
+\end{proposition}
+
+\begin{proof}
+\(\Omega\) 上では \(c_{i,j}=q_j\)，\(b_{i,n}=a_n\) なので条件は成立する．
+逆に \(C_{13}=0\) なら，次数12以下の商基底から作る
+\(P\)-自由加群 \(F_i\) の評価 \(F_i\to e_iB\) は全射である．
+その核を \(K_i\) とする．次数14までは元の代数の次元が \(a_n\) であるから，
+\(b_{i,n}\geq a_n\) となる．終端の和の上界から，次数11から14の四つ全てで
+\((K_i)_n=0\) である．
+
+もし \(0\leq j\leq14\) のある次数に \(0\ne u\in(K_i)_j\) があれば，
+ある \(a\geq0\) を選んで \(11\leq j+4a\leq14\) とできる．
+\(K_i\) は \(P\)-部分加群であり，形式変数 \(Z_1\) の作用は
+自由加群 \(F_i\) 上で単射なので，
+\(0\ne Z_1^a u\in(K_i)_{j+4a}\) となり矛盾する．
+ここで使う正則性は形式自由加群上の変数の正則性であって，
+代数内の \(z_1\) の正則性を先取りしていない．
+従って次数14までの核は全て零である．
+定理\ref{mic-bounded-central-freeness}を適用し，
+前定理と同じ級数比較から \(c_{i,j}=q_j\) とAS性を得る．
+
+各 \(b_{i,n}\) は有限個の余核次元 \(c_{i,j}\) の非負整数係数による和である．
+対応する写像の必要な個数の直和を取れば，その和は一つの余核の次元になる．
+従って終端の和の上界も小行列式の開条件である．
+\end{proof}
+
+\(C_{13}=0\) だけからのAS性は主張しない．
+本命題では終端の次元上界が，形式自由加群の低次数に余分な核がないことを保証する．
+主定理の各 \(c_{i,n}\leq q_n\) をそのまま用いても，有限性と開性には十分である．
+
+\subsection{中心空間の階数層と中心選択の忘却}
+
+式\eqref{cfo-commutator}の核のファイバー次元を \(h\) とする層を
+\[
+ X^{(h)}=\{x\in U_{14}:\rank\delta_x=140-h\}
+\]
+と書く．高次小行列式を零にし，指定rankの小行列式を可逆にした
+局所閉部分スキームの構造を用いる．
+その上で \(\mathcal Z_4^{(h)}=\ker(\delta|_{X^{(h)}})\) は階数 \(h\) のベクトル束となり，
+核の形成は基底変更と可換である．
+
+\begin{theorem}[中心階数が一定の層上の開な忘却像]
+\label{cfo-unmarked-open}
+\[
+ \mathfrak Z^{(h)}=\mathfrak Z\times_{U_{14}}X^{(h)}
+       \cong\operatorname{Tot}\bigl((\mathcal Z_4^{(h)})^{\oplus4}\bigr)
+\]
+と置く．認証開集合 \(\Omega^{(h)}=\Omega\cap\mathfrak Z^{(h)}\) の忘却像
+\[
+ V^{(h)}=\pi(\Omega^{(h)})\subset X^{(h)}
+\]
+は開である．有効な係数表示が与えられていれば，
+この開集合も有限計算で構成できる．
+各 \(V^{(h)}\) は，中心式の選択を含めずに認証されたAS候補の集合である．
+全ての \(h\) にわたる和集合は \(X\) 内で有効可構成となる．
+\end{theorem}
+
+\begin{proof}
+指定rankの小行列式を可逆にして \(\delta\) を掃き出すと，
+高次小行列式の消滅により核は自由な座標で表示される．
+従って \(\mathfrak Z^{(h)}\to X^{(h)}\) はベクトル束の射影であり，
+開写像である（例えば \cite{Stacks01UA}）．
+
+有効性は局所座標でも直接分かる．基底上のアフィン開集合でこの束を自明化し，
+中心選択の \(4h\) 個の座標を \(y\) とする．
+\(\Omega^{(h)}\) の有限個の階数条件を展開すれば，
+有限個の基本開集合 \(D(f_\beta(y))\) の和で表示できる．
+ある幾何ファイバーに \(D(f_\beta)\) が点を持つことは，
+\(f_\beta\) がそのファイバーで零多項式でないことと同値である．
+これは \(y\) の各単項式の係数のうち，少なくとも一つが非零という開条件である．
+よって係数を取り出す有限計算で忘却像を得る．
+有限個の小行列チャートと有限個のrank層を合わせれば，
+最後の有効可構成性も従う．
+\end{proof}
+
+\begin{remark}[開性の範囲]
+\label{cfo-scope}
+四次中心の階数が跳ぶ場所を含む \(X\) 全体で，
+忘却像が開であるとはこの議論だけから主張しない．
+指定した係数族で中心核のrankが一定なら，その族上では前定理を直接適用できる．
+また，この開認証域が全AS候補を覆うという主張も含まない．
+4周期表示と最小周期4は別であり，最小周期を保つ係数域には，
+低周期同型を排除する独立の開条件を併せる必要がある．
+
+有限bar条件から低次数のHilbert級数を得る補題と，
+形式自由加群の終端へ核を移す議論は任意の次元でも使える．
+一方，Frobenius双対と深さ二から残る一つのホモロジーをEuler等式で消す
+命題\ref{mic-four-dimensional-koszul}は四次元の形を使っている．
+本節のAS開認証定理を，この部分の追加証明なしに任意次元へ拡張しない．
+\end{remark}

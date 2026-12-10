@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.8。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.9。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -242,6 +242,8 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 
 これらは既存の自研究の入力・手法である。例の新規性、nc-p3の全分類、全成分の被覆を独立確認したとは主張しない。
 
+本repoの `kpf-input` は同じ入力構成の有理一変数切片である。中心断面・双対をQ(t)上で再計算し、独立認証済みのt=2から開族のAS性と最小周期4を導く。非定数性には全多変数族の同型分類を使わず、最大次元軌道と横断微分の計算を用いる。入力族や一般の軌道次元の議論自体の新規性は主張しない。
+
 ## 有限中心模型と係数族の可換計算
 
 [Månsson, On linear equations in some non-commutative algebras (1999)](https://portal.research.lu.se/en/publications/on-linear-equations-in-some-non-commutative-algebras/) は、中心部分環上のNoether加群となる代数の線型方程式を可換syzygyへ帰着する方法を記す。著者所属機関の書誌・要旨を確認したが、本文未入手である。本稿の模型構成・AS認識との定理単位の重複は未確認。この方針自体の新規性を主張しない。
@@ -249,6 +251,18 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 [Weispfenning, Comprehensive Gröbner bases, J. Symbolic Comput. 14(1), 1–29 (1992)](https://www.sciencedirect.com/science/article/pii/074771719290023W)、DOI 10.1016/0747-7171(92)90023-W。出版社の書誌と要旨で、任意の体への係数特殊化後にGröbner基底となる有限集合の構成を確認した。全文の定理番号は未確認。本稿では有限加群表示のgeneric Gröbner計算・分母を避ける開集合・閉補集合での次元帰納も記し、homologyの基底変更を無条件に仮定しない。
 
 [Bruns–Vetter, Determinantal Rings, LNM1327 (1988)](https://www.home.uni-osnabrueck.de/wbruns/brunsw/detrings.pdf)、§2.C, Theorem (2.16), 印刷p.18：Noether環上の行列g:Aⁿ→Aᵐでgrade I_m(g)=n−m+1ならEagon–Northcott複体D₀(g)がA/I_m(g)を長さn−m+1で解消する。著者公開本文を確認した。6×4の線型行列では分解のrank15,24,10とshift4,5,6から零次元点スキームの長さ20を計算する。特殊fiberの完全性からDVR上の各内部次数で単元分裂を行うことで、点配置の平坦性を証明する。
+
+## Stacks Project：係数族の開性と点配置
+
+2026-12-10に以下の一次資料本文を確認した。いずれも標準的な代数幾何の結果であり、本研究の新規結果としていない。
+
+- [Tag 01UA, Lemma 29.26.10](https://stacks.math.columbia.edu/tag/01UA)：局所有限表示で平坦な射は普遍開。`cfo-unmarked-open` で、中心方程式のrank一定層上のベクトル束射影に適用する。
+- [Tag 02GU, Lemma 29.37.15](https://stacks.math.columbia.edu/tag/02GU)、条件(8)：三変数三方程式のJacobianが可逆ならエタール。6×4評価行列をrank3の小行列式チャートで三方程式に変形して用いる。
+- [Tag 02LS, Lemma 37.44.1](https://stacks.math.columbia.edu/tag/02LS)：固有かつ局所準有限な射は有限。被約20点fiberを含む射影的なエタール近傍を有限エタール配置へ移す。
+- [Tag 04HN, Lemma 41.18.3](https://stacks.math.columbia.edu/tag/04HN)：有限エタール射のエタール局所的な分裂。本文では全番号付けの有限エタール被覆を直接構成する。
+- [Tag 01WC, Lemma 29.44.5](https://stacks.math.columbia.edu/tag/01WC)：局所射影射の固有性。P(Mat₄)への閉incidenceを用い、配置条件から特異行列を排除した後に、射影同値なfiberの集合が閉と結論する。
+
+有効な行列・消去条件の構成法は本文に記すが、一変数族の完全な例外多項式を実際に展開したとは扱わない。
 
 ## nc-quadric-surface：有限ambientと幾何的認証
 

@@ -14,3 +14,4 @@ verify:
 	python3 code/verify_sklyanin_cubic_certificate.py
 
 	python3 code/verify_indexed_klein_certificate.py
+	python3 code/verify_klein_family.py

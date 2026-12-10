@@ -1,12 +1,14 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.8
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.9
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
 ## 現在の結論
 
 有限テンソルによる候補の表示とindexed同型類の群軌道表示を明示した。一般次元で残る核心は、候補の**Koszul性を全次数にわたって有限認識できるか**である。この問題は未解決であり、一般次元の分類アルゴリズムを完成したとは主張していない。
+
+具体的には、既存の最小周期4の有理入力を含む明示的一変数族について、非空Zariski開集合上でAS正則性・最小周期4・中心四変数上の各始点の自由階数256を認証した。さらに軌道接空間の厳密計算から、各indexed同型類に属するパラメータは有限個と証明した。認証開集合は有限計算で構成可能だが、その例外多項式の展開と全境界の分類は未実行である。
 
 本研究は、既存の **as4の有限係数被覆と通常graded四次元の有限認識**、**nc-p3の有限bar被覆証明書**、**非可換二次曲面の有限ambient認識**を、任意次元の証明書の枠組みへ抽出する研究でもある。対応する現行原稿の仮定・固定出典・今回の確認範囲は[文献比較](research/LITERATURE.md)と[研究ノート](research/NOTES.md)に記す。as4の全分類依存を今回独立監査したわけではなく、その通常graded対象を全indexed対象と同一視しない。
 
@@ -45,6 +47,9 @@
 | 中心自由性の明示的な有限幅と良い還元 | 第19節 `mic-bounded-central-freeness`、`mic-good-reduction-lift`。最高商次数s・関係次数r・中心次数e_jに対しmax{s+r,max e_j}までで自由性を認証。有限双対の整係数自由性から標数零へKoszul性を持上げ |
 | 最小周期4の具体入力の独立認証 | 第19節 `ike-certified-period-four`。nc-p3既存例を、有理中心四式、F₁₀₀₉でA≤14・中心商≤13・双対≤5、F₁₂₆₁₉で点配置から再認証。各始点は中心四変数上自由階数256。一般点のAS性は不要 |
 | 純粋なindexed量子交換関係の制約 | 第19節 `iqg-cubic-gauge`。三次元数が二項係数型なら対角基底変更で周期1となる。一般PBW関係への主張ではない |
+| 中心を選んだ族の有効開認証 | 第20節。有限双対のbar内部次数14までの完全性と、四中心商の次数13までの次元上界からAS性と中心自由性を認証。中心方程式のrank一定層では、中心選択を忘れた像も開 |
+| 最小周期4を保つ開近傍 | 第20節 `pff-period-four-open`。被約20点の有限エタール近傍とP(Mat₄)の特異行列の排除により、二つの奇配置の射影非同値性が開となる |
+| 同型類が変化する有理一変数族 | 第20節 `kpf-open-family`。t=2を含む有効構成可能な開集合でAS正則・最小周期4。Q(t)上の四中心断面と双対を実計算し、軌道rank61・微分追加rank62から各indexed同型類の逆像が有限 |
 | 仮定を外せない具体例 | 第9節。外積代数6変数では二次中心元が次数1,2で単射、次数3で核14。非捩れ楕円Sklyaninは通常gradedの非零二次正規元を持たない |
 
 分類は有限個の同型類の列挙ではなく、有限個の代数的パラメータ空間と同型の必要十分条件を意味する。indexed同型、通常graded同型、shift同値、Zhang twistを区別する。全自己同型を含むモジュライstackの同値は主張しない。
@@ -66,6 +71,7 @@
 - [楕円並進の非捩れ性](code/verify_elliptic_reduction.py)：Weierstrass変換、良い還元5,17、点数と位数を厳密計算。
 - [非中心有限Sklyaninの証明書](code/verify_sklyanin_cubic_certificate.py)：次数4以下の語商から13310双対、二つの高次ホモトピー、8×8曲率式と4×4因子分解を構成・検証。
 - [最小周期4の独立認証](code/verify_indexed_klein_certificate.py)：四次中心、双対、有限幅の全商次元、二つの良い還元と点配置を厳密計算。入力のAS性を先取りしない。
+- [一変数族の厳密認証](code/verify_klein_family.py)：Q(t)上の有限商空間・双対・四中心断面と特殊化、基点の軌道接空間・横断方向を計算。
 
 新規性の網羅的な確認と一般次元の認識定理は未完である。公表用原稿の位置を固定しているが、現段階の成果を完成した新規分類論文として扱わない。
 
@@ -80,6 +86,8 @@ latexmk
 ```
 
 Clifford例の全係数表は `python3 code/verify_clifford_certificate.py --certificate-json build/clifford-certificate.json`、Sklyanin例は `python3 code/verify_sklyanin_cubic_certificate.py --certificate-json build/sklyanin-cubic-certificate.json` で再生成できる。最小周期4の全中心係数と検査結果は `python3 code/verify_indexed_klein_certificate.py --certificate-json build/indexed-klein-certificate.json` で再生成できる。
+
+一変数族の四中心の有理函数係数は `python3 code/verify_klein_family.py --certificate-json build/klein-family-certificate.json` で再生成できる。全AS性の根拠は本文の開認証であり、有限低次数の計算だけで全Koszul性を推論しない。
 
 従来の八本の計算はPython 3標準ライブラリだけを使う。最小周期4の認証にはSymPy 1.14.0とNumPy 2.3.5を用いる（`requirements.txt`）。浮動小数点によるrank判定は使わない。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
 
