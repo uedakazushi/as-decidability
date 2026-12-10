@@ -24,6 +24,7 @@ verify:
 	python3 code/verify_klein_normal_pencil.py --geometry-at-two
 	python3 code/verify_klein_normal_pencil.py --as-at-two
 	python3 code/verify_klein_same_completion_locus.py
+	python3 code/verify_klein_bivariate_open.py
 	python3 code/verify_euler_center_obstruction.py
 	python3 code/verify_klein_boundary.py
 	python3 code/verify_klein_collision_period.py

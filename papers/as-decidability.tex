@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.20}
+\date{2026年12月11日\quad v0.21}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -160,6 +160,12 @@ Kleinコサイクルで捩った正規商全体をこの切断代数へ同定す
 評価核の成分ごとの分裂型から全最小線型分解を構成する．
 必要な代数計算は元の代数と中間商の次数四，双対の次数五までであり，
 既知AS特殊点や全次数Hilbert級数を入力しない．
+さらに二つの独立な係数が動く候補平面上で，二次正規鉛筆と楕円グラフを明示し，
+71個の既約因子の積が定める非空基本開集合をAS認証する．
+曲線束の判別式は九直線の積となり，その交比は三次式の恒等式で表される．
+二方向は全基底変換の軌道を除いても一次独立である．
+この開集合上の全次数成分は有限射影であり，任意の係数環への基底変更後も
+相対Koszul分解は完全である．二変数族の全AS locusは主張しない．
 さらに，この交換子行列のSmith形から，任意の基底変換
 \(h\mapsto f\in R\) 後の四次中心を
 \(R^3\oplus\operatorname{Ann}_R(f)^2\) と明示する．
@@ -602,6 +608,23 @@ AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
 これは先の異補完曲線の五つの非AS点と異なる挙動であり，
 両曲線のパラメータと証明書を混同しない．
 
+幾何的認証を独立な二係数の平面へ実際に拡張すると，
+式\eqref{biv-input}の入力と式\eqref{biv-saturated-normal}の正規族に対し，
+71因子・全次数176の多項式 \(P(u,t)\) によるAS開集合を得る
+（定理\ref{biv-explicit-open}）．\((0,2),(1,2)\) はいずれもこの開集合に入り，
+後者では二方向が \(\GL_4^4\) 軌道を法として独立である
+（命題\ref{biv-two-directions}）．商の四曲線束の滑らかさは九因子
+\(\Delta_{\mathrm{bi}}\) で表され，その交比は \(D=N+M\) により記述できる
+（命題\ref{biv-pencil-cross-ratio}）．ただし \(D(\Delta_{\mathrm{bi}})\) 全域の
+グラフ認証は未完であり，\(D(P)\) の外に既知AS点も残る．
+相対分解はこの二変数の認証域でも任意の基底変更後に完全であるが，
+一変数PIDの場合と異なり，次数成分の結論は有限射影性とする
+（命題\ref{biv-relative-projectivity}）．
+四次元Sklyanin代数のKleinコサイクル捩りとその楕円商は
+Davies\cite{Davies16}が扱っているが，本二変数indexed族との同定は未実施である．
+本節では新しい同型類の族であることを主張せず，独立な二係数上で
+有限認識の十分条件を実際に出力したことを成果とする．
+
 二曲線を節点 \(R=\mathbb Q[s,t]_{(s,t)}/(st)\) 上で貼ると，
 相対四次中心加群は \(R^3\oplus(s)^2\) となる．
 その剰余加群は5次元でも，中心値の像は3次元である．
@@ -786,6 +809,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/nodal-elliptic-certificates}
 \input{sections/elliptic-normal-recognition}
 \input{sections/klein-elliptic-recognition}
+\input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}
 \input{sections/curve-central-saturation}
 \input{sections/klein-boundary-certificates}
@@ -1024,9 +1048,13 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 この枝では，滑らかな楕円曲線と二成分節点曲線の切断 \(\ZZ\)-代数の全Koszul分解を，
 二段の正規拡大認識へ接続した．既知AS特殊点を入力せず，
 有限chartの被覆と五つの境界認証により，全入力域がAS locusと分かった．
-次の優先課題は，命題\ref{enr-geometric-certificate-locus}の有効可構成性を
-独立な複数係数が動く候補chartで実行し，
-二次正規族と四次完全交叉グラフの証明書が覆う範囲を具体式で決定することである．
+命題\ref{enr-geometric-certificate-locus}の原理は，独立な二係数の候補chartで
+定理\ref{biv-explicit-open}として実行した．次の優先課題は，このchartの
+選択小行列式に由来する例外を，複数の証明書と局所化イデアルの単位判定で除き，
+九直線の判別式の外まで認証を広げることである．
+その境界では曲線束の基底を飽和し，二成分節点型と追加の退化型を分ける．
+多変数の被覆には除外積の最大公約数だけでは足りない
+（注意\ref{biv-scope}）．
 指定証明書の開性と，全候補空間上の無条件のAS開性は区別する．
 滑らかな多変数の独立な係数chartでの相対中心算法は並行課題とする．
 中心が跳ぶ閉部分族では相対核をその基礎上で計算し直す必要があり，

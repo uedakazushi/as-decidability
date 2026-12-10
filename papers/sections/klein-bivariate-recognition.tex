@@ -1,0 +1,339 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.21
+\subsection{独立な二係数上での幾何的AS認証}
+\label{biv-section}
+
+同補完曲線の認証を，二つの係数が独立に動く平面上で実行する．
+ここでは全AS locusの決定を主張せず，具体的な非空基本開集合を認証する．
+二つの方向が基底変換で消えないこと，正規元の表示に由来する退化，
+商の鉛筆の退化，選択した小行列式の退化を区別する．
+
+\subsubsection{入力テンソルと二つの真の変形方向}
+
+\(u,t\) を独立変数とし，
+\begin{equation}
+\label{biv-input}
+ U=\begin{pmatrix}u&2\\3&5\end{pmatrix},\quad
+ V=\begin{pmatrix}2&3\\5&7\end{pmatrix},\quad
+ S=S'=\begin{pmatrix}t&1\\5&3\end{pmatrix}
+\end{equation}
+と置く．同補完テンソルの定義をこの入力に適用する．
+具体的には
+\[
+ X=\begin{pmatrix}4&5u\\15&21\end{pmatrix},\qquad
+ Y=\begin{pmatrix}3u&6\\14&25\end{pmatrix},\qquad
+ T=\begin{pmatrix}S&X\\Y&YS^{-1}X\end{pmatrix}
+\]
+とし，\(0\leq i,j,k,l<4\) の排他的論理和を \(\oplus\) と書く．
+\(i\oplus j\oplus k\oplus l\ne0\) の係数は零とする．
+残る係数は，\(h=i\oplus j\) に対して
+\[
+ w_{ijkl}=\begin{cases}
+ T_{ik}&h=0,\\
+ T_{ki}&h=1,\\
+ f(i,j)f(k,l\oplus1)&h=2,3,
+ \end{cases}\qquad
+ f(i,j)=\begin{cases}U_{i,j-2}&i<2,\\V_{i-2,j}&i\geq2\end{cases}
+\]
+である．最後の二場合では添字は自動的に右辺の範囲に入る．
+\(W=(w_{ijkl})_{(i,j),(k,l)}\) とし，\(F\) を \([ij]\mapsto[ji]\) の置換行列とする．
+四位置の関係空間を，順に \(W,FW,W^{\mathsf T},FW^{\mathsf T}\) の列空間として，
+二次 \(\ZZ\)-代数 \(A^{\mathrm{bi}}(u,t)\) を定める．
+入力の定義域は \(3t-5\ne0\) であり，\(u=1\) で \(A^\circ(t)\) を得る．
+
+\begin{proposition}[軌道を除いた二方向の独立性]
+\label{biv-two-directions}
+\((u,t)=(1,2)\) において，\(\partial_u w,\partial_t w\) は
+\(\GL_4^4\) の軌道接空間を法として線型独立である．
+軌道接空間の次元は61，この二方向を加えた空間の次元は63である．
+\end{proposition}
+
+\begin{proof}
+テンソル座標を \(v_a\)，\(a=64i+16j+4k+l\) と書く．
+次の二つの有理係数線型形式を用いる．
+\begin{align*}
+ L_1(v)&=v_{39}-3v_5+\tfrac34v_{10}
+          +\tfrac32v_{17}-v_{27}-\tfrac32v_{34},\\
+ L_2(v)&=v_{54}+5v_0-\tfrac52v_{10}
+          -2v_{20}+\tfrac{10}{3}v_{27}-5v_{51}.
+\end{align*}
+各 \(\mathfrak{gl}_4\) の行列単位をテンソルの該当因子に作用させた
+全64本の軌道方向に対して，\(L_1,L_2\) はともに零となる．
+一方，入力式を微分して代入すると
+\[
+ \begin{pmatrix}
+ L_1(\partial_uw)&L_1(\partial_tw)\\
+ L_2(\partial_uw)&L_2(\partial_tw)
+ \end{pmatrix}
+ =\begin{pmatrix}-3&3/2\\0&5\end{pmatrix},\qquad \det=-15.
+\]
+従って独立性を得る．軌道行列と拡大行列の階数61，63も
+\path{code/verify_klein_bivariate_tangent.py} が有理数上で直接検査する．
+同コードは別のブロック実装からのテンソル再構成と，四つのflatteningの
+一般階数6，両微分がrank条件の接方程式を満たすことも検査する．
+\end{proof}
+
+これは一次変形の独立性であり，全ての異なる二点の同型分離，
+モジュライの滑らかさ，または全四次元候補の被覆を意味しない．
+
+\subsubsection{正規元の多項式表示と飽和}
+
+位置 \(p\) から始まる二文字の語を \([ab]_p\) と略記する．
+以下では添字 \(p\) は表の左列で指定する．
+\(\mathbb Q(u,t)\) 上の正規鉛筆の第一生成元を多項式的に取り直し，
+\(\widetilde q_0,q_1\) を次で与える．
+\begin{equation}
+\label{biv-saturated-normal}
+\begin{array}{c|l}
+ p&\widetilde q_{0,p}\\ \hline
+ 0&42(5t-2u)[02]+42[20]+1162[31]\\
+ 1&1015[13]+105(2t-u)[20]-105[31]\\
+ 2&42(5t-2u)[03]+42[21]+1162[30]\\
+ 3&-290[12]-830[21]+10(21t-25u)[30]
+\end{array}
+\end{equation}
+\begin{equation}
+\label{biv-second-normal}
+\begin{array}{c|l}
+ p&q_{1,p}\\ \hline
+ 0&45(5t-2u)[12]+75(3t-4)[21]+15(25t-14)[30]\\
+ 1&-174[12]+18(7-5u)[21]-6(25t-14)[30]\\
+ 2&45(5t-2u)[13]+75(3t-4)[20]+15(25t-14)[31]\\
+ 3&290[13]-50(3t-4)[20]+30(10-3u)[31]
+\end{array}
+\end{equation}
+
+この選択で \(u=0\) の表示上の零を除いている．
+実際，\(u=1\) で従来の式と一致する元の \(q_0\) について，位置0では
+\[
+ q_{0,0}=-42(5t-2u)[13]-42(2t-u)[20]-14(21t-25u)[31]
+\]
+である．実際の関係行
+\(r_0=2u[02]+10[13]+4[20]+14[31]\) に対して
+\begin{equation}
+\label{biv-saturation-identity}
+ u\widetilde q_{0,0}=5q_{0,0}+21(5t-2u)r_0
+\end{equation}
+が文字式として成立する．位置2も対応する文字置換で同じで，
+奇数位置では \(u\widetilde q_{0,p}=5q_{0,p}\) が文字式として成立する．
+従って元の \(q_0\) の \(u=0\) における消滅は，正規鉛筆の消滅を意味しない．
+この恒等式だけで境界上のAS性を結論せず，以下では
+\(\widetilde q_0\) を実際の入力として全ての有限検査を行う．
+
+\subsubsection{四つの二次曲面の鉛筆と九直線の判別式}
+
+折り畳みを \(R^{\mathrm{bi}}\)，二正規商を
+\(C^{\mathrm{bi}}=R^{\mathrm{bi}}/(\widetilde q_0,q_1)\) とする．
+Kleinコサイクル \(\mu(a,b)=(-1)^{(a\bmod2)\lfloor b/2\rfloor}\) による捩りの
+評価行列から，位置 \(p\) の対角二次曲面の鉛筆を回収する．
+次の記号を用いる．
+\[
+ \begin{aligned}
+ a&=21t-25u,& b&=25t-14,& c&=2t-u,& d&=3t-4,\\
+ e&=5t-2u,& f&=3u-10,& g&=5u-7,& h&=25u-28.
+ \end{aligned}
+\]
+二つの行を \(x_0^2,x_1^2,x_2^2,x_3^2\) の係数とする行列は
+\begin{equation}
+\label{biv-pencils}
+\begin{split}
+ P_0=P_2&=\begin{pmatrix}-ab&-249g&-87h&0\\-5cd&-3f&0&-29h\end{pmatrix},\\
+ P_1&=\begin{pmatrix}3b&-415d&-9eh&0\\-3cg&af&0&-3eh\end{pmatrix},\\
+ P_3&=\begin{pmatrix}af&-3cg&-3eh&0\\-415d&3b&0&-9eh\end{pmatrix}.
+\end{split}
+\end{equation}
+これらは一般の四次小行列式の張る空間から独立に回収したものである．
+全24個の \(2\times2\) 小行列式の非定数既約因子の集合は，正確に
+\begin{equation}
+\label{biv-discriminant}
+ \Delta_{\mathrm{bi}}=(3t-5)(3t-4)(25t-14)(2t-u)(5t-2u)
+ (3u-10)(5u-7)(25u-28)(21t-25u)
+\end{equation}
+の九因子である．従って \(D(\Delta_{\mathrm{bi}})\) 上では
+式\eqref{biv-pencils}の全曲線が滑らかな楕円四次曲線となる．
+このことだけでは，商のグラフ射影が全て同型となることまでは従わない．
+
+\begin{proposition}[鉛筆の交比の具体式]
+\label{biv-pencil-cross-ratio}
+\[
+ N=29(3t-5)eh,\qquad M=abf,\qquad D=415cdg
+\]
+と置くと \(D=N+M\) である．\(D(\Delta_{\mathrm{bi}})\) 上で，位置0の鉛筆の四特異二次曲面に対応する
+四点の交比の一つは \(\lambda=N/D\) である．
+特に \(\lambda(1,2)=58/415\)，\(\lambda(0,2)=29/83\) であり，
+式\eqref{biv-discriminant}は非零定数を除いて \(NMD\) に等しい．
+\end{proposition}
+
+\begin{proof}
+\(P_0\) の列 \(i,j\) の行列式を \(p_{ij}\) とすると
+\[
+\begin{array}{lll}
+ p_{01}=-87(3t-5)eh,&p_{02}=-435cdh,&p_{03}=29abh,\\
+ p_{12}=-261fh,&p_{13}=7221gh,&p_{23}=2523h^2.
+\end{array}
+\]
+従って \(p_{01}p_{23}/(p_{02}p_{13})=N/D\) である．
+対角鉛筆の特異二次曲面は各係数列を零化する四点なので，これがその交比となる．
+\(D-N-M=0\) は展開による恒等式であり，九因子の一致も直ちに従う．
+\path{code/verify_klein_bivariate_geometry.py} はこの恒等式と
+全24小行列式の因子集合を \(\mathbb Q[u,t]\) 上で検査する．
+\end{proof}
+
+\subsubsection{明示的な基本開集合上のAS認証}
+
+\begin{theorem}[二変数の独立な幾何的認証チャート]
+\label{biv-explicit-open}
+\path{code/data/klein-bivariate-open.json} の
+\texttt{excluded\_factors} に表示された多項式の積を \(P(u,t)\) とする．
+これらは \(\mathbb Z[u,t]\) の原始既約多項式であり，
+因子数は71，\(P\) の全次数は176，\((u,t)\) 別の次数は \((106,94)\) である．
+\(P(0,2)P(1,2)\ne0\)，\(\Delta_{\mathrm{bi}}\mid P\) である．
+全ての複素点 \((u,t)\in D(P)\) に対して，
+\(A^{\mathrm{bi}}(u,t)\) は四次元14641型のKoszul・両側AS正則 \(\ZZ\)-代数である．
+\(\widetilde q_0,q_1\) は左右正則正規列，
+\(\widetilde q_0^2,q_1^2\) は中心正則列であり，
+各始点の \(R^{\mathrm{bi}},B^{\mathrm{bi}},C^{\mathrm{bi}}\) のHilbert級数は
+式\eqref{ker-all-degree-hilbert}に等しい．
+ここで \(B^{\mathrm{bi}}=R^{\mathrm{bi}}/(\widetilde q_0)\) である．
+\end{theorem}
+
+\begin{proof}
+認証多項式は，実際の小行列式と分母から次の有限計算で作られる．
+基点 \((0,2)\) は行と列の選択にだけ用い，そのAS性は入力しない．
+
+第一に，元の四つのflatteningから階数6の関係frameを選ぶ．
+その逆小行列と，全ての元列をこのframeで展開する係数の分母を記録し，
+全列の展開恒等式を \(\mathbb Q(u,t)\) 上で検査する．
+二次関係に \(\widetilde q_0\)，次に \(q_1\) を加えた空間の次元も確認する．
+関係を多項式化する際に除した因子は，例外なく \(P\) に含める．
+
+第二に，商の捩りの全四位置・両方向の評価行列を作る．
+四次小行列式の係数空間の階数19と，三次小行列式の係数空間の階数20を，
+それぞれ実際の非零小行列式で認証する．
+式\eqref{biv-pencils}の二次イデアルの四次成分との結合行列の階数も19である．
+この結合行列の成分は多項式なので，全ての \(20\times20\) 小行列式の恒等消滅は
+全特殊化における階数上界を与える．
+\(P\ne0\) なら選択した階数19の小行列式は残り，
+滑らかな二次完全交叉の \(I_4\) の次元も19なので，両空間は特殊化後も等しい．
+三次小行列式は三次式の全空間を張るから，全射影点で評価階数は3以上である．
+系\ref{esc-finite-minor-certificate}により全射影は同型グラフとなる．
+従って捩った商は次数4の直線束列の切断 \(\ZZ\)-代数であり，
+定理\ref{esc-koszul-section-algebra}と補題\ref{esc-cocycle-koszul}から，
+元の \(C^{\mathrm{bi}}\) の全Koszul性と全Hilbert級数を得る．
+
+第三に，元の \(A\) と一元商 \(B\) の語商を次数4まで構成する．
+各段で実際の独立小行列を選び，逆行列と商射影の分母を記録する．
+選択しなかったものを含む全ての関係行がこの商射影で零になることを検査する．
+これにより全始点で
+\[
+ A_{\leq4}=(1,4,10,20,35),\qquad B_{\leq4}=(1,4,9,16,25)
+\]
+を \(D(P)\) 上で認証する．生成矢に対する正規化恒等式，
+\(\sigma(e_p)=e_{p+2}\)，文字 \(a\mapsto a\oplus(p\bmod2)\) による
+\(\sigma\) の関係保存，\(\sigma^2=1\)，\(\sigma(\widetilde q_0)=\widetilde q_0\)，
+\(\sigma(q_1)=q_1\)，および両元の交換性も同じ商で検査する．
+
+第四に，二次関係frameの零化空間から二次双対を作る．
+このframeも特殊化に適合するので，各fiberの二次双対そのものとなる．
+次数5までの語商を同じ方法で計算すると，全始点で
+\(E_{\leq5}=(1,4,6,4,1,0)\) であり，最高次への全20個の積対合の
+行列式が \(D(P)\) 上で非零となる．
+
+以上の有限代数計算は \path{code/klein_normal_open_inputs.py} の共有関数，
+係数の記録は \path{code/klein_multivariate_certificates.py} が行う．
+独立な \(C\) の全Hilbert級数と \(A/B\) の有限次元から，
+系\ref{enr-dimension-recognition}が両正規元の必要な低次数単射性を与える．
+定理\ref{enr-two-normal-criterion}により全次数正則性とAS正則性を得る．
+商のKoszul性やAS性を有限次元列だけから推測する段階はない．
+
+自立した通し計算は \path{code/verify_klein_bivariate_open.py} である．
+compactな多項式リストを計算の入力には使わず，元のテンソルから全証明書を
+再計算した後にそのリストと一致することを検査する．
+\end{proof}
+
+\begin{remark}[認証の範囲と残余]
+\label{biv-scope}
+\(D(P)\) は一つの十分な認証開集合であり，\(D(\Delta_{\mathrm{bi}})\) 全域や
+\(3t-5\ne0\) 全域のAS性は未決定である．
+例えば \((u,t)=(1,123/196)\) は既認証の滑らかなAS点だが，
+選択小行列式由来の因子 \(75tu-271t-17u+140\) が零となるため \(D(P)\) に入らない．
+従って除外因子を非AS条件と解釈できない．
+\(u=0\) は \(P\) の因子ではなく，\((0,2)\) は今回の認証域に含まれる．
+
+多変数では，一変数のときのように除外積の最大公約数だけで被覆を証明できない．
+複数の基本開集合 \(D(P_j)\) が \(D(\Delta_{\mathrm{bi}})\) を覆う条件は
+\[
+ 1\in(P_1,\ldots,P_m)\,
+ \mathbb Q[u,t,\Delta_{\mathrm{bi}}^{-1}]
+\]
+である．従って残余の消去には，この局所化イデアルまたは
+\((P_1,\ldots,P_m,1-z\Delta_{\mathrm{bi}})\) の単位イデアル判定が必要となる．
+\(V(\Delta_{\mathrm{bi}})\) の上では，鉛筆の基底を飽和してから，
+二成分節点型で覆える部分と追加の退化型を分ける．
+その全層化と，全パラメータの同型分離は別の課題である．
+\end{remark}
+
+\begin{proposition}[任意の係数環への基底変更]
+\label{biv-relative-projectivity}
+上の認証多項式を \(P\in\mathbb Q[u,t]\setminus\{0\}\) とし，
+\(R=\mathbb Q[u,t,P^{-1}]\) と置く．
+相対二次代数とその正規商を \(A_R,B_R,C_R\)，
+相対二次双対を \(E_R\) と書く．
+各始点・各内部次数の成分は有限生成射影 \(R\)-加群であり，
+その階数はそれぞれ認証済みのHilbert級数と14641型から与えられる．
+両正規元の乗法完全列と，左右の相対Koszul複体は，
+係数環 \(R\) 上で内部次数ごとに分裂完全である．
+従って任意の可換 \(R\)-代数 \(T\) への基底変更後にも，
+両正規元の左右正則性と，階数14641型の有限射影Koszul分解が保たれる．
+\(T\) の平坦性，被約性，Noether性は要求しない．
+\end{proposition}
+
+\begin{proof}
+\(R\) は被約な有限型 \(\mathbb Q\)-代数でありJacobson環である．
+各閉点の剰余体は有限次の数体なので \(\mathbb C\) に埋め込める．
+その拡大は忠実平坦であり，複素fiberにおける既認証の次元と完全性は，
+各閉点のfiberにも成立する．
+
+各次数成分の有限表示行列を一つ固定する．
+その閉点での階数が一定値 \(r\) であるとき，
+全ての \((r+1)\)-小行列式は全閉点で零となるので，
+Jacobson性と被約性により \(R\) 上で恒等的に零である．
+一方，\(r\)-小行列式の生成するイデアルはどの極大イデアルにも含まれず，
+単位イデアルである．
+従ってこれらの小行列式が可逆な開被覆上で表示を消去でき，
+余核は一定階数の有限局所自由加群となる．
+これを \(A_R,B_R,C_R\) の各成分に用いる．
+
+特に \((A_R)_2\) が射影なので，次数二の関係部分加群は
+一次生成元のテンソル積の直和因子である．
+その零化部分加群の形成は任意の基底変更と可換となり，
+二次双対を取る操作も基底変更と可換となる．
+これで \(E_R\) の閉fiberはfiber代数の二次双対と一致するので，
+同じ小行列式の議論から \(E_R\) の各成分も有限生成射影である．
+最高次成分は階数一の射影加群であり，大域的に基底を選ぶ必要はない．
+
+\(\mathbb Q(u,t)\) を \(\mathbb C\) に埋め込んで定理\ref{biv-explicit-open}を
+適用し，忠実平坦性で戻すと，正規元による乗法は分数体上で単射である．
+\(R\) は整域で，源は射影，従ってtorsion-freeであるから，
+\(R\) 上でも単射である．余核は既に射影と分かった対応する商の成分なので，
+乗法完全列は内部次数ごとに \(R\) 上で分裂する．
+
+相対Koszul複体の係数には \(E_R\) の成分の \(R\)-双対を用いる．
+二次関係と双対の基底変更可換性から，各閉fiberは認証済みのKoszul複体となる．
+内部次数を一つ固定すると，複体の全項は有限生成射影 \(R\)-加群である．
+右端の増大先は \(R\) または零であり射影である．
+右端の余核は全閉fiberで零なのでNakayamaの補題から零であり，
+その全射は分裂する．従って核も射影であり，その形成は基底変更と可換となる．
+この核を次の標的として，同じ議論を右から左へ繰り返す．
+最後に残る核も全閉fiberで零なので消滅し，複体は \(R\) 上で分裂完全である．
+任意の \(T\) とのテンソル積はこれらの分裂完全列を保つ．
+基底変更後の複体の項は係数加群の有限射影性から代数上も射影であり，
+所望の左右Koszul分解を得る．
+\end{proof}
+
+\begin{remark}
+ここでの分裂は係数環上で内部次数ごとに成り立つものであり，
+代数加群としての分裂を意味しない．
+また有限射影加群の大域的自由性，体でない係数環上のAS正則性，
+中心の形成と基底変更の可換性は主張していない．
+\end{remark}

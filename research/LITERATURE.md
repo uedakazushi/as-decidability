@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.20。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-11 / v0.21。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Etingof (2016)：中心の付値とPoisson障害
 
@@ -13,6 +13,8 @@ Theorem 2.1とその証明、Lemma 2.2、Theorem 3.1の本文を確認した。�
 Andrew Davies, *Cocycle twists of 4-dimensional Sklyanin algebras*, [arXiv:1512.05717v2](https://arxiv.org/abs/1512.05717v2)、[一次本文](https://arxiv.org/pdf/1512.05717v2)。
 
 §§4–5、特にHypotheses 4.1、Lemma 5.2、Theorems 5.5・5.13の本文を確認した。通常gradedの四次元Sklyanin代数とKlein cocycle捩りについて、二つの中心二次元の正則列による商、Koszul性、無限位数仮定の下での点加群の不存在を扱う。本稿の同補完indexed族は同論文の代数と同定済みではない。`knp-twisted-point-curve` の空の点スキームと捩り後の楕円グラフは本repoで直接計算した結果であり、商全体の切断代数としての同定・Koszul性をDaviesの結果から移してはいない。
+
+二変数の同補完族も、Daviesの通常graded族と同定したものではない。`biv-explicit-open` は指定されたindexed入力上で独立な有限認識を実行した結果であり、新しい同型類の族を発見したという主張ではない。二方向の軌道接商での独立性は証明したが、既知族との重複・全同型分離・新規性は未確定である。
 
 ## Butler (1994)：評価束の安定性と全syzygyの構成
 

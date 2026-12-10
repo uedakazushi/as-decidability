@@ -14,6 +14,9 @@ Public API:
   compute_open_inputs(report=..., *, base_point=2, selection_prime=None,
                       ordering='natural', injection_mode='minors')
       -> (t, JSON-serializable certificate)
+  compute_finite_inputs(tensor, normal_families, recorder, report=...,
+                        injection_mode='dimensions') -> certificate
+      Shared exact finite computation for one or several parameters.
 
 The default certificate retains the original t=2 schema.  At another base
 point, rank witnesses use ``*_at_base_point`` and ``specialization_point``;
@@ -36,7 +39,7 @@ conditions, together with either direct low injections or the stated
 geometric dimension criterion.  The elliptic geometry is certified
 separately by verify_klein_elliptic_open.py.
 
-as-decidability, 2026-12-10 / v0.20.
+as-decidability, 2026-12-11 / v0.21.
 """
 
 from functools import cache, reduce
@@ -382,6 +385,26 @@ def compute_open_inputs(report=lambda _: None, *, base_point=2, selection_prime=
     parameter, tensor = obstruction.same_completion_curve()
     recorder = FactorRecorder(parameter, base_point=base_point,
                               selection_prime=selection_prime, ordering=ordering)
+    certificate = compute_finite_inputs(
+        tensor, normal.normal_families(parameter), recorder, report,
+        injection_mode=injection_mode)
+    return parameter, certificate
+
+
+def compute_finite_inputs(tensor, normal_families, recorder, report=lambda _: None,
+                          *, injection_mode='dimensions'):
+    """Shared finite calculation for a specified same-completion tensor.
+
+    The recorder supplies the coefficient field and specialization-safe
+    rank witnesses; it may have one or several independent parameters.
+    Normal families are actual word coefficient dictionaries, never an AS
+    hypothesis. The prescribed shift involution is verified below.
+    """
+    assert injection_mode in ('minors', 'dimensions')
+    for index, family in enumerate(normal_families):
+        recorder.add_denominators(
+            [value for component in family for value in component.values()],
+            f'normal family {index} input denominators')
     gram = sp.Matrix(16, 16, list(tensor))
     flip = [4*b+a for a, b in product(range(4), repeat=2)]
     input_matrices = [gram, gram[flip, :], gram.T, gram.T[flip, :]]
@@ -390,7 +413,6 @@ def compute_open_inputs(report=lambda _: None, *, base_point=2, selection_prime=
         component, witness = relation_frame(matrix, recorder, f'original relation position {p}')
         ambient.append(component)
         relation_charts.append(witness)
-    normal_families = normal.normal_families(parameter)
     intermediate = normal.add_quadratic_family(ambient, normal_families[0])
     ab, ai, a_charts = adapted_paths(ambient, 4, recorder, 'A', report)
     bb, bi, b_charts = adapted_paths(intermediate, 4, recorder, 'B=A/(q0)', report)
@@ -535,4 +557,7 @@ def compute_open_inputs(report=lambda _: None, *, base_point=2, selection_prime=
                      'displayed C dimensions from an independent geometric certificate. No injection '
                      'minor is used or excluded in this mode; the dimension differences then prove '
                      'all left/right low injections. Generic AS regularity and the AS fiber c are never used.'})
-    return parameter, certificate
+    if hasattr(recorder, 'parameters'):
+        certificate['field'] = 'QQ('+','.join(map(str, recorder.parameters))+')'
+        certificate['curve'] = 'multiparameter same completion S_prime=S'
+    return certificate
