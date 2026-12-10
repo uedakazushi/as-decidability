@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.18。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.19。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Etingof (2016)：中心の付値とPoisson障害
 
@@ -14,11 +14,21 @@ Andrew Davies, *Cocycle twists of 4-dimensional Sklyanin algebras*, [arXiv:1512.
 
 §§4–5、特にHypotheses 4.1、Lemma 5.2、Theorems 5.5・5.13の本文を確認した。通常gradedの四次元Sklyanin代数とKlein cocycle捩りについて、二つの中心二次元の正則列による商、Koszul性、無限位数仮定の下での点加群の不存在を扱う。本稿の同補完indexed族は同論文の代数と同定済みではない。`knp-twisted-point-curve` の空の点スキームと捩り後の楕円グラフは本repoで直接計算した結果であり、商全体の切断代数としての同定・Koszul性をDaviesの結果から移してはいない。
 
-## Butler (1994)：楕円評価束の安定性
+## Butler (1994)：評価束の安定性と全syzygyの構成
 
-David C. Butler, *Normal generation of vector bundles over a curve*, Journal of Differential Geometry 39(1) (1994), 1–34. DOI: [10.4310/jdg/1214454673](https://doi.org/10.4310/jdg/1214454673)、[一次本文p.5](https://projecteuclid.org/journals/journal-of-differential-geometry/volume-39/issue-1/Normal-generation-of-vector-bundles-over-a-curve/10.4310/jdg/1214454673.pdf#page=5)。
+David C. Butler, *Normal generation of vector bundles over a curve*, Journal of Differential Geometry 39(1) (1994), 1–34. DOI: [10.4310/jdg/1214454673](https://doi.org/10.4310/jdg/1214454673)、[一次本文p.5](https://projecteuclid.org/journals/journal-of-differential-geometry/volume-39/issue-1/Normal-generation-of-vector-bundles-over-a-curve/10.4310/jdg/1214454673.pdf#page=5)、[§6 p.28](https://projecteuclid.org/journals/journal-of-differential-geometry/volume-39/issue-1/Normal-generation-of-vector-bundles-over-a-curve/10.4310/jdg/1214454673.pdf#page=28)、[p.29](https://projecteuclid.org/journals/journal-of-differential-geometry/volume-39/issue-1/Normal-generation-of-vector-bundles-over-a-curve/10.4310/jdg/1214454673.pdf#page=29)。
 
-Theorem 1.2（p.5）とTheorem 2.1（p.12）の一次本文を確認した。前者は半安定束の傾きが2g以上なら評価核が半安定、安定束の傾きが2gより大きければ評価核が安定となることを与える。後者は標数零またはg≤1で、二束の最小傾きがそれぞれ2g以上・2gより大きいときの乗法全射性を与える。研究ノートの次数4束列では傾きが2+2/(2n+1)>2なので全nで適用できる。評価束の帰納と乗法全射性までは確認済みだが、具体indexed商の全syzygyへの同定・Koszul認証の完成とは区別する。
+一次本文を確認した範囲と依存は次のとおりである。
+
+- **Theorem 1.2（p.5）**：種数gの滑らかな射影曲線上の半安定束Fについて、μ(F)≥2gなら完全な評価写像の核M_Fは半安定である。Fが安定でμ(F)>2gならM_Fも安定である。安定性の例外はμ(F)=2gの境界に限られる。本稿は複素楕円曲線上の厳密な不等式μ(F)>2だけを用いる。
+- **Theorem 2.1（p.12）**：標数零またはg≤1で、二束の最小傾きがそれぞれ2g以上・2gより大きいとき、切断の乗法は全射となる。本稿の乗法全射性は評価列とH¹消滅からも直接証明しており、この定理は独立な照合先である。
+- **§6（pp.28–29、特に式(6.2)）**：固定した直線束Bの冪から作る通常graded環S=⊕H⁰(X,Bⁿ)について、反復評価核の切断空間でsyzygyを表し、全syzygyの線型生成を切断の乗法全射性へ帰着している。評価束で全分解を調べる方法はこの先行議論にある。
+
+本稿 [楕円切断証明書の節](../papers/sections/elliptic-section-certificates.tex) は、この方法の添字を任意の次数4直線束列L_iへ整える。`esc-evaluation-recursion` ではF_n=M_n⊗L_(i+n)の傾きが2+2/(2n+1)>2となるためTheorem 1.2を全段で適用でき、rank M_n=2n+1、deg M_n=−4nを得る。`esc-koszul-section-algebra` はKⁿ_j=H⁰(M_(n−1)⊗L_(i+n−1)⊗⋯⊗L_(j−1))（j≥i+n）を実際の右syzygyへ同定し、最低成分の恒等写像と正の長さのtailに対するH¹消滅を分けて、全成分で完全な最小線型分解を証明する。第n≥1項の係数次元は4nである。束列の周期性や並進の位数は仮定しない。`esc-degree-at-least-four` は各次数が4以上で一定でない場合も扱う。
+
+具体的な二次表示への適用は別の段階である。`esc-finite-graph-recognition` と `esc-finite-minor-certificate` は、有限周期の滑らかな楕円グラフ上での関係の消滅、八次元の関係空間、切断の乗法全射性、および上記の二次性を合わせて商全体と切断Z代数を同定する。`esc-klein-at-two` はこの認識をKlein二次商へ適用し、indexed代数と四周期折り畳みを区別してKoszul性を得る。これは点スキームの一致だけからの推論でも、ambientのAS性・正規元の全次数正則性を前提にした証明でもない。
+
+評価核の安定性、評価束でsyzygyを構成する方法、次数4以上の固定直線束の場合のKoszul性を新規成果とは扱わない。任意の次数4束列についての同じindexed定式化、有限グラフ認識との組合せ、および具体的なKlein族への適用に同形の先行結果があるかは未確認である。当該節の証明を構成し、独立読解による論理点検を行ったが、これを形式証明や初出・優先権の確認とは区別する。
 
 ## Stacks Project：Artin–Reesによる有限jetの停止
 
@@ -386,6 +396,8 @@ Theorem 0.3（p.2）はA=E₃!の中心有限性、Noether性、GK次元1を与�
 固定次元のbar複体からの開条件、Noether空間の可構成性と有限停止、非可算体上の可算可構成被覆の有限化は一般原理である。as4の可構成性からの有限認識、nc-p3の構成可能被覆の有限証明書は既存自研究にあるため、本稿はその抽出・任意次元への整理と追加範囲を明記し、共通部分の独立新規性を主張しない。可算の証明書被覆の有効探索と有限記号式によるfiltration認証が外部文献で同じ形に定式化されているかは未確認。楕円Sklyanin双対の無限filtrationと有限filtrationの不存在については本文に証明を与えたが、Piontkovski03 Question 7.3への既出解決の有無を含めた新規性の調査は継続する。検索で既出例を発見できなかったことを、現在の未解決性や本研究の優先権の根拠にはしない。
 
 正規拡大の有限認識にはLe Bruyn–Smith–Van den Bergh、Cassidy–Shelton、Ardizzoni–Saracco–Ştefanによる先行定理がある。本稿の任意次元二項係数型への適用、一般次数mの非中心正規元の上界、indexed正規族と周期制約は、既存の特殊化・直接の一般化・追加の主張を区別して位置付ける。同じ形の既出定理がないことは確定していない。
+
+楕円切断代数の証明では、Butler94の安定性定理と§6の評価核法を外部入力・先行方法として明示する。任意の次数4束列の全線型分解と有限グラフ認識についての確認範囲は上のButler節に記した。これらを二つの二次正規切断の有限認識へ接続する `enr-two-normal-criterion` は、途中商のKoszul性を仮定せずTorの次数上界を使う本文内の証明である。この組合せと同形の既出認識定理がないことは確認していない。
 
 高次数の場合の標準Ext類の正規性はCassidy–Shelton §6からの帰結であり、本稿の独立した先行結果とは扱わない。商K₂・二項係数型双対・超曲面Hilbert式とm≥dまたは偶数mからKoszul性を持ち上げる数値条件、Frobenius性を加えた2m>dへの強化、および正規元の有限正則性判定との組合せについては、今回の検索と確認では同一の既出定理を特定できていない。これは初出の確認ではない。商のK₂性・全Hilbert式を有限に認証することと、与えられた認証を用いて拡大を有限認識することを区別する。
 

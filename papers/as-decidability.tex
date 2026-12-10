@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.18}
+\date{2026年12月10日\quad v0.19}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -149,9 +149,13 @@ AS点の集合も有効可構成に決定し，局所閉の中心固定証明書
 従ってどの次数型の中心正則列による有限認証もこの一般点を覆わない．
 代わりに二つの二次正規族を明示し，残る三中心がその二次積であること，
 局所基礎上で二族が正則列をなすことを示す．
-その商の一点では，Kleinコサイクルによる捩りの後に
-滑らかな楕円四次曲線を点スキームとして得る．
-商全体の幾何的同定と独立なKoszul認証は残る．
+任意の次数四直線束列の楕円切断代数について，評価核から全最小線型分解を構成し，
+二次性と左右Koszul性を証明する．有限な同型グラフの認証により，
+Kleinコサイクルで捩った正規商全体をこの切断代数へ同定する．
+中間商のKoszul性を仮定しない二段の正規拡大認識と合わせ，
+同補完曲線の明示的非空開集合上でAS性を独立に認証する．
+必要な代数計算は元の代数と中間商の次数四，双対の次数五までであり，
+既知AS特殊点や全次数Hilbert級数を入力しない．
 さらに，この交換子行列のSmith形から，任意の基底変換
 \(h\mapsto f\in R\) 後の四次中心を
 \(R^3\oplus\operatorname{Ann}_R(f)^2\) と明示する．
@@ -565,7 +569,7 @@ AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
 （系\ref{kcd-transcendental-fibres}）．
 一般のPI性の否定や全中心の表示までは主張していない．
 
-中心を使わない認証への入口として，明示的な二次正規鉛筆
+中心上の有限性を使わない認証として，明示的な二次正規鉛筆
 \(Fq_0\oplus Fq_1\) を構成する．共通の正規化写像 \(\sigma\) は
 \(\sigma^2=1\)，\(\sigma(q_r)=q_r\) を満たし，
 \(q_0^2,q_0q_1,q_1^2\) が相対四次中心の基底となる
@@ -574,8 +578,17 @@ AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
 商の行Hilbert級数は \((1+z)^2/(1-z)^2\) となる．
 同補完曲線の \(t=2\) で商をKleinコサイクルにより捩ると，
 滑らかな楕円四次曲線が現れる（命題\ref{knp-twisted-point-curve}）．
-この有限な幾何計算を商全体の切断代数としての同定やKoszul性へ進めることが，
-一般点の中心非有限性を踏まえた次の優先課題である．
+任意の次数四直線束列 \(L_i\) について，Butlerの評価核の安定性から
+楕円切断 \(\ZZ\)-代数の全最小線型分解を構成し，
+その二次性と左右Koszul性を証明する（定理\ref{esc-koszul-section-algebra}）．
+八次元の関係空間と同型グラフを比較すると，捩った商は全次数でこの切断代数に一致する
+（命題\ref{esc-finite-graph-recognition}）．
+二つの正規元の次数一・二における左右単射性と有限Frobenius双対を併用すれば，
+中間商のKoszul性を仮定せずに元の代数のAS性へ戻せる
+（定理\ref{enr-two-normal-criterion}）．
+この独立認証を \(t=2\) と，一変数の明示的非空開集合 \(D(P)\) で実行する
+（定理\ref{ker-independent-at-two}，\ref{ker-explicit-open}）．
+除外根を非ASとする必要十分判定ではなく，指定した幾何的証明書の十分な開域である．
 
 二曲線を節点 \(R=\mathbb Q[s,t]_{(s,t)}/(st)\) 上で貼ると，
 相対四次中心加群は \(R^3\oplus(s)^2\) となる．
@@ -707,6 +720,14 @@ spherical helixの全域acyclicityからの認識が基本例である。
 今回要求する二項係数型・多項式増大の照合も別途必要である。
 固定した出典，使用する命題，未監査の依存は研究ノートと文献比較に記録する。
 
+本稿の楕円切断代数に対する評価核法は，Butler\cite[\S6, pp.~28--29, (6.2)]{Butler94}
+の，固定直線束の冪に対するsyzygy構成を出発点とする．
+直接の安定性入力は同論文Theorem~1.2であり，種数一では傾きが \(2\) より大きい
+安定束の評価核が再び安定になる．本稿は任意の次数四直線束列について
+各評価列を実際の \(\ZZ\)-代数syzygyへ同定し，有限グラフからの全代数認識と
+二段の正規拡大へ接続する．評価核法そのものや通常gradedの場合のKoszul性を
+新規成果とはせず，この任意束列版と認識算法の組合せの新規性は未確定とする．
+
 McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 二次Artin Gorenstein代数について任意に長い初期線型分解の後に
 非線型syzygyが現れる例を与える。そのHilbert列は本稿の二項係数型とは異なる。
@@ -749,6 +770,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/klein-centre-deformations}
 \input{sections/central-finiteness-obstruction}
 \input{sections/klein-normal-pencil}
+\input{sections/elliptic-section-certificates}
+\input{sections/elliptic-normal-recognition}
+\input{sections/klein-elliptic-recognition}
 \input{sections/central-base-change}
 \input{sections/curve-central-saturation}
 \input{sections/klein-boundary-certificates}
@@ -984,9 +1008,11 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 同補完曲線の一般点については，非零Poisson括弧から全中心上非有限と分かったので，
 高い次数の中心正則列を探す方法でも認証できない
 （系\ref{kcd-generic-not-center-finite}）．
-次の優先課題は，明示した二次正規列の商とそのKlein捩りを
-楕円曲線上の切断 \(\ZZ\)-代数へ有限に同定し，
-既知AS特殊点に依存しないKoszul認証へ接続することである．
+この枝では，楕円切断 \(\ZZ\)-代数の全Koszul分解と二段の正規拡大認識を接続し，
+既知AS特殊点に依存しない明示的開証明書 \(D(P)\) を得た．
+次の優先課題は，有限個の除外根で幾何や商基底のchartを取り直して
+真の障害と表示上の例外を分け，同補完曲線の全AS locusを決定することである．
+指定証明書の開性と，全候補空間上の無条件のAS開性は区別する．
 滑らかな多変数の独立な係数chartでの相対中心算法は並行課題とする．
 中心が跳ぶ閉部分族では相対核をその基礎上で計算し直す必要があり，
 固定次数型では系\ref{rco-fibre-constructible}が有限回の階数層化でこの過程を完了する．

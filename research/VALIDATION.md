@@ -1,14 +1,20 @@
 # 検証範囲
 
-2026-12-10 / v0.18
+2026-12-10 / v0.19
 
 ## 数学的点検
+
+`elliptic-section-certificates.tex` をrootと二つの独立したAIが全文読解した。Butler Theorem 1.2の一次本文の安定性仮定、全評価核の階数・次数・傾き、最低成分の恒等写像と正のtailのH¹消滅、実際の全syzygyの短完全列、K²からの二次性、反対代数の添字、グラフ上の関係消滅と関係次元8による全代数同定を点検した。M_nそのもののH¹消滅は用いていない。コサイクル捩りのbar鎖写像も係数と向きを確認した。固定直線束の場合の方法はButler §6の既知結果であり、任意束列版の新規性は未確定である。
+
+`elliptic-normal-recognition.tex` をrootと二つの独立したAIが全文読解した。Koszul商Cから第二元の正則性、二行の変環スペクトル系列でTor_n(B)の内部次数n,n+1、t₃(B)≤4と第一元のcutoff2、頂点+2を保持したHilbert式、中心平方二列の消去、深さ二と14641双対による全Koszul完全性を確認した。途中商のKoszul性、Noether性、整域性、既知AS特殊点を仮定しない。
+
+`klein-elliptic-recognition.tex` をrootと別担当が独立読解した。記号的rankの特殊化について、元の関係全列の展開、全関係行の商射影消滅、選んだ実際の小行列式を保持する点を確認した。幾何側の結合四次行列のrank19は多項式恒等式としての階数上界を与え、非零19-minorとsmoothCIのI₄次元19が各fiberの行空間一致を与える。点スキームだけから全代数同型やKoszul性を推測していない。39因子・次数55のPを証明書JSONと本文で機械照合し、各因子の既約性とP(2)≠0も確認した。Pは十分証明書であり、除外根の分類は未実施である。
 
 `central-finiteness-obstruction.tex` を複数のAIとrootが独立に全文読解した。中心正則商への変化環Extのshift、socleの頂点置換、P線型Frobenius対合のgraded Nakayama、分数体上の半単純性を確認した。有限h進段で特殊中心の分母が左右正則・Oreとなること、局所化の平坦な逆極限、中央blockの持上げ、形式中心の還元体、モニック関係の付値正規化と標数零の導分消滅を点検した。素性・一般fiberのNoether性・中心有限性の完備化による保存は使っていない。結論は一般fiberの中心上非有限性であり、一般の非PI性ではない。超越的fiberへの帰結では中心の体拡大可換性と加群有限性の忠実平坦降下を使い、固定次数型の有限集合そのものは未出力である。
 
 `central-base-change.tex` はSmith基底の任意基底変更、自然なTor完全列、Ann(f)の値と剰余加群の区別、相対認証域D(Ann f)を点検した。位相的Int V(f)との一致には被約性が必要で、双対数の反例を明記した。任意基礎の全fiber AS性は局所Dへの写像の場合だけに主張し、有限型開近傍の全閉fiberへ拡大していない。ord(f)での最初のjet障害、Artin–Reesと正確な核を用いる停止判定を独立読解した。
 
-`klein-normal-pencil.tex` の正規性の向き・始終点、σ²=1とσ(qᵣ)=qᵣからの三中心積、特殊化でKを張ること、中心正則な平方対から元の正規対を得る消去、各次数での局所単元分裂を点検した。全次数の局所正則性は数学的証明であり、低次数の数値一致を根拠にしていない。Klein捩り後の全四位置の両射影で、三次minorが全三次単項式を張ることと四次minor空間の一致から、曲線・同型グラフをスキームとして得る。商全体の幾何的同定と独立Koszul証明書は未完である。
+`klein-normal-pencil.tex` の正規性の向き・始終点、σ²=1とσ(qᵣ)=qᵣからの三中心積、特殊化でKを張ること、中心正則な平方対から元の正規対を得る消去、各次数での局所単元分裂を点検した。全次数の局所正則性は数学的証明であり、低次数の数値一致を根拠にしていない。Klein捩り後の全四位置の両射影で、三次minorが全三次単項式を張ることと四次minor空間の一致から、曲線・同型グラフをスキームとして得る。商全体の幾何的同定と独立Koszul証明書は、次に記す評価核と二正規元認識により完成した。
 
 `ecr-alternating-kernel`、`ecr-simultaneous-obstruction`、`ecr-simultaneous-lifting` は複数のAIとrootが独立に読解した。各小拡大の障害の代表独立性、内導分補正による必要十分性、同時liftと全中心の場合の任意基底変更、一次中心関係と高次での関係変形を確認した。交代核の非零性と実障害の存在を区別し、一次jetだけからJacobiを結論していない。
 
@@ -87,6 +93,10 @@ nc-p3の固定commit `9cf1a65a747d259e2f2dcf86189775659a1ed654` では、Euler�
 `rco-central-finite-regular` の中心版Artin–Tate、斉次Noether正規化、有限長加群へのAS–Gorenstein条件の延長、hyper-Extの総次数a+q、Tor₁とgraded NakayamaによるP自由性を複数のAIとrootが独立読解した。`kpf-period-two-evaluation` は一corner上の中心の単射性、7代表×5中心の圧縮、225×35系の全係数恒等式から全gの7-minor恒等零への移行、曲線上の相対中心認証への所属を点検した。十分条件の失敗から持上げ不能を推論していない。
 
 ## 実行した厳密計算
+
+`python3 code/verify_klein_normal_pencil.py --as-at-two --certificate-json build/klein-normal-as-at-two-certificate.json` はrootで12.353秒、独立担当で10.205秒、双方PASS。同補完曲線のt=2だけから六・七・八関係、σ保存・正規性、A/B/C≤4、144個の左右低単射ブロック、E≤5の146410型と20対合、全8楕円グラフをQQ認証した。canonical SHA256は `1e7b293136e4b5736849b78aa51f6b58ee84ed7d0d286fe71f9d3f5c1b4bfea8`。旧曲線、cのAS性、全次数Hilbert級数は入力していない。
+
+`python3 code/verify_klein_elliptic_open.py --certificate-json build/klein-elliptic-as-open-certificate.json` はrootの自立通し実行84.923秒でPASS。QQ(t)上の全8射影を認証し、特殊化に適合する元の関係frame・語商・双対・全低単射・Frobenius対合を併せ、39既約因子・次数55・P(2)≠0を出力した。canonical SHA256は `f359e47ca1775fbc073688e691c0277f9c64297acbadda4ce3c77c3dde4e76e1`。有限代数入力だけは30因子・次数45、幾何入力だけは18因子・次数19。共通helper `klein_normal_open_inputs.py` は別担当による自立実行でもPASS。別担当は全8記号的評価行列を直接の双線型評価と照合し、t=2で全2352個の三次・四次minorを通常の行列式計算と全係数比較して一致を確認した。最終二次式の係数がQQ[t]に入るassertも追加した。ここで計算したのは有限証明書であり、全次数の数学的証明を形式検証したものではない。
 
 `python3 code/verify_klein_normal_pencil.py --geometry-at-two --certificate-json build/klein-normal-pencil-certificate.json` はrootの独立再実行で12.218秒、PASS。全40二次未知数を四文字ブロックに分け、QQ(t)上の二つの正規族・σ不変性、cで三積のrank3・K一致を検証した。t=2の元の商の四次minor rank35、Klein捩り後の全八射影で三次minor rank20・四次minor rank19・二次完全交叉イデアルとの一致・全鉛筆の四単根をQQ上で検証した。別担当の独立実行でも11.354秒、同一canonical SHA256 `4237af601f87e31d99b98419ab9c8bf3aacdb16a39a43a6329d3a72e1611bf8e` を得た。全四次中心をQQ(t)上で再生成した実行ではなく、その次元3は既存の認証を入力する。t=2の正規性とσ不変性は別担当がQQ上で直接構成し直して追加確認した。
 
@@ -190,15 +200,15 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 組版と編集環境
 
-日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は208頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。141・144・146・148頁を画像化し、全中心有限性へのPoisson障害、二次正規列と商のHilbert級数、任意基底変更の中心・認証域、有限jet認識の表示を確認した。以前から保持する中心持上げ・相対認証・全AS locus・境界認証等も各追加時に対象頁を画像確認済みである。今回、全頁の目視検査や既存全コードの一括再実行は行っていない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は221頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。148・151・155・157・158頁を画像化し、楕円切断代数の全分解、コサイクルとfoldの区別、独立な一点AS認証、明示D(P)の定理と特殊化の証明の表示を確認した。以前から保持する中心持上げ・相対認証・全AS locus・境界認証等も各追加時に対象頁を画像確認済みである。今回、全頁の目視検査や既存全コードの一括再実行は行っていない。
 
-TeXソース47本、重複なしlabel502個、参照820箇所、引用キー47個を確認した。全inputと参照、Markdown内のローカルリンク、Python33本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
+TeXソース50本、重複なしlabel535個、参照880箇所、引用キー47個を確認した。全inputと参照、Markdown内のローカルリンク、Python35本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 
 ## 未実施・未解決
 
-- 同補完曲線の二次正規商と楕円切断Z代数の全次数での一致、独立なKoszul認証、一般パラメータ族の有限開証明書。Butlerの評価核安定性を用いる次数4束列の再帰・乗法全射性は確認したが、具体的商の全syzygyとの同定は未完。全中心上非有限性は証明済みであり、一般の非PI性・全中心の表示・全代数的パラメータの分類は未決定。
+- 同補完曲線の明示AS開域D(P)の有限な補集合の分類と、全AS locusの決定。Pの根でもASの点があるので、各根で証明書のchartを取り直す必要がある。楕円商の全代数同定・全Koszul性・独立AS認証・39因子の有限開証明書は完成した。一般fiberの全中心上非有限性は証明済みであり、一般の非PI性・全中心の表示・全代数的パラメータの中心有限性分類は未決定。
 - BP94の四標準形を正確な関係式から独立再計算し、数値cutoffを確定する作業。
 - d≥4の全候補を覆う有効なKoszul証明書族、または有限認識の不可能性の証明。
 - 非PBW Clifford商に加え、中心上有限でないS(1,2,3)の三次商でも有限行列を実現した。非中心正規元・有限周期indexedへの理論拡張も、独立認証済みのambient分解と正則正規元を入力する定理として証明した。最小周期4の具体入力ではAS性・中心四次族・周期両立を独立認証したが、その商の高次ホモトピー全行列は未計算。これらの入力の全対象での有限認証、一般の最小周期d、全対象被覆は未解決。奇数mで2m≤dの追加条件の自動性や必要十分性も未証明。

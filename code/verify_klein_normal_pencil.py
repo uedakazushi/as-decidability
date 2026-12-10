@@ -11,7 +11,13 @@ The optional --geometry-at-two computation checks the point scheme of
 the two-normal-element quotient after the explicit Klein cocycle twist.
 It does not identify the whole quotient with an elliptic section algebra.
 
-as-decidability, 2026-12-10 / v0.18.
+The separate --as-at-two mode never uses the special AS fiber c or its
+centers.  It certifies the finite inputs for two normal regularity tests,
+the elliptic-graph section-algebra theorem, and the dimension-four
+central-depth Koszul criterion.  The all-degree mathematical implications
+are proved in the paper, not inferred from truncated dimensions.
+
+as-decidability, 2026-12-10 / v0.19.
 """
 
 import argparse
@@ -324,26 +330,194 @@ def geometry_at_two(report=lambda _: None):
                  'AS recognition certificate are not claimed.'}
 
 
+def add_quadratic_family(relations, selected):
+    """Add a four-periodic, color-homogeneous quadratic family."""
+    result = [[(color, list(row)) for color, row in component]
+              for component in relations]
+    for p in range(4):
+        row = [sp.Integer(0)]*16
+        for (a, b), coefficient in selected[p].items():
+            row[4*a+b] += coefficient
+        result[p].append((word_color(selected[p]), row))
+    return result
+
+
+def arbitrary_quadratic_dual(relations):
+    """The positive-index convention used by the maintained finite dual code."""
+    result = []
+    for component in relations:
+        matrix = sp.Matrix([row for _, row in component])
+        kernel = matrix.to_DM().nullspace().to_Matrix()
+        target = []
+        for row in kernel.tolist():
+            colors = {a ^ b for (a, b), value in
+                      zip(product(range(4), repeat=2), row) if value}
+            assert len(colors) == 1
+            target.append((next(iter(colors)), row))
+        assert matrix.rows+len(target) == 16
+        assert (matrix.to_DM()*kernel.T.to_DM()).is_zero_matrix
+        result.append(target)
+    return result
+
+
+def assert_relation_ranks_and_colors(relations, expected_rank):
+    for component in relations:
+        matrix = sp.Matrix([row for _, row in component])
+        assert matrix.rows == matrix.to_DM().rank() == expected_rank
+        for color, row in component:
+            assert {a ^ b for (a, b), value in
+                    zip(product(range(4), repeat=2), row) if value} == {color}
+
+
+def low_multiplication_certificate(basis, image, selected, label):
+    """Both-sided injections in source degrees 0,1,2 at every position/color."""
+    reduce_form = reducer(basis, image)
+    records = []
+    for degree, position, color, side in product(range(3), range(4), range(4), range(2)):
+        source_position = (position+2) % 4 if side == 0 else position
+        source = basis[source_position, degree, color]
+        if not source:
+            continue
+        columns = []
+        for word in source:
+            if side == 0:
+                form = word_product(selected[position], {word: sp.Integer(1)})
+            else:
+                form = word_product({word: sp.Integer(1)}, selected[(position+degree) % 4])
+            columns.append(reduce_form(position, form))
+        matrix = sp.Matrix.hstack(*columns)
+        assert matrix.to_DM().rank() == len(source)
+        records.append({
+            'ambient': label, 'source_degree': degree, 'position': position,
+            'source_color': color, 'side': 'left' if side == 0 else 'right',
+            'source_dimension': len(source), 'target_dimension': matrix.rows,
+            'rank': len(source), 'matrix_sha256': euler.matrix_digest(matrix)})
+    return records
+
+
+def compute_as_at_two_certificate(report=lambda _: None):
+    """Independent finite certificate for the SAME-COMPLETION point t=2.
+
+    No old-curve input, special point c, center-lifting kernel, or generic
+    AS theorem occurs here.  C's geometric Koszulity is supplied by the
+    accompanying elliptic-section theorem, using geometry_at_two below.
+    """
+    parameter, tensor = obstruction.same_completion_curve()
+    gram = sp.Matrix(16, 16, list(tensor)).subs(parameter, 2)
+    ambient = point.relations_from_gram(gram)
+    normal = normal_families(sp.Integer(2))
+    intermediate = add_quadratic_family(ambient, normal[0])
+    quotient = add_quadratic_family(intermediate, normal[1])
+    for relations, rank in ((ambient, 6), (intermediate, 7), (quotient, 8)):
+        assert_relation_ranks_and_colors(relations, rank)
+    verify_shift(ambient)
+    ambient_basis, ambient_image = point.paths(ambient, 4)
+    intermediate_basis, intermediate_image = point.paths(intermediate, 4)
+    quotient_basis, _ = point.paths(quotient, 4)
+    dimensions = {}
+    for name, basis, expected in (
+            ('A_same_completion_at_two', ambient_basis, [1, 4, 10, 20, 35]),
+            ('B_quotient_q0', intermediate_basis, [1, 4, 9, 16, 25]),
+            ('C_quotient_q0_q1', quotient_basis, [1, 4, 8, 12, 16])):
+        values = [[sum(len(basis[p, degree, color]) for color in range(4))
+                   for degree in range(5)] for p in range(4)]
+        assert values == [expected]*4
+        dimensions[name] = values
+    ambient_reduce = reducer(ambient_basis, ambient_image)
+    for selected in normal:
+        for p in range(4):
+            assert not ambient_reduce(p, selected[p]).is_zero_matrix
+            mapped = {(a ^ (p % 2), b ^ ((p+1) % 2)): coefficient
+                      for (a, b), coefficient in selected[p].items()}
+            assert (ambient_reduce((p+2) % 4, mapped)
+                    == ambient_reduce((p+2) % 4, selected[(p+2) % 4]))
+            for a in range(4):
+                left = word_product({(a,): sp.Integer(1)}, selected[(p+1) % 4])
+                right = word_product(selected[p], {(a ^ (p % 2),): sp.Integer(1)})
+                assert ambient_reduce(p, left) == ambient_reduce(p, right)
+    for p in range(4):
+        assert (ambient_reduce(p, word_product(normal[0][p], normal[1][(p+2) % 4]))
+                == ambient_reduce(p, word_product(normal[1][p], normal[0][(p+2) % 4])))
+    report('QQ at same-completion t=2: ranks 6/7/8, normality, involutive shift and commutation')
+
+    multiplication = low_multiplication_certificate(
+        ambient_basis, ambient_image, normal[0], 'A, q0')
+    multiplication += low_multiplication_certificate(
+        intermediate_basis, intermediate_image, normal[1], 'B=A/(q0), q1')
+    report('all left/right normal injections in source degrees 0,1,2 certified')
+
+    dual = arbitrary_quadratic_dual(ambient)
+    dual_basis, dual_image = point.paths(dual, 5)
+    dual_dimensions = [[sum(len(dual_basis[p, degree, color]) for color in range(4))
+                        for degree in range(6)] for p in range(4)]
+    assert dual_dimensions == [[1, 4, 6, 4, 1, 0]]*4
+    pairings = point.frobenius_ranks(dual_basis, dual_image)
+    report('all four finite quadratic duals 146410 and Frobenius pairings certified')
+    geometry = geometry_at_two(report)
+    return {
+        'mode': 'independent same-completion AS certificate at t=2',
+        'field': 'QQ', 'parameter': '2',
+        'curve': 'same completion S_prime=S, not the old other-completion curve',
+        'input_tensor': [str(value) for value in gram],
+        'normal_families': [[encode_form(component) for component in selected]
+                            for selected in normal],
+        'relation_ranks_by_stage': [[6]*4, [7]*4, [8]*4],
+        'all_relation_rows_have_one_klein_color': True,
+        'shift_relations_invariance_and_normality_checked': True,
+        'normal_families_commute_checked_in_degree_four': True,
+        'finite_path_dimensions_through_four': dimensions,
+        'low_multiplication_certificates': multiplication,
+        'dual_dimensions_through_five': dual_dimensions,
+        'dual_frobenius_pairing_ranks': pairings,
+        'geometry_at_two': geometry,
+        'theoretical_dependency_order': [
+            'Eight-relation Klein-twisted quotient is the section Z-algebra of the '
+            'certified smooth elliptic graph sequence; the degree-four section '
+            'theorem gives its all-degree quadraticity, Koszulity and Hilbert series.',
+            'Klein cocycle twisting preserves the graded bar complexes up to '
+            'explicit nonzero scalar changes, hence the original C is Koszul.',
+            'ine-general-regularity with the finite low injections gives q1 regular '
+            'in B=A/(q0). Its two-row change-of-rings sequence bounds '
+            't2(B)=2, t3(B)<=4; Koszulity of B is not assumed.',
+            'ine-general-regularity with cutoff two now gives q0 regular in A.',
+            'Two regular quadratic cuts give H_A=(1-z)^(-4). Commutation and the '
+            'common involutive normalizing shift make q0^2,q1^2 a central regular pair.',
+            'mic-depth-two, mic-four-dimensional-koszul and the verified finite '
+            '14641 Frobenius dual give the binomial AS conclusion.'
+        ],
+        'scope': 'Finite exact inputs for the independent AS proof at the '
+                 'same-completion point t=2. The AS fiber c, its quartic centers, '
+                 'generic AS regularity, and the old curve AS locus are not inputs. '
+                 'All-degree claims follow from the stated mathematical theorems; '
+                 'this script does not formally verify those theorems.'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--certificate-json', type=Path)
     parser.add_argument('--geometry-at-two', action='store_true')
+    parser.add_argument('--as-at-two', action='store_true',
+                        help='independent finite inputs for AS recognition at same-completion t=2')
     args = parser.parse_args()
     started = perf_counter()
     def report(message):
         print(f'{perf_counter()-started:.3f}s: {message}', flush=True)
-    certificate = compute_certificate(report)
-    if args.geometry_at_two:
+    certificate = (compute_as_at_two_certificate(report) if args.as_at_two
+                   else compute_certificate(report))
+    if args.geometry_at_two and not args.as_at_two:
         certificate['geometry_at_two'] = geometry_at_two(report)
     canonical = json.dumps(certificate, sort_keys=True, separators=(',', ':'))
     digest = hashlib.sha256(canonical.encode()).hexdigest()
     if args.certificate_json:
         args.certificate_json.parent.mkdir(parents=True, exist_ok=True)
         args.certificate_json.write_text(json.dumps(certificate, indent=2, sort_keys=True)+'\n')
+    summary = ({'mode': 'independent same-completion AS inputs at two',
+                'source_degree_cutoff': 2, 'ambient_degree_cutoff': 4,
+                'dual_degree_cutoff': 5} if args.as_at_two else
+               {'normal_pencil_dimension': 2, 'normal_product_rank_at_c': 3,
+                'geometry_at_two': args.geometry_at_two})
     print(json.dumps({'status': 'PASS', 'elapsed_seconds': round(perf_counter()-started, 3),
-                      'normal_pencil_dimension': 2, 'normal_product_rank_at_c': 3,
-                      'geometry_at_two': args.geometry_at_two,
-                      'certificate_sha256': digest}, indent=2))
+                      **summary, 'certificate_sha256': digest}, indent=2))
 
 
 if __name__ == '__main__':

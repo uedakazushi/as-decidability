@@ -1,12 +1,12 @@
 # 原稿と組版
 
-2026-12-10 / v0.18
+2026-12-10 / v0.19
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。明示的なKlein一変数族については、全AS locus、最小認識幅、族内のindexed・shift同型類を決定した。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
 
 ## 任意次元の中心認証
 
-[全中心有限性への障害](sections/central-finiteness-obstruction.tex)は、特殊AS fiberの中心正則列と非零中心Poisson括弧から、同補完曲線の一般fiberが全中心上有限でないことを証明する。中心の次数を上げるだけではこの枝を認証できない。[二次正規鉛筆](sections/klein-normal-pencil.tex)は二つの明示正規族、その三中心積、D上の正則列を構成する。商のt=2ではKlein捩り後の四つの楕円四次曲線と同型グラフを認証したが、商全体の切断代数としての同定と独立Koszul認証は未完である。
+[全中心有限性への障害](sections/central-finiteness-obstruction.tex)は、特殊AS fiberの中心正則列と非零中心Poisson括弧から、同補完曲線の一般fiberが全中心上有限でないことを証明する。[二次正規鉛筆](sections/klein-normal-pencil.tex)の二元による商を、[楕円切断代数の全Koszul分解](sections/elliptic-section-certificates.tex)と[二正規元認識](sections/elliptic-normal-recognition.tex)へ接続した。[同補完曲線への応用](sections/klein-elliptic-recognition.tex)は既知AS特殊点に依存しないt=2の認証と、39既約因子・次数55のPによる明示AS開域D(P)を与える。全AS locusとPの根の判定は未完である。
 
 再現は `python3 code/verify_klein_normal_pencil.py --geometry-at-two --certificate-json build/klein-normal-pencil-certificate.json`。[任意基底変更](sections/central-base-change.tex)の中心R³⊕Ann(f)²と有限jetの例は `python3 code/verify_central_base_change.py --certificate-json build/central-base-change-certificate.json` で検算する。後者は認証済みSmith模型の帰結を扱い、元の交換子行列を再計算するコードではない。
 
@@ -86,8 +86,10 @@ python3 code/verify_klein_as_locus.py \
 
 この検証器は正の全域認証と判定多項式の係数を出力する。定理全体には `verify_klein_flatness.py` の全域Frobenius性、`verify_klein_free_corner.py` の五点の否定証明書、`verify_klein_boundary.py`・`verify_klein_obstruction_cycles.py`・`verify_klein_early_obstruction.py` の最初のTor障害、`verify_klein_rank_locus.py` の全評価rank低下域、`verify_klein_parameter_invariants.py` の同型分離も用いる。各コードは `code/` にあり、依存する数学的証明と実行済み範囲は主原稿の再現節および検証状況に記す。cutoff 7は正の全域認証と五点の障害を合わせた結論であり、普遍bar行列を全パラメータで一括消去したものではない。
 
+新しい明示開認証は `python3 code/verify_klein_elliptic_open.py --certificate-json build/klein-elliptic-as-open-certificate.json` で再生成する。元のテンソル以外の既知AS性やキャッシュを入力しない。一点版は `python3 code/verify_klein_normal_pencil.py --as-at-two`。
+
 ## 次の課題
 
-t=2の候補接76・軌道61・商15とKlein商rank4は独立認証済みである。cでは候補接77・軌道61・商16と中心障害を決定した。同補完曲線の一般点は全中心上非有限なので、次は二次正規商のKlein捩りを楕円切断Z代数へ同定し、独立Koszul認証へ進む。独立な多変数chartの相対中心計算は並行課題とする。接空間や一次持上げだけから成分被覆・高次持上げ・全AS開性を結論しない。
+同補完曲線の楕円商・全Koszul分解・二正規元認識と明示D(P)は完成した。次はPの39既約因子の根ごとに商基底とgraph minorを取り直し、真の非AS障害と表示上の例外を分ける。cは既知ASだがPでは除外されるため、Pを全AS locusの必要十分判定式とは扱わない。有限残余の分類後、多変数候補chartへの有効被覆を進める。全候補上のAS開性、一般次元の有限分類、新規性の確定は未解決である。
 
 各fiberの最小周期の全分類は副課題とする。五つの非Koszul代数の全Hilbert級数・全最小分解、他の族で初出Tor障害を遅らせる機構、中心上有限でないindexed対象を含む全被覆も残る。研究全体の優先順位と具体的な再開先は [研究方針](../research/PLAN.md) を正本とする。

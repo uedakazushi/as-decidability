@@ -1,0 +1,451 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.19
+\subsection{次数四の楕円切断代数による全次数の証明書}
+\label{esc-section}
+
+滑らかな楕円曲線上の次数四の直線束列から作る切断
+\(\ZZ\)-代数は，直線束列に周期性や並進条件を課さずにKoszulとなる．
+ここでは評価核を各右単純加群の実際のsyzygyへ同定し，
+全ての内部次数で完全な線型分解を構成する．
+その後で，有限個の楕円グラフと八次元の二次関係空間から，
+与えられた二次代数がこの切断代数であることを認識する．
+
+評価核の安定性にはButler\cite[Theorem~1.2, p.~5]{Butler94}を用いる．
+評価束から全syzygyの生成を調べる方法は同論文
+\cite[\S6, pp.~28--29, especially (6.2)]{Butler94}にもある．
+そこでは固定した直線束の冪による通常graded環を扱っているので，
+以下では異なる直線束が続くindexedの場合の添字と境界成分を明示する．
+この方法や通常gradedの場合のKoszul性自体の新規性は主張しない．
+
+\paragraph{向きと記法．}
+\(E\) を \(\kk=\mathbb C\) 上の滑らかな連結射影曲線で種数1とし，
+\(\underline L=(L_a)_{a\in\ZZ}\) を次数4の直線束の任意の列とする．
+\[
+ L_{a,b}:=\bigotimes_{r=a}^{b-1}L_r\quad(a<b),
+ \qquad L_{a,a}:=\mathcal O_E
+\]
+と置く．切断 \(\ZZ\)-代数 \(\mathcal S=\mathcal S(E,\underline L)\) を
+\begin{equation}
+\label{esc-section-algebra}
+ \mathcal S_{ab}=
+ \begin{cases}
+ H^0(E,L_{a,b})&a<b,\\
+ \kk&a=b,\\
+ 0&a>b
+ \end{cases}
+\end{equation}
+で定め，積は切断のテンソル積による
+\(\mathcal S_{ab}\otimes\mathcal S_{bc}\to\mathcal S_{ac}\) とする．
+右加群は成分 \(N_b=Ne_b\) と作用
+\(N_b\otimes\mathcal S_{bc}\to N_c\) を持つものとし，
+\[
+ P_a=e_a\mathcal S,\qquad
+ S_a=P_a/(P_a)_{>a}
+\]
+を右標準射影加群と右単純加群とする．
+\(P_a\) の生成位置は \(a\) である．
+従って \(S_i\) の第 \(n\) 項が \(P_{i+n}\) の直和となる分解を線型と呼ぶ．
+
+\begin{lemma}[楕円曲線上の評価核に関する入力]
+\label{esc-evaluation-input}
+\(G\) を \(E\) 上の半安定ベクトル束とする．
+\(\mu(G)>0\) なら \(H^1(E,G)=0\)，
+\(\mu(G)<0\) なら \(H^0(E,G)=0\) である．
+\(\mu(G)>1\) なら \(G\) は大域生成される．
+さらに \(G\) が安定で \(\mu(G)>2\) なら，評価列
+\begin{equation}
+\label{esc-evaluation-sequence}
+ 0\longrightarrow M_G\longrightarrow H^0(E,G)\otimes\mathcal O_E
+ \longrightarrow G\longrightarrow0
+\end{equation}
+の核 \(M_G\) は安定である．
+\end{lemma}
+
+\begin{proof}
+\(\omega_E\simeq\mathcal O_E\) である．
+傾きの異なる半安定束の間のHom消滅とSerre双対により，
+最初の二つの消滅を得る．
+\(\mu(G)>1\) なら任意の閉点 \(p\) に対して
+\(G(-p)\) は正の傾きの半安定束なので \(H^1(E,G(-p))=0\) である．
+従って \(H^0(E,G)\to G|_p\) は全射となり，大域生成性を得る．
+最後の主張はButlerのTheorem~1.2の種数1の場合である．
+同定理の安定性の例外は傾き \(2g\) の境界に限られ，
+ここでは \(\mu(G)>2\) としているので該当しない．
+\end{proof}
+
+\begin{lemma}[始点を固定した評価束の再帰]
+\label{esc-evaluation-recursion}
+\(i\in\ZZ\) を固定し，次の束を再帰的に定める．
+\begin{equation}
+\label{esc-bundle-recursion}
+ M^{(i)}_0=\mathcal O_E,\qquad
+ F^{(i)}_n=M^{(i)}_n\otimes L_{i+n},\qquad
+ M^{(i)}_{n+1}=M_{F^{(i)}_n}\quad(n\geq0).
+\end{equation}
+この再帰は全ての \(n\geq0\) で定義され，
+\(M^{(i)}_n,F^{(i)}_n\) は安定であり，
+\begin{align}
+\label{esc-bundle-numbers}
+ \rank M^{(i)}_n&=2n+1,&\deg M^{(i)}_n&=-4n,\\
+ \deg F^{(i)}_n&=4(n+1),&
+ \mu(F^{(i)}_n)&=2+\frac{2}{2n+1},&
+ h^0(F^{(i)}_n)&=4(n+1).
+ \notag
+\end{align}
+また \(n\geq1\)，\(b>a\) に対し
+\begin{equation}
+\label{esc-tail-vanishing}
+ H^1(E,M^{(i)}_n\otimes L_{a,b})=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\(M^{(i)}_0\) は階数1，次数0の安定束である．
+\eqref{esc-bundle-numbers}を \(n\) で仮定すると，
+直線束によるテンソル積は安定性を保ち，
+\[
+ \deg F^{(i)}_n=-4n+4(2n+1)=4(n+1),\qquad
+ \mu(F^{(i)}_n)>2
+\]
+となる．補題\ref{esc-evaluation-input}により
+\(F^{(i)}_n\) は大域生成され，\(H^1(E,F^{(i)}_n)=0\) である．
+種数1のRiemann--Rochから \(h^0(F^{(i)}_n)=4(n+1)\) を得る．
+評価核は安定であり，その階数と次数はそれぞれ
+\[
+ 4(n+1)-(2n+1)=2n+3,\qquad -4(n+1)
+\]
+となる．これで帰納法が閉じる．
+最後に \(m=b-a\geq1\) とすると，
+\[
+ \mu(M^{(i)}_n\otimes L_{a,b})
+       =4m-\frac{4n}{2n+1}>0
+\]
+なので，\eqref{esc-tail-vanishing}も同補題から従う．
+\end{proof}
+
+\begin{theorem}[任意の次数四の束列の全線型分解]
+\label{esc-koszul-section-algebra}
+\(\mathcal S(E,\underline L)\) は次数1で生成される二次
+\(\ZZ\)-代数であり，左右ともKoszulである．
+各始点 \(i\) に対して
+\[
+ V^{(i)}_n:=H^0(E,F^{(i)}_{n-1})\quad(n\geq1),
+ \qquad \dim V^{(i)}_n=4n
+\]
+と置くと，右単純 \(S_i\) の最小分解は
+\begin{equation}
+\label{esc-linear-resolution}
+ \cdots\longrightarrow V^{(i)}_3\otimes P_{i+3}
+ \longrightarrow V^{(i)}_2\otimes P_{i+2}
+ \longrightarrow V^{(i)}_1\otimes P_{i+1}
+ \longrightarrow P_i\longrightarrow S_i\longrightarrow0
+\end{equation}
+として構成できる．この列は全ての成分 \(j\in\ZZ\) で完全である．
+各始点の行Hilbert級数と単純加群のBetti数は
+\begin{equation}
+\label{esc-hilbert-betti}
+ H_{P_i}(z)=1+\sum_{m\geq1}4m z^m
+       =\frac{(1+z)^2}{(1-z)^2},\qquad
+ \beta_0=1,\quad\beta_n=4n\ (n\geq1)
+\end{equation}
+である．
+\end{theorem}
+
+\begin{proof}
+始点 \(i\) を固定し，束と切断空間の上付き \((i)\) を省略する．
+\(n\geq1\) に対して右 \(\mathcal S\)-加群 \(K^n\) を
+\begin{equation}
+\label{esc-syzygy-components}
+ K^n_j=
+ \begin{cases}
+ H^0(E,M_{n-1}\otimes L_{i+n-1,j})&j\geq i+n,\\
+ 0&j<i+n
+ \end{cases}
+\end{equation}
+で定める．右作用は切断の乗法である．
+特に \(K^1=(P_i)_{>i}\) は増大イデアルであり，
+\[
+ K^n_{i+n}=H^0(E,M_{n-1}\otimes L_{i+n-1})=V_n.
+\]
+切断の乗法から右加群準同型
+\[
+ \alpha_n:V_n\otimes P_{i+n}\longrightarrow K^n
+\]
+を得る．ここで \(\mathcal S\) の次数1生成性はまだ仮定していない．
+\(P_{i+n,j}=H^0(E,L_{i+n,j})\) という定義だけでこの写像は定まる．
+
+この写像の全ての成分を調べる．
+\(j<i+n\) では源も標的も零であり，
+\(j=i+n\) では \((\alpha_n)_j:V_n\otimes\kk\to V_n\) は恒等写像である．
+\(j>i+n\) では \(T=L_{i+n,j}\) と置き，評価列
+\[
+ 0\longrightarrow M_n\longrightarrow V_n\otimes\mathcal O_E
+ \longrightarrow F_{n-1}\longrightarrow0
+\]
+に \(T\) をテンソルする．\eqref{esc-tail-vanishing}から
+\begin{equation}
+\label{esc-component-exact-sequence}
+ 0\longrightarrow H^0(E,M_n\otimes T)
+ \longrightarrow V_n\otimes H^0(E,T)
+ \xrightarrow{(\alpha_n)_j}H^0(E,F_{n-1}\otimes T)
+ \longrightarrow0
+\end{equation}
+が完全になる．左端は \(K^{n+1}_j\)，右端は \(K^n_j\) である．
+これらの写像は切断の乗法と可換なので，成分ごとの列は右加群の完全列
+\begin{equation}
+\label{esc-syzygy-exact-sequence}
+ 0\longrightarrow K^{n+1}\xrightarrow{\iota_{n+1}}
+ V_n\otimes P_{i+n}\xrightarrow{\alpha_n}K^n
+ \longrightarrow0
+\end{equation}
+になる．最低成分では \(K^{n+1}_{i+n}=0\) としており，
+恒等写像の核と一致する．
+
+\(\iota_1:K^1\hookrightarrow P_i\) を自然な包含とし，
+\(d_n=\iota_n\alpha_n\) と置けば，
+\eqref{esc-syzygy-exact-sequence}を接続した列は
+\eqref{esc-linear-resolution}となる．
+従って \(d_nd_{n+1}=0\) であり，その像と核の一致も
+全ての内部成分で既に証明されている．
+固定した \(j\) で非零となる項は \(n\leq j-i\) に限られるので，
+無限列の完全性に逆極限や収束の議論は要らない．
+
+微分の線型性も具体的に分かる．\(n\geq2\) の場合，
+評価核の包含 \(M_{n-1}\hookrightarrow V_{n-1}\otimes\mathcal O_E\) を
+\(L_{i+n-1}\) でテンソルして切断を取ると
+\begin{equation}
+\label{esc-linear-differential}
+ \kappa_n:V_n\hookrightarrow
+ V_{n-1}\otimes H^0(E,L_{i+n-1})
+      =V_{n-1}\otimes\mathcal S_{i+n-1,i+n}
+\end{equation}
+を得る．\(d_n\) は \(\kappa_n\) を右 \(\mathcal S\)-線型に延長した写像であり，
+\(d_1\) も \(V_1=\mathcal S_{i,i+1}\) の乗法である．
+従って全微分の係数は次数1であり，分解は最小かつ線型である．
+
+\(\alpha_1\) の全射性を全ての始点に用いると，
+\(\mathcal S_{ij}\) は隣接成分 \(\mathcal S_{a,a+1}\) の積で生成される．
+二次性もこの分解から直接示せる．
+\(W_a=\mathcal S_{a,a+1}\)，
+\[
+ R_a=\ker(W_a\otimes W_{a+1}\longrightarrow\mathcal S_{a,a+2})
+\]
+と置き，\(T(W)\) を隣接矢空間 \(W_a\) のテンソル \(\ZZ\)-代数とする．
+\eqref{esc-syzygy-components}と \(n=1,2\) の完全列により，
+\(R_i=K^2_{i+2}\) であり，
+\[
+ \ker\bigl(W_i\otimes\mathcal S_{i+1,j}\to\mathcal S_{ij}\bigr)
+       =\im\bigl(R_i\otimes\mathcal S_{i+2,j}
+                    \to W_i\otimes\mathcal S_{i+1,j}\bigr)
+ \quad(j\geq i+2).
+\]
+いま \(f\in\ker(T(W)_{ij}\to\mathcal S_{ij})\) とする．
+その像を \(W_i\otimes\mathcal S_{i+1,j}\) で取ると，
+上の等式により \(\sum r_\nu\otimes c_\nu\) の像として書ける．
+各 \(c_\nu\) をテンソル代数へ持ち上げて \(\sum r_\nu c_\nu\) を引けば，
+残りは
+\(W_i\otimes\ker(T(W)_{i+1,j}\to\mathcal S_{i+1,j})\) に入る．
+\(j-i\) に関する帰納法により全ての関係は \(R_a\) で生成される．
+従って \(\mathcal S=T(W)/(R)\) は二次である．
+
+右Koszul性は構成した線型分解から従う．
+反対代数を \(\mathcal S^{\mathrm{rev}}_{ab}=\mathcal S_{-b,-a}\) と付け直すと，
+これは直線束列 \(L'_a=L_{-a-1}\) の切断代数である．
+同じ議論を適用すると左Koszul性も得る．
+最後に \(\deg L_{i,i+m}=4m>0\) とRiemann--Rochから行Hilbert級数が，
+補題\ref{esc-evaluation-recursion}と最小性からBetti数が従う．
+\end{proof}
+
+\begin{remark}[最低成分における消滅の使い分け]
+\label{esc-boundary-component}
+上の証明で \(H^1(E,M_n)=0\) は使っていない．実際 \(n\geq1\) なら
+\(H^0(E,M_n)=0\)，\(h^1(E,M_n)=4n\) である．
+正の長さのtailに対する \eqref{esc-tail-vanishing}と，
+tailの長さが零の場合の恒等写像とを分けたことが，
+全syzygyの同定に必要である．
+\end{remark}
+
+\begin{corollary}[次数が四以上の場合]
+\label{esc-degree-at-least-four}
+\(\deg L_a\geq4\) を全 \(a\in\ZZ\) で仮定すれば，次数が一定でなくても
+\(\mathcal S(E,\underline L)\) は次数1生成の二次Koszul代数となる．
+分解は \eqref{esc-bundle-recursion}，\eqref{esc-syzygy-components}，
+\eqref{esc-syzygy-exact-sequence}と同じ構成で得るが，
+\(\dim V_n\) は一般には \(4n\) ではない．
+\end{corollary}
+
+\begin{proof}
+\(u_n=\mu(F_n)\) と置く．\(u_0=\deg L_i\geq4\) である．
+\(u_n>2\) なら評価列と種数1のRiemann--Rochから
+\[
+ \mu(M_{n+1})=-\frac{u_n}{u_n-1}\in(-2,-1),\qquad
+ u_{n+1}=\deg L_{i+n+1}-\frac{u_n}{u_n-1}>2
+\]
+となる．従って評価核の安定性が全段で続く．
+正の長さのtailの次数は少なくとも4なので，そのテンソル積との
+\(H^1\) 消滅も全段で続く．定理の完全列と二次性の証明をそのまま適用できる．
+\end{proof}
+
+\begin{proposition}[有限な楕円グラフからの切断代数認識]
+\label{esc-finite-graph-recognition}
+\(p\)-周期の二次 \(\ZZ\)-代数
+\[
+ Q=T(V)/(R),\qquad \dim V_i=4,\quad
+ R_i\subset V_i\otimes V_{i+1},\quad\dim R_i=8
+\]
+を考える．各 \(i\bmod p\) について，次の有限データが与えられているとする．
+\begin{enumerate}
+\item \(E_i\subset\mathbb P(V_i^*)\) は二つの二次式で定まる滑らかな完全交叉である．
+\item \(\tau_i:E_i\xrightarrow{\sim}E_{i+1}\) は同型であり，
+      \(R_i\) の全ての双線型形式はそのグラフ上で零になる．
+\end{enumerate}
+添字を \(p\) 周期で延長する．このとき \(Q\) は次数4の直線束列の
+切断 \(\ZZ\)-代数と同型であり，定理\ref{esc-koszul-section-algebra}の
+Hilbert級数と最小線型分解を持つ．
+\end{proposition}
+
+\begin{proof}
+二次完全交叉のKoszul列と随伴公式から，各 \(E_i\) は連結な種数1の曲線で，
+\(\deg\mathcal O_{E_i}(1)=4\) である．
+\(E=E_0\)，\(\phi_0=\operatorname{id}_E\) とし，
+\(\phi_{i+1}=\tau_i\phi_i\) を全整数で解く．
+負の添字では \(\tau_i^{-1}\) を使うので，各 \(\phi_i:E\to E_i\) は同型である．
+\[
+ L_i=\phi_i^*\mathcal O_{E_i}(1)
+\]
+は次数4の直線束である．完全交叉のイデアルには一次式がなく，
+\(h^0(E_i,\mathcal O_{E_i}(1))=4\) なので，制限と引戻しは同型
+\[
+ V_i\xrightarrow{\sim}H^0(E_i,\mathcal O_{E_i}(1))
+       \xrightarrow{\sim}H^0(E,L_i)
+\]
+を与える．
+グラフ上の零条件は，これらの同型の下で
+\[
+ R_i\subseteq\ker\bigl(H^0(E,L_i)\otimes H^0(E,L_{i+1})
+                      \longrightarrow H^0(E,L_i\otimes L_{i+1})\bigr)
+\]
+という包含になる．定理\ref{esc-koszul-section-algebra}よりこの乗法は全射であり，
+標的は次数8の直線束の切断空間だから次元8である．
+従って右辺の核は \(16-8=8\) 次元であり，\(R_i\) と一致する．
+同定理の二次性により両代数の全関係イデアルが一致し，
+\(Q\simeq\mathcal S(E,\underline L)\) を得る．
+
+ここでは全点スキームがグラフと一致するという主張さえ必要ではない．
+指定した滑らかな楕円グラフ上での零条件と，
+次数1の切断空間の同型，二次関係空間の次元，切断代数の二次性を合わせて用いた．
+これらのうち二次性を省いて，点対応だけから全代数の同型を結論してはいない．
+なお \(\theta=\phi_p\in\Aut(E)\) とすれば
+\(\phi_{i+p}=\phi_i\theta\)，\(L_{i+p}\simeq\theta^*L_i\) となる．
+\(\theta\) が有限位数であることも，\(L_i\) 自身の周期性も仮定していない．
+\end{proof}
+
+\begin{corollary}[小行列式による有限証明書]
+\label{esc-finite-minor-certificate}
+前命題の \(Q\) の各 \(R_i\) の基底を八つの双線型形式で与え，
+片方の変数を固定した \(8\times4\) 評価行列を両方向で作る．
+各 \(i\bmod p\) と両方向において，次の条件を仮定する．
+\begin{enumerate}
+\item 全ての \(3\times3\) 小行列式は四変数の三次形式全体を張る．
+\item 全ての \(4\times4\) 小行列式の線型包は
+      \((f_i,g_i)\kk[x_0,x_1,x_2,x_3]_2\) と一致する．
+      ただし対応する側の曲線
+      \(E_i=V(f_i,g_i)\subset\mathbb P(V_i^*)\) は滑らかな二次完全交叉であり，
+      右側の曲線は次の位置の \(E_{i+1}\) と同じである．
+\end{enumerate}
+このとき前命題の仮定が成立する．従って \(Q\) はKoszulであり，
+その全次数のHilbert級数と最小分解を認識できる．
+これらは有限個の係数行列の階数，二次式のイデアル，滑らかさの検査からなる．
+\end{corollary}
+
+\begin{proof}
+条件1より評価行列の階数は射影空間の全点で3以上である．
+条件2の四次小行列式のイデアルは \((f_i,g_i)(x_0,x_1,x_2,x_3)^2\) なので，
+その射影零点スキームは \(E_i\) である．
+従って \(E_i\) 上では階数が厳密に3となり，核は直線部分束である．
+三次小行列式が可逆な各chartで三つの変数を消去すれば，
+双線型零点対応の射影がこの核直線の射影化であることがスキームとして分かる．
+その射影は \(E_i\) との同型である．反対側にも同じ議論を用いると，
+零点対応は同型 \(E_i\simeq E_{i+1}\) のグラフとなる．
+前命題を適用すればよい．
+\end{proof}
+
+\begin{lemma}[コサイクル捩りとKoszul性]
+\label{esc-cocycle-koszul}
+連結正向き \(\ZZ\)-代数 \(A\) が群 \(G\) による追加の次数付けを持ち，
+\(\mu:G\times G\to\kk^*\) が正規化された二重コサイクルであるとする．
+斉次元に対して積を \(a*b=\mu(g,h)ab\) とした代数 \(A^\mu\) は，
+\(A\) と同時にKoszulとなる．両代数の内部次数付きBetti数も等しい．
+\end{lemma}
+
+\begin{proof}
+増大イデアル \(A_+\) と \(A_0=\bigoplus_i\kk e_i\) によるreduced bar複体を用いる．
+群次数 \(g_1,\ldots,g_n\) の斉次テンソル成分に対し，
+\[
+ c(g_1,\ldots,g_n)
+    =\prod_{r=1}^{n-1}\mu(g_1\cdots g_r,g_{r+1})
+\]
+を掛ける写像を考える．\(n=0,1\) では係数を1とする．
+二重コサイクル恒等式により，隣接する二項を積で結合するとき
+\[
+ c(g_1,\ldots,g_n)
+  =\mu(g_r,g_{r+1})
+    c(g_1,\ldots,g_{r-1},g_rg_{r+1},g_{r+2},\ldots,g_n)
+\]
+が成り立つ．従ってこれらの写像は \(A^\mu\) のbar複体から
+\(A\) のbar複体への鎖同型である．
+始点，終点，内部次数を保つので，\(\Tor\) の各成分が同型になる．
+\end{proof}
+
+\begin{corollary}[Klein二次正規商の一点での独立Koszul認証]
+\label{esc-klein-at-two}
+命題\ref{knp-twisted-point-curve}の二次商を，まずindexed代数として
+\[
+ \mathcal C=A^\circ(2)/(q_{0,i},q_{1,i}:i\in\ZZ)
+\]
+と書き，その四周期折り畳みを \(C=B^\circ(2)/(q_0,q_1)\) とする．
+\(\mathcal C^\mu\) は，そこで計算した四つの滑らかな楕円曲線と同型グラフから
+作る次数4の直線束列の切断 \(\ZZ\)-代数と同型であり，
+\(C^\mu\) はその四周期折り畳みである．
+従って \(\mathcal C,\mathcal C^\mu\) と \(C,C^\mu\) はともにKoszulであり，各始点の行Hilbert級数は
+\((1+z)^2/(1-z)^2\)，右単純の第 \(n\geq1\) Betti数は \(4n\) である．
+この商のKoszul性の証明には，\(B^\circ(2)\) のAS性や，
+\(q_0,q_1\) の全次数正則性を仮定しない．
+\end{corollary}
+
+\begin{proof}
+元の六つの関係に \(q_0,q_1\) を加えた八行は，
+全四位置で有理数上の階数8を持つ．
+文字 \(a\in\{0,1,2,3\}\) をその二進表示により
+\(K=(\mathbb Z/2)^2\) の次数とすると，各行は斉次である．
+例えば位置0，1での八行の群次数は
+\((0,1,2,3,1,0,2,3)\)，位置2，3では
+\((0,1,2,3,1,0,3,2)\) である．
+従って表示された符号による捩りは，この追加次数付けの実際のコサイクル捩りである．
+\(\mu^{-1}=\mu\) なので，積の捩りと関係式の逆係数による捩りの符号は同じである．
+
+命題\ref{knp-twisted-point-curve}は，捩った八関係について，
+全四位置・両方向の三次小行列式が全20次元の空間を張ること，
+四次小行列式の空間が指定された二次完全交叉イデアルの次数4部分と一致すること，
+および四曲線の滑らかさを有理数上の有限計算で認証している．
+よって系\ref{esc-finite-minor-certificate}を \(\mathcal C^\mu\) に適用できる．
+ここでは命題\ref{knp-local-regular-sequence}のAS特殊点からの全次数下界を使わない．
+\(\mathcal C^\mu\) と切断代数との同型，そのKoszul性，Hilbert級数とBetti数が従い，
+補題\ref{esc-cocycle-koszul}から \(\mathcal C\) にも同じ結論を得る．
+四周期表示を折り畳むと，始点 \(i\) の第 \(n\) 項
+\(V_n^{(i)}\otimes P_{i+n}\) は
+\(V_n^{(i)}\otimes e_{i+n\bmod4}C(-n)\) に対応する．
+各内部次数の成分と微分を保つので，折り畳み \(C\) と \(C^\mu\) にも
+完全な最小線型分解と同じHilbert級数・Betti数を得る．
+\end{proof}
+
+\paragraph{有限AS認識への接続と適用範囲．}
+ここで完成したのは，有限な楕円グラフのデータから商全体を同定し，
+その全最小分解を認証する部分である．
+二次正規列で切った商を使って未知のambient代数をAS認識するには，
+正規性，必要な有限次数での単射性，および双対に関する条件を別に検査し，
+正規拡大の認識定理へ接続する必要がある．
+本節の一般定理は任意の直線束列を扱うが，
+系\ref{esc-klein-at-two}の具体的適用は \(t=2\) における有限データに基づく．
+同補完曲線の全てのパラメータで同じグラフ条件が成立することや，
+全AS locusをこの一点の計算から結論していない．
