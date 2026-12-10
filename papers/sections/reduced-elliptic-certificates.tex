@@ -1,0 +1,444 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.25
+\subsection{被約な種数一曲線の共通多重次数による統一認証}
+\label{rec-section}
+
+個別の退化型に対する切断証明書を，被約な二次完全交叉全体へまとめる．
+新たに扱うのは，直線と有理正規三次曲線の和，および二次曲線と二直線の和を含む．
+ただし，同じ抽象曲線の異なる成分を任意に交換した束列まで許すのではなく，
+\emph{全ての束の多重次数が一致する}という条件を維持する．
+この条件は，全成分次数が等しかった二conic型・四直線型では自動的だったが，
+多重次数 \((1,3)\)，\((2,1,1)\) の型では別途確認する必要がある．
+
+\paragraph{既存の証明との関係．}
+以下の導手による曲線型の整理と，次数二の鉛筆へ下げる評価核のfiltrationは，
+公開研究nc-p3の
+\href{https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/elliptic_reversible_pencil.tex}{固定出典の楕円鉛筆節}
+の \texttt{prop:elliptic-pencil-polygons}，および
+\href{https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/additive_pencil_boundary.tex}{加法境界節}
+の \texttt{thm:additive-degree-balance}，\texttt{cor:reduced-quartic-conductor}
+にある証明を，任意の束列と有限認識の入力へ合わせたものである．
+そこでは二束を交互に並べる鉛筆構成が主対象であるが，
+切断代数のKoszul性の部分は交互性を用いない．
+本節では必要な論証を全て記し，nc-p3の全分類や全依存計算を前提にしない．
+定理\ref{uec-koszul-section-algebra}は非被約曲線も含む一般証明を与えるが，
+本節の初等的な別証明は，被約の場合に用いる束の具体的なfiltrationを明示する．
+このfiltrationや曲線型の整理を新規成果とは扱わず，
+任意列版・有限認識との組合せの初出も未確認とする．
+
+\paragraph{仮定．}
+\(E\) は複素数体上の被約・連結なGorenstein射影曲線で，
+\[
+ p_a(E)=1,\qquad \omega_E\simeq\mathcal O_E
+\]
+とする．既約成分を \(E_a\)，\(1\leq a\leq m\) と書く．
+正整数の列 \(d=(d_a)\)，\(\sum_a d_a=4\) を固定する．
+直線束列 \((L_i)_{i\in\ZZ}\) は全て
+\begin{equation}
+\label{rec-common-multidegree}
+ \deg(L_i|_{E_a})=d_a\qquad(i\in\ZZ,\ 1\leq a\leq m)
+\end{equation}
+を満たすものとする．成分の次数には通常の可逆層の次数を用いる．
+特に，\(E\subset\mathbb P^3\) が被約な二次完全交叉なら，
+\(d_a=\deg E_a\) としてこの仮定を適用できる．
+
+\begin{lemma}[被約な自明双対化種数一曲線の形]
+\label{rec-conductor-types}
+上の \(E\) は，次のいずれかである．
+\begin{enumerate}
+ \item 滑らかな楕円曲線．
+ \item 正規化の射影直線を節点で環状につないだ曲線．
+  一成分の場合は，一つの射影直線の相異なる二点を同一視した既約節点曲線である．
+ \item 正規化が \(m\) 本の射影直線で，それらが一つの特異点だけで交わる曲線．
+  各枝の局所座標を \(t_a\) と適切に選ぶと，その完備局所環は
+  \begin{equation}
+  \label{rec-additive-local-ring}
+  \left\{(f_a)\in\bigoplus_{a=1}^m\kk[[t_a]]:
+       f_a(0)=c\text{ は共通},\quad\sum_a f_a'(0)=0\right\}
+  \end{equation}
+  である．\(m=1\) は尖点，\(m=2\) はtacnodeを表す．
+\end{enumerate}
+本節の正の多重次数条件の下では，成分数は高々四である．
+\end{lemma}
+
+\begin{proof}
+正規化を \(\nu:\widetilde E\to E\)，導手を
+\(\mathfrak c=\mathcal Hom_E(\nu_*\mathcal O_{\widetilde E},\mathcal O_E)\)
+とする．\(E\) がGorensteinであるため，有限射の双対性から
+\[
+ \nu_*\omega_{\widetilde E}
+ =\mathcal Hom_E(\nu_*\mathcal O_{\widetilde E},\omega_E)
+ \simeq\mathfrak c
+\]
+となる．正規化の成分 \(\widetilde E_a\) 上で導手を
+\(\mathcal O_{\widetilde E_a}(-D_a)\) と書けば，
+\[
+ \deg D_a=2-2g(\widetilde E_a).
+\]
+従って各正規化成分の種数は高々一である．種数一の成分があれば
+その導手因子は零なので，他成分とも特異点とも交わらない．
+連結性から滑らかな楕円曲線の場合となる．
+以下では全ての正規化成分が \(\mathbb P^1\) で，\(\deg D_a=2\) である．
+
+特異点 \(p\) の枝数を \(b_p\)，正規化の余長を \(\delta_p\) とする．
+各局所環は，正規化の各枝で定数項が一致する部分環に含まれるので
+\(\delta_p-b_p+1\geq0\) である．成分と特異点からなる接続グラフを \(\Gamma\) とすると，
+正規化の構造層の完全列とEuler標数から
+\begin{equation}
+\label{rec-genus-decomposition}
+ 1=p_a(E)=b_1(\Gamma)+\sum_p(\delta_p-b_p+1)
+\end{equation}
+を得る．
+
+全局所寄与が零なら，局所環は定数項の一致だけを課す環である．
+枝数 \(b\geq2\) のこの環の導手の正規化側余長は \(b\) である．
+一方，一次元Gorenstein局所環ではこの余長は \(2\delta\) である．
+この等式は \(0\to R\to\widetilde R\to T\to0\) を双対化すると，
+\(R/\mathfrak c\simeq\operatorname{Ext}^1_R(T,R)\) が長さ \(\delta\) を持つことから従う．
+ここでは \(\widetilde R\) は極大Cohen--Macaulay加群なので
+\(\operatorname{Ext}^1_R(\widetilde R,R)=0\) を用いる．
+従って \(b=2(b-1)\)，すなわち \(b=2\) で，特異点は節点に限られる．
+各正規化成分の導手次数が二なので，配置は環状となる．
+
+残る場合は一つの特異点の局所寄与が一で，\(\Gamma\) は木である．
+他の特異点があれば，上の議論によりそれは節点であり，木の辺として曲線を分離する．
+その節点の片側の連結部分曲線 \(Z\) は，式\eqref{rec-genus-decomposition}から
+算術種数零となる．節点を \(q\) とすれば
+\(\omega_E|_Z\simeq\omega_Z(q)\) の次数は \(-2+1=-1\) であり，
+\(\omega_E\simeq\mathcal O_E\) に反する．
+従って特異点は一つしかない．木の条件から各正規化成分はその点で一枝だけを持つ．
+
+各枝の導手は \((t_a^2)\) である．枝数を \(m\) とすると \(\delta=m\) なので，
+導手で割った局所環は，共通定数項と一次係数の \((m-1)\) 次元超平面からなる．
+この超平面を定める一次関係の全係数は非零である．
+ある枝の係数が零なら，その枝だけの一次項が局所環に入り，
+その枝での導手次数が一以下となってしまうからである．
+各 \(t_a\) を定数倍して関係を \(\sum_a f'_a(0)=0\) とできる．
+これで式\eqref{rec-additive-local-ring}を得る．
+最後に \(d_a\geq1\)，\(\sum_a d_a=4\) から \(m\leq4\) である．
+\end{proof}
+
+\begin{lemma}[非負多重次数の消滅と生成]
+\label{rec-nef-line-bundles}
+\(B\) を \(E\) 上の直線束とし，各成分次数が非負とする．
+\(\deg B>0\) なら \(H^1(E,B)=0\)，従って \(h^0(E,B)=\deg B\) である．
+\(\deg B\geq2\) なら \(B\) は大域生成される．
+\end{lemma}
+
+\begin{proof}
+\(\omega_E\simeq\mathcal O_E\) なので \(H^1(E,B)=H^0(E,B^{-1})^*\) である．
+\(B^{-1}\) の切断は，\(B\) が正次数を持つ成分上で零となる．
+次数零の成分で非零な切断は至るところ非零なので，
+交点での値の一致と連結性により零性が全成分へ伝わる．
+従って \(H^0(E,B^{-1})=0\) である．Riemann--Rochから切断数の式を得る．
+滑らかな楕円曲線での大域生成性は，任意の点 \(p\) について
+\(\deg B(-p)>0\) と上の消滅を使えば従う．
+
+環状曲線の場合，各成分の切断は二つの端点で定数倍を介して貼り合わされる．
+正次数の成分が二つ以上あれば，各正次数成分で両端の値を独立に指定でき，
+次数零の成分の鎖では値を定数倍で引き継げる．
+従って節点で非零な切断を選べる．次数一の成分の内部の点でも，
+その二つの端点値を選んで非零にできる．次数二以上の成分の内部では，
+両端で消える切断によっても生成できる．
+正次数の成分が一つだけなら，その次数は二以上である．
+その成分の両端値には一つの非零比例条件があるだけであり，
+共通値を非零にする切断と両端で消える切断により，全ての点で生成できる．
+既約節点曲線も同じ一成分の議論に含まれる．
+
+一つの多重点を持つ型では，各枝で切断を多項式として書く．
+直線束の自明化を合わせると，貼合せ条件は共通定数項 \(c\) と一次係数 \(v_a\) に対する
+\[
+ \sum_a v_a=\lambda c
+\]
+という一式である．これは式\eqref{rec-additive-local-ring}の単元による貼合せから従う．
+正次数の枝があるので，共通値を非零に指定して一次係数を調整でき，特異点で生成する．
+次数二以上の枝の他の点では，二重原点で消える多項式により生成できる．
+次数一の枝では，別の正次数の枝があれば両者の一次係数を調整して生成できる．
+別の正次数の枝がない場合には，総次数二以上に反するのでこの場合は起こらない．
+次数零の枝では，共通値が非零の切断で生成する．
+いずれも全ての閉点のfiberで生成するため，Nakayamaの補題により層として大域生成される．
+\end{proof}
+
+\begin{lemma}[評価核の有限なfiltration型]
+\label{rec-evaluation-filtration}
+\(B\) の多重次数 \(b=(b_a)\) が
+\[
+ 0\leq b_a\leq d_a,\qquad 2\leq\sum_a b_a\leq4
+\]
+を満たすとする．評価核 \(M_B\) は直線束によるfiltrationを持ち，
+その商は次のいずれかである．
+\begin{enumerate}
+ \item 非負の多重次数 \(b'\leq d\)，総次数二の直線束 \(D\) の逆束 \(D^{-1}\)．
+ \item \(d_a>0\) の成分上の滑らかな点 \(p\) に対する \(\mathcal O_E(-p)\)．
+\end{enumerate}
+また，上の条件を満たす直線束でfiltrationされたベクトル束 \(G\) は
+大域生成され，\(H^1(E,G)=0\) であり，その評価核も上の二種類の商でfiltrationされる．
+\end{lemma}
+
+\begin{proof}
+\(B\) の総次数が二なら，補題\ref{rec-nef-line-bundles}より
+\(h^0(B)=2\) かつ大域生成である．従って評価列は
+\[
+ 0\longrightarrow B^{-1}\longrightarrow H^0(B)\otimes\mathcal O_E
+ \longrightarrow B\longrightarrow0
+\]
+であり，最初の主張を得る．
+総次数が三以上なら，正次数の成分上の滑らかな点 \(p\) を一つ選ぶ．
+\(B(-p)\) はなお非負多重次数・総次数二以上なので，
+その評価写像は全射，\(H^1(B(-p))=0\) である．
+\(B(-p)\) と \(B\) の評価列を比較すると，商の評価は
+\(\mathcal O_E\to B|_p\) となり，核は \(\mathcal O_E(-p)\) である．
+従って
+\[
+ 0\longrightarrow M_{B(-p)}\longrightarrow M_B
+ \longrightarrow\mathcal O_E(-p)\longrightarrow0
+\]
+が完全である．この操作を総次数二まで繰り返す．
+
+最後に \(0\to G'\to G\to G''\to0\) で，両端の \(H^1\) が零かつ
+大域生成なら，中項も同じ性質を持つ．切断列と三つの評価写像の図式に
+蛇の補題を適用すると
+\(0\to M_{G'}\to M_G\to M_{G''}\to0\) を得る．
+filtrationの長さによる帰納法で一般の \(G\) の主張が従う．
+\end{proof}
+
+\begin{theorem}[共通の正多重次数を持つ任意の束列]
+\label{rec-koszul-section-algebra}
+式\eqref{rec-common-multidegree}を満たす任意の束列に対し，
+切断 \(\ZZ\)-代数 \(\mathcal S(E,\underline L)\) は次数一生成の二次代数であり，
+左右Koszulである．各始点の行Hilbert級数と単純加群の最小分解のBetti数は
+\[
+ H(z)=\frac{(1+z)^2}{(1-z)^2},\qquad
+ \beta_0=1,\qquad\beta_n=4n\quad(n\geq1)
+\]
+となる．束列の交互性・周期性は仮定しない．
+\end{theorem}
+
+\begin{proof}
+始点 \(i\) を固定し，\(M_0=\mathcal O_E\)，
+\[
+ F_n=M_n\otimes L_{i+n},\qquad
+ M_{n+1}=\ker\bigl(H^0(E,F_n)\otimes\mathcal O_E\to F_n\bigr)
+\]
+と再帰的に定める．\(F_0=L_i\) は補題\ref{rec-evaluation-filtration}の
+非負多重次数の範囲に入る．同補題により \(M_{n+1}\) は
+\(D^{-1}\) または \(\mathcal O_E(-p)\) という商でfiltrationされる．
+これに次の束 \(L_{i+n+1}\) を掛けると，商の多重次数は
+\[
+ d-b'\quad\text{または}\quad d-e_a
+\]
+となり，いずれも \(0\leq b\leq d\) を満たし，総次数はそれぞれ二または三である．
+従って \(F_{n+1}\) は同じ種類の非負直線束でfiltrationされる．
+これが全ての \(n\) での大域生成性と \(H^1(E,F_n)=0\) を証明する．
+局所自由束への全射の核は局所自由なので，全ての \(M_n\) もベクトル束である．
+
+rankと次数の加法性および \(\chi(\mathcal O_E)=0\) から，帰納的に
+\[
+ \rank M_n=2n+1,\qquad \deg M_n=-4n,
+ \qquad h^0(E,F_n)=\deg F_n=4(n+1)
+\]
+を得る．さらに，正の長さ \(r=b-a\) のtail \(L_{a,b}\) を
+\(M_n\) のfiltrationに掛けると，各商の多重次数は
+\(rd-b'\) または \(rd-e_c\) である．これは非負で総次数は
+\(4r-2\) または \(4r-1\) だから，補題\ref{rec-nef-line-bundles}により
+\begin{equation}
+\label{rec-positive-tail-vanishing}
+ H^1(E,M_n\otimes L_{a,b})=0\qquad(b>a)
+\end{equation}
+となる．\(n=0\) も同じ補題を直接使えばよい．
+
+あとは式\eqref{esc-syzygy-components}の実加群 \(K^n\) を用いる．
+最小次数の成分では評価写像が恒等写像となり，それより上の成分では
+式\eqref{rec-positive-tail-vanishing}から
+\[
+ 0\longrightarrow K^{n+1}_j\longrightarrow
+ H^0(E,F_{n-1})\otimes\mathcal S_{i+n,j}
+ \longrightarrow K^n_j\longrightarrow0
+\]
+が完全となる．接続して単純加群の最小線型分解を得る．
+その第一段と第二段から次数一生成性と二次性も従う．
+逆順の束列も同じ共通多重次数を持つため，反対代数についても同じ証明が適用できる．
+\(h^0(E,L_{i,i+r})=4r\) と上の数値式からHilbert級数とBetti数を得る．
+\end{proof}
+
+\begin{corollary}[被約四次曲線のグラフ認識]
+\label{rec-finite-graph-recognition}
+四次元の矢空間と八次元の二次関係空間を持つ周期的な二次 \(\ZZ\)-代数 \(C=T(V)/(R)\) を考える．
+各位置に被約な二次完全交叉 \(E_i\subset\mathbb P(V_i^*)\) と同型
+\(\tau_i:E_i\to E_{i+1}\) があり，全二次関係がそのグラフ上で消えるとする．
+さらに \(\tau_i\) は成分ごとの埋込み次数を保つとする．
+すなわち，全ての既約成分 \(Z\subset E_i\) について
+\[
+ \deg\mathcal O_{E_i}(1)|_Z
+ =\deg\tau_i^*\mathcal O_{E_{i+1}}(1)|_Z
+\]
+を仮定する．このとき \(C\) は対応する切断 \(\ZZ\)-代数と全次数で同型であり，
+二次・左右Koszulで，行Hilbert級数は \((1+z)^2/(1-z)^2\) である．
+実際のコサイクル捩り \(C^\mu\) にこれらの仮定が成立する場合も，
+\(C\) の左右Koszul性と同じ行Hilbert級数が従う．
+\end{corollary}
+
+\begin{proof}
+\(E=E_0\)，\(\phi_0=1\)，\(\phi_{i+1}=\tau_i\phi_i\) とし，
+\(L_i=\phi_i^*\mathcal O_{E_i}(1)\) と置く．次数保存により
+全 \(L_i\) の多重次数は \(d_a=\deg\mathcal O_{E_0}(1)|_{E_a}\) に一致する．
+完全交叉の随伴公式により \(\omega_E\simeq\mathcal O_E\)，\(p_a(E)=1\) である．
+前定理を適用すると切断代数は二次かつ左右Koszulとなる．
+各位置の二積は全射で，核の次元は \(16-8=8\) である．
+指定された八次元関係空間はグラフ上で消えるためこの核に含まれ，従って一致する．
+両代数の二次性から全次数の同型を得る．
+コサイクル捩りについては補題\ref{esc-cocycle-koszul}を用いる．
+\end{proof}
+
+\begin{lemma}[非被約四次完全交叉の被約台の導手次数]
+\label{rec-nonreduced-support}
+\(X\subset\mathbb P^3\) を非被約な二次完全交叉，\(F=X_{\mathrm{red}}\) とする．
+\(F\) は連結で，各既約成分は抽象曲線として \(\mathbb P^1\) に同型である．
+正規化上の \(F\) の導手因子は，各成分で次数二以下である．
+\end{lemma}
+
+\begin{proof}
+完全交叉 \(X\) は純一次元Cohen--Macaulayで，embedded成分を持たない．
+非被約性は少なくとも一つのgeneric multiplicityが二以上であることを意味する．
+\(F\) の既約成分を \(C_a\)，generic multiplicityを \(m_a\) とすると
+\[
+ \sum_a m_a\deg C_a=4,\qquad \deg F=\sum_a\deg C_a\leq3.
+\]
+完全交叉の構造層のKoszul列から \(H^0(X,\mathcal O_X)=\kk\) なので，
+\(X\) とその台 \(F\) は連結である．
+\(F\) に次数三の既約成分があれば \(F\) はその成分だけであり，
+\(4=3m_a\) となって矛盾する．
+従って各成分は直線または滑らかな平面二次曲線であり，抽象曲線としては \(\mathbb P^1\) である．
+
+\(F\) が次数三で一平面 \(H\) に含まれる場合も起こらない．
+\(X\) の二つの定義二次式は \(F\) 上で消えるので，平面への制限は零である．
+平面上の非零二次式は，被約な次数三の曲線全体を含めないからである．
+従って二つの二次式はともに \(H\) の定義一次式を因子に持ち，完全交叉に反する．
+
+残る台は次の形で尽くされる．次数一なら直線，次数二なら滑らかな二次曲線，
+または一点で交わる二直線である．次数三なら，平面外の直線と二次曲線が一点で交わる形，
+または非平面的な三直線の連結配置である．前者の交叉は横断的で，通常節点となる．
+三直線は二つの相異なる節点を持つ鎖，または一点に集まる三本の独立方向の直線である．
+三角形や共面の三直線は，既に除いた平面次数三の場合である．
+
+節点の導手は各枝の一次イデアルであり，鎖の中央成分には節点が二つある．
+三本の独立方向が一点で交わる場合の完備局所環は，
+\(\kk[[t_1]]\oplus\kk[[t_2]]\oplus\kk[[t_3]]\) の共通定数項を持つ部分環である．
+従ってその導手も各枝の一次イデアルである．
+滑らかな台の導手は零因子であり，いずれの場合も成分ごとの導手次数は二以下となる．
+\end{proof}
+
+\begin{lemma}[全四次完全交叉の次数保存を被約台上の平方で有限検査する]
+\label{rec-balance-square-test}
+この補題では \(X\subset\mathbb P^3\) を，被約とは限らない二次完全交叉とする．
+\(F=X_{\mathrm{red}}\)，その既約成分を \(C_a\)，\(X\) のgeneric multiplicityを \(m_a\) とする．
+\(K\) は \(X\) 上の直線束で，重み付き総次数
+\[
+ \sum_a m_a\deg(K|_{C_a})=0
+\]
+を満たすものとする．次は同値である．
+\begin{enumerate}
+ \item \(K\) の全成分次数が零である．
+ \item \(H^0(F,(K|_F)^{\otimes2})=0\)，または評価写像
+ \[
+ H^0(F,(K|_F)^{\otimes2})\otimes\mathcal O_F
+       \longrightarrow (K|_F)^{\otimes2}
+ \]
+ が全射である．
+\end{enumerate}
+従って，グラフ上の \(K=\mathcal O(-1,1)|_{\Gamma_\tau}\) にこの条件を用いれば，
+同型 \(\tau\) の成分ごとの埋込み次数保存を判定できる．
+これは有限型の曲線・グラフ族における有効可構成条件である．
+\end{lemma}
+
+\begin{proof}
+全成分次数が零なら，\((K|_F)^{\otimes2}\) の非零切断は各成分上で至るところ非零となる．
+一成分で零なら交点と連結性により全成分で零になるからである．
+従って非零切断があれば \((K|_F)^{\otimes2}\simeq\mathcal O_F\) であり，評価は全射となる．
+
+逆に成分次数が全て零でなければ，\(m_a>0\) と重み付き総次数零の条件から，
+正次数の成分と負次数の成分がある．この場合 \(F\) は可約である．
+\(X\) が被約なら補題\ref{rec-conductor-types}，
+非被約なら補題\ref{rec-nonreduced-support}により，
+各既約成分は \(\mathbb P^1\) に同型で，正規化側の導手因子 \(D_a\) の次数は二以下である．
+\(\deg(K|_{C_a})=e>0\) の成分を取ると
+\[
+ \deg\bigl(K^{\otimes2}|_{C_a}(-D_a)\bigr)=2e-\deg D_a\geq0.
+\]
+この束の非零切断を他成分上で零として延長すると，導手の定義により
+\((K|_F)^{\otimes2}\) の非零大域切断を得る．
+一方，負次数の成分上では全ての大域切断が零なので，評価写像は全射でない．
+これで同値を得る．\(K|_F\) の重みなし総次数が零であるとは仮定していない．
+
+グラフの場合，\(\tau\) は \(X\) ともう一つの次数四の完全交叉との同型である．
+二つの超平面束はともに重み付き総次数四を持つため，その比である \(K\) は上の総次数零条件を満たす．
+
+有効性には，被約台を表す有限incidenceを使う．以下の議論は
+fiberごとの根基を基礎全体の一度の被約化で置き換えない．
+まず \(X=V(q_1,q_2)\) のJacobian行列の全 \(2\times2\) minorを加えた特異部分スキームが，
+射影次元零以下であるという条件を計算する．標数零では各被約成分がgenericに滑らかであり，
+完全交叉はembedded成分を持たないので，これは \(X\) が被約であることと同値である．
+この枝では \(F=X\) とする．特異部分の射影次元は，飽和イデアルの
+Hilbert多項式またはcomprehensive Gr\"obner分割によって有限に判定できる．
+
+非被約の枝では，補題\ref{rec-nonreduced-support}に現れる台の候補を加える．
+具体的には，高々三本の相異なる直線の和，滑らかな二次曲線，
+および滑らかな二次曲線と一本の直線の和という有限型のパラメータ空間を用いる．
+直線はGrassmann多様体，二次曲線は平面とその上の非退化二次式でパラメータ化できる．
+各候補 \(F\) のイデアルは，相異なる既約成分の根基イデアルの交叉として作る．
+二つのイデアルの交叉を補助変数による消去で計算し，comprehensive Gr\"obner分割を行えば，
+各fiberで正しい交叉イデアルを表す有限層化を得る．
+従って各fiberが被約であることは構成から分かる．候補には余分な配置を含めてよい．
+次の二つの層イデアルの包含を課す：
+\begin{equation}
+\label{rec-support-incidence}
+ \mathcal I_X\subseteq\mathcal I_F,\qquad
+ \mathcal I_F^{\,4}\subseteq\mathcal I_X.
+\end{equation}
+候補 \(F\) は被約なので，この二式は台の一致 \(F=X_{\mathrm{red}}\) を含意する．
+これらは四つの標準affine chartでイデアル所属として検査でき，
+同値に射影飽和後の斉次イデアル所属を用いてもよい．
+斉次座標環の頂点にのみ支持されるtorsionを，層の包含と混同しない．
+
+逆に，真の被約台は式\eqref{rec-support-incidence}を満たす．
+実際，\(\mathcal N=\mathcal I_F/\mathcal I_X\subset\mathcal O_X\) をnilradicalとする．
+各成分のgeneric pointにおける \(\mathcal O_X\) は長さ \(m_a\leq4\) の局所Artin環であり，
+その極大イデアルの \(m_a\) 乗は零である．従って \(\mathcal N^4\) は全generic pointで零となる．
+一方，\(\mathcal O_X\) は純一次元なので，その非零部分加群が零次元に支持されることはない．
+実際，その非零部分加群の関連素イデアルは \(\mathcal O_X\) の関連素イデアルでもあり，
+従っていずれも極小素イデアルである．
+よって \(\mathcal N^4=0\) であり，第二の包含を得る．
+全ての非被約fiberに候補が存在することは補題\ref{rec-nonreduced-support}から従う．
+これで，真の被約台を正確に表す有限incidenceが構成された．
+
+候補 \(F\) とその上のグラフを基礎上で平坦にする有限層化を先に取る．
+グラフ上の可逆層もその層で基礎上平坦となる．
+グラフをこの \(F\) 上へ引き戻せば，被約グラフ上の
+\(\mathcal O(-2,2)\) の有限な多重斉次加群表示を得る．
+射影的なコホモロジー計算を有限複体へ帰着し，その項とコホモロジーについて
+基底変更が成立する有限可構成層化を取る．例えば標準affine被覆の\v{C}ech複体を，
+各層の有効な正則性の上界で有限部分に置き換えて計算できる．
+各層で \(H^0\) と評価写像を有限行列として構成する．
+\(H^0=0\) は階数条件であり，評価の全射性は余核の台の射影像が空である条件である．
+後者も有限Gr\"obner計算と射影消去で判定できる．
+最後に補助的な台のパラメータを忘れる可構成像を取る．
+候補は全て真の被約台を与え，各fiberにその候補が存在するため，
+像として得られる条件は求める次数保存と必要十分に一致する．
+\end{proof}
+
+\begin{remark}[平方を用いる理由]
+二節点で交わる二本の \(\mathbb P^1\) 上で，多重次数 \((1,-1)\) の束 \(K\) は
+\(H^0(K)=0\) となる．負成分では零で，正成分では二節点で消えなければならず，
+次数一ではそのような非零切断がないからである．
+従って補題\ref{rec-balance-square-test}の平方を \(K\) 自身で置き換えると誤る．
+\end{remark}
+
+\paragraph{この統一で解消したことと残ること．}
+被約な二次完全交叉の曲線型をさらに列挙して切断定理を作る必要はなくなった．
+共通の正多重次数の下で，整な型，二有理成分型，三成分型，四成分型を一つの
+評価核filtrationで扱える．既存の安定性・分裂型・書換えによる個別証明は，
+より詳しい束の構造や明示基底を与える別証明として保持する．
+次数保存の有限検査は，補題\ref{rec-balance-square-test}により非被約な完全交叉にも及ぶ．
+非被約の場合のKoszul性には定理\ref{uec-koszul-section-algebra}を用いる．
+成分次数を変える束列，二正規族の一般存在，および全AS候補の被覆は，
+これらの共通多重次数定理だけでは解決されない．

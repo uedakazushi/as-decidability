@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.24}
+\date{2026年12月11日\quad v0.25}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,10 +51,12 @@ fiberごとの認証域を有効可構成集合として決定する．
 
 四次元では，二つの二次正規族，共通対合，商の曲線と実際の同型グラフを
 同時に記録する有限incidenceを構成し，その像を有効可構成なAS認証域とする．
-商の全次数の性質は，整な楕円四次曲線，長さ二で交わる二有理成分，
-四直線の輪，一頂点型，二重二次曲線上の任意の所定次数束列について
-独立に証明する．整な節点・尖点型にはBurban--Kreu\ss lerの
-spherical対象の分類を用い，二成分型では接触する交叉も扱う．
+商の全次数の性質は，被約性を仮定しない任意の二次完全交叉曲線上で，
+超平面束と同じ成分次数を持つ任意の直線束列について独立に証明する．
+Hern\'andez Ruip\'erezらのFourier--Mukai半安定性保存定理を用い，
+全ての評価核の再帰と最小線型分解を一括して構成する．
+成分次数の保存自体も，被約グラフ上の直線束の平方の
+切断・評価写像による有効可構成条件に帰着する．
 グラフの判定は射影イデアルの一致と三次小行列式の次数九での条件へ帰着する．
 この射影座標の次数を非可換Koszul認識の内部次数と混同しない．
 
@@ -470,27 +472,39 @@ AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
 （系\ref{kcd-transcendental-fibres}）．
 一般のPI性の否定や全中心の表示までは主張していない．
 
-幾何的商を有限証明書として使う範囲は，滑らかな曲線に限られない．
-整な二次完全交叉上の安定ベクトル束について，評価写像のconeは
-spherical twistであり，Burban--Kreu\ss ler\cite[Proposition~4.13]{BK06}の
-分類と負のrankから安定ベクトル束のshiftとなる．
-このことにより，既約節点・尖点型でも任意の次数4束列の
-二次性と左右Koszul性を認証する（定理\ref{iec-koszul-section-algebra}）．
-また二有理成分の制限完全列は，交叉スキームが長さ2であれば閉じるため，
-二つの節点と一つのtacnodeを同時に扱える
-（定理\ref{nec-koszul-section-algebra}）．
+幾何的商を有限証明書として使う範囲は，非被約を含む全ての二次完全交叉曲線に及ぶ．
+\(E\) 上の次数四の超平面束を \(H\) とし，任意の束列 \((L_i)\) に
+成分ごとの数値同値 \(L_i\equiv H\) を仮定する．
+Hern\'andez Ruip\'erez--L\'opez Mart\'in--S\'anchez G\'omez--Tejero Prieto
+\cite[Proposition~1.13, Theorem~1.20]{HRLST09}の対角イデアルによる
+Fourier--Mukai変換はSimpson半安定性を保つ．
+構造層の半安定性と，\(L_i\) によるtensorが全ての傾きを1増やすことを併用すると，
+評価核 \(M_n\) のrankとEuler標数は \((2n+1,-4n)\) となる．
+次の評価束 \(M_n\otimes L_{i+n}\) のSimpson傾きは
+\((n+1)/(2n+1)>1/2\) であり，必要な \(1/4\) の閾値を全段で上回る．
+従って二次性と左右Koszul性，線型Betti数 \(4n\) を得る
+（定理\ref{uec-koszul-section-algebra}）．
+これは既知の半安定性保存から本稿で導く系であり，その定式化の新規性は未確定である．
+被約曲線の評価核filtrationによる初等的な別証明，
+および四重直線の任意の非定常係数に対する明示PBW表示も与える
+（定理\ref{rec-koszul-section-algebra}，定理\ref{qll-koszul-section-algebra}）．
 
-これらと四直線・ribbonの証明書を合わせ，四次元Frobenius候補上に
-関係，二正規族，共通対合，固定有限群の捩り，曲線，実際のグラフを
+これにより四次元Frobenius候補上に，関係，二正規族，共通対合，
+固定有限群の捩り，任意の二次完全交叉，実際のグラフを
 同時に置く有限incidenceを構成する（定理\ref{gic-effective-incidence}）．
-整な完全交叉である条件は，直線または平面conicを含む二つの
-固有incidenceの像を除く有効開条件になる（補題\ref{gic-integral-pencil}）．
 グラフは射影飽和イデアルの一致と
 \(I_3(M)_9=k[x_0,x_1,x_2,x_3]_9\) で正確に判定できる
 （命題\ref{gic-exact-graph}）．
-証明書を忘れた像と，指定候補族におけるその補集合を有効に決定できるが，
-補集合を非ASとは結論しない．特に二次族の周期制約を保ち，
-最小周期4には別の型の証明書を要する．
+成分次数保存は，被約グラフ上の \(\mathcal O(-2,2)\) に対し，
+切断空間が零か評価写像が全射かを検査すればよい
+（補題\ref{rec-balance-square-test}）．
+直線と三次曲線を交換する明示グラフはこの次数条件を満たさず，
+同型グラフだけから数値同値を推論できない．さらにその交互切断代数の
+二次双対は自由二矢代数へ全射するため，この切断代数は非Koszulとなる
+（例\ref{gic-unbalanced-exact-graph}）．
+証明書を忘れた像と指定候補族内の補集合は有効可構成であるが，
+補集合を非ASとは結論しない．特に二次族の周期制約は残り，
+最小周期四には別の型の証明書が必要である．
 
 中心上の有限性を使わない認証として，明示的な二次正規鉛筆
 \(Fq_0\oplus Fq_1\) を構成する．共通の正規化写像 \(\sigma\) は
@@ -732,9 +746,12 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/central-finiteness-obstruction}
 \input{sections/klein-normal-pencil}
 \input{sections/elliptic-section-certificates}
+\input{sections/uniform-elliptic-certificates}
 \input{sections/integral-elliptic-certificates}
 \input{sections/nodal-elliptic-certificates}
+\input{sections/reduced-elliptic-certificates}
 \input{sections/degenerate-elliptic-certificates}
+\input{sections/fourfold-line-certificates}
 \input{sections/elliptic-normal-recognition}
 \input{sections/geometric-incidence}
 \input{sections/klein-elliptic-recognition}
@@ -981,10 +998,13 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 定理\ref{biv-full-smooth-locus}として実行し，九直線の補集合全体を覆った．
 七本の境界と九交点の層化も完了し，定理\ref{biv-complete-as-locus}で
 全AS locusを，系\ref{biv-optimal-cutoff}で最小認識幅7を決定した．
-次は，二正規族を持つ四次元候補の一般的な有限incidenceに対し，
-今回の五つの曲線型の認証域が覆う範囲を明確にする．
-残る二次完全交叉の退化型，特に既約節点・尖点型と二conicの接触型について，
-実際の束列の多重次数と切断代数のKoszul性を独立に検証する必要がある．
+成分次数保存を仮定する二次完全交叉商については，非被約な型を含めて
+全ての曲線型を独立に認証できるようになった．
+次はこの一般的な有限incidenceを未知の具体的候補へ適用し，
+証明書の存在する領域と残余を出力する．
+残る仮定は二正規族の存在，共通対合，必要な捩り，およびグラフの次数保存である．
+これらの一般存在は未解決である．次数保存を外した全束列のKoszul性は
+例\ref{gic-unbalanced-exact-graph}により偽であり，その範囲の拡張には別の条件が必要となる．
 二次族が覆えない最小周期4の対象には，高次正規切断の証明書を併用する．
 多変数の被覆は除外積のgcdではなく，局所化イデアルで認証する．
 指定証明書の開性と，全候補空間上の無条件のAS開性は区別する．

@@ -1,16 +1,18 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.24
+**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.25
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
 ## 現在の結論
 
-**一般の四次元候補上に、二正規切断の有限incidenceを構成した。** 関係空間、二つの二次正規族、頂点を2だけ移す共通対合、固定有限群のコサイクル捩り、四つの二次完全交叉と全八方向の実際の同型グラフを、有限個の多項式等式・不等式で同時に記録する。その像は有効可構成なAS認証域であり、指定候補族の全点がこの証明書を持つかを停止する消去で判定できる（`gic-effective-incidence`、`gic-effective-coverage`）。証明書を持たない点の非AS性や、全AS locusとの一致は結論しない。一般消去算法の全実装は未完である。
+**被約性を仮定せず、全ての二次完全交叉曲線の切断代数を一つの定理で認証できる。** H⁰(O_C)=H¹(O_C)=k、ω_C≅O_Cを満たす射影Gorenstein曲線Cと次数4の豊富な束Hに対し、各被約既約成分上でHと同じ次数を持つ任意の束列Lᵢを取る。その切断Z代数は二次・左右Koszulで、行Hilbert級数は(1+z)²/(1−z)²、線型Betti数はβₙ=4nである（`uec-koszul-section-algebra`）。Hernández Ruipérez–López Martín–Sánchez Gómez–Tejero Prietoの既知のFourier–Mukai半安定性保存から評価核の再帰を構成する。非被約・可約・特異な型を分類して個別認証する必要はなくなった。この任意列の系の新規性は未確定。完全な仮定と証明は[一様切断定理](papers/sections/uniform-elliptic-certificates.tex)。
 
-**幾何的商の認証を三つの特異型へ拡張した。** 整な二次完全交叉（滑らか・既約節点・既約尖点）上の任意の次数4束列、また長さ2のスキームで交わる二つのP¹上の任意の多重次数(2,2)束列について、切断Z代数の二次性・左右Koszul性とBetti数βₙ=4nを証明した。後者は一点で接するtacnode型を含む。既約の場合はBurban–Kreusslerの球面対象の分類から評価核の安定性を導く既知結果の応用であり、この定式化の新規性は未確定である。証明は[整な曲線](papers/sections/integral-elliptic-certificates.tex)と[二成分曲線](papers/sections/nodal-elliptic-certificates.tex)。既存の四直線の輪・一頂点型・二重二次曲線も保持する。
+**成分次数保存も有限計算で判定し、一般incidenceへ組み込んだ。** 同型グラフΓの被約化F上でB=O(−2,2)|Fと置くと、次数保存は「H⁰(F,B)=0、または評価写像H⁰(F,B)⊗O_F→Bが全射」と同値である（`rec-balance-square-test`）。被約台の有限incidenceと有限層コホモロジー計算により有効可構成になる。二正規族・共通対合・固定有限群の捩り・任意の二次完全交叉・実際の次数保存グラフの存在も、有効可構成なAS認証域を与える（`gic-effective-incidence`）。全AS locusとの一致や、認証外の点の非AS性は結論しない。一般の存在消去の全実装は未完である。
 
 **グラフの条件をスキームとして正確に有限判定する。** 各8×4評価行列Mについて、I₄(M)の射影飽和が曲線の二次完全交叉イデアルと等しいことと、I₃(M)₉=S₉（dim S₉=220）が必要十分である。前者は四つのアフィンchartのGröbner基底で判定し、後者はrank≤2の射影点を排除する。次数9は射影座標環の上界であり、AS認識のKoszul cutoffではない。整な四次完全交叉の条件も、直線・平面conicを含む二つの固有incidenceの像の補集合として有効に求められる。詳細は[有限incidence](papers/sections/geometric-incidence.tex)。
+
+**次数条件の必要な役割と非被約入力を具体化した。** 直線と有理正規三次曲線を交換する同型グラフでは、両射影がスキームとして正確なグラフでも、多重次数が(1,3)から(3,1)へ変わる。四次minorの線型包も18次元で、速い19次元条件を満たさない（`gic-unbalanced-exact-graph`）。この交換を交互に繰り返す切断代数は、二次双対が自由二矢代数へ全射するため非Koszulである。全ての次数不保存列が非Koszulという主張ではない。別に四重直線V(x²,y²)の全次数4束をPic=Z⊕Gaで記述し、任意の非定常差分係数の八二次関係と全次数PBW基底を与えた（`qll-koszul-section-algebra`）。[有限検証コード](code/verify_balanced_curve_certificates.py)は全12三次曖昧さを独立隣接パラメータ上で解消し、四重直線と直線＋三次曲線の全グラフをQQ上で検査する。被約型には[初等的な評価核filtration証明](papers/sections/reduced-elliptic-certificates.tex)も保持する。
 
 **独立な二変数族の全AS locusを決定した。** U=[[u,2],[3,5]]、V=[[2,3],[5,7]]、S=S′=[[t,1],[5,3]] とする同補完族 Aᵇⁱ(u,t) を用いる。入力域と四つの孤立障害点を
 
@@ -123,7 +125,9 @@ $$
 | 独立な二変数族の全AS locus | `biv-complete-as-locus`。AS locusと有限GK次元のlocusは𝒰=T∖(V(25u−28)∪Σ_bi)に一致し、そのGK次元は4。残る入力はすべて指数増大。全層を元のテンソルから再生成して認証。二変数の全同型分離は未決定 |
 | 二つの基本開集合と非基本開性 | `biv-two-principal-charts`、`biv-nonprincipal-open`。V(Φ,Ψ)は被約な四孤立点で、𝒰=D(HΦ)∪D(HΨ)。Frobenius候補Ω=D(H)内の𝒰は単一の正則函数の非消滅集合ではない |
 | 二変数候補の最適cutoff | `biv-optimal-cutoff`。Ω上では右A-Koszul複体の内部次数7以下の完全性とAS性が同値。四孤立点は次数6まで完全で、次数7のH₂が非零。7はこの族の最小一様上限 |
-| 二正規切断の有限incidence | `gic-effective-incidence`、`gic-effective-coverage`。指定した幾何的証明書を持つ候補の集合と補集合を有効可構成に決定。全AS被覆と一般消去の全実装は未完 |
+| 全二次完全交叉の一様切断定理 | `uec-koszul-section-algebra`、`uec-ci-section-algebra`。非被約を含む共通数値類の任意束列で二次・左右Koszul、βₙ=4n。HRLST09からの系、新規性未確定 |
+| 二正規切断の有限incidenceと次数保存 | `gic-effective-incidence`、`rec-balance-square-test`。任意のCIと次数保存グラフを認証。証明書の像は有効可構成。全AS被覆と一般消去の全実装は未完 |
+| 四重直線と次数の非自動性 | `qll-koszul-section-algebra`、`gic-unbalanced-exact-graph`。任意非定常差分の明示PBW、exact graphから次数保存やrank19条件が従わない具体例 |
 | 既約節点・尖点と接触二conic | `iec-koszul-section-algebra`、`nec-koszul-section-algebra`。任意の所定次数束列の全線型分解。前者はBK06の球面対象分類を使用、後者は長さ2の交叉に評価核帰納を拡張 |
 | スキームとしてのグラフ認識 | `gic-exact-graph`、`gic-cubic-degree-nine`。四chartのイデアル一致と三次minorイデアルの次数9条件が必要十分。`gic-integral-pencil` は直線・conicの固有incidenceから整性を認識 |
 | 二正規元認識の入力削減 | `enr-automatic-low-injections`。Eの14641型と正規性、独立なCのKoszul性・Hilbert式から低単射性は自動。`esc-quartic-only-graph` は非特異鉛筆成分により三次minor検査を省く |
@@ -209,12 +213,14 @@ $$
 
 ## 次の主課題
 
-二正規族・曲線・実際のグラフを同時に記録する有限incidenceと、その像の有効可構成性は証明した。次は未知の具体的な四次元候補族へこの算法を適用し、証明書の存在する領域と残余を実際に出力する。幾何側では未扱いの可約・非被約な四次完全交叉（直線＋三次曲線、三成分型、より厚い多重構造等）を、任意の所定次数束列の切断代数として独立に認証できるかを調べる。二正規族の一般存在と全四次元候補の被覆は未証明であり、証明書補集合を非AS域とは扱わない。
+二正規族・任意の二次完全交叉・実際の次数保存グラフを同時に記録する有限incidenceと、その像の有効可構成性を証明した。曲線型を個別に増やす課題は、共通数値類の下で非被約も含む一様定理により解消した。次は未知の具体的候補族に対して証明書存在域と残余を出力し、二正規族・共通対合・捩り・次数保存のどの入力が不足するかを特定する。次数を保存しない任意束列までの無条件拡張は、交換グラフの非Koszul例により偽である。どの追加条件で範囲を広げられるかは残る。二正規族の一般存在と全四次元候補の被覆は未証明である。
 
 二次正規族には既証明の周期制約があり、最小周期4のindexed対象には高次数の証明書が必要となる。四次反標準切断とK₂商の有限証明書を具体化し、中心上有限でない対象も含めて幾何的証明書と組み合わせる。並行して、三つの退化切断定理、二変数の全域認証、非基本開の例と最適cutoffについて一次資料との比較を進め、既知分類との関係と新規性を確定する。一般次元の全候補被覆と計算可能な一様cutoff、二変数族の全同型分離は未解決である。族の最小周期の全層別は副課題とし、詳細は[研究方針](research/PLAN.md)に記す。
 
 ## 現行資料
 
+- [全CIの一様切断定理](papers/sections/uniform-elliptic-certificates.tex)、[被約型の初等証明と有限次数判定](papers/sections/reduced-elliptic-certificates.tex)、[四重直線の明示表示](papers/sections/fourfold-line-certificates.tex)。
+- [次数保存と非被約模型の有限検証](code/verify_balanced_curve_certificates.py)：四重直線の普遍12重なりと、次数を保存する／保存しない二つの直線＋三次曲線グラフ。
 - [有限incidenceの汎用グラフ検査](code/verify_geometric_incidence.py)：既約節点・尖点・接触二conicの三模型と各対合Zhang twistについて、全二射影のスキームイデアル・次数9条件をQQで再生成する。普遍の存在量化消去の実装とは区別する。
 - [研究方針](research/PLAN.md)：到達点、未解決の核心、次に着手する具体的問題、保存・hub運用。
 - [主原稿](papers/as-decidability.tex)：本文と証明を備えた日本語LuaLaTeX研究草稿。
@@ -273,6 +279,8 @@ $$
 新しい幾何的入力と正確なグラフ条件の検算は次で実行する。三曲線型それぞれについて通常積と対合Zhang twistを検査し、同じ台を持つ厚化をスキームとして区別する対照例も含む。任意束列の全Koszul性の根拠は本文の証明である。
 
 ```sh
+python3 code/verify_balanced_curve_certificates.py \
+  --certificate-json build/balanced-curve-certificate.json
 python3 code/verify_geometric_incidence.py \
   --certificate-json build/geometric-incidence-certificate.json
 ```

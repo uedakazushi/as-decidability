@@ -1,0 +1,332 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.25
+\subsection{共通数値類を持つ種数一曲線上の一様な切断証明書}
+\label{uec-section}
+
+評価核の半安定性をSimpsonの傾きで扱うと，
+種数一のGorenstein曲線について，被約性を仮定せずに切断代数を認証できる．
+外部入力はHern\'andez Ruip\'erez--L\'opez Mart\'in--
+S\'anchez G\'omez--Tejero Prieto\cite{HRLST09}の
+対角イデアルによるFourier--Mukai変換の半安定性保存定理である．
+以下の任意束列に対するKoszul性は，この既知結果と
+定理\ref{esc-koszul-section-algebra}のsyzygy構成から導く系であり，
+外部定理そのものの主張とは区別する．
+
+\paragraph{曲線，数値類，傾き．}
+\(\kk\) を標数零の代数閉体とする．本稿への適用では \(\kk=\mathbb C\) である．
+\(C\) は純1次元の射影Gorensteinスキームで，
+\begin{equation}
+\label{uec-curve-hypotheses}
+ H^0(C,\mathcal O_C)\simeq\kk,\qquad
+ H^1(C,\mathcal O_C)\simeq\kk,\qquad
+ \omega_C\simeq\mathcal O_C
+\end{equation}
+を満たすものとする．被約性や既約性は仮定しない．
+\(H\) を次数 \(\deg H=\chi(H)-\chi(\mathcal O_C)=4\) の豊富な直線束とし，
+\(C_\alpha\) を \(C_{\mathrm{red}}\) の被約既約成分とする．
+直線束列 \((L_a)_{a\in\ZZ}\) には，共通成分次数の条件
+\begin{equation}
+\label{uec-common-numerical-class}
+ \deg(L_a|_{C_\alpha})=\deg(H|_{C_\alpha})
+ \qquad(a\in\ZZ,\ \text{全ての }\alpha)
+\end{equation}
+を課す．この条件を \(L_a\equiv H\) と記す．
+特に \(L_a\simeq H\) や束列の周期性を要求していない．
+以下では \(L_{a,b}=\bigotimes_{r=a}^{b-1}L_r\) とし，
+切断 \(\ZZ\)-代数と右加群の向きは式\eqref{esc-section-algebra}と同じに取る．
+
+純1次元連接層 \(F\) のHilbert多項式とSimpsonの傾きを
+\[
+ P_F(t)=\chi(F\otimes H^{\otimes t})=a_H(F)t+\chi(F),
+ \qquad \mu_H(F)=\frac{\chi(F)}{a_H(F)}
+\]
+とする．半安定とは，全ての非零真部分層 \(G\subset F\) に対して
+\(\mu_H(G)\leq\mu_H(F)\) となることをいう．
+階数 \(r\) が一定のベクトル束では \(a_H(F)=4r\) であり，
+この傾きは整な種数一曲線の通常の傾きの \(1/4\) 倍である．
+
+\begin{lemma}[数値類によるtensorと初期の半安定性]
+\label{uec-numerical-twist}
+\(F\) を \(C\) 上の連接層，\(L\) を直線束とし，
+\(\eta_\alpha\) を \(C_\alpha\) のgeneric pointとする．
+\[
+ \ell_\alpha(F)=
+ \operatorname{length}_{\mathcal O_{C,\eta_\alpha}}F_{\eta_\alpha}
+\]
+と置くと，
+\begin{equation}
+\label{uec-euler-twist}
+ \chi(F\otimes L)-\chi(F)
+   =\sum_\alpha\ell_\alpha(F)\deg(L|_{C_\alpha})
+\end{equation}
+である．従って \(L\equiv H\) なら
+\[
+ P_{F\otimes L}(t)=a_H(F)t+\chi(F)+a_H(F).
+\]
+このtensorは純粋性と半安定性を保ち，傾きを \(1\) 増やす．
+また \(\mathcal O_C\) は \(H\) に関して半安定である．
+\end{lemma}
+
+\begin{proof}
+\(F\mapsto\chi(F\otimes L)-\chi(F)\) は完全列に関して加法的であり，
+零次元層ではtensorが長さを変えないので零となる．
+\(C\) の冪零イデアルによる \(F\) の有限filtrationを取ると，
+各商は \(C_{\mathrm{red}}\) 上の連接層である．
+被約曲線上の層は，各成分への制限の直和と零次元の核・余核を除いて一致する．
+一つの整成分上でgeneric rankが \(r\) なら，
+稠密開集合での自明化の分母を十分大きい有効Cartier因子 \(D\) で払うことで，
+\(\mathcal O_{C_\alpha}(-D)^{\oplus r}\) からの写像を
+零次元の核・余核を除いて得る．
+さらに \(\mathcal O_{C_\alpha}(-D)\) と \(\mathcal O_{C_\alpha}\) の差も零次元層である．
+従って零次元層で生成される部分群を法としたGrothendieck群で
+\[
+ [F]=\sum_\alpha\ell_\alpha(F)[\mathcal O_{C_\alpha}]
+\]
+となる．係数が \(\ell_\alpha(F)\) なのは，
+generic pointで冪零filtrationの各商の体上の次元を加えると，
+Artin局所環 \(\mathcal O_{C,\eta_\alpha}\) 上の長さになるからである．
+各被約整成分における直線束の次数の定義から
+式\eqref{uec-euler-twist}を得る．
+
+\(L=H^{\otimes t}\) とすれば
+\(a_H(F)=\sum_\alpha\ell_\alpha(F)\deg(H|_{C_\alpha})\) である．
+式\eqref{uec-common-numerical-class}と合わせてHilbert多項式の式を得る．
+直線束によるtensorは完全で，部分層の間に全単射を与える．
+純1次元の全ての部分層の傾きが同じ \(1\) だけ増えるので，
+半安定性も保存される．
+
+Gorenstein性と純1次元性から \(\mathcal O_C\) は純粋である．
+真部分層 \(I\subsetneq\mathcal O_C\) に非零大域切断があれば，
+その像は \(H^0(\mathcal O_C)=\kk\) の非零定数である．
+この定数は \(\mathcal O_C\) を生成するので \(I=\mathcal O_C\) となり矛盾する．
+従って \(H^0(I)=0\)，\(\chi(I)=-h^1(I)\leq0\) である．
+\(\chi(\mathcal O_C)=0\) だから \(\mathcal O_C\) は半安定である．
+\end{proof}
+
+\paragraph{Fourier--Mukai変換に関する既知の入力．}
+\(p_1,p_2:C\times C\to C\) を射影とし，対角イデアルを \(I_\Delta\) とする．
+\cite[Proposition~1.3]{HRLST09}により
+\[
+ \Phi(F)=Rp_{2*}(p_1^*F\mathbin{\otimes^{\mathbf L}}I_\Delta)
+\]
+は \(D^b\operatorname{coh}(C)\) の自己同値である．
+\(0\to I_\Delta\to\mathcal O_{C\times C}\to\mathcal O_\Delta\to0\) から
+\begin{equation}
+\label{uec-fm-triangle}
+ \Phi(F)\longrightarrow R\Gamma(C,F)\otimes\mathcal O_C
+ \xrightarrow{\mathrm{ev}}F\longrightarrow\Phi(F)[1]
+\end{equation}
+を得る（同論文の式(1.1)，(1.2)）．
+\(\Phi(F)\) の層コホモロジーが次数0にのみあることを
+\(F\) が \(\mathrm{WIT}_0\) であると呼ぶ．
+同論文のProposition~1.13は，純1次元半安定層 \(F\) について
+\begin{equation}
+\label{uec-wit-input}
+ F\text{ が }\mathrm{WIT}_0
+       \quad\Longleftrightarrow\quad\mu_H(F)>\frac14
+\end{equation}
+を与える．さらにTheorem~1.20により，このとき
+\(\mathcal H^0\Phi(F)\) は \(H\) に関して半安定である．
+以上の定理には被約性・既約性の仮定はなく，同論文の\S1.3でも
+非被約かつ非既約な種数一fiberへの適用を明記している．
+
+\begin{lemma}[一様な評価核の半安定性]
+\label{uec-evaluation-kernel}
+\(F\) を \(H\)-半安定ベクトル束とし，\(\mu_H(F)>1/4\) とする．
+このとき \(H^1(C,F)=0\)，評価写像は全射であり，その核
+\begin{equation}
+\label{uec-evaluation-sequence}
+ 0\longrightarrow M_F\longrightarrow H^0(C,F)\otimes\mathcal O_C
+ \longrightarrow F\longrightarrow0
+\end{equation}
+は半安定ベクトル束である．また
+\[
+ h^0(C,F)=\chi(F),\qquad
+ \rank M_F=\chi(F)-\rank F,\qquad
+ \chi(M_F)=-\chi(F).
+\]
+\end{lemma}
+
+\begin{proof}
+式\eqref{uec-wit-input}により \(F\) は \(\mathrm{WIT}_0\) である．
+式\eqref{uec-fm-triangle}の層コホモロジー完全列は
+\[
+ 0\longrightarrow\mathcal H^0\Phi(F)
+ \longrightarrow H^0(C,F)\otimes\mathcal O_C
+ \longrightarrow F\longrightarrow\mathcal H^1\Phi(F)
+ \longrightarrow H^1(C,F)\otimes\mathcal O_C\longrightarrow0
+\]
+を含む．\(\mathcal H^1\Phi(F)=0\) なので，
+\(H^1(C,F)=0\) と評価写像の全射性が同時に従う．
+その核 \(M_F=\mathcal H^0\Phi(F)\) は既知の半安定性保存定理により半安定である．
+局所自由層への全射は局所的に分裂するため，\(M_F\) も局所自由である．
+最後の式は評価列の階数とEuler標数の加法性，
+\(\chi(\mathcal O_C)=0\) から従う．
+\end{proof}
+
+\begin{lemma}[全syzygyを保つ評価再帰]
+\label{uec-evaluation-recursion}
+始点 \(i\in\ZZ\) を固定し，
+\[
+ M_0=\mathcal O_C,\qquad F_n=M_n\otimes L_{i+n},\qquad
+ M_{n+1}=M_{F_n}\quad(n\geq0)
+\]
+と定める．この再帰は全段で定義され，\(M_n,F_n\) は半安定ベクトル束である．
+さらに
+\begin{align}
+\label{uec-recursion-numbers}
+ \rank M_n&=2n+1,& \chi(M_n)&=-4n,\\
+ \chi(F_n)&=4(n+1),&
+ \mu_H(F_n)&=\frac{n+1}{2n+1}>\frac12,&
+ h^0(C,F_n)&=4(n+1).
+ \notag
+\end{align}
+全ての \(n\geq0\)，\(b>a\) に対して
+\begin{equation}
+\label{uec-tail-vanishing}
+ H^1(C,M_n\otimes L_{a,b})=0
+\end{equation}
+が成立する．
+\end{lemma}
+
+\begin{proof}
+補題\ref{uec-numerical-twist}により \(M_0\) は半安定である．
+\(n\) で階数とEuler標数の式を仮定すると，
+同補題から \(F_n\) は半安定で，
+\[
+ \chi(F_n)=-4n+4(2n+1)=4(n+1),\qquad
+ \mu_H(F_n)=\frac{4(n+1)}{4(2n+1)}>\frac14
+\]
+となる．補題\ref{uec-evaluation-kernel}を適用すると，
+\(M_{n+1}\) は半安定ベクトル束で，
+\[
+ \rank M_{n+1}=4(n+1)-(2n+1)=2n+3,
+ \qquad\chi(M_{n+1})=-4(n+1)
+\]
+となり，帰納法が閉じる．
+また \(m=b-a\geq1\) とすると，tensorによる半安定性の保存から
+\(M_n\otimes L_{a,b}\) は半安定であり，
+\[
+ \mu_H(M_n\otimes L_{a,b})
+       =m-\frac{n}{2n+1}>\frac12>\frac14.
+\]
+補題\ref{uec-evaluation-kernel}により式\eqref{uec-tail-vanishing}を得る．
+\end{proof}
+
+\begin{theorem}[共通数値類の任意束列のKoszul性]
+\label{uec-koszul-section-algebra}
+式\eqref{uec-curve-hypotheses}を満たす \(C\)，次数4の豊富な直線束 \(H\)，
+および式\eqref{uec-common-numerical-class}を満たす任意の直線束列について，
+\(\mathcal S=\mathcal S(C,\underline L)\) は次数1生成の二次
+\(\ZZ\)-代数であり，左右Koszulである．
+隣接生成空間は4次元，各位置の二次関係空間は8次元で，
+行Hilbert級数と各単純加群の最小線型分解のBetti数は
+\[
+ H(z)=\frac{(1+z)^2}{(1-z)^2},\qquad
+ \beta_0=1,\qquad\beta_n=4n\quad(n\geq1)
+\]
+となる．非被約曲線も含み，束列の周期性や自己同型による生成は仮定しない．
+\end{theorem}
+
+\begin{proof}
+補題\ref{uec-evaluation-recursion}の束を用いる．
+\(P_a=e_a\mathcal S\) とし，\(n\geq1\) について
+\[
+ V_n=H^0(C,F_{n-1}),\qquad
+ K^n_j=
+ \begin{cases}
+ H^0(C,M_{n-1}\otimes L_{i+n-1,j})&j\geq i+n,\\
+ 0&j<i+n
+ \end{cases}
+\]
+と置く．右作用を切断の乗法で定めると，
+\(K^1=(P_i)_{>i}\) であり，乗法による右加群準同型
+\(\alpha_n:V_n\otimes P_{i+n}\to K^n\) を得る．
+この定義はまだ次数1生成性を使っていない．
+
+\(j>i+n\) では，評価列\eqref{uec-evaluation-sequence}を
+\(F=F_{n-1}\)，\(M_F=M_n\) として使い，
+正の長さのtail \(L_{i+n,j}\) をtensorする．
+式\eqref{uec-tail-vanishing}から
+\[
+ 0\longrightarrow K^{n+1}_j\longrightarrow
+ V_n\otimes\mathcal S_{i+n,j}
+ \xrightarrow{(\alpha_n)_j}K^n_j\longrightarrow0
+\]
+が完全である．\(j=i+n\) では \((\alpha_n)_j\) は \(V_n\) の恒等写像であり，
+その核は定義通り \(K^{n+1}_{i+n}=0\) である．
+\(j<i+n\) では全項が零となる．これらは右作用と可換だから，
+\[
+ 0\longrightarrow K^{n+1}\longrightarrow V_n\otimes P_{i+n}
+ \longrightarrow K^n\longrightarrow0
+\]
+という加群の完全列を得る．これを全ての \(n\) で接続すると，
+\[
+ \cdots\longrightarrow V_3\otimes P_{i+3}
+ \longrightarrow V_2\otimes P_{i+2}
+ \longrightarrow V_1\otimes P_{i+1}
+ \longrightarrow P_i\longrightarrow S_i\longrightarrow0
+\]
+が全成分で完全になる．固定した成分 \(j\) では有限個の項しか現れない．
+\(n\geq2\) の微分は評価核の包含から得る
+\[
+ V_n\hookrightarrow V_{n-1}\otimes H^0(C,L_{i+n-1})
+\]
+を右線型に延長したもので，\(n=1\) の微分も隣接切断の乗法である．
+従って分解は最小かつ線型であり，\(\dim V_n=4n\) である．
+
+全始点での \(\alpha_1\) の全射性から次数1生成性を得る．
+二次性には定理\ref{esc-koszul-section-algebra}の証明の
+二次関係による帰納的生成の部分を適用する．
+実際 \(W_i=\mathcal S_{i,i+1}\)，
+\(R_i=\ker(W_i\otimes W_{i+1}\to\mathcal S_{i,i+2})\) と置くと，
+上の \(n=1,2\) の完全列から
+\[
+ \ker(W_i\otimes\mathcal S_{i+1,j}\to\mathcal S_{ij})
+    =\im(R_i\otimes\mathcal S_{i+2,j})
+\]
+を得る．テンソル代数の関係からこの像を差し引き，\(j-i\) について帰納すれば，
+全関係が \(R_i\) で生成される．この議論は曲線の滑らかさを使わない．
+\(\mathcal S^{\mathrm{rev}}_{ab}=\mathcal S_{-b,-a}\) は
+\(L'_a=L_{-a-1}\) の切断代数なので，同じ構成から左Koszul性も従う．
+
+最後に \(L_{i,i+m}\) は半安定で \(\mu_H=m>1/4\) であり，
+\(\chi(L_{i,i+m})=4m\) だから \(h^0(C,L_{i,i+m})=4m\) である．
+これから行Hilbert級数を得る．隣接乗法は全射なので
+\(\dim R_i=4\cdot4-8=8\) となる．
+\end{proof}
+
+\begin{corollary}[全ての二次完全交叉に対する共通数値類の十分条件]
+\label{uec-ci-section-algebra}
+\(C\subset\mathbb P^3\) を二つの二次式のスキーム論的完全交叉とする．
+全ての \(L_i\) が被約既約成分上で \(\mathcal O_C(1)\) と同じ次数を持てば，
+定理\ref{uec-koszul-section-algebra}の全ての結論が成立する．
+\end{corollary}
+
+\begin{proof}
+完全交叉は純1次元Gorensteinであり，随伴公式から
+\(\omega_C\simeq\mathcal O_C\) である．
+完全交叉のKoszul列から \(h^0(\mathcal O_C)=h^1(\mathcal O_C)=1\)，
+\(\deg\mathcal O_C(1)=4\) を得る．従って \(H=\mathcal O_C(1)\) として前定理を適用できる．
+\end{proof}
+
+\begin{remark}[仮定，既知結果，新規性の区別]
+\label{uec-scope}
+同じtotal degreeを持つことだけでは
+式\eqref{uec-common-numerical-class}を置き換えられない．
+可約曲線上の任意の直線束によるtensorはSimpson半安定性を保存せず，
+\cite[Remark~1.17とその直前の例]{HRLST09}もこの点を示している．
+本節は共通数値類を十分条件としており，その必要性は主張しない．
+ただし，次数四の任意列まで無条件に拡張する主張は，
+例\ref{gic-unbalanced-exact-graph}の非Koszul切断代数によって否定される．
+
+対角イデアルによる自己同値，\(\mathrm{WIT}\) 判定，半安定性保存は
+\cite{HRLST09}の既知結果である．本節では，それらから非被約曲線を含む
+評価再帰と全syzygyの消滅を導いた．固定した直線束の通常の切断環が
+二次完全交叉であることだけから，異なる束が並ぶ切断代数のKoszul性を推論してはいない．
+任意の共通数値類の束列という定式化と有限グラフ認識への接続について，
+同形の先行結果の有無と新規性は未確定である．
+またtailの長さ零では \(H^1(C,M_n)=0\) を用いない．
+実際，評価列から \(H^0(C,M_n)=0\)，\(h^1(C,M_n)=4n\)（\(n\geq1\)）であり，
+最低成分を恒等写像として扱ったことが必要である．
+\end{remark}

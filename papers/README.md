@@ -1,8 +1,12 @@
 # 原稿と組版
 
-2026-12-10 / v0.20
+2026-12-11 / v0.25
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。明示的なKlein一変数族については、全AS locus、最小認識幅、族内のindexed・shift同型類を決定した。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
+
+## 曲線による一様認証
+
+`uniform-elliptic-certificates.tex` は、非被約を含む種数1 Gorenstein曲線上の共通数値類・次数4の任意束列をFourier–Mukai半安定性保存からKoszul認証する。`reduced-elliptic-certificates.tex` は被約型の初等証明と全CIの有限次数保存判定、`fourfold-line-certificates.tex` は四重直線の明示非定常PBW表示を担う。`geometric-incidence.tex` が二正規族、任意CI、次数保存グラフを有限証明書へ接続する。いずれも主原稿から読み込み、独立論文ではない。一般の全AS候補被覆と系の新規性は未確定である。
 
 ## 任意次元の中心認証
 

@@ -1,0 +1,308 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.25
+\subsection{四重直線の任意の束列と明示的な二次表示}
+\label{qll-section}
+
+本節では特定の非被約二次完全交叉
+\begin{equation}
+\label{qll-curve}
+ E=\operatorname{Proj}R,\qquad
+ R=\kk[w,z,x,y]/(x^2,y^2)
+\end{equation}
+を扱う．その被約化は直線であり，generic lengthは4である．
+直線を被約化に持つ全ての四重構造をこの表示に含めるわけではない．
+\(E\) 上の次数4の直線束は加法パラメータで分類でき，
+任意のパラメータ列に対する切断 \(\ZZ\)-代数は八つの二次関係を持つ．
+以下では全次数の切断を明示し，標準語の独立性から全ての還元の曖昧さを解消する．
+この表示からの証明は安定性定理やambient代数のAS性に依存しない．
+非定常な係数を許すindexed表示の既出性は未確認であり，新規性は主張しない．
+
+\paragraph{直線束と全切断の表示．}
+\([w:z]\) による射影を \(\pi:E\to\mathbb P^1\) とする．
+\(x,y\) が冪零なので，\(w\ne0\) と \(z\ne0\) は \(E\) を覆い，
+\(\pi\) は有限平坦で階数4である．
+\(U_w\) と \(U_z\) の座標をそれぞれ
+\[
+ t=z/w,\quad \xi=x/w,\quad\eta=y/w,
+ \qquad
+ s=t^{-1},\quad\xi'=\xi/t,\quad\eta'=\eta/t
+\]
+とする．両chartで \(\xi^2=\eta^2=0\)，
+それぞれ \((\xi')^2=(\eta')^2=0\) である．
+以下では \(u=\xi\eta\)，\(u'=\xi'\eta'\) と略記する．
+
+\begin{lemma}[四重直線のPicard群と切断]
+\label{qll-picard-sections}
+直線束 \(L_{d,\lambda}\) を，局所切断の係数の変換則
+\begin{equation}
+\label{qll-transition}
+ f_\infty=t^{-d}(1-\lambda u/t)f_0,
+ \qquad d\in\ZZ,\quad\lambda\in\kk
+\end{equation}
+で定める．全ての直線束はこの形で一意に表され，
+\begin{equation}
+\label{qll-picard-law}
+ \operatorname{Pic}(E)\simeq\ZZ\oplus(\kk,+),\qquad
+ L_{d,\lambda}\otimes L_{e,\mu}\simeq L_{d+e,\lambda+\mu},
+ \qquad \deg_E L_{d,\lambda}=4d
+\end{equation}
+となる．ここで \(\deg_E L=\chi(L)-\chi(\mathcal O_E)\) である．
+
+\(n\geq1\) のとき，\(H^0(E,L_{n,\lambda})\) の元の \(U_w\) 上の表示は
+\begin{equation}
+\label{qll-all-sections}
+ a(t)+b(t)\xi+c(t)\eta+
+ \bigl(d(t)+\lambda [t^n]a(t)\,t^{n-1}\bigr)u,
+ \qquad
+ \begin{cases}
+ \deg a\leq n,\\
+ \deg b,\deg c\leq n-1,\\
+ \deg d\leq n-2
+ \end{cases}
+\end{equation}
+で一意に与えられる．\(n=1\) では \(d=0\) とする．従って
+\[
+ h^0(E,L_{n,\lambda})=4n,\qquad H^1(E,L_{n,\lambda})=0.
+\]
+特に \(L_{1,\lambda}\) はvery ampleで，その切断の基底を
+\begin{equation}
+\label{qll-degree-one-basis}
+ W=1,\qquad Z=t+\lambda u,\qquad X=\xi,\qquad Y=\eta
+\end{equation}
+と取れる．
+\end{lemma}
+
+\begin{proof}
+\(J=(x,y)\subset\mathcal O_E\) を冪零イデアルとする．
+\(\pi\) 上の加群として
+\[
+ \pi_*\mathcal O_E\simeq
+ \mathcal O\oplus\mathcal O(-1)^{\oplus2}\oplus\mathcal O(-2),
+ \qquad
+ \pi_*J\simeq\mathcal O(-1)^{\oplus2}\oplus\mathcal O(-2)
+\]
+であり，\(J^3=0\) である．標数零なので
+\(\log(1+a)=a-a^2/2\) は可換群の層 \(1+J\simeq J\) を与える．
+単元の完全列と \(H^0(E,\mathcal O_E)=\kk\) から
+\[
+ 0\longrightarrow H^1(J)\longrightarrow\operatorname{Pic}(E)
+ \longrightarrow\operatorname{Pic}(\mathbb P^1)\longrightarrow0
+\]
+を得る．\(H^2(J)=0\) であり，\(\pi^*\) がこの列を分裂させる．
+また \(H^1(J)=H^1(\mathcal O(-2))\simeq\kk\) で，
+二つのchartの\v{C}ech表示では \(u/t\) がその生成元となる．
+これにより式\eqref{qll-transition}の存在と一意性が従う．
+\(u^2=0\) なのでパラメータの加法則も直接得られる．
+\(J\) によるfiltrationの商に \(L_{d,\lambda}\) をテンソルすると，
+\(\mathcal O(d),\mathcal O(d-1)^{\oplus2},\mathcal O(d-2)\) となる．
+従って \(\chi(L_{d,\lambda})=4d\)，\(\chi(\mathcal O_E)=0\) である．
+
+\(f_0=a+b\xi+c\eta+e u\) に変換則を適用すると，
+\(U_z\) 上の係数は
+\[
+ t^{-n}a,\qquad t^{1-n}b,\qquad t^{1-n}c,\qquad
+ t^{2-n}e-\lambda t^{1-n}a
+\]
+となる．これらが全て \(s=t^{-1}\) の多項式である条件が，
+式\eqref{qll-all-sections}そのものである．
+自由係数の個数は \((n+1)+2n+(n-1)=4n\) なので，
+先のEuler標数と合わせて \(H^1=0\) も得る．
+
+最後に式\eqref{qll-degree-one-basis}の四切断には共通零点がない．
+それらの定める射影空間への写像の \(W\ne0\) 上の座標写像は
+\[
+ (t,\xi,\eta)\longmapsto(t+\lambda\xi\eta,\xi,\eta)
+\]
+で，逆写像は第一成分から \(\lambda\xi\eta\) を引くことで得られる．
+\(Z\ne0\) 上では \(Z\) の局所係数が1であり，他の三切断の係数は
+\(s-\lambda u',\xi',\eta'\) となる．こちらも同様に逆写像を持つ．
+従ってこの写像は式\eqref{qll-curve}の閉部分スキームへの同型であり，
+\(L_{1,\lambda}\) はvery ampleである．
+\end{proof}
+
+\paragraph{非定常な八つの関係．}
+任意の列 \((\lambda_i)_{i\in\ZZ}\) に対して
+\(L_i=L_{1,\lambda_i}\) とし，式\eqref{esc-section-algebra}の切断代数を
+\(\mathcal S=\mathcal S(E,\underline L)\) とする．
+\[
+ \Lambda_{i,j}=\sum_{r=i}^{j-1}\lambda_r,
+ \qquad L_{i,j}\simeq L_{j-i,\Lambda_{i,j}}
+\]
+と同定し，積の束の局所frameには個々のframeの積を用いる．
+位置 \(i\) の四生成元 \(w_i,z_i,x_i,y_i\) は，
+式\eqref{qll-degree-one-basis}で \(\lambda=\lambda_i\) とした切断とする．
+
+\begin{theorem}[四重直線の任意の次数四の束列]
+\label{qll-koszul-section-algebra}
+\(\mathcal S\) は次の八つの二次関係で表示される．
+\begin{equation}
+\label{qll-indexed-relations}
+ \begin{aligned}
+ x_i x_{i+1}&=0,& y_i y_{i+1}&=0,&
+ y_i x_{i+1}&=x_i y_{i+1},\\
+ x_i w_{i+1}&=w_i x_{i+1},&
+ y_i w_{i+1}&=w_i y_{i+1},\\
+ x_i z_{i+1}&=z_i x_{i+1},&
+ y_i z_{i+1}&=z_i y_{i+1},\\
+ z_i w_{i+1}&=w_i z_{i+1}
+       -(\lambda_{i+1}-\lambda_i)x_i y_{i+1}.&&
+ \end{aligned}
+\end{equation}
+これらは全ての \(i\in\ZZ\) で課す．
+文字順 \(w<z<x<y\) に従う標準語
+\begin{equation}
+\label{qll-standard-words}
+ (w^a z^b x^\epsilon y^\delta)_i,
+ \qquad a+b+\epsilon+\delta=n,\quad
+ a,b\geq0,\quad\epsilon,\delta\in\{0,1\}
+\end{equation}
+は \(\mathcal S_{i,i+n}\) の基底となる．
+括弧内の文字には，左から連続して添字 \(i,\ldots,i+n-1\) を付ける．
+\(\mathcal S\) は左右Koszulであり，全ての行のHilbert級数と
+単純加群のBetti数は
+\begin{equation}
+\label{qll-hilbert-betti}
+ H_{e_i\mathcal S}(z)=\frac{(1+z)^2}{(1-z)^2},
+ \qquad\beta_0=1,\quad\beta_n=4n\quad(n\geq1)
+\end{equation}
+である．束列にもパラメータ列にも周期性を仮定しない．
+\end{theorem}
+
+\begin{proof}
+\(\xi^2=\eta^2=0\) と式\eqref{qll-degree-one-basis}から，
+最初の七関係は直ちに従う．最後の関係の両辺の差は
+\[
+ (t+\lambda_i u)-(t+\lambda_{i+1}u)
+       =-(\lambda_{i+1}-\lambda_i)u
+\]
+であり，表示した符号と添字を得る．
+
+八関係による二次代数を \(T\) と書き，実際の切断への写像
+\(T\to\mathcal S\) を考える．関係は左辺から右辺へ向け，
+\(x_i x_{i+1},y_i y_{i+1}\) を零に還元する．
+\(w,z\) の重みを1，\(x,y\) の重みを0とする．
+最後の還元の補正項では全重みが2減り，
+他の非零項では重みが同じまま語の逆転数が減る．
+従って全重みと逆転数の辞書式順序により還元は停止する．
+既約な語はちょうど式\eqref{qll-standard-words}である．
+長さ \(n\geq1\) のその個数は
+\[
+ (n+1)+n+n+(n-1)=4n
+\]
+となる．
+
+これらの語の実際の切断への像を計算する．
+\(\epsilon=\delta=0\) なら
+\begin{equation}
+\label{qll-standard-word-images}
+ (w^a z^b)_i\longmapsto
+ t^b+\left(\sum_{r=i+a}^{i+a+b-1}\lambda_r\right)t^{b-1}u,
+\end{equation}
+ただし \(b=0\) では第二項を零とする．
+\(\epsilon+\delta\geq1\) なら，\(u\xi=u\eta=0\) より像は
+\[
+ t^b\xi^\epsilon\eta^\delta
+\]
+である．まず冪零イデアルで割ると，\(\epsilon=\delta=0\) の像は
+\(1,t,\ldots,t^n\) となる．
+\(\xi\) と \(\eta\) の係数にはそれぞれ \(1,t,\ldots,t^{n-1}\) が現れ，
+\(u\) の係数には \(1,t,\ldots,t^{n-2}\) が現れる．
+また \(a=0,b=n\) の補正項は
+\(\Lambda_{i,i+n}t^{n-1}u\) である．
+従って式\eqref{qll-all-sections}に照らして，これらの像は三角形の基底をなす．
+よって標準語は \(T\) でも独立で，\(T\to\mathcal S\) は全成分で同型である．
+任意の二つの還元結果の差は標準語の線型結合で，切断への像が零になる．
+独立性からこの差は零であり，重なりの長さや \(\lambda_i\) にかかわらず
+全ての曖昧さが解消される．
+
+次に上の重みによる増大filtrationを \(\mathcal S\) に入れる．
+還元は重みを増やさないので，重みが所定の上限以下の標準語は，
+対応するfiltration部分の基底となる．
+従って随伴次数の関係では最後の補正項だけが消え，
+\[
+ (\operatorname{gr}\mathcal S)_{i,i+n}\simeq R_n,
+ \qquad R=\kk[w,z,x,y]/(x^2,y^2)
+\]
+を積と両立して得る．
+実際，この環から随伴次数代数への全射があり，
+両側の標準語の個数が全 \(n\) で一致するので同型である．
+
+\(R\) は
+\(\kk[w]\otimes\kk[z]\otimes\kk[x]/(x^2)\otimes\kk[y]/(y^2)\)
+である．一変数多項式環の通常の長さ一の分解と，
+\(\kk[x]/(x^2)\) 上で毎回 \(x\) を掛ける無限線型分解，
+および \(y\) に対する同様の分解をテンソルすると，
+\(R\) 上の剰余体の線型自由分解を得る．
+従って \(R\) はKoszulである．
+各内部次数でfiltrationは有限なので，補題\ref{flc-filtered-bar}から
+\(\mathcal S\) の左右Koszul性が従う．
+
+Hilbert級数は補題\ref{qll-picard-sections}による．
+二次Koszul複体の各成分のEuler等式から，
+Betti数の生成函数は
+\[
+ \sum_{n\geq0}\beta_n z^n
+   =\frac{1}{H_{e_i\mathcal S}(-z)}
+   =\frac{(1+z)^2}{(1-z)^2}
+\]
+となり，式\eqref{qll-hilbert-betti}を得る．
+\end{proof}
+
+\begin{remark}[差分と周期の区別]
+\label{qll-periodic-differences}
+表示\eqref{qll-indexed-relations}は
+\(\Delta_i=\lambda_{i+1}-\lambda_i\) だけに依存する．
+逆に任意の両側無限列 \((\Delta_i)\) に対し，\(\lambda_0\) を選んで
+この差分方程式を全整数上で解けば定理を適用できる．
+従って \(p\)-周期の関係係数 \(\Delta_i\) にも追加の制約はない．
+この場合は
+\[
+ \lambda_{i+p}-\lambda_i
+   =\sum_{r=0}^{p-1}\Delta_r
+\]
+であり，\(\lambda_i\) 自身まで \(p\)-周期とする条件は
+右辺が零になることである．特に四周期の二次代数を認証するとき，
+束のパラメータの四周期性を不要な条件として課してはならない．
+非定常な \(\Delta_i\) を持つ表示を一つの通常graded Ore拡大と同一視しない．
+\end{remark}
+
+\begin{corollary}[四重直線に対する有限グラフ認識]
+\label{qll-finite-graph-recognition}
+\(Q=T(V)/(R')\) を有限周期の二次 \(\ZZ\)-代数とし，
+\(\dim V_i=4\)，\(\dim R'_i=8\) とする．
+各位置に，式\eqref{qll-curve}の \(\GL_4\)-軌道に属する
+\(E_i\subset\mathbb P(V_i^*)\) と同型
+\(\tau_i:E_i\xrightarrow{\sim}E_{i+1}\) を指定する．
+全ての関係が，スキームとしての \(\tau_i\) のグラフ上で消えるとする．
+このとき \(Q\) は定理\ref{qll-koszul-section-algebra}の切断代数に同型であり，
+左右Koszulで，式\eqref{qll-hilbert-betti}のHilbert級数とBetti数を持つ．
+有限群のコサイクル捩りを施した後にこれらを認証した場合にも，
+元の代数のKoszul性とHilbert級数について同じ結論を得る．
+\end{corollary}
+
+\begin{proof}
+\(E=E_0\)，\(\phi_0=\operatorname{id}_E\)，
+\(\phi_{i+1}=\tau_i\phi_i\) とし，
+\(L_i=\phi_i^*\mathcal O_{E_i}(1)\) と置く．
+全ての \(\phi_i\) は被約化の射影直線の同型を誘導するので，
+\(L_i\) の被約化上の次数は1である．
+従って補題\ref{qll-picard-sections}により \(L_i=L_{1,\lambda_i}\)
+と表される．一次式の制限は \(V_i\simeq H^0(E,L_i)\) を与え，
+グラフ上の零条件から
+\[
+ R'_i\subseteq
+ \ker\bigl(H^0(E,L_i)\otimes H^0(E,L_{i+1})
+           \longrightarrow H^0(E,L_iL_{i+1})\bigr)
+\]
+となる．定理の二次表示によりこの積は全射で，核の次元は \(16-8=8\) である．
+従って包含は等号となり，同定理の全関係の二次生成から
+\(Q\simeq\mathcal S(E,\underline L)\) を得る．
+最後の主張は補題\ref{esc-cocycle-koszul}による．
+\end{proof}
+
+グラフを小行列式から認証する場合は，命題\ref{gic-exact-graph}の
+スキーム上の局所消去を用いる．被約な直線の点集合上で関係が消えるだけでは，
+この系の仮定を満たさない．また鉛筆 \(\langle x^2,y^2\rangle\) の全ての元は
+特異なので，非特異な鉛筆成分を仮定する三次小行列式条件の省略は適用しない．
+この認証は独立な商のKoszul性を与えるものであり，
+ambient代数のAS性に必要な正規族とFrobenius双対の確認は別に残る．

@@ -18,6 +18,22 @@ Andrew Davies, *Cocycle twists of 4-dimensional Sklyanin algebras*, [arXiv:1512.
 
 この全域判定は明示的な標識付き二係数族の内部での結果であり、全AS正則代数の同型類分類や、二変数の全パラメータ間の同型分離を主張しない。軌道接商での二方向の独立性は証明したが、既知族との重複、全同型分離、新規性は未確定である。低次数単射性を除いた二正規元認識と四次minorだけのグラフ認識も本文内の独立した証明であり、これらの定式化の初出は確定していない。
 
+## Hernández Ruipérez–López Martín–Sánchez Gómez–Tejero Prieto (2009)：非被約種数一曲線の半安定性保存
+
+Daniel Hernández Ruipérez, Ana Cristina López Martín, Darío Sánchez Gómez, Carlos Tejero Prieto, *Moduli Spaces of Semistable Sheaves on Singular Genus 1 Curves*, International Mathematics Research Notices 2009(23) (2009), 4428–4462. [DOI:10.1093/imrn/rnp094](https://doi.org/10.1093/imrn/rnp094)、[arXiv:0806.2034v2](https://arxiv.org/abs/0806.2034v2)、[一次本文](https://arxiv.org/pdf/0806.2034)、[著者公開本文](https://diarium.usal.es/anacris/files/2012/03/Moduli-Spaces-of-Semistable-Sheaves-on-Singular-Genus-One-Curves.pdf)。2026-12-11に一次本文の下記箇所を確認し、出版情報を[出版社の頁](https://academic.oup.com/imrn/article-abstract/2009/23/4428/751022)と照合した。arXiv v2は2009-06-03の最終版であり、PDFの自動再生成日を出版年と混同しない。
+
+- **全体規約（arXiv p.3）とProposition 1.3（pp.4–5）**：基礎体は標数零の代数閉体。射影Gorenstein曲線、h¹(O)=1、自明な双対化層を仮定し、対角イデアルIΔを核とするFourier–Mukai変換Φが導来自己同値である。被約性・既約性は要求しない。§1.3（p.13）では非被約・非既約のfiberも許すことを明記している。
+- **Proposition 1.9、式(1.1)・(1.2)（pp.7–8）**：定義三角Φ(F)→RΓ(F)⊗O→Fと、P_F(t)=at+bに対するP_Φ(F)(t)=(bh−a)t−bを与える。hは固定polarizationの次数である。
+- **Proposition 1.13（p.8）**：固定polarization Hに関してSimpson半安定な純1次元層Fは、μ_H(F)>1/hのとき、かつそのときに限りWIT₀である。ここでμ_H=b/aであり、通常のrank当たりの次数と混同しない。
+- **Theorem 1.20（pp.10–11）**：Φとその逆向きの変換はHに関するSimpson半安定性を保存する。Corollary 1.21の安定性保存までは本稿の一様な証明に必要ない。
+- **Remark 1.17とその直前の例（p.10）**：二成分節点cycle上の多重次数(2,−2)の直線束により、任意のtensorは半安定性を保存しないことを示す。異なる成分次数の束列に、固定polarizationの保存定理を無条件に反復してはいけない。
+
+本稿 [共通数値類の一様な切断証明書](../papers/sections/uniform-elliptic-certificates.tex) は、h⁰(O)=h¹(O)=1、ω=O、次数4の豊富なH、および全ての被約既約成分上でL_i≡Hという仮定の下で、上記の既知結果から任意の束列のKoszul性を導く。`uec-numerical-twist` はgeneric lengthによるdevissageから、数値同値な束によるtensorが全ての部分層のSimpson傾きを一律に1増やすことを証明する。Oの半安定性は真部分層のH⁰消滅から得る。`uec-evaluation-kernel` はWIT₀と定義三角から評価全射・H¹消滅・核の局所自由性を同時に導き、既知定理で核の半安定性を得る。
+
+`uec-evaluation-recursion` はM₀=O、F_n=M_n⊗L_(i+n)、M_(n+1)=M_(F_n)に対してrank M_n=2n+1、χ(M_n)=−4n、χ(F_n)=4n+4を与える。μ_H(F_n)=(n+1)/(2n+1)>1/2なのでWIT₀条件を全段で保ち、正の長さのtailに対するH¹消滅も得る。`uec-koszul-section-algebra` は最低成分の恒等写像を分けた既存のsyzygy構成を適用し、左右Koszul性、二次性、β_n=4nを証明する。`uec-ci-section-algebra` はこの系を非被約を含む全(2,2)完全交叉へ適用する。固定した一つの束のsection ringが二次完全交叉であることだけを根拠に、任意列へ拡張しているわけではない。
+
+文献にはKoszul性や任意束列の切断Z代数についてのこの主張は記されていない。Fourier–Mukai自己同値、WIT判定、半安定性保存は既知結果であり、本研究の成果とは扱わない。本稿はそれらから導く系の証明と、有限グラフ認識へ入力する条件を明示する。任意の共通数値類列という正確な定式化と認識への接続について、同形の先行結果の有無・新規性は未確定である。共通成分次数は本証明の十分条件であり、その必要性や全total degree4列のKoszul性は結論しない。
+
 ## Burban–Kreussler (2006)：整な種数一曲線の球面対象と評価核
 
 Igor Burban and Bernd Kreussler, *Derived categories of irreducible projective curves of arithmetic genus one*, Compositio Mathematica 142(5) (2006), 1231–1262. [DOI:10.1112/S0010437X06002090](https://doi.org/10.1112/S0010437X06002090)、[arXiv:math/0503496v2](https://arxiv.org/abs/math/0503496v2)、[一次本文](https://arxiv.org/pdf/math/0503496)。arXiv本文と出版版の該当箇所を確認した。
@@ -289,6 +305,14 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 
 本稿の有限cutoffと証明書被覆の共通部分は、この既存自研究からの抽出・一般化として扱う。nc-p3の全分類・計算資産は今回独立監査していない。
 
+### nc-p3：被約四次曲線の評価核filtration
+
+固定出典は [commit a54a5e3357c198c1eae021cd39c13d363e6d72c9](https://github.com/uedakazushi/nc-p3/tree/a54a5e3357c198c1eae021cd39c13d363e6d72c9)。2026-12-11に [sections/elliptic_reversible_pencil.tex](https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/elliptic_reversible_pencil.tex) の `prop:elliptic-pencil-polygons` と、[sections/additive_pencil_boundary.tex](https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/additive_pencil_boundary.tex) の `thm:additive-degree-balance`・`cor:reduced-quartic-conductor` を確認した。
+
+前者は2・3・4成分の節点cycle上の正の共通多重次数d、総次数4の二束からの鉛筆構成を扱う。後者は二枝のtacnode、三枝、四枝の加法型を同じ評価核filtrationで扱い、conductorによる被約(2,2)完全交叉の曲線型の整理も含む。Koszul性の証明部分は、0≤b≤d、総次数2・3・4の直線束を滑らかな点で総次数2のpencilへ下げ、その評価核の逆束とO(−p)に次の次数dの束をtensorすると同じ範囲へ戻ることを使う。この部分では束が二つ交互であることを使わず、任意の共通多重次数列へ拡張できる。
+
+従って本稿の被約任意列版は、この既存自研究の証明を明示して有限グラフ認識へ接続する拡張として扱う。線と三次曲線、三成分型などを初めて扱った成果とはしない。`uec-koszul-section-algebra` の非被約を含む一様な証明は、上記filtrationや被約曲線型の分類に依存せず、HRLST09のSimpson半安定性保存を使う。どちらの方法も、nc-p3の鉛筆構成で得るAS性・曲線データ復元・同型分類の全主張を本稿へ無条件に移すものではない。
+
 ### nc-p3：最小周期4と中心四次式
 
 固定出典は [commit dd42d5bfc1cbfe78d66b4e95f87a55ce2ade7d54](https://github.com/uedakazushi/nc-p3/tree/dd42d5bfc1cbfe78d66b4e95f87a55ce2ade7d54)。2026-12-10に公開範囲と以下の本文・コードを確認した。上の有限被覆証明書の出典commitは変更しない。
@@ -422,3 +446,11 @@ Theorem 0.3（p.2）はA=E₃!の中心有限性、Noether性、GK次元1を与�
 高次数の場合の標準Ext類の正規性はCassidy–Shelton §6からの帰結であり、本稿の独立した先行結果とは扱わない。商K₂・二項係数型双対・超曲面Hilbert式とm≥dまたは偶数mからKoszul性を持ち上げる数値条件、Frobenius性を加えた2m>dへの強化、および正規元の有限正則性判定との組合せについては、今回の検索と確認では同一の既出定理を特定できていない。これは初出の確認ではない。商のK₂性・全Hilbert式を有限に認証することと、与えられた認証を用いて拡大を有限認識することを区別する。
 
 有限な代数・加群Gröbner基底、周期行列、Cassidy–Sheltonの条件を組み合わせる証明書は、既知の判定法を用いて本稿で完全性と有効性を説明するものである。同じ形の既出定式化の有無は未確認であり、周期分解と有限加群基底の存在を全対象に保証するものではない。Phanのessential基底による方法、Tate・Ferraro–Mooreの超曲面分解、Shamashの高次ホモトピー構成そのものを新規成果としない。任意次元・有限頂点でのtwistを含む高次ホモトピーの有限幅とK₂生成の明示、および固定曲線上の中心模型の有限型被覆の障害についても、同一の既出定式化と優先権は未確認である。S(1,2,3)の有限体還元と行列恒等式は本repoで再現可能にした計算証明書であり、既知Sklyanin代数の例そのものの新規性とは区別する。
+
+## 次数不保存の切断代数に対する非Koszul反例の位置づけ
+
+本文 `gic-unbalanced-exact-graph` は、二節点曲線の多重次数(1,3)、(3,1)を交互に並べた切断代数について、正確な同型グラフと全行Hilbert値4nがあってもKoszulとは限らないことを示す。証明は隣接する支持切断二空間の積零から、二次双対の自由二矢商を作る。Fourier–Mukai半安定性を失うという既知の一般的注意だけでなく、この具体的切断代数の非Koszul性を直接証明した点を区別する。次数保存条件を満たさない全列の非Koszul性や、この明示例の初出は主張しない。対応する既出例の有無・新規性は未確認である。
+
+Polishchuk, *Noncommutative two-tori with real multiplication as noncommutative projective varieties* の [arXiv:math/0212306v1](https://arxiv.org/pdf/math/0212306v1)、§1.1、Proposition 2.3、Theorem 2.4(c)を一次確認した。対象は滑らかな楕円曲線X上の安定対象ℱと導来自己同値Fであり、同命題の条件の下で、N=tr π(F)、M=χ(ℱ,Fℱ)に対しKoszul性とM≥N+2が同値となる。通常の滑らかな曲線のtwisted homogeneous coordinate ringではℱ=O_X、F=L⊗τ*からN=2、M=deg Lとなり、次数4の場合はこの既知結果に含まれる。今回の二成分曲線はその仮定外である。定理番号は版により異なり、刊行版をTheorem 3.4として参照する文献があるため、ここでは一次確認したarXiv v1のTheorem 2.4(c)に固定する。HRLST09の半安定性保存も任意の数値類のtensor積に対する主張ではなく、同論文のRemark 1.17前後の注意と区別する。
+
+Van den Bergh, *Non-Commutative Quadrics* の [arXiv:0807.3753v3](https://arxiv.org/pdf/0807.3753v3)、Proposition 1.2（本文Proposition 5.1.2）、§5.4、Lemma 5.4.9を一次確認した。三次元三次AS正則Z代数を構成する次数2のelliptic quadrupleには、各既約成分上でdeg L₀=deg L₂というregularity条件がある。§5.5のhelix関係から隣接二束の積は共通多重次数を持つので、今回の(1,3)と(3,1)の交互列へこの構成をそのまま適用できない。Lemma 5.4.9はnonregularityを成分ごとに支持を分離した切断の零積により特徴付けており、支持分離による零積という機構は近縁の既知結果として位置付ける。本稿で証明したのは、指定した次数4の切断代数における二次双対の自由商とHilbert恒等式の矛盾であり、上記文献からこの具体的非Koszul例が既出かどうかまでは確定していない。
