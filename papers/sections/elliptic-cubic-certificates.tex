@@ -1,0 +1,245 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.7
+\section{中心上有限でない楕円型の有限証明書}
+\label{ecc-section}
+
+本節では，中心上有限でなく，どの次数一基底でも二次PBWでない
+具体的なSklyanin代数について，三次商の全最小分解を有限行列で構成する．
+Sklyanin代数の正則性や中心の構造自体は既知理論に基づく．
+ここでの目的は，それらを独立な認証として用いた後の計算範囲を明示し，
+全行列を有理数上で再生成することである．
+また，中心上有限な部分クラス自体の非可構成性を示し，
+中心模型と高次ホモトピーの証明書の範囲を比較する．
+
+\subsection{独立なKoszul認証と正則三次切断}
+
+\([a:b:c]\)が
+\begin{equation}
+\label{ecc-smooth-parameters}
+ abc\ne0,\qquad (a^3+b^3+c^3)^3\ne(3abc)^3
+\end{equation}
+を満たすとき，
+\[
+ A=S(a,b,c)=\kk\langle x,y,z\rangle/
+ (ayz+bzy+cx^2,\ azx+bxz+cy^2,\ axy+byx+cz^2)
+\]
+を取る．これは三次元AS正則代数であり，
+\(H_A(t)=(1-t)^{-3}\)である\cite[Proposition~2.21]{WWY17}．
+Koszul性は\cite[Theorem~1.1]{IS17}によっても独立に得られる．
+従って\(E=A^!\)はHilbert級数\((1+t)^3\)のFrobenius代数であり，
+\[
+ 0\longrightarrow A(-3)\longrightarrow A(-2)^3
+ \longrightarrow A(-1)^3\longrightarrow A\longrightarrow\kk\longrightarrow0
+\]
+という右Koszul分解が完全である．
+
+さらに\cite[Lemma~2.19, equation~(2.20)]{WWY17}の次数三の中心正則元
+\begin{equation}
+\label{ecc-universal-cubic}
+ g=c(c^3-b^3)y^3+b(c^3-a^3)yxz
+       +a(b^3-c^3)xyz+c(a^3-c^3)x^3
+\end{equation}
+を用いる．これらの既知結果に並進の有限位数は要求されていない．
+本節では，商の有限行列を用いてこれらの入力を逆向きに証明することはしない．
+
+\input{sections/elliptic-arithmetic}
+
+\subsection{非PBW性と三次商の実際の行列}
+
+\begin{proposition}[基底変換後も二次PBWでない非中心有限例]
+\label{ecc-non-pbw}
+\(A=S(1,2,3)\)は，任意の次数一基底とadmissibleな語順序について二次PBWでない．
+\end{proposition}
+\begin{proof}
+\(x,y,z\mapsto ut,vt,wt\)という次数付き準同型\(A\to\kk[t]\)があれば，
+関係式から
+\[
+ u^2+vw=v^2+wu=w^2+uv=0
+\]
+である．三式を掛けると\((uvw)^2=-(uvw)^2\)なので，一つの座標は零である．
+すると全座標が零になる．従って次数一で非零な準同型はなく，
+補題\ref{clifford-pbw-character}の対偶を適用できる．
+中心上有限でないことは命題\ref{ea-centers}で独立に確認した．
+\end{proof}
+
+同じ非PBW性は式\eqref{ecc-smooth-parameters}の全パラメータでも成り立つ．
+スカラー関係を掛けると
+\(\bigl(c^3+(a+b)^3\bigr)(uvw)^2=0\)となる．
+\(c^3+(a+b)^3=0\)なら\((a^3+b^3+c^3)^3=(3abc)^3\)となり仮定に反するので，
+再び\(u=v=w=0\)である．これは\cite[Theorem~1.2]{IS17}の既知のPBW分類とも整合する．
+
+\begin{proposition}[\texorpdfstring{\(8\times8\)}{8x8}行列による全三次超曲面分解]
+\label{ecc-computed-certificate}
+\(A=S(1,2,3)\)，\(g\)を式\eqref{ea-central-cubic}とし，\(B=A/(g)\)とおく．
+\(K_r=E_r^*\otimes A\)という右Koszul複体には，それぞれ次数二と三の係数を持つ
+\[
+ h_1:K_r\longrightarrow K_{r+1},\qquad h_2:K_0\longrightarrow K_3
+\]
+であって
+\begin{equation}
+\label{ecc-homotopy-identities}
+ dh_1+h_1d=gI,\qquad h_1^2+dh_2+h_2d=0,
+ \qquad h_1h_2+h_2h_1=h_2^2=0
+\end{equation}
+を満たす，有理係数の実際の行列がある．従って
+\begin{equation}
+\label{ecc-curved-matrix}
+ D(U)=d+h_1U+h_2U^2,\qquad D(U)^2=gUI_8
+\end{equation}
+であり，\(D(1)\)の偶奇部分は\(4\times4\)行列因子分解
+\(PQ=QP=gI_4\)を与える．
+商の全最小分解とPoincar\'e級数は
+\begin{equation}
+\label{ecc-resolution}
+ P_n=\bigoplus_{r+2q=n}B(-r-3q)^{\binom3r},\qquad
+ P_B(v,t)=\frac{(1+vt)^3}{1-v^2t^3}
+\end{equation}
+であり，\(B\)は\(\mathcal K_2\)である．
+\end{proposition}
+
+\begin{proof}
+独立に認証したKoszul分解と中心正則元に対し，
+定理\ref{ihh-finite-construction}を\(d=m=3\)，\(\sigma=1\)で適用する．
+高次ホモトピーは\(h_1,h_2\)の二つだけで，係数比較に必要な次数は四以下である．
+\(K_r\)の階数は\((1,3,3,1)\)なので，全曲率行列の大きさは八，
+偶奇部分の大きさはそれぞれ四となる．同定理が全完全性と\(\mathcal K_2\)生成性を与える．
+
+さらに\texttt{code/verify\_sklyanin\_cubic\_certificate.py}により，
+\(A\)の次数四以下の語空間と，関係を全ての位置へ挿入して得る部分空間を構成した．
+その商の線型代数から，次元列\((1,3,6,10,15)\)，
+双対の次元列\((1,3,3,1,0)\)，Frobenius対合を確認した．
+この有限次数の計算に無限次数の語Gr\"obner基底の存在は使っていない．
+\(g\)の中心性は次数四で再確認し，その非零性も確認した．
+全次数の正則性とKoszul性は，前項の既知理論による独立な入力である．
+
+右Koszul微分を二次双対の右乗法の転置から構成し，
+\(h_1,h_2\)を順に有限線型方程式で求めた．
+得た全成分について\eqref{ecc-homotopy-identities}，\eqref{ecc-curved-matrix}，
+および\(PQ=QP=gI_4\)を有理数上の厳密な係数比較で確認した．
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+線型系 & 未知数 & 方程式数 & 階数 & 非零行列成分\\
+\midrule
+\(dh_1+h_1d=gI\) & 90 & 200 & 73 & 14\\
+\(dh_2+h_2d=-h_1^2\) & 10 & 76 & 10 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+コードで用いる双対基底は，双対生成元を\(\xi,\eta,\zeta\)と書くと
+\[
+ E_0=(1),\quad E_1=(\xi,\eta,\zeta),\quad
+ E_2=(\zeta\xi,\zeta\eta,\zeta^2),\quad E_3=(\zeta^3)
+\]
+である．行が終域，列が始域という規約で，\(h_2\)の唯一の非零成分は
+\begin{equation}
+\label{ecc-second-homotopy}
+ h_2(1)=e_{\zeta^3}
+ (1701y^3+1023yzx-336zyx-1872z^3).
+\end{equation}
+この括弧内の元は\(g\)のスカラー倍ではなく，商でも非零である．
+また，今回選んだ\(h_1\)については，\(h_1^2\)の六つの非零成分が
+\(gA_1\subset A_4\)を法としても非零である．
+従ってこの\(h_1\)に対しては，\(B\)上でも第二補正\(h_2U^2\)を取り除けない．
+別の\(h_1\)の選択でも第二補正が必要であるとは主張しない．
+
+\(d,h_1,h_2\)の非零成分数は15，14，1，\(P,Q\)では各15である．
+全係数表は上記コードの\texttt{--certificate-json}で再生成できる．
+これは中心上有限なClifford例とは異なる，中心上有限でない非PBW入力での実行済み証明書である．
+なお，この例自体は通常gradedであり，最小周期が一より大きいindexed例を与えるものではない．
+
+\subsection{中心上有限な部分クラスの非可構成性}
+
+\begin{proposition}[中心模型の型には一様な有限リストがない]
+\label{ecc-central-nonconstructible}
+固定した楕円曲線
+\[
+ C:\ a^3+b^3+c^3=6abc,\qquad U=C\cap\{abc\ne0\}
+\]
+上の族\(p=[a:b:c]\mapsto A_p=S(a,b,c)\)を考える．
+全ての\(A_p\)は二項係数型の三次元AS正則代数であるが，
+中心上有限な点の集合は
+\[
+ U\cap C_{\mathrm{tors}}
+\]
+であり，\(U\)の可構成部分集合ではない．
+さらに，命題\ref{cmc-constructible-coverage}の中心模型の証明書型を一つ固定すると，
+その型で認証される\(U\)の点は有限個である．
+従って有限個の中心模型の型では，この族の中心上有限な点を全て覆うこともできない．
+\end{proposition}
+
+\begin{proof}
+\(U\)上では式\eqref{ecc-smooth-parameters}が成立し，
+点曲線は固定した\(C\)，自己同型は\(p\)による並進である．
+\cite[Proposition~2.22]{WWY17}により，中心上有限性は\(p\)の有限位数性と同値である．
+有限位数の場合には有限生成斉次中心部分環上の有限性も得られる
+\cite[Theorem~4.6, Proposition~4.13]{SmithTate94}．
+従ってこの部分クラスの点は中心模型の型全体で覆われる．
+
+\(C_{\mathrm{tors}}=\bigcup_{n\geq1}C[n]\)は可算無限集合であり，
+有限個の点\(C\setminus U\)を除いても可算無限である．
+一方，既約な複素代数曲線の可構成集合は有限集合か，非空開集合を含む集合である．
+後者は非可算なので，\(U\cap C_{\mathrm{tors}}\)は可構成でない．
+
+\(U\)では\(c=1\)と正規化できる．三つの関係は異なる平方項を係数一で持つので，
+関係三平面への写像は正則である．
+固定した中心模型の型の支持をこの写像で引き戻すと，可構成集合になる．
+模型の存在は中心上有限性を含意するから，その支持は可算なtorsion集合に含まれ，
+従って有限である．有限個の型の和も有限なので，全torsion点を覆えない．
+\end{proof}
+
+\begin{remark}[非可構成性という現象の位置付け]
+中心上有限なlocusの非可構成性自体は，既に量子平面の族
+\(Q_q=\kk\langle x,y\rangle/(yx-qxy)\)，\(q\in\kk^\times\)にも現れる．
+順序付き単項式を基底として中心を計算すると，\(q\)が位数\(n\)の根なら
+\(Q_q\)は\(\kk[x^n,y^n]\)上有限であり，非捩れなら中心は\(\kk\)である．
+従って中心上有限なlocusは一の冪根の可算無限集合となる．
+この現象自体の新規性は主張しない．上の楕円族を用いる意義は，
+同じ幾何的な族で中心模型の型と，以下の高次ホモトピーの型を比較できる点にある．
+\end{remark}
+
+\begin{corollary}[任意の大域次元三以上への移行]
+\label{ecc-central-nonconstructible-all-d}
+任意の\(d\geq3\)について，二項係数型AS正則代数だけからなる有限型族の中で，
+中心上有限な点の集合が非可構成となる例がある．
+\end{corollary}
+\begin{proof}
+前命題の族に\(d-3\)個の可換な中心変数を添加する．
+Koszul分解とその双対を多項式環・外積代数とテンソルすれば，
+二項係数型AS正則性は保たれ，大域次元は\(d\)となる．
+係数比較から
+\[
+ Z(A_p[z_1,\ldots,z_{d-3}])=Z(A_p)[z_1,\ldots,z_{d-3}]
+\]
+である．中心上有限性はテンソル積で上昇し，\(z_1=\cdots=z_{d-3}=0\)への
+特殊化で降下する．従って中心上有限な点の集合は前命題と同じである．
+\end{proof}
+
+\begin{proposition}[高次ホモトピーは並進の位数に依存しない]
+\label{ecc-uniform-homotopies}
+命題\ref{ecc-central-nonconstructible}の\(U\)全体に対し，
+三次商の高次ホモトピーは有限個の代数的チャート上で，
+固定された有限サイズの係数方程式の解として記述できる．
+必要なのは\(h_1\)の90個と\(h_2\)の10個の係数未知数であり，
+代数の次数四以下の乗法だけを用いる．
+\end{proposition}
+\begin{proof}
+各\(A_p\)の次数四以下と\(E_p\)の次数四以下の次元は一定である．
+関係行列の非零小行列式による有限個のチャートで商空間の基底を選ぶ．
+その上でKoszul微分と\(g\)の係数は正則に書け，
+\eqref{ecc-homotopy-identities}の初めの二式は有限個の係数方程式となる．
+\(h_1\)の未知数は\((1\cdot3+3\cdot3+3\cdot1)\dim A_2=90\)，
+\(h_2\)は\(\dim A_3=10\)である．
+まず\(h_1\)，次に\(h_2\)を線型方程式で解くことができ，
+全\(U\)で独立に認証されたKoszul性と\(g\)の正則性により，
+定理\ref{ihh-finite-construction}が解の存在を保証する．
+従ってtorsionの位数を入力に加える必要はない．
+\end{proof}
+
+中心上有限な部分クラスの非可構成性を，AS正則locusの非可構成性と混同してはならない．
+この族のAS正則locusは\(U\)全体であり，幾何的な既知認証と高次ホモトピーの型は全\(U\)を扱う．
+また非可構成性だけから，特定の有効係数体上での個別の決定不能性は従わない．
+本節の障害は中心模型という特定の種類の証明書を有限個の型に制限することに対するものである．

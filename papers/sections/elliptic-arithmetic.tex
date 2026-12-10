@@ -1,0 +1,134 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.7
+\subsection{有理係数Sklyanin代数の非捩れ性と中心}
+\label{ea-subsection}
+
+中心上有限でない入力を具体的に認証するため，
+\(a=1,b=2,c=3\)という有理係数のSklyanin代数を使う．
+対応するHesse曲線と原点は
+\begin{equation}
+\label{ea-hesse}
+ C:\ X^3+Y^3+Z^3-6XYZ=0,
+ \qquad O=[1:-1:0],\qquad p=[1:2:3]
+\end{equation}
+である．式\eqref{ea-hesse}は滑らかである．実際，特異点では
+\(X^2=2YZ\)，\(Y^2=2XZ\)，\(Z^2=2XY\)なので，
+積を取ると\(7X^2Y^2Z^2=0\)となり，全座標が零になってしまう．
+
+\begin{proposition}[二つの良い還元による非捩れ性の有限証明]
+\label{ea-nontorsion}
+式\eqref{ea-hesse}の点\(p\)は無限位数である．
+その事実は，\(\mathbb F_5\)と\(\mathbb F_{17}\)上の有限計算で認証できる．
+\end{proposition}
+
+\begin{proof}
+射影線型変換
+\begin{equation}
+\label{ea-weierstrass-transform}
+ U=-36X-36Y+12Z,\qquad
+ V=252X-252Y,\qquad W=X+Y+2Z
+\end{equation}
+は，\(C\)を
+\[
+ C':\quad V^2W=U^3-864UW^2-5616W^3
+\]
+へ移す．変換行列の行列式は\(42336\ne0\)であり，
+代入後のWeierstrass方程式の左辺と右辺の差は
+\(84672(X^3+Y^3+Z^3-6XYZ)\)である．
+原点は\([0:1:0]\)へ，\(p\)はアファイン点\(P=(-8,-28)\)へ移る．
+従ってこれは原点を保つ楕円曲線の同型である．
+
+この整数係数Weierstrass模型の判別式は
+\[
+ \Delta=-16\bigl(4(-864)^3+27(-5616)^2\bigr)
+       =2^{12}3^97^3.
+\]
+よって5と17はいずれも良い還元の素数である．
+有限体上の点を数え，加法公式を適用すると
+\[
+ \#C'(\mathbb F_5)=9,\qquad
+ \operatorname{ord}(\overline P_5)=9,\qquad
+ \#C'(\mathbb F_{17})=21.
+\]
+例えば\(\overline P_5=(2,2)\)，\(3\overline P_5=(3,3)\ne O\)である．
+これらの点数と位数は
+\path{code/verify_elliptic_reduction.py}で全列挙により厳密に確認する．
+
+もし\(P\)の位数が有限の\(N\)なら，還元写像は群準同型なので\(9\mid N\)である．
+従って\(\langle P\rangle\)内には位数9の有理点がある．
+良い還元における，剰余標数と素なtorsionの単射性
+\cite[pp.~63--64]{Silverman06}を素数17で使うと，
+\(C'(\mathbb F_{17})\)に位数9の点が存在しなければならない．
+しかし\(9\nmid21\)であり，矛盾する．
+これは有理点の軌道を有限回調べて無限位数と推測する議論ではない．
+\end{proof}
+
+\begin{proposition}[中心上有限でない具体的な代数と商]
+\label{ea-centers}
+\[
+ A=\kk\langle x,y,z\rangle/
+ (yz+2zy+3x^2,\ zx+2xz+3y^2,\ xy+2yx+3z^2)
+\]
+とし，
+\begin{equation}
+\label{ea-central-cubic}
+ g=57y^3+52yxz-19xyz-78x^3
+\end{equation}
+とする．このとき\(g\)は非零の中心正則元であり，
+\(B=A/(g)\)に対して
+\[
+ Z(A)=\kk[g],\qquad Z(B)=\kk.
+\]
+特に\(A\)も\(B\)も中心上有限加群ではない．
+\end{proposition}
+
+\begin{proof}
+関係式の規約は\cite[Definition~2.12]{WWY17}と一致する．
+同文献のDefinition--Lemma~2.13と式(2.14)--(2.15)により，
+点曲線は\(C\)，対応する自己同型は\(p\)による並進\(\sigma\)である．
+命題\ref{ea-nontorsion}により\(\sigma\)は無限位数である．
+\cite[Lemma~2.19, equation~(2.20)]{WWY17}を\((a,b,c)=(1,2,3)\)に特殊化すると，
+式\eqref{ea-central-cubic}は中心正則元であり，
+\[
+ B\cong B(C,L,\sigma),\qquad L=\mathcal O_C(1)
+\]
+となる．これらの引用箇所に有限位数の仮定はない．
+
+中心の記述も，この幾何から直接確認できる．
+\cite[Lemma~2.18]{WWY17}の埋込み
+\[
+ B\hookrightarrow\kk(C)[t,t^{-1};\sigma]
+\]
+を使う．\(b=ft^n\ne0\)，\(n>0\)が\(B\)の中心元と仮定し，
+\(B_1\)の基底を\(u_it\)と書く．可換性から
+\[
+ f\sigma^n(u_i)=u_i\sigma(f)
+\]
+となる．二つの式の比を取ると
+\(\sigma^n(u_i/u_j)=u_i/u_j\)である．
+\(L\)は三次平面曲線の埋込みを与えるので，
+これらの比は函数体\(\kk(C)\)を生成する．
+よって\(\sigma^n\)は函数体上で恒等的，従って曲線上でも恒等的となり，
+無限位数性に反する．中心は斉次成分ごとに分解されるため，\(Z(B)=\kk\)である．
+
+次に\(z_0\in Z(A)\)を正次数の斉次元とする．
+\(B\)での像は零なので，\(z_0=gz_1\)と書ける．
+\(g\)の中心性と正則性より，任意の生成元\(a\)について
+\(0=[z_0,a]=g[z_1,a]\)から\([z_1,a]=0\)を得る．
+従って\(z_1\)も中心元であり，次数を三ずつ下げる帰納法から
+\(Z(A)=\kk[g]\)となる．
+
+\(H_A(t)=(1-t)^{-3}\)に対し，もし\(A\)が\(\kk[g]\)上有限なら，
+斉次生成元を選ぶことによって各次数の次元は一様に有界となるはずであり，矛盾する．
+また\(H_B(t)=(1-t^3)/(1-t)^3\)から\(B\)は無限次元なので，\(Z(B)=\kk\)上有限ではない．
+これらは\cite[Proposition~2.22]{WWY17}の有限中心性の判定とも一致する．
+\end{proof}
+
+\begin{remark}[この計算の位置付け]
+\label{ea-scope}
+計算プログラムは，射影変換の多項式恒等式，判別式，二つの有限体での点数と位数を
+整数・有限体演算だけで検査する．非捩れ性の結論には還元定理を使い，
+中心の記述にはSklyanin代数の幾何と本文の函数体の議論を使う．
+中心上有限でないことは，この代数が有限のKoszul証明書を持たないことを意味しない．
+また，この既知Sklyanin族の例や中心の記述の新規性は主張しない．
+\end{remark}

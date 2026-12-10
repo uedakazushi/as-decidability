@@ -10,4 +10,6 @@ verify:
 	python3 code/verify_hypersurface_tor.py
 	python3 code/verify_tate_certificate.py
 	python3 code/verify_clifford_certificate.py
+	python3 code/verify_elliptic_reduction.py
+	python3 code/verify_sklyanin_cubic_certificate.py
 

@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.6。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.7。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -54,9 +54,17 @@ p.101は、5変数の一般の二次完全交叉がKoszulだがKoszul filtration
 
 Chelsea Walton, Xingting Wang, Milen Yakimov, *Poisson geometry of PI 3-dimensional Sklyanin algebras*, [arXiv:1704.04975v3](https://arxiv.org/abs/1704.04975v3)。
 
-Definition 2.12、Definition–Lemma 2.13、式(2.14)–(2.15)を確認した。三次元Sklyaninの関係式、Hesse点曲線、原点[1:-1:0]と点[a:b:c]による並進を用いる。この二つの定義・補題には有限位数の仮定がない。§2.3の別の個別結果には有限位数仮定があり、論文後半全体の常設仮定はHypothesis 3.1で置かれる。本稿は非捩れの例に前記の幾何を適用する。
+Definition 2.12、Definition–Lemma 2.13、式(2.14)–(2.15)を確認した。三次元Sklyaninの関係式、Hesse点曲線、原点[1:-1:0]と点[a:b:c]による並進を用いる。Lemma 2.18はtwisted homogeneous coordinate ringの函数体上のskew Laurent環への埋込み、Lemma 2.19と式(2.20)は三次中心元gと商S/(g)の幾何学的表示を与える。Proposition 2.21はAS正則性とHilbert級数、Proposition 2.22（原稿本文p.10）はSおよびS/(g)が中心上有限であることと並進の有限位数性との同値を述べる。これらは[公開本文](https://arxiv.org/pdf/1704.04975)で確認した。
+
+前記の定義・補題には有限位数の仮定がなく、Proposition 2.22自身が有限位数性を判定する。§2.3の別の個別結果には有限位数仮定があり、論文後半全体の常設仮定はHypothesis 3.1で置かれる。本稿は非捩れの具体例S(1,2,3)に前記の幾何を適用する。また、固定Hesse曲線上の族の中心上有限な部分をtorsion点集合と同定する際にProposition 2.22を用いる。非可構成性と中心模型の有限型被覆への障害は、同命題に本稿の可構成性の議論を組み合わせた帰結であり、WWYの主張そのものとは区別する。
 
 元の出典はArtin–Tate–Van den Bergh, *Some algebras associated to automorphisms of elliptic curves*, The Grothendieck Festschrift I, Progress in Math.86 (1990), 33–85, (1.6)–(1.7)。書誌とWWYでの引用は確認したが、ATV原典本文の該当箇所は今回未取得。WWY以外の原典確認は今後の課題。
+
+## Silverman (2006)：良い還元による非捩れ性の認証
+
+Joseph H. Silverman, *An Introduction to the Theory of Elliptic Curves*, Summer School on Computational Number Theory and Applications to Cryptography, University of Wyoming, June 19–July 7, 2006。[講義スライド](https://geolis.math.tecnico.ulisboa.pt/fb/silverman%20slides%20ell%20curves%20Slides.pdf)。表紙と印刷頁63–64（PDF第72–73頁）を直接確認した。印刷頁63は良い還元での還元写像が群準同型であること、64はgcd(N,p)=1のとき有理N-torsion上で単射であることを述べる。
+
+本稿のHesse曲線X³+Y³+Z³−6XYZ=0とp=[1:2:3]は、明示射影変換によりV²=U³−864U−5616、P=(−8,−28)へ移る。判別式は2¹²3⁹7³であり、5と17はいずれも良い還元の素数である。有限計算でord(P mod 5)=9、#E(F₁₇)=21を確認する。もしPがtorsionなら位数9の有理点が存在し、それが17での還元により単射的に移るため矛盾する。これは既知の還元定理を用いる有限証明であり、軌道の有限観察による推測とは区別する。本文の証明は `ea-nontorsion`、整数・有限体計算は[code/verify_elliptic_reduction.py](../code/verify_elliptic_reduction.py)にある。例や還元法の新規性は主張しない。
 
 ## 認証手法の比較に使う補助資料
 
@@ -134,7 +142,18 @@ Thomas Cassidy, Andrew Conner, Ellen Kirkman, W. Frank Moore, *Periodic free res
 
 Definition 2.2とProposition 2.4は、正則正規元fと有限なtwisted matrix factorizationから、商上の全次数で完全な分解を構成する。Lemma 2.11はreduced性と最小性の対応を与える。これらはambient代数の有限大域次元やNoether性を仮定しない。Theorem 4.2による高次syzygyの行列分解の**存在**はambientの有限大域次元を仮定する。Corollary 4.4では剰余体の分解が最終的に2周期となり、正規化自己同型の有限位数は不要である。Theorem 5.8の特異圏との同値には左Noether・AS regular仮定がある。
 
-本研究では外部から与えられた有限行列による分解の末尾を検証する候補としてProposition 2.4を参照する。Theorem 4.2の存在を、認識対象自身の有限大域次元の証明に先取りして使うことはできない。有限な周期末尾とCassidy–Sheltonの行列条件を結ぶ証明書は、下記の加群Gröbner基底から完全性を独立に認証する形で本稿に与える。その証明書を全対象が持つという被覆は未証明である。
+本研究では外部から与えられた有限行列による分解の末尾を検証する候補としてProposition 2.4を参照する。Theorem 4.2の存在を、認識対象自身の有限大域次元の証明に先取りして使うことはできない。有限な周期末尾とCassidy–Sheltonの行列条件を結ぶ証明書は、下記の加群Gröbner基底から完全性を独立に認証する形で本稿に与える。また、独立に認証された有限Koszul分解を入力する場合には、高次ホモトピーからtwistを含む末尾そのものを有限に構成する。こちらは以下のShamash構成との関係を明記し、有限頂点でのtwistとYoneda生成を本文で証明する。いずれも未知のambientの認識や全対象被覆を自動的に与えるものではない。
+
+### Eisenbud–Peeva (2016)：Shamash構成と有限高次ホモトピー
+
+David Eisenbud and Irena Peeva, *Minimal Free Resolutions over Complete Intersections*, Lecture Notes in Mathematics 2152, Springer, Cham, 2016, [DOI:10.1007/978-3-319-26437-0](https://doi.org/10.1007/978-3-319-26437-0)。[著者公開本文](https://pi.math.cornell.edu/~irena/papers/ci.pdf)の以下の箇所を直接確認した。
+
+- Definition 3.4.1、Proposition 3.4.2、本文pp.32–33：指定した元列で零化される加群の自由分解上に、高次ホモトピーの系を構成する。この存在命題自体は元列の正則性を要求しない。単一元の構成をShamashに、複数元の場合をEisenbudに帰属する。
+- Construction 4.1.3、Proposition 4.1.4、本文pp.36–37：divided-power変数を用いるShamash複体を定義し、正則列で切った商環上の自由分解となることを述べる。
+
+本稿の[高次ホモトピーの節](../papers/sections/indexed-homotopy-certificates.tex)の `ihh-finite-construction` は、独立に認証された長さdの線型分解と、次数m≥3の正則正規元を入力とする。ag=gσ(a)の規約でT(M)=M^{σ⁻¹}(−m)を使い、J=⌊(d+1)/2⌋個の高次ホモトピーから商の全最小分解、twistを伴う周期末尾、K₂性を構成する。係数比較に必要な上限はL=2+⌊(d+1)/2⌋(m−2)である。半単純次数零kᵖと固定p周期のindexed正規族も扱い、自己同型の有限位数・中心性・Noether性は要求しない。
+
+この上限はホモトピーの求解範囲であり、ambientのKoszul性や元の全次数正則性を同じ範囲で認識する上限ではない。有限周期の正規族の存在と指定周期との両立も入力に残る。既知のShamash構成、twisted matrix factorization、Cassidy–SheltonのK₂商定理を新規成果とせず、有限幅と頂点を明示したこの定式化の先行例は未確認である。
 
 ### Bergman (1978)：有限な代数・加群還元による完全性の認証
 
@@ -249,6 +268,8 @@ Introduction Theorem 1.2のHom次元式と、§8本文の3r_j=Δ_{j−1}には�
 
 S. P. Smith and J. Tate, *The Center of the 3-Dimensional and 4-Dimensional Sklyanin Algebras*, K-Theory 8(1) (1994), 19–63, [DOI:10.1007/BF00962089](https://doi.org/10.1007/BF00962089)、[著者PDF](https://sites.math.washington.edu/~smith/Research/tate.pdf)。Theorem 4.6(c)（印刷頁45）とProposition 4.13（印刷頁53）を確認した。代数閉体、char(k)∤d、d=3,4、有限位数nの楕円並進という共通仮定の下で、次数nの代数的に独立な中心元z_iがあり、Aはk[z_i]上有限となる。gcd(n,d)=1は要求しない。中心模型証明書の存在範囲の根拠とし、全パラメータでの具体的乗法表を今回計算したとはしない。
 
+固定Hesse曲線C: a³+b³+c³=6abcのU=C∩{abc≠0}上の族S(a,b,c)では、WWY Proposition 2.22により中心上有限な点はU∩C_torsである。Smith–Tateの定理は、その各点が斉次中心部分環上有限な模型を持つことを保証する。一方、この集合は可算無限なので複素既約曲線Uの可構成集合ではない。各固定型の中心模型証明書の支持は可構成であり、torsion集合に含まれる以上有限となる。従って有限個の型では中心上有限な点全体を覆えない。この結論と中心変数の添加による全d≥3への移行は、[楕円三次証明書の節](../papers/sections/elliptic-cubic-certificates.tex)の `ecc-central-nonconstructible` と `ecc-central-nonconstructible-all-d` で証明する。この楕円族での証明書の比較として記す。非可構成性という現象自体は量子平面の一の冪根のパラメータでも起こる既知の障害であり、その新規性は主張しない。固定証明書型の被覆との同じ定式化の既出性は未確認である。この族のAS正則locusはU全体であり、ここからAS正則locusの非可構成性や個別の決定不能性を結論しない。
+
 ## 新規性の未確認点
 
 固定次元のbar複体からの開条件、Noether空間の可構成性と有限停止、非可算体上の可算可構成被覆の有限化は一般原理である。as4の可構成性からの有限認識、nc-p3の構成可能被覆の有限証明書は既存自研究にあるため、本稿はその抽出・任意次元への整理と追加範囲を明記し、共通部分の独立新規性を主張しない。可算の証明書被覆の有効探索と有限記号式によるfiltration認証が外部文献で同じ形に定式化されているかは未確認。楕円Sklyanin双対の無限filtrationと有限filtrationの不存在については本文に証明を与えたが、Piontkovski03 Question 7.3への既出解決の有無を含めた新規性の調査は継続する。検索で既出例を発見できなかったことを、現在の未解決性や本研究の優先権の根拠にはしない。
@@ -257,4 +278,4 @@ S. P. Smith and J. Tate, *The Center of the 3-Dimensional and 4-Dimensional Skly
 
 高次数の場合の標準Ext類の正規性はCassidy–Shelton §6からの帰結であり、本稿の独立した先行結果とは扱わない。商K₂・二項係数型双対・超曲面Hilbert式とm≥dまたは偶数mからKoszul性を持ち上げる数値条件、Frobenius性を加えた2m>dへの強化、および正規元の有限正則性判定との組合せについては、今回の検索と確認では同一の既出定理を特定できていない。これは初出の確認ではない。商のK₂性・全Hilbert式を有限に認証することと、与えられた認証を用いて拡大を有限認識することを区別する。
 
-有限な代数・加群Gröbner基底、周期行列、Cassidy–Sheltonの条件を組み合わせる証明書は、既知の判定法を用いて本稿で完全性と有効性を説明するものである。同じ形の既出定式化の有無は未確認であり、周期分解と有限加群基底の存在を全対象に保証するものではない。Phanのessential基底による方法やTate・Ferraro–Mooreの超曲面分解そのものを新規成果としない。
+有限な代数・加群Gröbner基底、周期行列、Cassidy–Sheltonの条件を組み合わせる証明書は、既知の判定法を用いて本稿で完全性と有効性を説明するものである。同じ形の既出定式化の有無は未確認であり、周期分解と有限加群基底の存在を全対象に保証するものではない。Phanのessential基底による方法、Tate・Ferraro–Mooreの超曲面分解、Shamashの高次ホモトピー構成そのものを新規成果としない。任意次元・有限頂点でのtwistを含む高次ホモトピーの有限幅とK₂生成の明示、および固定曲線上の中心模型の有限型被覆の障害についても、同一の既出定式化と優先権は未確認である。S(1,2,3)の有限体還元と行列恒等式は本repoで再現可能にした計算証明書であり、既知Sklyanin代数の例そのものの新規性とは区別する。

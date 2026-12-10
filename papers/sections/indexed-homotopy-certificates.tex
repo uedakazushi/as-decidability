@@ -1,0 +1,296 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.7
+\section{正規切断の有限高次ホモトピーとindexed輸送}
+\label{ihh-section}
+
+有限高次ホモトピーの構成は，中心元にも大域次元四にも限定されない．
+正規化自己同型によるtwistを明示すれば，有限個の頂点を持つ代数と
+有限周期の\(\ZZ\)-代数にも移せる．本節では，独立に認証した有限Koszul分解と
+正則正規元から，商の全最小分解と\(\mathcal K_2\)性を有限に構成する．
+ambient代数のKoszul性と元の正則性は入力であり，未知のAS性を
+商経由で認識するために循環して使うものではない．
+可換環上の高次ホモトピーと商分解の構成はShamashに由来する．
+Eisenbud--Peeva\cite[Proposition~3.4.2, Construction~4.1.3,
+Proposition~4.1.4]{EP16}は，その存在証明と分解の完全性を与えている．
+正規元のtwistと周期分解という考え方は
+Cassidy--Conner--Kirkman--Moore\cite[Definition~2.2, Proposition~2.4]{CCKM16}
+の枠組みに属する．ここでは有限Koszul分解を使った求解範囲と頂点の移動を明示する．
+この有限化の定式化の新規性は未確定である．
+
+\subsection{右加群のtwistと自然な乗法写像}
+
+\(R\)を局所有限な非負次数付き代数とし，
+\(S=R_0=\bigoplus_{i=1}^p\kk e_i\)とする．
+\(R\)は\(S\)上次数一の有限次元空間で生成され，有限斉次表示を持つと仮定する．
+\(g\in R_m\)，\(m\geq3\)は左右正則な正規元であり，
+\(C=R/(g)\)とおく．正規化自己同型は
+\begin{equation}
+\label{ihh-normalizing-convention}
+ ag=g\sigma(a),\qquad \sigma(g)=g
+\end{equation}
+という規約に固定する．後者は前者に\(a=g\)を入れ，正則性を使えば従う．
+\(\sigma\)は次数を保ち，\(S\)の原始冪等元を置換する．
+
+次数付き右加群に対し
+\begin{equation}
+\label{ihh-twist}
+ \mathsf T(M)=M^{\sigma^{-1}}(-m),\qquad
+ v\mathbin{*}a=v\sigma^{-1}(a)
+\end{equation}
+と定める．\(\sigma(g)=g\)なので，これは\(C\)-加群にも作用する．
+写像
+\begin{equation}
+\label{ihh-natural-multiplication}
+ \lambda_M:\mathsf T(M)\longrightarrow M,\qquad v\longmapsto vg
+\end{equation}
+は次数零の右\(R\)-加群写像である．実際，
+\(v\sigma^{-1}(a)g=vga\)である．
+これらは自然変換\(\lambda:\mathsf T\to\operatorname{Id}\)をなし，
+\(\lambda_{\mathsf T M}=\mathsf T(\lambda_M)\)を満たす．
+中心元の場合は\(\sigma=1\)であり，\(\mathsf T\)は内部次数のshiftだけとなる．
+
+\subsection{有限個の高次ホモトピー}
+
+\begin{theorem}[正則正規切断の有限構成]
+\label{ihh-finite-construction}
+上述の\(R,g,\sigma,C\)について，\(S\)の有限最小線型右射影分解
+\begin{equation}
+\label{ihh-input-resolution}
+ 0\longrightarrow K_d\xrightarrow{d_K}K_{d-1}
+ \longrightarrow\cdots\longrightarrow K_0
+ \xrightarrow{\varepsilon}S\longrightarrow0
+\end{equation}
+の完全性が独立に認証されているとする．
+各\(K_r\)は有限個の\(e_iR(-r)\)の直和である．
+\(J=\lfloor(d+1)/2\rfloor\)とおく．次の有限構成が成り立つ．
+\begin{enumerate}
+ \item ホモロジー次数を\(2j-1\)だけ上げる次数零の写像
+ \[
+ h_j:\mathsf T^jK_\bullet\longrightarrow K_\bullet
+ \quad(1\leq j\leq J)
+ \]
+ を，次の等式を満たすように選べる：
+ \begin{align}
+ d_Kh_1+h_1\mathsf T(d_K)&=\lambda_K,
+ \label{ihh-first-homotopy}\\
+ d_Kh_j+h_j\mathsf T^j(d_K)
+ &=-\sum_{\substack{a+b=j\\a,b\geq1}}h_a\mathsf T^a(h_b)
+ \qquad(j\geq2).
+ \label{ihh-higher-recursion}
+ \end{align}
+ \(j>J\)では\(h_j=0\)とし，この場合も
+ 式\eqref{ihh-higher-recursion}が成立する．
+ \item \(h_j\)の係数は内部次数\(1+j(m-2)\)にある．
+ \(d_K,g,\sigma\)が与えられた後のホモトピー求解は，
+ \begin{equation}
+ \label{ihh-degree-bound}
+ L=2+\left\lfloor\frac{d+1}{2}\right\rfloor(m-2)
+ \end{equation}
+ 以下の次数の有限線型代数で完了する．
+ \item \(\overline{M}=M\otimes_R C\)と書き，
+ \begin{equation}
+ \label{ihh-quotient-resolution}
+ P_n=\bigoplus_{q\geq0}\overline{\mathsf T^qK_{n-2q}}
+ \end{equation}
+ とおく．\(h_0=d_K\)とし，\(q\)番目の因子から\(q-j\)番目の因子への
+ 微分成分を\(\overline{\mathsf T^{q-j}(h_j)}\)（\(0\leq j\leq q\)）と定めると，
+ \(P\to S\)は\(S\)の最小右\(C\)-射影分解となる．
+ \item 全段に自然なchain map
+ \begin{equation}
+ \label{ihh-lowering-map}
+ U:P_{\bullet+2}\longrightarrow\mathsf T(P_\bullet)
+ \end{equation}
+ がある．\(q=0\)の因子を零とし，\(q\geq1\)の因子を
+ \(\mathsf T(P)\)の\(q-1\)番目の因子へ恒等写像で送るものである．
+ \(n\geq d-1\)で\(P_{n+2}\cong\mathsf T(P_n)\)となり，
+ 微分も\(n\geq d\)でこの同型と両立する．
+ \item \(\Ext_C^*(S,S)\)は\(S\)とコホモロジー次数一，二の元で生成される．
+ 従って\(C\)は\(\mathcal K_2\)である．
+\end{enumerate}
+この定理はNoether性，中心上の有限性，\(\sigma\)の有限位数を仮定しない．
+\end{theorem}
+
+\begin{proof}
+まずホモトピーを構成する．\(\lambda_K\)はchain mapであり，
+\(H_0(\mathsf T K)=\mathsf T S\)から\(H_0(K)=S\)への誘導写像は零である．
+これは\(g\)が正次数にあるためである．
+\(\mathsf T K_r\)の射影性と\(K\)の完全性により，
+下の次数から持ち上げて\eqref{ihh-first-homotopy}を解ける．
+全写像を斉次に取る．最上段の等式は\(d_K:K_d\to K_{d-1}\)の単射性から従う．
+
+帰納法の障害を確認するため，重み\(a\)の写像\(f:\mathsf T^aK\to K\)と
+重み\(b\)の写像\(h:\mathsf T^bK\to K\)に対し
+\[
+ f\star h=f\,\mathsf T^a(h)
+\]
+とおく．この積は結合的である．ホモロジー次数を\(r\)だけ上げる写像に対し
+\[
+ \partial f=d_Kf-(-1)^rf\mathsf T^a(d_K)
+\]
+とすると，\(\partial\)はこの積に関する次数付き導分となる．
+自然性と\(\lambda_{\mathsf T M}=\mathsf T(\lambda_M)\)から
+\(\lambda\star f=f\star\lambda\)である．
+
+\(h_1,\ldots,h_{j-1}\)を構成済みとし，
+\[
+ O_j=\sum_{a+b=j,\ a,b\geq1}h_a\star h_b
+\]
+とおく．既に成立する式を使って\(\partial O_j\)を展開すると，
+三つの\(h\)の積は結合律によって打ち消し合い，残る項は
+\(\lambda\star h_{j-1}-h_{j-1}\star\lambda=0\)である．
+従って\(O_j\)は\(\mathsf T^jK\)から\(K\)へ
+ホモロジー次数を\(2j-2\)だけ上げるchain mapである．
+\(j\geq2\)なのでその像は正のホモロジー次数にある．
+\(K\)はそこで完全であり，始域の各項は射影的だから，
+同じ下からの持上げで\(\partial h_j=-O_j\)を解ける．
+
+\(j>J\)では\(h_j\)の値を取り得る項がない．
+\(O_j\)も\(2j-2>d\)なら次数だけで零である．
+唯一残る可能性は\(d\)が偶数で\(j=J+1\)のときであり，
+\(O_j\)は\(\mathsf T^jK_0\to K_d\)の成分しか持たない．
+chain mapであることからその像は\(\ker d_K|_{K_d}=0\)に入り，零となる．
+従って有限個の\(h_j\)だけで全ての式が成立する．
+
+\(\mathsf T^jK_r\)は次数\(r+jm\)で生成され，終域
+\(K_{r+2j-1}\)は次数\(r+2j-1\)で生成される．
+よって係数の次数は\(1+j(m-2)\)である．
+先に求めた\(h_a\ (a<j)\)を固定すると，\eqref{ihh-higher-recursion}は
+未知の\(h_j\)について線型であり，係数比較は次数\(2+j(m-2)\)で行う．
+有限斉次表示のこの次数成分は，有限個の語と関係の挿入から線型代数で計算できる．
+有限の非可換Gr\"obner基底が存在するとは仮定していない．
+
+次に\(P\)を考える．微分を二回適用した\(q\)番目から\(q-j\)番目への成分は，
+\(j=1\)なら\(\overline{\mathsf T^{q-1}(\lambda_K)}\)，
+それ以外なら零である．前者も\(C\)上では零なので，\(P\)は複体となる．
+微分係数の次数は\(j=0\)で一，\(j\geq1\)で\(1+j(m-2)\)であり，
+すべて正である．従って完全性を示せば最小分解となる．
+
+\(g\)の正則性により，複体の短完全列
+\[
+ 0\longrightarrow\mathsf T K\xrightarrow{\lambda_K}K
+ \longrightarrow\overline K\longrightarrow0
+\]
+がある．したがって
+\begin{equation}
+\label{ihh-two-row-homology}
+ H_r(\overline K)=
+ \begin{cases}
+ S,&r=0,\\
+ \mathsf T S,&r=1,\\
+ 0,&r\geq2.
+ \end{cases}
+\end{equation}
+\(P\)を\(q\)で増大濾過する．各ホモロジー次数で有限の濾過であり，
+第1頁の\(q\)番目には\(r=0\)の\(\mathsf T^qS\)と，
+\(r=1\)の\(\mathsf T^{q+1}S\)だけがある．
+\eqref{ihh-first-homotopy}により，\(h_1\)が誘導する微分は
+\(q\geq1\)の\(r=0\)の項\(\mathsf T^qS\)を，
+\(q-1\)の\(r=1\)の同じ\(\mathsf T^qS\)へ同型で送る．
+これは短完全列の接続写像と\(h_1\)を用いた持上げが互いに逆になるためである．
+第2頁には\(q=r=0\)の\(S\)だけが残り，\(H(P)=S\)を得る．
+
+\(U\)がchain mapであることは，各微分成分の
+\(\mathsf T^{q-j}(h_j)\)という形から直接分かる．
+\(n\geq d-1\)では\(P_{n+2}\)に\(q=0\)の項がなく，
+\(q\geq1\)の全項が\(\mathsf T(P_n)\)へ一対一に対応する．
+微分の終域についてもこの同型を使える\(n\geq d\)で
+二周期的なtwist輸送を得る．
+
+最後にYoneda生成性を示す．\(K\)を単純右加群\(S_i=e_iS\)の分解\(K_i\)の
+直和として選び，ホモトピーもこの分解を保つように構成する．
+対応する商の分解を\(P_i\)とする．
+\(\sigma(e_i)=e_{\pi(i)}\)と書くと，
+\(\mathsf T S_i\cong S_{\pi(i)}(-m)\)である．
+\(U_i:P_{i,\bullet+2}\to\mathsf T(P_{i,\bullet})\)とaugmentationの合成は，
+非零の類
+\[
+ u_i\in\Ext_C^{2,m}(S_i,S_{\pi(i)})
+\]
+を表す．非零性は，\(P_{i,2}\)の\(\overline{\mathsf T K_{i,0}}\)因子の
+生成元に対しaugmentationが非零であることから分かる．
+
+\(U_i\)をtwistしながら\(q\)回合成した写像は
+\(P_{i,\bullet+2q}\to\mathsf T^q(P_{i,\bullet})\)であり，
+そのYoneda類は，頂点\(i,\pi(i),\ldots,\pi^q(i)\)をたどる
+次数二の類の積である．\(\mathsf T^qP_i\)の対角部分のcochainをこの写像で
+引き戻すと，\(P_i\)の\(q\)番目の\(\overline{\mathsf T^qK_{i,r}}\)因子に
+対応するaugmentation双対基底をすべて得る．
+\(m>2\)なので二重次数\((r+2q,r+mq)\)から\((r,q)\)が一意に決まり，
+別の因子と混ざることはない．
+
+商の二次関係は\(R\)と同じであり，bar複体の対角部分から，
+\(\Ext_C^{r,r}(S,S)\)の代数は\(R^!\)である．
+従ってこの部分は次数一で生成される．
+twistは単純加群を置換し，対角Extにも可逆な基底変換を誘導するので，
+上で用いたすべての対角cochainの類は次数一の類の積である．
+各\(q\)番目の全双対基底をそのような類と，twistされた次数二の類の積で得たから，
+\(C\)は\(\mathcal K_2\)である．
+この証明では\(u_i\)を中心元とは扱っていない．
+\end{proof}
+
+\subsection{有限周期の正規族と構成の適用範囲}
+
+\begin{corollary}[indexed正規族の全分解]
+\label{ihh-indexed-certificate}
+\(A\)を指定した\(p\)周期表示を持つ二項係数型のKoszul \(\ZZ\)-代数とし，
+各単純加群の長さ\(d\)の線型分解が独立に認証されているとする．
+次数\(m\geq3\)の正則正規族\(g_i\in A_{i,i+m}\)が，
+同じ表示について\(p\)周期であることも独立に認証されているとする．
+すると\(B=A/(g_i)\)の全始点の最小分解を有限個の行列から構成できる．
+\(B\)の折り畳みを\(C\)と書くと，分解の各項と始点別Poincar\'e級数は
+\begin{equation}
+\label{ihh-indexed-betti}
+ P_{\bar i,n}=\bigoplus_{r+2q=n}
+       \bigl(e_{\overline{i+r+mq}}C\bigr)(-r-mq)^{\binom dr},
+ \qquad
+ P_{B,i}(v,t)=\frac{(1+vt)^d}{1-v^2t^m}
+\end{equation}
+であり，\(C\)は\(\mathcal K_2\)である．
+また\(H_{B,i}(t)=(1-t^m)/(1-t)^d\)である．
+\end{corollary}
+
+\begin{proof}
+\(A\)を\(R\)へ折り畳み，\(g=\sum_{\bar i}g_i\)とする．
+命題\ref{ine-period-obstruction}の\(\sigma:A\to A(m)\)は
+折り畳み上で\(a g=g\sigma(a)\)，\(\sigma(e_{\bar i})=e_{\overline{i+m}}\)
+を満たす次数付き自己同型となる．
+\(S=\kk^p\)のKoszul分解は有限なので，定理\ref{ihh-finite-construction}を適用できる．
+右加群\(e_jR\)の\(\sigma^{-1}\)-twistは\(e_{\overline{j+m}}R\)と同型である．
+従って\(q\)回のtwistが終点を\(mq\)だけ動かし，
+式\eqref{ihh-indexed-betti}を得る．整数内部次数は折り畳みでも保持する．
+正則正規族による始点ごとの短完全列と\(H_{A,i}(t)=(1-t)^{-d}\)から
+商のHilbert級数が従う．
+折り畳みを戻した\(\ZZ\)-加群の記法では，各項は
+\(\bigoplus_{r+2q=n}(e_{i+r+mq}B)^{\binom dr}\)である．
+この記法では整数添字が内部次数を保持するため，追加のshiftは付けない．
+\end{proof}
+
+\begin{remark}[有限幅，非中心性，および非循環性]
+\label{ihh-scope}
+\(d=m=3\)なら\(J=2\)，\(L=4\)であり，
+\(h_1\)の係数は次数二，\(h_2\)の係数は次数三にある．
+従って非捩れ楕円Sklyaninのように中心上有限でない代数でも，
+Koszul性と三次中心元の正則性を独立に認証した後は，
+次数四までの線型代数で商の全分解を構成できる．
+\(d=m=4\)では\(J=2\)，\(L=6\)となり，
+定理\ref{fh-quartic-certificate}の求解範囲を回収する．
+
+一般の正規元では\(\lambda\)はtwistを含む自然変換である．
+中央変数\(U\)を用いた通常の多項式行列\(D(U)^2=gU\)へ，
+そのまま置き換えてはならない．有限データは\(h_j\)，\(\sigma\)，
+および式\eqref{ihh-higher-recursion}であり，後半の行列は\(\mathsf T\)で輸送する．
+\(\sigma\)に有限位数を仮定せず，このtwistを忘れた通常の二周期性も結論していない．
+
+この構成は，有限に認証されたambient分解から商の証明書を作るものである．
+式\eqref{ihh-degree-bound}はホモトピー求解の幅であり，
+未知の\(A\)のKoszul性や\(g\)の全次数正則性を同じ幅で認識する定理ではない．
+従って，商の\(\mathcal K_2\)性から未知のambient AS性を導く
+定理\ref{hine-recognition}へ循環して用いてはならない．
+証明書を持つambientから正則正規切断へ移る閉性，および実際の商の
+有限行列の供給法として使う．
+
+indexed版でも正規族の存在と，指定した周期表示との両立は入力である．
+\(m=d\)では\(\gcd(d,m)=d\)なので，この構成は余分な一周期性を要求しない．
+しかし最小周期\(d\)の具体族に正規族と独立なambient証明書を与えたことや，
+全indexed対象を覆うことは本系の結論ではない．
+\end{remark}

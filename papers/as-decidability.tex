@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.6}
+\date{2026年12月10日\quad v0.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -66,6 +66,13 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 全完全性を可換加群Gr\"obner計算で判定できる．
 基底を変えても二次PBWでない四次元Clifford族をこの方法で扱い，
 有理係数の例の四次切断について全周期部分を表す有限行列を厳密に構成する．
+さらに，独立に認証した長さ\(d\)のKoszul分解と次数\(m\geq3\)の正則正規元から，
+\(2+\lfloor(d+1)/2\rfloor(m-2)\)次までの線型代数で
+商の全最小分解を構成する．この定式化は有限周期indexed代数にも適用する．
+中心上有限でない\(S(1,2,3)\)について並進の無限位数を有限体還元で証明し，
+三次商の\(8\times8\)曲率行列を厳密計算する．
+固定楕円曲線のSklyanin族では中心上有限な点の集合が非可構成となる一方，
+この高次ホモトピーの型は全族を扱えることを示す．
 これらの証明書による全対象被覆は未証明である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
@@ -200,6 +207,32 @@ Cassidy--Sheltonの行列判定も一周期へ帰着する
 （命題\ref{clifford-computed-certificate}）．
 有限高次ホモトピーからの全完全性は定理\ref{fh-quartic-certificate}で証明する．
 
+第十に，独立に認証した長さ\(d\)のKoszul分解と，次数\(m\geq3\)の
+正則正規元に対し，有限個の高次ホモトピーから商の全最小分解を構成する．
+非中心の場合には正規化自己同型によるtwistを保持し，
+必要な係数比較を次数
+\[
+ L=2+\left\lfloor\frac{d+1}{2}\right\rfloor(m-2)
+\]
+までに制限する（定理\ref{ihh-finite-construction}）．
+全完全性，twistを伴う二周期的なtail，\(\mathcal K_2\)性を証明し，
+有限周期indexed代数にも移す（系\ref{ihh-indexed-certificate}）．
+この\(L\)はホモトピー構成の上界であって，未知のambientのKoszul性や
+正則正規元の存在を判定するcutoffではない．
+
+第十一に，\(S(1,2,3)\)の楕円並進を有理点\((-8,-28)\)へ移し，
+二つの良い還元から無限位数を証明する（命題\ref{ea-nontorsion}）．
+この例は中心上有限でなく，任意の次数一基底で二次PBWでもない．
+既知のKoszul性と次数三の中心正則元を入力して，三次商の全分解を表す
+\(8\times8\)曲率行列と\(4\times4\)行列因子分解を有理数上で構成する
+（命題\ref{ecc-computed-certificate}）．
+さらに，固定楕円曲線のSklyanin族では中心上有限な点はtorsion点に一致し，
+可構成でない（命題\ref{ecc-central-nonconstructible}）．
+この族の中心上有限な点を覆うにも中心模型の型は無限個必要であり，
+同じ障害は任意の\(d\geq3\)へ移る．一方，既知の幾何的認証を入力すれば
+高次ホモトピーの有限個の型が非torsion点も含む全族を扱う．
+中心上有限な部分集合の非可構成性から，AS正則locusの非可構成性を結論しない．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -304,8 +337,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/finite-k2-certificates}
 \input{sections/tate-k2-certificates}
 \input{sections/central-module-certificates}
+\input{sections/indexed-homotopy-certificates}
 \input{sections/clifford-certificate}
 \input{sections/finite-homotopy-certificates}
+\input{sections/elliptic-cubic-certificates}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -388,6 +423,14 @@ Yoneda生成の基底データを整数係数多項式の有限行列で確認�
 この恒等式検算は内部次数五までの打切りとは異なる．
 全完全性は定理\ref{tate-commutative-certificate}の証明に基づく．
 
+\path{code/verify_elliptic_reduction.py}は，楕円曲線の射影変換の恒等式，
+判別式，\(\mathbb F_5\)と\(\mathbb F_{17}\)上の点の個数と指定点の位数を厳密に計算する．
+無限位数という結論には，この有限計算と良い還元のtorsion単射性を合わせる．
+\texttt{code/verify\_sklyanin\_cubic\_certificate.py}は，三次元の非中心有限例の
+次数四までの商線型代数から高次ホモトピーを実際に求め，
+\(D(U)^2=gUI_8\)と\(PQ=QP=gI_4\)を有理数上で確認する．
+本文の独立なKoszul認証と濾過の証明によって，この有限行列が全分解を記述する．
+
 \section{今後の数学的問題}
 \label{sec:questions}
 
@@ -406,13 +449,20 @@ filtrationだけの族は二次完全交叉の反例を覆わないので，
 高次ホモトピーによって実際の有限証明書を得た．
 中心上有限な通常graded対象では，商を経由せずに
 定理\ref{cmc-direct-recognition}による直接認識も可能である．
-次の課題は，中心上有限でない対象と最小周期が4のindexed対象で
-有限証明書を実現し，複数の型による被覆範囲を証明することである．
+中心上有限でない\(S(1,2,3)\)の三次切断では，
+命題\ref{ecc-computed-certificate}によって実際の有限証明書を得た．
+また定理\ref{ihh-finite-construction}と系\ref{ihh-indexed-certificate}は，
+独立に認証したKoszul入力から任意次元・有限周期indexedで商の全分解を構成する．
+次の課題は，最小周期が4の具体的なindexed族で独立な入力認証を実現し，
+複数の証明書の型による全対象被覆へ進むことである．
 有限な代数Gr\"obner基底だけから各像の有限な語加群基底は従わない
 （例\ref{cmc-word-module-obstruction}）．
 中心模型はこの特定の障害を解消するが，全対象への有限性は保証しない．
-twisted matrix factorizationは，全tailの完全性を別の有限行列から証明する候補となる
-\cite[Proposition~2.4]{CCKM16}．ただし，同文献Theorem~4.2のtail存在定理は
+実際，命題\ref{ecc-central-nonconstructible}により，中心上有限な部分クラスでも
+中心模型の型を有限リストへ制限することはできない．
+twisted matrix factorizationの完全性定理\cite[Proposition~2.4]{CCKM16}と
+本稿の高次ホモトピー構成を，幾何的な独立認証と組み合わせる必要がある．
+同文献Theorem~4.2のtail存在定理は
 ambientの有限大域次元を仮定するので，未知のAS正則性の認証へそのまま使えない．
 可逆双加群を用いる構成と，全域acyclicityの有限証明書も引き続き検討する．
 奇数\(m\)で\(2m\leq d\)には，双対イデアルの不存在を用いる
