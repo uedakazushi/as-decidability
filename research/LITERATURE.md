@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.14。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.15。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -250,6 +250,19 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 
 本repoの `kpf-input` は同じ入力構成の有理一変数切片である。中心断面・双対をQ(t)上で再計算し、独立認証済みのt=2から開族のAS性と最小周期4を導く。非定数性には全多変数族の同型分類を使わず、最大次元軌道と横断微分の計算を用いる。入力族や一般の軌道次元の議論自体の新規性は主張しない。
 
+### nc-p3：中心持上げと全接空間
+
+固定出典は [commit 9cf1a65a747d259e2f2dcf86189775659a1ed654](https://github.com/uedakazushi/nc-p3/tree/9cf1a65a747d259e2f2dcf86189775659a1ed654)。2026-12-10に公開範囲、以下の一次本文、対応する接計算コードの入力を確認した。以前の結果の固定出典は保持する。
+
+- `sections/quartic_euler_lifting.tex`、`prop:euler-central-lifting`：正次数mのDer^S_m=Inn^S_m+Z_m·Eulerから、正則な中心元の完備平坦変形での全段持上げを証明する。補題自体は四次m=4に限られない。`prop:euler-central-open-criterion` は四次元のAS開近傍を扱う。本稿のEuler持上げはこの既知の自研究に帰属する。
+- 同節 `thm:full-component-central-open` と `computations/verify_quartic_euler_derivations.py`：導分条件を認証する点は、反対flattening rank16の点である。rank10のt=2の基点ではない。対応する導分計算の全実行は今回行っていない。
+- `sections/unrestricted_doublet_deformations.tex`、`thm:unrestricted-doublet` と対応コード：U=[[1,2],[3,5]], V=[[2,3],[5,7]], S=[[2,1],[5,3]]は本稿のt=2と一致。全接76・軌道61・商15という次元は既出。本稿は同じ有限行列を独立実装でQQ再検算する。
+- `sections/klein_two_doublets.tex`、`thm:klein-two-doublets-generic`：U,V,Sを動かす12入力の有理構成。本稿の接計算では微分rank11、軌道商rank4を再生成する。
+- `sections/twenty_conormal_component.tex`、`thm:full-fifteen-component`：基点の局所一意な滑らかな76次元候補成分と、片側対称因子を扱う。
+- `sections/symmetric_center_cover.tex`、`thm:symmetric-center-cover`：t=2を含む全成分開近傍のAS性、四次中心5本、P自由な全中心P{1,z,y,zy}と関係を扱う。従ってこの基点の全15商方向の中心一次持上げは既知結果の帰結である。
+
+本稿 `ecr-evaluation-lifting` はEuler分解を、各中心元への外導分評価の単射性として整理する。`ecr-effective-as-neighbourhood` は任意次元・固定有限周期において、選択中心の代数化、有限窓でのP自由性、P上の有限Koszulホモロジーの消去に接続する。一般化の新規性・外部先行研究との重複は未確定。nc-p3の全成分・全中心定理の証明依存と全計算を本repoで独立監査したとは主張せず、本稿の一般定理の前提にも用いない。
+
 ## 有限中心模型と係数族の可換計算
 
 [Månsson, On linear equations in some non-commutative algebras (1999)](https://portal.research.lu.se/en/publications/on-linear-equations-in-some-non-commutative-algebras/) は、中心部分環上のNoether加群となる代数の線型方程式を可換syzygyへ帰着する方法を記す。著者所属機関の書誌・要旨を確認したが、本文未入手である。本稿の模型構成・AS認識との定理単位の重複は未確認。この方針自体の新規性を主張しない。
@@ -267,6 +280,8 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 - [Tag 02LS, Lemma 37.44.1](https://stacks.math.columbia.edu/tag/02LS)：固有かつ局所準有限な射は有限。被約20点fiberを含む射影的なエタール近傍を有限エタール配置へ移す。
 - [Tag 04HN, Lemma 41.18.3](https://stacks.math.columbia.edu/tag/04HN)：有限エタール射のエタール局所的な分裂。本文では全番号付けの有限エタール被覆を直接構成する。
 - [Tag 01WC, Lemma 29.44.5](https://stacks.math.columbia.edu/tag/01WC)：局所射影射の固有性。P(Mat₄)への閉incidenceを用い、配置条件から特異行列を排除した後に、射影同値なfiberの集合が閉と結論する。
+- [Tag 00MT, Lemma 10.102.2](https://stacks.math.columbia.edu/tag/00MT)：有限自由複体の微分の単元成分から、R→¹Rの可縮直和因子を分離できる。局所環上で反復し、剰余体上の完全性から各内部次数の分裂完全性を得る。非被約基礎にも適用できる。
+- [Tag 00MC, Lemma 10.97.3](https://stacks.math.columbia.edu/tag/00MC)：Noether局所環の完成は忠実平坦。有限交換子行列の核と完成の可換性により、選んだ中心元の形式持上げを実際の局所環の核へ降ろす。形式級数自体の代数性は主張しない。
 
 有効な行列・消去条件の構成法は本文に記す。最小周期4を保証する全例外多項式の展開は未実行である。一方、AS locusだけの判定多項式は `kas-explicit-polynomial` で五つの一次因子の積として完全に出力した。この二つの条件を区別する。
 

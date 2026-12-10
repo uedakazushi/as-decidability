@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.14}
+\date{2026年12月10日\quad v0.15}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -118,6 +118,13 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 全パラメータの同型分離と合わせ，五点の補集合が，この族内のindexed同型類と
 任意のindex shiftを許す同値類を重複なく分類する．
 この族が全四次元候補を覆うことは主張しない．
+任意次元では，中心正則列を持つ既知AS点において，
+各中心元への正次数Hochschild導分の評価が単射なら，
+その点を含むAS開近傍を有限計算で構成できることを示す．
+Euler導分による中心持上げはこの条件の特別な場合である．
+形式持上げから有限な交換子核への降下，中心上の自由化，
+有限生成なKoszulホモロジーの消去を組み合わせる．
+この導分条件は一般のAS点では自動ではない．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
 \end{abstract}
@@ -418,6 +425,25 @@ Hilbert級数は\((1-u)^{-4}\)である．
 全四次元候補の被覆，Zhang twist同値，および各fiberの最小周期の全決定は，
 この曲線内の分類とは区別する．
 
+第十六に，任意次元における局所認識の十分条件を与える．
+中心正則列\(g_1,\ldots,g_d\)を持つ独立認証済みAS基点で，
+\(e_j=\deg g_j\)とし，全ての評価写像
+\[
+ \operatorname{Der}^{S}_{e_j}(B)/\operatorname{Inn}^{S}_{e_j}(B)
+ \longrightarrow Z(B)_{2e_j},\qquad [D]\longmapsto D(g_j)
+\]
+が単射とする．すると，その基点を含むAS開近傍を有限計算で構成できる
+（定理\ref{ecr-effective-as-neighbourhood}）．
+Euler導分の中心倍と内導分が必要な次数の導分全体を張ることは，
+この単射性の有限に検査できる十分条件である．
+Eulerによる形式持上げの原理はnc-p3\cite{NCP3EulerLifting}の既存結果である．
+ここでは選んだ形式中心を有限交換子核へ降ろし，
+有限幅から相対的な中心自由模型を得て，有限生成Koszulホモロジーの零化イデアルを
+可換Gr\"obner計算で消去する．四次元の深さ二による判定は用いない．
+一般化の新規性は未確定であり，この十分条件を満たさないAS点は残る．
+量子平面の標準例\ref{ecr-quantum-plane-obstruction}で，
+AS性を保つ一次変形でも中心が持ち上がらないことを確認する．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -545,6 +571,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/indexed-klein-example}
 \input{sections/indexed-quantum-gauge}
 \input{sections/central-family-openness}
+\input{sections/euler-central-recognition}
 \input{sections/period-four-family}
 \input{sections/klein-parameter-family}
 \input{sections/curve-central-saturation}
@@ -756,16 +783,28 @@ AS locusを有限計算で決定する方法が得られた
 \ref{kas-evaluation-criterion}）．全パラメータ間のindexed・shift同型も
 定理\ref{kti-all-parameters-distinct}で決定したので，この族内のAS同型類の分類は完了した．
 
-次の優先課題は，この曲線の中心認証を，より大きい候補成分へ広げることである．
-まず\(t=2\)で二つのrank6 flatteningの接条件を計算し，
-候補空間\(Q_4\)の接空間から\(\GL_4^4\)軌道方向を除いた空間を，
-\(U,V,S\)を動かすKlein構成の接方向と比較する．
-既計算の軌道階数61と曲線の微分を加えた階数62は，
-曲線が軌道に接しないことを示すが，候補接空間全体の計算ではない．
-同時に五つの四次中心元の一次持上げ条件を求め，
-中心証明書を保持する変形方向と，その障害を特定する．
-接空間の一致だけで候補成分の被覆や高次の持上げを結論せず，
-多変数族では正次元になり得る例外域にも適用できる認証を目指す．
+この曲線の基点\(t=2\)については，命題\ref{kpf-full-tangent}で
+候補接空間76，軌道61，商15と，Kleinの12入力が与える商rank4を
+有理数上で独立に再現した．これらの次元と全成分方向への中心持上げは
+nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題とは扱わない．
+接計算単独から滑らかさや高次持上げを推論する必要もない．
+
+任意次元への接続として，定理\ref{ecr-effective-as-neighbourhood}は，
+中心正則列を持つ独立認証済みAS点において，各中心元への正次数外導分の評価が
+単射なら，AS開近傍を有限計算で構成する．Euler条件はその十分条件であり，
+系\ref{ecr-euler-recognition}により一つの有限導分次元の等号で判定できる．
+形式持上げと有限交換子核の平坦基底変換，有限幅の中心自由模型，
+可換多項式環上の有限生成Koszulホモロジーの消去を用いる．
+これは四次元固有の深さ二の判定を使わない．
+
+次の優先課題は，この導分条件を具体的な多変数係数族で認証し，
+開近傍の定義不等式を出力することである．
+同時に，その開集合で覆えないAS点に適用する証明書を探す．
+量子平面の例\ref{ecr-quantum-plane-obstruction}では，
+AS正則性を保つ変形でも二次中心の持上げが失敗するため，
+導分条件を全点に自動的に拡張することはできない．
+多変数族の正次元になり得る残余域で，中心証明書の型を有限個に抑えられるか，
+非中心有限の幾何的認証と正規切断をどのように併用するかが残る．
 中心上有限でないindexed対象も含む全対象被覆と，任意次元の有効可構成性は引き続き未解決である．
 
 各fiberの最小周期と全周期低下locusの決定は副課題として残る．

@@ -1,0 +1,441 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.15
+\subsection{中心評価とEuler導分による任意次元の有効AS開近傍}
+\label{ecr-section}
+
+独立に認証したAS点の中心正則列を近傍へ持ち上げ，
+有限中心模型から全Koszul完全性を一つの開集合で認証する．
+ここでは四次元の深さ二の判定を用いず，大域次元は任意とする．
+Euler導分による形式中心持上げは，既存の自研究nc-p3
+\cite{NCP3EulerLifting}の
+\path{sections/quartic_euler_lifting.tex}，
+\texttt{prop:euler-central-lifting}にある任意次数の命題である．
+固定出典はcommit \texttt{9cf1a65a747d259e2f2dcf86189775659a1ed654}とする．
+以下ではその十分条件を中心での導分の評価へ整理し，
+本稿の有限中心模型と結び付けて有効な開近傍を構成する．
+この接続と評価による定式化の独立した新規性は未確認である．
+
+\subsubsection{候補族の局所的な次数別平坦性}
+
+\(k\)を標数零の体，\(X\)を\(k\)上の有限型スキームとする．
+有効性を述べる箇所では，係数体の演算と零判定，有限表示，
+および基点での評価が有効に与えられるものとする．
+指定された\(p\)周期表示を持つ二次\(\mathbb Z\)-代数族
+\(\mathcal A=\mathcal E^!\)を考える．
+各始点で\(\mathcal E_{i,i+r}\)は\(0\leq r\leq d\)について
+階数\(\binom dr\)のベクトル束，\(\mathcal E_{i,i+d+1}=0\)とし，
+最高次数への乗法対合は完全とする．
+折り畳みを\(\mathcal B\)，次数零部分を
+\(\mathcal S=\bigoplus_{\bar i\in\mathbb Z/p\mathbb Z}\mathcal O_Xe_{\bar i}\)
+と書く．整数内部次数と頂点分解は保持する．
+\(b\in X(k)\)は，\(A_b\in\mathcal A_d\)であることを
+独立に認証した点とする．
+
+\begin{lemma}[AS特殊点における局所自由性]
+\label{ecr-local-flatness}
+\(R_b=\mathcal O_{X,b}\)とする．全ての内部次数\(n\)で，
+\((\mathcal A_{i,i+n})_b\)は\(R_b\)上自由で，その階数は
+\(a_n=\binom{n+d-1}{d-1}\)である．完備局所環
+\(\widehat R_b\)への基底変更も次数別に平坦である．
+
+指定された有限整数\(N\)に対しては，\(b\)を含む一つの開近傍上で
+次数\(0\leq n\leq N\)の同じ自由性と基底変更可換性を保証できる．
+この開近傍は，有限bar複体の小行列式から有効に構成できる．
+最初の全次数の局所環上の主張から，一つの開近傍での全次数自由性を
+この段階で結論してはいない．
+\end{lemma}
+
+\begin{proof}
+内部次数\(n\)を固定した\(\mathcal E\)のreduced bar複体は，
+有限個の有限階数局所自由加群からなる．
+\(E_b\)はKoszulなので，剰余複体のホモロジーは最高ホモロジー次数\(n\)にしかない．
+局所環上で単元成分を持つ微分を順に分裂して除くと，
+この複体は最高次数の自由加群だけへ縮約される
+（単元消去の一般形は\cite{StacksSplitComplex}）．
+最上微分の双対の余核は二次双対の定義から\(\mathcal A_{i,i+n}\)であり，
+その自由性と基底変更可換性を得る．
+Euler等式と\(H_{E_b}(t)=(1+t)^d\)から階数は\(a_n\)となる．
+これは補題\ref{cfo-truncated-hilbert}と同じ証明であり，四次元性を使わない．
+
+全ての\(n\)について個別にこの議論を\(R_b\)で行える．
+有限個の\(n\leq N\)だけなら，使用する単元小行列式を有限個集め，
+それらの非消滅を課して一つの開近傍を得る．
+\end{proof}
+
+\subsubsection{中心元での導分の評価と形式持上げ}
+
+以下の導分は頂点冪等元を全て零へ送り，指定された内部次数を持つものとする．
+体上の折り畳み代数\(B\)について，その空間を
+\(\operatorname{Der}^S_m(B)\)と書く．
+内導分の係数は頂点対角成分
+\(\bigoplus_i e_iB_me_i\)から取り，その像を
+\(\operatorname{Inn}^S_m(B)\)と書く．
+Euler導分を\(\mathrm{eu}(x)=n x\)\ \((x\in B_n)\)とする．
+
+\begin{proposition}[中心評価の単射性による形式持上げ]
+\label{ecr-evaluation-lifting}
+\(m>0\)，\(z\in Z(B)_m\)とする．写像
+\begin{equation}
+\label{ecr-evaluation-map}
+ \operatorname{ev}_z:
+ \operatorname{Der}^S_m(B)/\operatorname{Inn}^S_m(B)
+ \longrightarrow Z(B)_{2m},\qquad [D]\longmapsto D(z)
+\end{equation}
+が単射なら，任意の局所完備Noether \(k\)-環上の，
+頂点分解と内部次数を保ち，各斉次成分が有限階数自由となる変形において，
+\(z\)は同次数の中心元へ持ち上がる．
+ここで基礎環の剰余体は\(k\)であり，特殊fiberは\(B\)と同定されているものとする．
+
+特に\(z\)が非零因子であり，
+\begin{equation}
+\label{ecr-euler-condition}
+ \operatorname{Der}^S_m(B)
+ =\operatorname{Inn}^S_m(B)+Z(B)_m\mathrm{eu}
+\end{equation}
+なら結論が成り立つ．このEulerの場合が
+\cite[\texttt{prop:euler-central-lifting}]{NCP3EulerLifting}の命題である．
+\end{proposition}
+
+\begin{proof}
+導分は中心を中心へ送る．実際，\(a\in B\)について
+\(0=D([z,a])=[D(z),a]\)である．内導分は\(z\)を消すので，
+式\eqref{ecr-evaluation-map}は定義できる．
+
+変形の基礎環を\(\Lambda\)，極大イデアルを\(\mathfrak m\)とし，
+\(z\)の中心リフトが\(\mathfrak m^n\)を法として得られたとする．
+次の段への任意の頂点対角なリフトを\(y\)とする．
+\([y,-]\)は\(I=\mathfrak m^n/\mathfrak m^{n+1}\)に値を持ち，
+次数別平坦性から\(B\to I\otimes_k B\)の次数\(m\)の導分を与える．
+入力のリフトを変えた差は\(\mathfrak m^{n+1}\)に入るので，
+この導分は剰余体上で定義される．
+\(z\)の入力リフトを\(y\)自身に選ぶと\([y,y]=0\)だから，
+各\(I\)成分の導分\(D\)は\(D(z)=0\)を満たす．
+評価の単射性により各\(D\)は内導分である．
+対応する\(I\)係数の対角元を\(y\)から引くと，
+\(\mathfrak m^{n+1}\)を法として中心となる．
+次数ごとの完備性を使って逆極限を取ればよい．
+
+Euler条件の下では\(D=[v,-]+h\mathrm{eu}\)と書け，
+\(D(z)=m h z\)である．\(m\)が可逆で\(z\)が非零因子なので，
+\(D(z)=0\)なら\(h=0\)であり，評価は単射となる．
+\end{proof}
+
+\begin{lemma}[選んだ形式中心の代数化]
+\label{ecr-algebraic-centres}
+補題\ref{ecr-local-flatness}の設定で，有限個の斉次中心元
+\(g_j\in Z(B_b)_{e_j}\)が\(\widehat R_b\)上の中心元へ持ち上がるとする．
+すると\(b\)を含む開近傍上に，\(g_j\)へ特殊化する
+同次数の代数的中心切断を同時に選べる．
+中心空間全体の次元一定性は仮定しない．
+有効な係数表示の下では，これらの切断は有限加群の核計算から構成できる．
+\end{lemma}
+
+\begin{proof}
+\(m=e_j\)を固定し，次数\(m,m+1\)の成分を自由化したアフィン開近傍を取る．
+その係数環を\(R\)とする．中心方程式は有限自由\(R\)-加群間の写像
+\[
+ \delta_m:W_m=\bigoplus_i e_i\mathcal B_me_i
+ \longrightarrow
+ T_{m+1}=\operatorname{Hom}_{\mathcal S-\mathcal S}
+                  (\mathcal B_1,\mathcal B_{m+1}),
+ \qquad z\longmapsto[z,-]|_{\mathcal B_1}
+\]
+の核である．次数一生成性により，これで中心性の全条件を尽くす．
+\(M_m=\ker\delta_m\)は有限\(R\)-加群であり，
+局所環の完備化の平坦性\cite{StacksCompletion}により
+\[
+ \ker(\delta_m\otimes_R\widehat R_b)
+       =M_m\otimes_R\widehat R_b
+\]
+となる．\(M_m\)の有限生成元を\(v_1,\ldots,v_h\)とする．
+形式中心リフトを\(\sum_a\widehat c_a v_a\)と書き，
+\(\widehat c_a\)の剰余を\(k\subset R\)へ持ち上げて\(c_a\)と置く．
+すると\(\sum_a c_a v_a\in M_m\)が，求める\(g_j\)と同じ特殊化を持つ．
+有限個の次数に対して共通の開近傍を取ればよい．
+
+計算上は形式級数を生成する必要がない．
+\(M_m\)を可換加群Gr\"obner計算で求め，その生成元を\(b\)で評価し，
+\(g_j\)を表す定数係数の線型結合を解く．
+上の論証がこの線型方程式の可解性を保証する．
+\end{proof}
+
+\subsubsection{中心自由模型と一つの開集合での全完全性}
+
+\begin{lemma}[有限幅の評価同型による相対中心自由性]
+\label{ecr-relative-central-freeness}
+\(R\)を可換環，\(\mathcal B\)を有限quiverの二次斉次\(R\)-代数とし，
+中心切断\(g_1,\ldots,g_d\)の次数を\(e_j>0\)とする．
+\(P_R=R[T_1,\ldots,T_d]\)，\(\deg T_j=e_j\)と置く．
+次数\(s\)以下の道の集合\(\mathcal W\)を，頂点冪等元を含むように取り，
+\[
+ F=\bigoplus_{w\in\mathcal W}P_R(-|w|)b_w,
+ \qquad L=\max\{s+2,\max_j e_j\}
+\]
+と置く．評価\(\varepsilon:F\to\mathcal B\)，
+\(f(T)b_w\mapsto f(g)w\)が次数\(0\leq n\leq L\)で同型なら，
+全次数で同型である．
+\end{lemma}
+
+\begin{proof}
+\(F\)の基底次数は\(s\)以下なので，\(F_{s+1}\)は
+\(\sum_jT_jF_{s+1-e_j}\)に含まれる．低次数の評価同型から
+\((\mathcal B/(g_1,\ldots,g_d))_{s+1}=0\)を得る．
+次数一生成性から商の高次成分も零となり，
+次数帰納により\(\varepsilon\)は全次数で全射となる．
+
+定理\ref{mic-bounded-central-freeness}の作用行列の証明を\(R\)係数で用いる．
+具体的には，\(b_w\)への各矢の右作用を，\(wa\)の次数\(s+1\)以下の
+評価逆像として定め，\(P_R\)-線型に延長する．
+二次関係の作用は次数\(s+2\)以下の評価単射性から零となる．
+\(\eta=\sum_i b_{e_i}\)について，次数\(e_j\leq L\)の単射性から
+\(\eta\cdot g_j=T_j\eta\)を得る．
+従って\(b\mapsto\eta\cdot b\)が評価の逆写像である．
+この議論は\(R\)の被約性や体であることを使わない．
+\end{proof}
+
+\begin{lemma}[有限中心係数上の複体の有効な完全開近傍]
+\label{ecr-polynomial-complex-open}
+\(R\)を有効に有限表示された\(k\)-代数，またはその有限個の元による局所化，
+\(P_R=R[T_1,\ldots,T_d]\)，\(\deg T_j>0\)とする．
+有限階数の次数付き自由\(P_R\)-加群からなる有界複体\(K_\bullet\)が，
+\(R\)-自由な加群\(S_R\)を\(H_0\)に持つとする．
+各内部次数の\(S_R\)は有限階数とし，augmentationも指定する．
+\(b\in\operatorname{Spec}R(k)\)でaugmentation付き複体が完全なら，
+\(f(b)\ne0\)を満たす\(f\in R\)を有限計算で構成でき，
+\(D(f)\)上の任意の幾何ファイバーで同じ複体は完全である．
+\end{lemma}
+
+\begin{proof}
+各内部次数を固定すると，augmentationを含めて有限自由\(R\)-加群の
+有界複体となる．\(R_b\)上で剰余複体は完全なので，
+単元消去によって局所的に分裂完全となる．
+従って，全ての正のホモロジー加群について
+\(H_i(K_\bullet)\otimes_RR_b=0\)である．
+
+各\(H_i\)はNoether環\(P_R\)上有限生成である．
+有限個の生成元が\(R_b\)への局所化で零となるため，
+ある\(f_i\in R\setminus\mathfrak m_b\)が\(H_i\)全体を零化する．
+有限個の\(i>0\)について積を取れば，一つの\(f\)で全てのホモロジーが消える．
+有効には，各\(H_i\)の有限表示と
+\[
+ J_i=\operatorname{Ann}_{P_R}(H_i)\cap R
+\]
+を可換加群Gr\"obner計算と消去で求める．
+\(J_i\not\subset\mathfrak m_b\)だから，有限生成系の中に
+\(b\)で非零となる元があり，これを選べる．
+係数環の有限個の局所化は逆元変数を導入して表示すればよい．
+
+最後に，\(R_f\)上の完全性からfiberの完全性を確認する．
+\(K_i\)は\(R_f\)-平坦で，\(H_0=S_{R_f}\)も\(R_f\)-平坦である．
+augmentation側から短完全列を順に用いると，全てのcycle加群も
+\(R_f\)-平坦となる．従って任意の基底変更がこれらの短完全列を保つ．
+これで全幾何ファイバーの完全性を得る．
+\end{proof}
+
+\begin{theorem}[任意次元の有効なAS開近傍]
+\label{ecr-effective-as-neighbourhood}
+上の有限周期Frobenius候補族と独立認証済みAS点\(b\)に対し，
+\(B_b\)の中心正則列\(g_1,\ldots,g_d\)，\(\deg g_j=e_j>0\)，
+および\(P_b=k[g_1,\ldots,g_d]\)上の有限自由性を認証したとする．
+各\(j\)について中心評価
+\[
+ \operatorname{ev}_{g_j}:
+ \operatorname{Der}^S_{e_j}(B_b)/\operatorname{Inn}^S_{e_j}(B_b)
+ \longrightarrow Z(B_b)_{2e_j}
+\]
+が単射であると仮定する．
+この仮定は，各\(m\in\{e_1,\ldots,e_d\}\)での
+Euler等式\eqref{ecr-euler-condition}によっても保証される．
+
+このとき\(b\)を含むZariski開近傍\(V\subset X\)を有効に構成でき，
+その全幾何点\(x\)で\(A_x\in\mathcal A_d\)となる．
+\(g_j\)は\(V\)上の中心正則列へ延び，
+各始点の行はその中心多項式環上自由階数\(\prod_j e_j\)となる．
+この開近傍の構成では，未知fiberのKoszul性を先に仮定しない．
+
+\(s=\sum_j(e_j-1)\)とすると，中心と自由模型までの有限行列には
+\[
+ N_{\mathrm{ev}}=
+ \max\{s+2,\ \max_j(e_j+2),\ 2\max_j e_j\}
+\]
+までの道空間と有限bar条件を使えばよい．
+Euler等式を十分条件に使う場合は
+\begin{equation}
+\label{ecr-euler-window}
+ N_{\mathrm{eu}}=\max\{s+2,\ \max_j(e_j+2)\}
+\end{equation}
+でよい．その後の全Koszul完全性は，中心係数環上の有限加群Gr\"obner計算で認証する．
+これらの\(N\)を，この算法全体の一様な内部次数cutoffとは主張しない．
+\end{theorem}
+
+\begin{proof}
+補題\ref{ecr-local-flatness}により，\(\widehat R_b\)上の代数族は
+全次数で平坦である．命題\ref{ecr-evaluation-lifting}を各\(g_j\)に適用し，
+補題\ref{ecr-algebraic-centres}で代数的中心切断を得る．
+必要なのは選んだ\(d\)個の中心の持上げだけであり，
+中心空間全体のrank一定性はこの段階で要求しない．
+
+基点のAS性と中心正則列から，各始点の中心商のHilbert級数は
+\[
+ q(t)=\frac{\prod_{j=1}^d(1-t^{e_j})}{(1-t)^d}
+     =\prod_{j=1}^d(1+t+\cdots+t^{e_j-1})
+\]
+である．その最高次数は\(s\)であり，総次元は\(\prod_j e_j\)である．
+この商の道による斉次基底\(\mathcal W\)を基点で選び，同じ道を近傍へ延ばす．
+基点での\(P_b\)-自由性は追加の構造仮定ではなく，
+この基底からの評価全射をgraded Nakayamaで作り，Hilbert級数の一致を比較すれば従う．
+定理\ref{mic-bounded-central-freeness}により，それを有限幅の行列でも認証できる．
+選んだ中心切断によって\(F\to\mathcal B\)を
+補題\ref{ecr-relative-central-freeness}のように作る．
+
+有限の\(N=N_{\mathrm{ev}}\)または\(N_{\mathrm{eu}}\)に対し，
+補題\ref{ecr-local-flatness}で次数\(N\)までを一つの開近傍上で自由化する．
+\(0\leq n\leq L=\max\{s+2,\max e_j\}\)では，
+\(F_n\)と\(\mathcal B_n\)は同じ階数の自由加群である．
+基点の評価は同型なので，有限個の評価行列の行列式を可逆にできる．
+補題\ref{ecr-relative-central-freeness}により，その一つの開近傍上で
+\(F\cong\mathcal B\)が全次数で成立する．
+これは相対的な中心自由模型であり，未知fiberの全Koszul性を用いない．
+
+各頂点単純のKoszul複体\eqref{icc-folded-koszul}をこの模型上で作る．
+\(\mathcal E\)の有限個の係数束も自由化すれば，各項は
+\(P_R\)上有限階数の次数付き自由加群である．
+微分は中心上線型で，長さは\(d\)，\(H_0\)は対応する頂点単純\(R\)である．
+基点では独立に認証したKoszul性によってaugmentation付きで完全である．
+補題\ref{ecr-polynomial-complex-open}を有限個の頂点について適用し，
+共通の開近傍を取る．そこでは全fiberのKoszul複体が完全となる．
+Frobenius双対と命題\ref{prop:frobenius-dual}，
+定理\ref{icc-indexed-recognition}により，両側AS--Gorenstein性，
+大域次元\(d\)，二項係数型の線型分解を得る．
+各行のHilbert級数は\((1-t)^{-d}\)で，多項式増大も従う．
+
+有限幅について，次数\(m\)の導分は矢を次数\(m+1\)へ送る線型写像で決まり，
+二次関係へのLeibniz則は次数\(m+2\)で検査できる．
+内導分と\(Z(B_b)_m\mathrm{eu}\)も同じ有限範囲で計算できる．
+評価\(D(g_j)\)を直接計算する場合だけは，さらに次数\(2e_j\)を使う．
+この検査では評価先を\((B_b)_{2e_j}\)としてよく，
+\(Z(B_b)_{2e_j}\)全体の計算は不要である．
+評価の像が中心に入ることは命題\ref{ecr-evaluation-lifting}で証明済みなので，
+追加の次数\(2e_j+1\)を使わない．
+中心方程式には次数\(e_j+1\)，自由模型には次数\(s+2\)と\(e_j\)までで足りる．
+従って表示した\(N\)がこれらを全て含む．
+最後のホモロジーとその零化イデアルの計算はNoetherな可換環上で停止し，
+基点で非零の元の存在は前補題で証明済みである．
+\end{proof}
+
+\subsubsection{全中心空間の維持と適用範囲}
+
+\begin{corollary}[Euler条件の下での中心束]
+\label{ecr-full-centre-bundles}
+前定理でEuler等式を仮定した場合，各\(m\in\{e_j\}\)について，
+\(Z(B_b)_m\)が非零因子からなる基底を持つという追加仮定は不要である．
+この基底全体を形式的に持ち上げられ，必要なら開近傍を縮めて，
+次数\(m\)の中心核を基底変更と可換な一定rankのベクトル束にできる．
+\end{corollary}
+
+\begin{proof}
+同次数\(m\)の\(g_j\)を一つ\(g\)として選ぶ．
+\(g\)を含む中心基底の他の元を\(z\)とする．
+\(B_b\)は\(P_b\)上有限自由なので，\(z+cg\)の乗法行列式は
+\(c\)について零でない多項式である．実際，最高係数は
+\(g^{\operatorname{rank}_{P_b}B_b}\ne0\)である．
+一般の\(c\in k\)では分数体上の乗法が可逆であり，
+元の\(P_b\)-自由加群上でも単射となる．
+\(z\)を\(z+cg\)へ置き換える操作は中心基底の独立性を保つ．
+有限個の元に対してこれを行えば，非零因子だけの中心基底を得る．
+
+命題\ref{ecr-evaluation-lifting}によりその全てを形式的に持ち上げ，
+補題\ref{ecr-algebraic-centres}により同じ特殊化を持つ代数的中心切断を選ぶ．
+切断は基点で独立だから，近傍で\(W_m\)の直和因子を張る．
+基点での\(\delta_m\)の階数を\(r\)とすると，その\(r\)次小行列式は
+近傍で可逆にできる．一方，上の中心切断が与える核直和因子により
+それより高い小行列式は恒等的に零である．
+従って\(\delta_m\)は分裂した一定rank写像となり，核も基底変更と可換である．
+\end{proof}
+
+\begin{corollary}[Euler等式の有限次元判定]
+\label{ecr-euler-recognition}
+定理\ref{ecr-effective-as-neighbourhood}の基点と中心正則列について，
+各\(m\in\{e_j\}\)で
+\[
+ \dim_k\operatorname{Der}^S_m(B_b)
+   =\dim_k\bigoplus_i e_i(B_b)_me_i
+\]
+なら，同定理の有効なAS開近傍を構成できる．
+この等式はEuler条件\eqref{ecr-euler-condition}と同値であり，
+その検査は次数\(m+2\)までの有限線型代数で行える．
+従って式\eqref{ecr-euler-window}の入力窓で十分である．
+\end{corollary}
+
+\begin{proof}
+対角成分から内導分への写像の核は\(Z(B_b)_m\)である．
+また，同次数の正則中心\(g_j\)に\(h\mathrm{eu}\)を評価すると\(m h g_j\)となる．
+従って\(Z(B_b)_m\mathrm{eu}\)は内導分空間と交わらず，
+その次元は\(\dim Z(B_b)_m\)である．
+内導分とEuler倍の和は導分空間に含まれ，その次元は
+ちょうど対角成分の次元となる．これで同値性を得る．
+\end{proof}
+
+\begin{example}[AS変形で中心持上げが自動でない量子平面]
+\label{ecr-quantum-plane-obstruction}
+\[
+ B=\mathbb Q\langle x,y\rangle/(xy+yx),\qquad
+ Z(B)_2=\langle x^2,y^2\rangle
+\]
+とする．\(B\)は\(\mathbb Q[x^2,y^2]\)上，\(1,x,y,xy\)を基底とする
+自由加群であり，\(x^2,y^2\)は中心正則列である．
+一般に\(xy=qyx\)，\(q\ne0\)，という量子平面はPBW基底\(x^ay^b\)を持つ．
+その長さ2のKoszul複体は完全で，二次双対は\(1,2,1\)型Frobeniusとなるため，
+全ての\(q\ne0\)で二項係数型AS正則である．
+
+一方，\(q=-1\)での次数2の導分については
+\[
+ \dim\operatorname{Der}_2(B)=5,\quad
+ \operatorname{Inn}_2(B)=\langle\operatorname{ad}(xy)\rangle,\quad
+ \dim Z(B)_2\mathrm{eu}=2.
+\]
+従ってEuler倍と内導分の和は3次元であり，全導分を尽くさない．
+実際，\(D(x),D(y)\)を次数3のPBW基底で書き，
+\(D(xy+yx)=0\)を課すと，8変数に独立な3本の線型条件を得る．
+さらに\(\dim Z(B)_4=3\)なので，4次元の
+\(\operatorname{Der}_2(B)/\operatorname{Inn}_2(B)\)からの
+\(\operatorname{ev}_z\)は，どの\(z\in Z(B)_2\)についても単射ではない．
+
+\(\Lambda=\mathbb Q[\varepsilon]/(\varepsilon^2)\)上で
+\(q=-1+\varepsilon\)と置いた平坦変形を考える．
+PBW基底で交換子を計算すると
+\begin{align*}
+ \operatorname{coeff}_{\varepsilon}([x^2,x],[x^2,y])&=(0,-2x^2y),\\
+ \operatorname{coeff}_{\varepsilon}([y^2,x],[y^2,y])&=(2xy^2,0)
+\end{align*}
+である．ここで\(\operatorname{coeff}_{\varepsilon}\)は
+\(\varepsilon\)の係数を取る写像である．
+補正項\(\varepsilon h\)，\(h=a x^2+bxy+c y^2\)，の寄与は
+\[
+ ([h,x],[h,y])=b(-2x^2y,2xy^2)
+\]
+となる．二つのPBW単項式\(x^2y,xy^2\)を比較すると，
+\(Z(B)_2\)の非零元は一つも中心元として持ち上がらない．
+変形後の次数2の中心は
+\(\varepsilon\langle x^2,y^2\rangle\)で，特殊fiberへの還元像は零である．
+
+\path{code/verify_euler_center_obstruction.py}は，これらの導分空間と
+双対数環上の交換子を厳密な有理数演算で再生成する．
+この例は，AS性と有限中心自由性を持つ基点でも中心持上げ条件が自動ではないことを示す．
+AS locusの非開性を示す例ではない．
+\end{example}
+
+\begin{remark}[有限十分条件としての位置付け]
+\label{ecr-scope}
+本定理は，選んだ独立認証済みAS点の周囲に，一つの有効なAS開近傍を与える．
+中心評価の単射性やEuler等式を，全AS点で自動的に満たすとは主張しない．
+また，正則中心列を持たない対象や，中心上有限でない対象の被覆も与えない．
+従って任意次元の全候補に対する有効可構成性は引き続き未解決である．
+
+基礎の滑らかさ，整性，被約性は本論証の仮定ではない．
+全次数の局所環上の分裂，有限個の次数を扱う開集合，
+中心模型上の有限生成ホモロジーから得る最終的な開集合を区別したことが重要である．
+形式中心の代数化にも形式近似定理を必要とせず，有限加群の核と完備化の平坦性を用いた．
+有効性は，係数体の演算・零判定と，基点の評価が有効に与えられるという
+本稿の入力規約の下での主張である．
+\end{remark}
