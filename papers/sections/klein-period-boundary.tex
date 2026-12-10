@@ -1,0 +1,135 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.10
+\subsection{補完の衝突点における最小周期二への低下}
+\label{kpb-section}
+
+式\eqref{kpf-input}の一変数族について，
+\[
+ c=\frac{123}{196},\qquad
+ S(c)=S'(c)=\begin{pmatrix}123/196&1\\5&3\end{pmatrix}
+\]
+となる．この点では両行列の行列式は \(-8275/196\) であり，
+テンソルを定義する式は正則である．
+以下ではこの補完の衝突から明示的な周期2を作り，
+点配置によって周期1を排除する．周期の証明はAS正則性を仮定しない．
+
+\begin{lemma}[補完交換と二位置の移動]
+\label{kpb-completion-exchange}
+式\eqref{ike-tensor}の構成で二つの補完を明示して
+\(W(S,S')\) と書き，\(P(x_i)=x_{i\oplus1}\)，
+\(J=I_4\otimes P\) と置く．このとき
+\begin{equation}
+\label{kpb-exchange-identity}
+ J W(S,S')J^{\mathsf T}=W(S',S)^{\mathsf T}
+\end{equation}
+である．従って，二つの補完を交換して定める代数は，元の代数の
+二位置の移動と，偶位置で \(I_4\)，奇位置で \(P\) を用いる基底変更によって同型になる．
+特に \(S=S'\) なら \(A\cong A(2)\) である．
+\end{lemma}
+
+\begin{proof}
+\(J\) は四重テンソルの第二・第四添字をともに \(\oplus1\) だけ変える．
+文字次数 \(h=i\oplus j\) が0または1なら，これは二つの厚いブロックを交換する．
+\(M(S)=\left(\begin{smallmatrix}S&X\\Y&YS^{-1}X\end{smallmatrix}\right)\)
+と書くと，左辺の両ブロックは \(M(S')^{\mathsf T},M(S)\) であり，
+右辺の両ブロックも同じである．
+\(h=2,3\) の薄いブロックでは，左辺の係数は
+\(b_{i,j\oplus1}b_{kl}\)，右辺は
+\(b_{kl}b_{i,j\oplus1}\) となる．
+支持条件 \(i\oplus j\oplus k\oplus l=0\) も保たれるから，式が従う．
+
+特に衝突点では，列空間を取ると
+\[
+ R_2=(I_4\otimes P)R_0,\qquad
+ R_3=(P\otimes I_4)R_1
+\]
+を得る．\(P^2=I_4\) なので，\(g_i=I_4\ (i\text{ 偶数})\)，
+\(g_i=P\ (i\text{ 奇数})\) は全ての整数位置で
+\((g_i\otimes g_{i+1})R_i=R_{i+2}\) を満たす．
+これが \(A\to A(2)\) のindexed同型を定める．
+一般の補完交換についても，同じ列空間計算が移動後の関係を交換後の関係へ送る．
+\end{proof}
+
+\begin{proposition}[衝突点の厳密な最小周期]
+\label{kpb-minimal-period-two}
+式\eqref{kpf-input}の \(A(c)\otimes_{\mathbb Q}\mathbb C\) の
+最小正周期は2である．この結論は，明示的な有理基底変更と
+\(\mathbb F_{9941}\) 上の完全な点配置計算で認証できる．
+\end{proposition}
+
+\begin{proof}
+前補題により周期2を持つ．残る周期1の排除を，
+\path{code/verify_klein_collision_period.py}による有限計算で行う．
+コードは \(JW(c)J^{\mathsf T}=W(c)^{\mathsf T}\) と，
+全四位置の関係空間の等式を有理数上で再検査する．
+
+素数 \(p=9941\) では係数の分母は単元であり，
+選んだ六つの関係のrankも6なので，関係格子は直和因子である．
+\(R_0\) の六つの双線型式から得る六行四列の評価行列について，
+全最大小行列式を四つの射影座標チャートでGr\"obner消去する．
+その結果，第一点スキーム \(X_0\) の幾何点はちょうど20個で，
+全て \(\mathbb F_p\) 上にある．全点で評価行列のrankは3であり，
+核から得る第二点配置 \(X_1\) も相異なる20点である．
+逆方向の評価行列のrankも3で，各核は元の点を回復する．
+期待余次元3のEagon--Northcott分解による次数20
+\cite[Section~2.C, Theorem~(2.16)]{BrunsVetter88}から，
+列挙した20点は被約な全点スキームを与える．
+逆方向にも余分な点や非被約構造がないことは，
+補題\ref{pff-determinantal-neighborhood}のグラフの議論による．
+
+両配置には三点直線も五点平面もなく，四点を含む平面が48枚ある．
+そのうち8枚を通る点が4個，10枚を通る点が16個であり，
+前者の四点は線型独立である．
+従って射影同型はこの四点の置換と，その座標平面から外れる第五点の像で決まる．
+全候補の厳密な列挙で得る射影同型数は
+\[
+ \begin{pmatrix}4&0\\0&4\end{pmatrix}
+\]
+である．四点と第五点はいずれも素体上にあるため，
+代数閉包上の射影同型もこの列挙に含まれる．
+従って特殊fiberで \(X_0\) と \(X_1\) は射影同値でない．
+
+\(\mathbb Z_{(9941)}\) 上へ入力を広げる．
+補題\ref{pff-determinantal-neighborhood}により両配置は有限エタールとなり，
+三点非共線性と五点非共面性も特殊点を含む開条件として保たれる．
+命題\ref{pff-projective-nonisomorphism}の非同値性の開集合は
+この離散付値環の特殊点を含むので，一般点も含む．
+従って \(\overline{\mathbb Q}\) 上でも \(X_0\) と \(X_1\) は射影同値でない．
+\(R_1=\tau R_0\) だから \(X_1\) は位置1の第一点スキームであり，
+\(A(c)\cong A(c)(1)\) なら \(X_0\) と \(X_1\) が射影同値になってしまう．
+よって周期1はなく，最小正周期は2である．
+\end{proof}
+
+\begin{corollary}[最小周期四の認証域に必要な除外因子]
+\label{kpb-unavoidable-factor}
+定理\ref{kpf-open-family}の条件を満たす多項式
+\(\Delta\in\mathbb Q[t]\) は，必ず \(196t-123\) を因子に持つ．
+\end{corollary}
+
+\begin{proof}
+\(A(c)\) は定義され，最小正周期が2なので，
+全点で最小正周期4を保証する \(D(\Delta)\) には入らない．
+従って \(\Delta(c)=0\) である．
+\end{proof}
+
+\paragraph{衝突点における軌道接空間．}
+補完の衝突は，この曲線の同型類の変化が止まることを意味しない．
+上のコードは \(w_c=w(c)\) における基底変更の接作用行列 \(L_c\) について
+\[
+ \rank L_c=61,\qquad
+ \rank(L_c\mid w'(c))=62
+\]
+を有理数上で確認する．式\eqref{kpf-conormal}の分母を \(w_c\) の成分に置き換えた
+線型形式 \(\ell_c\) は軌道接空間を消し，
+\[
+ \ell_c(w'(c))
+   =\left.\frac{\rho'(t)}{\rho(t)}\right|_{t=c}
+   =\frac{6347068}{1017825}\ne0
+\]
+となる．従って補題\ref{kpf-maximal-orbit}はこの点でも適用できる．
+この計算はテンソル軌道の主張であり，衝突点のAS性は
+命題\ref{kbc-rational-as}の独立な中心証明書で認証される．
+また補完交換は二位置の移動を表すものであり，
+一般点で元の代数のindexed自己同型を与えるとは主張しない．
+最小周期が落ちる全パラメータの列挙や，補完交換を
+この一変数正規形に戻す有理変換の存在も，ここでは結論していない．

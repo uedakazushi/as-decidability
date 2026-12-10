@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.9}
+\date{2026年12月10日\quad v0.10}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -81,6 +81,11 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 非空Zariski開集合上でAS性と最小周期四を証明する．
 最大次元軌道を横切る接方向を厳密計算し，各indexed同型類に属する
 パラメータが有限個であることも示す．
+同じ族の四点では，二項係数型Frobenius双対を保ったまま非Koszulとなり，
+一つの点で内部次数6までの完全性と次数7の最初の対角外Torを厳密認証する．
+一方，七つの表示上の例外点のAS性と，別のAS点の最小周期二への低下を認証する．
+一般点からのHilbert下界と有限中心商を使い，数体の全共役点を
+有限体一点の計算で扱う境界認証も証明する．
 これらの証明書による全対象被覆は未証明である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
@@ -263,6 +268,20 @@ nc-p3の最小周期四の入力\cite{NCP3PeriodFour}を，その族の一般点
 この族の各indexed同型類の逆像が有限であることを示す．
 認証域の存在と有効構成，例外多項式の実際の展開，全係数域の分類は区別する．
 
+第十三に，この一変数族の境界を調べる．四つの有理点では双対が
+\(1,4,6,4,1\)型Frobeniusであり，元の代数のHilbert関数も次数6まで
+標準値に一致するが，次数7で126が現れ，期待値120と異なる．
+\(t=1/2\)では両Koszul複体の最初のホモロジーまで計算し，
+双対の\(\Tor_{6,7}\)が6次元となることを示す．従ってこの点は
+\(U_6\setminus U_7\)に属する（命題\ref{kbc-first-koszul-obstruction}）．
+一般AS点の存在による全次数のHilbert下界を使えば，特殊点の正の認証には
+中心商の次数13までの上界と双対の次数5までの検査で十分である
+（定理\ref{ccs-boundary-certificate}）．中心格子の飽和と算術的な
+一般化により，分母の二次・四次因子の全根でもAS性を回復する．
+さらに\(t=123/196\)はAS性を保ちながら最小周期が2となる
+（命題\ref{kbc-rational-as}，\ref{kpb-minimal-period-two}）．
+この境界分析は全候補の一様認識を与えるものではない．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -295,6 +314,10 @@ Hilbert級数$(1+t)^4$を持つFrobenius代数の有限型モジュライを扱�
 Koszul性はその定義から除いている。
 Ingalls\cite[Remark 9.4, Section 14(4)]{Ingalls26}も、
 正則locusの可構成性とKoszul認識次数を独立の問題として明示している。
+同論文のSection~7.2は次数7で初めてHilbert関数が外れる候補を報告し，
+Theorem~8.3.1は既知Koszul点から生成点への伝播を扱う．
+本稿は遅い不一致という現象だけの新規性を主張せず，
+正しいFrobenius型のindexed例と，有限中心商を使う開認証を具体化する．
 これらの通常graded代数のモジュライと、
 本稿のindexed $\ZZ$代数の同型類の集合は区別する。
 
@@ -384,6 +407,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/central-family-openness}
 \input{sections/period-four-family}
 \input{sections/klein-parameter-family}
+\input{sections/curve-central-saturation}
+\input{sections/klein-boundary-certificates}
+\input{sections/klein-period-boundary}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -488,6 +514,15 @@ Yoneda生成の基底データを整数係数多項式の有限行列で確認�
 第\ref{kpf-section}項の証明に従う．\(\mathbb Q(t)\)上の巨大な次数14の
 bar行列や，認証域の例外多項式を展開したとは扱わない．
 
+\path{code/verify_klein_boundary.py}は，四つの有理境界点の次数7までの
+全語商とFrobenius双対を再構成し，\(t=1/2\)で両Koszul複体の全微分，
+二乗零，内部次数7までの階数を有理数上で確認する．
+二つの有理点と二つの不可約因子について，有限体上の中心商の次数13までの
+認証も出力する．Torへの接続と全AS性は第\ref{ccs-section}節の証明による．
+\path{code/verify_klein_collision_period.py}は，補完衝突点の周期2同型，
+軌道接空間，\(\mathbb F_{9941}\)上の全20点配置と射影写像を厳密検査する．
+これらは浮動小数点によるrank判定や，形式証明器での検証ではない．
+
 \section{今後の数学的問題}
 \label{sec:questions}
 
@@ -513,8 +548,10 @@ filtrationだけの族は二次完全交叉の反例を覆わないので，
 命題\ref{ike-certified-period-four}により，最小周期4の具体入力でも
 Koszul性と正則正規四次族を独立に有限認証した．
 定理\ref{kpf-open-family}によって，この認証は同型類が変化する一変数の
-非空開集合へ広がった．次の課題は，残る係数境界で認証が失敗する理由を分け，
-必要なら中心の選び直しや別の証明書で覆うこと，
+非空開集合へ広がった．第\ref{ccs-section}節では，実際の非Koszul四点，
+AS性を保つ表示上の七例外点，AS性を保つ周期二の点を区別した．
+次の課題は，この族のAS locusと周期低下locusを全て決定すること，
+遅いTor障害の機構を他の次元や族へ移せるかを調べること，
 および中心上有限でないindexed対象も含む全対象被覆である．
 具体的な商の高次ホモトピー行列は，必要な検証例として構成できるが，
 大型行列の出力自体を一般認識問題の解決と扱わない．

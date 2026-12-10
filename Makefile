@@ -15,3 +15,5 @@ verify:
 
 	python3 code/verify_indexed_klein_certificate.py
 	python3 code/verify_klein_family.py
+	python3 code/verify_klein_boundary.py
+	python3 code/verify_klein_collision_period.py

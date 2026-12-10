@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.9
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.10
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -8,7 +8,9 @@
 
 有限テンソルによる候補の表示とindexed同型類の群軌道表示を明示した。一般次元で残る核心は、候補の**Koszul性を全次数にわたって有限認識できるか**である。この問題は未解決であり、一般次元の分類アルゴリズムを完成したとは主張していない。
 
-具体的には、既存の最小周期4の有理入力を含む明示的一変数族について、非空Zariski開集合上でAS正則性・最小周期4・中心四変数上の各始点の自由階数256を認証した。さらに軌道接空間の厳密計算から、各indexed同型類に属するパラメータは有限個と証明した。認証開集合は有限計算で構成可能だが、その例外多項式の展開と全境界の分類は未実行である。
+具体的には、最小周期4の明示的一変数AS族と、各indexed同型類に属するパラメータの有限性を証明した。同じ族の四つの有理点では、双対の **1,4,6,4,1型Frobenius性を保ちながら非Koszul** となる。t=1/2では内部次数6までのKoszul完全性と、次数7の最初の6次元の対角外Torを厳密計算し、双対が **U₆\U₇** に属すると証明した。一方、中心断面の分母に現れた七つの複素点はAS正則であり、別のAS点t=123/196では **最小周期が2** となる。全境界と全周期低下locusの分類は未完である。
+
+境界の正の認証には、独立に既知の一般AS点から得る全次数Hilbert下界と、中心商の次数13までの上界を併用する。局所整域上の低次数自由性と中心核の基底変更から、有限体の一点で数体の全共役根を認証できることも証明した。一般点のAS性を入力しない元の認証とは依存を区別する。
 
 本研究は、既存の **as4の有限係数被覆と通常graded四次元の有限認識**、**nc-p3の有限bar被覆証明書**、**非可換二次曲面の有限ambient認識**を、任意次元の証明書の枠組みへ抽出する研究でもある。対応する現行原稿の仮定・固定出典・今回の確認範囲は[文献比較](research/LITERATURE.md)と[研究ノート](research/NOTES.md)に記す。as4の全分類依存を今回独立監査したわけではなく、その通常graded対象を全indexed対象と同一視しない。
 
@@ -50,6 +52,11 @@
 | 中心を選んだ族の有効開認証 | 第20節。有限双対のbar内部次数14までの完全性と、四中心商の次数13までの次元上界からAS性と中心自由性を認証。中心方程式のrank一定層では、中心選択を忘れた像も開 |
 | 最小周期4を保つ開近傍 | 第20節 `pff-period-four-open`。被約20点の有限エタール近傍とP(Mat₄)の特異行列の排除により、二つの奇配置の射影非同値性が開となる |
 | 同型類が変化する有理一変数族 | 第20節 `kpf-open-family`。t=2を含む有効構成可能な開集合でAS正則・最小周期4。Q(t)上の四中心断面と双対を実計算し、軌道rank61・微分追加rank62から各indexed同型類の逆像が有限 |
+| 既知の一般点からの境界認証と中心の飽和 | 第21節 `ccs-boundary-certificate`、`ccs-saturated-centres`。全次数Hilbert下界とC≤13・E≤5からAS性と中心自由性を認証。PID上の中心格子の飽和で人工的な極を除去。族全体のSmith標準形は未計算 |
+| 正しいFrobenius型を保つ非Koszul四点 | 第21節 `kbc-nonkoszul-boundary`。t=1/2,14/25,4/3,25/21でA≤6は標準、Eは14641型Frobeniusだが、A₇の一始点が120から126へ増加。四次元二項係数型ASへの不所属を認証 |
+| 有限検査U₆を通過する具体的な障害 | 第21節 `kbc-first-koszul-obstruction`。t=1/2の双対はU₆\U₇、最初のTor₆,₇が始点2で6次元。両Koszul複体の全微分・二乗零・rankをQQで計算。共通内部次数cutoffが存在すれば少なくとも7 |
+| 分母の二次・四次因子の全根のAS認証 | 第21節 `ccs-arithmetic-boundary`、`kbc-algebraic-as`。F₁₀₀₉のt=460、F₁₀₁₃のt=336から各既約因子の全複素根を認証。t=709/588も別中心でAS。最小周期はこの正認証だけから結論しない |
+| AS族内での周期4から2への低下 | 第21節 `kpb-minimal-period-two`。t=123/196で補完交換から周期2同型を明示し、F₉₉₄₁の20点配置で周期1を排除。AS性は中心商で独立認証。この点の軌道rank61・微分追加62も確認 |
 | 仮定を外せない具体例 | 第9節。外積代数6変数では二次中心元が次数1,2で単射、次数3で核14。非捩れ楕円Sklyaninは通常gradedの非零二次正規元を持たない |
 
 分類は有限個の同型類の列挙ではなく、有限個の代数的パラメータ空間と同型の必要十分条件を意味する。indexed同型、通常graded同型、shift同値、Zhang twistを区別する。全自己同型を含むモジュライstackの同値は主張しない。
@@ -72,6 +79,8 @@
 - [非中心有限Sklyaninの証明書](code/verify_sklyanin_cubic_certificate.py)：次数4以下の語商から13310双対、二つの高次ホモトピー、8×8曲率式と4×4因子分解を構成・検証。
 - [最小周期4の独立認証](code/verify_indexed_klein_certificate.py)：四次中心、双対、有限幅の全商次元、二つの良い還元と点配置を厳密計算。入力のAS性を先取りしない。
 - [一変数族の厳密認証](code/verify_klein_family.py)：Q(t)上の有限商空間・双対・四中心断面と特殊化、基点の軌道接空間・横断方向を計算。
+- [境界の厳密認証](code/verify_klein_boundary.py)：非Koszul四点、最初のTor障害、二有理AS点と二不可約因子の全根の算術認証を再生成。
+- [最小周期2の厳密認証](code/verify_klein_collision_period.py)：補完衝突の明示同型、良い還元での全点配置、周期1の排除と接空間を計算。
 
 新規性の網羅的な確認と一般次元の認識定理は未完である。公表用原稿の位置を固定しているが、現段階の成果を完成した新規分類論文として扱わない。
 
@@ -88,6 +97,8 @@ latexmk
 Clifford例の全係数表は `python3 code/verify_clifford_certificate.py --certificate-json build/clifford-certificate.json`、Sklyanin例は `python3 code/verify_sklyanin_cubic_certificate.py --certificate-json build/sklyanin-cubic-certificate.json` で再生成できる。最小周期4の全中心係数と検査結果は `python3 code/verify_indexed_klein_certificate.py --certificate-json build/indexed-klein-certificate.json` で再生成できる。
 
 一変数族の四中心の有理函数係数は `python3 code/verify_klein_family.py --certificate-json build/klein-family-certificate.json` で再生成できる。全AS性の根拠は本文の開認証であり、有限低次数の計算だけで全Koszul性を推論しない。
+
+境界の全rank・有限体の中心係数は `python3 code/verify_klein_boundary.py --certificate-json build/klein-boundary-certificate.json`、周期2の証明書は `python3 code/verify_klein_collision_period.py --certificate-json build/klein-collision-period-certificate.json` で再生成できる。通常の全検査は `make verify`。新たな二本の通し実行と本文の証明監査を区別し、実際の確認範囲はVALIDATIONに記す。
 
 従来の八本の計算はPython 3標準ライブラリだけを使う。最小周期4の認証にはSymPy 1.14.0とNumPy 2.3.5を用いる（`requirements.txt`）。浮動小数点によるrank判定は使わない。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
 

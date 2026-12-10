@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.9。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.10。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -38,7 +38,11 @@ Introductionと§2.3：通常gradedのHilbert級数(1+t)^4を持つFrobenius代�
 
 Colin Ingalls, *A classification of four-dimensional Koszul Artin–Schelter regular algebras whose Nakayama automorphism has distinct eigenvalues*, [arXiv:2612.06596v1](https://arxiv.org/html/2612.06596v1)。
 
-Remark 9.4は通常graded四次元の正則関係空間について可構成性が分かっていないことを明記し、そのZariski閉包の既約成分を扱う。§14(4)は正則locusの開性と有限次数のKoszul検査を問題として挙げる。本稿ではこの問題設定の確認にのみ使い、個々の分類族や計算証明書の正しさを独立検証済みとはしない。
+Remark 9.4は通常graded四次元の正則関係空間について可構成性が分かっていないことを明記し、そのZariski閉包の既約成分を扱う。§14(4)は正則locusの開性と有限次数のKoszul検査を問題として挙げる。個々の分類族や計算証明書の正しさを独立検証済みとはしない。
+
+§7.2の一次本文では、Hilbert関数の最初の不一致が次数7となる候補も報告されている。この現象だけを本研究の新規な発見とは扱わず、本文 `kbc-first-koszul-obstruction` は四周期indexedで正しい14641 Frobenius型を保つU₆\U₇の具体的な再現認証として位置付ける。文献の該当候補すべてがこのFrobenius型を満たすかは未確認である。
+
+Theorem 8.3.1は、標数零・通常gradedの既約二次関係族で、一般点の双対Hilbert級数が(1+t)^4、閉包に同じ双対Hilbert級数のKoszul点があるという仮定から、一般点のKoszul性を導く。Remark 8.3.2では一様な有限認識幅の問題を残している。生成点への伝播と、全次数で共通の開集合の存在を同一視しない。本稿の `ccs-boundary-certificate` は既知一般AS点に加え有限中心商を用い、その開条件を満たす全fiberを認証するという追加構造を持つ。
 
 ## Piontkovski (2003)：Koszul filtration
 
