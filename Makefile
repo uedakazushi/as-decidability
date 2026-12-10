@@ -27,6 +27,9 @@ verify:
 	python3 code/verify_klein_bivariate_classification.py
 	python3 code/verify_geometric_incidence.py
 	python3 code/verify_balanced_curve_certificates.py
+	python3 code/verify_sequential_normal_recognition.py
+	python3 code/verify_fourfold_normal_lifts.py
+	python3 code/verify_unbalanced_cycle_obstructions.py
 	python3 code/verify_klein_bivariate_boundary.py
 	python3 code/verify_klein_bivariate_open.py
 	python3 code/verify_euler_center_obstruction.py

@@ -1,0 +1,508 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.26
+\subsection{逐次正規切断による四次元認識}
+\label{snr-section}
+
+二次切断の有限認識に必要なのは，第一の元がambientで正規であり，
+第二の元が第一の商で正規であることである．
+本節では各段の幅1の乗法像の一致だけを有限入力とし，
+正規化自己同型そのものも事前には要求しない．
+共通の自己同型，その有限位数，二元の可換性は不要である．
+最後の深さ二の議論には，中心となる冪を取る代わりに
+正則正規元に対するReesの補題を用いる．
+この既知の変環原理と，本稿の低次数の次元比較を区別する．
+
+\begin{lemma}[正則正規二列からの低次Ext消滅]
+\label{snr-normal-depth-two}
+\(R\)を正次数付き代数とし，\(R_0\)は有限次元半単純とする．
+正次数の斉次元 \(u\) は \(R\) 上左右正則かつ正規であり，
+\(B=R/(u)\) における正次数の斉次元 \(\overline v\) は
+左右正則かつ正規であるとする．
+このとき，任意の頂点単純 \(s_i\) について左右とも
+\[
+ \Hom_R(s_i,R)=\Ext_R^1(s_i,R)=0
+\]
+である．Noether性は不要であり，\(v\) が \(R\) 上正規であることも要求しない．
+\end{lemma}
+
+\begin{proof}
+正則正規元 \(u\) には \(au=u\rho(a)\) を満たす次数付き自己同型
+\(\rho\) が一意に付随する．\(a=u\) として左から \(u\) を消去すれば
+\(\rho(u)=u\) となるので，\(\rho\) は \(B\) に降りる．
+右加群の完全列
+\[
+ 0\longrightarrow R(-\deg u)
+ \xrightarrow{u\cdot}R\longrightarrow B\longrightarrow0
+\]
+に \(\Hom_R(-,R)\) を施すと，\(\Ext_R^q(B,R)\) は \(q=1\) 以外で零であり，
+\(\Ext_R^1(B,R)\) は次数移動を除いて右 \(B\)-加群 \(B_\rho\) となる．
+ここで \(b*c=b\rho(c)\) である．
+実際，\(B\) 上の左からの \(c\) の乗法を上の分解へ持ち上げると，
+次数0の項では \(c\cdot\)，次数1の項では \(\rho(c)\cdot\) となる．
+従って \(\Hom\) の余核の右作用はこの捩りを持つ．
+\(B_\rho\to B\)，\(b\mapsto\rho^{-1}(b)\) は次数付き右加群の同型である．
+
+変環スペクトル系列
+\[
+ \Ext_B^p\bigl(s_i,\Ext_R^q(B,R)\bigr)
+ \Longrightarrow \Ext_R^{p+q}(s_i,R)
+\]
+は一行に退化する．\(\overline v\) は \(s_i\) を零化し，
+\(B\) 上の右乗法は単射なので \(\Hom_B(s_i,B)=0\) である．
+従って \(\Ext_R^1(s_i,R)=0\) を得る．
+\(\Hom_R(s_i,R)=0\) は \(u\) の正則性から直接従う．
+反対代数に同じ議論を適用すれば左側も従う．
+これはReesの補題の必要な部分の直接証明であり，
+文献 \cite[Lemmas 1.1--1.2]{ASZ99} と同じ変環機構を使っている．
+有限長の自由分解と変環だけを用いたので，Noether性の仮定は入らない．
+\end{proof}
+
+\begin{theorem}[逐次正規二次族による有限認識]
+\label{snr-sequential-recognition}
+\(A\) を指定された4周期表示を持つ二次 \(\ZZ\)-代数とし，
+\(R\) をその折り畳み，\(S=R_0=\bigoplus_{\bar i\in\ZZ/4\ZZ}ke_{\bar i}\)
+とする．次を仮定する．
+\begin{enumerate}
+ \item 二次双対 \(E=A^!\) は全始点で次数0から5までの次元
+ \(1,4,6,4,1,0\) を持ち，最高次数への積対合は全て完全である．
+ \item 4周期の二次族 \(q_{r,i}\in A_{i,i+2}\)\ \((r=0,1)\) を取り，
+ \(q_r=\sum_iq_{r,i}\)，\(B=R/(q_0)\) と置く．
+ 次の幅1の正規性が成り立つ．
+ \[
+  q_0R_1=R_1q_0,\qquad
+  \overline q_1 B_1=B_1\overline q_1.
+ \]
+ これは始点ごとに分けた乗法像の一致である．
+ \item \(C=B/(\overline q_1)\) は \(S\) 上Koszulであり，全始点で
+ \[
+  H_{e_iC}(z)=\frac{(1+z)^2}{(1-z)^2}
+ \]
+ であることが独立に認証されている．
+\end{enumerate}
+このとき，\(q_0\) は \(R\) 上，\(\overline q_1\) は \(B\) 上で
+左右正則であり，逐次正規正則列をなす．また \(A\) は
+四次元二項係数型のKoszul・両側AS正則 \(\ZZ\)-代数である．
+低次数の乗法単射性と正規化自己同型を追加仮定する必要はない．
+正規化自己同型 \(\sigma_0:R\to R\)，\(\sigma_1:B\to B\) は自動的に構成されるが，
+その有限位数や共通性，\(\sigma_1\) の \(R\) への持上げ，および
+\(q_1\) 自身の \(R\) 上の正規性は結論しない．
+\end{theorem}
+
+\begin{proof}
+\paragraph{二つの元によるイデアルの表示．}
+次数1での生成性により，幅1の正規性は全ての語へ延びる．
+従って \(q_0R=Rq_0\) であり，\(B\) 上で
+\(\overline q_1B=B\overline q_1\) である．従って
+\[
+ I:=(q_0,q_1)=q_0R+q_1R.
+\]
+実際，\(a q_1\) を \(B\) に移せば \(\overline q_1b\) と書けるので，
+\(b\) を \(R\) へ持ち上げると \(a q_1-q_1b\in q_0R\) となる．
+これを用いれば全ての左右倍を右辺へ移せる．
+\(q_1\) のambientでの正規性はここで必要ない．
+
+\paragraph{次数4までの単射性は自動的に従う．}
+有限双対の次元と三つの関係部分空間の比較により，
+系\ref{enr-automatic-low-injections}と同じ計算から
+\[
+ \dim A_{i,i+2}=10,\qquad
+ \dim A_{i,i+3}=20,\qquad
+ \dim A_{i,i+4}\geq35
+\]
+を得る．この下限は二次関係の三つの挿入空間の次元と交わりから従い，
+正規化自己同型の仮定を使わない．
+独立に認証した商の次元は，長さ2，3，4でそれぞれ8，12，16である．
+長さ2の次元差から \(q_{0,i},q_{1,i}\) は全位置で線型独立であり，
+特に両方とも非零である．
+上のイデアル表示より，\(I_{i,i+n}\) は
+\[
+ F_{i,n}:A_{i+2,i+n}^{\oplus2}\longrightarrow A_{i,i+n},
+ \qquad (x,y)\longmapsto q_{0,i}x+q_{1,i}y
+\]
+の像である．長さ3では像と源がともに8次元なので，\(F_{i,3}\) は単射である．
+
+長さ4では \(q_0\) の正規性から，ある
+\(u_i\in A_{i+2,i+4}\) が存在して
+\[
+ q_{1,i}q_{0,i+2}=q_{0,i}u_i
+\]
+である．従って
+\begin{equation}
+\label{snr-mixed-kernel}
+ \bigl(u_i,-q_{0,i+2}\bigr)\in\ker F_{i,4}.
+\end{equation}
+この段階では \(u_i\ne0\) を仮定しない．
+第二成分 \(q_{0,i+2}\ne0\) だけで，混合ベクトルは非零である．
+従って \(\dim\operatorname{im}F_{i,4}\leq20-1=19\) となり，
+\[
+ \dim A_{i,i+4}\leq \dim C_{i,i+4}+19=35.
+\]
+下限との一致により \(\dim A_{i,i+4}=35\) で，
+\(\ker F_{i,4}\) は式\eqref{snr-mixed-kernel}のベクトルが張る直線に等しい．
+第二成分が非零なので，この直線は第一座標部分空間と零で交わる．
+よって \(q_{0,i}\) による左乗法は源次数0，1，2で単射である．
+右乗法の像は正規性により左乗法の像と同じであり，
+対応する源の次元も全始点で同じである．従って右乗法もこの範囲で単射である．
+補題\ref{ine-finite-normalizing-shift}により，ここで初めて
+正規化同型 \(\sigma_0:A\xrightarrow{\sim}A(2)\) を得る．
+その構成は4周期なので折り畳みにも降りる．
+左から \(q_{0,i}\) を消去すれば，式\eqref{snr-mixed-kernel}の
+\(u_i\) は \(\sigma_0(q_{1,i})\) に等しく，事後的に \(u_i\ne0\) も従う．
+
+従って \(B\) の全始点の長さ0から4までの次元は
+\[
+ (1,4,9,16,25)
+\]
+となる．\((\overline q_1)=\overline q_1B\) と商 \(C\) の既知の次元から，
+源次数 \(n=0,1,2\) で
+\[
+ \dim B_{i,i+n+2}-\dim C_{i,i+n+2}
+ =\dim B_{i+2,i+n+2}
+\]
+である．よって \(\overline q_1\) による左乗法もこの範囲で単射であり，
+正規性による像の一致と源の次元の一致から右乗法も単射となる．
+同じ有限正規化補題を \(B\) に適用すれば，\(B\) 上の
+正規化自己同型 \(\sigma_1\) も自動的に構成される．
+\(\sigma_1\) を \(R\) へ持ち上げることは使わない．
+
+\paragraph{全次数の正則性．}
+\(C\) はKoszulなので，系\ref{ine-regularity}を \(B\to C\) に適用すると
+\(\overline q_1\) は全次数で左右正則である．
+その一段の右射影分解と変環スペクトル系列から，
+式\eqref{enr-intermediate-tor-bound}と同じ二行の議論により
+\[
+ t_2(B)\leq2,\qquad t_3(B)\leq4
+\]
+を得る．前者は \(B\) が二次代数であることからも従う．
+後者では \(\Tor_1^B(C,S)\) は内部次数2で頂点を2だけ移す可逆な
+\(S\)-双加群であり，\(\sigma_1\) の有限位数は使わない．
+補題\ref{ine-general-regularity}を \(R\to B\) に適用すると，
+必要な源次数は高々2なので，\(q_0\) も全次数で左右正則となる．
+
+\paragraph{Hilbert級数，深さ，AS性．}
+正規正則列の完全列から，全始点について
+\[
+ H_{e_iC}=H_{e_iB}-z^2H_{e_{i+2}B},\qquad
+ H_{e_iB}=H_{e_iR}-z^2H_{e_{i+2}R}.
+\]
+これらを形式冪級数として解けば
+\[
+ H_{e_iB}(z)=\frac{1-z^2}{(1-z)^4},\qquad
+ H_{e_iR}(z)=\frac1{(1-z)^4}
+\]
+となる．補題\ref{snr-normal-depth-two}から，左右の全頂点単純に対して
+\(\Hom_R(s_i,R)=\Ext_R^1(s_i,R)=0\) を得る．
+有限14641型Frobenius双対と合わせて
+命題\ref{mic-four-dimensional-koszul}を適用すれば，\(A\) はKoszulである．
+同命題の有限Koszul双加群分解とFrobenius双対性から，
+次数を付けない全加群を含めて左右大域次元は4，AS--Gorenstein性も左右で成り立つ．
+Hilbert級数は多項式増大を与える．
+\end{proof}
+
+\paragraph{有限入力としての使い方．}
+各段の幅1正規性は，二つの乗法行列の像の一致として課す．
+各行列と連結行列の階数を比較すれば有限の多項式等式・不等式になる．
+正規化自己同型を変数として探索することは必須ではない．
+必要なら，可逆な四行列，二次関係の保存，次数3の正規化恒等式を
+冗長な補助証明書として加えてもよい．
+\(B\) の関係空間には \(q_0\) を加え，\(C\) の関係空間にはさらに \(q_1\) を加える．
+低次数単射性を別に検査する必要はない．
+この条件を，既存の幾何的商または他の健全なKoszul商の有限証明書へ接続できる．
+証明書の存在は有効可構成な条件を与えるが，全AS候補の被覆とは区別する．
+
+\begin{remark}[既存の共通対合と周期制約]
+\label{snr-scope}
+定理\ref{enr-two-normal-criterion}の共通対合は，
+\(\sigma_0=\sigma\)，\(\sigma_1=\overline\sigma\) と置く本定理の特例である．
+今回，正規化作用の位数や共通性の制限は外れたが，
+正則な二次族 \(q_0\) を持つこと自体の周期制約は残る．
+命題\ref{ine-period-obstruction}により \(A\cong A(2)\) であり，
+最小周期4の対象をこの二次正規列で認識することはできない．
+また，本定理は第二の元の正規性を商 \(B\) 上にだけ要求するので，
+\(q_1\) の \(R\) 上の正規性や，二元が張るpencilの全ての元の正規性を
+結論してはならない．
+\end{remark}
+
+\begin{example}[商で初めて正規になる二次の元と四重直線]
+\label{snr-jordan-example}
+\(\lambda\in\kk\) とし，Jordan平面と二変数多項式環の積
+\[
+ A_\lambda=
+ \kk\langle x,y,z,w\rangle/
+ \bigl(yx-xy-\lambda x^2,\ [z,x],[z,y],[w,x],[w,y],[w,z]\bigr)
+\]
+を取る．通常次数付き代数から定めた \(\ZZ\)-代数を4周期に表示し，
+\(q_0=x^2\)，\(q_1=y^2\) と置く．この指定したpencil
+\(\kk x^2+\kk y^2\) は定理\ref{snr-sequential-recognition}の条件を満たす．
+一方，\(\lambda\ne0\) では，このpencil内のambientで正規な元は
+\(\kk x^2\) に限られる．従って同じpencilに二つの独立なambient正規元を
+選ぶことはできず，その指定データについて共通対合の条件は満たされない．
+\end{example}
+
+\begin{proof}
+\paragraph{PBW表示と有限Frobenius条件．}
+文字順を \(x<y<z<w\) とし，逆順の隣接文字を交換する．
+ただし \(yx\) だけは \(xy+\lambda x^2\) に置き換える．
+語の中の \(y\) の個数と逆転数の辞書式順序が減少するので還元は停止する．
+三文字の重なりは \(zyx,wyx,wzx,wzy\) の四つであり，
+\(z,w\) と \(x,y\) の可換性から両方の還元結果は一致する．
+従って \(x^a y^b z^c w^d\) が基底となる．
+
+双対生成元を \(X,Y,Z,W\) とすると，二次双対は
+\[
+ A_\lambda^!\cong
+ \frac{\kk\langle X,Y\rangle}
+ {(Y^2,\ XY+YX,\ X^2+\lambda YX)}
+ \mathbin{\widehat\otimes}\bigwedge(Z,W),
+\]
+ここで \(\widehat\otimes\) は次数付き符号を伴うテンソル積である．
+最初の因子は基底 \(1,Y,X,YX\) を持ち，三次以上は零である．
+最高次数の基底を \(YX\) とした次数1の積対合は
+\[
+ \begin{pmatrix}0&1\\-1&-\lambda\end{pmatrix}
+\]
+であり，その行列式は1である．従ってこの因子はFrobeniusであり，
+外積代数との次数付きテンソル積もFrobeniusである．
+Hilbert級数は \((1+t)^4\) なので，全ての \(\lambda\) に対して
+有限14641条件と最高次数への全積対合の完全性が成立する．
+
+\paragraph{異なる二段の正規化．}
+\[
+ \sigma_0(x)=x,\qquad \sigma_0(y)=y+2\lambda x,
+ \qquad \sigma_0(z)=z,\qquad \sigma_0(w)=w
+\]
+は関係を保ち，逆写像は \(2\lambda\) を \(-2\lambda\) に替えて得られる．
+各生成元で \(a q_0=q_0\sigma_0(a)\) を確認すれば，\(q_0\) の正規性が従う．
+\(\lambda\ne0\) では \(\sigma_0^n(y)=y+2n\lambda x\) なので，
+この正規化自己同型は無限位数である．一方，
+\[
+ B=A_\lambda/(x^2)=\kk[x,y,z,w]/(x^2)
+\]
+は可換であり，\(\overline q_1=y^2\) は中心元である．最終商は
+\[
+ C=A_\lambda/(x^2,y^2)=\kk[x,y,z,w]/(x^2,y^2).
+\]
+これは定理\ref{qll-koszul-section-algebra}の定常束列の場合であり，
+ambientのAS性を使わず，Koszul性と
+\(H_C(t)=(1+t)^2/(1-t)^2\) が分かる．幾何的には
+\(E=V(x^2,y^2)\subset\mathbb P^3\) の同一の埋込みの対角グラフを与える．
+以上から本定理が適用できる．
+
+\paragraph{ambient正規性が失われること．}
+PBW表示で
+\[
+ y^2x=xy^2+2\lambda x^2y+2\lambda^2x^3
+\]
+である．より一般に \(q=\alpha x^2+\beta y^2\) を取り，
+\(\lambda\beta\ne0\) とする．もし \(xq\in q(A_\lambda)_1\) なら
+\(xq=q(ax+by+cz+dw)\) と書ける．
+\(y^3,y^2z,y^2w\) の係数比較から \(b=c=d=0\)，
+\(xy^2\) の係数比較から \(a=1\) となるが，
+\(x^2y\) の係数は左辺で0，右辺で \(2\lambda\beta\ne0\) である．
+これは矛盾である．従って \(q\) は正規でなく，特に \(y^2\) 自身も正規でない．
+この計算で使った包含は \(xy^2\notin y^2(A_\lambda)_1\) である．
+
+なお，次数4の混合核の第一成分は
+\[
+ \sigma_0(q_1)=y^2+4\lambda xy+6\lambda^2x^2
+\]
+である．従って \(\lambda\ne0\) では \(\sigma_0\) は指定したpencilも保たない．
+これは第二段を商の上で扱う必要性を直接示す例である．
+\end{proof}
+
+\paragraph{例の厳密検算と主張の範囲．}
+\texttt{code/verify\_sequential\_normal\_recognition.py} は，
+\(\mathbb Q[\lambda]\) 上で上の正規化恒等式，ambientの四重なり，
+二次双対の二十重なり，関係空間の直交性，および全てのFrobenius積対合を検算する．
+\(\lambda=1\) では，PBW還元とは独立に全ての二次関係の挿入空間を
+\(\mathbb Q\) 上で消去し，\(A,B,C\) の次数4までと双対の次数5までの次元を確認する．
+さらに \(F_4\) の階数19，一次元核
+\((\sigma_0(q_1),-q_0)\)，各段の低次数単射性，
+両射影の計八affine chartでの非被約グラフを確認する．
+一般の正則性・Koszul性・AS性の証明はこれらの有限計算からの外挿ではなく，
+上の定理による．この例は既知のJordan平面の積であり，新しいAS代数族の主張ではない．
+また，別のpencilによる旧証明書の存在を排除していないので，
+旧認証像全体が新認証像の真部分集合であるとも主張しない．
+
+\begin{proposition}[任意次元での逐次正則性と深さ]
+\label{snr-general-regularity-depth}
+\(d\geq3\)，\(1\leq c\leq d\) とし，\(A\) を指定された有限周期の
+二次 \(\ZZ\)-代数とする．二次双対について，全始点で
+\[
+ \dim A^!_{i,i+n}=\binom dn\qquad(0\leq n\leq4)
+\]
+を仮定する．ここで \(n>d\) の二項係数は0とする．
+共通の有限周期を持つ二次族 \(q_{0,i},\ldots,q_{c-1,i}\) を取り，
+\[
+ B^{(j)}=A/(q_0,\ldots,q_{j-1})\quad(0\leq j\leq c),
+ \qquad C=B^{(c)}
+\]
+と置く．各 \(q_j\) の像は \(B^{(j)}\) 上で幅1の正規性を満たすとする．
+さらに \(C\) はKoszulであり，全始点のHilbert級数が
+\[
+ H_{C,i}(t)=\frac{(1-t^2)^c}{(1-t)^d}
+\]
+であることを独立に認証したとする．このとき，各 \(q_j\) の像は
+\(B^{(j)}\) 上で全次数において左右正則である．各途中商について
+\begin{equation}
+\label{snr-general-hilbert}
+ H_{B^{(j)},i}(t)=\frac{(1-t^2)^j}{(1-t)^d}
+\end{equation}
+が成立し，正規化同型 \(B^{(j)}\cong B^{(j)}(2)\) も自動的に得られる．
+\(R\) を \(A\) の折り畳みとすると，全頂点単純について左右とも
+\begin{equation}
+\label{snr-general-depth}
+ \Ext_R^r(s_i,R)=0\qquad(0\leq r<c)
+\end{equation}
+である．この命題には二次双対のFrobenius対合や次数5以降の仮定は不要である．
+\end{proposition}
+
+\begin{proof}
+\(a_n=\binom{d+n-1}{n}\)，\(r=\binom d2\) と置く．二次関係空間の次元と
+隣接する二つの関係挿入空間の交わりから，\(\dim A_{i,i+2}=a_2\)，
+\(\dim A_{i,i+3}=a_3\) を得る．長さ4では，三つの挿入空間の次元は
+各 \(rd^2\)，隣接する二つの交わりの次元は各 \(d\binom d3\)，
+離れた二つの交わりの次元は \(r^2\)，三重の交わりの次元は
+\(\binom d4\) である．三つの部分空間に対する次元の包除下界から
+\[
+ \dim A_{i,i+4}\geq
+ d^4-3rd^2+2d\binom d3+r^2-\binom d4=a_4.
+\]
+ここで用いるのは和と交わりの一般的な次元不等式であり，
+部分空間の格子が分配的であることは仮定しない．
+
+逐次正規性は各段で全次数に延びるので，前半の証明と同じ帰納法により
+\((q_0,\ldots,q_{j-1})=\sum_{h<j}q_hA\) である．
+\(C\) の次数2の次元が \(a_2-c\) であることから，
+\(q_{0,i},\ldots,q_{c-1,i}\) は全位置で線型独立である．
+長さ3の写像
+\[
+ F_{c,i,3}:A_{i+2,i+3}^{\oplus c}\longrightarrow A_{i,i+3},
+ \qquad (b_h)_h\longmapsto\sum_{h<c}q_{h,i}b_h
+\]
+は，源と像がともに \(cd\) 次元なので単射である．
+
+\(0\leq j<k<c\) について，\(B^{(j)}\) 上の \(q_j\) の正規性を使うと
+\begin{equation}
+\label{snr-triangular-relations}
+ q_{k,i}q_{j,i+2}
+ =q_{j,i}u_{jk,i}+\sum_{h<j}q_{h,i}v_{hjk,i}
+\end{equation}
+となる二次の元 \(u_{jk,i},v_{hjk,i}\in A_{i+2,i+4}\) が存在する．
+従って \(F_{c,i,4}\) の核には，第 \(h<j\) 成分が \(v_{hjk,i}\)，
+第 \(j\) 成分が \(u_{jk,i}\)，第 \(k\) 成分が \(-q_{j,i+2}\)，
+残りが零であるベクトル \(s_{jk,i}\) が入る．
+これら \(\binom c2\) 個は線型独立である．実際，線型関係のうち
+最大の第 \(k\) 成分を見ると，独立な \(q_{0,i+2},\ldots,q_{k-1,i+2}\)
+の関係になるので，全ての \(s_{jk,i}\) の係数が零となる．
+\(k\) を順に減らせば主張を得る．
+
+\(\dim C_{i,i+4}=a_4-ca_2+\binom c2\) であるから，
+この独立な核と先ほどの下限を合わせて
+\[
+ \dim A_{i,i+4}=a_4,
+ \qquad
+ \ker F_{c,i,4}=\operatorname{span}\{s_{jk,i}:j<k\}
+\]
+となる．同じ最大成分の議論により，この核と最初の \(j\) 個の
+座標部分空間との交わりは，\(k<j\) の \(s_{hk,i}\) だけが張る．
+従って \(0\leq j\leq c\) で
+\begin{equation}
+\label{snr-prefix-dimensions}
+ \bigl(\dim B^{(j)}_{i,i+n}\bigr)_{n=0}^4
+ =\left(1,d,a_2-j,a_3-jd,a_4-ja_2+\binom j2\right).
+\end{equation}
+隣接する \(j\) の次元差は，源次数0，1，2でそれぞれ
+\(1,d,a_2-j\) であり，ちょうど \(B^{(j)}\) の対応する源の次元に等しい．
+よって \(\overline q_j\) の左乗法はその範囲で単射である．
+右乗法も正規性による像の一致と全始点での次元の一致から単射となる．
+補題\ref{ine-finite-normalizing-shift}は各段の正規化同型を与える．
+
+全正則性は最後の商から逆向きに回復する．
+\(R^{(j)}\) を \(B^{(j)}\) の折り畳みと書く．
+最終商がKoszulなので \(t_2(R^{(c)})\leq2\)，\(t_3(R^{(c)})\leq3\) である．
+\(t_2(R^{(j+1)})\leq2\)，\(t_3(R^{(j+1)})\leq4\) が分かっていれば，
+補題\ref{ine-general-regularity}の必要な源次数は高々2である．
+従って既に得た有限単射性により，\(\overline q_j\) は左右正則となる．
+その一段の分解による二行の変環スペクトル系列から
+\[
+ t_3(R^{(j)})\leq
+ \max\{t_3(R^{(j+1)}),\ t_2(R^{(j+1)})+2\}\leq4.
+\]
+また \(R^{(j)}\) は二次代数なので \(t_2(R^{(j)})\leq2\) である．
+従って降下帰納法で全ての段の正則性が得られる．
+正則元の完全列を形式冪級数として順に解けば，
+式\eqref{snr-general-hilbert}も従う．
+
+最後に，補題\ref{snr-normal-depth-two}の一段のRees同型を繰り返す．
+各段で正次数の正則元が \(\Hom(s_i,R^{(j)})=0\) を与え，
+より高い \(\Ext\) は次の商の一つ低い \(\Ext\) に同型となる．
+係数加群に現れる捩りは自己同型による正則加群の捩りなので，
+片側加群として元の正則加群と同型である．
+従って異なる段の正規化自己同型の両立性は不要であり，
+\(c\) 段の帰納法が式\eqref{snr-general-depth}を与える．
+反対代数にも同じ議論を適用する．
+\end{proof}
+
+この命題は一般の \(d\) でKoszul性やAS正則性を結論するものではない．
+四次元の場合には，左右の \(\Hom\) と \(\Ext^1\) の消滅を
+有限Frobenius条件およびHilbert級数へ組み合わせることができる．
+\(d>4\) で同じ結論を得るには，未証明のKoszul複体の高次完全性と
+単純加群の高次 \(\Ext\) 消滅を同一視せず，追加の完全性の議論が必要である．
+
+\begin{example}[正則二次中心拡大による逆向きKoszul持上げの反例]
+\label{snr-heisenberg-obstruction}
+次は\cite[Chapter~2, \S6, Example~2]{PP05}の既知の反例の自足的な再証明である．
+\(\operatorname{char}\kk=0\) とし，四生成元を次数1とする二次代数
+\[
+ A=\kk\langle a,b,c,d\rangle/
+ ([a,c],[a,d],[b,c],[b,d],[a,b]-[c,d])
+\]
+を取る．ここで \([x,y]=xy-yx\) である．二次の元
+\(q=[a,b]=[c,d]\) は中心正則であり，\(B=A/(q)\) は四変数多項式環なので
+Koszulである．しかし \(A\) はKoszulではない．従って，二次代数であることと
+商のKoszul性だけでは，正規正則な二次の元を越える逆向き持上げは成立しない．
+\end{example}
+
+\begin{proof}
+\(a,b\) はそれぞれ \(c,d\) の両方と可換なので，\(q=[c,d]\) は
+\(a,b\) と可換である．同様に \(q=[a,b]\) は \(c,d\) と可換である．
+従って \(A\) は，五次元Heisenberg Lie環の普遍包絡環に
+\(\deg a=\deg b=\deg c=\deg d=1\)，\(\deg q=2\) を与えたものと同型である．
+この同型とPBW基底は，反復Ore拡大
+\[
+ \kk[q,a,c][b;\delta_b][d;\delta_d],\qquad
+ \delta_b(a)=-q,\quad \delta_d(c)=-q
+\]
+からも直接分かる．表示していない生成元上で両導分は零とする．
+第二の導分は第一の拡大の関係を保つので定義され，
+\(q^m a^i c^j b^k d^\ell\) が基底となる．
+従って \(q\) は正則であり，
+\begin{equation}
+\label{snr-heisenberg-hilbert}
+ H_A(t)=\frac1{(1-t)^4(1-t^2)},\qquad
+ (\dim A_n)_{n=0}^4=(1,4,11,24,46).
+\end{equation}
+
+二次関係の直交補を取ると
+\[
+ A^!=\bigwedge(\alpha,\beta,\gamma,\delta)/
+                  (\alpha\beta+\gamma\delta).
+\]
+実際，外積代数の十個の二次関係と上の一個の関係は，表示した
+五次元関係空間の直交補を張る．\(\omega=\alpha\beta+\gamma\delta\) と置くと，
+\(\omega\) の四つの生成元との積は三次の外積基底を張る．
+従って \(A^!_3=0\) であり，全ての \(n\geq3\) で \(A^!_n=0\) となる．よって
+\[
+ H_{A^!}(t)=1+4t+5t^2,
+ \qquad H_A(t)H_{A^!}(-t)=1+5t^4+O(t^5).
+\]
+Koszul代数に必要なHilbert等式に反するので，\(A\) はKoszulではない．
+命題\ref{ne-two-row}を使えば，より正確に
+\(\dim\Tor_3^A(\kk,\kk)_4=\binom42-\binom44=5\) と分かる．
+\end{proof}
+
+この例は命題\ref{snr-general-regularity-depth}の二項係数条件を満たさず，
+その仮定の下でのKoszul性やAS正則性を否定するものではない．
+また，既知のHeisenberg包絡環を用いた障害であり，新しい代数族の主張ではない．
+検算コードは関係空間の直交性と次数4までのテンソル商を独立に確認する．

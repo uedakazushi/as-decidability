@@ -1,6 +1,14 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.24。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-11 / v0.26。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## Ajitabh–Smith–Zhang (1999)：正規正則元とReesの補題
+
+K. Ajitabh, S. P. Smith, J. J. Zhang, *Injective resolutions of some regular rings*, Journal of Pure and Applied Algebra 140 (1999), 1–21。著者公開の[一次本文](https://sites.math.washington.edu/~smith/Research/ASZ2.pdf) p.5、Lemmas 1.1–1.2を確認した。正規正則元による商に対する変環スペクトル系列、Extの一段移動、正規化自己同型による捩りを扱う。文献全体のNoether仮定を黙って外して引用せず、本稿 `snr-normal-depth-two` は必要なHom/Ext¹消滅を長さ一の自由分解から直接証明する。
+
+`snr-sequential-recognition` の寄与は、この既知原理を二次正規列の低次数の三角混合核と結び、二段の幅1正規性だけから全正則性と四次元AS性を回復する点にある。正規化作用の共通性・有限位数、第二の元のambient正規性を仮定しない。Jordan平面の例自体は既知のOre構成であり新しいAS代数族とは扱わない。この有限入力の正確な定式化の新規性は未確定である。
+
+四重直線族のPicard作用による二段シフト同型域、六関係持上げの対角AS域、および三成分巡回の明示非境界cycleは本文で直接証明する。これらの正確な族・cycleが先行研究にないことの確認は未完である。後者のH₃,₅は右Koszul複体のホモロジーであり、Tor群と追加同定した先行結果として引用しない。
 
 ## Etingof (2016)：中心の付値とPoisson障害
 
@@ -193,9 +201,11 @@ Theorem 3.14は、一般の基底環S上で次数1中心元zによる拡大を�
 
 Brad Shelton and Craig Tingey, *On Koszul Algebras and a New Construction of Artin–Schelter Regular Algebras*, J. Algebra 241(2) (2001), 789–798, [DOI:10.1006/jabr.2001.8781](https://doi.org/10.1006/jabr.2001.8781)。出版社の書誌・要旨と、検索で得た原稿の[本文転記](https://www.docsity.com/en/docs/on-koszul-algebras-and-new-construction-artin-schelter-regular-algebras-math-106/6121170/)を確認した。原稿の[PDFコピー](https://citeseerx.ist.psu.edu/document?doi=6572aab4e46631dc138f48d3f8878e15273da42d&repid=rep1&type=pdf)は検索索引にあるが直接取得が失敗した。Theorem 1.2と直後の議論は転記本文で確認したものであり、出版社PDFを直接読解済みとはしない。
 
-Theorem 1.2は、二次DがKoszul、q∈D₂が正則かつ正規ならD/(q)もKoszul、と述べる。直後には非可換の場合の逆は著者らに不明と明記され、可換の場合の同値はBackelin–Fröbergに帰される。したがって逆を既知の無条件定理として用いない。本稿は追加の双対Hilbert式を明示してKoszul性を持ち上げる。逆の一般問題が現在も未解決かどうかは今回未確認である。
+Theorem 1.2は、二次DがKoszul、q∈D₂が正則かつ正規ならD/(q)もKoszul、と述べる。直後には非可換の場合の逆は著者らに不明と明記され、可換の場合の同値はBackelin–Fröbergに帰される。したがって逆を既知の無条件定理として用いない。本稿は追加の双対Hilbert式を明示してKoszul性を持ち上げる。逆の一般命題は偽であり、次段落の2005年の既知反例で否定されている。2001年の未解決という記述を現在の未解決性へ読み替えない。
 
 Polishchuk–Positselski, *Quadratic Algebras*, University Lecture Series 37, AMS (2005), [DOI:10.1090/ulect/037](https://doi.org/10.1090/ulect/037), Chapter 2, Corollary 6.3も正規な二次非零因子による**商**のKoszul性を扱う。Chapter 2, Corollary 5.4と直後のExample 1の同値は次数1の場合である。本文は[書籍コピー](https://djvu.online/file/T1DOlccPNeqX0)で確認した。これらは次数2の逆や低次数だけからの正則性を保証する文として引用しない。Backelin–Fröberg原典の該当箇所は今回未取得。
+
+同書Chapter 2, §6, Example 2（Corollary 6.3直後）の一次本文も確認した。rank4以上の交代形式に付随するHeisenberg Lie代数の包絡環は、二次代数で非Koszulだが、正則な二次中心元による商は多項式環になる。非Koszul性はChapter 2, §2, Example 1、二次性はChapter 1, §2, Example 5で説明される。本稿 `snr-heisenberg-obstruction` は最小のrank4の場合を、Jacobi恒等式・PBW基底・双対Hilbert列(1,4,5)から自足的に再確認する。これは既知反例であり、新規成果や14641型の反例として扱わない。
 
 ### Cassidy–Shelton (2008)：K₂商と二つのchange-of-rings列
 

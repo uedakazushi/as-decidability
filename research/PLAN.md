@@ -1,8 +1,16 @@
 # AS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-11 / v0.25
+2026-12-11 / v0.26
 
 ## 研究固有の目標と現状
+
+**逐次正規性だけから四次元AS性を有限認証できる。** 14641型Frobenius双対を持つ二次Z代数Aについて、q₀はAで、q₁の像はA/(q₀)で正規とし、最終商CのKoszul性とHilbert級数(1+z)²/(1−z)²を独立に認証する。これだけで両元の左右正則性とAの四次元AS正則性が従う（`snr-sequential-recognition`）。正規性は次数3の左右積空間の一致として有限に課し、正規化自己同型・その有限位数・共通対合・低次数単射性は追加入力しない。混合核の三角形状からA₄=35を得て、Reesの補題により中心冪を使わず深さ二を回復する。Jordan平面×二変数多項式環の指定pencil (x²,y²)では第二の元は商で初めて正規となり、この弱い入力の必要な使い分けを実証する。一般の全AS被覆は未解決である。
+
+**四重直線商の二段シフト同型域と自然な持上げの全AS域を決定した。** 任意の四周期係数δ=(δ₀,δ₁,δ₂,δ₃)を持つ既存の八関係商S(δ)は全域でKoszulである。S(δ)≅S(δ)(2)の必要十分条件は、P₊={δ₂=δ₀,δ₃=δ₁}またはP₋={δ₂=−δ₀,δ₃=−δ₁}への所属である（`fnl-shift-two-locus`）。指定pencilを保つ正規化自己同型がある持上げにはこの条件が必要だが、一般の逐次正規列にはこの障害を適用しない。八関係からx²=y²=0だけを除いた自然な六関係持上げは、δ₀=δ₁=δ₂=δ₃のとき、かつそのときだけ四次元二項係数型ASとなる（`fnl-naive-as-locus`）。P₊∪P₋全体の別の持上げは未分類である。
+
+**非被約枝の次数保存は自動である。** 純一次元CM曲線のgeneric multiplicityをmα、豊富な束の成分次数をdαとすると、Σmαdα=4、全dα>0となる。非被約なら少なくとも一つのmα≥2であり、可能な重複度の各組で正整数解dαは一意である（`ugo-nonreduced-automatic-balance`）。従って非被約な二次完全交叉間の同型グラフは成分次数を自動的に保存し、追加の平方評価検査は不要となる。被約な混合次数の枝は別に検査する。
+
+**速い19/20小行列式条件も通過する非Koszulグラフを構成した。** 三成分の輪に多重次数(2,1,1)の束を置き、三成分を巡回する同型を用いる。E=V(ab−x²,cx)の両射影はスキームとして正確な同型グラフで、四次minorのspanは19次元、三次minorは20次元だが、切断代数は非Koszulである（`ugo-exact-fast-graph`、`ugo-non-koszul-cycle`）。右Koszul複体は内部次数4以下で完全、内部次数5に初めてH₃,₅≅kが現れる（`ugo-first-obstruction`）。非境界cycleとそれを検出する汎函数を本文で明示し、全テンソルのQQ計算でも確認した。これはKoszul複体のホモロジーであり、Tor₃,₅との同一視は主張しない。
 
 複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数について、大域次元dを入力とする有限分類アルゴリズムの存在を研究する。分類とは有限個の代数的パラメータ空間とindexed同型の必要十分条件を与えることで、有限個の同型類を列挙する意味ではない。noetherian性・整域性・周期1を追加仮定しない。graded同型、indexed同型、shift同値、Zhang twist、全自己同型を持つstackを区別する。
 
@@ -10,13 +18,13 @@
 
 **全二次完全交叉の共通数値類に対する一様切断認証を得た。** `uec-koszul-section-algebra` は、H⁰(O)=H¹(O)=k、ω=Oの種数1 Gorenstein曲線、次数4の豊富な束H、および全被約既約成分でLᵢ≡Hとなる任意の束列を対象に、二次・左右Koszul性とβₙ=4nを証明する。HRLST09の対角イデアルによるFourier–Mukai変換の半安定性保存を用い、Mₙの(rank,χ)=(2n+1,−4n)、次の評価束のSimpson傾き(n+1)/(2n+1)>1/2から全分解を構成する。曲線の被約性・分類・束列の周期性は不要で、これにより曲線型を個別追加する主課題は解消した。この系の新規性は未確定である。
 
-**任意CIと成分次数保存を有限incidenceへ統合した。** `gic-effective-incidence` は、一般の四周期14641型Frobenius候補上に二正規族・共通対合・固定有限群の捩り・全二次完全交叉・全八グラフ射影と次数保存を置く。次数保存は被約グラフF上のO(−2,2)の切断が零か評価が全射かで有限判定できる（`rec-balance-square-test`）。被約台の有限incidenceと有限層計算を用いる。その像と補集合は有効可構成だが、全AS被覆や補集合の非AS性は結論しない。グラフの射影座標次数9と非可換Koszul cutoffは区別し、一般消去の全実装は未完とする。直線＋三次曲線を交換するexact graphは次数保存せず、四次minor span18のため速いrank19条件とも異なる。四重直線V(x²,y²)は任意非定常差分の明示PBW模型を与え、普遍12重なりと四模型の両射影をQQで検証した。
+**任意CIと成分次数保存を有限incidenceへ統合した。** `gic-effective-incidence` は、一般の四周期14641型Frobenius候補上に逐次正規二族・固定有限群の捩り・全二次完全交叉・全八グラフ射影と次数保存を置く。次数保存は被約グラフF上のO(−2,2)の切断が零か評価が全射かで有限判定できる（`rec-balance-square-test`）。被約台の有限incidenceと有限層計算を用いる。その像と補集合は有効可構成だが、全AS被覆や補集合の非AS性は結論しない。グラフの射影座標次数9と非可換Koszul cutoffは区別し、一般消去の全実装は未完とする。直線＋三次曲線を交換するexact graphは次数保存せず、四次minor span18のため速いrank19条件とも異なる。四重直線V(x²,y²)は任意非定常差分の明示PBW模型を与え、普遍12重なりと四模型の両射影をQQで検証した。
 
 **独立二係数族の全AS locusを決定した。** U₀₀=u、S₀₀=t、S′=Sの族について、T=D(3t−5)、Σ₄={(294/625,14/25),(8/3,4/3),(7/5,7/10),(10/3,250/63)}と置く。四次元二項係数型の両側AS正則性は、U=T∖(V(25u−28)∪Σ₄)に属することと同値であり、残る全入力は指数増大する。有限GK次元のlocusもUで、そこでのGK次元は4である（`biv-complete-as-locus`）。H=(3t−5)(25u−28)、Φ=(u−2t)(25u−21t)、Ψ=(25u−71t+28)(71u−42t−70)により、U=D(HΦ)∪D(HΨ)を得る。Ω=D(H)上では四つの余次元二の点を除いた非基本開集合であり、一つの正則函数の非消滅条件では表せない（`biv-nonprincipal-open`）。各基本開上の全次数成分は有限射影で、任意の可換基底変更後も正規列とKoszul分解を保つ（`biv-relative-projectivity`）。軌道を除いた二方向の独立性61→63、正規元のu=0での飽和、楕円鉛筆の交比N/DとN+M=Dも保持する。全パラメータの同型分離や既知族との同定は未完である。
 
 **この二変数族では一様内部次数cutoffも最適に決定した。** 二次双対が146410型Frobeniusとなる候補locusはΩに等しい。Ω上で、右A-Koszul複体の内部次数7以下の完全性はAS正則性と同値で、7は最小である（`biv-optimal-cutoff`）。四孤立点はFrobenius性・二正規族・A≤6の標準Hilbert値を保ち、右複体も内部次数6以下では完全だが、次数7のH₂が非零となる。直接検証したのは右A-Koszul複体であり、双対bar複体や両側複体の独立な実計算とは区別する。この族のcutoffから全四次元候補や一般次元への一様上界は導いていない。
 
-**一般認識定理の入力を削減した。** `enr-automatic-low-injections` により、14641型Frobenius双対・共通対合に関する正規二族・独立に認証したCのKoszul性とHilbert級数から、低次数単射性が自動で従う。三つの関係部分空間によるA₄≥35と、混合核(q₁,−q₀)によるA₄≤35を合わせる。A/B≤4の追加の語基底被覆は不要で、四次積の非零性も仮定しない。`esc-quartic-only-graph` は非特異な鉛筆成分があれば四次minorだけで全グラフを認識する。
+**一般認識定理の入力を削減した。** `snr-sequential-recognition` は、`enr-automatic-low-injections` の低単射自動性を逐次正規列へ拡張する。中心平方対を作る必要はなく、正則正規二列に対するReesの補題で深さ二を得る。`esc-quartic-only-graph` は非特異な鉛筆成分があれば四次minorだけで全グラフを認識する。各既存定理のより強い入力を用いた証明も有効な特例として保持する。
 
 **全域認証は幾何的な層を有限個で覆う。** 九直線の外は `biv-full-smooth-locus`、七本の境界の交点以外は `biv-seven-nodal-lines` により認証した。後者は616個の階数被覆・1113個の実小行列式をQQ[s]上で検証する。残る九交点のうち五点は、四直線の環二点・二重二次曲線二点・頂点を共有する四直線一点であり、独立な切断代数定理 `flc-cycle-section-algebra`、`dec-ribbon-section-algebra`、`flc-concurrent-section-algebra` と、実際の全八同型グラフからAS性を得た（`biv-positive-intersections`）。四孤立点とu=28/25全域は自由corner商により指数増大する（`biv-isolated-negative`、`biv-negative-line`）。負の直線で一般に良い節点商が残っても、正規性は特殊化しない。四孤立点では有限Frobenius条件と正規性が残っても、実際のグラフが壊れる。全証明の正本は `papers/sections/klein-bivariate-recognition.tex` と `papers/sections/degenerate-elliptic-certificates.tex`、全入力を新しく再生成する入口は `code/verify_klein_bivariate_classification.py`。
 
@@ -54,6 +62,10 @@
 
 | 内容 | 現在の状態・参照 |
 | --- | --- |
+| 逐次正規列による四次元認識 | `snr-sequential-recognition`、`snr-jordan-example`。幅1正規性から低単射と自己同型を回復し、二次商の独立Koszul認証からAS性へ。共通対合・ambientでの第二正規性は不要 |
+| 任意次元の逐次正規列の全正則性 | `snr-general-regularity-depth`。双対の次数0〜4の二項係数次元と独立Koszul最終商から、全段の正則性・標準Hilbert式・左右depth≥c。高次元AS性は追加議論が必要 |
+| 四重直線商と持上げの全locus | `fnl-shift-two-locus`、`fnl-naive-as-locus`。二段シフト同型域P₊∪P₋、自然な六関係持上げのAS域は対角直線。別の持上げの分類は未完 |
+| 速いminor条件を通過する非Koszul例 | `ugo-exact-fast-graph`、`ugo-first-obstruction`。三成分巡回、19/20条件、最初の右KoszulホモロジーH₃,₅=kと純代数の非境界cycle |
 | 非被約を含む一様切断定理 | `uec-koszul-section-algebra`、`uec-ci-section-algebra`。共通数値類の任意列をHRLST09の半安定性保存から認証。全CIを含むが異なる成分次数の列は未被覆 |
 | 成分次数の有限判定と明示模型 | `rec-balance-square-test`、`qll-koszul-section-algebra`、`gic-unbalanced-exact-graph`。被約台上の平方による判定、四重直線の全PBW、次数不保存の非Koszul反例 |
 | 有限incidenceと正確なグラフ認識 | `gic-effective-incidence`、`gic-effective-coverage`、`gic-exact-graph`。証明書の存在を有効可構成に決定。全AS被覆と一般消去の全実装は未完 |
@@ -98,14 +110,14 @@
 
 **核心：** 量子行列式の全候補上で、Koszul性を有限認識する計算可能な一様cutoff、または完全な有効証明書族があるか。候補空間の有限型性・Noether性・Frobenius性だけでは、減少する開集合列の停止は従わない。
 
-1. **全CIを含む有限incidenceを未知候補へ適用し、残る入力を特定する。** 共通数値類の束列では被約・非被約の曲線型の穴を一様定理で埋めたため、次は二正規族・共通対合・捩り・実際の次数保存グラフが存在する領域を、具体的な未認証候補族で計算する。既存の明示二変数族の再分類や、曲線型ごとの同じKoszul証明の追加を主課題にしない。入力は次数5までのFrobenius条件、次数3の正規性、四chartのグラフイデアルと三次minorの次数9条件、被約グラフ上のO(−2,2)の有限評価検査へ分ける。次数を保存しない交換グラフの交互切断代数は非Koszulと分かったため、次数保存を無条件に外せない。ただしこの型の証明書がないambient候補を全て非ASとは判定しない。二正規族の一般存在、有限群リストの十分性、全候補被覆は別に残る。
+1. **逐次正規列の存在域を未知候補で計算する。** 共通対合を要求せず、第一の元のambient正規性と第二の元の一元商での正規性を次数3の像の一致で課す。四重直線商では自然な六関係持上げの全AS域は対角直線と決定したため、次はP₊∪P₋の対角外に別の持上げがあるか、またはpencilを保たない逐次正規列がどこまで商の制約を回避するかを調べる。最初に六次元関係空間を八次元商関係空間内のGrassmann chartで変数化し、次数5までのFrobenius条件と二段の正規性を消去する。三成分巡回の反例は19/20の速いminor条件も通過するので、成分次数保存は別に課す。証明書の存在しない候補の非AS性、有限群リストの十分性、全候補被覆は結論しない。
 2. **高次数の証明書で最小周期4の枝を扱う。** 二次正規族は最小周期4の対象を覆わないので、四次反標準切断など別型との併用を優先する。既存の最小周期4明示族を基準に、商の独立なK₂認証、有限の前半と周期tail、高次ホモトピーの有限データを接続する。ambientの未知のAS性から商の完全性を仮定する循環を避け、既証明の任意次元の正規切断・中心模型・高次ホモトピー定理のどの入力が不足するかを特定する。一般次元の有効可構成性・全対象被覆・有限分類は未解決であり、新規性、既知Sklyanin捩り族との同定、二変数族の全同型分離も未完である。
 
 族の全周期低下locusと入力極の別チャートでの延長は副課題とする。周期4なので最小周期の候補は1,2,4であり、既存の20点配置と全GL₄⁴同値の有限方程式を使えるが、S=S′だけで周期2 locusを決定しない。周期4の商の高次ホモトピーはd=m=4で次数6までの線型代数に帰着済みだが、全行列は未計算である。必要に応じて検証例として作るが、大型行列の生成自体を研究の主目標にしない。失敗した方法・具体入力・再開方法は [NOTES](NOTES.md) の該当項に集約する。
 
 ## 現行資料と再現
 
-正本は本repo/main。主原稿は `papers/as-decidability.tex`、研究ノートは `research/NOTES.md`。日本語LuaLaTeXの研究草稿であり、公表価値・全目標・新規性の確定を意味しない。`python3 -m pip install -r requirements.txt`、`make verify`、`latexmk` で再生成する。共通数値類の有限模型は `python3 code/verify_balanced_curve_certificates.py --certificate-json build/balanced-curve-certificate.json` で、普遍重なり・非被約グラフ・次数不保存の非Koszul反例を再検証する。既約特異型の幾何的入力は `python3 code/verify_geometric_incidence.py --certificate-json build/geometric-incidence-certificate.json` で、既約節点・尖点・接触二conicと各対合twistを再検証する。一般の存在消去算法の実装とは区別する。二変数族の全認証は `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification.json` から、滑らか域・七直線・九交点・四孤立障害・負の直線をキャッシュなしで再構成する。計算はSymPy・NumPy・python-flintを使い、浮動小数点rank判定は使わない。全中心の追跡入力 `code/data/klein-central-quartics.json` は検証時に中央性を再確認する。PDFとSyncTeXはbuild/に生成し追跡しない。GitHub接続はmain更新に必要で、公開範囲を変更しない。
+正本は本repo/main。主原稿は `papers/as-decidability.tex`、研究ノートは `research/NOTES.md`。日本語LuaLaTeXの研究草稿であり、公表価値・全目標・新規性の確定を意味しない。`python3 -m pip install -r requirements.txt`、`make verify`、`latexmk` で再生成する。新しい逐次正規列、四重直線の持上げ、三成分反例は `python3 code/verify_sequential_normal_recognition.py`、`python3 code/verify_fourfold_normal_lifts.py`、`python3 code/verify_unbalanced_cycle_obstructions.py` で再生成する。共通数値類の有限模型は `python3 code/verify_balanced_curve_certificates.py --certificate-json build/balanced-curve-certificate.json` で、普遍重なり・非被約グラフ・次数不保存の非Koszul反例を再検証する。既約特異型の幾何的入力は `python3 code/verify_geometric_incidence.py --certificate-json build/geometric-incidence-certificate.json` で、既約節点・尖点・接触二conicと各対合twistを再検証する。一般の存在消去算法の実装とは区別する。二変数族の全認証は `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification.json` から、滑らか域・七直線・九交点・四孤立障害・負の直線をキャッシュなしで再構成する。計算はSymPy・NumPy・python-flintを使い、浮動小数点rank判定は使わない。全中心の追跡入力 `code/data/klein-central-quartics.json` は検証時に中央性を再確認する。PDFとSyncTeXはbuild/に生成し追跡しない。GitHub接続はmain更新に必要で、公開範囲を変更しない。
 
 as4は通常graded四次元、nc-p3はindexed四次元、非可換del Pezzo研究は幾何的復元を担う。本repoは任意次元の認識・効果性の一般原理と証明書を正本とし、分類本体を重複管理しない。
 
@@ -113,7 +125,7 @@ as4は通常graded四次元、nc-p3はindexed四次元、非可換del Pezzo研�
 
 本研究をAS正則代数・非可換代数幾何の共通理論基盤として運用する。一般定理・有限証明書・反例は本repoを正本とし、具体的な適用先（nc-p3、as4、非可換Fano・del Pezzo、重み付き射影空間、Ginzburg正則性等）はresearch-hubから選ぶ。新成果が他研究に有用な場合は、適用条件・既存結果との比較・実際に減る証明義務を確認し、対象repoのmainへ限定的な成果還元を行う。逆に対象研究の認識障害を共有可能な範囲で取り込む。主担当の自律性・実行状態・並行変更を維持し、外部成果を待つことを求めない。具体的な手順、共有範囲、検証・保存・hub更新は [AGENTS.md](../AGENTS.md) の「他研究への成果還元」に従う。現在の一般有限認識と全対象被覆の未解決性は変えない。
 
-**具体的な成果還元。** nc-p3の非量子・対向rank8純平方領域への別証明を保持し、非被約を含む共通数値類の一様定理、次数保存の有限判定、次数不保存の非Koszul反例を対象mainの独立ノートと閲覧リンクへ保存した。商の曲線型別の全次数証明を一様定理で担う一方、二正規族・共通対合・実際のグラフ・次数保存は入力に残る。固定出典と具体的な仮定対応はNOTESの「nc-p3への成果還元」を参照する。既認証純平方領域の認識入力の削減と今後の候補への一般基盤であり、新たな分類領域の被覆は未確認。対象のSTATE・課題キュー・編集中の本文は変更していない。
+**具体的な成果還元。** nc-p3の非量子・対向rank8純平方領域への別証明を保持し、非被約を含む共通数値類の一様定理、次数保存の有限判定、次数不保存の非Koszul反例を対象mainの独立ノートと閲覧リンクへ保存した。商の曲線型別の全次数証明を一様定理で担う一方、逐次正規二族・実際のグラフ・次数保存は入力に残る。固定出典と具体的な仮定対応はNOTESの「nc-p3への成果還元」を参照する。既認証純平方領域の認識入力の削減と今後の候補への一般基盤であり、新たな分類領域の被覆は未確認。対象のSTATE・課題キュー・編集中の本文は変更していない。
 
 ## 一般原則と保存許可
 

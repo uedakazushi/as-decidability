@@ -1,0 +1,390 @@
+% !TeX root = ../as-decidability.tex
+% as-decidability, 2026-12-11 / v0.26
+
+\subsection{速いグラフ条件を満たす次数交換と最初のKoszul障害}
+\label{ugo-section}
+
+例\ref{gic-unbalanced-exact-graph}では，正確な同型グラフが存在しても
+成分次数が保存されず，切断代数はKoszulでなかった．
+ただしその例の四次minorの線型包は18次元であり，
+速い十分条件である19次元条件を満たさない．
+本節では，\emph{四次minorの19次元条件と三次minorの20次元条件を
+両方向で満たす場合にも，成分次数保存を省けない}ことを示す．
+非Koszul性には明示的な三項cycleとそれを検出する線型汎函数を与える．
+最初の障害の内部次数と次元は，別に有理数上の有限証明書で確認する．
+
+\begin{lemma}[非被約四次曲線では成分次数保存は自動である]
+\label{ugo-nonreduced-automatic-balance}
+\(C\) を純一次元の非被約Cohen--Macaulay曲線とし，
+次数四の豊富な直線束を持つと仮定する．
+このとき，次数四の任意の二つの豊富な直線束は全被約既約成分上で同じ次数を持つ．
+特に，二つの非被約な二次完全交叉の任意の同型グラフは，
+式\eqref{gic-degree-balance}の成分次数保存条件を自動的に満たす．
+\end{lemma}
+
+\begin{proof}
+各被約既約成分のgeneric multiplicityを \(m_\alpha\)，
+豊富な束の制限次数を \(d_\alpha\) と置く．
+\(d_\alpha\) は正整数であり，
+\[
+ \sum_\alpha m_\alpha d_\alpha=4.
+\]
+少なくとも一つの \(m_\alpha\) は2以上である．
+もし全て1なら曲線はgenericに被約であり，Cohen--Macaulay性によって
+零次元に支持された非零のnilradicalを持てないため被約となるからである．
+従って，成分の順序を除いた可能な組と正整数解は次で尽くされる．
+\[
+\begin{array}{c|c}
+ (m_\alpha)&(d_\alpha)\\\hline
+ (2)&(2)\\
+ (4)&(1)\\
+ (2,1)&(1,2)\\
+ (3,1)&(1,1)\\
+ (2,2)&(1,1)\\
+ (2,1,1)&(1,1,1)
+\end{array}
+\]
+実際，\(\sum m_\alpha\leq4\) であり，
+単成分の \(m=3\) は \(3d=4\) に正整数解がないため除かれる．
+表の各場合に \((d_\alpha)\) は一意である．
+\((m_\alpha)\) は曲線自体の不変量なので，任意の二つの束の成分次数が一致する．
+最後の主張では，同型によって二つの超平面束を同じ曲線へ引き戻せばよい．
+\end{proof}
+
+従って，非被約二次完全交叉上の次数四の豊富な任意束列には，
+定理\ref{uec-koszul-section-algebra}を成分次数の追加検査なしに適用できる．
+以下の被約の混合次数の例は，この自動性を被約枝全体へ広げられないことを示す．
+
+\paragraph{三成分の曲線と巡回自己同型．}
+\(C_j\simeq\mathbb P^1\) \((j\in\mathbb Z/3\mathbb Z)\) に座標 \(t_j\) を取り，
+\(C_j\) の無限遠点を \(C_{j+1}\) の零点に貼り合わせた曲線を \(C\) とする．
+直線束 \(L\) の多重次数を \((2,1,1)\)，各節点の貼合せ係数を1とする．
+自己同型 \(\tau\) は，座標を保ったまま \(C_j\) を \(C_{j-1}\) へ移すものとする．
+従って \(\tau^3=1\) であり，\(L_i=(\tau^i)^*L\) の次数二の成分は \(C_i\) である．
+切断環を
+\[
+ \mathcal S_n=H^0(C,L_0\otimes\cdots\otimes L_{n-1}),
+ \qquad f*g=f\,(\tau^m)^*g
+ \quad(f\in\mathcal S_m)
+\]
+とする．これは通常の次数付き環であり，対応する一周期の
+\(\mathbb Z\)-代数としても扱う．束列の成分次数は保存されない．
+
+\begin{proposition}[次数交換する三成分切断環]
+\label{ugo-cycle-section-ring}
+\(V=H^0(C,L)\) の基底を
+\[
+ a=(1,0,t_2),\quad b=(t_0^2,1,0),\quad
+ c=(0,t_1,1),\quad x=(t_0,0,0)
+\]
+とする．このとき \(\mathcal S\) は次数一で生成され，
+\[
+ \dim\mathcal S_n=4n\quad(n>0),\qquad
+ H_{\mathcal S}(z)=\frac{(1+z)^2}{(1-z)^2}.
+\]
+二積の核 \(R\subset V\otimes V\) は，次の八関係を基底に持つ．
+\begin{equation}
+\label{ugo-quadratic-relations}
+ ax,\quad cc-ab,\quad ca-bx,\quad cx-bb,\quad
+ xc-aa,\quad xa-bc,\quad xb,\quad xx.
+\end{equation}
+\(\mathcal T=T(V)/(R)\) と置けば自然な全射
+\(\mathcal T\twoheadrightarrow\mathcal S\) がある．
+以下ではこの全射が全次数で同型であることを仮定しない．
+\end{proposition}
+
+\begin{proof}
+\(L_0\otimes\cdots\otimes L_{n-1}\) の各成分次数は正であり，総次数は \(4n\) である．
+正規化上の切断は三つの多項式からなり，節点での三つの端点条件は独立である．
+各成分で零点と無限遠点の評価が独立であることから，
+\(h^0=4n+3-3=4n\) を得る．
+
+生成性も同じ表示から直接従う．各次数の切断基底は，三つの節点の値を
+一つずつ指定する切断と，各成分上だけに支持される内点単項式からなる．
+節点切断は，各因子の同じ節点切断の積である．
+一つの成分の内点指数 \(0<e<d_0+\cdots+d_{n-1}\) は，
+\(e=\sum e_i\)，\(0\leq e_i\leq d_i\) と分解できる．
+中間指数を持つ因子があれば，その切断は当該成分だけに支持される．
+全てが端点指数の場合にも，指数0と最大指数の両方が現れるため，
+両端の節点切断の支持の交叉が当該成分となる．
+従って全内点単項式も次数一の切断の積で得られる．
+
+\(\tau^*(a,b,c,x)\) は正規化上で
+\[
+ (t_0,1,0),\quad(0,t_1^2,1),\quad(1,0,t_2),\quad(0,t_1,0)
+\]
+である．これと表示した基底との積を取ると
+式\eqref{ugo-quadratic-relations}の八元は全て零となる．
+それらは一次独立であり，積の標的は8次元で生成性から全射なので，核を尽くす．
+\end{proof}
+
+\begin{proposition}[同型グラフと速いminor条件]
+\label{ugo-exact-fast-graph}
+基底 \((a,b,c,x)\) による \(C\) の像は
+\[
+ E=V(ab-x^2,cx)\subset\mathbb P^3
+\]
+である．八関係 \eqref{ugo-quadratic-relations}の双線型零スキームは
+\(\tau\) の同型グラフである．両射影の評価行列について，
+三次minorの線型包は全三次式空間，四次minorの線型包は \(I(E)_4\) となる．
+従ってその次元はそれぞれ20，19であり，
+命題\ref{gic-exact-graph}と注意\ref{gic-fast-chart}の両条件を満たす．
+\end{proposition}
+
+\begin{proof}
+\(E\) は平面 \(c=0\) 上の二次曲線 \(ab=x^2\) と，
+\(a=x=0\)，\(b=x=0\) の二直線からなり，三つの交点は節点である．
+表示した正規化上の切断は各成分への同型を与え，節点の貼合せも一致する．
+右の文字を変数とする評価行列は
+\[
+ M(a,b,c,x)=
+ \begin{pmatrix}
+ 0&0&0&a\\
+ 0&-a&c&0\\
+ c&0&0&-b\\
+ 0&-b&0&c\\
+ -a&0&x&0\\
+ x&0&-b&0\\
+ 0&x&0&0\\
+ 0&0&0&x
+ \end{pmatrix}.
+\]
+標的座標を \((a',b',c',x')\) とする．
+各始域チャートでは，方程式 \(M(a',b',c',x')^{\mathsf T}=0\) から
+次の表示を得る．表の左の座標を1に正規化している．
+\[
+\begin{array}{c|c|c}
+ \text{始域チャート}&\text{始域のイデアル}&[a':b':c':x']\\\hline
+ a=1&(b-x^2,cx)&[x:c:1:0]\\
+ b=1&(a-x^2,cx)&[1:c^2:x:c]\\
+ c=1&(ab,x)&[b^2:1:a:b]\\
+ x=1&(ab-1,c)&[1:0:a:0]
+\end{array}
+\]
+例えば \(a=1\) では \(x'=0\)，\(b'=cc'\)，\(a'=xc'\) が従い，
+\(c'=0\) なら全標的座標が零となるため \(c'\ne0\) である．
+残る方程式は \(b-x^2=cx=0\) を与える．
+他の三チャートでも，順に \(a'\)，\(b'\)，\(a'\) が非零で，
+同じ消去が表のイデアルを与える．従って余分な成分や冪零構造を加えず，
+全双線型零スキームはこの射のグラフである．
+正規化上の表示と照合するとこの射は \(\tau\) であり，\(\tau^3=1\) から同型である．
+
+minorの線型包は，この表示行列と文字を左右交換した行列から有限に確認する．
+\path{code/verify_unbalanced_cycle_obstructions.py}は，両行列の全三次・四次minorを
+\(\mathbb Q\) 上で展開し，三次の係数行列の階数20と四次の階数19，
+および後者と \(I(E)_4\) を合わせた係数行列の階数19を検査する．
+四次minorはグラフ上で零となるので \(I(E)_4\) に属し，
+\(\dim I(E)_4=19\) と合わせて線型包の一致を得る．
+コードは独立に四チャートのイデアル一致と三次minorイデアルの単位性も確認する．
+これは明示された有理係数行列の有限証明書である．
+\end{proof}
+
+\paragraph{二次双対と右Koszul複体．}
+双対生成元も便宜上 \(a,b,c,x\) と書くと，\(D=\mathcal T^!\) の関係は
+\begin{equation}
+\label{ugo-dual-relations}
+ ac,\quad ba,\quad cb,\quad aa+xc,\quad ab+cc,\quad
+ bx+ca,\quad bb+cx,\quad bc+xa.
+\end{equation}
+\(K_p=D_p^*\subset V^{\otimes p}\) と置く．
+右Koszul微分は最後のテンソル文字を右の \(\mathcal S\) へ掛ける写像である．
+ここでも \(\mathcal S=\mathcal T\) を仮定せず，二積の核 \(R\) だけから
+この複体を定義できる．もし \(\mathcal S\) がKoszulなら，この複体は完全である．
+
+\begin{theorem}[次数五の明示的な非境界cycle]
+\label{ugo-non-koszul-cycle}
+\(\mathcal S\) の右Koszul複体には
+\(H_{3,5}\ne0\) となるcycleがある．従って \(\mathcal S\) はKoszulでない．
+\end{theorem}
+
+\begin{proof}
+\(V^{\otimes3}\) の元
+\[
+ \kappa=abc-axa-bxb+cab-ccc,
+ \qquad u=axx,
+ \qquad v=bxx-cax
+\]
+を取る．これらは \(K_3=(R\otimes V)\cap(V\otimes R)\) に属する．
+実際，\(\kappa\) の二つの表示は
+\[
+ \begin{aligned}
+ \kappa&=(ab-cc)c-(ax)a+(ca-bx)b,\\
+ \kappa&=a(bc-xa)-b(xb)+c(ab-cc),
+ \end{aligned}
+\]
+であり，\(u=(ax)x=a(xx)\)，
+\(v=(bx-ca)x=b(xx)-c(ax)\) も同様である．
+内部次数五の元
+\begin{equation}
+\label{ugo-explicit-cycle}
+ z=\kappa\otimes ab+u\otimes cb+v\otimes ac
+ \in K_3\otimes\mathcal S_2
+\end{equation}
+を考える．式\eqref{ugo-quadratic-relations}から
+\[
+ cab=bxb=0,\qquad xcb=aab,\qquad xac=bcc=bab
+\]
+であるため，
+\[
+ \begin{aligned}
+ d_3z={}&(ab-cc)\otimes cab-(ax)\otimes aab
+ +(ca-bx)\otimes bab\\
+ &+(ax)\otimes xcb+(bx-ca)\otimes xac=0.
+ \end{aligned}
+\]
+
+非境界性は一つの汎函数で示す．
+\(\alpha:\mathcal S_2\to k\) を，語 \(ab,cc\) に値1，
+他の二文字語に値0を与える汎函数とする．
+これは \(R\) を消すため良定義である．
+\(\lambda:K_3\otimes\mathcal S_2\to k\) は
+テンソル \(abc\) の係数と \(\alpha\) のテンソル積とする．
+すると \(\lambda(z)=1\) である．
+
+一方，双対 \(D\) において
+\[
+ abca=-abbx=acxx=0,
+ \qquad abcc=-abab=0
+\]
+が式\eqref{ugo-dual-relations}から従う．
+従って \(\xi\in K_4=D_4^*\) の \(abca\)，\(abcc\) 成分は零である．
+\(\lambda d_4(\xi\otimes w)\) に寄与できるのは，
+\(\xi\) のこれら二成分だけである．実際，\(\alpha(\ell w)\ne0\) となる
+二文字語は \(ab\) と \(cc\) に限られる．よって \(\lambda d_4=0\) となり，
+\(z\) は境界ではない．
+\end{proof}
+
+\begin{proposition}[最初の障害の厳密な有限検証]
+\label{ugo-first-obstruction}
+\(\mathcal T\to\mathcal S\) は次数五以下で同型であり，
+\(\mathcal S\) の右Koszul複体は内部次数一から四まで完全である．
+内部次数五では唯一の非零ホモロジーが \(H_{3,5}\simeq k\) であり，
+式\eqref{ugo-explicit-cycle}の類がこれを生成する．
+\end{proposition}
+
+\begin{proof}
+有限語空間へ全位置の二次関係を挿入して商を取ると，
+有理数上で次の次元を得る．
+\[
+\begin{array}{c|rrrrrr}
+ n&0&1&2&3&4&5\\\hline
+ \dim\mathcal T_n&1&4&8&12&16&20\\
+ \dim D_n&1&4&8&12&16&21
+\end{array}
+\]
+\(\mathcal T\twoheadrightarrow\mathcal S\) と
+命題\ref{ugo-cycle-section-ring}の次元公式により，
+この次数範囲では両者の積も一致する．
+全語への二次関係挿入の係数行列の階数は，次数五で
+\(\mathcal T\) 側1004，\(D\) 側1003である．
+
+独立に，単項関係と符号付き二項関係によって語を同一視する方法でも
+同じ商基底を得る．符号の不整合な閉路または単項関係を含む連結成分は零となり，
+残る各連結成分が一次元の商を与える．これは \(\mathbb Q\) 上の
+関係挿入行列の商そのものである．この基底の双対を \(K_p\) に埋め込み，
+最後の文字を切り離すことで右Koszul微分を全て構成する．
+\path{code/verify_unbalanced_cycle_obstructions.py}が再生成する階数表は
+次の通りである．項と微分はホモロジー次数の小さい順に並べる．
+\[
+\begin{array}{c|l|l}
+ \text{内部次数}&\text{項の次元}&\operatorname{rank}(d_1),\operatorname{rank}(d_2),\ldots\\\hline
+ 1&(4,4)&(4)\\
+ 2&(8,16,8)&(8,8)\\
+ 3&(12,32,32,12)&(12,20,12)\\
+ 4&(16,48,64,48,16)&(16,32,32,16)\\
+ 5&(20,64,96,96,64,21)&(20,44,52,43,21)
+\end{array}
+\]
+各隣接微分の合成は零であることも有理数上で検査する．
+この表から主張が従い，定理\ref{ugo-non-koszul-cycle}の非零類が
+一次元のホモロジーを生成する．有限検証は次数五までであり，
+\(\mathcal T\to\mathcal S\) の全次数での同型は結論しない．
+\end{proof}
+
+\begin{corollary}[貼合せと成分内スケールを変えた全パラメータの障害]
+\label{ugo-universal-scaled-cycle}
+任意の \(u,v,w\in k^\times\) に対し，曲線 \(C\) 上の自己同型を
+\[
+ C_0\longrightarrow C_2:\ t_2=t_0/w,\qquad
+ C_1\longrightarrow C_0:\ t_0=t_1/v,\qquad
+ C_2\longrightarrow C_1:\ t_1=ut_2
+\]
+とし，前と同じ束 \(L\) の切断環を \(\mathcal S(u,v,w)\) とする．
+その二次関係は
+\begin{equation}
+\label{ugo-universal-relations}
+ ax,\quad cc-uab,\quad ca-vbx,\quad cx-vbb,\quad
+ xc-waa,\quad xa-w^{-1}bc,\quad xb,\quad xx
+\end{equation}
+である．全パラメータで双線型零スキームは同型グラフとなり，
+両射影の速いminor条件を満たすが，\(H_{3,5}\ne0\) である．
+従ってこれらの切断環は全て非Koszulである．
+\end{corollary}
+
+\begin{proof}
+正規化上の切断を代入すると式\eqref{ugo-universal-relations}を得る．
+二つの射影因子の座標に，それぞれ
+\[
+ \operatorname{diag}(1,1,v^2w/u,1),\qquad
+ \operatorname{diag}(1,(vw/u)^2,w,vw/u)
+\]
+という別々の対角変換を代入すると，八関係は非零スカラー倍を除いて
+式\eqref{ugo-quadratic-relations}へ移る．
+両変換は \(E=V(ab-x^2,cx)\) を保つため，
+同型グラフとminorの階数条件は命題\ref{ugo-exact-fast-graph}から従う．
+これはグラフの二因子の基底変換であり，次数付き代数同型を主張するものではない．
+
+\(K_3\) の三元を
+\[
+ \kappa=abc-waxa-vbxb+cab-u^{-1}ccc,\qquad
+ u_0=axx,\qquad v_0=bxx-v^{-1}cax
+\]
+とする．二つのテンソル交叉への所属は前の証明と同じ分解から従う．
+元
+\[
+ z_{u,v,w}=\kappa\otimes ab+u_0\otimes cb+(vw/u)v_0\otimes ac
+\]
+は，関係から得られる
+\[
+ cab=0,\qquad xcb=waab,\qquad xac=(u/w)bab
+\]
+によりcycleである．\(\alpha(ab)=1\)，\(\alpha(cc)=u\)，
+その他の二文字語で \(\alpha=0\) と置き，\(abc\) 係数との積を \(\lambda\) とする．
+すると \(\lambda(z_{u,v,w})=1\) である．
+双対関係は，零関係 \(ac=ba=cb=0\) と
+\[
+ aa+wxc=ab+ucc=bx+vca=bb+vcx=bc+w^{-1}xa=0
+\]
+であり，これらから
+\[
+ abca=-v^{-1}abbx=acxx=0,\qquad
+ abcc=-u^{-1}abab=0
+\]
+が従う．従って \(\lambda d_4=0\) となり，cycleは非境界である．
+
+この証明は \(\mathbb Q[u^{\pm1},v^{\pm1},w^{\pm1}]\) 上の恒等式であり，
+再現コードもその環でテンソル交叉，cycle恒等式，双対イデアル所属，
+および二因子の対角変換を検査する．
+\(u=v=w=1\) におけるホモロジー次元一と先行次数の完全性の計算を，
+他のパラメータへ外挿しているわけではない．
+\end{proof}
+
+この自己同型の三乗は，各成分の座標を \(u/(vw)\) 倍する．
+従って上の系では自己同型の有限位数性も仮定しない．
+また，\(L\) の最後の節点の貼合せを \(\gamma\in k^\times\) に変え，
+三つの成分写像の座標倍率を \(s_0,s_1,s_2\) とした場合も，
+\(u=s_2/\gamma\)，\(v=s_1^{-1}\)，\(w=(\gamma s_0)^{-1}\) とすれば
+同じ関係形となる．従って非Koszul障害は，貼合せ係数を全て1とした特殊性によらない．
+
+\paragraph{認識定理への含意と限界．}
+この例では \(E\) の成分次数 \((2,1,1)\) が巡回し，
+\(\tau^*L\otimes L^{-1}\) は多重次数 \((-1,1,0)\) を持つ．
+その平方の切断は平方が次数二を持つ成分上に支持され，負次数成分上で零となるため，
+補題\ref{rec-balance-square-test}の次数保存条件は成立しない．
+従って有限incidenceのグラフ条件を速いminor条件へ強めても，
+次数保存条件を無条件に削除することはできない．
+二次双対の次数四までの次元一致も，この条件の代わりにはならない．
+他方，次数不保存の全ての束列が非Koszulであること，
+この商を持つambient代数が無条件に非ASであること，
+または一般の有限認識が不可能であることは主張しない．
+本節の具体反例と障害cycleの新規性は未確認である．

@@ -1,6 +1,6 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-11 / v0.25
-\subsection{二正規切断の有限incidenceとその有効な認証域}
+% 2026-12-11 / v0.26
+\subsection{逐次正規切断の有限incidenceとその有効な認証域}
 \label{gic-section}
 
 個別の曲線族で得た証明書を，四次元候補全体の上で有限個の
@@ -24,9 +24,9 @@
 これは有限個のGrassmann chartと有限次数の階数条件で表示できる．
 以下の全ての追加条件は，この有限表示の上で構成する．
 \(R\) を \(A\) の指定された四周期折り畳みとする．
-頂点を2だけ移す対合は \(R\) の自己同型として扱う．
-展開した \(\mathbb Z\)-代数ではその二乗が添字を4だけ移すため，
-展開した頂点集合上での恒等写像と取り違えない．
+最初の環とその一元商で，次数三における左右の積空間の一致を課す．
+正規化自己同型を入力する必要はない．定理\ref{snr-sequential-recognition}により
+低次数の単射性を得た後，各段の自己同型が回復される．
 
 \begin{lemma}[三次式の射影共通零点を判定する一様幅]
 \label{gic-cubic-degree-nine}
@@ -145,6 +145,9 @@ Koszul複体の内部次数9による認識を意味しない．
 \end{equation}
 である．以下ではこれを次数保存条件と呼ぶ．
 全次数がともに四であることだけでは，この成分ごとの等式は従わない．
+ただし非被約な二次完全交叉の場合は，重複度付き総次数四の制約から
+全成分次数が一意に決まるので，この条件は自動である
+（補題\ref{ugo-nonreduced-automatic-balance}）．
 
 グラフ \(\Gamma_\tau\) の被約化を \(F\)，その上の直線束を
 \(B=\mathcal O(-2,2)|_F\) と置く．
@@ -234,7 +237,7 @@ Grassmann chart，射影chart，係数の所属条件を書き，射影消去す
 各型は有限型空間からの多項式写像の像として明示され，
 曲線型の判定に非可換代数のAS性を用いない．
 
-\begin{theorem}[二正規切断の有限incidenceと有効可構成なAS認証域]
+\begin{theorem}[逐次正規切断の有限incidenceと有効可構成なAS認証域]
 \label{gic-effective-incidence}
 有限群と正規化二重コサイクルの有限リスト
 \(\mathfrak G=\{(G,\mu)\}\) を固定し，その値は有効係数体に含まれるとする．
@@ -245,13 +248,17 @@ Grassmann chart，射影chart，係数の所属条件を書き，射影消去す
 \]
 を構成できる．その幾何点は，次の有限証明書を持つ候補を，証明書とともに記録する．
 \begin{enumerate}
- \item 各位置の二次族 \(q_{0,i},q_{1,i}\) と，折り畳み \(R\) の
-  頂点を2だけ移す次数付き自己同型 \(\sigma\) があり，
+ \item 各位置の二次族 \(q_{0,i},q_{1,i}\) を取り，
+  \(q_r=\sum_{i\bmod4}q_{r,i}\in R_2\)，\(B=R/(q_0)\) と置く．
+  次数三の積空間について
   \[
-   \sigma^2=1,\qquad aq_r=q_r\sigma(a),\qquad\sigma(q_r)=q_r.
+   q_0R_1=R_1q_0\subset R_3,\qquad
+   \overline q_1B_1=B_1\overline q_1\subset B_3
   \]
-  ここで \(q_r=\sum_{i\bmod4}q_{r,i}\in R_2\) である．
+  が成り立つ．
   各 \(\mathcal R_i+\langle q_{0,i},q_{1,i}\rangle\) は八次元である．
+  \(q_1\) 自身が \(R\) で正規であること，正規化自己同型の指定，
+  有限位数，または二次pencilの保存は仮定しない．
  \item 商 \(C=A/(q_0,q_1)\) の矢空間に，リスト中の \(G\) による
   追加の次数付けを与える．関係は斉次であり，その実際のコサイクル捩り
   \(C^\mu\) を用いる．
@@ -272,27 +279,29 @@ Grassmann chart，射影chart，係数の所属条件を書き，射影消去す
 \end{theorem}
 
 \begin{proof}
-\paragraph{正規性を有限方程式にする．}
+\paragraph{逐次正規性を有限方程式にする．}
 \(\mathcal R_i\) のGrassmann chartを選び，\(q_{r,i}\) は
 \(V_i\otimes V_{i+1}\) の代表として記録する．
-\(\sigma_i:V_i\to V_{i+2}\) の行列を変数とし，
-\(\sigma_{i+2}\sigma_i=I\) と，
 \[
-  (\sigma_i\otimes\sigma_{i+1})(\mathcal R_i)
-     \subset\mathcal R_{i+2}
+ \mathcal B_i=\mathcal R_i+\langle q_{0,i}\rangle,
+ \qquad
+ \mathcal Q_i=\mathcal R_i+\langle q_{0,i},q_{1,i}\rangle
 \]
-を課す．これは折り畳み \(R\) の次数付き自己同型で \(\sigma^2=1\) であることの
-有限条件である．逆向きの包含は \(\sigma^2=1\) から従う．
-\(\sigma(q_r)=q_r\) は次数2での所属条件である．
-正規性は，各基底矢 \(v\in V_i\) に対し
-\[
- vq_{r,i+1}-q_{r,i}\sigma_i(v)
-  \in\mathcal R_i\otimes V_{i+2}+V_i\otimes\mathcal R_{i+1}
-\]
-という次数3の所属条件で尽くされる．
-生成元で成立する恒等式は全ての語へ延長するため，高次数の検査は不要である．
-各所属は補助の線型結合係数を変数に加えれば有限の多項式等式となる．
-八次元条件は係数行列の階数条件として課す．
+と置く．\(\dim\mathcal Q_i=8\) により，\(\dim\mathcal B_i=7\) である．
+\(\mathcal W_i^0=\mathcal R_i\otimes V_{i+2}+V_i\otimes\mathcal R_{i+1}\)，
+\(\mathcal W_i^1=\mathcal B_i\otimes V_{i+2}+V_i\otimes\mathcal B_{i+1}\)
+と置き，次の部分空間の等号を課す．
+\begin{align*}
+ \mathcal W_i^0+q_{0,i}\otimes V_{i+2}
+ &=\mathcal W_i^0+V_i\otimes q_{0,i+1},\\
+ \mathcal W_i^1+q_{1,i}\otimes V_{i+2}
+ &=\mathcal W_i^1+V_i\otimes q_{1,i+1}.
+\end{align*}
+前者は \(R\) における第一の正規性，後者は \(B\) における
+第二の正規性である．生成元の積空間の等号は全ての語へ延長する．
+両方向の包含を，生成行列への線型結合係数を加えて有限の多項式等式で表示する．
+七・八次元の条件も有限の等式・不等式になる．
+この段階で可逆な正規化写像を仮定せず，正規性からその存在を循環的に推論しない．
 
 \paragraph{捩り，曲線，グラフを有限データで記録する．}
 固定した有限群では，各矢空間の四つの斉次基底に群次数を割り当てる方法は有限個である．
@@ -336,7 +345,7 @@ comprehensive Gr\"obner分割，被約台の有限incidence，有限な層コホ
 切断代数の二次性から \(C^\mu\) はこの切断代数そのものとなる．
 補題\ref{esc-cocycle-koszul}により，\(C\) も同じHilbert級数を持ち左右Koszulである．
 ここまでambientのAS性も，正規族の全次数正則性も使用していない．
-系\ref{enr-automatic-low-injections}を適用すると，
+定理\ref{snr-sequential-recognition}を適用すると，
 \(q_0,q_1\) の左右正則性と \(A\) の両側AS正則性を得る．
 
 \paragraph{証明書を忘れた像の消去．}
@@ -365,12 +374,15 @@ comprehensive Gr\"obner分割，被約台の有限incidence，有限な層コホ
 \end{proof}
 
 \paragraph{得られたものと残る被覆問題．}
-以上は一般の四次元候補上に，関係，二次正規族，共通対合，捩り，曲線，
-実際のグラフを同時に置く有限incidenceの構成である．
+以上は一般の四次元候補上に，関係，逐次正規二次族，
+捩り，曲線，実際のグラフを同時に置く有限incidenceの構成である．
+共通対合を持つ従来の証明書は，逐次正規性を満たす特例として含まれる．
+証明書の許容条件は弱まったが，忘却像が真に大きくなる
+具体的なAS候補をこの一般論だけから得たとは主張しない．
 従来の明示族で使った四次minorの19次元条件と三次minorの20次元条件は，
 このincidenceへ入るための速い十分条件として利用できる．
 成分次数を保つ場合には，全ての二次完全交叉の曲線型を認識に含めた．
-一般の候補に二正規族が存在すること，次数を保存しないグラフへの拡張，
+一般の候補に逐次正規二次族が存在すること，次数を保存しないグラフへの拡張，
 および全候補を有限個の証明書型で覆うことは別の問題として残る．
 とくに二次正規族による周期制約は解消しておらず，
 最小周期4の対象には四次切断など別の証明書が必要である．

@@ -1,0 +1,280 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.26
+\subsection{四重直線の周期障害と二次正規持上げの有限な範囲}
+\label{fnl-section}
+
+商の切断代数が全次数で良い性質を持つことと，その商を持つ
+四次元AS代数を構成できることは別の条件である．
+本節では，四重直線の四母数族に対してこの差を有限方程式で記述する．
+商の二周期同型を許す領域は二つの平面であり，最も直接的な六関係の
+持上げが標準AS代数になる領域はその中の一本の直線である．
+前者は，正規化自己同型が二次鉛筆のイデアルを保ち，商へ降下する
+持上げに対する障害となる．商へ降下しない逐次正規化作用を持つ
+全ての持上げの不存在まで結論するものではない．
+この具体的な有限表示と障害の既出性は未確認である．
+
+\paragraph{商と同型グラフ．}
+\(\boldsymbol\delta=(\delta_0,\delta_1,\delta_2,\delta_3)\in\kk^4\) とし，
+\(\delta_i\) を四周期で全整数へ延長する．
+\(S(\boldsymbol\delta)\) を式\eqref{qll-indexed-relations}の八関係で
+\(\lambda_{i+1}-\lambda_i=\delta_i\) とした二次 \(\ZZ\)-代数とする．
+定理\ref{qll-koszul-section-algebra}により，全ての母数でこれは
+四重直線 \(E=V(x^2,y^2)\subset\mathbb P^3\) の切断代数であり，
+二次・左右Koszulで，各行のHilbert級数は \((1+t)^2/(1-t)^2\) である．
+\(\sum_i\delta_i=0\) は課さない．
+
+\begin{lemma}[任意差分でのスキーム論的なグラフ]
+\label{fnl-exact-graph}
+位置 \(i\) の八関係による双線型零スキームは，
+\(E\) の自己同型のグラフである．その二つのchartの表示は
+\begin{equation}
+\label{fnl-graph-charts}
+\begin{aligned}
+ w=w'=1:&\quad (z',x',y')=(z+\delta_i xy,x,y),\quad x^2=y^2=0,\\
+ z=z'=1:&\quad (w',x',y')=(w-\delta_i xy,x,y),\quad x^2=y^2=0.
+\end{aligned}
+\end{equation}
+従って，切断代数のgraded indexed同型は，この曲線と隣接する同型グラフの列を保つ．
+\end{lemma}
+
+\begin{proof}
+源の \(w\ne0\) 上では標的の \(w'\) も可逆である．
+実際，\(w'=0\) とすると \(xw'-wx'=yw'-wy'=0\) から
+\(x'=y'=0\)，最後の関係から \(z'=0\) となり射影空間の点を持たない．
+両方の \(w\) を1とすると \(x'=x,y'=y,z'=z+\delta_i xy\) となり，
+残るイデアルは正確に \((x^2,y^2)\) である．
+\(z\ne0\) 上も同様であり，第二の表示を得る．
+この計算は各chartの座標環の等式であり，被約化していない．
+
+源の \(w=z=0\) の部分には幾何点がない．もしそのような点があれば
+\((x,y)\ne(0,0)\) なので交換関係から \(w'=z'=0\) となり，
+\(xx'=yy'=yx'-xy'=0\) からさらに \(x'=y'=0\) となるからである．
+従って二chartは零スキーム全体を覆う．逆写像は \(\delta_i\) を
+\(-\delta_i\) に置き換えれば得られる．
+最後の主張は，同型の次数一部分が各射影空間の線型同型を誘導し，
+二次関係の零スキームを同型に送ることから従う．
+\end{proof}
+
+\begin{lemma}[四重直線のPicard群への作用]
+\label{fnl-picard-action}
+補題\ref{qll-picard-sections}の座標
+\(\operatorname{Pic}(E)=\ZZ\oplus\kk\) に関し，
+任意のスキーム自己同型 \(\phi:E\to E\) は
+\begin{equation}
+\label{fnl-affine-picard}
+ \phi^*L_{d,\lambda}\simeq L_{d,a\lambda+bd}
+ \qquad(a\in\kk^*,\ b\in\kk)
+\end{equation}
+という作用を持つ．逆に，全ての \(a\ne0,b\) が自己同型によって実現する．
+\end{lemma}
+
+\begin{proof}
+被約化の自己同型は \(\mathbb P^1\) の次数を保つので，
+Picard群の \(\ZZ\) 商上の作用は恒等的である．
+冪零イデアル \(J\) は自己同型で保たれ，対数の同型
+\(1+J\simeq J\) は自己同型に関して自然である．
+従って核 \(H^1(J)\simeq\kk\) 上の作用は可逆な \(\kk\)-線型写像であり，
+ある \(a\ne0\) による乗法である．これは抽象群としての
+\((\kk,+)\) の非代数的な自己同型を許す議論ではない．
+\(\phi^*L_{1,0}=L_{1,b}\) と書けば，Picard群の加法則から
+式\eqref{fnl-affine-picard}が従う．
+
+逆に，\(w\ne0\) 上の座標 \((t,\xi,\eta)\) で
+\[
+ \phi_{a,b}^*(t)=t+b\xi\eta,\qquad
+ \phi_{a,b}^*(\xi)=a\xi,\qquad
+ \phi_{a,b}^*(\eta)=\eta
+\]
+と置く．\(z\ne0\) 上では
+\[
+ \phi_{a,b}^*(s)=s-b\xi'\eta',\qquad
+ \phi_{a,b}^*(\xi')=a\xi',\qquad
+ \phi_{a,b}^*(\eta')=\eta'
+\]
+となり，両表示は貼り合う．逆写像の母数は
+\((a^{-1},-b/a)\) である．
+式\eqref{qll-transition}へ代入すると
+\[
+ (t+b\xi\eta)^{-d}
+ \left(1-\frac{a\lambda\xi\eta}{t+b\xi\eta}\right)
+ =t^{-d}\left(1-\frac{(a\lambda+bd)\xi\eta}{t}\right)
+\]
+を得るので，要求されたPicard作用を持つ．
+\end{proof}
+
+\begin{theorem}[商の二周期同型の正確な有限locus]
+\label{fnl-shift-two-locus}
+次の条件は同値である．
+\begin{enumerate}
+ \item \(S(\boldsymbol\delta)\simeq S(\boldsymbol\delta)(2)\) である．
+ \item ある \(a\ne0\) に対して
+ \(\delta_{i+2}=a\delta_i\) が全整数 \(i\) で成り立つ．
+ \item \(\boldsymbol\delta\) は二つの平面
+ \begin{equation}
+ \label{fnl-two-planes}
+ P_+=V(\delta_2-\delta_0,\delta_3-\delta_1),\qquad
+ P_-=V(\delta_2+\delta_0,\delta_3+\delta_1)
+ \end{equation}
+ の和集合に属する．
+\end{enumerate}
+この場合，四周期fold上で二頂点移動する対合を選べる．
+\(P_+\cup P_-\) の外では，\(S(\boldsymbol\delta)\) の最小正周期は4である．
+\end{theorem}
+
+\begin{proof}
+\(\lambda_0\) を選び，\(\lambda_{i+1}-\lambda_i=\delta_i\) を解く．
+\(L_i=L_{1,\lambda_i}\) とし，その四切断による埋込みを
+\(f_i:E\to E_i\subset\mathbb P(V_i^*)\) と書く．
+隣接グラフの写像は \(\tau_i=f_{i+1}f_i^{-1}\) である．
+
+条件1の同型は \(V_i\to V_{i+2}\) を誘導するので，双対の射影写像を
+\(g_i:E_{i+2}\to E_i\) とする．補題\ref{fnl-exact-graph}から
+\[
+ g_{i+1}\tau_{i+2}=\tau_i g_i
+\]
+である．従って
+\(\phi_i=f_i^{-1}g_i f_{i+2}:E\to E\) は全 \(i\) で同じ
+自己同型 \(\phi\) となる．各 \(g_i\) は射影線型同型の制限なので，
+\(\phi^*L_i\simeq L_{i+2}\) である．
+補題\ref{fnl-picard-action}より
+\(\lambda_{i+2}=a\lambda_i+b\) となり，差を取れば条件2を得る．
+
+四周期性から \(\delta_i=a^2\delta_i\) である．
+全 \(\delta_i=0\) なら両平面に属する．そうでなければ \(a^2=1\) となり，
+標数零なので \(a=1\) または \(-1\) である．これが条件3である．
+
+逆に \(a=\pm1\) とし \(\delta_{i+2}=a\delta_i\) と仮定する．
+矢空間上で
+\begin{equation}
+\label{fnl-shift-two-map}
+ w_i\mapsto w_{i+2},\quad z_i\mapsto z_{i+2},\quad
+ x_i\mapsto a x_{i+2},\quad y_i\mapsto y_{i+2}
+\end{equation}
+と置く．七つの交換・平方零関係は保たれ，最後の関係の像は
+\[
+ z_{i+2}w_{i+3}-w_{i+2}z_{i+3}+a\delta_i x_{i+2}y_{i+3}=0
+\]
+となるので，位置 \(i+2\) の関係に一致する．
+これは可逆で，二回合成すると四周期fold上では恒等写像となる．
+従って条件1と対合の存在を得る．
+
+最後に，同型を許す整数移動の集合は \(\ZZ\) の部分群であり，
+この表示では4を含む．最小正周期は4の約数である．
+二平面の外では周期2がなく，周期1もその二回合成により排除されるので，
+最小正周期は4である．
+\end{proof}
+
+\begin{corollary}[鉛筆を保つ二次正規化作用への障害]
+\label{fnl-pencil-preserving-obstruction}
+四周期の二次代数 \(A\) と二次族 \(q_0,q_1\) があり，
+\(A/(q_0,q_1)\simeq S(\boldsymbol\delta)\) とする．
+\(A\) に二頂点移動する次数付き自己同型が存在し，
+それがイデアル \((q_0,q_1)\) を保つなら，
+\(\boldsymbol\delta\in P_+\cup P_-\) である．
+特に，定理\ref{enr-two-normal-criterion}の共通対合付き二正規切断は，
+この二平面の外の商を持てない．
+\end{corollary}
+
+\begin{proof}
+自己同型は商に降り，\(S(\boldsymbol\delta)\simeq S(\boldsymbol\delta)(2)\)
+を与える．前定理を適用する．この必要条件にはambientのAS性や
+正規族の正則性を使わない．
+\end{proof}
+
+各正規化自己同型が相手の正規元のイデアルを保つとは限らない．
+従って，この系を任意の逐次二次正規拡大の不存在に読み替えてはならない．
+また二平面の上でも，商の周期同型がambientへ持ち上がることや，
+Frobenius条件が成立することは別に必要である．
+
+\paragraph{六関係による最も直接的な持上げ．}
+\(A(\boldsymbol\delta)\) を，\(S(\boldsymbol\delta)\) の八関係から
+\(x_i x_{i+1}=y_i y_{i+1}=0\) だけを除いた二次代数とする．
+すると全母数で
+\[
+ A(\boldsymbol\delta)/(x^2,y^2)=S(\boldsymbol\delta).
+\]
+ここでは \(x^2,y^2\) の正規性や正則性を先に仮定しない．
+
+\begin{theorem}[六関係持上げの標準AS locus]
+\label{fnl-naive-as-locus}
+\(A(\boldsymbol\delta)\) が四次元二項係数型AS正則となるための必要十分条件は
+\begin{equation}
+\label{fnl-diagonal-locus}
+ \delta_0=\delta_1=\delta_2=\delta_3
+\end{equation}
+である．この条件は，二次双対の全始点での次数3部分が4次元となる条件とも同値である．
+条件が成り立つ場合は，通常graded表示で \(x^2,y^2\) が中心正則列となり，
+共通対合付き二正規切断の証明書が存在する．
+\end{theorem}
+
+\begin{proof}
+文字順を \(w<z<x<y\) とする．逆転対を交換し，
+\(zw\) には補正 \(-\delta_i xy\) を加える還元は，
+\(w,z\) の重みを1，\(x,y\) を0とし，次に逆転数を比較すれば停止する．
+長さ3の四つの曖昧さのうち，\(yxw,yxz\) の残差は零であり，
+位置 \(i\) で始まる残る二つの残差は
+\begin{equation}
+\label{fnl-cubic-defects}
+ xzw:\ (\delta_{i+1}-\delta_i)x^2y,
+ \qquad
+ yzw:\ (\delta_{i+1}-\delta_i)xy^2
+\end{equation}
+である．これは長さ3の関係挿入空間を尽くす四つのcritical overlapである．
+標準語20個の間の残余関係は表示した独立な二語だけなので，
+\[
+ \dim A_{i,i+3}=
+ \begin{cases}
+ 20,&\delta_{i+1}=\delta_i,\\
+ 18,&\delta_{i+1}\ne\delta_i.
+ \end{cases}
+\]
+六関係の左右挿入空間の交わりが二次双対の次数3部分の双対であることから，
+\(\dim A_{i,i+3}=4^3-2\cdot24+\dim A^!_{i,i+3}\) である．
+従って双対の次数3部分の次元も，それぞれ4または2である．
+全始点で標準ASの必要条件を満たすには，式\eqref{fnl-diagonal-locus}が必要である．
+
+逆に全 \(\delta_i=d\) とする．四つの曖昧さは全て解消し，
+全ての \(w^az^bx^cy^e\) が基底となる．
+これは通常graded代数
+\[
+ A_d=\kk[x,y,w][z;\partial],\qquad
+ \partial(x)=\partial(y)=0,\quad \partial(w)=-dxy
+\]
+のindexed表示でもある．随伴次数は四変数多項式環なので，
+補題\ref{flc-filtered-bar}からKoszul性を得る．
+二次双対は四つの平方零関係，通常の五つの反交換関係と
+\[
+ YX=-XY-dWZ
+\]
+で表示される．\(W,Z\) の重みを0，\(X,Y\) を1とすると還元は停止し，
+20個の三次の曖昧さが解消する．従って相異なる文字を昇順に並べた語が基底であり，
+次数列は \(146410\) である．
+この重みでの随伴次数は外積代数なので，最高次数 \(WZXY\) への積対合は完全である．
+実際，非零元の最高重み部分に対して外積代数で補元を選ぶと，
+その積の最高次数係数は変形後も非零であり，低重みの項はこれを打ち消せない．
+よって双対はFrobeniusで，命題\ref{prop:frobenius-dual}から
+\(A_d\) の四次元二項係数型AS正則性を得る．
+
+\(x,y\) は中心であり，標準語の基底から \(x^2\)，続いて
+\(A_d/(x^2)\) 上の \(y^2\) は左右正則である．
+四周期foldで各生成矢を同名の二位置先の矢へ送る写像を \(\sigma\) とすると，
+\(\sigma^2=1\)，\(aq_r=q_r\sigma(a)\)，\(\sigma(q_r)=q_r\) が成り立つ．
+従って主張した正規切断の証明書も得られる．
+\end{proof}
+
+\paragraph{三つの範囲の比較と再現．}
+商 \(S(\boldsymbol\delta)\) 自身の左右Koszul性とexact graphは \(\kk^4\) 全体で成り立つ．
+二次鉛筆を保つ正規化作用が商に降りるための必要条件は \(P_+\cup P_-\) である．
+上の六関係持上げの標準AS locusは，その中の対角直線である．
+例えば \((1,0,2,0)\) は最初の領域にだけ属し，
+\((1,2,1,2)\) と \((1,2,-1,-2)\) は二番目までに属する．
+二平面の対角直線以外で，異なる六関係の持上げがASとなるかは，
+本節では決定していない．
+
+\path{code/verify_fourfold_normal_lifts.py} は，隣接差分を独立変数とした
+四つの三次残差，定数差分での双対の20重なりと全最高次数対合を有理係数多項式環上で検証する．
+さらに \(a\ne0\) と \(\delta_{i+2}=a\delta_i\) から \(a\) を消去し，
+得られるイデアルが二平面のイデアルの交わりに等しいことと，
+式\eqref{fnl-shift-two-map}が全八関係を保つことを確認する．
+曲線の再構成とPicard作用の必要性，および全次数のPBW性は上の証明に依存する．
+この有限検算を，全ての二次正規持上げの消去や全候補のAS判定の実装とは扱わない．

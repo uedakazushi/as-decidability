@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.25}
+\date{2026年12月11日\quad v0.26}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,8 +49,9 @@ fiberごとの認証域を有効可構成集合として決定する．
 中心持上げの障害を導分とPoisson構造で記述する一方，
 中心上の有限性だけでは全対象を覆えないことを具体例で示す．
 
-四次元では，二つの二次正規族，共通対合，商の曲線と実際の同型グラフを
+四次元では，二つの二次族の逐次正規性，商の曲線と実際の同型グラフを
 同時に記録する有限incidenceを構成し，その像を有効可構成なAS認証域とする．
+正規化自己同型や共通対合，低次数の単射性は追加入力しない．
 商の全次数の性質は，被約性を仮定しない任意の二次完全交叉曲線上で，
 超平面束と同じ成分次数を持つ任意の直線束列について独立に証明する．
 Hern\'andez Ruip\'erezらのFourier--Mukai半安定性保存定理を用い，
@@ -59,6 +60,10 @@ Hern\'andez Ruip\'erezらのFourier--Mukai半安定性保存定理を用い，
 切断・評価写像による有効可構成条件に帰着する．
 グラフの判定は射影イデアルの一致と三次小行列式の次数九での条件へ帰着する．
 この射影座標の次数を非可換Koszul認識の内部次数と混同しない．
+四重直線商の二段シフト同型域は二平面の和として決定し，
+自然な六関係持上げのAS域をその対角直線と同定する．
+また，速い小行列式条件も通過する三成分巡回の非Koszul切断環を構成し，
+内部次数五の非境界Koszul cycleを明示する．
 
 明示的な一変数・二変数族では，全AS locusを決定し，
 正しいFrobenius候補内の最適な一様内部次数cutoffが七であることを証明する．
@@ -489,9 +494,20 @@ Fourier--Mukai変換はSimpson半安定性を保つ．
 および四重直線の任意の非定常係数に対する明示PBW表示も与える
 （定理\ref{rec-koszul-section-algebra}，定理\ref{qll-koszul-section-algebra}）．
 
-これにより四次元Frobenius候補上に，関係，二正規族，共通対合，
+これにより四次元Frobenius候補上に，関係，逐次正規二族，
 固定有限群の捩り，任意の二次完全交叉，実際のグラフを
 同時に置く有限incidenceを構成する（定理\ref{gic-effective-incidence}）．
+この逐次正規性は，\(q_0\) が \(A\) で正規，\(q_1\) が \(A/(q_0)\) で正規という
+次数三の積空間の等号だけを意味する．有限14641型と独立なKoszul商の認証から，
+低次数単射性，二つの正規化自己同型，両元の全次数正則性を順に回復する．
+正則正規二列に対するReesの補題で深さ二を得て，四次元のFrobenius双対性へ接続する
+（定理\ref{snr-sequential-recognition}）．
+既知のRees原理は \cite[Lemmas 1.1--1.2]{ASZ99} に明示されており，
+本稿ではNoether性を仮定しない必要な部分を直接証明する．
+Jordan平面と二変数多項式環の積では，指定pencil \((x^2,y^2)\) の第二の元は
+商で初めて正規になり，第一の正規化自己同型は無限位数である
+（例\ref{snr-jordan-example}）．
+
 グラフは射影飽和イデアルの一致と
 \(I_3(M)_9=k[x_0,x_1,x_2,x_3]_9\) で正確に判定できる
 （命題\ref{gic-exact-graph}）．
@@ -502,6 +518,30 @@ Fourier--Mukai変換はSimpson半安定性を保つ．
 同型グラフだけから数値同値を推論できない．さらにその交互切断代数の
 二次双対は自由二矢代数へ全射するため，この切断代数は非Koszulとなる
 （例\ref{gic-unbalanced-exact-graph}）．
+さらに三成分の輪の次数 \((2,1,1)\) を巡回する例では，
+速い四次minorの19次元条件と三次minorの20次元条件も両方向で通過するが，
+右Koszul複体の \(H_{3,5}\) は一次元である．非境界cycleを純代数で構成し，
+内部次数四以下の完全性と最初の障害次元を有理数上で検算する
+（定理\ref{ugo-non-koszul-cycle}，命題\ref{ugo-first-obstruction}）．
+成分内スケールと貼合せを変えた全非零パラメータでもこのcycleは非境界である．
+他方，非被約な二次完全交叉では重複度付き総次数四の正整数制約により，
+全ての次数四の豊富な束の成分次数が一致する
+（補題\ref{ugo-nonreduced-automatic-balance}）．
+
+四重直線 \(E=V(x^2,y^2)\) の商族 \(S(\delta)\) については，
+\(\operatorname{Pic}(E)=\mathbb Z\oplus\mathbb G_a\) への全自己同型の作用から
+\[
+ S(\delta)\cong S(\delta)(2)
+ \quad\Longleftrightarrow\quad
+ (\delta_2,\delta_3)=\pm(\delta_0,\delta_1)
+\]
+を証明する．この二平面の和の外では最小正周期は四である．
+指定pencilを保つ正規化自己同型を持つambient持上げにはこの条件が必要だが，
+一般の逐次正規列では商への降下を仮定しない．
+八関係から \(x^2=y^2=0\) だけを除く六関係持上げの全AS域は，
+\(\delta_0=\delta_1=\delta_2=\delta_3\) の対角直線である
+（定理\ref{fnl-shift-two-locus}，定理\ref{fnl-naive-as-locus}）．
+
 証明書を忘れた像と指定候補族内の補集合は有効可構成であるが，
 補集合を非ASとは結論しない．特に二次族の周期制約は残り，
 最小周期四には別の型の証明書が必要である．
@@ -753,7 +793,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/degenerate-elliptic-certificates}
 \input{sections/fourfold-line-certificates}
 \input{sections/elliptic-normal-recognition}
+\input{sections/sequential-normal-recognition}
 \input{sections/geometric-incidence}
+\input{sections/unbalanced-graph-obstructions}
+\input{sections/fourfold-normal-lifts}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}
@@ -1002,9 +1045,12 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 全ての曲線型を独立に認証できるようになった．
 次はこの一般的な有限incidenceを未知の具体的候補へ適用し，
 証明書の存在する領域と残余を出力する．
-残る仮定は二正規族の存在，共通対合，必要な捩り，およびグラフの次数保存である．
-これらの一般存在は未解決である．次数保存を外した全束列のKoszul性は
-例\ref{gic-unbalanced-exact-graph}により偽であり，その範囲の拡張には別の条件が必要となる．
+残る仮定は逐次正規二族の存在，必要な捩り，および被約枝でのグラフの次数保存である．
+共通対合と正規化自己同型の事前指定は定理\ref{snr-sequential-recognition}により不要となった．
+四重直線商の二平面 \(P_+\cup P_-\) の対角外で別の持上げを構成する問題を，
+六次元関係空間のGrassmann chartと逐次正規性の有限式へ帰着して調べる．
+次数保存を外した全束列のKoszul性は偽であり，
+三成分の反例は速い19/20小行列式条件も通過するので，この条件を独立に保持する．
 二次族が覆えない最小周期4の対象には，高次正規切断の証明書を併用する．
 多変数の被覆は除外積のgcdではなく，局所化イデアルで認証する．
 指定証明書の開性と，全候補空間上の無条件のAS開性は区別する．
