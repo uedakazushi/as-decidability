@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.17}
+\date{2026年12月10日\quad v0.18}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -144,6 +144,21 @@ AS点の集合も有効可構成に決定し，局所閉の中心固定証明書
 二枝を貼った節点局所族では，相対中心の有限表示が
 \(R^3\oplus(s)^2\)，相対認証域が \(D(s)\)，fiberwise域が \(V(t)\) となる．
 実形式変形が全中心に与える非零Poisson構造も記述する．
+特殊fiberの中心正則正規化とこの括弧を用いて，
+同補完曲線の一般AS fiberがその全中心上でも有限でないことを証明する．
+従ってどの次数型の中心正則列による有限認証もこの一般点を覆わない．
+代わりに二つの二次正規族を明示し，残る三中心がその二次積であること，
+局所基礎上で二族が正則列をなすことを示す．
+その商の一点では，Kleinコサイクルによる捩りの後に
+滑らかな楕円四次曲線を点スキームとして得る．
+商全体の幾何的同定と独立なKoszul認証は残る．
+さらに，この交換子行列のSmith形から，任意の基底変換
+\(h\mapsto f\in R\) 後の四次中心を
+\(R^3\oplus\operatorname{Ann}_R(f)^2\) と明示する．
+相対認証域は \(D(\operatorname{Ann}_R(f))\)，fiberwise域は \(V(f)\) であり，
+非被約基礎も含めて両者の差を計算できる．
+分岐置換 \(h=u^r\) は中心の最初の持上げ障害を任意に遅らせるが，
+固定した有限交換子行列についてはArtin--Reesにより有限jet判定が停止する．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
 \end{abstract}
@@ -535,6 +550,33 @@ AS--Gorenstein条件と中心Koszul複体のhyper-Extから直接証明できる
 残る三中心から取れる正則列の最大長は2である．
 実形式変形は全中心に非零のPoisson括弧を与え，残る三中心はCasimirとなる．
 
+この括弧は，中心に関する全次数の障害も与える．
+特殊fiberを中心正則Noether正規化の分数体上へ局所化すると，
+相対Frobenius性と有限大域次元により半単純代数を得る．
+それを形式的に局所化した各blockで，もし一般fiberが中心上有限なら，
+中心係数モニック関係の付値をそろえて還元することにより，
+特殊中心は持ち上がる中心の剰余体上代数的になる．
+標数零の分離性により中心Poisson括弧は零となるため，矛盾する．
+従って同補完曲線の一般fiberはAS正則でありながら中心上有限でない
+（定理\ref{cfo-poisson-excludes-central-finiteness}，
+系\ref{kcd-generic-not-center-finite}）．
+\(\mathbb Q\)上超越的な全ての複素パラメータでも同じ結論となり，
+固定次数型の中心正則AS locusは有限個の代数的パラメータに限られる
+（系\ref{kcd-transcendental-fibres}）．
+一般のPI性の否定や全中心の表示までは主張していない．
+
+中心を使わない認証への入口として，明示的な二次正規鉛筆
+\(Fq_0\oplus Fq_1\) を構成する．共通の正規化写像 \(\sigma\) は
+\(\sigma^2=1\)，\(\sigma(q_r)=q_r\) を満たし，
+\(q_0^2,q_0q_1,q_1^2\) が相対四次中心の基底となる
+（命題\ref{knp-normal-pencil}）．
+既知AS特殊点の中心正則性から \(D\) 上で \(q_0,q_1\) は正則正規列で，
+商の行Hilbert級数は \((1+z)^2/(1-z)^2\) となる．
+同補完曲線の \(t=2\) で商をKleinコサイクルにより捩ると，
+滑らかな楕円四次曲線が現れる（命題\ref{knp-twisted-point-curve}）．
+この有限な幾何計算を商全体の切断代数としての同定やKoszul性へ進めることが，
+一般点の中心非有限性を踏まえた次の優先課題である．
+
 二曲線を節点 \(R=\mathbb Q[s,t]_{(s,t)}/(st)\) 上で貼ると，
 相対四次中心加群は \(R^3\oplus(s)^2\) となる．
 その剰余加群は5次元でも，中心値の像は3次元である．
@@ -543,6 +585,35 @@ fiberwise認証域は \(V(t)\) と厳密に計算できる
 （定理\ref{kcd-nodal-recognition}）．
 これは具体的な二枝局所模型の実行であり，
 全候補の多変数Gr\"obner計算やAS locusの非開性の証明ではない．
+
+この局所計算は，任意の可換基礎への引戻しについても完全に記述できる．
+\(D=\mathbb Q[h]_{(h)}\)，\(h\mapsto f\in R\) とすると，
+交換子行列の単位成分135個と \(h\) 成分2個から
+\[
+ Z(B^\circ_D\otimes_D R)_4
+     \simeq R^3\oplus\operatorname{Ann}_R(f)^2
+\]
+を得る（定理\ref{cbc-base-change}）．
+次数型 \((4,4,4,4)\) のfiberwise認証域は \(V(f)\)，
+相対認証域は \(D(\operatorname{Ann}_R(f))\) である
+（式\eqref{cbc-recognition-loci}）．
+後者は \(f\) の局所環での芽が零となる点の集合であり，
+\(R\) が被約の場合に限って \(V(f)\) の位相的内部と同一視する．
+従って滑らかな整基礎でも，\(f\ne0\) なら相対四中心認証は空である一方，
+\(V(f)\) 上のfiberは四中心によって認証できる．
+これは既知の一変数族の基底変換を決定したもので，
+独立な全変形方向の中心を求めたという主張ではない．
+
+また \(h=u^r\) と置くと，失われる二中心は \(u^r\) を法としては持ち上がり，
+\(u^{r+1}\) を法とした段階で初めて障害を持つ
+（命題\ref{cbc-delayed-obstruction}）．
+この非有界性は基礎方向のjet次数についてのもので，
+双対bar複体の内部次数cutoffとは異なる．
+他方，固定した有限交換子行列では，像加群へのArtin--Rees補題により，
+ある有限jetまでの可解性が真の相対中心の剰余値をちょうど決定する．
+有効係数体上では，正確な核の剰余像を先に計算することで，
+その有限jet次数も停止する探索で求められる
+（命題\ref{cbc-finite-jet-detection}）．
 
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
@@ -676,6 +747,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/period-four-family}
 \input{sections/klein-parameter-family}
 \input{sections/klein-centre-deformations}
+\input{sections/central-finiteness-obstruction}
+\input{sections/klein-normal-pencil}
+\input{sections/central-base-change}
 \input{sections/curve-central-saturation}
 \input{sections/klein-boundary-certificates}
 \input{sections/klein-local-obstruction}
@@ -907,9 +981,13 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 有効なAS開近傍を与える．周期二の点を通る二枝の節点局所模型では，
 相対中心の有限表示と認証域 \(D(s)\)，\(V(t)\) を実際に得た
 （定理\ref{kcd-nodal-recognition}）．
-次の優先課題は滑らかな多変数の係数chartで同じ算法を実装し，
-同補完曲線で四次中心を失う方向には，別次数の中心・正規切断・
-幾何的証明書を用いて認証域を広げることである．
+同補完曲線の一般点については，非零Poisson括弧から全中心上非有限と分かったので，
+高い次数の中心正則列を探す方法でも認証できない
+（系\ref{kcd-generic-not-center-finite}）．
+次の優先課題は，明示した二次正規列の商とそのKlein捩りを
+楕円曲線上の切断 \(\ZZ\)-代数へ有限に同定し，
+既知AS特殊点に依存しないKoszul認証へ接続することである．
+滑らかな多変数の独立な係数chartでの相対中心算法は並行課題とする．
 中心が跳ぶ閉部分族では相対核をその基礎上で計算し直す必要があり，
 固定次数型では系\ref{rco-fibre-constructible}が有限回の階数層化でこの過程を完了する．
 しかし中心次数の一様有界性は一般には成り立たないので，

@@ -1,6 +1,28 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.17。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.18。以下は主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## Etingof (2016)：中心の付値とPoisson障害
+
+Pavel Etingof, *A PI degree theorem for quantum deformations*, Journal of Algebra 466 (2016), 308–313. DOI: [10.1016/j.jalgebra.2016.07.026](https://doi.org/10.1016/j.jalgebra.2016.07.026)、[arXiv:1602.06480](https://arxiv.org/abs/1602.06480)、[一次本文](https://arxiv.org/pdf/1602.06480)。
+
+Theorem 2.1とその証明、Lemma 2.2、Theorem 3.1の本文を確認した。標数零の可換な体・整域のPI形式変形を扱い、中心係数の付値をそろえた関係式の還元と、代数拡大上の導分の消滅を用いる。本稿の特殊fiberは非可換なので、この定理をそのまま引用して非PI性を結論しない。`cfo-poisson-excludes-central-finiteness` は、中心正則列を持つAS特殊fiberを分数体上で半単純化し、形式Ore局所化の各blockに同じ付値原理を適用する自足的な証明である。結論を一般fiberの中心上非有限性に限定する。この半単純特殊fiber版と具体的indexed族について、同形の先行定理がないことまでは確認していない。
+
+## Davies (2016)：Klein捩り後の楕円商
+
+Andrew Davies, *Cocycle twists of 4-dimensional Sklyanin algebras*, [arXiv:1512.05717v2](https://arxiv.org/abs/1512.05717v2)、[一次本文](https://arxiv.org/pdf/1512.05717v2)。
+
+§§4–5、特にHypotheses 4.1、Lemma 5.2、Theorems 5.5・5.13の本文を確認した。通常gradedの四次元Sklyanin代数とKlein cocycle捩りについて、二つの中心二次元の正則列による商、Koszul性、無限位数仮定の下での点加群の不存在を扱う。本稿の同補完indexed族は同論文の代数と同定済みではない。`knp-twisted-point-curve` の空の点スキームと捩り後の楕円グラフは本repoで直接計算した結果であり、商全体の切断代数としての同定・Koszul性をDaviesの結果から移してはいない。
+
+## Butler (1994)：楕円評価束の安定性
+
+David C. Butler, *Normal generation of vector bundles over a curve*, Journal of Differential Geometry 39(1) (1994), 1–34. DOI: [10.4310/jdg/1214454673](https://doi.org/10.4310/jdg/1214454673)、[一次本文p.5](https://projecteuclid.org/journals/journal-of-differential-geometry/volume-39/issue-1/Normal-generation-of-vector-bundles-over-a-curve/10.4310/jdg/1214454673.pdf#page=5)。
+
+Theorem 1.2（p.5）とTheorem 2.1（p.12）の一次本文を確認した。前者は半安定束の傾きが2g以上なら評価核が半安定、安定束の傾きが2gより大きければ評価核が安定となることを与える。後者は標数零またはg≤1で、二束の最小傾きがそれぞれ2g以上・2gより大きいときの乗法全射性を与える。研究ノートの次数4束列では傾きが2+2/(2n+1)>2なので全nで適用できる。評価束の帰納と乗法全射性までは確認済みだが、具体indexed商の全syzygyへの同定・Koszul認証の完成とは区別する。
+
+## Stacks Project：Artin–Reesによる有限jetの停止
+
+[Tag 00IN, Lemma 10.51.2](https://stacks.math.columbia.edu/tag/00IN) の主張と証明を確認した。Noether環R、イデアルI、有限加群Mと部分加群Nについて、十分大きいnで IⁿM∩N=Iⁿ⁻ᶜ(IᶜM∩N) となる。本稿 `cbc-finite-jet-detection` は有限自由加群間の行列δの像へ適用し、ある有限jetで剰余体上の核の値像が正確な核の値像と一致することを導く。停止判定は先に加群Gröbner基底で求めた正確な核との比較で行う。連続する二つのjetで次元が等しいことを停止条件にしていない。
 
 ## Bondal–Polishchuk (1994)
 

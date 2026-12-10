@@ -1,0 +1,251 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.18
+\subsection{中心Poisson括弧からの全次数の中心有限性障害}
+\label{cfo-poisson-obstruction-section}
+
+命題\ref{kcd-center-jump}では四次中心の減少を決定した．
+ここでは，系\ref{kcd-center-poisson}の非零括弧を用い，
+同補完曲線の一般fiberが\emph{どの次数の中心を用いても}
+中心上有限にならないことを示す．
+有限次元の中心核の計算から全中心の表示を推定するのではなく，
+特殊fiberの中心正則列と形式変形に対する付値の議論を用いる．
+
+付値をそろえて中心係数の関係式を特殊化し，標数零の代数拡大上の
+導分の消滅を用いる原理は，Etingof\cite[Lemma 2.2 and the proof of Theorem 2.1]{EtingofPI16}
+のPI形式変形の議論と共通する．同論文の定理は可換整域の変形を対象とし，
+今回の非可換な特殊fiberへそのまま適用するものではない．
+以下では特殊fiberを半単純環へ局所化し，
+一般fiberの\emph{中心上有限性}を仮定した背理法を自立的に証明する．
+一般のPI性の不存在までは結論しない．
+
+\begin{lemma}[中心正則列の分数体上での半単純性]
+\label{cfo-central-generic-semisimple}
+\(B_0\)を，本稿の二項係数型AS正則\(\mathbb Z\)-代数の有限周期の折り畳みとする．
+大域次元を\(d\)，次数零部分を\(S=\bigoplus_{i=1}^p k e_i\)とする．
+正次数の斉次中心正則列\(g_1,\ldots,g_d\)があり，
+\(m_j=\deg g_j\)，\(P=k[g_1,\ldots,g_d]\)と置く．
+\(P\)は多項式環で，\(B_0\)は\(P\)上有限自由であると仮定する．
+このとき
+\[
+ Q_0=B_0\otimes_P\operatorname{Frac}(P)
+\]
+は有限次元半単純代数であり，\(B_0\to Q_0\)は単射である．
+素性，整域性，あるいは中心の既約性は仮定しない．
+\end{lemma}
+
+\begin{proof}
+\(C=B_0/(g_1,\ldots,g_d)\)，\(s=\sum_j m_j-d\)と置く．
+中央正則元を一つずつ除く変化環のExt同型を反復すると，
+左右それぞれについて
+\[
+ \operatorname{Ext}_C^r(S,C)
+ \simeq
+ \operatorname{Ext}_{B_0}^{r+d}(S,B_0)\bigl(-\textstyle\sum_j m_j\bigr)
+\]
+となる．この同型は，正則元一つに対する長さ一の自由分解から得る
+変化環spectral sequenceの一行への退化による．
+AS--Gorenstein条件により，右辺は\(r>0\)で零であり，
+\(r=0\)では頂点単純を一つずつ含む\(S\)の置換付きのコピーが
+次数\(s\)に現れる．有限次元代数\(C\)について，
+全単純加群に対する\(\operatorname{Ext}^1(-,C)\)の消滅は自己単射性を与える．
+また各単純がsocleに一つずつ現れるので，\(C\)は斉次Frobenius代数である．
+従って，次数\(-s\)の線型写像\(\lambda_0:C\to k\)で，
+\((a,b)\mapsto\lambda_0(ab)\)が非退化となるものを選べる．
+
+\(C\)の斉次基底を\(B_0\)の\(P\)-自由基底へ持ち上げ，
+\(\lambda_0\)を次数\(-s\)の\(P\)-線型写像\(\lambda:B_0\to P\)へ延ばす．
+その積対合の随伴
+\[
+ B_0\longrightarrow\operatorname{Hom}_P(B_0,P),\qquad
+ b\longmapsto\bigl(a\longmapsto\lambda(ab)\bigr)
+\]
+は，適切な次数shiftを施した有限生成次数付き\(P\)-加群の写像であり，
+\(P_+\)を法として同型となる．graded Nakayamaにより全射である．
+両辺は同じ有限階数の自由\(P\)-加群なので，核も零である．
+従って\(B_0\)は\(P\)上Frobenius拡大であり，\(Q_0\)は分数体上の
+有限次元Frobenius代数となる．
+
+一方，中央局所化は完全であり，\(B_0\)-射影加群を
+\(Q_0\)-射影加群へ送る．従って\(\operatorname{gldim}Q_0\leq d\)である．
+有限次元Frobenius代数では射影加群が単射的でもあるため，
+有限射影次元を持つ加群の射影分解を末尾から分裂できる．
+したがって全単純\(Q_0\)-加群が射影的で，\(Q_0\)は半単純である．
+最後の単射性は\(B_0\)の\(P\)-自由性から従う．
+\end{proof}
+
+\begin{lemma}[特殊中心の分母による形式局所化]
+\label{cfo-central-microlocalization}
+\(\mathcal B\)を\(B_0\)の平坦な\(k[[h]]\)形式変形とし，
+\(P\subset Z(B_0)\)は\(B_0\)が有限自由となる多項式部分環とする．
+\(\mathcal B_N=\mathcal B/h^{N+1}\mathcal B\)とし，
+\(T_N\subset\mathcal B_N\)を，\(P\setminus\{0\}\)へ還元される元の全体とする．
+各\(T_N\)は左右の正則Ore集合であり，
+\[
+ \mathcal Q=\varprojlim_N T_N^{-1}\mathcal B_N
+\]
+は\(Q_0=B_0\otimes_P\operatorname{Frac}(P)\)の平坦形式変形である．
+自然な写像\(\mathcal B\to\mathcal Q\)は単射である．
+\end{lemma}
+
+\begin{proof}
+\(t\in T_N\)の還元は\(B_0\)上の左右非零因子である．
+\(h\)-進次数に関する帰納法により，\(t\)自身も\(\mathcal B_N\)上の
+左右非零因子となる．また\(\overline t\in Z(B_0)\)なので
+\(\operatorname{ad}_t\)は\(h\)-進次数を少なくとも一つ増やし，
+\((\operatorname{ad}_t)^{N+1}=0\)である．二項公式から，任意の\(a\)について
+\[
+ t^{N+1}a
+ =\sum_{j=0}^{N}\binom{N+1}{j}
+       (\operatorname{ad}_t)^j(a)t^{N+1-j}
+ \in\mathcal B_N t .
+\]
+逆向きの公式も成り立つので，左右Ore条件を得る．
+
+還元と局所化は可換であり，\(h\)-進濾過の各随伴次数は\(Q_0\)となる．
+\(Q_0\)の\(k\)-基底を持ち上げれば，局所化は
+\(k[h]/(h^{N+1})\)上自由であることが分かる．
+これらの局所化は\(N\)について整合し，その逆極限は
+\(Q_0[[h]]\)と位相的\(k[[h]]\)-加群として同型となる．
+\(\mathcal B\)の非零元の最初の非零\(h\)-係数は\(B_0\)の非零元であり，
+\(B_0\to Q_0\)で消えない．これで単射性も得る．
+\end{proof}
+
+\begin{theorem}[非零中心Poisson括弧による中心有限性の排除]
+\label{cfo-poisson-excludes-central-finiteness}
+\(k\)を標数零の体，\(D=k[h]_{(h)}\)，\(F=k(h)\)とする．
+\(\mathcal B_D\)を次数別に有限自由な\(D\)-代数族とし，
+特殊fiber\(B_0\)は補題\ref{cfo-central-generic-semisimple}の仮定を満たすとする．
+\(h\)-進完備化が特殊中心上に定める括弧
+\[
+ \{z,w\}
+   =\left.h^{-1}[\widetilde z,\widetilde w]\right|_{h=0},
+ \qquad z,w\in Z(B_0),
+\]
+が非零なら，一般fiber\(\mathcal B_F\)はその中心上有限でない．
+この主張では，\(\mathcal B_D\)自身の中心有限性，Noether性，
+あるいは一般fiberの素性を仮定しない．
+\end{theorem}
+
+\begin{proof}
+\(\mathcal B_D\)の全体の\(h\)-進完備化を\(\mathcal B\)とする．
+次数別自由性により，これは\(B_0[[h]]\)と位相的加群として同型である．
+前二補題を適用して\(\mathcal Q\)を構成し，半単純環の分解を
+\[
+ Q_0=\prod_{\nu=1}^r Q_{0,\nu},\qquad
+ L_\nu=Z(Q_{0,\nu})
+\]
+と書く．各\(L_\nu\)は体である．
+
+\(Q_0\)の有限個の直交冪等元は\(h\)-進完備性によって
+\(\mathcal Q\)の直交冪等元\(e_\nu\)へ持ち上がる．
+\(\nu\ne\mu\)なら\(e_\nu\mathcal Q e_\mu\)の還元は零なので，
+このcornerは\(h\)倍と一致する．従って\(h\)-進分離性により零である．
+よって各\(e_\nu\)は中央であり，
+\(\mathcal Q=\prod_\nu\mathcal Q_\nu\)，
+\(\mathcal Q_\nu=e_\nu\mathcal Q e_\nu\)と分解する．
+
+形式中心の還元像
+\[
+ C_\nu=\operatorname{im}\bigl(Z(\mathcal Q_\nu)\to L_\nu\bigr)
+\]
+は\(L_\nu\)の部分体である．実際，中心は\(h\)-飽和しており，
+非零還元を持つ中央元は特殊fiberで可逆だから形式的にも可逆で，
+その逆元も中央である．形式変形による\(L_\nu\)上のPoisson括弧は
+\(C_\nu\)上零となる．
+
+背理法で\(\mathcal B_F\)が\(Z(\mathcal B_F)\)上有限と仮定する．
+\(z\in Z(B_0)\)を任意に選び，\(\mathcal B_D\)でのリフトを\(Z\)とする．
+有限中心加群に対する行列式の議論から，\(Z\)は
+\[
+ Z^m+a_{m-1}Z^{m-1}+\cdots+a_0=0,
+ \qquad a_i\in Z(\mathcal B_F)
+\]
+というモニック関係を満たす．一般中心の像は
+\(\mathcal Q_\nu[h^{-1}]\)でも中央である．
+なぜなら\(\mathcal B_D\)の元と可換な元は，局所化で加えた逆元とも可換であり，
+さらに連続性によって完備化の全ての元と可換だからである．
+
+この関係を\(\nu\)番目のblockへ移す．係数の像には零のものがあってよいが，
+最高係数は1である．非零係数の\(h\)-進付値の最小値を\(v\)とし，
+式全体を\(h^v\)で割って還元する．得られる関係は
+\[
+ \sum_i c_i z_\nu^i=0,\qquad c_i\in C_\nu,
+ \qquad (c_i)_i\ne0,
+\]
+となる．ここで\(z_\nu\)は\(z\)の\(L_\nu\)への像である．
+従って\(z_\nu\)は\(C_\nu\)上代数的である．
+
+任意の\(w\in Z(B_0)\)について，\(\{-,w_\nu\}\)は
+\(L_\nu\)の\(C_\nu\)-線型導分である．
+標数零では\(z_\nu\)の最小多項式は分離的なので，
+その多項式を微分することで\(\{z_\nu,w_\nu\}=0\)を得る．
+全blockでこれが成立し，\(B_0\to Q_0\)は単射だから，
+元の\(\{z,w\}\)も全て零となる．これは仮定に反する．
+\end{proof}
+
+\begin{corollary}[同補完曲線の一般AS点は中心上有限でない]
+\label{kcd-generic-not-center-finite}
+命題\ref{kcd-center-jump}の\(A_F^\circ\)はAS正則であり，
+その有限周期の折り畳み\(B_F^\circ\)は中心上有限でない．
+従って，任意の正整数次数組\(\mathbf e=(e_1,e_2,e_3,e_4)\)について，
+中心正則Noether正規化を用いる認証域
+\(\mathcal C_{\mathbf e}\)にこの一般点は属さない．
+この結論は\(\mathbb Q(t)\)上でも\(\mathbb C(t)\)上でも成立する．
+\end{corollary}
+
+\begin{proof}
+特殊fiber\(B(c)\)は独立に認証済みのAS点で，四つの四次中心からなる
+正則列の多項式環上有限自由である．
+命題\ref{kcd-center-jump}が同補完曲線の全次数DVR平坦性と一般点のAS性を与え，
+系\ref{kcd-center-poisson}が
+\(\{x,y\}=\lambda\Theta\ne0\)を与える．
+定理\ref{cfo-poisson-excludes-central-finiteness}を適用すればよい．
+正次数の中心正則列長4を持つ四次元二項係数型AS代数では，
+その商のHilbert級数が多項式になり，中心多項式環上有限自由となるため，
+任意の次数型について同じ排除が従う．
+各入力と非零性は有理数上で認証されており，
+複素数へ基底拡大しても保たれる．
+\end{proof}
+
+\begin{corollary}[超越的な全fiberと中心有限AS点の範囲]
+\label{kcd-transcendental-fibres}
+\(a\in\mathbb C\)が\(\mathbb Q\)上超越的なら，
+複素fiber\(A^\circ(a)\)はAS正則で，\(B^\circ(a)\)は中心上有限でない．
+\(w^\circ\)が候補族となる\(\mathbb Q\)上定義された開集合を
+\(T^\circ\subset\mathbb A^1_{\mathbb Q}\)とする．
+固定した正整数次数組\(\mathbf e=(e_1,e_2,e_3,e_4)\)に対し，
+\(\mathcal C_{\mathbf e}(T^\circ)\)は有限個の代数的点からなり，
+定理\ref{rco-fibre-constructible}の算法により有効に決定できる．
+従って\(T^\circ(\mathbb C)\)内の中心有限AS点全体は可算な集合であり，
+全て\(\overline{\mathbb Q}\)に属する．
+これらの有限集合の係数展開や，代数的パラメータの全分類を
+今回実行したという主張ではない．
+\end{corollary}
+
+\begin{proof}
+超越的な\(a\)については，\(\mathbb Q(t)\hookrightarrow\mathbb C\)，
+\(t\mapsto a\)による体拡大を取る．AS性は二項係数型のKoszul分解と
+Frobenius双対の体拡大から従う．有限生成代数の中心は，
+有限個の代数生成元との交換子写像の核として，体拡大と可換である．
+もし拡大後の代数がその中心上有限なら，有限生成性の忠実平坦降下によって
+拡大前も中心上有限となり，既に得た結論に反する．
+
+固定次数型の認証域は\(\mathbb Q\)上の有効可構成集合である．
+系\ref{kcd-generic-not-center-finite}により一般点を含まないので，
+整な曲線上では零次元，従って有限集合となる．
+\(\mathbb Q\)上の零次元閉点の複素座標は代数的である．
+最後に，命題\ref{rco-central-finite-regular}により中心有限AS点は
+ある斉次中心正則Noether正規化を持つ．従ってその全体は
+正整数次数組の可算集合にわたる\(\mathcal C_{\mathbf e}\)の和である．
+\end{proof}
+
+\begin{remark}[この障害が排除する範囲]
+\label{cfo-poisson-obstruction-scope}
+上の結論は，四次中心をより高い次数の中心に置き換えるだけでは
+同補完曲線の一般点を中心有限型の認証へ戻せないことを示す．
+一方，非中央な正規列，幾何的な認証，その他の有限証明書は排除していない．
+また，同補完曲線の全複素fiberのAS locus，中心有限locus，
+一般fiberの全中心の表示およびPI性は，ここでは未決定である．
+非零一次括弧は十分条件であり，その消滅を中心有限性の十分条件とはしない．
+例えばパラメータを\(h^2\)へ置き換えるだけで一次括弧は消える．
+\end{remark}

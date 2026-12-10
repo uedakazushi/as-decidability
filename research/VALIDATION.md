@@ -1,8 +1,14 @@
 # 検証範囲
 
-2026-12-10 / v0.17
+2026-12-10 / v0.18
 
 ## 数学的点検
+
+`central-finiteness-obstruction.tex` を複数のAIとrootが独立に全文読解した。中心正則商への変化環Extのshift、socleの頂点置換、P線型Frobenius対合のgraded Nakayama、分数体上の半単純性を確認した。有限h進段で特殊中心の分母が左右正則・Oreとなること、局所化の平坦な逆極限、中央blockの持上げ、形式中心の還元体、モニック関係の付値正規化と標数零の導分消滅を点検した。素性・一般fiberのNoether性・中心有限性の完備化による保存は使っていない。結論は一般fiberの中心上非有限性であり、一般の非PI性ではない。超越的fiberへの帰結では中心の体拡大可換性と加群有限性の忠実平坦降下を使い、固定次数型の有限集合そのものは未出力である。
+
+`central-base-change.tex` はSmith基底の任意基底変更、自然なTor完全列、Ann(f)の値と剰余加群の区別、相対認証域D(Ann f)を点検した。位相的Int V(f)との一致には被約性が必要で、双対数の反例を明記した。任意基礎の全fiber AS性は局所Dへの写像の場合だけに主張し、有限型開近傍の全閉fiberへ拡大していない。ord(f)での最初のjet障害、Artin–Reesと正確な核を用いる停止判定を独立読解した。
+
+`klein-normal-pencil.tex` の正規性の向き・始終点、σ²=1とσ(qᵣ)=qᵣからの三中心積、特殊化でKを張ること、中心正則な平方対から元の正規対を得る消去、各次数での局所単元分裂を点検した。全次数の局所正則性は数学的証明であり、低次数の数値一致を根拠にしていない。Klein捩り後の全四位置の両射影で、三次minorが全三次単項式を張ることと四次minor空間の一致から、曲線・同型グラフをスキームとして得る。商全体の幾何的同定と独立Koszul証明書は未完である。
 
 `ecr-alternating-kernel`、`ecr-simultaneous-obstruction`、`ecr-simultaneous-lifting` は複数のAIとrootが独立に読解した。各小拡大の障害の代表独立性、内導分補正による必要十分性、同時liftと全中心の場合の任意基底変更、一次中心関係と高次での関係変形を確認した。交代核の非零性と実障害の存在を区別し、一次jetだけからJacobiを結論していない。
 
@@ -81,6 +87,10 @@ nc-p3の固定commit `9cf1a65a747d259e2f2dcf86189775659a1ed654` では、Euler�
 `rco-central-finite-regular` の中心版Artin–Tate、斉次Noether正規化、有限長加群へのAS–Gorenstein条件の延長、hyper-Extの総次数a+q、Tor₁とgraded NakayamaによるP自由性を複数のAIとrootが独立読解した。`kpf-period-two-evaluation` は一corner上の中心の単射性、7代表×5中心の圧縮、225×35系の全係数恒等式から全gの7-minor恒等零への移行、曲線上の相対中心認証への所属を点検した。十分条件の失敗から持上げ不能を推論していない。
 
 ## 実行した厳密計算
+
+`python3 code/verify_klein_normal_pencil.py --geometry-at-two --certificate-json build/klein-normal-pencil-certificate.json` はrootの独立再実行で12.218秒、PASS。全40二次未知数を四文字ブロックに分け、QQ(t)上の二つの正規族・σ不変性、cで三積のrank3・K一致を検証した。t=2の元の商の四次minor rank35、Klein捩り後の全八射影で三次minor rank20・四次minor rank19・二次完全交叉イデアルとの一致・全鉛筆の四単根をQQ上で検証した。別担当の独立実行でも11.354秒、同一canonical SHA256 `4237af601f87e31d99b98419ab9c8bf3aacdb16a39a43a6329d3a72e1611bf8e` を得た。全四次中心をQQ(t)上で再生成した実行ではなく、その次元3は既存の認証を入力する。t=2の正規性とσ不変性は別担当がQQ上で直接構成し直して追加確認した。
+
+`python3 code/verify_central_base_change.py --certificate-json build/central-base-change-certificate.json` はrootによる独立再実行でもPASS。有理数上の50件の有限jet核・剰余像と、5件の全主零化イデアルのgcd証明書を検査した。canonical SHA256は `bb55eacf22b34c42a4045efcb715305e98f9275048db9928866117a0724543a2`。入力は圧縮Smith模型であり、元の896×140交換子行列の再生成は行っていない。
 
 `verify_klein_euler_derivations.py` のt=2モードは全QQ計算でPASS。各文字224未知数、条件行数(496,496,512,512)、rank(188,184,192,192)。Der=(36,40,32,32)、Inn=(33,38,32,32)、Z₄Euler=(3,2,0,0)と和のrank一致を検査した。維持版を58.383秒で通し実行し、同一の証明書を確認した。canonical SHA256は `4d6fb0e6d6bdbb69f443b3c6e8c872ec55cfaab6f2d2c3f67324e137e0321ea5`。
 
@@ -180,14 +190,15 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 組版と編集環境
 
-日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は198頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。114・136・138頁を画像化し、交代評価核の消滅による同時形式持上げの定理20.14、四次中心が落ちる実際のAS局所変形の命題20.51、節点上の相対中心と二つの認証域の定理20.54の表示を確認した。相対中心の最大有効AS開集合、中心正則正規化、全候補でのAS開近傍、周期二での単一中心評価、全AS locus・最適cutoff・族内同型分類、一般中心超曲面、全域GK次元、三次数認証、全域双対、中心模型・周期4認証・境界認証・自由cornerなども追加時に対象頁を画像確認済みである。全頁の目視検査は行っていない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja 20250208.0、HaranoAjiフォントで確認済み。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。現行原稿は208頁。最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。141・144・146・148頁を画像化し、全中心有限性へのPoisson障害、二次正規列と商のHilbert級数、任意基底変更の中心・認証域、有限jet認識の表示を確認した。以前から保持する中心持上げ・相対認証・全AS locus・境界認証等も各追加時に対象頁を画像確認済みである。今回、全頁の目視検査や既存全コードの一括再実行は行っていない。
 
-TeXソース44本、重複なしlabel482個、参照787箇所、引用キー43個を確認した。全inputと参照、Markdown内のローカルリンク、Python31本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
+TeXソース47本、重複なしlabel502個、参照820箇所、引用キー47個を確認した。全inputと参照、Markdown内のローカルリンク、Python33本の構文、VS Code設定JSONおよび `git diff --check` の整合検査が通った。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 
 ## 未実施・未解決
 
+- 同補完曲線の二次正規商と楕円切断Z代数の全次数での一致、独立なKoszul認証、一般パラメータ族の有限開証明書。Butlerの評価核安定性を用いる次数4束列の再帰・乗法全射性は確認したが、具体的商の全syzygyとの同定は未完。全中心上非有限性は証明済みであり、一般の非PI性・全中心の表示・全代数的パラメータの分類は未決定。
 - BP94の四標準形を正確な関係式から独立再計算し、数値cutoffを確定する作業。
 - d≥4の全候補を覆う有効なKoszul証明書族、または有限認識の不可能性の証明。
 - 非PBW Clifford商に加え、中心上有限でないS(1,2,3)の三次商でも有限行列を実現した。非中心正規元・有限周期indexedへの理論拡張も、独立認証済みのambient分解と正則正規元を入力する定理として証明した。最小周期4の具体入力ではAS性・中心四次族・周期両立を独立認証したが、その商の高次ホモトピー全行列は未計算。これらの入力の全対象での有限認証、一般の最小周期d、全対象被覆は未解決。奇数mで2m≤dの追加条件の自動性や必要十分性も未証明。

@@ -1,0 +1,231 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.18
+\subsection{中心の基底変更と変形次数による有限認識}
+\label{cbc-section}
+
+命題\ref{kcd-center-jump}のSmith形は，一変数の中心跳躍を任意の基礎へ移す際の
+相対中心と特殊化像を完全に決定する．
+ここで扱う多変数族は同補完曲線の引戻しであり，
+全候補の独立な多変数変形を計算したものではない．
+一方，基礎が滑らかでも，相対中心の局所自由性だけでは
+中心の基底変更可換性も中心正則列の延長も保証されないことが分かる．
+
+\subsubsection{任意の基底変更を表す零化イデアル}
+
+\(h=t-c\)，\(c=123/196\) とする．
+命題\ref{kcd-center-jump}の交換子行列とそのSmith変換の全係数は，
+\(h=0\) で正則な有限個の有理函数である．
+従って，\(g(0)\ne0\) を満たすある \(g\in\mathbb Q[h]\) を選び，
+\[
+ S=\mathbb Q[h,g(h)^{-1}]
+\]
+上で，同補完曲線が候補族を定め，必要な道空間が自由であり，
+\(\delta_{4,S}:S^{140}\to S^{896}\) が135個の単位成分，
+2個の成分 \(h\)，3個の零列を持つ形へ変換できるようにする．
+この \(g\) の全係数の出力は以下の主張の前提にはしていない．
+局所環 \(D=\mathbb Q[h]_{(h)}\) 上では，同命題の認証をそのまま使える．
+
+\begin{theorem}[引戻し族の中心と二つの認証域]
+\label{cbc-base-change}
+\(R\) を可換Noether \(S\)-代数，\(f\in R\) を \(h\) の像とし，
+\(B_R=B^\circ_S\otimes_SR\) と置く．
+基底変更の平坦性，\(R\) の被約性・整性・滑らかさは仮定しない．
+相対四次中心 \(M_4(R)\) と交換子の余核は
+\begin{equation}
+\label{cbc-annihilator-formula}
+ M_4(R)\simeq R^3\oplus\operatorname{Ann}_R(f)^{\oplus2},
+ \qquad
+ \operatorname{coker}\delta_{4,R}
+       \simeq R^{759}\oplus(R/(f))^{\oplus2}
+\end{equation}
+となる．ここでの同型はSmith基底の選択に依存するが，
+\begin{equation}
+\label{cbc-tor-sequence}
+ 0\longrightarrow M_4(S)\otimes_SR
+ \longrightarrow M_4(R)
+ \longrightarrow
+ \Tor_1^S(\operatorname{coker}\delta_{4,S},R)
+ \longrightarrow0
+\end{equation}
+は自然な完全列である．右端は \(\operatorname{Ann}_R(f)^2\) と同型である．
+
+\(\mathbf e=(4,4,4,4)\) とすると，認証域は正確に
+\begin{equation}
+\label{cbc-recognition-loci}
+ \mathcal C_{\mathbf e}(\operatorname{Spec}R)=V(f),\qquad
+ \mathcal O^{\mathrm{rel}}_{\mathbf e}(\operatorname{Spec}R)
+   =D(\operatorname{Ann}_R(f))
+   =\{\mathfrak p:f=0\text{ in }R_{\mathfrak p}\}
+\end{equation}
+である．\(R\) が被約なら，最後の開集合は \(V(f)\) の位相的内部に等しい．
+\end{theorem}
+
+\begin{proof}
+次数4と5の道空間は \(S\) 上自由で，その表示は基底変更と可換である．
+次数一生成性により，任意の \(R\) における中心も
+\(\delta_{4,S}\otimes_SR\) の核である．
+Smith変換は基底変更後も可逆なので，135個の座標は零，
+次の二座標 \(a,b\) は \(fa=fb=0\)，最後の三座標は任意となる．
+これが式\eqref{cbc-annihilator-formula}を与える．
+\(S\) 上で \(\operatorname{im}\delta_{4,S}\) は自由である．
+\(0\to M_4(S)\to S^{140}\to\operatorname{im}\delta_{4,S}\to0\)
+は分裂し，この列と
+\(0\to\operatorname{im}\delta_{4,S}\to S^{896}
+\to\operatorname{coker}\delta_{4,S}\to0\)
+を基底変更すると式\eqref{cbc-tor-sequence}を得る．
+分裂の選択自体は自然性を主張しない．
+
+\(\mathfrak p\in V(f)\) のfiberは \(B(c)\) の体拡大なので，
+独立に認証したAS性と四次中心正則列を持つ．
+\(\mathfrak p\notin V(f)\) ではSmith形から四次中心は3次元であり，
+長さ4の同次数の正則列は取れない．これで \(\mathcal C_{\mathbf e}=V(f)\) を得る．
+後者のfiberのAS性をこの論証の前提としてはいない．
+
+\(f=0\) in \(R_{\mathfrak p}\) なら，局所族は \(B(c)\) の定数族であり，
+四次中心正則列も局所延長する．
+逆に \(f\ne0\) in \(R_{\mathfrak p}\) なら，
+\(\operatorname{Ann}_{R_{\mathfrak p}}(f)\) は単元を含まず，
+その全元の剰余値は零である．
+従って \(\mathfrak p\in V(f)\) における相対中心の特殊化像は
+3次元の \(\mathcal K\) に限られ，
+系\ref{kpf-period-two-quartic-center-ring}によりそこから取れる正則列は
+高々長さ2である．\(\mathfrak p\notin V(f)\) も既に除外済みである．
+局所化で \(f\) が零となることは，ある \(a\notin\mathfrak p\) が
+\(af=0\) を満たすことと同値なので，相対認証域の等式を得る．
+
+最後に \(D(\operatorname{Ann}f)\subset\operatorname{Int}V(f)\) は常に成り立つ．
+被約な \(R\) で \(D(a)\subset V(f)\) なら，\(f\) は \(R_a\) で冪零，
+従って零となる．よって逆の包含も成り立つ．
+\end{proof}
+
+\begin{remark}[被約性と行列式の重複度]
+\label{cbc-nonreduced-warning}
+被約性を外すと，式\eqref{cbc-recognition-loci}の開集合を
+\(V(f)\) の位相的内部に置き換えることはできない．
+例えば \(R=\mathbb Q[\varepsilon]/(\varepsilon^2)\)，\(f=\varepsilon\) では
+\(V(f)=\operatorname{Spec}R\) だが，
+\(D(\operatorname{Ann}f)=D((\varepsilon))=\varnothing\) である．
+この場合 \(M_4(R)=R^3\oplus(\varepsilon)^2\) の剰余加群は5次元だが，
+実際の中心値の像は3次元である．
+
+また \(I_j(\delta)\) を \(j\) 次小行列式イデアルとすると
+\[
+ I_{136}(\delta_{4,R})=(f),\qquad
+ I_{137}(\delta_{4,R})=(f^2),\qquad
+ I_{138}(\delta_{4,R})=0 .
+\]
+従って最大非零小行列式の二重構造，中心が増える被約支持，
+相対中心を決める零化イデアルは異なる情報である．
+\end{remark}
+
+\begin{corollary}[滑らかな基礎でも残る中心の基底変更不全]
+\label{cbc-smooth-base}
+\(R\) を標数零の体上の正則局所整域，\(0\ne f\in\mathfrak m_R\) とし，
+\(D\to R\)，\(h\mapsto f\) で同補完曲線を引き戻す．
+この局所族の全幾何fiberはAS正則であるが，
+\[
+ M_4(R)\simeq R^3,\qquad
+ \mathcal O^{\mathrm{rel}}_{\mathbf e}=\varnothing,\qquad
+ \mathcal C_{\mathbf e}=V(f).
+\]
+特に \(f=s\)，\(st\)，\(s^2+t^3\) を使えば，
+滑らかな二変数基礎上で，四次中心がそれぞれ滑らかな因子，交叉する二因子，
+尖点因子に沿って3から5へ増える模型を得る．
+\end{corollary}
+
+\begin{proof}
+整域では \(\operatorname{Ann}(f)=0\) なので前定理から式を得る．
+任意の素点の \(D\) への像は一般点または閉点であり，
+対応するfiberは \(A^\circ_{\mathbb Q(t)}\) または \(A(c)\) の体拡大である．
+両者のAS性は命題\ref{kcd-center-jump}で独立に証明済みであり，
+有限自由分解・双対性・Hilbert級数は体拡大で保たれる．
+ここでは \(\operatorname{Spec}D\) 上の局所族を扱っている．
+同補完曲線の有限型開近傍の全複素fiberがASであるとは結論していない．
+\end{proof}
+
+\subsubsection{任意に遅い中心持上げ障害と固定族での停止}
+
+\(R\) を剰余体 \(k\) を持つNoether局所環，
+\(\delta:F\to G\) を有限自由加群の写像とし，
+\[
+ L=\im(\ker\delta\longrightarrow F/\mathfrak mF),\qquad
+ L_N=\im\left(\ker(\delta\bmod\mathfrak m^{N+1})
+                  \longrightarrow F/\mathfrak mF\right)
+\]
+と置く．\(L_N\) は \(N\) 次までの近似解から得る剰余値の空間であり，
+\(L\subset\cdots\subset L_{N+1}\subset L_N\) である．
+
+\begin{proposition}[中心障害が初めて現れる正確な変形次数]
+\label{cbc-delayed-obstruction}
+前定理の局所引戻しで，\(0\ne f\in\mathfrak m^r\setminus\mathfrak m^{r+1}\)，
+\(r\geq1\) とする．交換子写像に対し，特殊fiberの中心空間を
+\(V=Z(B(c))_4\otimes_{\mathbb Q}k\) と同一視すると
+\[
+ L_N=\begin{cases}V&N<r,\\
+                  \mathcal K\otimes_{\mathbb Q}k&N\geq r.
+       \end{cases}
+\]
+従って \(h=u^r\) という滑らかな一変数基礎への引戻しでは，
+最初の中心持上げ障害は厳密に変形次数 \(r\) に現れる．
+固定したこのAS点と同じ二項係数型でも，全ての再パラメータ化に共通する
+有限jet次数だけで，四つの四次中心の形式持上げを判定することはできない．
+\end{proposition}
+
+\begin{proof}
+Smith変換は局所環上可逆で，\(\mathfrak m\)-進濾過を保つ．
+問題となる二座標の条件は \(fa=fb=0\bmod\mathfrak m^{N+1}\) である．
+\(N<r\) なら条件は自動的である．
+\(N\geq r\) で \(a\) の剰余値が非零なら \(a\) は単元なので，
+\(fa\in\mathfrak m^r\setminus\mathfrak m^{r+1}\) であり条件に反する．
+\(b\) も同様で，残る三座標がちょうど \(\mathcal K\) を与える．
+
+任意の \(N\) に対し \(r=N+1\) とすれば，
+定数族と \(h=u^r\) の族は \(k[u]/(u^{N+1})\) 上で一致する．
+定数族では四次中心正則列が延長するが，後者では延長しない．
+両者とも局所族の全fiberはASである．
+これは変形パラメータの次数についての非有界性であり，
+Koszul性を認識する内部次数のcutoffを遅らせる構成ではない．
+\end{proof}
+
+\begin{proposition}[固定された有限表示からの有限jet認識]
+\label{cbc-finite-jet-detection}
+上の \(\delta:F\to G\) に対し，ある有限な \(c\) が存在して
+\(L_N=L\)\ \((N\geq c)\) となる．
+\(R\) が有効な体上の有限表示代数を有効な有理点で局所化した環であり，
+\(\delta\) が有限表示されていれば，そのような \(c\) を停止する計算で求められる．
+\end{proposition}
+
+\begin{proof}
+\(I=\im\delta\subset G\) とする．Artin--Reesの補題
+\cite[Lemma 10.51.2, Tag 00IN]{StacksArtinRees}により，ある \(c\) に対して
+\[
+ I\cap\mathfrak m^{c+1}G\subset\mathfrak m I
+                                  =\delta(\mathfrak mF)
+\]
+が成り立つ．\(N\geq c\) の近似解を \(z\in F\) に持ち上げると，
+\(\delta z\in I\cap\mathfrak m^{N+1}G\) なので，
+\(y\in\mathfrak mF\) を選んで \(\delta y=\delta z\) とできる．
+従って \(z-y\) は同じ剰余値を持つ真の解である．
+この議論は \(R\) の完備性を要しない．
+
+有効計算は，未知のArtin--Rees定数を先に展開する必要がない．
+まず局所的に可逆な分母を払い，可換加群のGr\"obner計算で
+\(\ker\delta\) の有限生成元を求め，その剰余値から \(L\) を計算する．
+核の形成は局所化と可換なので，局所化前の有限表示からこの計算を行える．
+次に \(N=0,1,\ldots\) に対し有限次元 \(k\)-代数
+\(R/\mathfrak m^{N+1}\) 上の線型系を解いて \(L_N\) を求める．
+包含 \(L\subset L_N\) の下で次元が一致した時点で停止する．
+前半のArtin--Reesの議論がその停止を保証する．
+この算法は正確な核との比較を停止条件に使い，
+有限回続いたjet次元の一致だけから安定性を推定するものではない．
+形式中心との同値は補題\ref{rco-liftable-centres}に従う．
+\end{proof}
+
+この有限認識は可換Noether加群の標準的な近似原理の適用であり，
+Artin--Reesの補題自体や一般の線型近似理論の新規性を主張しない．
+今回の具体的内容は，認証済みの二重のSmith因子から，
+基底変更後の中心・二つの認証域・最初のjet障害次数を正確に読める点である．
+\path{code/verify_central_base_change.py} は圧縮したSmith模型で，
+零化イデアルの例と有限jetの核・剰余像を有理数上で確認する．
+元の \(896\times140\) 交換子行列の再計算や，
+全候補の多変数算法の実装とは区別する．

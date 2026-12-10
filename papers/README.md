@@ -1,10 +1,14 @@
 # 原稿と組版
 
-2026-12-10 / v0.17
+2026-12-10 / v0.18
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。明示的なKlein一変数族については、全AS locus、最小認識幅、族内のindexed・shift同型類を決定した。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
 
 ## 任意次元の中心認証
+
+[全中心有限性への障害](sections/central-finiteness-obstruction.tex)は、特殊AS fiberの中心正則列と非零中心Poisson括弧から、同補完曲線の一般fiberが全中心上有限でないことを証明する。中心の次数を上げるだけではこの枝を認証できない。[二次正規鉛筆](sections/klein-normal-pencil.tex)は二つの明示正規族、その三中心積、D上の正則列を構成する。商のt=2ではKlein捩り後の四つの楕円四次曲線と同型グラフを認証したが、商全体の切断代数としての同定と独立Koszul認証は未完である。
+
+再現は `python3 code/verify_klein_normal_pencil.py --geometry-at-two --certificate-json build/klein-normal-pencil-certificate.json`。[任意基底変更](sections/central-base-change.tex)の中心R³⊕Ann(f)²と有限jetの例は `python3 code/verify_central_base_change.py --certificate-json build/central-base-change-certificate.json` で検算する。後者は認証済みSmith模型の帰結を扱い、元の交換子行列を再計算するコードではない。
 
 [相対中心の節](sections/relative-centre-open.tex)は、中心正則列の次数型を指定し、元の族上で局所延長する中心を持つAS点の最大開集合を計算する。既知のAS基点や導分条件は不要であり、有限交換子核、有限中心自由模型、Koszulホモロジーの零化イデアルの縮約、有限格子補間から実際の中心固定証明書を出力する。階数層化により、fiberごとに同次数の中心正則列を持つAS点全体も有効可構成に決定する。一般算法全体の実装・普遍候補への実行は未完である。
 
@@ -84,6 +88,6 @@ python3 code/verify_klein_as_locus.py \
 
 ## 次の課題
 
-t=2の候補接76・軌道61・商15とKlein商rank4は独立認証済みである。cでは候補接77・軌道61・商16と中心障害を決定した。次は節点模型から滑らかな多変数chartへ相対中心算法を進め、同補完曲線で四次中心以外の証明書を構成する。接空間や一次持上げだけから成分被覆・高次持上げ・全AS開性を結論しない。
+t=2の候補接76・軌道61・商15とKlein商rank4は独立認証済みである。cでは候補接77・軌道61・商16と中心障害を決定した。同補完曲線の一般点は全中心上非有限なので、次は二次正規商のKlein捩りを楕円切断Z代数へ同定し、独立Koszul認証へ進む。独立な多変数chartの相対中心計算は並行課題とする。接空間や一次持上げだけから成分被覆・高次持上げ・全AS開性を結論しない。
 
 各fiberの最小周期の全分類は副課題とする。五つの非Koszul代数の全Hilbert級数・全最小分解、他の族で初出Tor障害を遅らせる機構、中心上有限でないindexed対象を含む全被覆も残る。研究全体の優先順位と具体的な再開先は [研究方針](../research/PLAN.md) を正本とする。
