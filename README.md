@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.7
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.8
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -40,6 +40,11 @@
 | 非PBW例の四次切断と任意次元のClifford切断 | 第16節 `clifford-computed-certificate`、`fh-general-clifford-certificate`。4D例の16×16曲率行列と8×8因子分解を厳密計算。一般の二次CI双対の指定中心多項式環内の切断にも有限構成法を証明。通常graded・周期1の範囲 |
 | 中心上有限でない非PBW例の実計算 | 第17節 `ea-nontorsion`、`ea-centers`、`ecc-computed-certificate`。S(1,2,3)の並進を良い還元5,17で非捩れと認証し、三次商の8×8曲率行列と4×4因子分解を有理数上で構成。全正則性・Koszul性は既知理論による独立入力 |
 | 中心模型の型の限界と楕円族の一様認証 | 第17節 `ecc-central-nonconstructible`、`ecc-uniform-homotopies`。固定曲線上で中心上有限な点は非可構成なtorsion集合で、中心模型の各固定型は有限点のみ。高次ホモトピーは全族を有限個のチャートで扱う。AS locus自体は全族 |
+| 有限中心商からの停止するindexed模型構成 | 第18節 `icc-central-quotient-model`、`icc-indexed-recognition`。中心元と商の有限幅消滅だけから有限可換加群模型を構成し、全Koszul完全性を直接判定。ambient AS性は入力しない |
+| 中心次数・中心商の消滅幅を固定した有限認識 | 第18節 `icc-constructible-coverage`。そのような中心元を持つ候補、およびAS部分が有効可構成。閉包段数・最終加群表示・Gröbner基底の型は事前固定不要。全対象での次数有界性は未証明 |
+| 中心自由性の明示的な有限幅と良い還元 | 第19節 `mic-bounded-central-freeness`、`mic-good-reduction-lift`。最高商次数s・関係次数r・中心次数e_jに対しmax{s+r,max e_j}までで自由性を認証。有限双対の整係数自由性から標数零へKoszul性を持上げ |
+| 最小周期4の具体入力の独立認証 | 第19節 `ike-certified-period-four`。nc-p3既存例を、有理中心四式、F₁₀₀₉でA≤14・中心商≤13・双対≤5、F₁₂₆₁₉で点配置から再認証。各始点は中心四変数上自由階数256。一般点のAS性は不要 |
+| 純粋なindexed量子交換関係の制約 | 第19節 `iqg-cubic-gauge`。三次元数が二項係数型なら対角基底変更で周期1となる。一般PBW関係への主張ではない |
 | 仮定を外せない具体例 | 第9節。外積代数6変数では二次中心元が次数1,2で単射、次数3で核14。非捩れ楕円Sklyaninは通常gradedの非零二次正規元を持たない |
 
 分類は有限個の同型類の列挙ではなく、有限個の代数的パラメータ空間と同型の必要十分条件を意味する。indexed同型、通常graded同型、shift同値、Zhang twistを区別する。全自己同型を含むモジュライstackの同値は主張しない。
@@ -60,20 +65,22 @@
 
 - [楕円並進の非捩れ性](code/verify_elliptic_reduction.py)：Weierstrass変換、良い還元5,17、点数と位数を厳密計算。
 - [非中心有限Sklyaninの証明書](code/verify_sklyanin_cubic_certificate.py)：次数4以下の語商から13310双対、二つの高次ホモトピー、8×8曲率式と4×4因子分解を構成・検証。
+- [最小周期4の独立認証](code/verify_indexed_klein_certificate.py)：四次中心、双対、有限幅の全商次元、二つの良い還元と点配置を厳密計算。入力のAS性を先取りしない。
 
 新規性の網羅的な確認と一般次元の認識定理は未完である。公表用原稿の位置を固定しているが、現段階の成果を完成した新規分類論文として扱わない。
 
-中心模型の型全体は、有限生成斉次中心部分環上で有限な通常graded対象を覆う。ただしこの部分クラス自体が非可構成になり得るので、型を有限リストに制限できない。固定Hesse族では幾何的な既知認証と高次ホモトピーにより全族を扱えるが、一般の全indexed被覆は未解決である。
+中心模型の型全体は、有限生成斉次中心部分環上で有限な通常graded・指定有限周期indexed対象を覆う。ただしこの部分クラス自体が非可構成になり得るので、型を有限リストに制限できない。固定Hesse族では幾何的な既知認証と高次ホモトピーにより全族を扱えるが、一般の全indexed被覆は未解決である。
 
 ## 再現
 
 ```sh
+python3 -m pip install -r requirements.txt
 make verify
 latexmk
 ```
 
-Clifford例の全係数表は `python3 code/verify_clifford_certificate.py --certificate-json build/clifford-certificate.json`、Sklyanin例は `python3 code/verify_sklyanin_cubic_certificate.py --certificate-json build/sklyanin-cubic-certificate.json` で再生成できる。
+Clifford例の全係数表は `python3 code/verify_clifford_certificate.py --certificate-json build/clifford-certificate.json`、Sklyanin例は `python3 code/verify_sklyanin_cubic_certificate.py --certificate-json build/sklyanin-cubic-certificate.json` で再生成できる。最小周期4の全中心係数と検査結果は `python3 code/verify_indexed_klein_certificate.py --certificate-json build/indexed-klein-certificate.json` で再生成できる。
 
-計算はPython 3標準ライブラリだけを使う。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
+従来の八本の計算はPython 3標準ライブラリだけを使う。最小周期4の認証にはSymPy 1.14.0とNumPy 2.3.5を用いる（`requirements.txt`）。浮動小数点によるrank判定は使わない。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
 
 全体の位置付けは[research-hub](https://github.com/uedakazushi/research-hub)を参照する。既存研究の構造定理を有限証明書として利用する際は、必要な全被覆・全許容点での十分性・同型の範囲を個別に確認する。本稿の一般原理はそれらの全分類を前提とせず、既存成果との重複と一般化の範囲を明記する。

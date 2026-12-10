@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.7。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.8。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -230,6 +230,25 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 - `cor:period-one-component-finite-certificate` と直後の条件付き移植：周期1 incidence全体の有限排除を扱う。as4由来atlasの全許容幾何点でのAS性と全代数閉拡大体上の被覆を入力すれば、周期1 AS部分が可構成となる。全indexed対象や全成分の周期1接続はこの入力だけでは得られない。
 
 本稿の有限cutoffと証明書被覆の共通部分は、この既存自研究からの抽出・一般化として扱う。nc-p3の全分類・計算資産は今回独立監査していない。
+
+### nc-p3：最小周期4と中心四次式
+
+固定出典は [commit dd42d5bfc1cbfe78d66b4e95f87a55ce2ade7d54](https://github.com/uedakazushi/nc-p3/tree/dd42d5bfc1cbfe78d66b4e95f87a55ce2ade7d54)。2026-12-10に公開範囲と以下の本文・コードを確認した。上の有限被覆証明書の出典commitは変更しない。
+
+- `sections/klein_two_doublets.tex`、`computations/verify_klein_two_doublets.py`：U,V,S,S′からの有限テンソル、flattening rank6、評価点計算。
+- `sections/klein_doublet_boundary.tex` の `thm:klein-rational-period-four`、`computations/verify_klein_period_four_center.py`：有理入力、四次中心、各始点で(1+t+t²+t³)^4の中心商。元のAS証明は一般点ASの下界を用いる。本repoではその下界に依存せず、A≤14の追加有限計算と有限双対の良い還元で証明する。
+- `sections/parallel_third_rectangle.tex` の `lem:parallel-residue-border`：四中心四次式・A≤14の次元一致から中心上自由階数256を得る。本文と証明を確認し、本repo `mic-bounded-central-freeness` で一般の関係次数・中心次数に整理した。
+- `sections/klein_generic_isomorphisms.tex`、対応Python：F₁₂₆₁₉上の20点配置、射影同型の全列挙、P(Mat₄)の固有性による最小周期4の認証。固定有理入力で再実行した。本repoはWとWᵀのsourceを個別に計算し、その標数零での一致を仮定せずに論証する。
+
+これらは既存の自研究の入力・手法である。例の新規性、nc-p3の全分類、全成分の被覆を独立確認したとは主張しない。
+
+## 有限中心模型と係数族の可換計算
+
+[Månsson, On linear equations in some non-commutative algebras (1999)](https://portal.research.lu.se/en/publications/on-linear-equations-in-some-non-commutative-algebras/) は、中心部分環上のNoether加群となる代数の線型方程式を可換syzygyへ帰着する方法を記す。著者所属機関の書誌・要旨を確認したが、本文未入手である。本稿の模型構成・AS認識との定理単位の重複は未確認。この方針自体の新規性を主張しない。
+
+[Weispfenning, Comprehensive Gröbner bases, J. Symbolic Comput. 14(1), 1–29 (1992)](https://www.sciencedirect.com/science/article/pii/074771719290023W)、DOI 10.1016/0747-7171(92)90023-W。出版社の書誌と要旨で、任意の体への係数特殊化後にGröbner基底となる有限集合の構成を確認した。全文の定理番号は未確認。本稿では有限加群表示のgeneric Gröbner計算・分母を避ける開集合・閉補集合での次元帰納も記し、homologyの基底変更を無条件に仮定しない。
+
+[Bruns–Vetter, Determinantal Rings, LNM1327 (1988)](https://www.home.uni-osnabrueck.de/wbruns/brunsw/detrings.pdf)、§2.C, Theorem (2.16), 印刷p.18：Noether環上の行列g:Aⁿ→Aᵐでgrade I_m(g)=n−m+1ならEagon–Northcott複体D₀(g)がA/I_m(g)を長さn−m+1で解消する。著者公開本文を確認した。6×4の線型行列では分解のrank15,24,10とshift4,5,6から零次元点スキームの長さ20を計算する。特殊fiberの完全性からDVR上の各内部次数で単元分裂を行うことで、点配置の平坦性を証明する。
 
 ## nc-quadric-surface：有限ambientと幾何的認証
 

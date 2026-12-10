@@ -1,0 +1,166 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.8
+\subsection{indexed量子可換関係の対角基底変更による一周期化}
+\label{iqg-subsection}
+
+表示の係数が四周期で変化することは，indexed同型類の最小周期が四であることを
+意味しない．特に，量子多項式環の交換係数だけを頂点ごとに変化させる方法では，
+三次の次元条件が一周期化を強制する．本項はこの狭い表示に対する
+Diamond計算であり，その帰結の新規性は主張しない．
+
+\(d\geq2\)とし，各\(i\in\ZZ\)について
+\(U_i=\bigoplus_{a=1}^d\kk x_a^{(i)}\)を取る．
+非零係数\(q_{ab}(i)\in\kk^\times\ (1\leq a<b\leq d)\)を与え，
+二次\(\ZZ\)-代数\(A(q)\)を関係
+\begin{equation}
+\label{iqg-relations}
+ x_b^{(i)}x_a^{(i+1)}
+   =q_{ab}(i)x_a^{(i)}x_b^{(i+1)}
+ \qquad(a<b)
+\end{equation}
+だけで定義する．通常次数付き代数\(Q\)に付随する\(\ZZ\)-代数を
+\(\check Q_{ij}=Q_{j-i}\)と書く．
+
+\begin{proposition}[三次の次元条件による一周期化]
+\label{iqg-cubic-gauge}
+上の\(A(q)\)について，次の条件は同値である．
+\begin{enumerate}
+ \item すべての始点\(i\)で
+ \begin{equation}
+ \label{iqg-cubic-dimension}
+ \dim_\kk A(q)_{i,i+3}=\binom{d+2}{3}
+ \end{equation}
+ が成立する．
+ \item すべての\(i\)と\(a<b<c\)について
+ \begin{equation}
+ \label{iqg-diamond}
+ q_{ab}(i)q_{ac}(i+1)q_{bc}(i)
+  =q_{ab}(i+1)q_{ac}(i)q_{bc}(i+1)
+ \end{equation}
+ が成立する．\(d=2\)ではこの条件は空条件である．
+ \item 非零スカラー\(s_a(i)\)と，\(i\)に依存しない
+ \(Q_{ab}\in\kk^\times\)があり，
+ \(y_a^{(i)}=s_a(i)x_a^{(i)}\)という対角基底変更で，
+ すべての関係が
+ \[
+ y_b^{(i)}y_a^{(i+1)}=Q_{ab}y_a^{(i)}y_b^{(i+1)}
+ \]
+ となる．
+\end{enumerate}
+これらが成り立つとき，\(A(q)\)は量子多項式環
+\[
+ Q=\kk\langle y_1,\ldots,y_d\rangle/
+       (y_by_a-Q_{ab}y_ay_b\mid a<b)
+\]
+に付随する\(\check Q\)とindexed同型である．従って
+\(A(q)\cong A(q)(1)\)であり，最小正周期は一である．
+さらに，全幅\(n\geq0\)で非減少添字の語が基底をなし，
+\(\dim_\kk A(q)_{i,i+n}=\binom{n+d-1}{d-1}\)である．
+\end{proposition}
+
+\begin{proof}
+まず，式\eqref{iqg-relations}を左辺から右辺へ適用する還元を考える．
+文字の添字の転倒数が一回の還元で一つ減るので，この還元は停止する．
+従って幅\(n\)の各成分は，非減少添字の語で張られる．
+幅三ではその個数が\(\binom{d+2}{3}\)だから，条件(1)の下では
+これらの語は基底となる．
+
+\(a<b<c\)に対し，語
+\(x_c^{(i)}x_b^{(i+1)}x_a^{(i+2)}\)の左の二文字から還元すると，
+終点の順序付き語\(x_a^{(i)}x_b^{(i+1)}x_c^{(i+2)}\)の係数は
+\[
+ q_{bc}(i)q_{ac}(i+1)q_{ab}(i)
+\]
+となる．右の二文字から還元した係数は
+\[
+ q_{ab}(i+1)q_{ac}(i)q_{bc}(i+1)
+\]
+である．順序付き語は零でないので，両係数は等しい．
+これが(1)から(2)を与える．
+
+次に(2)を仮定する．\(Q^0_{ab}=q_{ab}(0)\)と置き，
+\[
+ \tau_1(i)=1,\qquad
+ \tau_a(i)=\frac{q_{1a}(0)}{q_{1a}(i)}\quad(2\leq a\leq d)
+\]
+と定める．\(1<a<b\)について，式\eqref{iqg-diamond}を三文字
+\(1,a,b\)に適用すると
+\[
+ \frac{q_{1a}(i)q_{ab}(i)}{q_{1b}(i)}
+  =\frac{q_{1a}(i+1)q_{ab}(i+1)}{q_{1b}(i+1)}
+\]
+を得る．この量は全整数\(i\)で一定なので，\(i=0\)との比較から
+\begin{equation}
+\label{iqg-factor}
+ q_{ab}(i)=Q^0_{ab}\frac{\tau_a(i)}{\tau_b(i)}
+ \qquad(1\leq a<b\leq d)
+\end{equation}
+となる．\(a=1\)の場合は\(\tau_b(i)\)の定義そのものである．
+特に\(d=2\)では三文字の条件を一切使わず，
+唯一の係数列\(q_{12}(i)\)に対して同じ式が成立する．
+
+\(s_a(0)=1\)から出発し，全整数上で
+\[
+ s_a(i+1)=\frac{s_a(i)}{\tau_a(i)}
+\]
+と定める．すべての\(\tau_a(i)\)が非零だから，負の添字へも一意に延長できる．
+基底を\(y_a^{(i)}=s_a(i)x_a^{(i)}\)へ変えると，交換係数は
+\[
+ q_{ab}(i)
+ \frac{s_b(i)s_a(i+1)}{s_a(i)s_b(i+1)}
+ =q_{ab}(i)\frac{\tau_b(i)}{\tau_a(i)}=Q^0_{ab}
+\]
+となる．各\(U_i\)のこの可逆な基底変更はテンソル\(\ZZ\)-代数の同型を与え，
+関係空間も正確に対応するので，(3)と\(A(q)\cong\check Q\)が従う．
+
+最後に，定数係数の交換関係では，重なりambiguityは
+上で調べた三つの異なる文字が降順に並ぶ場合だけである．
+両還元路の係数は同じ三つのスカラーの積なので等しく，
+包含ambiguityは存在しない．Diamond Lemma\cite[Theorem~1.2, Section~9.4]{Bergman78}
+により，全幅で順序付き語が基底となる．その個数が
+\(\binom{n+d-1}{d-1}\)であり，特に(1)が従う．
+\(\check Q\)には全添字を一つ動かす同型があるため，一周期性も従う．
+\end{proof}
+
+\begin{corollary}[指定した有限周期を保つ基底変更]
+\label{iqg-periodic-gauge}
+\(\kk=\mathbb C\)とし，命題\ref{iqg-cubic-gauge}の同値条件を仮定する．
+さらに，指定した表示の係数が
+\(q_{ab}(i+p)=q_{ab}(i)\)，\(p\geq1\)を満たすとする．
+このとき，一周期の定数係数表示への対角基底変更を
+\(s_a(i+p)=s_a(i)\)となるように選べる．
+この場合の定数\(Q_{ab}\)は，初期値\(q_{ab}(0)\)と等しい必要はない．
+\end{corollary}
+
+\begin{proof}
+先の証明の\(\tau_a(i)\)も\(p\)周期である．複素数体上で
+\[
+ \mu_a^p=\prod_{i=0}^{p-1}\tau_a(i),\qquad \mu_1=1
+\]
+を満たす非零の\(\mu_a\)を選ぶ．\(s_a(0)=1\)とし，今度は
+\[
+ \frac{s_a(i+1)}{s_a(i)}=\frac{\mu_a}{\tau_a(i)}
+\]
+で全整数上に延長する．一周期分の比の積は一だから，
+\(s_a(i+p)=s_a(i)\)が成り立つ．交換係数は
+\[
+ q_{ab}(i)
+ \frac{s_b(i)s_a(i+1)}{s_a(i)s_b(i+1)}
+ =Q^0_{ab}\frac{\mu_a}{\mu_b}
+\]
+となり，右辺は\(i\)に依存しない．これを\(Q_{ab}\)とすればよい．
+全整数上の非周期な基底変更には根の選択が不要であり，
+ここで\(p\)乗根を使ったのは，基底変更自体にも指定周期を保たせるためである．
+\end{proof}
+
+\begin{remark}[四周期例を探す際の適用範囲]
+\label{iqg-scope}
+\(d=p=4\)の場合にも上の系が適用される．従って
+式\eqref{iqg-relations}の非零交換係数を四周期に変化させても，
+二項係数型AS正則性に必要な三次元数が成立する限り，
+最小周期四のindexed代数は得られない．この結論は，
+一般のPBW関係に許される追加の二次項や，別の先頭単項式を持つ関係まで
+扱うものではない．また，本稿の一般の周期部分群の議論は
+周期同型同士の可換性を要求しないが，ここではより強く，
+具体的な対角基底変更によって一周期化を実現した．
+\end{remark}

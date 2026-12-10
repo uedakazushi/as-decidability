@@ -1,0 +1,304 @@
+% !TeX root = ../as-decidability.tex
+\section{有限中心商からの模型構成と有限周期の直接認識}
+\label{icc-section}
+
+中心上の有限加群模型は，その乗法表全体を最初から与えなくても構成できる．
+本節では，正次数の中心元による商が有限次元であることを有限幅で確認し，
+可換多項式環上の加群閉包を計算する．この閉包はNoether性により停止する．
+さらに，定理\ref{cmc-direct-recognition}を有限個の頂点を持つ代数へ拡張する．
+いずれも入力代数のHilbert級数やKoszul完全性を事前に仮定しない．
+係数体の演算と等号判定は有効に行えるものとする．
+
+\subsection{有限中心商から有限加群表示を得る}
+
+有限quiver \(Q\)の各矢に次数1を与え，
+\[
+ R=\kk Q/I,\qquad R_0=S=\bigoplus_{v\in Q_0}\kk e_v
+\]
+を有限斉次表示で与える．関係の各生成元は始点と終点を固定して取る．
+斉次元 \(g_1,\ldots,g_s\)を道の線型結合として指定し，
+\(m_\ell=\deg g_\ell>0\)とする．
+
+\begin{theorem}[有限中心商からの停止する模型構成]
+\label{icc-central-quotient-model}
+次の二条件が認証されているとする．
+\begin{enumerate}
+ \item 各 \(g_\ell\)は \(R\)で中心的である．
+ \item ある \(N\geq1\)について
+ \begin{equation}
+ \label{icc-finite-central-quotient}
+   \bigl(R/(g_1,\ldots,g_s)\bigr)_N=0
+ \end{equation}
+ が成り立つ．
+\end{enumerate}
+このとき，\(\deg t_\ell=m_\ell\)とした可換多項式環
+\(P=\kk[t_1,\ldots,t_s]\)上で，有限表示加群 \(M\)，
+その積と単位の表，および \(t_\ell\mapsto g_\ell\)と両立する
+代数同型 \(M\cong R\)を，停止する有限計算によって構成できる．
+\(P\to R\)の単射性，\(R\)のNoether性，既知のHilbert級数は仮定しない．
+\end{theorem}
+
+\begin{proof}
+冪等元との可換性から，\(g_\ell\)の代表はloopの線型結合として選べる．
+中心性により，\((g_1,\ldots,g_s)\)は
+\(\sum_\ell g_\ell R\)に等しい．従って，長さ \(N\)の各道 \(w\)について，
+\begin{equation}
+\label{icc-boundary-reduction}
+ w=\sum_{\ell=1}^s g_\ell u_{\ell,w}\quad\text{in }R,
+ \qquad \deg u_{\ell,w}=N-m_\ell<N
+\end{equation}
+を選べる．負次数の \(u_{\ell,w}\)は0とする．
+各 \(u_{\ell,w}\)は \(w\)と同じ始点と終点を持つ道の線型結合に取る．
+この等式は有限次数の線型代数で求められ，\(I\)への所属証拠も得られる．
+
+長さが \(N\)未満のすべての道を形式的な基底に持つ自由 \(P\)-加群
+\[
+ F=\bigoplus_{|w|<N}P(-|w|)b_w
+\]
+を取る．長さ0の道 \(e_v\)も含める．各矢 \(a\)に対して
+\(P\)-線型写像 \(L_a:F\to F\)を定める．合成不能なら0，
+合成可能で \(|aw|<N\)なら \(L_a b_w=b_{aw}\)，境界の場合には
+\[
+ L_a b_w=\sum_\ell t_\ell b_{u_{\ell,aw}}
+ \qquad(|aw|=N)
+\]
+とする．ここで \(b_u\)は道の線型結合 \(u\)と同じ係数による
+基底元の線型結合を意味する．\(L_{e_v}\)は始点が \(v\)の基底元への射影とする．
+始点・終点を保つ境界還元を選んだので，これらの写像はquiverの冪等元と
+矢の合成規則を厳密に満たす．従って道 \(w\)に対して \(L_w\)を定義できる．
+
+入力関係の有限生成系を \(\mathcal R\)とし，次の有限生成 \(P\)-部分加群から始める．
+\[
+ J_0=\sum_{r\in\mathcal R}\operatorname{im}r(L)
+       +\sum_{\ell=1}^s\operatorname{im}\bigl(g_\ell(L)-t_\ell I_F\bigr).
+\]
+ここでは各行列のすべての列を生成元に含める．続いて
+\begin{equation}
+\label{icc-module-closure}
+ J_{q+1}=J_q+\sum_{a\in Q_1}L_a(J_q)
+\end{equation}
+を計算する．これは有限自由 \(P\)-加群の部分加群の昇鎖なので停止する．
+各段階の等号は可換加群Gr\"obner基底で判定できる．
+また \(J_0\)は始点の各射影で保たれ，この性質は式\eqref{icc-module-closure}で
+保存される．従って停止値 \(J\)はすべての \(L_{e_v},L_a\)で保たれる．
+\(M=F/J\)上に得られる表現は入力関係を満たし，
+\[
+ \alpha:R\longrightarrow\operatorname{End}_P(M),
+ \qquad \alpha(g_\ell)=t_\ell I_M
+\]
+を定める．
+
+この表現が元の代数を失っていないことを確認する．
+\(F\)から \(R\)への評価写像を
+\[
+ \varepsilon\bigl(f(t)b_w\bigr)=f(g)w
+\]
+と置く．境界還元と中心性から
+\(\varepsilon L_a=a\varepsilon\)であり，冪等元についても同じ式が成り立つ．
+従って \(J_0\subset\ker\varepsilon\)であり，閉包の全段階で
+\(J_q\subset\ker\varepsilon\)となる．評価は
+\(\bar\varepsilon:M\to R\)へ降りる．
+
+\(\mathbf1=\sum_v\bar b_{e_v}\in M\)とし，
+\[
+ \eta:R\longrightarrow M,\qquad \eta(a)=\alpha(a)\mathbf1
+\]
+と置く．\(\alpha(g_\ell)=t_\ell I_M\)により \(\eta\)は \(P\)-線型である．
+長さ \(N\)未満の道では境界還元を使わないため
+\(\eta(w)=\bar b_w\)であり，\(\eta\)は全射である．
+一方，評価の両立性から \(\bar\varepsilon\eta=\operatorname{id}_R\)である．
+従って両写像は逆同型となる．
+\(R\)の積を移せば，\(M\)の有限乗法表は
+\[
+ \bar b_u\bar b_v=\overline{L_u b_v}
+\]
+で具体的に求まる．中心性，境界還元，閉包とGr\"obner計算の各式の由来を
+追跡すれば，補題\ref{cmc-model-verification}と同じ有限所属証拠も得られる．
+未知の全次数の次元公式や非可換Gr\"obner基底の停止を使っていない．
+\end{proof}
+
+\begin{remark}[入力条件の検査と存在範囲]
+\label{icc-central-inputs}
+指定された斉次 \(g_\ell\)の中心性は，各冪等元・矢との交換子の所属を調べればよい．
+固定次数における斉次関係イデアルは，入力関係の左右の道倍の有限個の係数から
+計算できる．式\eqref{icc-finite-central-quotient}も同じ有限線型代数の問題である．
+代数が次数1で生成されるため，この商の次数 \(N\)が0なら，全次数 \(n\geq N\)が0である．
+
+逆に，\(R\)が正次数の斉次中心元 \(g_1,\ldots,g_s\)で生成される
+可換部分環上で有限加群なら，この商は有限次元なので，ある \(N\)が存在する．
+従ってこの構成は，そのような中心部分環が指定された有限中心代数をすべて扱う．
+中心元や \(N\)を持たない一般入力に対する停止，またはそれらの一様な次数上界を
+主張するものではない．
+\end{remark}
+
+\subsection{有限頂点のKoszul複体を直接検査する}
+
+\(A\)を指定された \(p\)周期表示を持つ二次 \(\ZZ\)-代数とし，
+式\eqref{ine-folding}に従って \(R\)へ折り畳む．整数次数は保持する．
+\(E=A^!\)も同じ正向きの添字の規約で表し，同じ周期で折り畳む．
+その有限幅の条件は，各始点 \(i\)について
+\begin{align}
+\label{icc-dual-dimensions}
+ &\dim_\kk E_{i,i+r}=\binom dr\quad(0\leq r\leq d),
+       \qquad E_{i,i+d+1}=0,\\
+\label{icc-dual-pairings}
+ &E_{i,i+r}\otimes E_{i+r,i+d}\longrightarrow E_{i,i+d}\cong\kk
+       \quad\text{が完全双対}\quad(0\leq r\leq d)
+\end{align}
+である．始点は \(p\)個を調べればよい．
+次数1での生成性から，幅 \(d+1\)での消滅はそれより先の消滅を含意する．
+
+\begin{theorem}[有限中心模型を持つ有限周期代数の直接認識]
+\label{icc-indexed-recognition}
+\(A\)の折り畳み \(R\)に，認証された有限中心加群模型が与えられているとする．
+この模型は定理\ref{icc-central-quotient-model}から構成してもよい．
+このとき，指定された \(d\)について \(A\in\mathcal A_d\)であるかは
+有限計算で判定できる．具体的には，式\eqref{icc-dual-dimensions}，
+\eqref{icc-dual-pairings}を幅 \(d+1\)までで検査し，合格した場合に
+有限個のKoszul複体の全完全性を可換加群Gr\"obner計算で判定する．
+\end{theorem}
+
+\begin{proof}
+双対の次元と乗法は，有限個のテンソル積と関係空間の線型代数で計算できる．
+最高次の一次元空間の非零線型形式を選べば，完全双対も有限個のrank条件である．
+これらは \(A\in\mathcal A_d\)の必要条件なので，不成立なら否定と判定する．
+以下，条件が成立するとする．
+
+右単純 \(s_{\bar i}=e_{\bar i}S\)の標準Koszul複体の項は
+\begin{equation}
+\label{icc-folded-koszul}
+ K^{\bar i}_r
+  =E_{i,i+r}^*\otimes_\kk
+       \bigl(e_{\overline{i+r}}R\bigr)(-r),\qquad 0\leq r\leq d,
+\end{equation}
+である．この表示では有限係数空間 \(E_{i,i+r}^*\)を次数0に置いている．
+微分は双対乗法から得られる標準包含と \(R\)の矢の乗法で定まる．
+二次関係により連続する微分の積は0となる．
+\(K^{\bar i}_0\to s_{\bar i}\)はaugmentationである．
+
+中心模型を \(M=F/J\)とすると，\(e_{\bar j}R\)は \(M\)上の
+\(P\)-線型冪等写像 \(L_{e_{\bar j}}\)の像である．
+その有限加群表示も可換加群Gr\"obner計算で求まる．
+ここで \(e_{\bar j}\)自体は中心元とは限らず，中心係数環は \(P\)である．
+中心性により式\eqref{icc-folded-koszul}の微分は \(P\)-線型であり，
+認証済みの積の表から行列を計算できる．
+\(s_{\bar i}\)では正次数の \(t_\ell\)は0として作用する．
+従ってaugmentationを含む有限複体の核，像，ホモロジーはすべて
+有限表示 \(P\)-加群として計算でき，各ホモロジーの消滅を決定できる．
+\(p\)個すべての複体が完全であることが，\(R\)の \(S\)上のKoszul性と同値である．
+
+折り畳みの各複体を始点 \(\bar i\)と整数内部次数 \(n\)で分けると，
+終点は \(\overline{i+n}\)に決まり，元の \(A\)に対する
+始点 \(i\)，終点 \(i+n\)のKoszul複体となる．
+従って完全性は折り畳みの前後で同値である．
+展開した右 \(A\)-加群の分解項は
+\[
+ \bigl(e_{i+r}A\bigr)^{\binom dr}
+\]
+であり，ここにさらに内部shift \((-r)\)を付けることはない．
+その次数は添字 \(i+r\)に既に記録されている．
+微分の係数は次数1なので分解は最小である．
+
+完全双対\eqref{icc-dual-pairings}は，展開した \(E\)のFrobenius条件である．
+その頂点の移動は \(i\mapsto i+d\)であり，折り畳みでは
+\(e_{\bar i}\mapsto e_{\overline{i+d}}\)となる．
+従って命題\ref{prop:frobenius-dual}の対応から，左右のAS--Gorenstein条件と
+式\eqref{eq:as-gorenstein-indexed}の端点を得る．
+注意\ref{ne-semisimple-bimodule}の有限Koszul双加群分解により，
+Noether性を追加せず大域次元は \(d\)となる．
+展開した代数についても同じ双加群分解の各頂点成分を用いればよい．
+また命題\ref{prop:binomial-growth}から各始点のHilbert級数は
+\((1-t)^{-d}\)であり，多項式増大を得る．
+逆に \(A\in\mathcal A_d\)なら，その線型最小分解はまさにこれらのKoszul複体なので，
+全検査に合格する．
+\end{proof}
+
+\begin{corollary}[中心次数と商の消滅幅を固定した有効可構成性]
+\label{icc-constructible-coverage}
+指定された \(p\)周期二次表示の有限型係数族を \(X\)とし，
+\(d\)，中心元の次数の列 \(\boldsymbol m=(m_1,\ldots,m_s)\)，\(N\)を固定する．
+\(\lambda\in X\)に対応する折り畳みを \(R_\lambda\)と書き，
+\[
+ X_{\boldsymbol m,N}
+ =\left\{\lambda\in X\;\middle|\;
+ \begin{array}{l}
+  g_\ell\in Z(R_\lambda)_{m_\ell}\text{ が存在し，}\\
+  (R_\lambda/(g_1,\ldots,g_s))_N=0
+ \end{array}\right\}
+\]
+と置く．この集合と，そのうち \(A_\lambda\in\mathcal A_d\)となる部分集合は，
+いずれも有効可構成である．加群閉包の段数，得られる表示の次数，
+Gr\"obner基底の先頭単項式を事前に固定する必要はない．
+\(\boldsymbol m,N\)を動かすと，指定された折り畳みが有限生成斉次中心部分環上で
+有限加群となる対象を覆う．
+\end{corollary}
+
+\begin{proof}
+各 \(g_\ell\)の道係数，矢との中心性の所属証拠，および全ての
+境界還元\eqref{icc-boundary-reduction}の係数と所属証拠を補助変数に取る．
+斉次イデアルの所定の次数は，関係の左右の道倍の有限個の係数で計算できるので，
+ここで必要な変数と多項式等式は有限個である．
+各中心元はloopの線型結合で代表させる．
+こうして有限型の普遍証拠空間 \(T\to X\)を作ると，その像は正確に
+\(X_{\boldsymbol m,N}\)である．従って最初の可構成性は有効消去から従う．
+
+幾何点を対象として，\(T\)と以下の各層は被約化してよい．
+次に \(T\)の有限個のアフィンchartの座標環を \(B\)とする．
+証拠の等式は \(B\)上で恒等的に成立する．
+定理\ref{icc-central-quotient-model}の構成を
+\(P_B=B[t_1,\ldots,t_s]\)上で行うと，有限自由 \(P_B\)-加群の部分加群の
+閉包は \(P_B\)のNoether性により停止する．
+計算は有限型可換環の表示を使う加群Gr\"obner計算であり，
+\(B\)上で任意の非零係数を割る消去法を仮定しない．
+同定理の評価写像とcyclic vectorの証明は，体を用いず \(B\)上で成立するので，
+普遍代数 \(R_B=BQ/I_B\)の有限 \(P_B\)-加群表示と乗法表を得る．
+任意の幾何点 \(x\in T\)で特殊化すると，この同型は
+\[
+ (F/J)\otimes_B\kappa(x)\cong R_B\otimes_B\kappa(x)=R_x
+\]
+を与える．この段階で全てのfiberに有効な有限表示が一つ得られている．
+
+二次関係と双対の幅 \(d+1\)までの関係行列を有限個のrank条件で層化し，
+指定した非零小行列式だけを反転するchartを取る．
+これにより各双対成分の基底と乗法行列を特殊化と両立して選べる．
+式\eqref{icc-dual-dimensions}，\eqref{icc-dual-pairings}に合格する層では，
+有限Koszul複体が普遍模型上で定義される．
+各射影項は \(e_iM\cong M/(1-e_i)M\)を用いて有限表示でき，
+この表示も特殊化と両立する．
+
+ここで複体のホモロジーそのものが基底変更と可換であるとは仮定しない．
+各項と各微分のcokernelの有限表示に対して，comprehensive Gr\"obner層化
+\cite{Weispfenning92}を行う．有限加群に必要な層化は次のようにも確認できる．
+各既約成分の函数体上で加群Gr\"obner基底を計算し，入力生成元との相互所属および
+有限個のS多項式の還元に現れる分母と先頭係数を反転する．
+その開集合では同じ先頭単項式を持つ基底が各fiberへ特殊化する．
+閉補集合の既約成分に繰り返せば次元が下がるので，有限個の層で停止する．
+従って各項と各cokernelのfiberのHilbert有理関数は，各層で一定かつ計算可能となる．
+
+cokernelは常に基底変更と可換である．augmentationも複体の一項として，
+\(N_{r,x}=\operatorname{im}d_{r,x}\)と書けば，各fiberで
+\[
+ H_{N_{r,x}}=H_{K_{r-1,x}}-H_{\operatorname{coker}d_{r,x}},\qquad
+ H_{H_r(K_x)}=H_{K_{r,x}}-H_{N_{r,x}}-H_{N_{r+1,x}}
+\]
+である．augmentationも含め，この有限個の有理関数が0かを各層で判定すれば，
+fiberの全完全性を認識できる．核やホモロジーの基底変更を使う必要はない．
+合格する層の \(X\)への像を有効消去で求めると，求めるAS部分集合を得る．
+被覆の主張は注意\ref{icc-central-inputs}から従う．
+\end{proof}
+
+\begin{remark}[中心次数と残る制約]
+\label{icc-period-and-scope}
+周期 \(p\)の折り畳みでは，\(\bar j\neq\overline{i+n}\)のとき
+\(e_{\bar i}R_n e_{\bar j}=0\)である．
+斉次中心元はすべての冪等元と可換なので，非零ならその次数は \(p\)の倍数である．
+従って \(p=4\)における中心次数4はこの構成と整合し，それ自体は短周期性を強制しない．
+これは最小周期4の具体例の存在を証明するものではない．
+
+以上は，指定された有限周期代数に対する，独立なambient Koszul認証を与える．
+さらに正規元の全正則性が独立に認証されれば，
+定理\ref{ihh-indexed-certificate}の高次ホモトピー構成への入力となる．
+一方，固定した \((\boldsymbol m,N)\)ごとの可構成性から，その全ての和の可構成性や
+全AS正則代数への被覆は従わない．一般の有限周期対象が有限中心模型を持つとは
+仮定しておらず，最小周期や全対象への一様停止の問題は別に残る．
+\end{remark}

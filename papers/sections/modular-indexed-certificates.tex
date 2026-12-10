@@ -1,0 +1,354 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.8
+\section{中心自由性の有限幅認証と良い還元からの持上げ}
+\label{mic-section}
+
+本節では，有限中心商が与える自由加群候補を，明示的な有限幅で認証する．
+四次元の場合には，中心四次式による商を次数13まで，元の代数を次数14まで
+調べればよい．さらに，有限Frobenius双対の整係数模型を用い，
+剰余体上で独立に証明したKoszul性を標数零へ持ち上げる．
+元の代数の全次数での平坦性や，パラメータ族の一般点でのAS性は入力しない．
+
+中心四次式による幅14の議論の出発点は，既存研究nc-p3\cite{NCP3PeriodFour}の
+固定commit \texttt{dd42d5b}にある
+\path{sections/parallel_third_rectangle.tex}の
+\texttt{lem:parallel-residue-border}である．
+同じ研究の\path{sections/klein_doublet_boundary.tex}，
+\texttt{thm:klein-rational-period-four}は具体的な中心四次式の入力を与える．
+以下では必要な有限幅の論証を一般の斉次表示に整理し，
+その入力の正則性を一般AS点からのHilbert下界に依存せず認証する．
+これらは既存の自研究から抽出した証明書であり，独立した新規性や全対象の被覆は主張しない．
+
+\subsection{中心商の基底から自由性を認証する幅}
+
+\(k\)を体，\(Q\)を有限quiverとし，各矢の次数を1とする．
+\(B=kQ/I\)の関係イデアルは，次数2以上\(r\)以下の有限個の斉次元で生成されるとする．
+ここで\(r\geq2\)とし，関係は始点と終点を固定して取る．
+\(z_1,\ldots,z_c\in B\)を正次数の斉次中心元，\(e_j=\deg z_j\)と置く．
+形式的な可換多項式環
+\[
+ P=k[Z_1,\ldots,Z_c],\qquad \deg Z_j=e_j
+\]
+を\(Z_j\mapsto z_j\)で\(B\)に作用させる．この時点では\(P\to B\)の単射性を仮定しない．
+
+\begin{theorem}[中心自由性の有界認証]
+\label{mic-bounded-central-freeness}
+\(C=B/(z_1,\ldots,z_c)\)について，ある\(s\geq0\)に対し\(C_{s+1}=0\)とする．
+\(C\)の斉次基底を，始点・終点を持つ長さ\(s\)以下の道の像から選び，
+その代表の集合を\(\mathcal W\)とする．長さ0の頂点冪等元もこの基底に含める．
+\[
+ F=\bigoplus_{w\in\mathcal W}P(-|w|)b_w,
+ \qquad
+ W=\max\{s+r,e_1,\ldots,e_c\}
+\]
+と置く．次の有限個の次元一致を仮定する．
+\begin{equation}
+ \label{mic-freeness-window}
+ \dim_k B_n=\dim_k F_n\qquad(0\leq n\leq W).
+\end{equation}
+このとき評価写像
+\[
+ \varepsilon:F\longrightarrow B,
+ \qquad f(Z)b_w\longmapsto f(z)w
+\]
+は全次数で同型である．従って\(P\to B\)は単射であり，
+\(B\)は\(P\)上有限自由で，\(z_1,\ldots,z_c\)は左右の中心正則列である．
+始点・終点による各成分にも同じ基底を制限できる．
+式\eqref{mic-freeness-window}は，総次元の代わりに各始点の次元で検査してもよい．
+\end{theorem}
+
+\begin{proof}
+\(C\)は次数1で生成されるので，\(C_{s+1}=0\)なら全ての\(n>s\)で\(C_n=0\)となる．
+中心性から\((z_1,\ldots,z_c)=\sum_j z_jB\)である．
+商の基底を持ち上げ，残りを次数の低い元の\(z_j\)倍に書く次数帰納により，
+\(\varepsilon\)は全射である．仮定により，次数\(W\)以下では同型となる．
+
+各矢\(a\)について\(P\)-線型な右作用を\(F\)上に定める．
+基底元\(b_w\)に対して，合成不能なら\(b_w\cdot a=0\)とし，
+合成可能なら\(wa\in B\)の\(\varepsilon\)による逆像を取る．
+その次数は\(|w|+1\leq s+1\leq W\)だから逆像は一意である．
+頂点の作用は終点による射影とする．評価は始点・終点を保つので，
+これらの作用はquiverの合成規則を満たす．中心性と\(P\)-線型性から
+\[
+ \varepsilon(f\cdot a)=\varepsilon(f)a\qquad(f\in F)
+\]
+であり，道の作用についても同じ式が成り立つ．
+
+入力関係\(\rho\)の次数を\(d_\rho\leq r\)とする．
+\(b_w\cdot\rho\)の評価は零であり，次数は
+\(|w|+d_\rho\leq s+r\leq W\)である．低次数の単射性により
+\(b_w\cdot\rho=0\)となる．全作用は\(P\)-線型なので，
+\(F\)は右\(B\)-加群となった．
+
+\(\eta=\sum_{v\in Q_0}b_{e_v}\in F_0\)と置く．
+\(|w|\leq s\)では評価と低次数の単射性から
+\(\eta\cdot w=b_w\)である．同じ理由により，今度は
+\(e_j\leq W\)を使って
+\begin{equation}
+ \label{mic-center-on-unit}
+ \eta\cdot z_j=Z_j\eta
+\end{equation}
+を得る．\(P\)-線型な右作用と式\eqref{mic-center-on-unit}から
+\(\eta\cdot(f(z)w)=f(Z)b_w\)となる．従って
+\[
+ B\longrightarrow F,\qquad b\longmapsto\eta\cdot b
+\]
+は\(\varepsilon\)の逆写像である．この議論では，
+中心式を全基底元へ掛けた次数\(s+e_j\)までの追加検査を必要としない．
+
+\(F\)は零でない自由\(P\)-加群なので，\(P\)の作用は忠実である．
+従って\(P\to B\)は単射である．多項式変数は\(F\)上の正則列であり，
+中心性により左右いずれの乗法に関しても同じ結論となる．
+基底と写像は始点・終点を保つので，冪等元による各成分の主張も従う．
+\end{proof}
+
+\begin{remark}[有限検査の内容]
+\label{mic-freeness-checks}
+中心性は頂点および矢との交換子を調べればよく，必要な道の長さは高々
+\(1+\max_j e_j\)である．各交換子の消滅，\(C_{s+1}=0\)，商の基底，
+式\eqref{mic-freeness-window}はいずれも，指定次数の道空間に
+関係の左右倍を挿入する有限線型代数で検査できる．
+本定理は既知の全Hilbert級数を仮定せず，\(F\)から予測した有限幅の次元だけを使う．
+
+特に各始点の中心商級数が
+\(\prod_{j=1}^c(1+t+\cdots+t^{e_j-1})\)なら，
+\(s=\sum_j(e_j-1)\)，\(N=s+1\)である．
+この場合，各始点の自由階数は\(\prod_j e_j\)，Hilbert級数は\((1-t)^{-c}\)で，
+認証幅は\(\max\{N+r-1,e_1,\ldots,e_c\}\)となる．
+\end{remark}
+
+\subsection{四次元Frobenius候補のKoszul完全性}
+
+以下，\(A\)を指定された4周期表示を持つ二次\(\ZZ\)-代数とし，
+式\eqref{ine-folding}の規約で\(B\)へ折り畳む．
+\(S=B_0=\bigoplus_{\bar i\in\ZZ/4\ZZ}ke_{\bar i}\)であり，
+長さ\(n\)の道の始点が\(\bar i\)なら終点は\(\overline{i+n}\)である．
+4周期表示が最小周期4であるとは，ここでは仮定しない．
+
+\begin{lemma}[中心正則二元による低次Ext消滅]
+\label{mic-depth-two}
+\(u,v\in B_{>0}\)が中心的で，\(u\)が\(B\)上正則，
+\(v\)が\(B/uB\)上正則なら，各頂点単純\(s_i\)に対して左右とも
+\[
+ \Hom_B(s_i,B)=\Ext^1_B(s_i,B)=0
+\]
+である．
+\end{lemma}
+
+\begin{proof}
+\(u\)は単純加群を零化する一方，\(B\)上は単射なので\(\Hom\)は消える．
+左加群の場合，\(J_i=\ker(Be_i\to s_i)\)から\(B\)への写像\(f\)を考える．
+中心性と\(B\)-線型性から
+\[
+ u f(ve_i)=v f(ue_i)
+\]
+である．\(B/uB\)上の\(v\)の正則性により，\(f(ue_i)=ub\)となる\(b\in B\)がある．
+\(e_i b=b\)としてよい．任意の\(x\in J_i\subset Be_i\)について
+\[
+ u f(x)=f(ux)=f(xue_i)=x f(ue_i)=u x b
+\]
+なので\(f(x)=xb\)である．従って\(f\)は\(Be_i\)からの写像へ延長し，
+\(\Ext^1_B(s_i,B)=0\)となる．右加群の場合も積の順序を逆にして同じである．
+\end{proof}
+
+\begin{proposition}[深さ二とHilbert級数による四次元Koszul判定]
+\label{mic-four-dimensional-koszul}
+二次双対\(E=A^!\)について，各始点\(i\)で
+\begin{equation}
+ \label{mic-binomial-dual}
+ \dim_k E_{i,i+j}=\binom4j\quad(0\leq j\leq4),
+ \qquad E_{i,i+5}=0
+\end{equation}
+が成り立ち，積
+\[
+ E_{i,i+j}\otimes E_{i+j,i+4}\longrightarrow E_{i,i+4}\cong k
+\]
+は全て完全対合であるとする．さらに各始点で
+\begin{equation}
+ \label{mic-polynomial-hilbert}
+ H_{e_iB}(t)=(1-t)^{-4}
+\end{equation}
+であり，左右の頂点単純に対して\(\Hom_B(s_i,B)=\Ext^1_B(s_i,B)=0\)とする．
+このとき\(A\)は二項係数型のKoszul・両側AS正則\(\ZZ\)-代数である．
+\end{proposition}
+
+\begin{proof}
+式\eqref{mic-binomial-dual}と一次生成性により\(E\)の幅は4である．
+右頂点単純\(s_i\)の標準Koszul複体は
+\[
+ 0\longrightarrow e_{i+4}B(-4)
+ \longrightarrow e_{i+3}B(-3)^4
+ \longrightarrow e_{i+2}B(-2)^6
+ \longrightarrow e_{i+1}B(-1)^4
+ \longrightarrow e_iB\longrightarrow s_i\longrightarrow0
+\]
+となる．頂点の添字は4を法として読む．
+各係数空間は\(E_{i,i+j}^*\)であり，微分は双対乗法と矢の乗法から作る．
+二次表示であることから，\(e_iB\)および\(e_{i+1}B(-1)^4\)での完全性は自動的である．
+
+Frobenius対合は，この複体の左端の三項を，対応する左単純の
+表示の右\(B\)-双対と同一視する．必要なNakayama自己同型による捩りと次数移動は
+完全性に影響しない．この双対の最初の二つのホモロジーは
+\(\Hom_B(s_j,B)\)，\(\Ext^1_B(s_j,B)\)であるから，
+元の右Koszul複体の次数4および3のホモロジーは零である．
+残り得るのは次数2のホモロジーだけである．ところが各内部次数でのEuler等式と
+\[
+ \frac{1-4t+6t^2-4t^3+t^4}{(1-t)^4}=1
+\]
+から，そのHilbert級数は零である．従って複体は完全である．
+
+左側も同じである．実際，長さ\(n\)で終点を指定すると始点が一意に決まるので，
+式\eqref{mic-polynomial-hilbert}は左射影加群についても成立する．
+これで全頂点単純の線型最小分解を得る．Frobenius双対からAS--Gorenstein条件が従う．
+また，注意\ref{ne-semisimple-bimodule}の有限Koszul双加群分解により，
+次数を付けない任意の加群を含め左右大域次元は高々4である．
+最高次のBetti数が1なので大域次元は4に等しい．
+Hilbert級数は既に多項式増大を与えている．
+\end{proof}
+
+\begin{corollary}[四中心四次式による幅14の正の証明書]
+\label{mic-quartic-certificate}
+\(A,B,E\)を前命題の設定とし，\(B\)の四つの斉次元\(z_1,\ldots,z_4\)を指定する．
+次の条件を全四始点で検査できたとする．
+\begin{enumerate}
+ \item 各\(z_j\)は次数4で中心的である．
+ \item 式\eqref{mic-binomial-dual}およびFrobenius対合が成立する．
+ \item \(C=B/(z_1,\ldots,z_4)\)の次数0から13の次元列は
+ \[
+ 1,4,10,20,31,40,44,40,31,20,10,4,1,0
+ \]
+ である．
+ \item \(0\leq n\leq14\)について\(\dim_k e_iB_n=\binom{n+3}{3}\)である．
+\end{enumerate}
+このとき\(A\)は二項係数型のKoszul・両側AS正則である．
+四式は中心正則列で，各\(e_iB\)は\(k[z_1,\ldots,z_4]\)上自由階数256となる．
+\end{corollary}
+
+\begin{proof}
+表示した多項式は\((1+t+t^2+t^3)^4\)であり，中心商の最高次数は12である．
+定理\ref{mic-bounded-central-freeness}で\(s=12\)，\(r=2\)，\(e_j=4\)とすると
+\(W=14\)となる．その自由加群候補の各始点のHilbert級数は
+\((1+t+t^2+t^3)^4/(1-t^4)^4=(1-t)^{-4}\)である．
+従って同定理から全次数の自由性とHilbert級数が従う．
+二つの中心変数に補題\ref{mic-depth-two}を適用し，
+命題\ref{mic-four-dimensional-koszul}を使えばよい．
+\end{proof}
+
+\subsection{有限双対の良い還元から標数零へ移る}
+
+次の持上げでは，元の代数ではなく有限幅の二次双対の平坦性を使う．
+\(D=\mathbb Z_{(\ell)}\)，\(K=\mathbb Q\)，\(\kappa=\mathbb F_\ell\)とする．
+\(p\)周期の二次\(\ZZ\)-代数の模型を折り畳んで
+\[
+ \mathcal B=T_{S_D}(V)/\langle\mathcal R\rangle,
+ \qquad S_D=\bigoplus_{\bar i\in\ZZ/p\ZZ}De_{\bar i}
+\]
+と書く．\(V\)の各始点・終点成分は有限自由\(D\)-加群とし，
+\(\mathcal R\subset V\otimes_{S_D}V\)は\(S_D\)-双加群として直和因子とする．
+この条件は，関係の基底の指定と\(\ell\)で単元となる小行列で認証できる．
+直和因子であるため，二次双対\(\mathcal E\)の形成は\(K\)，\(\kappa\)への
+基底変更と可換である．双対の添字には式\eqref{icc-dual-dimensions}と同じ正向きの規約を用いる．
+
+\begin{theorem}[有限双対の良い還元による正の認証]
+\label{mic-good-reduction-lift}
+ある\(d\geq1\)について，各始点\(i\)で次を仮定する．
+\begin{enumerate}
+ \item \(0\leq j\leq d\)における\(\mathcal E_{i,i+j}\)のgeneric fiberとspecial fiberの次元が
+ ともに\(\binom dj\)であり，\(\mathcal E_{i,i+d+1}\otimes_D\kappa=0\)である．
+ \item special fiberの最高次数への乗法対合は全て完全である．
+ \item \(\mathcal B_\kappa\)のKoszul性が独立に認証されている．
+\end{enumerate}
+このときgeneric fiberを展開した\(\ZZ\)-代数は，\(K\)上で
+二項係数型のKoszul・両側AS正則代数である．\(\mathbb C\)への基底拡大後も同じ結論が成り立つ．
+\(\mathcal B\)自体の全次数での\(D\)-平坦性は仮定しない．
+\end{theorem}
+
+\begin{proof}
+各\(\mathcal E_{i,i+j}\)は有限生成\(D\)-加群である．
+離散付値環上の有限生成加群の構造定理により，generic fiberとspecial fiberの
+次元差は非零torsion巡回因子の個数である．仮定の次元一致から，
+\(0\leq j\leq d\)の各成分は所定rankの自由\(D\)-加群となる．
+またNakayamaの補題により\(\mathcal E_{i,i+d+1}=0\)である．
+一次生成性から，それより高い全成分も零になる．
+
+最高次の各自由rank一成分の基底を取る．乗法対合の行列式はspecial fiberで非零なので
+\(D\)の単元であり，対合は\(D\)上で完全である．従ってgeneric fiberにもFrobenius性が移る．
+残るのはKoszul性である．二次双対性により，仮定した\(\mathcal B_\kappa\)のKoszul性から
+\(\mathcal E_\kappa\)のKoszul性を得る．
+
+\(\overline{\mathcal E}=\bigoplus_{j>0}\mathcal E_j\)とし，
+\(S_D\)に相対的なreduced bar複体の内部次数\(n>0\)の部分を
+\[
+ C_h(n)=\left(\overline{\mathcal E}^{\otimes_{S_D}h}\right)_n
+ \qquad(1\leq h\leq n)
+\]
+と書く．頂点による直和分解の各項は自由\(D\)-加群の有限テンソル積なので，
+各\(C_h(n)\)は有限自由である．各内部次数では有限長の複体であり，
+\(h>n\)では零である．微分を\(\partial_h\)とする．
+\(\mathcal E_\kappa\)はKoszulだから，\(h<n\)では
+\[
+ \rank_\kappa\partial_h+\rank_\kappa\partial_{h+1}
+   =\dim_\kappa C_h(n)_\kappa.
+\]
+行列のrankはgeneric fiberで減らない一方，\(\partial_h\partial_{h+1}=0\)であるから
+\begin{align*}
+ \dim_K C_h(n)_K
+ &\geq\rank_K\partial_h+\rank_K\partial_{h+1}\\
+ &\geq\rank_\kappa\partial_h+\rank_\kappa\partial_{h+1}
+   =\dim_K C_h(n)_K.
+\end{align*}
+従ってgeneric fiberでも\(h<n\)のホモロジーは零である．
+任意の内部次数\(n\)についてこの議論が成り立つので，\(\mathcal E_K\)はKoszulである．
+ここで全次数の消滅を得る根拠は，special fiberのKoszul性が既に全次数で認証されていることであり，
+有限個のbar次数の計算を全次数へ外挿しているのではない．
+
+再び二次双対性を使うと\(\mathcal B_K\)がKoszulとなる．
+幅\(d\)の二項係数型Frobenius双対から，
+命題\ref{prop:frobenius-dual}と注意\ref{ne-semisimple-bimodule}により
+両側AS--Gorenstein性および左右大域次元\(d\)を得る．
+二項係数型の最小分解は各始点のHilbert級数\((1-t)^{-d}\)を与えるので，多項式増大も成立する．
+体拡大は忠実平坦で，これらの有限長分解と完全対合を保つため，\(\mathbb C\)上でも結論が成立する．
+\end{proof}
+
+\begin{corollary}[同じ中心四次式の標数零での正則性]
+\label{mic-central-lift}
+\(d=p=4\)として前定理の仮定を満たし，special fiberのKoszul性を
+系\ref{mic-quartic-certificate}で認証したとする．
+そこに用いた四つの中心四次式が\(D\)係数の道の式で与えられ，
+generic fiberでも中心的であることを確認しているとする．
+このとき同じ四式は\(\mathcal B_K\)の中心正則列となり，
+各始点はその生成する多項式環上自由階数256である．
+\end{corollary}
+
+\begin{proof}
+\(C_K\)を四式によるgeneric fiberの商とする．
+各次数は有限個の道と関係の行列の余核だから，その次元はspecial fiberの対応する次元以下である．
+特に\((C_K)_{13}=0\)であり，その後も零である．各始点の商の基底を持ち上げると，
+中心性により重み4の四変数多項式環上の自由加群から\(e_i\mathcal B_K\)への全射を得る．
+そのHilbert級数は係数ごとに
+\[
+ \frac{(1+t+t^2+t^3)^4}{(1-t^4)^4}=(1-t)^{-4}
+\]
+以下である．一方，前定理で独立に証明したAS性から，
+\(e_i\mathcal B_K\)の級数はちょうど\((1-t)^{-4}\)である．
+従って全ての次元不等式が等号となり，自由加群からの全射は同型である．
+四式の代数的独立性と正則性も従う．この下界には，
+パラメータ族の一般点に関するAS定理を用いていない．
+\end{proof}
+
+\begin{remark}[正の証明書と失敗した還元の区別]
+\label{mic-positive-only}
+四次元では，special fiberの中心性を長さ5まで，元の経路空間を長さ14まで，
+中心商を長さ13まで，二次双対を長さ5まで調べる．
+さらにgeneric fiberの二次双対の長さ4までの次元と，
+関係格子の直和因子条件を検査する．これらが成立すれば，
+special fiberのAS性と標数零への持上げはそれぞれ前の系と定理で証明される．
+標数零でも同じ四次正規正則族を使うなら，その中心性を標数零でも別に確認する．
+
+選んだ素数で次元が跳ぶ，対合が退化する，または中心商の検査が失敗することは，
+標数零の代数が非ASであることを意味しない．
+この認証は合格した良い還元からの十分条件であり，
+素数の探索が全入力で成功するという主張や，任意次元の分類の完了を含まない．
+また4周期表示だけから最小周期4は従わない．最小周期には，
+低周期への同型を排除する独立の不変量または有限同型判定が必要である．
+\end{remark}

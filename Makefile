@@ -13,3 +13,4 @@ verify:
 	python3 code/verify_elliptic_reduction.py
 	python3 code/verify_sklyanin_cubic_certificate.py
 
+	python3 code/verify_indexed_klein_certificate.py
