@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.11}
+\date{2026年12月10日\quad v0.12}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -91,9 +91,13 @@ Grassmann多様体上で検査する追加の有限十分条件を与える．
 一つの点では六サイクルと右作用から次数8までの最小分解の補正を決定し，
 第三Koszulホモロジーと左Extの同定から，任意の正次数にわたって
 長さ2の中心正則列が存在しないことを示す．
-さらに同点の明示商の一頂点cornerを四生成元自由代数に同定し，
+さらに評価rankが2以下となる全パラメータを五点に分類する．
+第五点は内部次数4でKoszul性が破れ，各始点の局所torsionは一つの単純因子である．
+五点全てに四生成元自由代数のcornerを持つ商を構成し，
 全次数の指数増大，中心上非有限性，左右Noether性の否定を証明する．
 任意の正次数斉次中心元による商にも指数増大が残る．
+テンソルの有理不変量により五点は任意のindexed同型とshiftでも区別され，
+各折り畳みの有限次元加群圏には二生成元自由代数の加群圏が完全充満忠実に埋め込まれる．
 これらの証明書による全対象被覆は未証明である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
@@ -303,14 +307,30 @@ nc-p3の最小周期四の入力\cite{NCP3PeriodFour}を，その族の一般点
 これらの局所模型は既知のSmith標準形・普遍係数定理・Bocksteinの
 原理\cite[Theorem~3.2 and \S3.E]{Hatcher02}の適用を含み，
 その原理自体の新規性を主張しない．
-さらに \(t=1/2\) の矢空間を次元 \((2,1,2,4)\) へ商にすると，
-残る関係が各四歩ブロックの内部だけに入る．
-商の一頂点cornerを次数4の四生成元自由代数と同定することで，
-\(\dim A_{2,2+4n}\geq4^n\) と中心上非有限性を証明する
-（定理\ref{kod-free-corner}）．四つの明示語が自由部分代数を生成し，
+評価rankの低下と，この全次数の障害には直接の関係がある．
+rank6のflatteningと転置対の関係を持つ，偶位置交換に対称な四階テンソルについて，
+関係評価のrankが \(r\leq3\) なら，
+少なくとも \((4-r)^2\) 個の自由生成元を持つcorner商を構成できる
+（補題\ref{kro-rank-free-corner}）．この族でrank2以下となるパラメータは
+上の四点と \(t_*=36107/31164\) の合計五点に正確に一致する
+（定理\ref{kro-rank-locus}）．第五点の双対も14641型Frobeniusだが，
+最初の障害は内部次数4であり，各始点の局所成分は
+\(D^{35}\oplus D/(t-t_*)\) となる
+（命題\ref{kst-first-obstruction}，\ref{kst-simple-torsion}）．
+
+五点それぞれで，矢空間を線型に割った商の関係を四歩ブロック内に閉じ込め，
+一頂点cornerを次数4の四生成元自由代数と同定する
+（定理\ref{kod-free-corner}）．従って \(\dim A_{j,j+4n}\geq4^n\)，
+中心上非有限性，左右Noether性の否定が従い，
 任意の正次数斉次中心元による商にも指数増大が残る．
-商とcornerへのNoether性の降下から左右Noether性も否定する
-（系\ref{kod-nonnoetherian}）．有限次数の数値表から増大率を外挿する議論ではない．
+有限次数の数値表から増大率を外挿する議論ではない．
+四階テンソルの体積縮約から得る有理不変量は四つの遅い障害点を区別し，
+第五点は次数4の次元で区別できるため，五点は任意のindex shiftを許しても
+互いに同型でない（定理\ref{kbi-four-distinct}，系\ref{kbi-five-distinct}）．
+さらに自由cornerからの誘導が左自由階数11であることを示し，
+二生成元自由代数の有限次元右加群圏から五つのfoldの加群圏へ
+完全充満忠実な関手を構成する（系\ref{kbi-wild-embedding}）．
+これは次数を忘れた加群の主張で，AS代数自体の有限分類の否定ではない．
 
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
@@ -348,6 +368,10 @@ Ingalls\cite[Remark 9.4, Section 14(4)]{Ingalls26}も、
 Theorem~8.3.1は既知Koszul点から生成点への伝播を扱う．
 本稿は遅い不一致という現象だけの新規性を主張せず，
 正しいFrobenius型のindexed例と，有限中心商を使う開認証を具体化する．
+同論文のLemma~5.4とRemark~5.5は，単項商の指数増大を用いて
+多項式増大を排除する．本稿も商からの増大下界という既存の方針を用いるが，
+具体的には矢空間の線型商とindexedな四歩ブロックから自由cornerを作る．
+負の認証の一般的な原理自体の新規性は主張しない．
 これらの通常graded代数のモジュライと、
 本稿のindexed $\ZZ$代数の同型類の集合は区別する。
 
@@ -441,6 +465,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/klein-boundary-certificates}
 \input{sections/klein-local-obstruction}
 \input{sections/klein-obstruction-depth}
+\input{sections/klein-rank-obstructions}
+\input{sections/klein-early-obstruction}
+\input{sections/klein-boundary-invariants}
 \input{sections/klein-period-boundary}
 
 \section{基準例の厳密計算と再現範囲}
@@ -559,9 +586,15 @@ bar行列や，認証域の例外多項式を展開したとは扱わない．
 次数8への右作用，反転双対性，残る三点の次数7までの両Koszul複体を検査する．
 \path{code/verify_klein_obstruction_growth.py}は既定で次数8までの全微分と
 ホモロジーを検査し，\texttt{--maximum 10}で次数10までの表を再生成する．
-\path{code/verify_klein_free_corner.py}は \(\mathbb Q(\sqrt3)\) 上で
+\path{code/verify_klein_free_corner.py}は五点それぞれの二次または四次数体上で
 矢射影後の二次関係と16次元ブロックの関係rank12を検査する．
 自由代数cornerの全次数性は，本文の関係ブロックのテンソル分解から従う．
+\path{code/verify_klein_rank_locus.py}は全パラメータの必要条件を恒等式で検査し，
+十二候補の全射影chartで全三次小行列式のイデアルを計算する．
+\path{code/verify_klein_early_obstruction.py}は第五点の有限Koszulホモロジー，
+Frobenius対合と次数4の一次normal写像を検査する．
+\path{code/verify_klein_boundary_invariants.py}は四つの遅い障害点で
+体積縮約と勾配を二つの方法で計算し，双対の直線および基底変更の恒等式を検査する．
 torsionの標数零への持上げ，最小分解への接続，中心正則列の不存在は
 第\ref{klo-subsection}項と第\ref{kod-section}項の証明を併用する．
 これらは浮動小数点によるrank判定や，形式証明器での検証ではない．
@@ -591,7 +624,7 @@ filtrationだけの族は二次完全交叉の反例を覆わないので，
 命題\ref{ike-certified-period-four}により，最小周期4の具体入力でも
 Koszul性と正則正規四次族を独立に有限認証した．
 定理\ref{kpf-open-family}によって，この認証は同型類が変化する一変数の
-非空開集合へ広がった．第\ref{ccs-section}節では，実際の非Koszul四点，
+非空開集合へ広がった．第\ref{ccs-section}節では，実際の非Koszul五点，
 AS性を保つ表示上の七例外点，AS性を保つ周期二の点を区別した．
 次の課題は，この族のAS locusと周期低下locusを全て決定すること，
 六サイクルから始まる非線型分解を全次数で記述すること，
@@ -600,9 +633,10 @@ AS性を保つ表示上の七例外点，AS性を保つ周期二の点を区別�
 今回の分岐置換は局所torsionの指数だけを増やし，内部次数7を遅らせない
 （系\ref{klo-ramified-order}）．また中心正則列長2の不存在は，
 中心上有限性や全次数の増大率の決定とは異なる．
-この点の指数増大と中心上非有限性は，自由cornerの別の論証で決定した．
-残る三つの非Koszul点にも同様の商があるか，元の代数そのものの
-Hilbert級数や全最小分解を有限に記述できるかは未解決である．
+五点の指数増大と中心上非有限性は，自由cornerの別の論証で決定した．
+低階数評価の全発生域も決定したが，その五点の外でAS性が常に成立するかは未証明である．
+元の代数そのものの厳密なHilbert級数や全最小分解も未決定であり，
+有限次元加群の完全充満忠実な埋込みはこれらの全次数計算を代替しない．
 具体的な商の高次ホモトピー行列は，必要な検証例として構成できるが，
 大型行列の出力自体を一般認識問題の解決と扱わない．
 有限な代数Gr\"obner基底だけから各像の有限な語加群基底は従わない

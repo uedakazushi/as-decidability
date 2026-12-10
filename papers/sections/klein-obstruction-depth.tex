@@ -1,5 +1,5 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-10 / v0.11
+% 2026-12-10 / v0.12
 \subsection{高次Koszulホモロジーと中心有限性への障害}
 \label{kod-section}
 
@@ -122,91 +122,145 @@ Hilbert級数の仮定は必要ない．
 また，有限次数で中心商が非零であることだけから，
 その商が無限次元であるとも結論できない．
 次の定理では別の有限商を構成し，全次数で自由代数となるcornerを用いて，
-この点の中心上の非有限性まで証明する．
+この点を含む五つの特殊点の中心上の非有限性まで証明する．
 \end{remark}
 
-\begin{theorem}[自由cornerによる指数増大と中心上の非有限性]
+\begin{theorem}[五つの特殊点の自由cornerと中心上の非有限性]
 \label{kod-free-corner}
-\(B\) を \(A(1/2)\) の有理数上の4周期の折り畳みとし，
-\(K=\mathbb Q(\sqrt3)\) とする．\(B_K=B\otimes_{\mathbb Q}K\) には
-次数付き商 \(Q\) があり，
+\(t_*=36107/31164\)，\(t\in\{1/2,14/25,4/3,25/21,t_*\}\) とし，
+\(B=B(t)\) を \(A(t)\) の有理数上の4周期の折り畳みとする．
+次の表で \(j,y,L_-\) と係数体 \(K\) を定め，\(L=\binom{I_2}{L_-}\) と置く．
+最初の四行では \(K=\mathbb Q(a)\)，第五行では \(K=\mathbb Q(u,v)\) とし，
+第三列にそれぞれ \(a^2\) または \((u^2,v^2)\) を示す．
+\begin{equation}
+\label{kod-free-corner-data}
+\begin{array}{c|c|c|c|c}
+t&j&\text{根の二乗}&y^{\mathsf T}&L_-\\\hline
+1/2&2&3&(1,0,a/3,0)&
+ \begin{pmatrix}-a/6&0\\0&-a/5\end{pmatrix}\\[2mm]
+14/25&2&10&(1,0,0,a/10)&
+ \begin{pmatrix}0&-a/4\\-a/25&0\end{pmatrix}\\[2mm]
+4/3&0&2&(1,0,a/2,0)&
+ \begin{pmatrix}-a/3&0\\0&-5a/14\end{pmatrix}\\[2mm]
+25/21&0&15&(1,0,0,a/3)&
+ \begin{pmatrix}0&-a/3\\-a/21&0\end{pmatrix}\\[2mm]
+t_*&2&(700273,29028918)&y_*^{\mathsf T}&L_{*,-}
+\end{array}
+\end{equation}
+第五行の具体的な列と行列は
 \[
- e_2Qe_2\cong K\langle u_1,u_2,u_3,u_4\rangle,
- \qquad \deg u_j=4
+ y_*=\left(1,\frac{uv}{6558909},\frac{u}{1113},
+                         \frac{v}{13197}\right)^{\mathsf T},
+ \qquad
+ L_{*,-}=
+ \begin{pmatrix}
+ 331u/125244&v/639\\
+ -25v/125244&-u/213
+ \end{pmatrix}
 \]
-となる．特に
+である．
+\(B_K=B\otimes_{\mathbb Q}K\) には次数付き商 \(Q\) があり，
 \[
- \dim_{\mathbb Q}A(1/2)_{2,2+4n}\geq4^n\qquad(n\geq0)
+ e_jQe_j\cong K\langle u_1,u_2,u_3,u_4\rangle,
+ \qquad \deg u_\ell=4
 \]
-であり，\(A(1/2)\) は指数増大を持つ．
+となる．元の折り畳み代数 \(B\) の始点 \(j\) の四語
+\(1200,1210,1300,1310\) も自由部分代数を生成する．特に
+\[
+ \dim_{\mathbb Q}A(t)_{j,j+4n}\geq4^n\qquad(n\geq0)
+\]
+であり，五つの \(A(t)\) は全て指数増大を持つ．
 \(B\) および \(B\otimes\mathbb C\) は，それぞれの中心上有限加群ではない．
 さらに，任意の正次数斉次中心元の族が生成するイデアルで割った商も
 無限次元であり，上と同じ指数的な下界を持つ．
 \end{theorem}
 
 \begin{proof}
-\(a=\sqrt3\) とし，矢空間 \(V_i=K^4\) の双対に
+以下の位置の添字は4を法として読む．
+式\eqref{kod-free-corner-data}の \(y\) と \(L\) は，
+それぞれ一次元部分空間と二次元部分空間の基底列を表す．
+矢空間 \(V_i=K^4\) からの線型全射を
 \[
- y=(1,0,a/3,0)^{\mathsf T},\qquad
- L=\begin{pmatrix}
- 1&0\\0&1\\-a/6&0\\0&-a/5
- \end{pmatrix}
-\]
-を取る．\(L\) は二次元部分空間の基底列を表す．
-四位置の線型全射を
-\[
- \pi_0=L^{\mathsf T},\quad \pi_1=y^{\mathsf T},\quad
- \pi_2=L^{\mathsf T},\quad \pi_3=I_4
+ \pi_j=L^{\mathsf T},\quad \pi_{j+1}=I_4,\quad
+ \pi_{j+2}=L^{\mathsf T},\quad \pi_{j+3}=y^{\mathsf T}
 \]
 とし，商の矢空間を \(U_i\)，関係像を
 \(\overline R_i=(\pi_i\otimes\pi_{i+1})R_i\) とする．
-\path{code/verify_klein_free_corner.py}は \(K\) 上の厳密演算で
+\path{code/verify_klein_free_corner.py}は，各表の体 \(K\) 上の厳密演算で
 \[
- (\dim U_0,\ldots,\dim U_3)=(2,1,2,4),\qquad
- (\dim\overline R_0,\ldots,\dim\overline R_3)=(0,0,4,4)
+ (\dim U_{j+r})_{r=0}^3=(2,4,2,1),\qquad
+ (\dim\overline R_{j+r})_{r=0}^3=(4,4,0,0)
 \]
 を確認する．これは原代数の矢空間を線型に割った二次商
 \(Q=T(U)/(\overline R_i)\) を与える．
-特に，最初の二位置の関係は完全に零となる．
+特に，位置 \(j+2,j+3\) の関係は完全に零となる．
+
+このデータの探索に用いたrank条件も有限に検証できる．
+\(R_{j-1}\) の第一引数を \(x\in\mathbb P^3\) で評価する
+\(6\times4\) 行列について，同コードは全ての三次小行列式の
+Gröbner基底を射影空間の全chartで計算する．
+最初の四点の \(x_0=1\) では，
+\(y\) の非零なもう一つの座標を \(y_k\) と書くと，
+そのイデアルは
+\[
+ (\,x_\ell\mid \ell\ne0,k\,)+(\,x_k^2-y_k^2\,)
+\]
+である．\(x_0=0\) の残る三つのchartは空である．
+従ってrankが2以下の幾何点は，表の \(y\) とその体共役の二点のみである．
+第五点 \(t=t_*\) の \(x_0=1\) ではイデアルが
+\[
+ \left(
+ x_1-\frac{159}{71}x_2x_3,\quad
+ x_2^2-\frac{100039}{176967},\quad
+ x_3^2-\frac{116582}{699441}
+ \right)
+\]
+となり，残る三つのchartは空である．
+これは \(y_*\) とその四次数体の共役からなる四つの被約幾何点を与える．
+全ての場合で，表の \(y\) におけるrankは2で，
+そのkernelは \(L\) の列空間に一致することも確認する．
+以下の全次数の議論に，これらの点の全点性は必要ない．
 
 \[
- T=U_2\otimes U_3\otimes U_0,\qquad
- J=(\overline R_2\otimes U_0)+(U_2\otimes\overline R_3),\qquad
- W=T/J
+ T=U_j\otimes U_{j+1}\otimes U_{j+2},\qquad
+ J=(\overline R_j\otimes U_{j+2})+(U_j\otimes\overline R_{j+1}),
+ \qquad W=T/J
 \]
 と置く．\(T\) は16次元である．コードは \(J\) の生成行列
 \[
- \bigl(\overline R_2\otimes I_2\mid
-                 I_2\otimes\overline R_3\bigr)
+ \bigl(\overline R_j\otimes I_2\mid
+                 I_2\otimes\overline R_{j+1}\bigr)
 \]
-のrankが12であることを確認するので，\(\dim_KW=4\) である．
+が \(16\times24\) 行列でrank12を持つことを確認するので，
+\(\dim_KW=4\) である．
 各 \(U_i\) に上の射影行列に対応する座標基底を取ると，
-\(W\otimes U_1\) の基底は位置順 \((2,3,0,1)\) の語
+\(W\otimes U_{j+3}\) の基底は位置順 \((j,j+1,j+2,j+3)\) の語
 \[
  (1,2,0,0),\quad(1,2,1,0),\quad
  (1,3,0,0),\quad(1,3,1,0)
 \]
 の類として選べる．ここで各文字は0から始まる座標番号である．
 
-全次数の主張を確認する．位置2から出る長さ \(4n\) の自由道空間は
-\((T\otimes U_1)^{\otimes n}\) である．
-残る二次関係 \(\overline R_2,\overline R_3\) は，必ず一つの
-四歩ブロックの \(U_2\otimes U_3\otimes U_0\) の内部に入る．
-\(U_0\otimes U_1\) と，ブロック境界の \(U_1\otimes U_2\) では
+全次数の主張を確認する．位置 \(j\) から出る長さ \(4n\) の自由道空間は
+\((T\otimes U_{j+3})^{\otimes n}\) である．
+残る二次関係 \(\overline R_j,\overline R_{j+1}\) は，必ず一つの
+四歩ブロックの \(U_j\otimes U_{j+1}\otimes U_{j+2}\) の内部に入る．
+\(U_{j+2}\otimes U_{j+3}\) と，ブロック境界の \(U_{j+3}\otimes U_j\) では
 関係が零である．従って，この道空間に入る関係イデアルは厳密に
 \[
  \sum_{b=1}^n
- (T\otimes U_1)^{\otimes(b-1)}
- \otimes(J\otimes U_1)
- \otimes(T\otimes U_1)^{\otimes(n-b)}
+ (T\otimes U_{j+3})^{\otimes(b-1)}
+ \otimes(J\otimes U_{j+3})
+ \otimes(T\otimes U_{j+3})^{\otimes(n-b)}
 \]
 となる．体上のテンソル積を取って割ると，
-\((e_2Qe_2)_{4n}\cong(W\otimes U_1)^{\otimes n}\) を得る．
+\((e_jQe_j)_{4n}\cong(W\otimes U_{j+3})^{\otimes n}\) を得る．
 積はブロックの連結なので，これが表示した自由テンソル代数の同型である．
-\(U_1\) は固定した一次元テンソル因子として扱っており，
+\(U_{j+3}\) は固定した一次元テンソル因子として扱っており，
 その矢を可逆にしてはいない．元の代数からの全射と体拡大で次元が変わらないことから，
 全ての \(n\) について指数的な下界が従う．
-また元の折り畳み代数 \(B\) の始点2の四語 \(1200,1210,1300,1310\) は，
+また \(L\) の上二行は \(I_2\)，\(y_0=1\) だから，
+元の折り畳み代数 \(B\) の始点 \(j\) の四語 \(1200,1210,1300,1310\) は，
 上の射影によってそのまま自由cornerの四生成元へ写る．
 従ってこれらの有理語は，\(B\) 自身でも四生成元の自由部分代数を生成する．
 
@@ -217,24 +271,25 @@ Hilbert級数の仮定は必要ない．
 
 もし \(B\) が \(Z(B)\) 上有限なら，\(B_K\) は \(Z(B)\otimes K\) 上有限で，
 商 \(Q\) もその中心的な像上有限である．
-その有限生成元を左右から \(e_2\) で挟むと，\(e_2Qe_2\) は
-\(e_2\operatorname{im}(Z(B)\otimes K)e_2\) 上有限となる．
-この像は自由代数の中心 \(Ke_2\) に含まれるから，
-\(e_2Qe_2\) は有限次元となり矛盾する．
+その有限生成元を左右から \(e_j\) で挟むと，\(e_jQe_j\) は
+\(e_j\operatorname{im}(Z(B)\otimes K)e_j\) 上有限となる．
+この像は自由代数の中心 \(Ke_j\) に含まれるから，
+\(e_jQe_j\) は有限次元となり矛盾する．
 ここで \(Z(B)\otimes K=Z(B_K)\) は仮定していない．
 複素数体上では \(Q\otimes_K\mathbb C\) に同じ議論を直接適用すればよい．
 
-最後に，正次数斉次中心元 \(z\) の像を \(e_2\) で挟むと，
+最後に，正次数斉次中心元 \(z\) の像を \(e_j\) で挟むと，
 自由cornerの中心に属し，かつ正次数なので零である．
-中心性により \(e_2(zQ)e_2=0\) となるから，
+中心性により \(e_j(zQ)e_j=0\) となるから，
 これらの像が生成するイデアルで \(Q\) を割ってもcornerは変わらない．
 元の代数の対応する中心商からこの商への全射があるので，
-任意の正次数中心商にも同じ下界が残る．
+正次数斉次中心元で定める任意の商にも同じ下界が残る．
 \end{proof}
 
-\begin{corollary}[左右Noether性の不存在]
+\begin{corollary}[五つの特殊点における左右Noether性の不存在]
 \label{kod-nonnoetherian}
-複素数体上の \(A(1/2)\) の折り畳み代数は，右Noetherでも左Noetherでもない．
+定理\ref{kod-free-corner}の五つの \(t\) に対して，
+複素数体上の \(A(t)\) の折り畳み代数は，右Noetherでも左Noetherでもない．
 \end{corollary}
 
 \begin{proof}

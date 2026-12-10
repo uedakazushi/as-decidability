@@ -1,0 +1,120 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.12
+\subsection{第五の境界点と内部次数四の最初の障害}
+\label{kst-section}
+
+定理\ref{kro-rank-locus}の第五点
+\[
+ t_*=\frac{36107}{31164}
+\]
+は，四点の遅い障害とは異なる低次数の退化を持つ．
+二項係数型Frobenius双対の候補空間には属するが，
+そのKoszul完全性は内部次数4で既に破れる．
+
+\begin{proposition}[内部次数四に現れる最初の対角外Tor]
+\label{kst-first-obstruction}
+\(A_*=A(t_*)\)，\(E_*=A_*^!\) とする．
+\(E_*\) は各始点でHilbert列 \(1,4,6,4,1\) を持つ二次Frobenius代数である．
+全始点 \(i\) で
+\[
+ \bigl(\dim(A_*)_{i,i+n}\bigr)_{n=0}^{7}
+   =(1,4,10,20,36,68,132,260)
+\]
+となる．\(A_*\)側と\(E_*\)側の右Koszul複体は内部次数3以下で完全であり，
+内部次数4の唯一のホモロジーは，両方とも各始点の
+\[
+ H_2(K(A_*))_{i,4}\cong\mathbb C,\qquad
+ H_2(K(E_*))_{i,4}\cong\mathbb C
+\]
+である．従って
+\[
+ E_*\in U_3\setminus U_4,\qquad
+ \dim e_i\Tor^{A_*}_{3,4}(S,S)
+ =\dim e_i\Tor^{E_*}_{3,4}(S,S)=1
+\]
+となる．ここでTorの式は四周期の折り畳みで読み，\(S\) は次数零環である．
+四次中心の文字別次元は \(2,2,0,0\) である．
+\end{proposition}
+
+\begin{proof}
+\path{code/verify_klein_early_obstruction.py}は，
+\(t=t_*\) を入力テンソルへ代入してから六つの関係を選ぶ．
+その全位置への挿入により有理数上の道の商を構成し，
+有限双対の各次元と最高次数への全Frobenius対合を検査する．
+両Koszul複体の微分は双対乗法から構成し，
+各始点・文字成分で \(d^2=0\) と全rankを検査する．
+内部次数3までの完全性と次数4の表示したホモロジーが得られるので，
+補題\ref{kbc-truncated-koszul}が最初の対角外Torを与える．
+中心の次元は次数4,5の実際の商における交換子行列の核から計算する．
+既定の検証範囲は内部次数6であり，
+\texttt{--maximum 7}により表示したHilbert列の最後の項も再生成できる．
+有限表を全Hilbert級数の公式へ外挿してはいない．
+\end{proof}
+
+\begin{proposition}[第五点の単純torsionと相対bar模型]
+\label{kst-simple-torsion}
+\(D=\mathbb Q[t]_{(t-t_*)}\)，\(u=t-t_*\) とする．
+この局所環上の入力族では，各始点 \(i\) について
+\[
+ A_{i,i+4}\cong D^{35}\oplus D/(u).
+\]
+二次双対 \(E\) の内部次数4，始点 \(i\) の相対reduced bar複体は，
+可縮部分を除くと
+\[
+ D^{35}[4]\oplus[\,D\xrightarrow{u}D\,]
+\]
+と同型である．二項複体のホモロジー次数は \(4\to3\) であり，
+特殊fiberの一次Bocksteinは \(\mathbb Q^{36}\to\mathbb Q\) の全射となる．
+\end{proposition}
+
+\begin{proof}
+次数3までの一般fiberと特殊fiberの次元は一致するので，
+関係のsuffix表示\eqref{klo-suffix-presentation}を \(D\) 上で使える．
+次数4の表示行列は \(D^{60}\to D^{80}\) で，一般rank45，特殊rank44である．
+従って非単元Smith因子は一つだけである．同じ検証コードは
+\(\mathbb F_{1009}[\varepsilon]/(\varepsilon^2)\) 上で
+\(t=t_*+\varepsilon\) と置き，特殊rank44と一次normal rank1を
+全始点で確認する．非零な一次小行列式は，始点順に
+\[
+ 254,\quad17,\quad969,\quad357\pmod{1009}
+\]
+である．入力係数と導関数の全分母は同法で可逆であり，次数3以下の
+残余一次関係も零である．補題\ref{klo-normal-good-reduction}と
+\ref{klo-normal-map}により，Smith因子の消滅次数は1となる．
+
+\(E\) の各次数成分も一般fiberと特殊fiberの次元が一致して自由である．
+前命題から，その内部次数4のbarホモロジーは特殊fiberで
+ホモロジー次数4に36次元，次数3に1次元，その他は零となる．
+一般fiberはKoszulなので次数4に35次元だけを持つ．
+補題\ref{klo-bar-torsion}によるtorsionの双対性と
+補題\ref{klo-bockstein-model}を用いると，表示した相対模型を得る．
+\end{proof}
+
+\begin{corollary}[第五点の中心深さと四つの遅い境界点との区別]
+\label{kst-depth-and-distinction}
+\(B_*\) を \(A_*\) の折り畳みとすると，全始点 \(i\) について
+\[
+ \dim\bigl(\underline{\Ext}^1_{B_*}({}_{B_*}s_i,B_*)_2
+                       e_{i+2}\bigr)=10 .
+\]
+従って \(B_*\) は正次数中心元による長さ2の正則列を持たない．
+また \(A_*\) は，
+\[
+ A(1/2),\quad A(14/25),\quad A(4/3),\quad A(25/21)
+\]
+のいずれとも，
+indexed同型でもshift同値でもない．
+\end{corollary}
+
+\begin{proof}
+同じ検証コードは，全始点で
+\[
+ \dim H_3(K^{\mathrm r}(s_i))_6=10
+\]
+を確認する．補題\ref{kod-homology-ext}により，これは内部次数2，
+右終点 \(i+6\equiv i+2\pmod4\) の表示した左Extと同じである．
+補題\ref{mic-depth-two}を適用すれば中心正則列は存在しない．
+他の四点では全始点の次数4成分が35次元なのに対し，
+\(A_*\) では36次元である．この数はindexed同型と添字の平行移動で
+保たれるので，最後の主張を得る．
+\end{proof}

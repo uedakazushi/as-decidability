@@ -1,0 +1,264 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.12
+\subsection{境界fiberの同型不変量と有限次元加群の埋込み}
+\label{kbi-section}
+
+四つの次数七の非Koszul点では，最初のHilbert偏差と
+自由cornerの大きさが一致する．しかし，これらは同一のindexed代数を
+異なる基底や始点で表示したものではない．
+四階テンソルの有限な縮約から得る有理不変量で，任意の線型基底変更を
+含めて四点を区別する．以下の不変量の変換則は体積形式と微分の連鎖律に
+基づく一般論であり，その原理自体の新規性は主張しない．
+
+\paragraph{四次相対不変量とその勾配．}
+四つの四次元ベクトル空間のテンソル
+\[
+ T\in V_0\otimes V_1\otimes V_2\otimes V_3
+\]
+を考える．各空間の基底を固定し，\(\epsilon_{0123}=1\) となる
+交代記号を \(\epsilon\) と書く．
+\begin{equation}
+ \label{kbi-epsilon-invariant}
+ I(T)=\frac{1}{4!}
+ \sum_{\mathbf i,\mathbf j,\mathbf k,\boldsymbol\ell}
+ \epsilon_{\mathbf i}\epsilon_{\mathbf j}
+ \epsilon_{\mathbf k}\epsilon_{\boldsymbol\ell}
+ \prod_{\nu=1}^{4}T_{i_\nu j_\nu k_\nu\ell_\nu}
+\end{equation}
+と置く．各多重添字は \(\{0,1,2,3\}^4\) を走る．
+これは四つの体積形式で四コピーを縮約した四次多項式である．
+
+\((0,1)\mid(2,3)\) の順で平坦化した \(16\times16\) 行列を
+\(W=W(T)\) とし，
+\[
+ G_{(i,j),(k,\ell)}(T)=\frac{\partial I}{\partial T_{ijk\ell}}(T),
+ \qquad C(T)=W(T)G(T)^{\mathsf T}
+\]
+と定める．\(I(T)\neq0\) の開集合上で
+\begin{equation}
+ \label{kbi-rational-invariant}
+ J(T)=\frac{\operatorname{tr}(C(T)^2)}{I(T)^2}
+\end{equation}
+を考える．
+
+\begin{lemma}[射影的な基底変更と二歩移動に対する不変性]
+\label{kbi-covariance}
+\(J(T)\) は \(\prod_{i=0}^3\mathrm{GL}(V_i)\) の作用および
+\(T\) の非零scalar倍に不変である．
+また，二つのテンソル因子対を交換する
+\[
+ T_{ijk\ell}\longmapsto T_{k\ell ij},
+ \qquad W\longmapsto W^{\mathsf T}
+\]
+によっても変わらない．
+\end{lemma}
+
+\begin{proof}
+\(g_i\in\mathrm{GL}(V_i)\)，
+\[
+ L=g_0\otimes g_1,\qquad R=g_2\otimes g_3,\qquad
+ \chi=\prod_{i=0}^3\det g_i
+\]
+とする．変換後の量をprimeで表すと，
+体積形式の変換から
+\[
+ W'=LWR^{\mathsf T},\qquad I(T')=\chi I(T)
+\]
+を得る．勾配を
+\(dI_T(\delta W)=\operatorname{tr}(G(T)^{\mathsf T}\delta W)\)
+で読むと，連鎖律により
+\[
+ G(T')=\chi L^{-\mathsf T}G(T)R^{-1},\qquad
+ C(T')=\chi LC(T)L^{-1}.
+\]
+従って式\eqref{kbi-rational-invariant}の分子と分母はともに
+\(\chi^2\) 倍され，商は変わらない．
+独立に次数を見ると，\(T\mapsto\lambda T\) により
+\(I,G,C\) はそれぞれ \(\lambda^4,\lambda^3,\lambda^4\) 倍となるので，
+テンソルの生成する直線だけから \(J\) が定まることも分かる．
+
+二つの因子対の交換は式\eqref{kbi-epsilon-invariant}の
+四つの交代記号を並べ替えるだけなので \(I\) を保ち，
+勾配は転置される．さらに
+\[
+ \operatorname{tr}\bigl((W^{\mathsf T}G)^2\bigr)
+ =\operatorname{tr}\bigl((G^{\mathsf T}W)^2\bigr)
+ =\operatorname{tr}\bigl((WG^{\mathsf T})^2\bigr)
+\]
+だから \(J\) も保たれる．
+\end{proof}
+
+\begin{theorem}[四つの次数七障害点は互いにshift非同型]
+\label{kbi-four-distinct}
+\[
+ \mathcal D=\left\{\frac12,\frac{14}{25},\frac43,\frac{25}{21}\right\}
+\]
+とする．異なる \(a,b\in\mathcal D\) と任意の整数 \(r\) に対し，
+\[
+ A(a)\not\cong A(b)(r)
+\]
+である．同型は本稿のindexed同型を意味し，
+矢空間の基底変更を対角行列や文字置換に制限しない．
+\end{theorem}
+
+\begin{proof}
+二次代数の同型は，二次双対の次数四成分の双対
+\[
+ (E_{i,i+4})^\vee
+ \subset V_i\otimes V_{i+1}\otimes V_{i+2}\otimes V_{i+3}
+\]
+を自然に移す．四点ではこの部分空間は一次元である．
+入力テンソル \(W(a)\) が始点0のこの直線を張り，
+\(W(a)^{\mathsf T}\) が始点2の直線を張ることは，
+二次双対の道の商と積から厳密に確認できる．
+従って補題\ref{kbi-covariance}の \(J\) は，同型に対して不変である．
+この自然性は4周期の基底変更を仮定しない．
+任意のindexed同型の，該当する四つの矢空間上の制限だけで十分である．
+
+命題\ref{kbc-nonkoszul-boundary}の次数七Hilbert偏差の始点は
+\(a=1/2,14/25\) では2，\(a=4/3,25/21\) では0である．
+各族は4周期なので，同型が存在するなら \(r\) は偶数でなければならず，
+\(r=0,2\pmod4\) だけを考えればよい．
+後者に対する不変性も前補題で示した．
+
+式\eqref{kpf-input}の入力テンソルをそのまま用いた厳密計算は，次の値を与える．
+表は有理数値を素数1009で還元して記したものであり，
+有限体上の軌道分類を仮定しているのではない．
+\begin{equation}
+ \label{kbi-invariant-table}
+ \begin{array}{c|c|c|c}
+ a&\text{次数七の例外始点}&I(W(a))\bmod1009&J(W(a))\bmod1009\\\hline
+ 1/2&2&394&544\\
+ 14/25&2&444&435\\
+ 4/3&0&448&880\\
+ 25/21&0&668&332
+ \end{array}
+\end{equation}
+全ての入力係数の分母は1009と互いに素で，
+表示した \(I\) の剰余値も非零である．
+四つの \(J\) の剰余値が異なるため，元の有理数値も互いに異なる．
+複素数上の同型があればこれらの有理数値は厳密に等しくなるはずなので，
+求める非同型性が従う．
+
+\path{code/verify_klein_boundary_invariants.py}は，
+二次双対の次数四の直線と入力テンソルとの比例を確認し，
+\(I,G,J\) の全有理数値を出力する．
+\(K\) の文字次数を利用した計算と，
+式\eqref{kbi-epsilon-invariant}の全置換を走る計算を別々に行い，
+値と全勾配の一致を検査する．
+さらに，\(K\) の文字次数を保たない四つの具体的基底変更で，
+証明に用いた \(I,G,C,J\) の変換式を有理数上で確認する．
+scalar倍および転置の等式も検査する．
+再現コマンドは
+\begin{verbatim}
+python code/verify_klein_boundary_invariants.py \
+  --certificate-json build/klein-boundary-invariants-certificate.json
+\end{verbatim}
+である．変換則の一般的な証明と，特定入力での有限検査を区別している．
+\end{proof}
+
+\begin{corollary}[五つの異なる非AS境界fiber]
+\label{kbi-five-distinct}
+\[
+ \mathcal D_*=\mathcal D\cup\left\{\frac{36107}{31164}\right\}
+\]
+の五つのfiberは，indexed同型および任意のindex shiftに関して互いに異なる．
+\end{corollary}
+
+\begin{proof}
+四点間は前定理による．第五点では全始点で
+\(\dim A_{i,i+4}=36\) であることが
+命題\ref{kst-first-obstruction}で示される．
+残る四点の同じ次元は全始点で35なので，
+第五点はいかなるshiftによってもそれらと同型にならない．
+\end{proof}
+
+\paragraph{自由cornerによる有限次元加群の厳密な埋込み．}
+ここからは次数を忘れた通常の右加群を扱う．
+\(\operatorname{mod}_{\mathrm{fd}}R\) は体上有限次元な右 \(R\)-加群の圏とする．
+
+\begin{lemma}[有限自由corner誘導]
+\label{kbi-corner-induction}
+体 \(k\) 上の代数 \(Q\) と冪等元 \(e\) に対し，\(F=eQe\) とする．
+\(eQ\) が左 \(F\)-加群として有限自由なら，
+\[
+ \operatorname{Ind}_e:
+ \operatorname{mod}_{\mathrm{fd}}F
+ \longrightarrow\operatorname{mod}_{\mathrm{fd}}Q,\qquad
+ M\longmapsto M\otimes_F eQ
+\]
+は完全かつ充満忠実である．
+左自由階数を \(m\) とすると
+\(\dim_k\operatorname{Ind}_e(M)=m\dim_kM\) である．
+\end{lemma}
+
+\begin{proof}
+有限自由性から，テンソルは完全であり有限次元性と表示した次元を保つ．
+この誘導は \(N\mapsto Ne\) の左随伴で，
+\[
+ \bigl(N\otimes_FeQ\bigr)e\cong N\otimes_F(eQe)\cong N
+\]
+となる．従って
+\[
+ \Hom_Q(M\otimes_FeQ,N\otimes_FeQ)
+ \cong\Hom_F(M,N)
+\]
+を得る．
+\end{proof}
+
+\begin{corollary}[五つの境界fiberの有限次元加群圏]
+\label{kbi-wild-embedding}
+\(a\in\mathcal D_*\) とし，\(B(a)\) を \(A(a)\) の複素数体上の折り畳みとする．
+完全充満忠実な関手
+\[
+ \operatorname{mod}_{\mathrm{fd}}\mathbb C\langle X,Y\rangle
+ \longrightarrow\operatorname{mod}_{\mathrm{fd}}B(a)
+\]
+が存在する．像は，同型類と直既約性を反映し保存する．
+入力加群の次元を \(n\)，自由cornerの頂点を \(j\) とすると，
+像の頂点 \(j,j+1,j+2,j+3\) における次元は
+\[
+ (n,2n,4n,4n)
+\]
+であり，全次元は \(11n\) である．
+\end{corollary}
+
+\begin{proof}
+定理\ref{kod-free-corner}の商 \(Q\) と \(e=e_j\) を用い，
+\(F=eQe\cong\mathbb C\langle u_1,u_2,u_3,u_4\rangle\) とする．
+頂点 \(j\) からの四歩ブロックの途中で止めた空間は，順に
+\[
+ P_0=\mathbb C,\qquad P_1=U_j,\qquad
+ P_2=(U_j\otimes U_{j+1})/\overline R_j,
+\]
+\[
+ P_3=
+ (U_j\otimes U_{j+1}\otimes U_{j+2})/
+ (\overline R_j\otimes U_{j+2}
+       +U_j\otimes\overline R_{j+1})
+\]
+である．表\ref{kod-free-corner-data}の関係階数とブロック階数から，
+これらの次元は \(1,2,4,4\) となる．
+ブロック境界をまたぐ関係が零なので，全次数の道の分解は
+\[
+ eQe_{j+r}\cong F\otimes_{\mathbb C}P_r\qquad(0\leq r\leq3)
+\]
+という左 \(F\)-加群の同型を与える．
+従って \(eQ\) は自由階数11であり，前補題を適用できる．
+
+全射
+\[
+ F\longrightarrow\mathbb C\langle X,Y\rangle,\qquad
+ (u_1,u_2,u_3,u_4)\longmapsto(X,Y,0,0)
+\]
+に沿うinflation，前補題の誘導，および \(B(a)\twoheadrightarrow Q\)
+に沿うinflationを順に合成する．
+全射に沿うinflationも完全充満忠実なので，求める関手を得る．
+充満忠実性は同型を反映し，自己準同型環を保つため直既約性も保つ．
+頂点ごとの次元は左自由分解から従う．
+\end{proof}
+
+この系は，同時相似で分類される二つの任意の行列の問題が，
+非AS境界fiberの通常の有限次元加群の分類に完全忠実に含まれることを表す．
+次数付き加群に関する主張ではなく，AS正則代数そのもののindexed同型分類や，
+その有限決定可能性・決定不能性についての結論でもない．

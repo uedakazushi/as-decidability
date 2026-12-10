@@ -21,3 +21,6 @@ verify:
 	python3 code/verify_klein_obstruction_cycles.py
 	python3 code/verify_klein_obstruction_growth.py
 	python3 code/verify_klein_free_corner.py
+	python3 code/verify_klein_rank_locus.py
+	python3 code/verify_klein_early_obstruction.py
+	python3 code/verify_klein_boundary_invariants.py

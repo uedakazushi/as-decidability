@@ -1,0 +1,313 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.12
+\subsection{評価階数の有限消去と五つの増大障害}
+\label{kro-section}
+
+式\eqref{kpf-input}の族では，二次関係の評価行列のrankが2以下となる
+パラメータを全て決定できる．この条件は，低次数のHilbert函数の変化を
+検出するだけでなく，自由代数となるcornerを持つ商を与える．
+まず，この帰結に必要なテンソルの仮定と商の構成を明記する．
+
+\begin{lemma}[低階数の評価から自由cornerを作る条件]
+\label{kro-rank-free-corner}
+\(F\)を標数零の体，\(V=F^4\)とし，四つの矢空間\(V_i\)を
+固定した基底で\(V\)と同一視する．テンソル
+\(w\in V_0\otimes V_1\otimes V_2\otimes V_3\)が次を満たすとする．
+\begin{enumerate}
+ \item \((01)\mid(23)\)のflatteningの階数は6である．その列空間を
+ \(R_0\subset V_0\otimes V_1\)，行空間を
+ \(R_2\subset V_2\otimes V_3\)とする．
+ \item 偶位置交換に対して\(w_{ijkl}=w_{kjil}\)である．
+ \item 残る関係は，固定した同一視のもとで
+ \(R_1=\tau R_0\subset V_1\otimes V_2\)，
+ \(R_3=\tau R_2\subset V_3\otimes V_0\)である．
+ ここで\(\tau\)は二因子の交換である．
+\end{enumerate}
+これらの二次関係で定まる4周期の折り畳み代数を\(B\)とする．
+非零\(y\in V_1^{\vee}\)に対して評価写像
+\[
+ M_1(y):V_2^{\vee}\longrightarrow R_1^{\vee},\qquad
+ l\longmapsto\bigl(r\longmapsto(y\otimes l)(r)\bigr)
+\]
+の階数が\(r\leq3\)であるとする．\(\ell=4-r\)と置くと，
+\(B\)には矢空間の次元が\((\ell,1,\ell,4)\)である次数付き商\(Q\)があり，
+\[
+ e_2Qe_2\cong T_F(W),\qquad
+ \deg W=4,\qquad \dim_FW\geq\ell^2
+\]
+となる．特に\(r\leq2\)なら，自由生成元が少なくとも四つある．
+同様に，\(M_3(y)\)の階数が\(r\)なら，添字を2だけ巡回させた商により
+\(e_0Qe_0\cong T_F(W)\)，\(\dim_FW\geq(4-r)^2\)を得る．
+\end{lemma}
+
+\begin{proof}
+\(L=\ker M_1(y)\subset V^{\vee}\)，\(U=L^{\vee}\)と置き，
+\(\pi:V\twoheadrightarrow U\)を制限写像とする．
+矢空間の全射を，位置0から順に
+\[
+ \pi_0=\pi,\qquad \pi_1=y:V\twoheadrightarrow F,
+ \qquad\pi_2=\pi,\qquad\pi_3=\operatorname{id}_V
+\]
+と選ぶ．\(R_1=\tau R_0\)と\(L\)の定義から，
+\(\overline R_0=(\pi\otimes y)R_0=0\)，
+\(\overline R_1=(y\otimes\pi)R_1=0\)である．
+\[
+ S=(\pi\otimes\operatorname{id}_V)R_2\subset U\otimes V
+\]
+と書けば，残る二つの関係像は\(S,\tau S\)となる．
+
+ここで\(\dim S\leq6-r\)であることが重要である．
+flatteningの階数6という仮定は，\(w\in R_0\otimes R_2\)の誘導写像
+\(R_0^{\vee}\to R_2\)が同型であることを意味する．
+従って縮約写像
+\[
+ \Phi_y:V_0^{\vee}\longrightarrow R_2,\qquad
+ x\longmapsto w(x,y,-,-)
+\]
+の階数は，\(R_0\xrightarrow{\operatorname{id}\otimes y}V_0\)の階数，
+すなわち\(M_1(y)\)の階数\(r\)に等しい．
+任意の\(l\in L\)について\(w(l,y,-,-)=0\)である．
+偶位置交換を使うと，任意の\(x\in V_0^{\vee}\)，\(v\in V_3^{\vee}\)に対して
+\[
+ w(x,y,l,v)=w(l,y,x,v)=0
+\]
+となる．従って\(\operatorname{im}\Phi_y\)は
+\(R_2\to U\otimes V\)の核に含まれ，主張した上界を得る．
+
+\[
+ T=U\otimes V\otimes U,\qquad
+ J=S\otimes U+U\otimes\tau S,\qquad W=T/J
+\]
+と置く．\(T^{\vee}\)のうち，外側二因子の交換で不変な部分空間は
+\(\operatorname{Sym}^2(U^{\vee})\otimes V^{\vee}\)と同一視でき，
+次元は\(4\ell(\ell+1)/2\)である．その元について，
+\(S\otimes U\)を消す条件と\(U\otimes\tau S\)を消す条件は同じである．
+前者が課す線型条件は高々\(\ell\dim S\)個なので，
+\[
+ \dim W=\dim J^{\perp}
+ \geq\frac{4\ell(\ell+1)}2-\ell(6-r)
+ =\ell^2.
+\]
+
+最後に全次数のcornerを同定する．位置2からの長さ\(4n\)の自由道空間は
+\((T\otimes F)^{\otimes n}\)である．位置2と3の関係\(S,\tau S\)は
+各四歩ブロック内の\(T\)にのみ入り，位置0と1では関係が零である．
+従ってこの道空間内の関係イデアルは，いずれか一つの\(T\)因子を
+\(J\)に置き換えた部分空間の和に正確に一致する．その商は\(W^{\otimes n}\)で，
+積はブロックの連結である．よって\(e_2Qe_2\cong T_F(W)\)となる．
+一次元の矢を可逆化する操作は用いていない．
+添字を2だけ巡回させても偶位置交換とflatteningの仮定は保たれるため，
+\(M_3\)の場合も同じ証明が適用できる．
+\end{proof}
+
+\paragraph{この族の評価行列．}
+以下は\(\mathbb C\)上で，\(t\ne5/3,142/159\)とする．
+\(R_i(t)\)の第一引数を\(x=[x_0:x_1:x_2:x_3]\)で評価した
+\(6\times4\)行列を\(M_i(x;t)\)とし，
+\[
+ D_i(t)=V_{\mathbb P^3}\bigl(I_3(M_i(x;t))\bigr)
+\]
+を全三次小行列式で定まる射影部分スキームとする．
+その点がrank2以下の評価点であり，通常の点スキームを定める
+四次小行列式の条件より強い．
+\[
+ c=123/196,\qquad \beta=(1065t-795)/(159t-142)
+\]
+と置く．関係の基底を文字次数\(0,0,1,1,2,3\)の順に取り，
+\[
+ P_h(x)=\operatorname{diag}(x_h,x_{1\mathbin{\oplus}h},
+ x_{2\mathbin{\oplus}h},x_{3\mathbin{\oplus}h})
+\]
+を用いると，評価行列は
+\begin{equation}
+\label{kro-evaluation-matrix}
+ M_i(x;t)=
+ \begin{pmatrix}
+  C_iP_0(x)\\
+  H_iP_1(x)\\
+  d_iP_2(x)\\
+  f_iP_3(x)
+ \end{pmatrix}
+\end{equation}
+となる．上の最初の二つのブロックはそれぞれ二行を表し，係数は
+\[
+ C_0=C_1=\begin{pmatrix}t&5&3&14\\1&3&6&25\end{pmatrix},
+ \qquad
+ C_2=C_3=\begin{pmatrix}t&1&4&5\\5&3&15&21\end{pmatrix},
+\]
+\[
+ \begin{aligned}
+ H_0&=\begin{pmatrix}1&c&5&4\\\beta&5&21&15\end{pmatrix},&
+ H_1&=\begin{pmatrix}c&1&4&5\\5&\beta&15&21\end{pmatrix},\\
+ H_2&=\begin{pmatrix}5&c&14&3\\\beta&1&25&6\end{pmatrix},&
+ H_3&=\begin{pmatrix}c&5&3&14\\1&\beta&6&25\end{pmatrix},
+ \end{aligned}
+\]
+\[
+ \begin{array}{c|c|c}
+ i&d_i&f_i\\\hline
+ 0&(4,14,2,10)&(5,3,3,2)\\
+ 1&(2,10,4,14)&(2,3,3,5)\\
+ 2&(3,5,2,3)&(14,4,10,2)\\
+ 3&(2,3,3,5)&(2,10,4,14)
+ \end{array}
+\]
+である．これらは式\eqref{kpf-input}のテンソルから直接得られる．
+各文字次数0,1の二行は，パラメータによらず非零な小行列式を持つ．
+文字次数2,3の各関係も非零なので，これらは入力開集合の全点で
+六次元関係空間の基底を与える．
+
+\begin{theorem}[全パラメータにおける低階数評価の分類]
+\label{kro-rank-locus}
+\[
+ t_*=\frac{36107}{31164},\qquad
+ \Sigma=\left\{\frac12,\frac{14}{25},\frac43,\frac{25}{21},t_*\right\}
+\]
+と置く．入力開集合\(\mathbb A^1_{\mathbb C}\setminus\{5/3,142/159\}\)で
+\(D_0(t)=D_2(t)=\varnothing\)は常に成り立ち，
+\[
+ \bigcup_{i=0}^3D_i(t)\ne\varnothing
+ \quad\Longleftrightarrow\quad t\in\Sigma.
+\]
+非空のfiberは全て\(x_0\ne0\)に含まれる．
+\(x_0=1\)とし，残る座標を\((a,b,c')=(x_1,x_2,x_3)\)と書くと，
+四つのfiberのイデアルは
+\begin{equation}
+\label{kro-two-point-fibres}
+ \begin{array}{c|c|c|c}
+ t&i&I(D_i(t))&\deg D_i(t)\\\hline
+ 1/2&1&(a,c',b^2-1/3)&2\\
+ 14/25&1&(a,b,(c')^2-1/10)&2\\
+ 4/3&3&(a,c',b^2-1/2)&2\\
+ 25/21&3&(a,b,(c')^2-5/3)&2
+ \end{array}
+\end{equation}
+である．\(t=t_*\)では，残る二つの非空fiberが
+\begin{align}
+ \label{kro-star-one}
+ I(D_1(t_*))&=
+ \left(a^2-\frac{2313578}{4896087},\
+       b^2-\frac{100039}{176967},\
+       c'-\frac{1113}{1409}ab\right),\\
+ \label{kro-star-three}
+ I(D_3(t_*))&=
+ \left(a^2-\frac{7623}{5618},\
+       b^2-\frac{497}{2809},\
+       c'-\frac{53}{21}ab\right)
+\end{align}
+で与えられる．それぞれ被約な四点で，全座標が非零である．
+表示した全ての点で評価行列のrankはちょうど2であり，
+この他のfiberは空である．
+\end{theorem}
+
+\begin{proof}
+まずパラメータを有限個に絞る．\(x\)のsupportを
+\(\{j:x_j\ne0\}\)とする．supportが一つなら，文字次数0,1,2,3の
+各一行に異なる列の非零成分があるためrankは4である．
+supportが三つなら，そのうち少なくとも二つは\(\{1,2,3\}\)に入る．
+\(C_i\)のこれらの列対における小行列式は全て非零定数なので，
+最初の二行は独立である．この二行は欠けた座標の列で零だが，
+文字次数2の行はその列で非零となる．従ってrankは少なくとも3である．
+
+supportが二つで，最初の二行が独立であると仮定する．
+その行空間は同じ二座標に支持される．ところが，二元部分集合が
+\(j\mapsto j\mathbin{\oplus}2\)と\(j\mapsto j\mathbin{\oplus}3\)の
+両方で不変になることはない．文字次数2または3の行がsupportの外に
+非零成分を持つので，やはりrankは少なくとも3となる．
+従ってrank2以下なら，supportに対応する\(C_i\)の二次小行列式は零である．
+列対を\(01,02,03,12,13,23\)の順に並べると，これらは
+\begin{equation}
+\label{kro-diagonal-minors}
+ \begin{array}{c|rrrrrr}
+ i=0,1&3t-5&3(2t-1)&25t-14&21&83&-9\\
+ i=2,3&3t-5&5(3t-4)&21t-25&3&6&9
+ \end{array}
+\end{equation}
+である．\(3t-5\ne0\)だから，supportが二つの場合の候補は，
+\(i=0,1\)では\((t,\operatorname{supp}x)=(1/2,\{0,2\})\)，
+\((14/25,\{0,3\})\)，\(i=2,3\)では
+\((4/3,\{0,2\})\)，\((25/21,\{0,3\})\)だけである．
+
+全座標が非零の場合を考える．\(C_i\)と\(H_i\)に由来する二つの
+二次元行空間は，rank2以下という仮定のもとで一致する．
+従ってそれらのPl\"ucker座標は比例する．列対01と23では，
+\((x_0,x_1,x_2,x_3)\)を\((x_1,x_0,x_3,x_2)\)に取り替えても
+小行列式の座標因子はそれぞれ\(x_0x_1,x_2x_3\)のままである．
+係数小行列式の比を取ると
+\[
+ \frac{\det(H_i)_{01}}{\det(C_i)_{01}}
+ =(-1)^i\frac{8275}{196(159t-142)},\qquad
+ \frac{\det(H_i)_{23}}{\det(C_i)_{23}}=(-1)^i.
+\]
+全ての分母はこの場合非零なので，両者の一致から
+\(196(159t-142)=8275\)，すなわち\(t=t_*\)を得る．
+入力行列の言葉では，これは \(\det S'(t)=-\det S(t)\) という条件である．
+実際，直接計算で
+\[
+ \det S(t)+\det S'(t)
+ =\frac{(3t-5)(31164t-36107)}{196(159t-142)}
+\]
+となる．以上で，各\(i\)について候補は三つだけに絞られた．
+
+残る計算は，これら十二組\((i,t)\)における有限な多項式イデアルの
+等式である．式\eqref{kro-evaluation-matrix}の全ての三次小行列式は
+\(\binom63\binom43=80\)個である．
+\path{code/verify_klein_rank_locus.py}は，各候補でこれらを有理数上で構成し，
+\[
+ x_0=\cdots=x_{j-1}=0,\qquad x_j=1\qquad(0\leq j\leq3)
+\]
+という四つのアフィン層のそれぞれでGr\"obner基底を計算する．
+\(j>0\)では全て単位イデアルになる．\(j=0\)では，\(i=0,2\)の
+全候補が単位イデアルとなり，それ以外は正確に
+式\eqref{kro-two-point-fibres}--\eqref{kro-star-three}のイデアルとなる．
+コードは計算したGr\"obner基底と表示した生成系の間で，両方向の包含を
+多項式剰余の零として検査する．全ての入力は式\eqref{kpf-input}から
+再構成され，既存の計算出力を読み込まない．
+
+表示した各二点の環は\(\mathbb C[z]/(z^2-\alpha)\)，\(\alpha\ne0\)である．
+四点の環は二つのこのような環のテンソル積である．従って全て被約であり，
+表示した次数を持つ．最後に，最初の二行のうち第二行と，文字次数1の
+第一行の列対01の二次小行列式を，各表示イデアルで割った剰余は
+全て非零定数になる．従ってrankは1以下にならず，ちょうど2である．
+これで全パラメータにおける必要性，十分性，各fiberのスキーム構造が確定する．
+\end{proof}
+
+\begin{corollary}[五点の指数増大と中心商への障害]
+\label{kro-five-growth}
+\(t\in\Sigma\)なら，\(B(t)\)のある次数付き商は四つ以上の自由生成元を
+持つcornerを持ち，\(A(t)\)は指数増大する．具体的には
+\[
+ \dim_{\mathbb C}A(t)_{j,j+4n}\geq4^n\qquad(n\geq0)
+\]
+が，\(t=1/2,14/25\)では\(j=2\)，\(t=4/3,25/21\)では\(j=0\)，
+\(t=t_*\)では\(j=0,2\)の双方について成り立つ．
+これらの\(A(t)\)はAS正則ではなく，折り畳み\(B(t)\)は
+中心上有限加群でも，左または右Noether代数でもない．
+任意個の正次数斉次中心元で割った商にも，同じ指数的な下界が残る．
+\end{corollary}
+
+\begin{proof}
+この入力族は補題\ref{kro-rank-free-corner}の三条件を満たす．
+前定理の各rank2点へ同補題を適用し，商への全射から次元下界を得る．
+AS正則性の定義に含めた多項式増大とは両立しない．
+二つ以上の生成元を持つ自由代数の中心は基礎体だから，
+\(B(t)\)が中心上有限なら，その商の自由cornerも有限次元となって矛盾する．
+また商と冪等cornerは左右Noether性を保つが，自由代数は左右Noetherではない．
+これらの議論は定理\ref{kod-free-corner}と系\ref{kod-nonnoetherian}の証明と同じであり，
+自由生成元がちょうど四つであることは必要としない．
+
+正次数斉次中心元\(z\)の商\(Q\)への像は，自由cornerの中心に
+正次数で写るので\(e_jze_j=0\)である．中心性から
+\(e_j(zQ)e_j=0\)となり，任意個のそのような元の像で割っても
+自由cornerは変わらない．元の中心商からこの商への全射により，下界が残る．
+\end{proof}
+
+\begin{remark}[この消去で決定した範囲]
+この結果は，全パラメータにおける低階数評価の発生域を決定するものである．
+各射影fiberが被約であることは示したが，パラメータも含めた
+全incidenceスキームの被約性までは主張しない．
+また，\(t\notin\Sigma\)からAS正則性が従うとはまだ主張しない．
+評価行列にrank2以下の点が存在しないことと，全次数のKoszul性の認証は
+別の条件である．第五点\(t_*\)では，最初のKoszul障害が内部次数4に
+現れることも独立に計算できる（命題\ref{kst-first-obstruction}）．
+\end{remark}

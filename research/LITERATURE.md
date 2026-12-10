@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.11。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.12。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -43,6 +43,8 @@ Remark 9.4は通常graded四次元の正則関係空間について可構成性�
 §7.2の一次本文では、Hilbert関数の最初の不一致が次数7となる候補も報告されている。この現象だけを本研究の新規な発見とは扱わず、本文 `kbc-first-koszul-obstruction` は四周期indexedで正しい14641 Frobenius型を保つU₆\U₇の具体的な再現認証として位置付ける。文献の該当候補すべてがこのFrobenius型を満たすかは未確認である。
 
 Theorem 8.3.1は、標数零・通常gradedの既約二次関係族で、一般点の双対Hilbert級数が(1+t)^4、閉包に同じ双対Hilbert級数のKoszul点があるという仮定から、一般点のKoszul性を導く。Remark 8.3.2では一様な有限認識幅の問題を残している。生成点への伝播と、全次数で共通の開集合の存在を同一視しない。本稿の `ccs-boundary-certificate` は既知一般AS点に加え有限中心商を用い、その開条件を満たす全fiberを認証するという追加構造を持つ。
+
+Lemma 5.4およびRemark 5.5の一次本文も確認した。単項関係を持つ商を作り、その語の指数増大または隣接行列から多項式増大を排除する。従って「商への全射から増大率の下界を得る」という原理自体は本研究の新規性ではない。本稿 `kro-rank-free-corner` と `kod-free-corner` は、偶位置対称テンソルの評価kernelを用いた線型の矢商と、indexedな四歩ブロックの自由cornerによりこの方針を実現する。五つの具体fiber、全rank locus、相対bar模型と有理不変量の組合せについて、外部文献との完全な重複調査は未完である。
 
 ## Piontkovski (2003)：Koszul filtration
 
@@ -272,7 +274,7 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 
 Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002。[著者公開PDF](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf) のTheorem 3.2（印刷頁195）とPID係数への説明（196頁）、Proposition 3E.3とCorollary 3E.4（305–306頁）を確認した。有限自由複体の双対コホモロジーがExt¹とHomの短完全列で記述されること、Smith型の二項複体でBocksteinがtorsion指数1を検出することが、今回用いる既知原理である。
 
-本稿 `klo-bar-torsion` は二次双対の次数N成分をbar最上微分の双対の余核と同定し、tors(A_N)=Ext¹_D(H_(N−1),D)を自己完結に証明する。`klo-bockstein-model` はDVR上の隣接二次数の跳躍へ適用し、`klo-first-order-fibers` の有限一次計算で本例の指数を確定する。普遍係数定理、Smith標準形、Bockstein写像自体は新規性の対象ではない。四つの具体的indexed fiberへの適用、明示サイクル、中心深さ障害、自由代数cornerを持つ商の同じ組合せが既出かは未確認である。自由cornerの全次数性は関係がブロック境界を跨がないことから直接証明し、有限次数の表からの推論には用いない。
+本稿 `klo-bar-torsion` は二次双対の次数N成分をbar最上微分の双対の余核と同定し、tors(A_N)=Ext¹_D(H_(N−1),D)を自己完結に証明する。`klo-bockstein-model` はDVR上の隣接二次数の跳躍へ適用し、`klo-first-order-fibers` の有限一次計算で本例の指数を確定する。普遍係数定理、Smith標準形、Bockstein写像自体は新規性の対象ではない。五つの具体的indexed fiberへの適用、明示サイクル、中心深さ障害、自由代数cornerを持つ商、相互非同型性の同じ組合せが既出かは未確認である。自由cornerの全次数性は関係がブロック境界を跨がないことから直接証明し、有限次数の表からの推論には用いない。
 
 ## nc-quadric-surface：有限ambientと幾何的認証
 
