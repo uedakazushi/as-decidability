@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.5
+**AS正則Z代数の有限認識と有効分類** — 2026-12-10 / v0.6
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -34,6 +34,9 @@
 | 商の独立した有限K₂・Hilbert証明書 | 第13節 `k2-periodic-certificate`。有限の代数・像の加群Gröbner基底、有理Hilbert式、周期行列から全分解を認証し、CS行列の有限rank検査でK₂性を得る。固定証明書型の支持は有効可構成。全商での存在は未証明 |
 | 可換・量子超曲面の全係数認証 | 第13節 `tate-commutative-certificate`、`tate-quantum-certificate`。既知Tate理論の明示化。全非零四変数四次式の16×16多項式行列恒等式を35係数のまま厳密検証。量子版は正規性の有限比較と既知color DG理論による |
 | 本質的Gröbner基底の適用制限 | 第13節 `k2-essential-pbw-obstruction`。高次数商に本質的Gröbner基底があれば、二次coverは同じ基底・順序でPBW。Phanの十分条件だけでは非PBW coverへ広がらない |
+| 中心上の有限模型による直接AS認識 | 第14節 `cmc-direct-recognition`。模型を相互写像と所属証拠で認証し、Koszul複体の全完全性を可換加群Gröbner計算で判定。商は不要。固定型の支持は有効可構成 |
+| 非PBWなClifford族の有限認証 | 第15節 `clifford-central-model`、`clifford-non-pbw`。基底変換後も二次PBWでない四次元族が中心上自由階数16。既存as4の具体族と照合済み。例の新規性は主張しない |
+| 非PBW例の四次切断と任意次元のClifford切断 | 第15節 `clifford-computed-certificate`、`fh-general-clifford-certificate`。4D例の16×16曲率行列と8×8因子分解を厳密計算。一般の二次CI双対の指定中心多項式環内の切断にも有限構成法を証明。通常graded・周期1の範囲 |
 | 仮定を外せない具体例 | 第9節。外積代数6変数では二次中心元が次数1,2で単射、次数3で核14。非捩れ楕円Sklyaninは通常gradedの非零二次正規元を持たない |
 
 分類は有限個の同型類の列挙ではなく、有限個の代数的パラメータ空間と同型の必要十分条件を意味する。indexed同型、通常graded同型、shift同値、Zhang twistを区別する。全自己同型を含むモジュライstackの同値は主張しない。
@@ -50,8 +53,11 @@
 - [正規拡大の仮定の検算](code/verify_normal_extensions.py)：外積代数6変数の低次数注入性と高次消滅元を厳密な乗法行列で確認。
 - [三次・四次商のTor検算](code/verify_hypersurface_tor.py)：Fermat超曲面の内部次数1–5の全barホモロジーを有理数上で計算。全次数のK₂認証とは区別。
 - [全四次式のTate証明書](code/verify_tate_certificate.py)：35係数の普遍四次式について、全tailを表す有限行列恒等式とYoneda生成の基底を検証。完全性の根拠は本文の濾過の証明。
+- [非PBW Cliffordの証明書](code/verify_clifford_certificate.py)：双対の146410とFrobenius対合、中心模型の20重なり、高次ホモトピー、曲率恒等式と8×8行列因子分解を厳密に構成・検証。
 
 新規性の網羅的な確認と一般次元の認識定理は未完である。公表用原稿の位置を固定しているが、現段階の成果を完成した新規分類論文として扱わない。
+
+中心模型の型全体は、有限生成斉次中心部分環上で有限な通常graded対象を覆う。この部分クラスに対する可算被覆だけから、全候補の可構成性や一様認識幅を結論しない。
 
 ## 再現
 
@@ -59,6 +65,8 @@
 make verify
 latexmk
 ```
+
+Clifford例の全係数表は `python3 code/verify_clifford_certificate.py --certificate-json build/clifford-certificate.json` で再生成できる。
 
 計算はPython 3標準ライブラリだけを使う。組版にはLuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeXが必要。PDFとSyncTeXは`build/`に出力し、Gitで追跡しない。VS Codeでrepo全体を開くとLaTeX Workshopの既定レシピを利用できる。詳細は[papers/README.md](papers/README.md)。GitHub Actionsは使わない。
 

@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月10日\quad v0.5}
+\date{2026年12月10日\quad v0.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -62,6 +62,10 @@ Bondal--PolishchukのFrobenius双対と量子行列式を用い、
 Grassmann多様体上で検査する追加の有限十分条件を与える．
 商の全次数の性質には，有限Gr\"obner基底と周期的分解を用いる
 独立の有限証明書を構成し，可換・量子多項式超曲面を基準例として扱う．
+さらに，中心上の有限加群模型が認証されていれば，有限長Koszul複体の
+全完全性を可換加群Gr\"obner計算で判定できる．
+基底を変えても二次PBWでない四次元Clifford族をこの方法で扱い，
+有理係数の例の四次切断について全周期部分を表す有限行列を厳密に構成する．
 これらの証明書による全対象被覆は未証明である．
 任意次元における正則locusの有効可構成性は未解決であり、
 本稿はその解決を主張するものではない。
@@ -181,6 +185,21 @@ Cassidy--Sheltonの行列判定も一周期へ帰着する
 二次cover自体のPBW性を要求することも示す
 （命題\ref{k2-essential-pbw-obstruction}）．
 
+第九に，中心に作用する可換多項式環上の有限加群模型を，相互写像と
+関係イデアルへの有限の所属証拠から認証する．
+これにより有限長Koszul複体の全ホモロジーを可換加群Gr\"obner計算へ移し，
+通常gradedの二項係数型AS正則性を直接判定できる
+（定理\ref{cmc-direct-recognition}）．
+固定した証明書型の支持は有効可構成であり，型全体は
+有限生成斉次中心部分環上で有限な対象を覆う．
+この部分クラスの被覆を全対象被覆とは同一視しない．
+四変数の巡回二次完全交叉の双対は，基底を変えても二次PBWにならないが，
+階数16のClifford中心模型を持つ（命題\ref{clifford-central-model}，
+系\ref{clifford-non-pbw}）．その有理係数例について，四次切断の
+\(16\times16\)曲率行列と\(8\times8\)行列因子分解を実際に構成する
+（命題\ref{clifford-computed-certificate}）．
+有限高次ホモトピーからの全完全性は定理\ref{fh-quartic-certificate}で証明する．
+
 最後に、$K_d$の有効可構成性が得られれば、
 Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
@@ -284,6 +303,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/torsion-ideal-certificates}
 \input{sections/finite-k2-certificates}
 \input{sections/tate-k2-certificates}
+\input{sections/central-module-certificates}
+\input{sections/clifford-certificate}
+\input{sections/finite-homotopy-certificates}
 
 \section{基準例の厳密計算と再現範囲}
 \label{sec:verification}
@@ -380,10 +402,15 @@ filtrationだけの族は二次完全交叉の反例を覆わないので，
 \ref{hine-recognition}により，\(\mathcal K_2\)商からの有限認識が得られた．
 商の\(\mathcal K_2\)性と全Hilbert級数を循環せずに保証する方法として，
 定理\ref{k2-periodic-certificate}の有限証明書を得た．
-次の課題は，非PBWな四次元の商や最小周期が4のindexed対象で
-この型または別の有限証明書を実現し，その被覆範囲を証明することである．
-有限な代数Gr\"obner基底だけから各像の有限加群基底は従わず，
-可換・量子多項式環のTate証明書もその範囲を越える全被覆を与えない．
+非PBWな四次元Clifford族については，中心上の有限模型と
+高次ホモトピーによって実際の有限証明書を得た．
+中心上有限な通常graded対象では，商を経由せずに
+定理\ref{cmc-direct-recognition}による直接認識も可能である．
+次の課題は，中心上有限でない対象と最小周期が4のindexed対象で
+有限証明書を実現し，複数の型による被覆範囲を証明することである．
+有限な代数Gr\"obner基底だけから各像の有限な語加群基底は従わない
+（例\ref{cmc-word-module-obstruction}）．
+中心模型はこの特定の障害を解消するが，全対象への有限性は保証しない．
 twisted matrix factorizationは，全tailの完全性を別の有限行列から証明する候補となる
 \cite[Proposition~2.4]{CCKM16}．ただし，同文献Theorem~4.2のtail存在定理は
 ambientの有限大域次元を仮定するので，未知のAS正則性の認証へそのまま使えない．

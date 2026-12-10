@@ -1,0 +1,237 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.6
+\section{非PBWなClifford代数と四次切断の明示的認証}
+\label{clifford-section}
+
+中心上の有限模型が，二次PBW性より広い範囲を扱うことを具体例で示す．
+本節のClifford族そのものとそのAS正則性は既知の理論の範囲である
+\cite[Theorem~1.1]{CV10}．また四変数の巡回族は
+\cite{AS4Project}の固定commitにある
+\texttt{research/proofs/SCALAR\_CLIFFORD.tex}，
+\texttt{prop:scalar-clifford-cyclic}に既に記載されている．
+ここでは，基底変換後も二次PBWでないこと，中心模型の同型証明，
+四次超曲面商の有限行列証明書を一つの有理係数例にまとめる．
+例や一般Clifford理論の新規性，および一般indexed対象への被覆は主張しない．
+
+\subsection{巡回二次完全交叉と中心模型}
+
+添字を\(\mathbb Z/4\mathbb Z\)で読み，\(\lambda_i\in\kk^\times\)と
+\(\Lambda=\lambda_1\lambda_2\lambda_3\lambda_4\ne1\)を取る．
+\begin{equation}
+\label{clifford-ci}
+ E_\lambda=\kk[y_1,y_2,y_3,y_4]/(f_1,f_2,f_3,f_4),
+ \qquad f_i=y_i^2-\lambda_i y_{i+1}y_{i+2}
+\end{equation}
+とし，\(A_\lambda=E_\lambda^!\)を二次双対とする．
+\(\{u,v\}=uv+vu\)と書く．
+
+\begin{proposition}[中心上自由な四次元AS正則代数]
+\label{clifford-central-model}
+\(E_\lambda\)はHilbert級数\((1+t)^4\)のKoszul Frobenius代数である．
+その双対\(A_\lambda\)は次の六関係で表示される：
+\begin{equation}
+\label{clifford-relations}
+ \{x_{i+1},x_{i+2}\}=-\lambda_i x_i^2\quad(1\leq i\leq4),
+ \qquad \{x_1,x_3\}=\{x_2,x_4\}=0.
+\end{equation}
+\(s_i=x_i^2\)は中心元であり，
+\(R=\kk[s_1,s_2,s_3,s_4]\subset A_\lambda\)は多項式環である．
+\(A_\lambda\)は\(R\)上，
+\[
+ x_I=x_{i_1}\cdots x_{i_r},\qquad
+ I=\{i_1<\cdots<i_r\}\subset\{1,2,3,4\}
+\]
+を基底とする階数16の自由加群である．
+また\(A_\lambda\)は大域次元四の二項係数型AS正則代数である．
+\end{proposition}
+
+\begin{proof}
+\(f_i=0\)をすべて掛けると
+\((1-\Lambda)(y_1y_2y_3y_4)^2=0\)である．
+従って一つの\(y_i\)が零であり，\(f_{i-1}=0\)から\(y_{i-1}=0\)となる．
+これを繰り返すと全座標が零になる．従って四つの二次式は
+四変数多項式環の斉次正則列である．二次完全交叉のKoszul性と
+Gorenstein性から，\(E_\lambda\)は所定のKoszul Frobenius代数となる．
+六関係\eqref{clifford-relations}は二次関係空間の直交補を取って得られる．
+
+中心性は，AS性やHilbert級数を使わずに関係から確認できる．恒等式
+\[
+ [x_i^2,x_j]=[x_i,\{x_i,x_j\}]
+\]
+を使う．まず対向する添字について\([s_i,x_{i+2}]=0\)である．
+次に\([s_i,x_{i-1}]=\lambda_{i-2}[s_{i-2},x_i]=0\)である．
+残る\(C_i=[s_i,x_{i+1}]\)は
+\[
+ C_i=\lambda_{i-1}C_{i-1}=\Lambda C_i
+\]
+を満たすので零である．これで\(s_i\)はすべて中心となる．
+
+独立変数\(S_1,\ldots,S_4\)の多項式環上で，生成元\(X_i\)と
+\(X_i^2=S_i\)，\(\{X_{i+1},X_{i+2}\}=-\lambda_i S_i\)，
+対向する生成元の反可換性を課したClifford代数\(C\)を取る．
+規則\(X_jX_i\mapsto-X_iX_j+c_{ij}\ (j>i)\)，
+\(X_i^2\mapsto S_i\)は語の長さと逆転数で停止する．
+\(c_{ij}\)は中心係数なので，長さ三の重なりは同じ式へ還元される．
+従って順序付けた平方因子なしの語が\(C\)の自由基底となる．
+この通常のClifford基底の証明は，係数が独立な中心変数でも有効である．
+
+写像\(A_\lambda\to C\)，\(x_i\mapsto X_i\)は関係を保つ．
+逆写像\(C\to A_\lambda\)，\(X_i\mapsto x_i\)，\(S_i\mapsto s_i\)は，
+既に証明した中心性によって定義できる．両合成は生成元上で恒等写像である．
+従って\(A_\lambda\cong C\)であり，中心多項式環の単射性と自由性を得る．
+特に
+\[
+ H_{A_\lambda}(t)=\frac{(1+t)^4}{(1-t^2)^4}=\frac1{(1-t)^4}.
+\]
+最後にKoszul双対性と\(E_\lambda\)のFrobenius性から，
+\(A_\lambda\)は四次元の二項係数型AS正則代数である．
+このAS認証は商の\(\mathcal K_2\)性に依存していない．
+\end{proof}
+
+\subsection{基底を変えても二次PBWにならないこと}
+
+PBWという語は，次数一の生成元のある線型基底と，語のadmissible順序について，
+二次関係がGr\"obner基底を持つという意味で使う．
+中心係数環上でのClifford基底を持つこととは区別する．
+
+\begin{lemma}[二次PBW性が強制する一次元の商]
+\label{clifford-pbw-character}
+\(d\)生成元の二次PBW代数\(A\)が\(H_A(t)=(1-t)^{-d}\)を満たすなら，
+\(A_1\)上で非零な次数付き代数準同型\(A\to\kk[t]\)が存在する．
+この主張は任意のadmissibleな語の順序に対して成り立つ．
+\end{lemma}
+
+\begin{proof}
+二文字の正規語に対し\(M_{ij}=1\)，それ以外に\(M_{ij}=0\)を割り当てた
+\(d\times d\)隣接行列を取る．二次単項式関係による正規語の数から
+\[
+ H_A(t)=1+t\mathbf1^T(I-tM)^{-1}\mathbf1
+\]
+である．この有理関数の既約分母は\(\det(I-tM)\)を割り切る．
+一方，仮定による既約分母は\((1-t)^d\)であり，
+\(\deg\det(I-tM)\leq d\)，\(\det(I)=1\)なので
+\(\det(I-tM)=(1-t)^d\)となる．
+一次の係数を比べると\(\operatorname{tr}M=d\)である．
+各対角成分は零または一なので，全ての平方語\(x_i^2\)は正規語である．
+
+選んだ語順序で最大の一文字を\(x_\ell\)とする．
+順序の乗法との整合性から\(x_\ell^2\)は最大の二文字語である．
+これが正規語である以上，二次関係には\(x_\ell^2\)の非零係数は現れない．
+従って\(x_\ell\mapsto t\)，他の生成元を零へ送る写像は全関係を保つ．
+\end{proof}
+
+次数付き辞書式順序の場合の平方語に関する結論は
+Gateva--Ivanova\cite[Theorem~1.1]{GI12}にも含まれる．
+上の証明は，本稿で用いる任意admissible順序の範囲を明示するために記した．
+
+\begin{corollary}[巡回Clifford族の非PBW性]
+\label{clifford-non-pbw}
+命題\ref{clifford-central-model}の\(A_\lambda\)は，
+どの次数一基底とadmissible順序についても二次PBWではない．
+\end{corollary}
+
+\begin{proof}
+\(x_i\mapsto a_i t\)という次数付き準同型が存在すると仮定する．
+関係より\(a_1a_3=0\)である．\(a_1\ne0\)なら\(a_3=0\)であり，
+\(2a_2a_3=-\lambda_1a_1^2\)に矛盾する．よって\(a_1=0\)である．
+さらに\(2a_1a_4=-\lambda_3a_3^2\)，
+\(2a_3a_4=-\lambda_2a_2^2\)，\(2a_1a_2=-\lambda_4a_4^2\)から，
+順に\(a_3=a_2=a_4=0\)を得る．
+従って\(A_1\)上で非零な準同型は存在せず，前補題の対偶から結論を得る．
+非零の一次部分を持たないaugmentationは存在する．
+\end{proof}
+
+\subsection{有理係数の例と実際の有限行列}
+
+以後\(\lambda=(1,1,1,2)\)とする．このとき六関係は
+\begin{align}
+ \{x_1,x_2\}&=-2s_4,& \{x_1,x_3\}&=0,& \{x_1,x_4\}&=-s_3,\notag\\
+ \{x_2,x_3\}&=-s_1,& \{x_2,x_4\}&=0,& \{x_3,x_4\}&=-s_2.
+ \label{clifford-rational-relations}
+\end{align}
+\(\rho^{20}=2\)，\(t=\rho^5\)，
+\((z_1,z_2,z_3,z_4)=(y_1,\rho^{-3}y_2,\rho^{-2}y_3,\rho^{-9}y_4)\)
+とすれば，式\eqref{clifford-ci}はas4の
+\(z_i^2-tz_{i+1}z_{i+2}\)という巡回族の\(t^4=2\)の点に移る．
+有理係数の表示を選ぶのは，証明書を\(\mathbb Q\)上で厳密に再生成するためである．
+
+\(g=s_1^2=x_1^4\)は中心正則元である．実際，\(A\)は多項式環\(R\)上自由であり，
+\(s_1^2\)の乗法は単射である．従って
+\[
+ B=A/(g),\qquad
+ H_B(t)=\frac{1-t^4}{(1-t)^4}
+\]
+となる．\(B\)は\(R/(s_1^2)\)上階数16で自由であり，
+\(\kk[s_2,s_3,s_4]\)上では\(s_1^\epsilon x_I\ (\epsilon=0,1)\)を
+基底とする階数32の自由加群である．従って定理\ref{cmc-direct-recognition}と
+系\ref{cmc-periodic-k2}の有限中心模型を明示的に持つ．
+前者を適用するのは\(A\)，後者を適用するのは周期分解付きの\(B\)である．
+
+\begin{proposition}[有理数上で再生成できる有限証明書]
+\label{clifford-computed-certificate}
+この\(A\)の右Koszul複体\(K_r=E_r^*\otimes A\)には，
+\(a:K_r\to K_{r+1}\)，\(b:K_r\to K_{r+3}\)であって，
+行列係数が整数係数の一次式であり，
+\begin{equation}
+\label{clifford-computed-identities}
+ d^2=0,\quad da+ad=s_1I,\quad a^2+db+bd=0,
+ \quad ab+ba=0,\quad b^2=0
+\end{equation}
+を満たすものがある．次の有限行列が全四次超曲面分解を記述する：
+\[
+ \mathcal D(z)=d+s_1az+s_1^2bz^2,\qquad
+ \mathcal D(z)^2=s_1^2zI_{16}.
+\]
+\(\mathcal D(1)\)の偶奇部分の間の行列\(P,Q\)は大きさ八で，
+\(PQ=QP=s_1^2I_8\)を満たす．
+\end{proposition}
+
+\begin{proof}
+存在と恒等式の理論的証明は，次の
+定理\ref{fh-quartic-certificate}と系\ref{fh-square-shortcut}で与える．
+ここではさらに\texttt{code/verify\_clifford\_certificate.py}で
+有理数上の線型系を実際に解き，得た行列をClifford正規形へ還元して
+全恒等式を確認した．計算は浮動小数点数を使わない．
+
+\(E\)の次数\(0,\ldots,5\)の次元は\((1,4,6,4,1,0)\)であり，
+平方因子なし単項式を基底に取れる．その双対基底を\(e_I\)とする．
+得られた\(b\)の全非零成分は
+\begin{align*}
+ b(e_\varnothing)&=e_{123}x_1+4e_{134}x_4,&
+ b(e_2)&=2e_{1234}x_4,\\
+ b(e_3)&=2e_{1234}x_2,&
+ b(e_4)&=e_{1234}x_1.
+\end{align*}
+また\(a(e_\varnothing)=-e_1x_1-2e_2x_3-2e_3x_2\)であり，
+\(d a(e_\varnothing)=-s_1-2\{x_2,x_3\}=s_1\)と確認できる．
+残りの成分も含む全行列は上記のプログラムから決定的に再生成できる．
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+線型系 & 未知数 & 方程式数 & 階数 & 非零行列成分\\
+\midrule
+\(da+ad=s_1I\) & 224 & 700 & 196 & 32\\
+\(db+bd=-a^2\) & 32 & 237 & 31 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\(d,a,b\)の非零成分数はそれぞれ44，32，5である．
+Clifford正規形の三次の重なり20個，Frobenius対合の階数
+\((1,4,6,4,1)\)，および上の恒等式を同じスクリプトで検証する．
+\(P,Q\)の非零成分数は36，45である．
+完全な係数表の再生成には\texttt{--certificate-json}を使い，
+再生成できる大きな出力はGitで追跡しない．
+
+\begin{remark}[商上の微分と認証の限界]
+\label{clifford-quotient-scope}
+\(s_1^2b=gb\)なので，\(B\)上の実際の微分ではこの項は零であり，
+\(d+s_1aU\)だけで記述できる．しかし\(A\)上の正確な曲率恒等式と
+行列因子分解には\(gb\)の項を残す．行列恒等式だけを根拠に完全性を主張するものではない．
+完全性と\(\mathcal K_2\)性は，先に認証した\(A\)のKoszul性，
+\(g\)の正則性，および次項の濾過の証明によって従う．
+本例は通常graded，従って周期一の例である．非PBWという障害を越えたが，
+最小周期四のindexed対象や，中心上有限でない対象を覆うことは別の問題である．
+\end{remark}

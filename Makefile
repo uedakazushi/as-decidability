@@ -9,4 +9,5 @@ verify:
 	python3 code/verify_normal_extensions.py
 	python3 code/verify_hypersurface_tor.py
 	python3 code/verify_tate_certificate.py
+	python3 code/verify_clifford_certificate.py
 

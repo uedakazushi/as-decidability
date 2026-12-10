@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-確認日 2026-12-10 / v0.5。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+確認日 2026-12-10 / v0.6。以下は今回の主張に必要な箇所の確認であり、関連文献の網羅的な調査や新規性の確定を意味しない。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Bondal–Polishchuk (1994)
 
@@ -62,6 +62,22 @@ Definition 2.12、Definition–Lemma 2.13、式(2.14)–(2.15)を確認した。
 
 - Dmitri Piontkovski, *Linear equations over noncommutative graded rings*, [arXiv:math/0404419v2](https://arxiv.org/abs/math/0404419v2), Theorem 1.3 / Corollary 3.17および直後の注意。strongly Noetherian性から生成次数関数の存在を与えるが、一般の評価取得は別問題である。本文の有限ホモロジー生成補題と混同しない。
 - Natalia Iyudu and Stanislav Shkarin, *Three dimensional Sklyanin algebras and Gröbner bases*, J. Algebra 470 (2017), 379–419, [DOI:10.1016/j.jalgebra.2016.08.023](https://doi.org/10.1016/j.jalgebra.2016.08.023)、[著者機関公開原稿](https://pureadmin.qub.ac.uk/ws/portalfiles/portal/117643825/skly3.pdf)。Theorems 1.1–1.2のKoszul性と通常graded PBW性の判定を比較した。indexed基底変更下のPBW性とは区別する。
+
+## Cassidy–Vancliff (2010)：次数付きClifford代数の正則性
+
+Thomas Cassidy and Michaela Vancliff, *Generalizations of graded Clifford algebras and of complete intersections*, J. Lond. Math. Soc. 81(1) (2010), 91–112, [DOI:10.1112/jlms/jdp057](https://doi.org/10.1112/jlms/jdp057)、[著者公開本文](https://bpb-us-e1.wpmucdn.com/websites.uta.edu/dist/0/5123/files/2022/10/scliff.pdf)。§1.1とTheorem 1.1（公開原稿pp.5–6）を直接確認した。
+
+代数閉体、標数が2でない場合を扱う。次数一生成元x_iと中心次数二生成元z_jを持ち、反交換子が対称行列で与えられる次数付きClifford代数Cについて、対応する可換二次式系が射影空間で共通零点を持たないことと、Cが二次・大域次元nのAuslander regular・Cohen–MacaulayでH_C(t)=(1−t)⁻ⁿを持つことを同値にする。その場合はAS regularかつNoether整域でもある。独立な行列からz_jが次数一元の積で表せても、中心性が二次関係の帰結になるとは定義だけから結論できないという注意も同節にある。
+
+この普通のClifford代数の定理は同論文でも既知結果としてAubry–Lemaire (1985) とLe Bruyn (1995) に帰属されている。一般のgraded skew Clifford代数を扱うTheorem 4.2や後のcorrigendumに関係する非可換quadricの定義は、今回の可換二次双対の例では使わない。本稿の有限証明書は既知のClifford正則性を新規定理とはせず、中心係数環上の有限計算と商の認証を区別して提示する。
+
+## Gateva-Ivanova (2012)：PBW性と多項式Hilbert級数
+
+Tatiana Gateva-Ivanova, *Quadratic algebras, Yang–Baxter equation, and Artin–Schelter regularity*, Adv. Math. 230(4–6) (2012), 2152–2175, [DOI:10.1016/j.aim.2012.04.016](https://doi.org/10.1016/j.aim.2012.04.016)、[著者公開原稿MPIM 12-05](https://archive.mpim-bonn.mpg.de/id/eprint/818/1/preprint_2012_5.pdf)。IntroductionのPBW定義とTheorem 1.1（原稿本文pp.1–2）を直接確認した。
+
+次数一生成元n個の二次PBW代数について、H_A(t)=(1−t)⁻ⁿ、有限大域次元と多項式増大、および適切な個数の関係と平方を含まない先頭単項式の条件を同値にする。特に(4)⇒(3)が、PBW表示の二次先頭単項式はx_i²にならないという既知の制約である。同論文のPBW定義はdegree-lexicographic順序を用いる。本稿では正規二文字の隣接行列とHilbert級数の分母から同じ制約を直接証明し、任意の両側admissible単項式順序を扱う。最大生成元だけに非零値を与えるcharacterの存在と、これを用いた全線型基底変更にわたる非PBW性は本文の議論として記す。
+
+Theorem 1.2は非退化かつ平方を含まない二項関係という追加仮定を持つ。これは本研究の最小分解の「二項係数型」とは別の条件であり、Clifford例の三項関係へ同定理を適用しない。
 
 ## 正規拡大の有限認識と既存のPBW判定
 
@@ -180,6 +196,9 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 - [papers/sections/as4-consequences.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/papers/sections/as4-consequences.tex)、`cor:constructible-as-relation-locus` と「有限個の代数的存在条件による所属判定」：有限型の係数・自己同型・基底変換の空間の像から可構成性を得る。補助変数を含む多項式可解性も明示され、数値cutoffを知らない直接認識の形となる。この系と証明・所属判定式を確認した。入力は前項の全係数被覆であり、成分総数の定理ではない。
 - [research/proofs/MODULI_APOLAR_OPENNESS.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/MODULI_APOLAR_OPENNESS.tex)、`prop:moduli-apolar-open`、`cor:moduli-apolar-cutoff`、`thm:moduli-frobenius-koszul-open`：可構成性と有限bar複体から、一定縮約階数の族の開性、さらにHilbert級数(1+t)^4の通常graded Frobenius族のKoszul開性・有限判定を導く。全文を確認した。cutoffの数値は与えず、分類入力の独立検証を代替しない。
 - [research/proofs/CY_ONE_COMMUTATOR_TWO_SQUARES_FINITE_REGULAR.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/CY_ONE_COMMUTATOR_TWO_SQUARES_FINITE_REGULAR.tex)、`thm:cy-two-squares-finite-regular`：全許容係数での13イデアル・12colonを用いる個別認証。定理・証明を読んだが、検証コードは今回再実行していない。[TERMINAL_FAMILY_PRESENTATIONS.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/TERMINAL_FAMILY_PRESENTATIONS.tex) の `prop:cy-ore-terminal-unified`、`prop:cy-central-terminal-unified`、`prop:clifford-ore-terminal-unified` は、Ore・中心拡大・二次完全交叉双対・twistによる別種の証明書を与える。
+- [research/proofs/SCALAR_CLIFFORD.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/SCALAR_CLIFFORD.tex)、`thm:scalar-clifford-finite`：対称な六次元二次関係空間について、可換双対の四二次式の完全交叉性、射影共通零点の不存在、56×80乗法行列の全階数と四次元AS性を同値にする。本文を読み、可換二次完全交叉のKoszul・Frobenius性からの証明と、中心多項式環上で平方因子なしの十六語を基底とするClifford表示を確認した。分類全体の被覆定理はこの個別結果の入力ではない。`prop:scalar-clifford-cyclic` はq_i=y_i²−t y_{i+1}y_{i+2}（添字はmod 4）を扱い、正則域t⁴≠1を与える。源repoのコードと小行列式証明書は今回移植・再実行していない。
+
+本稿の有理係数の双対例q₁=y₁²−y₂y₃、q₂=y₂²−y₃y₄、q₃=y₃²−y₄y₁、q₄=y₄²−2y₁y₂は、この既存の巡回族の特殊化に同型である。具体的にρ²⁰=2、t=ρ⁵とし、(z₁,z₂,z₃,z₄)=(y₁,ρ⁻³y₂,ρ⁻²y₃,ρ⁻⁹y₄)と置けば、z_i²−t z_{i+1}z_{i+2}は順に(1,ρ⁻⁶,ρ⁻⁴,ρ⁻¹⁸)をq_iに掛けた式となる。従ってt⁴=2である。これは公開された固定commitの具体族との明示的照合であり、例そのものや一般Clifford正則性の新規性を主張しない。有限証明書のための計算は本repoで独立に構成し、非公開資産を移さない。
 
 これらはas-decidabilityの一般原理の既存内部出典・具体的試験例である。本稿の任意次元定理にas4の全分類を無条件の前提として追加せず、通常gradedの認識と全indexedの認識を区別する。
 
@@ -225,6 +244,10 @@ Definition 5.3のhelix条件は全添字に及ぶ。Theorem 7.14は再帰的に�
 Corollary 6.5は三次の正則正規族の存在をequigeneratedでない楕円helixへ拡張する。Proposition 10.2は有限の数値不等式によるhelix生成の十分条件を与える。ただし二項係数型のΔ_i=3では、その条件の一つ3−3/l>lが実数lについて不可能となるため、この判定は本研究の三次元基準例に直接適用できない。一般の全分類・必要十分判定は主張されていない。
 
 Introduction Theorem 1.2のHom次元式と、§8本文の3r_j=Δ_{j−1}には係数3の不整合がある。この部分は無監査で引用せず、必要になった際に本文の導出と照合する。ここで確認した後続稿の結果を本稿の正規拡大定理の証明には使用しない。
+
+## Smith–Tate (1994)：中心上有限なSklyanin代数
+
+S. P. Smith and J. Tate, *The Center of the 3-Dimensional and 4-Dimensional Sklyanin Algebras*, K-Theory 8(1) (1994), 19–63, [DOI:10.1007/BF00962089](https://doi.org/10.1007/BF00962089)、[著者PDF](https://sites.math.washington.edu/~smith/Research/tate.pdf)。Theorem 4.6(c)（印刷頁45）とProposition 4.13（印刷頁53）を確認した。代数閉体、char(k)∤d、d=3,4、有限位数nの楕円並進という共通仮定の下で、次数nの代数的に独立な中心元z_iがあり、Aはk[z_i]上有限となる。gcd(n,d)=1は要求しない。中心模型証明書の存在範囲の根拠とし、全パラメータでの具体的乗法表を今回計算したとはしない。
 
 ## 新規性の未確認点
 

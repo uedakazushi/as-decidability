@@ -1,0 +1,420 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-10 / v0.6
+\subsection{有限Koszul複体からの高次ホモトピー証明書}
+\label{fh-subsection}
+
+独立に完全性を認証した有限Koszul複体があれば，
+中心超曲面商の全自由分解を有限個のホモトピーから構成できる．
+ここでは長さ四，切断次数四の場合を自己完結した形で記す．
+この構成は非可換の加群Gr\"obner基底の有限性を必要としない．
+元の代数のKoszul性と中心元の正則性は先に認証する入力であり，
+商から未知のAS性を認識する際の循環論法には用いない．
+高次ホモトピーによる超曲面分解という手法自体の新規性は主張しない．
+以下は左加群で記すが，反対環に移れば右加群についても同じ主張と証明が成り立つ．
+
+\begin{theorem}[長さ四のKoszul複体からの有限証明書]
+\label{fh-quartic-certificate}
+\(A\)を連結な局所有限次数付き代数とし，次の最小線型左自由分解の
+完全性が独立に認証されているとする：
+\begin{equation}
+\label{fh-input-complex}
+ 0\longrightarrow K_4\xrightarrow{d_4}K_3\xrightarrow{d_3}K_2
+ \xrightarrow{d_2}K_1\xrightarrow{d_1}K_0
+ \xrightarrow{\varepsilon}\kk\longrightarrow0,
+ \qquad K_r=A(-r)^{\binom4r}.
+\end{equation}
+さらに\(g\in A_4\)が中心正則元であることを独立に認証し，
+\(B=A/(g)\)とおく．すると以下が成り立つ．
+\begin{enumerate}
+\item 有限個の斉次\(A\)-線型写像
+\[
+ h_1:K_r\longrightarrow K_{r+1},\quad\deg_{\mathrm{int}}h_1=4,
+ \qquad
+ h_2:K_r\longrightarrow K_{r+3},\quad\deg_{\mathrm{int}}h_2=8
+\]
+を，次の恒等式を満たすように選べる：
+\begin{align}
+ dh_1+h_1d&=g\operatorname{id}, &
+ h_1^2+dh_2+h_2d&=0,\label{fh-main-identities}\\
+ h_1h_2+h_2h_1&=0, & h_2^2&=0.\label{fh-top-identities}
+\end{align}
+範囲外の\(K_r\)と写像は零とする．\(h_1\)の行列係数は\(A_3\)，
+\(h_2\)の行列係数は\(A_5\)に属する．
+次数六までの乗法を有効に計算できれば，これらは有限回の線型方程式の求解で構成できる．
+\item \(\tau^{[q]}\)を二重次数\((2q,4q)\)の記号とし，
+\(U\tau^{[q]}=\tau^{[q-1]}\)，\(U\tau^{[0]}=0\)とする．
+\begin{equation}
+\label{fh-resolution}
+ P_n=\bigoplus_{r+2q=n} B(-r-4q)^{\binom4r},\qquad
+ D=d+h_1U+h_2U^2
+\end{equation}
+は\(\kk\)の最小\(B\)-自由分解である．
+全分解は\(\bigoplus_{r=0}^4K_r\)上の大きさ16の有限行列と
+\begin{equation}
+\label{fh-curvature}
+ (d+h_1U+h_2U^2)^2=gU
+\end{equation}
+で記述される．\(U\)を形式的な中心変数と見たこの式は\(A\)上の恒等式である．
+\item 内部次数を正に記した級数は
+\begin{equation}
+\label{fh-series}
+ H_B(t)=\frac{1-t^4}{(1-t)^4},\qquad
+ P_B(s,t)=\frac{(1+st)^4}{1-s^2t^4}
+\end{equation}
+となる．\(n\geq3\)で\(P_{n+2}\cong P_n(-4)\)，
+微分の行列は\(n\geq4\)で\(D_{n+2}\cong D_n(-4)\)となり，
+tailは内部次数四のずれを伴う二周期的な分解である．
+\item \(B\)は\(\mathcal K_2\)である．この結論には，
+式\eqref{fh-input-complex}で独立に得た\(A\)のKoszul性を用いる．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+まず\(h_1\)を下から構成する．\(g\)はaugmentationを零にするので，
+完全性から\(d_1h_{1,0}=g\operatorname{id}_{K_0}\)を解ける．
+\(h_{1,0},\ldots,h_{1,r-1}\)を構成したとき，
+\[
+ T_r=g\operatorname{id}_{K_r}-h_{1,r-1}d_r
+\]
+は\(\ker d_r\)に値を取る．実際，既に得た恒等式と\(d^2=0\)から
+\(d_rT_r=0\)である．\(r\leq3\)なら，\(K_r\)の自由性と完全性により
+\(d_{r+1}h_{1,r}=T_r\)を解ける．
+斉次成分ごとに持ち上げれば\(h_1\)の内部次数を四に取れる．
+\(r=4\)では同じ計算で\(T_4\in\ker d_4=0\)となるため，
+最上段の恒等式も成り立つ．この構成で中心性は
+\(g\operatorname{id}\)が\(A\)-線型chain mapであることに使っている．
+
+次に\(R=-h_1^2\)とおく．\eqref{fh-main-identities}の最初の式から
+\[
+ d h_1^2=h_1^2d
+\]
+となり，\(R\)はホモロジー次数を二つ上げるchain mapである．
+\(R_0:K_0\to K_2\)はcycleなので，まず
+\(d_3h_{2,0}=R_0\)を解く．
+次に\(R_1-h_{2,0}d_1:K_1\to K_3\)はcycleなので，
+\(d_4h_{2,1}=R_1-h_{2,0}d_1\)を解く．
+内部次数八の斉次な持上げを選べる．
+残る\(R_2-h_{2,1}d_2:K_2\to K_4\)は\(d_4\)で零になるため，
+\(d_4\)の単射性によって零である．これで
+\(dh_2+h_2d=-h_1^2\)を得る．
+
+\(h_1h_2+h_2h_1\)は\(K_0\to K_4\)の成分しか持たない．
+上の二つの式を使うと
+\[
+ d(h_1h_2+h_2h_1)-(h_1h_2+h_2h_1)d
+   =g h_2-h_2g=0.
+\]
+従ってその唯一の成分は\(\ker d_4\)に入り，零である．
+\(h_2^2=0\)はホモロジー次数を六つ上げることから従う．
+これで\eqref{fh-main-identities}，\eqref{fh-top-identities}がすべて証明された．
+
+\(h_1\)は\(K_r\)から\(K_{r+1}\)へ内部次数四で写すので，
+係数の次数は\(r+4-(r+1)=3\)である．
+同様に\(h_2\)の係数は次数\(r+8-(r+3)=5\)である．
+まず\(A_3\)の係数を未知数として第一の恒等式を解き，
+得た\(h_1\)を固定して\(A_5\)の係数を未知数として第二の恒等式を解けばよい．
+各段階は線型方程式であり，先の持上げの議論が可解性を保証する．
+式の係数比較に必要なのはそれぞれ\(A_4\)と\(A_6\)である．
+残りの二式は既に証明したとおり自動的に従う．
+
+式\eqref{fh-curvature}は\(U\)の各べきの係数を比較すれば従う．
+従って\(B\)上では\(D^2=0\)であり，\(D\)の二重次数は\((-1,0)\)である．
+この恒等式は有限個の次数への打切りではなく，全ての\(q\geq0\)に作用する
+有限作用素の恒等式である．
+
+全次数の完全性を示す．\(g\)の正則性から複体の短完全列
+\[
+ 0\longrightarrow K_\bullet(-4)\xrightarrow{\ g\ }K_\bullet
+ \longrightarrow B\otimes_AK_\bullet\longrightarrow0
+\]
+があり，式\eqref{fh-input-complex}から
+\[
+ H_r(B\otimes_AK_\bullet)=
+ \begin{cases}
+ \kk,&r=0,\\
+ \kk(-4),&r=1,\\
+ 0,&r\geq2
+ \end{cases}
+\]
+を得る．\(w=h_{1,0}(1)\)は\(B\otimes_AK_1\)のcycleであり，
+\(K_\bullet\)への持上げが\(d_1w=g\)を満たすので，
+接続写像は\([w]\)を\(H_0(K_\bullet(-4))\)の生成元へ送る．
+従って\([w]\)が\(H_1(B\otimes_AK_\bullet)\)を生成する．
+
+\(P\)を\(\tau\)の指数\(q\)で増大濾過する．各ホモロジー次数で有限の濾過であり，
+第1頁は
+\[
+ (\kk\oplus\kk\cdot[w])\otimes\Gamma(\tau)
+\]
+となる．次の微分は\(h_1U\)から誘導され，
+\[
+ \tau^{[q+1]}\longmapsto[w]\tau^{[q]},\qquad
+ [w]\tau^{[q]}\longmapsto0
+\]
+である．すべての正のホモロジー次数の項が対になって消え，
+第2頁には\(\kk\cdot1\)だけが残る．従って\(H(P)=\kk\)である．
+微分の係数の次数は\(d,h_1,h_2\)についてそれぞれ\(1,3,5\)であり，
+すべて正なので分解は最小である．
+
+式\eqref{fh-input-complex}のEuler恒等式から\(H_A(t)=(1-t)^{-4}\)，
+正則元による短完全列から\(H_B(t)=(1-t^4)H_A(t)\)を得る．
+最小分解\eqref{fh-resolution}の自由生成元を数えればPoincar\'e級数が従う．
+また\(U\)は\(D\)と可換であり，
+\(n\geq3\)で\(P_{n+2}\to P_n\)のすべての直和因子を一対一に対応させる．
+この写像の内部次数は\(-4\)なので\(P_{n+2}\cong P_n(-4)\)となる．
+微分の始域と終域の双方にこの同型を使える\(n\geq4\)で
+\(D_{n+2}\cong D_n(-4)\)を得る．
+
+最後に\(A\)は\eqref{fh-input-complex}によりKoszulであり，従って
+\(\mathcal K_2\)である．Cassidy--Shelton\cite[Theorem~9.1]{CS08}の
+接続写像
+\[
+ \gamma:\Ext_A^2(\kk,\kk)\longrightarrow\Ext_B^1(\kk,\kk(4))
+\]
+を考える．本稿の正の内部次数の記法では，始域は次数二に，終域は次数五に集中する．
+よって\(\gamma=0\)であり，同定理から\(B\)の\(\mathcal K_2\)性が従う．
+ここでは\(A\)のKoszul性は独立に証明した入力である．
+\end{proof}
+
+\begin{corollary}[次数二の中心元の平方を切る場合]
+\label{fh-square-shortcut}
+定理\ref{fh-quartic-certificate}の仮定のもとで，さらに
+\(g=z^2\)，\(z\in A_2\)が中心元とする．
+この場合は行列係数がすべて\(A_1\)に属する写像
+\[
+ a:K_r\longrightarrow K_{r+1},\quad\deg_{\mathrm{int}}a=2,
+ \qquad
+ b:K_r\longrightarrow K_{r+3},\quad\deg_{\mathrm{int}}b=4
+\]
+から証明書を構成できる．具体的には
+\begin{equation}
+\label{fh-quadratic-homotopies}
+ da+ad=z\operatorname{id},\qquad
+ a^2+db+bd=0,\qquad ab+ba=0,\qquad b^2=0
+\end{equation}
+を満たす\(a,b\)を取り，\(h_1=za\)，\(h_2=z^2b\)とおけばよい．
+\end{corollary}
+
+\begin{proof}
+定理の\(h_1,h_2\)の持上げの議論を\(g\)の代わりに\(z\)に適用する．
+この持上げ自体は\(z\)の正則性を必要としない．
+次数二の元に対する内部次数はそれぞれ二と四になり，
+係数次数は\(2-1=1\)，\(4-3=1\)となる．
+最上段の単射性によって後二式も従う．
+\(z\)の中心性を使って\eqref{fh-quadratic-homotopies}に
+\(z\)，\(z^2\)，\(z^3\)を掛ければ，
+\(h_1=za,h_2=z^2b\)が\eqref{fh-main-identities}と
+\eqref{fh-top-identities}を満たすことが分かる．
+\end{proof}
+
+\begin{remark}[計算の規模と認証範囲]
+\label{fh-computation-scope}
+\(\rank K_r=(1,4,6,4,1)\)なので，\(a\)の行列要素は
+\(1\cdot4+4\cdot6+6\cdot4+4\cdot1=56\)個，\(b\)の行列要素は
+\(1\cdot4+4\cdot1=8\)個である．\(\dim A_1=4\)より，
+まず224個のスカラー未知数について\(da+ad=z\operatorname{id}\)を解き，
+得られた\(a\)を固定した後に32個の未知数について
+\(db+bd=-a^2\)を解けばよい．両方とも係数比較は\(A_2\)で完結する．
+従って次数二の中心元\(z=x_1^2\)を持つ上のClifford模型で
+\(g=x_1^4\)を切る場合にも，独立なKoszul認証に続く有限の線型計算で
+四次超曲面商の全分解を得られる．
+
+一般の入力について証明したのは，完全性と正則性の認証に基づく
+停止する有限構成法と，得られる分解の全次数での性質である．
+上のClifford模型では，\texttt{code/verify\_clifford\_certificate.py}により，
+右Koszul複体の\(a,b\)を有理数上で実際に求解し，
+\eqref{fh-quadratic-homotopies}と\eqref{fh-curvature}を厳密な係数比較で検証した．
+第一の線型系の階数は196，第二の線型系の階数は31であり，
+自由変数を零とした解の非零行列要素数はそれぞれ32，5であった．
+完全性と全\(\mathcal K_2\)生成性は有限行列恒等式だけからの推測ではなく，
+定理\ref{fh-quartic-certificate}の証明と独立なKoszul認証に依存する．
+形式証明器による検証は行っていない．
+一般の非PBW代数や一般のindexed対象が
+式\eqref{fh-input-complex}の独立な有限証明書を持つことは主張していない．
+\end{remark}
+
+\subsubsection{任意次元の二次完全交叉からの明示的構成}
+
+可換二次完全交叉の双対では，高次ホモトピーの方程式を逐次解く代わりに，
+可換多項式環の有限自由加群表示から全作用素を直接作れる．
+以下はClifford代数と超曲面分解の既知理論を有限計算に書き換える構成である．
+この具体的な記述の新規性は確定していない．
+
+\begin{proposition}[指定した中心多項式環内の全斉次切断]
+\label{fh-general-clifford-certificate}
+\(d\geq1\)とし，\(S=\kk[y_1,\ldots,y_d]\)の二次正則列
+\[
+ f_a=\sum_{1\leq i\leq j\leq d}c_{a,ij}y_iy_j
+ \quad(1\leq a\leq d)
+\]
+について，\(E=S/(f_1,\ldots,f_d)\)，\(A=E^!\)とおく．
+\(A\)の標準Clifford表示における中心多項式環を
+\(R=\kk[s_1,\ldots,s_d]\)，\(\deg s_a=2\)とする．すなわち
+\begin{equation}
+\label{fh-general-clifford-relations}
+ x_i^2=\sum_a c_{a,ii}s_a,\qquad
+ x_ix_j+x_jx_i=\sum_a c_{a,ij}s_a\quad(i<j).
+\end{equation}
+\(0\ne F\in R_m\)，\(m=2\ell\geq4\)とし，\(B=A/(F)\)とおく．
+次の有限構成が成り立つ．
+\begin{enumerate}
+\item \(\deg Z_a=2\)とする\(Q=\kk[Z_1,\ldots,Z_d]\)が
+\(Z_a\mapsto f_a\)によって\(S\)に作用する．
+\(E\)の任意の斉次基底の持上げは\(S\)の自由\(Q\)-基底を与え，
+その要素数は\(2^d\)である．この基底での\(y_i\)倍の行列を\(T_i(Z)\)とすると，
+\begin{equation}
+\label{fh-commutative-multiplication-matrices}
+ T_iT_j=T_jT_i,\qquad f_a(T_1,\ldots,T_d)=Z_aI.
+\end{equation}
+基底を選んだ後の\(T_i\)の計算には\(S\)の次数\(d+1\)以下の線型代数だけで十分である．
+\item \(F=\sum_as_ah_a(s)\)，\(h_a\in R_{m-2}\)と書き，
+形式的な中心変数\(U\)について
+\begin{equation}
+\label{fh-general-curved-matrix}
+ \mathcal D_F(U)=\sum_{i=1}^d x_i
+   T_i\bigl(h_1(s)U,\ldots,h_d(s)U\bigr)^{\mathsf t}
+\end{equation}
+とおくと，
+\begin{equation}
+\label{fh-general-curvature}
+ \mathcal D_F(U)^2=F(s)U I_{2^d}.
+\end{equation}
+\(U\)-次数は高々\(\lfloor(d+1)/2\rfloor\)である．
+\item \(U\)を二重次数\((-2,-m)\)のdivided-power下降作用素として作用させると，
+\(\mathcal D_F\)は
+\begin{equation}
+\label{fh-general-resolution}
+ P_n=\bigoplus_{a+2q=n}B(-a-mq)^{\binom da}
+\end{equation}
+上の最小右自由分解\(P\to\kk\)を与える．従って
+\[
+ H_B(t)=\frac{1-t^m}{(1-t)^d},\qquad
+ P_B(v,t)=\frac{(1+vt)^d}{1-v^2t^m},
+ \qquad B\text{ は }\mathcal K_2
+\]
+となる．\(\mathcal D_F(1)\)の偶奇二つのブロックは，大きさ\(2^{d-1}\)の
+行列因子分解\(PQ=QP=F(s)I\)を与える．
+\end{enumerate}
+対象は指定した\(R\)内の斉次元である．\(R\)が\(A\)の全中心に等しいとは仮定しない．
+\end{proposition}
+
+\begin{proof}
+まず\(A\)のKoszul性を商\(B\)とは独立に確認する．
+二次完全交叉\(E\)はKoszulであり
+\cite[pp.~98,~101]{CRV01}，正則列のKoszul分解とGorenstein性から
+\[
+ H_E(t)=(1+t)^d
+\]
+を満たす最高次数\(d\)のFrobenius代数である．
+従って二次双対の標準理論により\(A\)はKoszulであり，
+右Koszul複体\(K_a=E_a^*\otimes_\kk A\)は長さ\(d\)の分解となる．
+ここで\(E_a^*\)の基底は内部次数\(a\)に置く．
+AS正則性も命題\ref{prop:frobenius-dual}から従う．
+この独立な認証は，通常のgraded Clifford代数の判定
+\cite[Theorem~1.1]{CV10}とも整合する．
+
+標準Clifford表示の有限自由性も明示しておく．
+\eqref{fh-general-clifford-relations}を定義関係とする\(R\)-代数\(C\)では，
+順序付き平方自由単項式が\(R\)-加群を生成する．
+\(b_{ii}=\sum_ac_{a,ii}s_a\)，
+\(2b_{ij}=\sum_ac_{a,ij}s_a\ (i<j)\)とする対称形式\(b\)を用い，
+\(x_i\)を\(\Lambda_R(R^d)\)上の
+\(e_i\wedge-+\iota_{b(e_i,-)}\)で表現できる．
+平方自由単項式を\(1\)に作用させると，最高外積次数の項は対応する外積基底になる．
+最高次数から降順に比較してその\(R\)-線型独立性が従う．
+よって\(C\)は階数\(2^d\)の自由\(R\)-加群である．
+\(f_a\)の線型独立性から，各\(s_a\)は\(x_ix_j\)の線型結合で表せる．
+次数二の関係空間を比較すると\(A\twoheadrightarrow C\)を得る．
+Koszul双対のHilbert恒等式と上の基底から
+\[
+ H_A(t)=\frac1{H_E(-t)}=\frac1{(1-t)^d}
+ =\frac{(1+t)^d}{(1-t^2)^d}=H_C(t)
+\]
+となるため，この全射は同型である．
+特に\(R\subset A\)であり，\(0\ne F\in R\)は\(A\)上で中心正則である．
+
+次に\(S\)の有限自由表示を作る．\(E\)の斉次基底を持ち上げた多項式を
+\(e_\alpha\)，その次数を\(r_\alpha\)とする．
+写像
+\[
+ \Phi:\bigoplus_\alpha Q(-r_\alpha)\longrightarrow S,
+ \qquad (p_\alpha)\longmapsto\sum_\alpha p_\alpha(f_1,\ldots,f_d)e_\alpha
+\]
+は全射である．実際，任意の斉次多項式を\((f_1,\ldots,f_d)\)で割った剰余を
+\(e_\alpha\)の線型結合で表し，残りを\(\sum_af_aq_a\)と書けば，
+\(\deg q_a\)は二つ小さいので次数に関する帰納法を使える．
+始域と終域のHilbert級数はともに\((1-t)^{-d}\)であるから，\(\Phi\)は同型である．
+これは同時に\(f_1,\ldots,f_d\)の代数的独立性も示す．
+この基底に関する乗法行列は自動的に\eqref{fh-commutative-multiplication-matrices}を満たす．
+
+行列の列を始域基底，行を終域基底とする．\((T_i)_{\alpha\beta}\)の
+\(Z\)-次数が\(q\)なら
+\begin{equation}
+\label{fh-degree-accounting}
+ r_\alpha+2q=r_\beta+1.
+\end{equation}
+全ての\(r_\alpha\)は\(0\)から\(d\)までなので，
+\(q\leq\lfloor(d+1)/2\rfloor\)である．
+具体的には\(y_ie_\beta\)を，式\eqref{fh-degree-accounting}を満たす有限個の
+\(f^\nu e_\alpha\)の線型結合として求めればよい．
+この係数比較は\(S_{r_\beta+1}\)，従って次数\(d+1\)以下で完結する．
+
+転置行列も互いに可換である．Clifford関係を使うと
+\[
+ \left(\sum_i x_iT_i(Z)^{\mathsf t}\right)^2
+ =\sum_a s_a f_a\bigl(T_1(Z)^{\mathsf t},\ldots,T_d(Z)^{\mathsf t}\bigr)
+ =\sum_a s_aZ_aI.
+\]
+\(Z_a=h_a(s)U\)を代入すれば\eqref{fh-general-curvature}を得る．
+分解\(F=\sum_as_ah_a\)は各単項式から\(s_a\)を一つ取り出せば構成できる．
+
+\(T_i(0)\)は\(E\)上の\(y_i\)倍なので，\(\mathcal D_F(0)\)は
+独立に完全性を得た右Koszul複体の微分\(d_K\)である．
+\(U^q\)の係数\(H_q\)は，転置と\eqref{fh-degree-accounting}から
+\(K_a\to K_{a+2q-1}\)を与え，その行列係数の内部次数は
+\[
+ 1+q(m-2)>0
+\]
+となる．従って\(H_qU^q\)の二重次数は\((-1,0)\)であり，
+式\eqref{fh-general-resolution}上に最小複体が定まる．
+
+完全性には定理\ref{fh-quartic-certificate}と同じ有限濾過の議論が使える．
+\(F\)の正則性から\(K\otimes_AB\)のホモロジーは次数零の\(\kk\)と
+次数一の\(\kk(-m)\)だけである．
+式\eqref{fh-general-curvature}の\(U\)の係数は
+\(d_KH_1+H_1d_K=F\operatorname{id}\)なので，
+\(H_1(1)\)の類が後者を生成する．
+divided-power指数による濾過の第1微分は
+\(\tau^{[q+1]}\mapsto[H_1(1)]\tau^{[q]}\)であり，
+第2頁には次数零の\(\kk\)だけが残る．各ホモロジー次数の濾過は有限なので，
+これで全次数の完全性が証明される．Hilbert級数とPoincar\'e級数は
+正則元の短完全列と分解の項からそれぞれ従う．
+
+\(A\)のKoszul性と\(m\geq4\)により，Cassidy--Sheltonの接続写像の
+始域\(\Ext_A^2(\kk,\kk)\)は内部次数二に，終域
+\(\Ext_B^1(\kk,\kk(m))\)は内部次数\(m+1\)に集中する．
+よってこの写像は零であり，\cite[Theorem~9.1]{CS08}から\(B\)は\(\mathcal K_2\)である．
+右加群で作った分解についても反対環へ同じ定理を適用できる．
+
+最後に全ての\(H_q\)はホモロジー次数の偶奇を交換する．
+\(\sum_{a\text{ even}}\binom da=\sum_{a\text{ odd}}\binom da=2^{d-1}\)なので，
+\(U=1\)で\(\mathcal D_F(1)\)を二つの偶奇ブロックに分ければ
+\(PQ=QP=FI_{2^{d-1}}\)となる．これは分解のtailを記述する行列因子分解である．
+実際，\(n\geq d-1\)では\(U:P_{n+2}\to P_n\)が内部次数\(-m\)の同型であり，
+\(n\geq d\)では微分の始域と終域の双方をこの同型で比較できる．
+\end{proof}
+
+\begin{remark}[有限構成と被覆の範囲]
+\label{fh-general-scope}
+この命題では\(E\)の二次完全交叉性から\(A\)のKoszul分解を先に認証している．
+\(T_i\)の有限計算と曲率恒等式を，未知のambient代数のAS性の代用にはしていない．
+二次正則列であること自体も有限に検査できる．例えば\(d\)変数の\(d\)個の二次式について
+\(E_{d+1}=0\)を検査すれば，\(E\)が有限次元なのでイデアルの高さが\(d\)となり，
+多項式環のCohen--Macaulay性によって正則列である．逆は\(H_E(t)=(1+t)^d\)から従う．
+従ってこの部分族の認証に必要な可換線型代数には明示的な有限幅がある．
+
+一般の\(d,F\)については有限構成法と恒等式の証明を与えた段階であり，
+全入力の行列を計算機で展開したという意味ではない．
+次数四の個別Clifford例での実行済み計算は注意\ref{fh-computation-scope}に記した．
+この証明書族が全ての二項係数型AS正則代数を覆うとは主張しない．
+\end{remark}
