@@ -74,7 +74,7 @@ BP94のTheorem 7.4直後のCorollaryとTheorem 7.6により、K_3は各因子の
 
 **indexedのnc-p3。** [nc-p3, commit 3d88120](https://github.com/uedakazushi/nc-p3/tree/3d88120200dba79212727e791daddae371c993f9) の `thm:constructible-cover-finite-certificate` は、任意の可構成Dについて、K⊂Dと、あるNに対するU_N⊂Dが同値であることを証明している。K自身の可構成性は不要である。`prop:bar-minor-cover-certificate` は、この被覆をbar微分の小行列式イデアルと根基所属の有限証明書に変換する。本稿の可算証明書被覆の原理との共通部分はこの既存出典を参照し、追加範囲を区別する。
 
-**nc-p3への成果還元。** nc-p3の数学版1905、main b6f41219f7062b81b77a12a5b9f21e6a2b99a020の現行指示と方針を確認し、独立認識ノートv4と閲覧module v5を準備した。一般dの逐次正規認識、全横断チャートの三次剛性、最終段からの周期障害を、既存の純平方認識と比較して統合する。参照する純平方・切断・被覆の六TeXは従来の固定版と同一であり、STATE・課題キュー・本文・計算は変更していない。構成検査2本と差分検査は正常である。適用先の新しい母数の認証や全成分被覆を達成したという主張ではない。本repoの新定理を先に保存し、固定出典へ差し替えてnc-p3へ保存後、ここに固定リンクを置く。
+**nc-p3への成果還元。** nc-p3の数学版1905の現行指示と方針を確認し、[独立認識ノートv4](https://github.com/uedakazushi/nc-p3/blob/1eb8f61a0ffeb99da0ed6590d9cf7b16dfaabf15/research/notes/as-decidability-recognition.md) と [閲覧module v5](https://github.com/uedakazushi/nc-p3/blob/1eb8f61a0ffeb99da0ed6590d9cf7b16dfaabf15/research/modules/recognition.md) をmainへ保存し、遠隔の全内容一致を確認した。一般dの逐次正規認識、全横断チャートの三次剛性、最終段からの周期障害を、既存の純平方認識と比較して統合した。一般定理の固定出典は本repoの [1e6c129](https://github.com/uedakazushi/as-decidability/tree/1e6c129ea6204bbf25e0e590985593931553c30f) である。参照する純平方・切断・被覆の六TeXは従来の固定版と同一であり、STATE・課題キュー・本文・計算は変更していない。構成検査2本と差分検査は正常である。適用先の新しい母数の認証や全成分被覆を達成したという主張ではない。
 
 
 as4の通常gradedな有限atlasをcanonical四窓へ移すと、全許容幾何点の正則性・全代数閉拡大体上の全被覆という入力の下で、周期1 indexed部分の可構成性が得られる。一般indexed対象の1周期性は仮定できず、全成分の周期1点への接続も、それが得られた場合の全点認識も別の問題である。従って最初の未解決次元d=4では、通常graded部分に既存の認識経路があることを保持しつつ、全indexed候補の被覆を研究する。出典・ラベル・読解範囲は [LITERATURE.md](LITERATURE.md) を参照する。
