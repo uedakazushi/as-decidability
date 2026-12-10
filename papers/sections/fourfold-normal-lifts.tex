@@ -1,16 +1,18 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-11 / v0.26
-\subsection{四重直線の周期障害と二次正規持上げの有限な範囲}
+% 2026-12-11 / v0.27
+\subsection{四重直線の周期障害と横断的な二次持上げの全存在域}
 \label{fnl-section}
 
 商の切断代数が全次数で良い性質を持つことと，その商を持つ
 四次元AS代数を構成できることは別の条件である．
 本節では，四重直線の四母数族に対してこの差を有限方程式で記述する．
-商の二周期同型を許す領域は二つの平面であり，最も直接的な六関係の
-持上げが標準AS代数になる領域はその中の一本の直線である．
-前者は，正規化自己同型が二次鉛筆のイデアルを保ち，商へ降下する
-持上げに対する障害となる．商へ降下しない逐次正規化作用を持つ
-全ての持上げの不存在まで結論するものではない．
+商の二周期同型を許す領域は二つの平面である．一方，指定した平方関係
+\(x^2,y^2\) の空間と横断する六関係の持上げでは，三次元数20だけから
+全ての係数の定常性が従う．従って，この全Grassmann chartにおける
+AS持上げの存在域は対角直線に等しい．後者の障害には正規性を仮定しない．
+前者の二周期条件は，最後の正規正則元の正規化作用を用いることで，
+全ての逐次正規正則持上げに必要となる．非横断的な持上げは実際に存在し，
+その全存在域は扱わない．
 この具体的な有限表示と障害の既出性は未確認である．
 
 \paragraph{商と同型グラフ．}
@@ -181,9 +183,34 @@ Picard群の \(\ZZ\) 商上の作用は恒等的である．
 正規族の正則性を使わない．
 \end{proof}
 
-各正規化自己同型が相手の正規元のイデアルを保つとは限らない．
-従って，この系を任意の逐次二次正規拡大の不存在に読み替えてはならない．
-また二平面の上でも，商の周期同型がambientへ持ち上がることや，
+各ambient正規化自己同型が相手の正規元のイデアルを保つとは限らない．
+ただし逐次正則性が分かっていれば，最後の段の正規化作用は
+自分自身が生成するイデアルを保つため，次のより強い障害が得られる．
+
+\begin{corollary}[逐次正規正則切断の周期障害]
+\label{fnl-sequential-period-obstruction}
+二次 \(\ZZ\)-代数 \(A\) が逐次正規正則な二次二族 \(q_0,q_1\) を持ち，
+\(A/(q_0,q_1)\simeq S(\boldsymbol\delta)\) であるなら，
+\(\boldsymbol\delta\in P_+\cup P_-\) である．
+最初の正規化作用が \((q_0,q_1)\) を保つことや，
+式\eqref{fnl-transverse-chart}の横断性は仮定しない．
+従って定理\ref{snr-sequential-recognition}の証明書を持つ持上げも，
+二平面の外には存在しない．
+\end{corollary}
+
+\begin{proof}
+\(B=A/(q_0)\) と置き，\(q_i\in B_{i,i+2}\) を最後の族 \(q_1\) の像とする．
+正規正則性により \(B\cong B(2)\) となる正規化同型 \(\sigma\) があり，
+\(a q_j=q_i\sigma(a)\) が \(a\in B_{i,j}\) に対して成立する．
+\(a=q_i\) とすると
+\(q_i q_{i+2}=q_i\sigma(q_i)\) なので，正則性から
+\(\sigma(q_i)=q_{i+2}\) となる．従って \(\sigma\) はこの最後の族の
+イデアルを保ち，\(B/(q)\cong(B/(q))(2)\) を誘導する．
+定理\ref{fnl-shift-two-locus}を適用すれば結論を得る．
+これは系\ref{snr-final-quotient-period}の二段の場合でもある．
+\end{proof}
+
+二平面の上でも，商の周期同型がambientへ持ち上がることや，
 Frobenius条件が成立することは別に必要である．
 
 \paragraph{六関係による最も直接的な持上げ．}
@@ -262,19 +289,223 @@ Frobenius条件が成立することは別に必要である．
 従って主張した正規切断の証明書も得られる．
 \end{proof}
 
+\begin{lemma}[二生成元の二次的なスカラー捩り交換子]
+\label{fnl-binary-intertwiners}
+標数零の体上で
+\[
+ D=\kk\langle x,y\rangle/(r),\qquad
+ r=yx-xy-a x^2-b y^2
+\]
+とする．\(\rho\ne1\) に対し，\(h\in D_2\) が
+\(hx=\rho xh\)，\(hy=\rho yh\) を満たすなら \(h=0\) である．
+従って，任意の正整数 \(p\) と \(p\) 周期列 \(H_i\in D_2\) について，
+\begin{equation}
+\label{fnl-periodic-intertwining}
+ H_i u=uH_{i+1}\qquad(u=x,y)
+\end{equation}
+が成り立てば \(H_i\) は定数列である．
+\end{lemma}
+
+\begin{proof}
+必要なら代数閉包へ係数を拡大してよい．まず二次関係を線型に標準化する．
+\(a=b=0\) は可換平面であり，\(ab=0\)，\((a,b)\ne(0,0)\) なら
+生成元の交換とスケールによりJordan関係 \(vu=uv+u^2\) となる．
+\(ab\ne0\) なら \(t^2=-b/a\)，\(u=x+ty\)，\(v=x-ty\) と置くと
+\[
+ r=\left(\frac1{2t}-\frac a2\right)uv
+   +\left(-\frac1{2t}-\frac a2\right)vu.
+\]
+二係数の差は \(1/t\ne0\) である．一方が零の場合には生成元を交換してもよいので，
+\(D\) は \(vu=q uv\)，\(q\ne-1\) という量子型になる．
+ここで \(q=0\) の退化した単項式関係も除外しない．
+\(q=-1\) は対称な関係であり，元の \(r\) の非零交代成分と両立しない．
+
+量子型では \(u^i v^j\) が基底である．\(h=A u^2+Buv+C v^2\) と書けば，
+二つの捩り交換子の係数は
+\[
+\begin{aligned}
+ hu-\rho uh
+  &=(1-\rho)A u^3+(q-\rho)B u^2v+(q^2-\rho)Cuv^2,\\
+ hv-\rho vh
+  &=(1-\rho q^2)A u^2v+(1-\rho q)Buv^2+(1-\rho)C v^3.
+\end{aligned}
+\]
+\(\rho\ne1\) より \(A=C=0\) であり，\(B\ne0\) なら
+\(\rho=q\)，\(\rho q=1\) となる．これは \(q=-1\) または
+\(\rho=1\) を強制し，いずれも仮定に反する．
+Jordan型でも同じ基底を用いると，\(hu-\rho uh\) の
+\(uv^2,u^2v,u^3\) の係数を順に比較して \(C=B=A=0\) を得る．
+実際，この三係数の行列は対角成分が全て \(1-\rho\) の三角行列である．
+
+最後に，\(p\) 乗根 \(\rho\) に対して
+\(h_\rho=\sum_{i=0}^{p-1}\rho^{-i}H_i\) と置く．
+式\eqref{fnl-periodic-intertwining}から \(h_\rho u=\rho u h_\rho\) である．
+従って \(\rho\ne1\) のFourier成分は全て零となり，元の列は定数である．
+\end{proof}
+
+\begin{theorem}[横断的持上げの三次剛性]
+\label{fnl-transverse-rigidity}
+\(p\geq1\) とし，\(\delta_i\) を任意の \(p\) 周期列とする．
+\(Q_i\subset V_i\otimes V_{i+1}\) を \(S(\boldsymbol\delta)\) の八関係の空間，
+\[
+ K_i=\operatorname{span}\{x_i x_{i+1},y_i y_{i+1}\}
+\]
+とする．\(p\) 周期の六次元関係空間 \(R_i\subset Q_i\) が
+\begin{equation}
+\label{fnl-transverse-chart}
+ Q_i=R_i\oplus K_i
+\end{equation}
+を満たすとし，その二次 \(\ZZ\)-代数を \(A\) とする．全始点で
+\(\dim A_{i,i+3}=20\) なら，指定基底での \(R_i\) は全て同一であり，
+特に \(\delta_i\) は一定である．正規元・正則元・Frobenius性は仮定しない．
+\end{theorem}
+
+\begin{proof}
+指定基底で全ての \(V_i\) を \(V=U\oplus W\)，
+\(U=\kk x\oplus\kk y\)，\(W=\kk w\oplus\kk z\) と同一視する．
+横断性から関係は一意に
+\begin{equation}
+\label{fnl-full-transverse-relations}
+\begin{aligned}
+ r_i&=yx-xy-a_i x^2-b_i y^2,\\
+ us-su&=D_{s,i}(u)
+       &&(u=x,y,\ s=w,z),\\
+ zw-wz&=F_i,
+       &F_i&=-\delta_i xy+e_i x^2+f_i y^2
+\end{aligned}
+\end{equation}
+と書ける．ここで \(D_{s,i}:U\to\operatorname{span}\{x^2,y^2\}\) は線型写像である．
+この表示は各位置の全十二個のGrassmann chart座標を含む．
+
+\paragraph{二生成元関係の定常性．}
+\(x,y\) に重み0，\(w,z\) に重み1を与える．
+\(C\) を，式\eqref{fnl-full-transverse-relations}の最高重み項
+\(r_i,us-su,zw-wz\) だけで定義される二次代数とすると，
+\(C\twoheadrightarrow\operatorname{gr}A\) がある．
+固定した始点で，\(C_{i,i+3}\) の重み別次元は次の通りである．
+\[
+\begin{array}{c|cccc}
+ \text{重み}&3&2&1&0\\ \hline
+ \text{次元}&4&6&2\bigl(4-\dim(\kk r_i+\kk r_{i+1})\bigr)&4+\varepsilon_i
+\end{array}
+\]
+ここで
+\[
+ \varepsilon_i=\dim\bigl((\kk r_i\otimes U)
+                          \cap(U\otimes\kk r_{i+1})\bigr)\leq1.
+\]
+重み1の式は，唯一の \(W\) 文字を左へ移すと，残る \(U^{\otimes2}\) に
+\(r_i,r_{i+1}\) の両関係が課されることによる．
+最後の交わりが非零なら，\(r_i\otimes u=v\otimes r_{i+1}\) と書けるので
+\(r_i=v\otimes t\)，\(r_{i+1}=t\otimes u\) という純テンソルであり，
+交わりは一次元である．
+
+\(r_i\ne r_{i+1}\) なら，\(yx\) の係数が両方1なので二関係は独立である．
+従って \(\dim C_{i,i+3}\leq4+6+4+5=19\) となり，仮定に反する．
+よって \(r_i=r\) は一定である．この場合，先の交わりが非零となるのは
+\(r\) がある \(\ell\in U\) の平方 \(\ell\otimes\ell\) の定数倍である場合だけだが，
+\(r\) の交代成分は非零なのでこれは起こらない．
+\(D=T(U)/(r)\) と置けば \(\dim D_2=3\)，\(\dim D_3=4\) であり，
+\(\dim C_{i,i+3}=20\) となる．従って三次では
+\(C_{i,i+3}\to(\operatorname{gr}A)_{i,i+3}\) が同型である．
+特に，以下で生じる最高重み関係は既に \(C\) で零でなければならず，
+純 \(U\) の二次・三次成分 \(D_2,D_3\) は対応する \(A\) の成分へ単射に入る．
+
+\paragraph{四つの混合交換子の定常性．}
+語 \(uzw\)，\(u=x,y\) を二通りに交換する恒等式は
+\begin{equation}
+\label{fnl-cubic-shuffle}
+\begin{split}
+0={}&F_i u-uF_{i+1}
+ +zD_{w,i+1}(u)-D_{w,i}(u)z\\
+ &+D_{z,i}(u)w-wD_{z,i+1}(u).
+\end{split}
+\end{equation}
+その重み1成分を \(W\otimes D_2\) に書くと
+\[
+ z\otimes\bigl(D_{w,i+1}-D_{w,i}\bigr)(u)
+ +w\otimes\bigl(D_{z,i}-D_{z,i+1}\bigr)(u)=0.
+\]
+\(x^2,y^2\) の像は \(D_2\) で独立なので，\(D_{w,i}=D_w\)，
+\(D_{z,i}=D_z\) はともに位置に依存しない．
+恒等式 \([r,s]=0\) を展開すると \(D_s(r)=0\) が \(D_3\) で成立する．
+従って \(D_w,D_z\) は \(D\) 上の次数1の導分へ延びる．
+
+\paragraph{最後の交換子の定常性．}
+導分のLeibniz則で式\eqref{fnl-cubic-shuffle}を書き直すと，\(D_3\) 内で
+\begin{equation}
+\label{fnl-cubic-curvature}
+ F_i u-uF_{i+1}=[D_z,D_w](u)\qquad(u=x,y)
+\end{equation}
+となる．右辺は \(i\) に依存しない．
+\(\overline F=p^{-1}\sum_{i=0}^{p-1}F_i\)，\(H_i=F_i-\overline F\) と置き，
+式\eqref{fnl-cubic-curvature}からその周期平均を引けば
+\(H_i u=uH_{i+1}\) となる．補題\ref{fnl-binary-intertwiners}により
+\(H_i\) は定数であり，平均が零なので全て零である．
+\(x^2,xy,y^2\) は \(D_2\) の基底だから，\(\delta_i,e_i,f_i\) も全て一定となる．
+これで式\eqref{fnl-full-transverse-relations}の全係数の定常性を得た．
+\end{proof}
+
+\begin{corollary}[横断chartでのAS持上げの全存在域]
+\label{fnl-transverse-lift-locus}
+四周期商 \(S(\boldsymbol\delta)\) が，式\eqref{fnl-transverse-chart}を満たす
+四次元二項係数型AS持上げを持つための必要十分条件は
+\(\delta_0=\delta_1=\delta_2=\delta_3\) である．
+特に \(P_+\cup P_-\) の対角外でも，このchart全体にAS持上げは存在しない．
+\end{corollary}
+
+\begin{proof}
+必要性は前定理の三次元数の条件による．十分性は
+定理\ref{fnl-naive-as-locus}の明示Ore拡大と中心正則列による．
+\end{proof}
+
+\begin{example}[横断性を満たさないAS持上げ]
+\label{fnl-nontransverse-example}
+\[
+ A=\kk\langle x,y,w,z\rangle/
+ (x^2-y^2,xw-wx,yw-wy,xz-zx,yz-zy,zw-wz)
+\]
+は四次元二項係数型AS代数であり，\(q_0=x^2\)，\(q_1=xy-yx\) は
+正規正則列で \(A/(q_0,q_1)=S(0,0,0,0)\) となる．
+しかし関係 \(x^2-y^2\) が \(K\) に入るので，式\eqref{fnl-transverse-chart}は成立しない．
+\end{example}
+
+\begin{proof}
+\(u=(x+y)/2\)，\(v=(x-y)/2\) とすると
+\[
+ A=\bigl(\kk\langle u,v\rangle/(uv+vu)\bigr)\otimes\kk[w,z],
+ \qquad q_0=u^2+v^2,\quad q_1=-4uv.
+\]
+PBW基底 \(u^a v^b w^c z^d\) と量子外積双対の完全な最高次数対合からAS性が従う．
+最高語の積が非零なので \(A\) は整域でもあり，中心元 \(q_0\) は正則である．
+\(A/(q_0)\) は \(\kk[v,w,z]\) 上で基底 \(1,u\) を持つ自由加群なので
+\(v\) は左右正則である．\(u^2=-v^2\) から \(u\) も左右正則となり，
+従って \(q_1=-4uv\) は左右正則である．\(uv\) は \(u,v\) と反交換し，
+\(w,z\) と可換なので正規でもある．商の表示は直ちに得られる．
+\end{proof}
+
+この例により，横断chartと全ての二次持上げを同一視できない．
+特に，任意のAS代数が整域であるという追加仮定を用いて非横断の場合を除外してはいけない．
+上の例自体が整域であることも，その除外ができないことを示している．
+
 \paragraph{三つの範囲の比較と再現．}
 商 \(S(\boldsymbol\delta)\) 自身の左右Koszul性とexact graphは \(\kk^4\) 全体で成り立つ．
-二次鉛筆を保つ正規化作用が商に降りるための必要条件は \(P_+\cup P_-\) である．
-上の六関係持上げの標準AS locusは，その中の対角直線である．
+逐次正規正則な二次切断からこの商を得るための必要条件は \(P_+\cup P_-\) である．
+固定平方空間に横断する全六関係持上げのAS存在域は，その中の対角直線である．
 例えば \((1,0,2,0)\) は最初の領域にだけ属し，
 \((1,2,1,2)\) と \((1,2,-1,-2)\) は二番目までに属する．
-二平面の対角直線以外で，異なる六関係の持上げがASとなるかは，
-本節では決定していない．
+\((1,2,1,2)\) と \((1,2,-1,-2)\) は，横断chartのどの関係補正によっても
+標準三次元数20を持つ持上げを得られない．非横断の場合の全存在域は未決定である．
 
 \path{code/verify_fourfold_normal_lifts.py} は，隣接差分を独立変数とした
 四つの三次残差，定数差分での双対の20重なりと全最高次数対合を有理係数多項式環上で検証する．
 さらに \(a\ne0\) と \(\delta_{i+2}=a\delta_i\) から \(a\) を消去し，
 得られるイデアルが二平面のイデアルの交わりに等しいことと，
 式\eqref{fnl-shift-two-map}が全八関係を保つことを確認する．
+横断chartについては，二生成元関係の全三次挿入行列の普遍小行列式，
+式\eqref{fnl-cubic-shuffle}の自由テンソル恒等式と重み1成分，
+式\eqref{fnl-cubic-curvature}への還元，および量子型・Jordan型の
+スカラー捩り交換子の普遍階数を検算する．
 曲線の再構成とPicard作用の必要性，および全次数のPBW性は上の証明に依存する．
-この有限検算を，全ての二次正規持上げの消去や全候補のAS判定の実装とは扱わない．
+横断chartの全存在域は上の定理で決定したが，この検算を非横断chartも含む
+全ての二次正規持上げの消去や全候補のAS判定の実装とは扱わない．

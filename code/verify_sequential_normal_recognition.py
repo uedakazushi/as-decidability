@@ -8,16 +8,19 @@ critical overlaps are checked over QQ[lambda]. Independent tensor-space
 quotients at lambda=1 check A/B/C through degree four and A! through five.
 A separate Heisenberg example verifies the failure of unrestricted Koszul
 lifting across a central regular quadratic element.
+Reverse quadratic-dual cuts are checked in the Jordan example and in
+commutative-square models of dimensions one, two and five.  The latter use
+an independent signed-monomial calculation, without large tensor matrices.
 The code does not prove the general recognition or change-of-rings theorem.
 
-as-decidability, 2026-12-11 / v0.26.
+as-decidability, 2026-12-11 / v0.27.
 """
 
 import argparse
 from collections import defaultdict
 from functools import lru_cache
 import hashlib
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 import json
 from pathlib import Path
 from time import perf_counter
@@ -166,6 +169,205 @@ def coordinates(polynomial, basis, parameter=None):
 def serialize_polynomial(polynomial):
     return {''.join(LETTERS[i] for i in word): str(coefficient)
             for word, coefficient in sorted(polynomial.items())}
+
+
+class AnticommutingSquares:
+    """Independent PBW model: distinct letters anticommute, some squares vanish."""
+    def __init__(self, dimension, allowed_squares):
+        self.dimension = dimension
+        self.allowed_squares = frozenset(allowed_squares)
+
+    @lru_cache(None)
+    def word(self, word):
+        if any(word.count(i) > 1 for i in range(self.dimension)
+               if i not in self.allowed_squares):
+            return ()
+        inversions = sum(word[i] > word[j] for i in range(len(word))
+                         for j in range(i+1, len(word)))
+        return ((tuple(sorted(word)), sp.Integer((-1)**inversions)),)
+
+    def reduce(self, polynomial):
+        result = defaultdict(lambda: sp.Integer(0))
+        for word, scalar in polynomial.items():
+            for normal_word, sign in self.word(word):
+                result[normal_word] += scalar*sign
+        return clean(result)
+
+    def multiply(self, left, right):
+        result = defaultdict(lambda: sp.Integer(0))
+        for u, a in left.items():
+            for v, b in right.items():
+                for word, sign in self.word(u+v):
+                    result[word] += a*b*sign
+        return clean(result)
+
+    @lru_cache(None)
+    def basis(self, degree):
+        return tuple(word for word in combinations_with_replacement(range(self.dimension), degree)
+                     if all(word.count(i) <= 1 for i in range(self.dimension)
+                            if i not in self.allowed_squares))
+
+    def relations(self):
+        return ([{(i, j): 1, (j, i): 1} for i, j in combinations(range(self.dimension), 2)]
+                + [{(i, i): 1} for i in range(self.dimension) if i not in self.allowed_squares])
+
+    def critical_overlaps(self):
+        def reducible(a, b):
+            return a > b or (a == b and a not in self.allowed_squares)
+
+        def step(word, position):
+            a, b = word[position:position+2]
+            if a == b:
+                return {}
+            return {word[:position]+(b, a)+word[position+2:]: -1}
+
+        count = 0
+        for word in product(range(self.dimension), repeat=3):
+            if reducible(*word[:2]) and reducible(*word[1:]):
+                assert self.reduce(step(word, 0)) == self.reduce(step(word, 1))
+                count += 1
+        return count
+
+
+def square_model_hilbert(dimension, allowed_square_count, maximum):
+    t = sp.Symbol('t')
+    expression = sp.series((1+t)**dimension/(1-t*t)**allowed_square_count,
+                           t, 0, maximum+1).removeO().expand()
+    return [int(expression.coeff(t, degree)) for degree in range(maximum+1)]
+
+
+def multiplication_matrix(normal, element, degree, right=False, parameter=None):
+    source, target = normal.basis(degree), normal.basis(degree+2)
+    indices = {word: i for i, word in enumerate(target)}
+    result = sp.zeros(len(target), len(source))
+    for column, word in enumerate(source):
+        value = (normal.multiply({word: 1}, element) if right
+                 else normal.multiply(element, {word: 1}))
+        assert set(value).issubset(indices)
+        for target_word, coefficient in value.items():
+            if parameter is not None:
+                coefficient = sp.sympify(coefficient).subs(LAMBDA, parameter)
+            result[indices[target_word], column] = coefficient
+    return result
+
+
+def dual_normal_chain_certificate():
+    """Finite exact models for the dual proof; no inference to arbitrary algebras."""
+    maximum = 5
+    cdual = AnticommutingSquares(4, {0, 1})
+    bdual = AnticommutingSquares(4, {0})
+    adual = NormalForms(dual=True)
+    theta1 = {(1, 1): 1}
+    theta0 = {(0, 0): 1, (0, 1): -LAMBDA}
+    for letter in range(4):
+        generator = {(letter,): 1}
+        assert cdual.multiply(theta1, generator) == cdual.multiply(generator, theta1)
+        transformed = dict(generator)
+        if letter == 0:
+            transformed[(1,)] = 2*LAMBDA
+        assert bdual.multiply(theta0, generator) == bdual.multiply(transformed, theta0)
+    assert difference(bdual.multiply(theta0, {(0,): 1}),
+                      bdual.multiply({(0,): 1}, theta0)) == {(0, 0, 1): 2*LAMBDA}
+    for relation in bdual.relations()+[theta0]:
+        assert not adual.reduce(relation)
+    ambient_relations = NormalForms().relations()
+    b_relations = ambient_relations+[{(0, 0): 1}]
+    c_relations = b_relations+[{(1, 1): 1}]
+    for primal, quadratic_dual in ((b_relations, bdual.relations()),
+                                  (c_relations, cdual.relations())):
+        pm, dm = relation_matrix(primal), relation_matrix(quadratic_dual)
+        assert pm.rank()+dm.rank() == 16
+        assert pm*dm.T == sp.zeros(pm.rows, dm.rows)
+
+    jordan_dimensions = {name: [len(model.basis(n)) for n in range(maximum+1)]
+                         for name, model in (('C_dual', cdual), ('B_dual', bdual),
+                                             ('A_dual', adual))}
+    assert jordan_dimensions == {'C_dual': [1, 4, 8, 12, 16, 20],
+                                 'B_dual': [1, 4, 7, 8, 8, 8],
+                                 'A_dual': [1, 4, 6, 4, 1, 0]}
+    jordan_cuts = []
+    for name, before, after, theta in (('theta_1=Y^2', cdual, bdual, theta1),
+                                      ('theta_0=X^2-lambda*X*Y', bdual, adual, theta0)):
+        ranks = []
+        for degree in range(4):
+            left = multiplication_matrix(before, theta, degree, parameter=1)
+            right = multiplication_matrix(before, theta, degree, right=True, parameter=1)
+            rank = left.rank()
+            assert rank == right.rank() == len(before.basis(degree))
+            assert len(before.basis(degree+2))-rank == len(after.basis(degree+2))
+            ranks.append({'source_degree': degree, 'left_and_right_rank': rank})
+        jordan_cuts.append({'element': name, 'ranks_at_lambda_one': ranks})
+
+    binomial_models = []
+    for dimension, count in ((1, 1), (2, 1), (2, 2), (5, 1), (5, 3), (5, 5)):
+        model = AnticommutingSquares(dimension, range(count))
+        chain = []
+        for remaining in range(count, 0, -1):
+            after = AnticommutingSquares(dimension, range(remaining-1))
+            theta = {(remaining-1, remaining-1): 1}
+            dimensions = [len(model.basis(n)) for n in range(maximum+1)]
+            assert dimensions == square_model_hilbert(dimension, remaining, maximum)
+            for letter in range(dimension):
+                generator = {(letter,): 1}
+                assert model.multiply(theta, generator) == model.multiply(generator, theta)
+            ranks = []
+            for degree in range(4):
+                left = multiplication_matrix(model, theta, degree)
+                right = multiplication_matrix(model, theta, degree, right=True)
+                rank = left.rank()
+                assert rank == right.rank() == len(model.basis(degree))
+                assert len(model.basis(degree+2))-rank == len(after.basis(degree+2))
+                ranks.append(rank)
+            chain.append({'remaining_squares': remaining,
+                          'dual_dimensions_through_five': dimensions,
+                          'critical_overlap_count': model.critical_overlaps(),
+                          'both_multiplication_ranks_source_zero_through_three': ranks})
+            model = after
+        exterior_dimensions = [len(model.basis(n)) for n in range(maximum+1)]
+        assert exterior_dimensions == square_model_hilbert(dimension, 0, maximum)
+        determinants = []
+        top = tuple(range(dimension))
+        for degree in range(dimension+1):
+            pairing = sp.Matrix([[dict(model.word(u+v)).get(top, 0)
+                                  for v in model.basis(dimension-degree)]
+                                 for u in model.basis(degree)])
+            determinant = pairing.det()
+            assert determinant in (1, -1)
+            determinants.append(int(determinant))
+        # Primal C has commuting variables, with the first count squares zero.
+        primal_basis = AnticommutingSquares(dimension, range(count, dimension))
+        primal_dimensions = [len(primal_basis.basis(n)) for n in range(maximum+1)]
+        dual_dimensions = chain[0]['dual_dimensions_through_five']
+        for degree in range(maximum+1):
+            coefficient = sum(primal_dimensions[degree-j]*(-1)**j*dual_dimensions[j]
+                              for j in range(degree+1))
+            assert coefficient == (1 if degree == 0 else 0)
+        binomial_models.append({'dimension': dimension, 'cut_count': count,
+                                'primal_C_dimensions_through_five': primal_dimensions,
+                                'reverse_dual_cut_chain': chain,
+                                'exterior_dimensions_through_five': exterior_dimensions,
+                                'exterior_frobenius_pairing_determinants': determinants,
+                                'hilbert_koszul_identity_through_five': True})
+
+    exterior = AnticommutingSquares(4, set())
+    omega = {(0, 1): 1, (2, 3): 1}
+    annihilator = [len(exterior.basis(n))-multiplication_matrix(exterior, omega, n).rank()
+                   for n in range(5)]
+    assert annihilator == [0, 0, 5, 4, 1]
+    t = sp.Symbol('t')
+    defect = sp.expand((1+4*t+5*t*t)-(1-t*t)*(1+t)**4)
+    assert defect == sp.expand(t*t*sum(a*t**n for n, a in enumerate(annihilator)))
+    return {'jordan_reverse_cut_order': ['theta_1=Y^2', 'theta_0=X^2-lambda*X*Y'],
+            'jordan_dual_normalizer': {'X': 'X+2*lambda*Y', 'Y': 'Y', 'Z': 'Z', 'W': 'W'},
+            'jordan_dual_normality_universal': True,
+            'jordan_dual_quadratic_annihilators_checked': True,
+            'jordan_dual_critical_overlap_counts': [cdual.critical_overlaps(), bdual.critical_overlaps()],
+            'jordan_dual_dimensions_through_five': jordan_dimensions,
+            'jordan_reverse_dual_cut_ranks': jordan_cuts,
+            'binomial_models': binomial_models,
+            'heisenberg_dual_annihilator_dimensions': annihilator,
+            'heisenberg_dual_hilbert_defect': str(defect),
+            'scope': 'Exact signed PBW models and finite multiplication matrices. The full dual Hilbert identity and no-annihilator-cancellation argument for arbitrary indexed algebras are proved in the paper, not extrapolated from these checks.'}
 
 
 def heisenberg_lifting_obstruction():
@@ -317,8 +519,10 @@ def compute_certificate(progress=lambda _: None):
     progress('mixed kernel rank 19 and exact nonreduced graph on all eight affine charts')
     heisenberg = heisenberg_lifting_obstruction()
     progress('Heisenberg lifting obstruction: central q, tensor dimensions, Euler defect 5')
+    dual_chains = dual_normal_chain_certificate()
+    progress('reverse dual chains: universal Jordan identities, dimensions 1/2/5, Heisenberg annihilator defect')
     return {
-        'version': '0.26', 'coefficient_ring': 'QQ[lambda]',
+        'version': '0.27', 'coefficient_ring': 'QQ[lambda]',
         'ambient_relations': [[str(c) for c in row] for row in am.tolist()],
         'dual_relations': [[str(c) for c in row] for row in em.tolist()],
         'universal_critical_words': {'ambient': ambient_overlaps, 'dual': dual_overlaps},
@@ -338,6 +542,7 @@ def compute_certificate(progress=lambda _: None):
         'finite_multiplication_ranks': multiplication_ranks,
         'fourfold_line_graph': graphs,
         'heisenberg_koszul_lifting_obstruction': heisenberg,
+        'dual_normal_chain_recognition_models': dual_chains,
         'scope': 'Universal identities and quadratic critical overlaps; independent exact finite tensor quotients at lambda=1. PBW exactness and the general sequential-normal recognition are mathematical proofs in the paper. This example enlarges allowable data for the chosen pencil; it does not prove strict inclusion of the full old and new AS-certificate loci.',
     }
 

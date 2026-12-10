@@ -1,12 +1,14 @@
 # 検証範囲
 
-2026-12-11 / v0.26
+2026-12-11 / v0.27
 
 ## 数学的点検
 
-`sequential-normal-recognition.tex` についてrootが全文読解し、幅1正規性からのイデアル表示、混合核の第二成分だけによる非零性、A₄の上下界、正規化自己同型を得る順序、二段のTor次数上界と正則性、捩りを含むRees同型、四次元のKoszul複体への適用を点検した。Jordan例では全パラメータのPBW・Frobenius性、指定pencilの正規元がx²の倍数に限られることを確認した。一般dの三角混合核と全prefix次元、逆順正則性、深さの帰納も点検したが、高次元AS性は結論していない。無条件のKoszul持上げが偽であるHeisenberg例はPP05 Chapter 2 §6 Example 2の既知反例として一次本文を確認し、自足的な二次性・正則性・Hilbert式の証明を付した。
+`sequential-normal-recognition.tex` の一般次元認識についてrootが新規部分を全文読解した。三次商次元による全prefixの幅1単射性、三次交わりの係数抽出による双対正規化、有限周期foldの全Hilbert級数、零化子の最小非零次数の正値性、半単純次数零での二行Tor列、全中間商のKoszul性と正則性の回収を点検した。Goetz v3 §3の一次本文と照合し、Prop.3.5の弱い仮定とProp.3.6の既知Koszul仮定を区別した。最終商の二段シフト同型は最後の元自身のイデアル保存から直接証明し、ambient pencilの保存を必要とする従来の説明を精密化した。原稿の全次元定理は全二項係数型Frobenius双対を仮定する。次数四以下の双対だけからの旧命題は全正則性・深さの弱形式として保持した。
 
-`fourfold-normal-lifts.tex` はrootが全文読解し、非被約グラフの全chart、Picard群への自己同型作用、二段シフト同型の必要十分条件、pencil保存を要する持上げ障害の範囲、六関係持上げの三次障害、対角上のOre/PBWと双対Frobenius性を点検した。商の二段シフト障害を一般の逐次正規列へ適用していない。
+既存の四次元の別証明では、混合核の三角形状、A₄の上下界、正規化自己同型を得る順序、二段のTor上界、捩りを含むRees同型を点検済み。Jordan例と既知Heisenberg反例も保持する。後者では双対側の零化子Hilbert級数5t²+4t³+t⁴を求め、一般の無条件持上げが新定理に含まれない理由を明示した。
+
+`fourfold-normal-lifts.tex` の横断チャートの全係数定常化はrootと執筆担当とは独立のAIが証明を読解した。重み別三次元数19/20、退化したbinary関係を含む交わりの次元、混合補正の位置差、曲率式の符号、GL₂変換、q=0を含む二生成元補題、有限周期のFourier分解を点検した。非横断AS例は量子平面への基底変換、商の自由加群表示、二元の正則性を確認した。横断チャート外の不存在を結論していない。既存の非被約graph、Picard作用、商の周期同型、対角Ore/PBWと双対Frobenius性の証明も保持する。
 
 `unbalanced-graph-obstructions.tex` はrootに加え、執筆担当とは独立のAIがq=1での曲線・graph・pure cycleの証明を点検した。三成分の正規化と巡回方向、全chart、κ/u/vの二つのテンソル交叉への所属、cycle恒等式、λ(z)=1とλd₄=0を確認した。rootは普遍u/v/w版の関係式・対角変換・非境界証明と、非被約CM曲線の成分重複度表も読解した。q=1のH₃,₅の一次元性は有限QQ検算であり、他パラメータでは本文が非零性を証明する。H₃,₅をTor₃,₅と同一視せず、八関係商と切断環の全次数同型も結論しない。これらは形式証明や人間による査読ではなく、具体結果の新規性は未確認である。
 
@@ -270,12 +272,12 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 逐次正規列・四重直線持上げ・三成分障害の厳密検算
 
-次の3本をrootが実行してPASSを確認した。全て有理数または明記した多項式・Laurent係数環上の厳密計算であり、浮動小数点rankを使わない。
+更新した逐次正規認識・四重直線持上げの2本をrootが再実行してPASSを確認した。三成分障害のコードは変更しておらず、既確認の証明書を保持する。全て有理数または明記した多項式・Laurent係数環上の厳密計算であり、浮動小数点rankを使わない。
 
 | 再現コマンド | 主な確認範囲 | 証明書SHA256 |
 | --- | --- | --- |
-| `python3 code/verify_sequential_normal_recognition.py --certificate-json build/sequential-normal-recognition-certificate.json` | QQ[λ]上の4+20重なり、全Frobenius対合、正規化とpencil非正規性、独立な全テンソル商A/B/C≤4・E≤5、混合rank19、全8非被約graph chart、既知Heisenberg例の中心性・双対・次数4Euler欠損5 | `b025022f5c5e6fd72e741908753040f593f3fa6b9f2f0180d82a4ca859ab909f` |
-| `python3 code/verify_fourfold_normal_lifts.py --certificate-json build/fourfold-normal-lifts-certificate.json` | 四重直線graph、Picard作用、二段シフト同型域の消去と二平面の和の一致、普遍三次障害、対角上の双対Frobenius | `7a9c853cfa30a0faefe643c9045545c1c4282afce28ae28fcdc4bc7ba162f1a2` |
+| `python3 code/verify_sequential_normal_recognition.py --certificate-json build/sequential-normal-recognition-certificate.json` | QQ[λ]上の4+20重なり、全Frobenius対合、正規化とpencil非正規性、独立な全テンソル商A/B/C≤4・E≤5、混合rank19、全8非被約graph chart、既知Heisenberg例と双対零化子、普遍Jordan逆双対列、(d,c)=(1,1),(2,1),(2,2),(5,1),(5,3),(5,5)の正規切断と双対Hilbert式 | `e2f126f380ac021a9f7ebf12fca156731f5b9bb46facfb8da2fa85fbe087cb75` |
+| `python3 code/verify_fourfold_normal_lifts.py --certificate-json build/fourfold-normal-lifts-certificate.json` | 四重直線graph、Picard作用、二段シフト同型域の消去と二平面の和の一致、普遍三次障害、対角上の双対Frobenius、全横断chartの普遍minorとshuffle/曲率式、binary intertwiner階数、非横断例の座標変換 | `3f3a581277a8d28ef42b67578597d5dfe0b6f51998d079545d0c2da3caa97c4c` |
 | `python3 code/verify_unbalanced_cycle_obstructions.py --certificate-json build/unbalanced-cycle-obstructions-certificate.json` | 正規化の積・graphとminor rank19/20、全挿入行列と独立な語同値による商、次数≤5の右Koszul微分とd²=0・rank、明示cycleと検出汎函数、Laurent環上の普遍非境界cycleとgraph変換 | `c7ad3b4e2e695cae77f2371abf3b3826128f0ba898c81d51053b699cb9f4e93f` |
 
 全次数の正則性・Koszul性・AS性やPicard作用からの必要性は本文の証明による。有限計算の一致だけから外挿していない。JSONは再生成物でありGitでは追跡しない。
@@ -284,9 +286,9 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja、HaranoAjiフォントで確認した。この実行環境のシステムTeXにはformatと一部のfont mapが欠けていたため、既存のTeX Liveパッケージを参照する作業用環境で補い、latexmkを完走した。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。環境固有のformat・cacheは研究ソースに含めない。
 
-現行原稿は289頁。latexmkによる日本語LuaLaTeX組版が完了し、最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。186・200・204・208頁を画像として目視し、逐次正規認識の仮定、非被約次数表、普遍障害cycle、四重直線持上げの証明が欠けずに表示されることを確認した。既存本文の有効な数学内容と証明は保持した。全頁の目視検査や既存全コードの一括再実行は行っていない。
+現行原稿は298頁。latexmkによる日本語LuaLaTeX組版が完了し、最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。195・196・214・216頁を画像として目視し、一般次元の認識定理、最終商の二周期性、横断持上げの三次剛性、非横断AS例が欠けずに表示されることを確認した。既存本文の有効な数学内容と証明は保持した。全頁の目視検査や既存全コードの一括再実行は行っていない。
 
-TeXソース61本、60個のinput、重複なしlabel701個、参照1174箇所、引用キー51個を静的に確認した。全inputと参照、README・AGENTS・papers/README・research内のMarkdownローカルリンク111個、Python57本の構文、VS Code設定JSON2本および `git diff --check` の整合検査が通った。外部リンクの網羅的な到達検査はしていない。
+TeXソース61本、60個のinput、重複なしlabel720個、参照1205箇所、引用キー52個を静的に確認した。全inputと参照、README・AGENTS・papers/README・research内のMarkdownローカルリンク111個、Python57本の構文、VS Code設定JSON2本および `git diff --check` の整合検査が通った。外部リンクの網羅的な到達検査はしていない。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 

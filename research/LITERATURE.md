@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.26。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-11 / v0.27。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Ajitabh–Smith–Zhang (1999)：正規正則元とReesの補題
 
@@ -206,6 +206,18 @@ Theorem 1.2は、二次DがKoszul、q∈D₂が正則かつ正規ならD/(q)もK
 Polishchuk–Positselski, *Quadratic Algebras*, University Lecture Series 37, AMS (2005), [DOI:10.1090/ulect/037](https://doi.org/10.1090/ulect/037), Chapter 2, Corollary 6.3も正規な二次非零因子による**商**のKoszul性を扱う。Chapter 2, Corollary 5.4と直後のExample 1の同値は次数1の場合である。本文は[書籍コピー](https://djvu.online/file/T1DOlccPNeqX0)で確認した。これらは次数2の逆や低次数だけからの正則性を保証する文として引用しない。Backelin–Fröberg原典の該当箇所は今回未取得。
 
 同書Chapter 2, §6, Example 2（Corollary 6.3直後）の一次本文も確認した。rank4以上の交代形式に付随するHeisenberg Lie代数の包絡環は、二次代数で非Koszulだが、正則な二次中心元による商は多項式環になる。非Koszul性はChapter 2, §2, Example 1、二次性はChapter 1, §2, Example 5で説明される。本稿 `snr-heisenberg-obstruction` は最小のrank4の場合を、Jacobi恒等式・PBW基底・双対Hilbert列(1,4,5)から自足的に再確認する。これは既知反例であり、新規成果や14641型の反例として扱わない。
+
+### Goetz (2026)：Koszul性を仮定しない二次切断の双対化
+
+Peter Goetz, *Curved DG Modules and Matrix Factorizations from Noncommutative Quadric Hypersurfaces*, [arXiv:2606.10146v3](https://arxiv.org/abs/2606.10146v3)、[一次本文](https://arxiv.org/html/2606.10146v3)、2026-12-03版。2026-12-11に本文§3、Propositions 3.4–3.6、Corollary 3.8を確認した。
+
+- Proposition 3.4はST01 Lemma 1.3を再掲する。二次Aの非零二次元fについて、fの正規性と、(A/(f))!上の双対元f!の次数1両側単射性が同値である。
+- Proposition 3.5はA quadratic、f normal and 1-regularだけを仮定し、f!もnormal and 1-regular、正規化の線型部分が元の逆写像の双対であることを証明する。ここではAのKoszul性・fの全次数正則性を仮定しない。印刷pp.13–14の三次交わりの証明を確認した。
+- Proposition 3.6で初めてA Koszulとf全正則を加え、f!の全正則性を結論する。本稿の未知のAにこの強い命題を先取りして適用しない。Corollary 3.8直前にはST01 Theorem 1.2の正則二次商へのKoszul降下を明記している。
+
+本稿 `snr-dual-normal-cut` はProposition 3.5の三次線型代数を正向きindexed双対の規約で直接証明する。`snr-hilbert-normal-regular` は正規列の両端Hilbert等式と零化子の最小非零次数の正値性から全正則性を得る。`snr-dual-hilbert-lifting` はこれらとKoszul降下を組み合わせ、`snr-general-as-recognition` は二項係数型で必要な1-regular性をA₃/C₃から自動化する。既知の双対化とKoszul降下自体を新規成果としない。有限周期・逐次列・二項係数型の有限入力を合わせた定式化の初出は未確認である。
+
+ST01 Theorem 2.4の一次PDF検索索引も確認した。同定理は、既にAS正則なd次元の代数と長さdの正規正則二次列から、その全切断の双対が再びAS正則となる構成である。本稿の認識ではambientのAS性を入力せず、有限双対条件と独立な最終商を入力する点を区別する。ST01出版社PDF全体を取得・再監査したという意味ではない。
 
 ### Cassidy–Shelton (2008)：K₂商と二つのchange-of-rings列
 

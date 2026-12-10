@@ -1,6 +1,6 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-11 / v0.26
-\subsection{逐次正規切断による四次元認識}
+% 2026-12-11 / v0.27
+\subsection{逐次正規切断と双対列による有限認識}
 \label{snr-section}
 
 二次切断の有限認識に必要なのは，第一の元がambientで正規であり，
@@ -8,9 +8,12 @@
 本節では各段の幅1の乗法像の一致だけを有限入力とし，
 正規化自己同型そのものも事前には要求しない．
 共通の自己同型，その有限位数，二元の可換性は不要である．
-最後の深さ二の議論には，中心となる冪を取る代わりに
+まず四次元では，中心となる冪を取る代わりに
 正則正規元に対するReesの補題を用いる．
 この既知の変環原理と，本稿の低次数の次元比較を区別する．
+後半では正規切断を二次双対側の逆順正規列へ移し，
+Hilbert級数の等式からその正則性を得る．この方法により，
+二項係数型Frobenius双対を仮定した認識は任意次元へ延びる．
 
 \begin{lemma}[正則正規二列からの低次Ext消滅]
 \label{snr-normal-depth-two}
@@ -444,11 +447,316 @@ PBW表示で
 反対代数にも同じ議論を適用する．
 \end{proof}
 
-この命題は一般の \(d\) でKoszul性やAS正則性を結論するものではない．
-四次元の場合には，左右の \(\Hom\) と \(\Ext^1\) の消滅を
-有限Frobenius条件およびHilbert級数へ組み合わせることができる．
-\(d>4\) で同じ結論を得るには，未証明のKoszul複体の高次完全性と
-単純加群の高次 \(\Ext\) 消滅を同一視せず，追加の完全性の議論が必要である．
+この命題は二次双対の次数4以下だけを入力とし，それ自体は
+Koszul性やAS正則性を結論するものではない．
+双対の全二項係数型Hilbert級数を加えた場合のKoszul性は，
+次の双対正規列を使って得られる．高次 \(\Ext\) の消滅を，
+まだ完全と分かっていないKoszul複体の高次完全性へ読み替えることはしない．
+
+\paragraph{二次切断を双対側へ移す．}
+次の補題はShelton--Tingeyの双対化補題と
+Goetzの明示的な正規化式のindexed版である
+\cite[Lemma~1.3]{ST01}\cite[Propositions~3.4--3.5]{Goetz26}．
+Koszul性を入力にしない点が重要なので，本稿の添字で証明する．
+
+\begin{lemma}[正規二次切断の双対化]
+\label{snr-dual-normal-cut}
+\(A=T(U)/(R)\) を二次 \(\ZZ\)-代数とし，非零の二次族
+\(f_i\in A_{i,i+2}\) は幅1の正規性を満たすとする．
+その左右乗法が源の幅1で単射であると仮定し，
+\(B=A/(f_i)\) と置く．このとき，\(B^!\) に非零の二次族
+\(\theta_i\) があり，
+\[
+ A^!\cong B^!/(\theta_i)
+\]
+となる．\(\theta_i\) は幅1で正規かつ左右単射である．
+\(a f_{i+1}=f_i\sigma_i(a)\) により定まる線型同型
+\(\sigma_i:U_i\to U_{i+2}\) について，正規化式は
+\begin{equation}
+\label{snr-dual-normalizing-formula}
+ \theta_i\alpha=(\sigma_i^*\alpha)\theta_{i+1}
+ \qquad(\alpha\in U_{i+2}^*)
+\end{equation}
+である．共通の指定周期を持つ入力には同じ周期で \(\theta_i\) を選べる．
+\end{lemma}
+
+\begin{proof}
+\(f_i\) の代表 \(F_i\in U_i\otimes U_{i+1}\) と
+\(R'_i=R_i\oplus kF_i\) を選ぶ．
+\(\Theta_i\in R_i^\perp\) を \(\Theta_i(F_i)=1\) と選べば
+\[
+ R_i^\perp=(R'_i)^\perp\oplus k\Theta_i.
+\]
+\(\theta_i\) を \(\Theta_i\) の \(B^!\) への像とすると，
+二次表示から要求された商同型が従う．
+
+三次の交わり
+\[
+ K_i=(R'_i\otimes U_{i+2})\cap(U_i\otimes R'_{i+1})
+\]
+の元を
+\[
+ r=r_L+F_i\otimes v=r_R+w\otimes F_{i+1},\qquad
+ r_L\in R_i\otimes U_{i+2},\quad r_R\in U_i\otimes R_{i+1}
+\]
+と書く．\(A\) に移すと
+\(f_i v=w f_{i+1}=f_i\sigma_i(w)\) であるから，
+幅1の左単射性により \(v=\sigma_i(w)\) となる．従って
+\[
+ \bigl(\Theta_i\otimes\alpha
+       -(\sigma_i^*\alpha)\otimes\Theta_{i+1}\bigr)(r)
+ =\alpha(v)-\alpha(\sigma_i(w))=0.
+\]
+\(K_i^\perp=(R'_i)^\perp\otimes U_{i+2}^*
++U_i^*\otimes(R'_{i+1})^\perp\) なので，これが
+式\eqref{snr-dual-normalizing-formula}を与える．\(\sigma_i^*\) は可逆であるから
+幅1の左右乗法像が一致する．ここで \(\sigma_i\) は矢空間の線型同型であり，
+この段階で代数自己同型へ延長することは使っていない．
+
+さらに，任意の \(v\in U_{i+2}\) に対して
+\(F_i\otimes v-\sigma_i^{-1}(v)\otimes F_{i+1}\) は
+\(R_i\otimes U_{i+2}+U_i\otimes R_{i+1}\) に属する．
+従って上の交わり \(K_i\) に係数 \(v\) を持つ元を選べる．
+係数抽出 \(K_i\to U_{i+2}\) が全射なので，その双対である
+\(\theta_i\) の左乗法は単射である．右側も同じ係数抽出で単射となる．
+以上は本稿の正向きの二次双対，すなわち各因子を同じ順に評価する規約での計算である．
+周期的な代表と汎函数を選べば周期性も保たれる．
+\end{proof}
+
+\begin{lemma}[Hilbert等式による正規列の正則性]
+\label{snr-hilbert-normal-regular}
+\label{snr-no-annihilator-cancellation}
+\(D_0\) を局所有限な非負次数付き代数とし，\(u_j\in(D_j)_2\) を
+正規元として \(D_{j+1}=D_j/(u_j)\)\ \((0\leq j<c)\) と置く．
+\(H_D\) は各次数の\emph{全} \(k\)-次元を数えるHilbert級数とする．
+\[
+ H_{D_c}(t)=(1-t^2)^cH_{D_0}(t)
+\]
+なら，全ての \(u_j\) は左右正則である．
+\end{lemma}
+
+\begin{proof}
+\(N_j=\ker(u_j\cdot:D_j\to D_j)\) とすると，正規性により
+\[
+ H_{D_{j+1}}=(1-t^2)H_{D_j}+t^2H_{N_j}.
+\]
+これを合成して仮定を引けば
+\[
+ 0=t^2\sum_{j=0}^{c-1}(1-t^2)^{c-1-j}H_{N_j}.
+\]
+もし零化子が一つでも非零なら，それらの最小非零次数を \(m\) とする．
+右辺の次数 \(m+2\) の係数は \(\sum_j\dim(N_j)_m>0\) となり矛盾する．
+よって全ての左乗法は単射である．右乗法は正規性から像が同じであり，
+各次数の源の次元も同じなので単射となる．
+この議論は係数の非負性と最小次数だけを用い，収束性やNoether性を要求しない．
+\end{proof}
+
+\begin{lemma}[有限頂点での二次正規商へのKoszul降下]
+\label{snr-koszul-normal-descent}
+有限周期のKoszul \(\ZZ\)-代数 \(D\) を，左右正則正規な二次族で割った
+商 \(F\) はKoszulである．
+\end{lemma}
+
+\begin{proof}
+これは \(D_0=k\) の場合のShelton--Tingeyの定理
+\cite[Theorem~1.2]{ST01}と同じ二行の変環議論である．
+折り畳んだ次数零環を \(S=k^p\) とする．正則な二次族の一段の分解により
+\(\Tor_q^D(F,S)\) は \(q=0,1\) だけで非零であり，
+それぞれ \(S\) と内部次数2の可逆 \(S\)-双加群 \(M\) である．
+\(M\) の \(F\) 作用は \(F\to S\) を経由する．
+\(T_a=\Tor_a^F(S,S)\) と置くと，変環列は
+\[
+ E^2_{a,0}=T_a,\qquad E^2_{a,1}=T_a\otimes_S M
+ \quad\Longrightarrow\quad\Tor_{a+b}^D(S,S)
+\]
+の二行となる．\(T_a\) が内部次数 \(a\) に集中することを \(a\) で帰納する．
+\(T_a\) の内部次数は少なくとも \(a\) である．
+もし \(j>a\) の成分があれば，\(E^2_{a,0}\) から出る唯一可能な微分の標的は
+\(E^2_{a-2,1}\) であり，帰納法によってその内部次数は \(a\) だけである．
+従って次数 \(j\) の成分は極限まで残るが，\(D\) のKoszul性に反する．
+\(E^2_{a,0}\) へ入る微分はない．よって帰納法が閉じる．
+\(M\) の頂点置換は内部次数を変えないので，\(S\) が半単純である場合も同じ証明になる．
+折り畳みの前後のKoszul性の同値から主張を得る．
+\end{proof}
+
+\begin{theorem}[双対Hilbert等式による逐次切断のKoszul持上げ]
+\label{snr-dual-hilbert-lifting}
+有限周期の二次 \(\ZZ\)-代数 \(A\) と，共通の指定周期 \(p\) を持つ
+二次族 \(q_0,\ldots,q_{c-1}\) を取り，
+\(B^{(j)}=A/(q_0,\ldots,q_{j-1})\)，\(C=B^{(c)}\) と置く．
+各 \(q_j\) の像は全位置で非零であり，\(B^{(j)}\) 上で
+幅1の正規性と幅1の左右単射性を満たすとする．
+\(C\) がKoszulで，双対の全行を足した級数
+\[
+ \mathsf H_E(t)=\sum_{i\bmod p}\sum_{n\geq0}\dim E_{i,i+n}\,t^n
+\]
+について
+\begin{equation}
+\label{snr-dual-hilbert-factor}
+ \mathsf H_{A^!}(t)=(1-t^2)^c\mathsf H_{C^!}(t)
+\end{equation}
+が成立すると仮定する．このとき，全ての \(B^{(j)}\) とその二次双対はKoszulである．
+また，\(C^!\) から \(A^!\) への逆順の二次正規列は左右正則である．
+\end{theorem}
+
+\begin{proof}
+\(E^{(j)}=(B^{(j)})^!\) と置く．補題\ref{snr-dual-normal-cut}により
+\[
+ E^{(j)}=E^{(j+1)}/(\theta_{j,i})
+\]
+となり，\(\theta_{j,i}\) は各段で正規である．従って
+\(E^{(c)}\) から \(E^{(0)}\) へ，添字 \(j=c-1,\ldots,0\) の順の正規列を得る．
+有限周期に折り畳むと \(\theta_j=\sum_{i\bmod p}\theta_{j,i}\) は正規二次元である．
+式\eqref{snr-dual-hilbert-factor}は折り畳みの全Hilbert級数の等式そのものなので，
+補題\ref{snr-hilbert-normal-regular}から全ての \(\theta_j\) が左右正則となる．
+このとき各頂点での零化子も零である．
+
+\(C\) がKoszulなので \(E^{(c)}=C^!\) もKoszulである．
+補題\ref{snr-koszul-normal-descent}を逆順の正規列へ順に適用すれば，
+全ての \(E^{(j)}\) がKoszulとなる．二次双対性により
+\(B^{(j)}=(E^{(j)})^!\) もKoszulである．
+\end{proof}
+
+\begin{theorem}[任意次元の二項係数型の逐次正規認識]
+\label{snr-general-as-recognition}
+\(d\geq1\)，\(1\leq c\leq d\) とする．有限周期の二次 \(\ZZ\)-代数 \(A\) の
+二次双対は，全始点で次数 \(0,\ldots,d\) の次元 \(\binom dn\) を持ち，
+次数 \(d+1\) で零で，最高次数への全積対合が完全であるとする．
+共通の指定有限周期を持つ二次族 \(q_0,\ldots,q_{c-1}\) を取り，
+\(B^{(j)}=A/(q_0,\ldots,q_{j-1})\) とする．
+各 \(q_j\) の像について \(B^{(j)}\) 上の幅1正規性だけを仮定する．
+最終商 \(C=B^{(c)}\) は独立にKoszulと認証され，全行で
+\[
+ H_{C,i}(t)=\frac{(1-t^2)^c}{(1-t)^d}
+\]
+を持つとする．このとき，全ての逐次二次族は左右正則であり，
+全ての途中商はKoszulで，
+\[
+ H_{B^{(j)},i}(t)=\frac{(1-t^2)^j}{(1-t)^d}.
+\]
+特に \(A\in\mathcal A_d\) である．正規化自己同型と低次数単射性を
+事前に入力する必要はなく，\(c\geq d-2\) という制限も不要である．
+さらに \(A\cong A(\gcd(d,2))\) である．
+\end{theorem}
+
+\begin{proof}
+\paragraph{幅1の単射性だけを三次元数から回復する．}
+\(a_n=\binom{d+n-1}{n}\) とする．二次双対の次数2，3の次元から
+\(\dim A_{i,i+2}=a_2\)，\(\dim A_{i,i+3}=a_3\) である．
+幅1の正規性は全次数に延びるので，
+\((q_0,\ldots,q_{j-1})=\sum_{h<j}q_hA\) である．
+\(\dim C_{i,i+2}=a_2-c\) より \(q_{0,i},\ldots,q_{c-1,i}\) は独立である．
+\(\dim C_{i,i+3}=a_3-cd\) より，写像
+\[
+ A_{i+2,i+3}^{\oplus c}\longrightarrow(q_0,\ldots,q_{c-1})_{i,i+3},
+ \qquad (b_h)_h\longmapsto\sum_hq_{h,i}b_h
+\]
+は同じ \(cd\) 次元の空間の間の全射なので同型である．
+最初の \(j\) 個の座標へ制限すると
+\[
+ \dim B^{(j)}_{i,i+2}=a_2-j,\qquad
+ \dim B^{(j)}_{i,i+3}=a_3-jd
+\]
+となる．従って各 \(\overline q_j\) は非零であり，
+\(B^{(j)}\to B^{(j+1)}\) の次数3の次元差が \(d\) であることから，
+幅1の左乗法は単射である．右乗法は正規性による像の一致と
+全始点での源の次元 \(d\) から単射となる．
+この段階で次数4の計算や全次数の正則性は使用していない．
+
+\paragraph{双対Hilbert等式と全Koszul性．}
+\(E^{(j)}=(B^{(j)})^!\) とする．\(C\) の全行のHilbert級数が同じなので，
+その最小線型分解の各行のEuler等式から
+\[
+ H_{E^{(c)},i}(t)=\frac1{H_{C,i}(-t)}
+ =\frac{(1+t)^d}{(1-t^2)^c}.
+\]
+一方，仮定より \(H_{E^{(0)},i}(t)=(1+t)^d\) である．
+従って周期を \(p\) とすると，折り畳みの\emph{全}Hilbert級数について
+\[
+ \mathsf H_{E^{(0)}}=p(1+t)^d
+ =(1-t^2)^c\mathsf H_{E^{(c)}}.
+\]
+定理\ref{snr-dual-hilbert-lifting}が適用でき，全ての \(E^{(j)}\) と
+\(B^{(j)}\) はKoszulとなる．双対側の各切断が正則なので，
+最後の共通行級数から逆向きに
+\[
+ H_{E^{(j)},i}(t)=\frac{(1+t)^d}{(1-t^2)^j}
+\]
+を得る．KoszulのEuler等式を再度使えば，主張した
+\(H_{B^{(j)},i}\) が従う．
+
+\paragraph{元の列の正則性とAS性．}
+\(\overline q_j\) の乗法の像は正規性から商写像の核であり，
+今得た全行のHilbert級数は
+\[
+ H_{B^{(j)},i}-H_{B^{(j+1)},i}
+ =t^2H_{B^{(j)},i+2}
+\]
+を満たす．従って左乗法の核は全次数で零である．
+右乗法も像と源の次元の一致から単射であり，逐次列は左右正則となる．
+\(E^{(0)}\) はKoszulで，仮定した二項係数型Frobenius双対を持つので，
+命題\ref{prop:frobenius-dual}により \(A\) は両側AS正則である．
+有限Koszul双加群分解により，次数を付けない全加群についても大域次元は \(d\) である．
+多項式増大は \(H_A=(1-t)^{-d}\) から従う．
+最後の周期制約は命題\ref{ine-period-obstruction}による．
+\end{proof}
+
+\begin{corollary}[全途中商と最終商の2周期性]
+\label{snr-final-quotient-period}
+\(c\geq1\) とし，二次の左右正則正規族からなる逐次列
+\(q_0,\ldots,q_{c-1}\) を持つ \(\ZZ\)-代数 \(A\) に対し，
+\(B^{(j)}=A/(q_0,\ldots,q_{j-1})\) と置く．このとき
+\[
+ B^{(j)}\cong B^{(j)}(2)\qquad(0\leq j\leq c).
+\]
+特に定理\ref{snr-general-as-recognition}で認識される最終商も2周期である．
+この結論は，\(A\) 上の第一の正規化作用が後続の元やpencilを保つことを
+仮定しない．
+\end{corollary}
+
+\begin{proof}
+各 \(j<c\) では，\(B^{(j)}\) 上の正則正規二次族 \(\overline q_j\) が
+正規化同型 \(\sigma_j:B^{(j)}\longrightarrow B^{(j)}(2)\) を与えるので，
+主張は直ちに従う．最終商については最後の段だけを使う．
+\(D=B^{(c-1)}\)，\(q_i=\overline q_{c-1,i}\) と略記し，
+\(a q_{i+n}=q_i\sigma(a)\) により \(\sigma:D\to D(2)\) を定める．
+\(a=q_i\) のとき
+\[
+ q_iq_{i+2}=q_i\sigma(q_i)
+\]
+であり，\(q_i\) の左消去から \(\sigma(q_i)=q_{i+2}\) となる．
+従って \(\sigma\) はこの最後の二次族が生成するイデアルをその2シフトへ移し，
+\(D/(q_i)\cong(D/(q_i))(2)\)，すなわち \(C\cong C(2)\) を誘導する．
+\end{proof}
+
+例\ref{snr-jordan-example}で第一の正規化作用が指定pencilを保たないことは，
+この系と矛盾しない．最終商の2周期性は最後の商段階の正規化作用から従い，
+その作用を \(A\) 上へ持ち上げる必要はない．
+
+この認識は，双対化に関する既知の正規性の原理と正則二次商へのKoszul降下に，
+全Hilbert等式から零化子を消す比較を組み合わせたものである．
+有限周期・全行の添字を含むこの定式化の既出性は未確定であり，
+既知の双対化原理そのものの新規性は主張しない．
+定理\ref{snr-sequential-recognition}は \(d=4,c=2\) の特例となるが，
+同定理の深さ二による証明は独立な証明として保持する．
+
+\paragraph{双対列と一般次元の検算．}
+\texttt{code/verify\_sequential\_normal\_recognition.py} は，
+Jordan例について逆順の双対列
+\(Y^2,\ X^2-\lambda XY\) を独立な符号付き単項式計算で調べる．
+第二の元の正規化恒等式
+\[
+ (X^2-\lambda XY)X=(X+2\lambda Y)(X^2-\lambda XY)
+ \quad\text{in }\ \kk\langle X,Y,Z,W\rangle/
+ (X_iX_j+X_jX_i\ (i<j),Y^2,Z^2,W^2)
+\]
+を \(\kk[\lambda]\) 上で確認し，\(\lambda=1\) で両切断の
+源の次数0から3までの左右乗法ランクを計算する．
+さらに多項式環を変数の平方で順次割るモデルについて
+\((d,c)=(1,1),(2,1),(2,2),(5,1),(5,3),(5,5)\) を調べる．
+双対側の全段の次数5までの次元，低次数の左右単射性，
+最終外積代数の全Frobenius対合を有理数上で検算する．
+これらは定理の証明の外挿に用いず，双対列の向きとHilbert等式の具体的な検証である．
 
 \begin{example}[正則二次中心拡大による逆向きKoszul持上げの反例]
 \label{snr-heisenberg-obstruction}
@@ -503,6 +811,18 @@ Koszul代数に必要なHilbert等式に反するので，\(A\) はKoszulでは�
 \end{proof}
 
 この例は命題\ref{snr-general-regularity-depth}の二項係数条件を満たさず，
-その仮定の下でのKoszul性やAS正則性を否定するものではない．
+定理\ref{snr-general-as-recognition}の反例ではない．
+より直接には，双対側の切断
+\(\bigwedge(\alpha,\beta,\gamma,\delta)/(\omega)\) では
+\[
+ H_{A^!}-(1-t^2)H_{B^!}
+ =5t^4+4t^5+t^6
+ =t^2H_{\operatorname{ann}(\omega)},\qquad
+ H_{\operatorname{ann}(\omega)}=5t^2+4t^3+t^4.
+\]
+実際，\(\omega\) の左乗法の各次数のランクは \(1,4,1,0,0\) である．
+従って定理\ref{snr-dual-hilbert-lifting}の全Hilbert等式が失敗する箇所は，
+双対の非零な零化子として明確に現れる．
 また，既知のHeisenberg包絡環を用いた障害であり，新しい代数族の主張ではない．
-検算コードは関係空間の直交性と次数4までのテンソル商を独立に確認する．
+検算コードは関係空間の直交性，次数4までのテンソル商と，
+上記の双対零化子の次元を独立に確認する．
