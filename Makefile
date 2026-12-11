@@ -42,6 +42,7 @@ verify:
 	python3 code/verify_ribbon_nonzero_cut.py
 	python3 code/verify_clifford_flag_recognition.py
 	python3 code/verify_commutative_ci.py
+	python3 code/verify_indexed_hyperplane.py
 	python3 code/verify_unbalanced_cycle_obstructions.py
 	python3 code/verify_klein_bivariate_boundary.py
 	python3 code/verify_klein_bivariate_open.py

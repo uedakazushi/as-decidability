@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.36}
+\date{2026年12月12日\quad v0.37}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -121,6 +121,13 @@ Clifford乗法と三次関係の階数から逐次正則正規切断を構成す
 最適なbar判定の内部次数は四である．
 四直線cycleでは完全対合だけで十分だが，一般には反例がある．
 
+indexedの四次元候補では，最高形式が四つの超平面の直積で消え，
+対応する一次元による左右乗法が幅一で単射なら，
+三重線型形式の幾何学性で全次数を認識できる．
+正例は一次中心元を持つ一周期表示に移り，負例は指数増大する．
+この範囲の最適な内部判定次数は七である．
+下限は三つの交換子関係を持ち，可換化の三式が正則列となる通常graded例で達成される．
+
 明示的な一変数・二変数族では，全AS locusを決定し，
 正しいFrobenius候補内の最適な一様内部次数cutoffが七であることを証明する．
 非AS fiberには自由corner商を構成して指数増大を示す．
@@ -168,7 +175,14 @@ Clifford乗法と三次関係の階数から逐次正則正規切断を構成す
 双対の四次完全対合の下で正則正規な一次核を回復する．
 これにより共通一次因子の場合も含め，四本以上の独立な交換子関係を持つ全候補で
 四次判定が成立する（系\ref{ccir-four-commutators}）．
-三本以下の交換子関係の全候補と一般のindexed持上げにはこの証明を適用していない．
+一方，例\ref{ihp-sharp}は，交換子関係を三本に減らすと
+可換化が完全交叉でも四次判定と旗条件の両方が破れることを示す．
+この例は六次まで線型である．定理\ref{ihp-cutoff}は，四次最高形式の
+超平面への制限が消え，一次で左右乗法が単射となる全indexed候補の上で，
+七次判定と指数増大による特徴付けを与える．
+三次元正則商を持つことはすでにこの範囲に入る十分条件であり，
+全射の核も四つの超平面から復元できる（定理\ref{ihp-quotient}，
+系\ref{ihp-incidence}）．任意の三交換子候補での上限は未決定である．
 
 \subsection{本稿で証明する帰着}
 
@@ -882,6 +896,13 @@ Koszul Gorenstein $\ZZ$代数とFrobenius双対、周期性、量子行列式を
 三重線型形式の全非零sliceの階数が二以上であるという有限消去条件から
 大域次元三の対象を認識できる。
 本稿のこの部分は既知分類のアルゴリズム的な帰結であり、新規な三次元分類ではない。
+Iyudu--Shkarin\cite[Theorem~1.7, P9]{ISPotential20}は，
+三生成元の斉次三次ポテンシャル代数を分類し，P9の関係・Hilbert級数と
+非Koszul性を与えている．補題\ref{ihp-bad}では一周期化した
+非幾何学的な三次元双対が二次の場合をこの既知の形へ直接帰着する．
+さらに，部分代数の余分な三次関係を内部六次で排除し，
+P9の中心拡大の七次元数を一様に評価することで，
+元の四次元のindexed問題の最適上限を得る．この上限の既出性は未確定である．
 
 Piontkovski\cite[Definition 4, Proposition 2.1]{Piontkovski03}の
 非可換Koszul filtrationの十分条件を，頂点付き部分加群と
@@ -1072,6 +1093,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/ribbon-nonzero-cut}
 \input{sections/clifford-flag-recognition}
 \input{sections/commutative-ci-recognition}
+\input{sections/indexed-hyperplane}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}

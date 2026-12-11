@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.36。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.37。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 超平面と七次認識
+
+2026-12-12 に Bondal–Polishchuk の英語本文（下記）の p.254、Theorem 7.4直後の系、Theorem 7.6、Lemma 7.7 と pp.255–256 の非幾何学的場合の議論を再確認した。三次元の幾何学性判定は既知。彼らの非幾何学的な四標準形の数値を上限の入力にしない。ここでは C の一周期性を先に導き、三次元の退化を直接扱う。
+
+Natalia Iyudu and Stanislav Shkarin, *Potential algebras with few generators*, Glasgow Math. J. 62 (2020), S28–S76, [DOI](https://doi.org/10.1017/S0017089520000233), [arXiv:1806.06829](https://arxiv.org/abs/1806.06829)。[出版本文](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CBB38AE7F7A44C9E596680820EF3B8D3/S0017089520000233a.pdf/potential_algebras_with_few_generators.pdf) の Theorem 1.7 表 P9 と Remark 7.1 を確認。P9 の関係、Hilbert 級数、proper だが非 Koszul という結論は既知。表で x を x−y−z に替え yz=0 を使えば本文 `ihp-pnine`。同表の番号は出版版による。本稿は P9 自体の分類を新規とせず、その上の六係数の斉次中心拡大の七次元数、indexed の超平面への適用と最適性を扱う。この組合せと最適次数の既出性は未確定。
 
 ## 四次認識の先行研究との比較
 
