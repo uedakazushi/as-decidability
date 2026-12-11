@@ -1,0 +1,337 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.31
+\subsection{一導分Ore模型のindexed同型の剛性}
+\label{fri-section}
+
+命題\ref{fcf-complete-presentations}の導分階数0と1を同時に扱う．
+可換な三次元部分を同型の標識として仮定せず，
+任意のindexed同型が，位置別スカラーを除いて通常graded同型になることを示す．
+一般の微分型Ore拡大では，導分にEuler導分の一次倍を加える操作が
+indexed同型類を保つため，この結論は自動ではない．
+以下では四重直線商に由来する平方項の制限が，その操作を排除する．
+この具体的な剛性の既出性は未確認である．
+
+\paragraph{対象と記法．}
+標数零の代数閉体上，\(H=\langle x,y,z\rangle\)，\(U=\langle x,y\rangle\) とし，
+\(D\) を可換多項式環 \(\operatorname{Sym}H\) の次数一導分で
+\begin{equation}
+\label{fri-square-binary-input}
+ D(x)=P\in\langle x^2,y^2\rangle,\qquad
+ D(y)=Q\in\langle x^2,y^2\rangle,\qquad
+ D(z)=F\in\operatorname{Sym}^2U
+\end{equation}
+を満たすものとする．\(P=Q=0\) も許す．
+\(\mathcal A(D)=\operatorname{Sym}(H)[w;\mathrm{id},-D]\)，すなわち
+\[
+ [h,w]=D(h)\quad(h\in H),\qquad [H,H]=0
+\]
+と置く．以下の \(\rho(D)\) は線型写像
+\(D:H\longrightarrow\operatorname{Sym}^2H\) の階数である．
+これは命題\ref{fcf-complete-presentations}の二つの導分が張る空間の次元とは異なる．
+\(\mathsf E_H\) は \(\mathsf E_H(h)=h\) を満たすEuler導分を表す．
+
+\begin{lemma}[非零な共通一次固有値を持つ二平面はない]
+\label{fri-no-eigenplane}
+式\eqref{fri-square-binary-input}を満たす \(D\) と，
+二次元部分空間 \(T\subset H\)，\(v\in H\) に対し，
+\[
+ D(t)=vt\qquad(t\in T)
+\]
+なら \(v=0\) である．
+\end{lemma}
+
+\begin{proof}
+全ての \(D(t)\) は \(x,y\) だけの多項式である．
+\(v\ne0\) とする．もし \(v\) の \(z\) 係数が非零なら，
+\(vt\) の \(z^2\) 係数と \(z\) 係数から \(t=0\) が従い，矛盾する．
+従って \(v\in U\) であり，今度は \(vt\) の \(z\) 係数から \(T\subset U\) となる．
+次元から \(T=U\) である．\(v=ax+by\) と書くと
+\(D(x)=ax^2+bxy\)，\(D(y)=axy+by^2\) となるが，
+式\eqref{fri-square-binary-input}には \(xy\) 項がないので \(a=b=0\) となる．
+\end{proof}
+
+\begin{lemma}[隣接する可換三次元部分の一致]
+\label{fri-commuting-hyperplane-pairs}
+\(V'=H'\oplus\kk w'\)，\(A'=\mathcal A(D')\) とし，
+\(D'\) は式\eqref{fri-square-binary-input}を満たすとする．
+三次元空間 \(H\) からの単射 \(f,g:H\longrightarrow V'\) が
+\begin{equation}
+\label{fri-hyperplane-pair}
+ f(a)g(b)=f(b)g(a)\quad\text{in }A'_2\qquad(a,b\in H)
+\end{equation}
+を満たすなら，ある \(c\ne0\) に対して \(g=cf\) である．
+従って像 \(K=f(H)=g(H)\) は通常の意味で可換な超平面である．
+\(D'\ne0\)，\(K\ne H'\) の場合は
+\[
+ \rho(D')=1,\qquad K\cap H'=\ker(D'|_{H'})
+\]
+となる．
+\end{lemma}
+
+\begin{proof}
+\(f(a)=P(a)+\lambda(a)w'\)，\(g(a)=Q(a)+\mu(a)w'\) と書く．
+PBW基底の \((w')^2\) 係数を比較すると \(\lambda\wedge\mu=0\) である．
+\(\lambda=0\)，\(\mu\ne0\) の場合は，\(w'\) 係数から
+\(P(a)\mu(b)=P(b)\mu(a)\) となり，\(f\) の単射性に反する．
+逆の場合も同様である．
+
+両方が零なら，\(f,g\) は \(H\) から \(H'\) への同型である．
+\(f\) で同一視すると，条件は
+\(aT(b)=bT(a)\) が \(\operatorname{Sym}^2H'\) で成立することであり，
+独立な二元の係数比較から \(T\) はスカラー写像となる．
+
+残る場合は \(g\) を非零スカラー倍して \(\lambda=\mu\ne0\) とできる．
+\(w'\) 係数は
+\[
+ \lambda(b)(P-Q)(a)-\lambda(a)(P-Q)(b)=0
+\]
+なので，ある \(v\in H'\) に対して \(P-Q=\lambda v\) となる．
+\(\lambda(a_0)=1\) となる \(a_0\) を取り，\(p=P(a_0)\) と置く．
+\(a\in\ker\lambda\)，\(t=P(a)=Q(a)\) に対して
+式\eqref{fri-hyperplane-pair}は
+\[
+ t(p-v+w')=(p+w')t,
+ \quad\text{すなわち}\quad D'(t)=vt
+\]
+となる．\(T=P(\ker\lambda)\) は二次元なので，
+補題\ref{fri-no-eigenplane}から \(v=0\) である．従って \(f=g\) となる．
+また \(D'(T)=0\) である．\(D'\ne0\) なら核の次元は高々2なので，
+\(T=\ker D'\)，\(\rho(D')=1\) が従う．
+\end{proof}
+
+\begin{lemma}[平方値域を保つ非自明なEuler補正はない]
+\label{fri-radial-rigidity}
+式\eqref{fri-square-binary-input}を満たす導分 \(D\) と \(\ell\in H\) を取る．
+\(D-\ell\mathsf E_H\) が，ある \(H\) の基底とその中の二次元部分空間に関して
+再び式\eqref{fri-square-binary-input}の条件を満たすなら，\(\ell=0\) である．
+基底や二次元部分空間を元のものに固定する必要はない．
+\end{lemma}
+
+\begin{proof}
+元の基底での二次ベクトル場を
+\(\mathbf f=(P,Q,F)\)，\(\mathbf X=(x,y,z)\) と書く．
+新しい導分の係数が二変数だけで書けることから，ある非零の定数方向
+\(e=(p,q,r)\) が存在して
+\begin{equation}
+\label{fri-radial-translation}
+ \partial_e\mathbf f=\ell(e)\mathbf X+\ell e
+\end{equation}
+となる．ここで \(\partial_e\) は多項式の定数方向微分である．
+以下 \(\ell\ne0\) と仮定して矛盾を導く．
+もし \(e\) が \(e_z=(0,0,1)\) に比例すれば，左辺は零であり，
+右辺の係数比較から \(\ell=0\) となる．従って \(e,e_z\) は独立である．
+式\eqref{fri-radial-translation}をさらに \(z\) で微分すると
+\[
+ 0=\ell(e)e_z+\ell_z e
+\]
+となる．従って \(\ell(e)=\ell_z=0\)，\(\ell\in\langle x,y\rangle\)，
+\((p,q)\ne(0,0)\) であり，元の式は
+\begin{equation}
+\label{fri-radial-direction}
+ \partial_e(P,Q,F)=\ell(p,q,r)
+\end{equation}
+に簡約される．
+
+\(P=ax^2+by^2\)，\(Q=cx^2+dy^2\) と書く．
+\(p=0,q\ne0\) なら第二成分と \(\ell(e)=0\) から
+\(\ell=2dy=0\) となる．\(q=0\) の場合も同様である．
+従って \(pq\ne0\) である．式\eqref{fri-radial-direction}の最初の二成分を
+係数比較すると
+\[
+ P/p=Q/q=:f_0,\qquad \partial_e f_0=\ell,
+ \qquad f_0(p,q)=0
+\]
+となる．最後の等式は \(2f_0(p,q)=\ell(p,q)=0\) による．
+\(s=\ell\) とし，\(t_0\in\langle x,y\rangle\) を \(t_0(e)=1\) となるように選ぶ．
+二変数二次形式 \(f_0\) は \(f_0=st_0+A s^2\) と書けるので，
+\(t=t_0+A s\) と取り直せば
+\[
+ D(s)=0,\qquad D(t)=st,
+ \qquad F=C s^2+r st
+\]
+となる．最後は \(\partial_eF=r s\) から従う．
+\(z_0=z-r t\) と置けば，\(D(z_0)=C s^2\) である．
+
+従って補正後の導分 \(\widetilde D=D-s\mathsf E_H\) は
+\begin{equation}
+\label{fri-forbidden-radial-form}
+ \widetilde D(s)=-s^2,\qquad
+ \widetilde D(t)=0,\qquad
+ \widetilde D(z_0)=Cs^2-sz_0
+\end{equation}
+となる．その像は \(\langle s^2,sz_0\rangle\) である．
+この二つの二次形式を含む二変数部分空間は
+\(\widetilde U=\langle s,z_0\rangle\) に限られる．
+実際，\(s^2\in\operatorname{Sym}^2\widetilde U\) から \(s\in\widetilde U\)，
+続いて \(sz_0\in\operatorname{Sym}^2\widetilde U\) から \(z_0\in\widetilde U\) となる．
+さらに \(\widetilde D|_{\widetilde U}\) の階数は2であり，その全像は \(s\) で割れる．
+一方，平方値域条件を満たす基底 \(x_1,y_1\) があれば，この像は二次元なので
+\(\langle x_1^2,y_1^2\rangle\) に等しい．
+独立な二元の平方には共通非定数因子がないため，矛盾する．
+\end{proof}
+
+\begin{lemma}[別のOre基底となる可換超平面]
+\label{fri-alternative-ore-base}
+\(D\ne0\) とし，\(K\subset V=H\oplus\kk w\) を \(H\) と異なる
+可換超平面とする．さらに，ある \(v\notin K\) について
+\([K,v]\subset\operatorname{Sym}^2K\) と仮定する．
+このとき \(\rho(D)=1\) であり，
+\[
+ D(h)=\lambda(h)f,\qquad
+ T=\ker\lambda,\qquad 0\ne f\in\operatorname{Sym}^2T
+\]
+と書ける．従って \(T\) は次数一中心の全体であり，
+\(\mathcal A(D)\) は中心二変数上の一つの交換子
+\[
+ [v_0,w]=f(T)
+\]
+で定まる代数である．
+逆に，この場合には \(T\) を含む任意の超平面が可換なOre基底となる．
+また，通常graded自己同型で任意のその超平面を \(H\) へ移せる．
+\end{lemma}
+
+\begin{proof}
+\(T=K\cap H\) は二次元である．\(K=T\oplus\kk(w+p)\)，\(p\in H\)，と書くと，
+可換性から \(D(T)=0\) である．\(D\ne0\) より \(\rho(D)=1\) であり，
+\(D=\lambda\otimes f\)，\(T=\ker\lambda\) と書ける．
+\(\lambda(v_0)=1\) となる \(v_0\in H\) を選ぶ．
+補空間の生成元は \(K\) の元の加算と非零スカラー倍を除いて \(v_0\) なので，
+仮定は \([K,v_0]\subset\operatorname{Sym}^2K\) としてよい．
+すると \([w+p,v_0]=-f\) から
+\[
+ f\in\operatorname{Sym}^2H\cap\operatorname{Sym}^2K
+   =\operatorname{Sym}^2T
+\]
+となる．この等号は，\(A_2\) においても正しい．
+実際，二次関係を対称・交代テンソルに分けると，交代成分への射影は
+関係空間から \(\bigwedge^2V\) への同型であり，
+対称積 \(\operatorname{Sym}^2V\to A_2\) は同型である．
+\(H,K\) 上の積は可換なので，その部分空間の交わりは対称代数内と一致する．
+
+\(T\) は中心であり，\(v_0,w\) の非零な線型結合は，
+独立な相手との交換子が非零な \(f\) のスカラー倍となるため中心ではない．
+従って次数一中心は正確に \(T\) である．
+逆にこの表示では，\(T\) と任意の一つの一次元方向が可換な三空間を生成し，
+その補方向との交換子は \(f(T)\) のスカラー倍である．
+\(\langle v_0,w\rangle\) 上の \(\operatorname{SL}_2\) と
+\(v_0,w\) への中心元の加算はgraded自己同型を与える．
+これらが \(T\) を含む超平面に推移的に作用するので最後の主張を得る．
+\end{proof}
+
+\begin{theorem}[導分階数0・1の全indexed同型は定常である]
+\label{fri-indexed-graded-rigidity}
+\(D,D'\) は式\eqref{fri-square-binary-input}を満たすとする．
+任意のindexed同型
+\[
+ \Phi:\check{\mathcal A}(D)\longrightarrow\check{\mathcal A}(D')
+\]
+の一次部分は，ある通常graded同型の一次部分 \(g\) と
+位置別非零スカラー \(c_i\) を用いて
+\[
+ \Phi_{i,i+1}=c_i g\qquad(i\in\ZZ)
+\]
+と書ける．従って，この族内ではindexed同型の存在と通常graded同型の存在は同値である．
+指定商，二変数部分 \(U\)，可換三空間 \(H\) の保存は仮定しない．
+\end{theorem}
+
+\begin{proof}
+各位置の一次部分を \(g_i\) とする．源の \(H\) 上の交換関係に
+補題\ref{fri-commuting-hyperplane-pairs}を適用し，位置別スカラーを除けば
+\[
+ g_i|_H=G:H\overset{\sim}{\longrightarrow}K
+\]
+を全位置で一定にできる．\(K\) は標的の固定した可換超平面である．
+\(D'=0\) なら，標的は四変数多項式環である．
+必要に応じて標的の一定の線型自己同型を合成し，\(K=H'\) としてよい．
+以下の議論はこの場合も含む．
+
+\(v\) を \(K\) の補方向に選び
+\(g_i(w)=a_i v+b_i\)，\(a_i\ne0,b_i\in K\)，と書く．
+\(h\in H\)，\(k=G(h)\) に対する源の混合関係は
+\begin{equation}
+\label{fri-indexed-mixed-identity}
+ (a_{i+1}-a_i)kv+a_i[k,v]+k(b_{i+1}-b_i)
+   =(\operatorname{Sym}^2G)(D(h))
+\end{equation}
+となる．\(K=H'\) なら，標的のPBW基底により
+\(kv\) の \(Kw'\) 成分と残る \(\operatorname{Sym}^2K\) 成分を比較して
+\(a_{i+1}=a_i\) を得る．
+\(K\ne H'\) なら，上の準備により \(D'\ne0\) であり，
+補題\ref{fri-commuting-hyperplane-pairs}により
+\(T=K\cap H'=\ker D'\) は二次元中心である．
+\(0\ne k\in T\) を選ぶと \([k,v]=0\) であり，
+\(kv\) は \(\operatorname{Sym}^2K\) に属さないので，やはり
+\(a_{i+1}=a_i\) となる．ここで独立性は前補題で使った
+\(\operatorname{Sym}^2V'\simeq A'_2\) と \(k\) の中心性による．
+従って \(a_i=a\ne0\) は一定である．
+
+式\eqref{fri-indexed-mixed-identity}から
+\([K,v]\subset\operatorname{Sym}^2K\) が従う．
+もし \(K\ne H'\) なら，補題\ref{fri-alternative-ore-base}の
+graded自己同型を標的側に合成し，\(K=H'\) に戻すことができる．
+従ってここからは \(G:H\to H'\) とし，補方向を \(v=w'\) に取る．
+
+式\eqref{fri-indexed-mixed-identity}の隣接差を取ると
+\(k(b_{i+2}-2b_{i+1}+b_i)=0\) となる．
+可換多項式環 \(\operatorname{Sym}H'\) は整域なので，
+ある \(\eta\in H'\) に対し \(b_{i+1}-b_i=\eta\) となる．
+従って
+\[
+ (\operatorname{Sym}^2G)\circ D\circ G^{-1}
+   =aD'+\eta\mathsf E_{H'}.
+\]
+左辺は基底 \(G(x),G(y),G(z)\) で平方値域条件を満たし，
+\(aD'\) も元の基底で同じ条件を満たす．
+補題\ref{fri-radial-rigidity}から \(\eta=0\) である．
+従って \(b_i=b\) は一定となり，規格化した \(g_i\) 全体が一定である．
+標的に合成したgraded自己同型を戻しても同じ結論である．
+一定の一次写像が二次関係を移すので，二次代数全体のgraded同型を与える．
+\end{proof}
+
+\begin{corollary}[標識を仮定しない有限同型判定]
+\label{fri-effective-isomorphism-test}
+同じ族の \(\check{\mathcal A}(D)\) と \(\check{\mathcal A}(D')\) がindexed同型であるための
+必要十分条件は，\(G\in\operatorname{GL}(H,H')\)，\(a\in\kk^*\) が存在して
+\begin{equation}
+\label{fri-orbit-equation}
+ (\operatorname{Sym}^2G)\circ D=aD'\circ G
+\end{equation}
+を満たすことである．この条件は通常graded同型の存在条件でもある．
+係数行列では18個の多項式等式と \(a\det G\ne0\) であり，
+有効な係数体上では有限の可換消去計算で判定できる．
+無限個の位置別基底変換を入力または探索する必要はない．
+\end{corollary}
+
+\begin{proof}
+式\eqref{fri-orbit-equation}が成立すれば，\(h\mapsto G(h),w\mapsto aw'\) が
+明示的なgraded同型を与える．逆に前定理でgraded同型を取る．
+それが \(H\) を \(H'\) に移せば，\(w\mapsto aw'+b\)，\(b\in H'\)，と書け，
+混合交換子から式\eqref{fri-orbit-equation}を得る．
+\(H\) の像が \(H'\) と異なれば，前定理の証明で用いた
+中心二変数型のgraded自己同型を標的に合成して \(H\) の像を \(H'\) へ戻せる．
+多項式環の場合も任意の可逆線型変換で超平面を移せる．
+従って同じ存在条件となる．
+\(D,D'\) を \(6\times3\) 行列で表せば，式は18個の係数等式である．
+補助変数 \(b_0\) と \(b_0a\det G-1=0\) を加えれば，全てを多項式方程式にできる．
+\end{proof}
+
+\paragraph{保存する超平面と同型類の区別．}
+\label{fri-scope}
+\(\rho(D)\ge2\) では，可換超平面は \(H\) だけである．
+\(\rho(D)=1\) では他の可換超平面も存在するが，
+別のOre基底として使えるのは補題\ref{fri-alternative-ore-base}の
+中心二変数型だけである．その例外でも，全indexed同型の定常性は保たれる．
+系\ref{fri-effective-isomorphism-test}は，個々の同型が \(H\) を保つことではなく，
+同型が存在する場合には \(H\) を保つ同型も選べることを用いている．
+二変数部分 \(U\) の保存は最後まで要求していない．
+また，平方値域条件を外した一般の \(\operatorname{Sym}(H)[w;D]\) では
+\(w_i\mapsto w+i\ell\) がEuler補正を生み，前定理をそのまま適用できない．
+
+\paragraph{検算の範囲．}
+\path{code/verify_fourfold_rank_one_isomorphisms.py}は，
+対称積の次数二行列式，隣接する三空間の係数条件，
+Euler補正で生じ得る唯一の形とその像の共通因子，
+位置別基底変換の混合関係，中心二変数型の自己同型，
+および有限軌道方程式の係数を有理数体上の不定係数で再計算する．
+二平面と超平面の全ての場合を尽くす議論，および任意indexed同型からの帰着は
+本文で証明したものであり，有限個の数値例だけから推測していない．

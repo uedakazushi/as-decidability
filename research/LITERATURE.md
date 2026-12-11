@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.30。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-11 / v0.31。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Ajitabh–Smith–Zhang (1999)：正規正則元とReesの補題
 
@@ -33,7 +33,21 @@ James J. Zhang and Jun Zhang, *Double extension regular algebras of type (14641)
 
 [main1681f359](https://github.com/uedakazushi/nc-p3/tree/1681f35995d5d6b9c506080816a6731b89d7a8d4)、`sections/global_component_coverage.tex` の `thm:fourfold-line-cubic-recognition` は、任意両側列δと六関係R⊂Qに対し、純二変数関係一本・非退化・三次元数20とAS性の同値、固定周期での局所閉性を証明する。必要性には本稿の固定v0.29の双対階数定理、十分性にはPBW Rees変形と対合の開性を用いる。今回、定理文と全証明を確認した。本稿 `fcf-cubic-as-recognition` は同じ判定へ全Ore模型から至る独立証明であり、新しくnc-p3で発見した適用として報告しない。同じ固定版の `thm:fourfold-nonsymmetric-quantum-stratum` もδ=0・六母数chart・量子/Jordan分類と量子成分所属を保持する。本稿はその成分分類やas4入力を依存に持たず、全indexed自己同型を直接計算する。量子成分への所属を本稿の独立な新成果に数えない。
 
-対称型CのA¹⊔四点、選んだ一周期Bのgraded類A¹⊔六点、可換階数0/2の全族内同型、全Ore表示による認識の正確な組合せについて新規性は未確定である。既知原理・並行結果・本稿の独立証明を分け、全rank1同型や枝間重複の解決を先取りしない。
+対称型CのA¹⊔四点、選んだ一周期Bのgraded類A¹⊔六点、可換階数0/2の全族内同型、全Ore表示による認識の正確な組合せについて新規性は未確定である。既知原理・並行結果・本稿の独立証明を分け、全rank1同型と枝間重複は本稿の後続三節で解決するが、それらの新規性は別に照合する。
+
+### Casas–Ladra–Omirov–Rozikov (2014)：導分単独は既知のevolution algebra分類
+
+J. M. Casas, M. Ladra, B. A. Omirov, U. A. Rozikov, *On Evolution Algebras*, Algebra Colloquium 21(2) (2014), 331–342, DOI [10.1142/S1005386714000285](https://doi.org/10.1142/S1005386714000285)。[出版版一次PDF](https://www.math.uci.edu/~brusso/Onevolutionalgebras.pdf) p.337, Theorem 4.1と証明を確認した。D(x)=ax²+by²,D(y)=cx²+dy²を双対化した可換積はe₁e₂=0となり、二次元evolution algebraである。wの尺度はUの尺度へ吸収でき、D単独の同型条件は同論文の代数同型に一致する。r=1の四型はE₁–E₄、r=2の型IはE₅、型II/IIIはE₆の非零/零母数に対応する。出版版はE₆の母数a₄=0を含む。arXiv v1の境界条件と区別し、本稿の根拠には出版版を用いる。
+
+導分単独の表は既知として引用し、安定化群が曲率商Sym²U/D(U)に及ぼす作用と全indexed同型への移行を本稿で証明する。`fcr1-image-two-forms`、`fcr1-image-one-forms`の導分部分を新規な分類とは扱わない。曲率軌道・indexed剛性・全表示統合についても、関連する全Ore型分類との新規性の網羅的な確認は未完である。
+
+### Sierra (2011)：indexed同型とZhang twist
+
+Susan J. Sierra, *G-algebras, Twistings, and Equivalences of Graded Categories*, Algebras and Representation Theory 14(2) (2011), 377–390, DOI [10.1007/s10468-009-9193-y](https://doi.org/10.1007/s10468-009-9193-y)。[著者所属機関の一次PDF](https://www.pure.ed.ac.uk/ws/portalfiles/portal/16723581/G_algebras_twistings_and_equivalences_of_graded_categories.pdf)のTheorem 1.2 = Corollary 4.4を確認した。通常graded代数A,Bについてassociated Z-algebrasの添字保持同型はZhang twistに同値である。本稿 `fri-indexed-graded-rigidity` は平方値域を持つ微分Ore族においてその同型がcᵢgとなることを追加証明する。一般のtwist対応自体を新規とせず、通常graded同型との一致を一般族へ拡張しない。
+
+### Lozano–Vancliff (2026)：微分Ore模型の点スキーム
+
+José E. Lozano, Michaela Vancliff, *The point scheme of quadratic algebras that are Ore extensions of a twist of the polynomial ring*, Beiträge zur Algebra und Geometrie (2026), published 23 September 2026, DOI [10.1007/s13366-026-00867-5](https://doi.org/10.1007/s13366-026-00867-5)。[出版者の一次全文](https://link.springer.com/article/10.1007/s13366-026-00867-5)のTheorem 3.10、Corollary 3.11、Theorem 4.1および§4のgᵢⱼを確認した。R=Sym(V)のautomorphism twist、可逆σ、次数1のσ-derivationによるOre拡大では双線型関係スキームは点スキームの自己同型graphで、点スキームは指定三次式gᵢⱼの零スキームとなる。今回n=3、τ=σ=id、[h,w]=D(h)を入れるとxQ−yP、xF−zP、yF−zQを得る。この式は閉点だけでなくスキームとして既知定理の直接の特殊化である。本稿の内在的旗・Euler補正排除・曲率軌道・枝分離は同定理に含まれるとは主張しない。
 
 ## Etingof (2016)：中心の付値とPoisson障害
 

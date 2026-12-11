@@ -1,8 +1,8 @@
 # 原稿と組版
 
-2026-12-11 / v0.30
+2026-12-11 / v0.31
 
-主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域・一周期性・逐次Ore表示、対称枝と可換導分階数0/2の全族内同型を決定した。純二変数関係と三次成分による局所閉な認識も独立に証明した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
+主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域・一周期性・逐次Ore表示、曲率を含む全標準形と商を忘れた全indexed同型を決定した。純二変数関係と三次成分による局所閉な認識も独立に証明した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
 
 ## 四重直線商の有限認識と同型分類
 
@@ -24,11 +24,19 @@ python3 code/verify_fourfold_lift_isomorphisms.py --output build/fourfold-lift-i
 
 既存の `fourfold-normal-lifts.tex` は商の周期と横断チャート、`fourfold-binary-rigidity.tex` は純二変数関係一本の全層での非周期剛性と交代AS族、`fourfold-dual-normal-obstruction.tex` は正規二切断による別証明と低次数の一次零積障害を担う。これらの有効な証明と検算を保持する。後二節の再現は `python3 code/verify_fourfold_binary_rigidity.py --certificate-json build/fourfold-binary-rigidity-certificate.json`、`python3 code/verify_fourfold_dual_normal_obstruction.py --certificate-json build/fourfold-dual-normal-obstruction-certificate.json`。全て主原稿の一部であり、独立論文ではない。
 
+## 四重直線への全持上げのindexed分類
+
+[一導分の剛性](sections/fourfold-rank-one-isomorphisms.tex)は、任意indexed同型を位置別スカラーと通常graded同型へ帰着する。可換超平面を標識として固定せず、別のOre基底が現れる中心曲率例外も含む。[全曲率標準形](sections/fourfold-rank-one-normal-forms.tex)はr=2の三型と二曲率、r=1の四導分とP¹⊔12点の全曲率軌道を与え、内在的な旗・中心・交換子像によって全同型に昇格する。[全分類表](sections/fourfold-lift-classification.tex)は正規対の作用比で表示群を分離し、六行の非交和として全持上げの同型類を記述する。一般AS4の全被覆、粗モジュライschemeやstackの主張は含まない。
+
+有理7係数の一導分表示は `python3 code/classify_fourfold_one_derivation.py a b c d r s t` で複素数体上の同型類キーへ分類できる。CLIは零導分と中心曲率も扱うが、任意の六関係からの認識全体は実装していない。
+
+係数恒等式の再現は `python3 code/verify_fourfold_rank_one_isomorphisms.py` と `python3 code/verify_fourfold_rank_one_normal_forms.py`。導分単独の分類はCLOR14の既知表で、Sierra11の一般twist対応と今回の強い剛性を区別する。LV26の点スキーム定理はスキームとしての三次式の出典であり、同型分類の代用ではない。
+
 ## 全Ore表示と境界を含む同型分類
 
 [非対称非可換型](sections/fourfold-nonsymmetric-forms.tex)はδ=0、量子平面・Jordan平面への二変数多項式拡大、固定座標の六母数chart、全indexed同型と自己同型を扱う。[対称型](sections/fourfold-symmetric-classification.tex)は三係数族C(α,β,γ)のAS性を明示双対で証明し、正規一次矢対からUを回復して全indexed類A¹⊔四点を決定する。選んだ通常graded模型Bの類はA¹⊔六点であり、二つのrank一境界だけが二分される。
 
-[可換型と認識](sections/fourfold-commutative-forms.tex)は二導分の五小行列式、階数0三類、階数2H(κ)のκ²分類、全持上げの逐次Ore表示を証明する。純二変数関係一本・非退化・A₃=20 iff ASを全Ore模型で証明し、固定周期のAS locusを局所閉と記述する。同じ三次判定が先に保存されたnc-p3固定版も引用し、本稿への独立の証明経路として整理する。導分階数1・全表示間同型は未解決で、Jordan型が階数1にも現れる実際の重複を明記する。ZZ09からの強Noether等の性質と具体的分類の新規性を区別する。
+[可換型と認識](sections/fourfold-commutative-forms.tex)は二導分の五小行列式、階数0三類、階数2H(κ)のκ²分類、全持上げの逐次Ore表示を証明する。純二変数関係一本・非退化・A₃=20 iff ASを全Ore模型で証明し、固定周期のAS locusを局所閉と記述する。同じ三次判定が先に保存されたnc-p3固定版も引用し、本稿への独立の証明経路として整理する。導分階数1と全表示間同型は後続の三節で決定し、Jordan型と中心平方曲率の重複を分類表に統合する。ZZ09からの強Noether等の性質と具体的分類の新規性を区別する。
 
 ```sh
 python3 code/verify_fourfold_nonsymmetric_forms.py
@@ -132,6 +140,6 @@ python3 code/verify_klein_as_locus.py \
 
 ## 次の課題
 
-四重直線の全AS持上げの存在域と一周期性は決定したため、非定常δの持上げを再探索する必要はない。全持上げを一周期化した後の同型分類、他の商で同様の有限Frobenius階数機構が使えるか、既知AS族との具体的な比較が残る。任意次元の逐次正規認識は、独立なKoszul商の有限証明書へ接続する。最小周期4等のambient対象は今回の四重直線商による枝に含まれないので、高次切断を併用する。全候補上のAS開性、一般次元の有限分類、新規性の確定は未解決である。
+四重直線の全AS持上げの存在域・一周期性・全indexed同型分類は決定した。次は他の商で同様の有限Frobenius階数機構が使えるかを調べ、既知のOre型分類と具体的に比較する。任意次元の逐次正規認識は、独立なKoszul商の有限証明書へ接続する。最小周期4等のambient対象は今回の四重直線商による枝に含まれないため、高次切断を併用する。指定商のfiber、退化・閉包、moduli stack、全候補上のAS開性、一般次元の有限分類、新規性の確定は未解決である。
 
 各fiberの最小周期の全分類は副課題とする。五つの非Koszul代数の全Hilbert級数・全最小分解、他の族で初出Tor障害を遅らせる機構、中心上有限でないindexed対象を含む全被覆も残る。研究全体の優先順位と具体的な再開先は [研究方針](../research/PLAN.md) を正本とする。

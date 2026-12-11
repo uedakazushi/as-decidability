@@ -1,0 +1,358 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.31
+\subsection{四重直線への全AS持上げのindexed同型分類}
+\label{flclass-section}
+
+全Ore表示の尽くし上げを同型類の分類へ進めるには，
+異なる二変数部分を選んだ表示の重複を除かなければならない．
+本節では，次数二の正規な一次矢の対に付随する線型写像の比を用いる．
+一つの正規化作用の固有値はindexed同型で保存されるとは限らないが，
+二つの作用の比の射影共役類は保存される．
+以下の体は標数零の代数閉体であり，商写像を保たないindexed同型を扱う．
+
+\begin{lemma}[正規対の作用比]
+\label{flclass-normal-pair-ratio}
+非零な合成可能経路の積が非零となる二次\(\ZZ\)-代数\(A\)に対し，
+\[
+ \mathcal N_i(A)=
+ \{([n],[m])\in\mathbb P(V_i)\times\mathbb P(V_{i+1})
+       :nV_{i+1}=V_i m\text{ in }A_{i,i+2}\}
+\]
+と置く．各正規対には可逆線型写像
+\[
+ \Theta_{n,m}:V_{i+1}\longrightarrow V_i,
+ \qquad n a=\Theta_{n,m}(a)m
+\]
+が一意に定まる．二つの正規対に対する
+\[
+ [\Theta_{n_1,m_1}\Theta_{n_2,m_2}^{-1}]
+ \quad\text{in }\operatorname{PGL}(V_i)
+\]
+の共役類は，対を対応させるindexed同型で不変である．
+
+特に，この比が唯一の固有値\(\lambda\)を持つ場合，
+\(\lambda^{-1}\Theta_{n_1,m_1}\Theta_{n_2,m_2}^{-1}\)のJordan型と
+恒等写像との差の階数は不変である．
+\end{lemma}
+
+\begin{proof}
+左右の一次乗法が単射なので，等しい二つの積空間を経由して
+\(\Theta_{n,m}\)を定められ，これは可逆である．
+\(n,m\)をそれぞれ非零スカラー倍すると\(\Theta\)は非零スカラー倍される．
+indexed同型の一次部分を\(g_i:V_i\to V_i'\)とすると，
+像の代表を\(g_i n,g_{i+1}m\)に取った作用は
+\[
+ \Theta'=g_i\Theta g_{i+1}^{-1}
+\]
+である．従って二つの比は\(g_i\)による共役となる．
+他の代表を選んだ場合のスカラーは射影化で消える．
+最後の主張では唯一の固有値で割る規格化により，このスカラーも消える．
+\end{proof}
+
+\begin{lemma}[微分Ore模型の全正規対]
+\label{flclass-differential-normal-pairs}
+\(H=\langle x,y,z\rangle\)，\(V=H\oplus\kk w\)とし，
+\[
+ A=\operatorname{Sym}(H)[w;\delta],\qquad
+ \delta(x),\delta(y)\in\langle x^2,y^2\rangle,
+ \quad\delta(z)\in\operatorname{Sym}^2\langle x,y\rangle
+\]
+を考える．Ore規約は\(wh=hw+\delta(h)\)である．
+\(\delta\ne0\)なら全正規対は正確に
+\[
+ \{([n],[n]):0\ne n\in H,\ \delta(n)\in nH\}
+\]
+である．\(\delta(n)=n\ell_n\)と書くと，対応する作用は
+\[
+ \Theta_n|_H=\mathrm{id},\qquad \Theta_n(w)=w-\ell_n.
+\]
+従って任意の二正規対の作用比はunipotentで，恒等写像との差の階数は高々1である．
+\(\delta=0\)なら全正規対は\(\{([n],[n]):[n]\in\mathbb P(V)\}\)で，
+全作用比は恒等写像である．
+\end{lemma}
+
+\begin{proof}
+\(\delta\ne0\)とする．PBW基底を\(w\)の次数で比較する．
+\(n\)が非零の\(w\)成分を持つなら，\(nV=Vm\)の最高次数から
+\(m\)もそうであり，両者を\(n=w+a,m=w+b\)，\(a,b\in H\)，と規格化できる．
+\(h\in H\)について\(nh=c m\)と書けば，\(w^2\)係数から\(c\in H\)，
+\(w\)係数から\(c=h\)である．よって
+\[
+ \delta(h)=(b-a)h\qquad(h\in H).
+\]
+これは\(\delta\)がEuler導分の一次元倍であることを意味する．
+しかし\(\delta(z)=(b-a)z\in\kk[x,y]_2\)より\(b-a=0\)となり，
+\(\delta\ne0\)に反する．片方だけが\(w\)成分を持つ場合も，
+\(w^2\)を含む積の有無が異なるので起こらない．
+
+従って\(n,m\in H\)である．\(nH=mH\)を多項式環の次数二で比べると
+\(m\)は\(n\)に比例するので，\(m=n\)とする．
+残る\(w\)との積空間が等しいことは\(\delta(n)\in nH\)と同値であり，
+\(nw=(w-\ell_n)n\)が表示した作用を与える．
+二作用の比は\(H\)を固定し\(w\)だけに\(H\)の元を加えるため，
+恒等写像との差の平方は零，階数は高々1である．
+\(\delta=0\)の場合は四変数多項式環で同じ可除性を使えばよい．
+\end{proof}
+
+\begin{lemma}[量子・対称・階数2模型の全正規対]
+\label{flclass-other-normal-pairs}
+以下では通常graded模型にもその\(\ZZ\)-代数にも同じ記法を用いる．
+\begin{enumerate}
+ \item \(Q_q\)，\(q\in\kk^*\setminus\{1\}\)，の正規対は
+ \[
+  ([u],[u]),\quad([v],[v]),\quad
+  \{([s],[s]):[s]\in\mathbb P(\langle w,z\rangle)\}
+ \]
+ で尽くされる．二孤立点の作用は，基底\((u,v,w,z)\)で
+ \[
+  \Theta_u=\operatorname{diag}(1,q^{-1},1,1),\qquad
+  \Theta_v=\operatorname{diag}(q,1,1,1)
+ \]
+ であり，残る対の作用は恒等写像である．
+ \item \(\mathcal C(\alpha,\beta,\gamma)\)の正規対は，係数が全て零でなければ
+ \(([u],[u]),([v],[v])\)の二点である．係数が全て零なら，
+ 第一項と同じ\(\mathbb P(\langle w,z\rangle)\)を加える．
+ 二点の作用比は
+ \[
+  \Theta_u\Theta_v^{-1}=\operatorname{diag}(-1,-1,1,1).
+ \]
+ \item \(H(\kappa)\)の正規対は，全ての\(\kappa\)について正確に
+ \(([x],[x]),([y],[y])\)の二点である．
+ \(\Theta_x\)は\(w\mapsto w+x\)，\(\Theta_y\)は\(z\mapsto z+y\)とし，
+ それぞれ他の三文字を固定する．従って
+ \[
+  \Theta_x\Theta_y^{-1}=I+N,\qquad N^2=0,
+  \quad\operatorname{rank}N=2.
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+第一項で\(U=\langle u,v\rangle,W=\langle w,z\rangle\)と分ける．
+\(n_W\ne0\)なら最高\(W\)重みから\(m_W=n_W\)へ規格化できる．
+\(nu, nv\)の積空間を比較すると
+\(n_Uu=um_U,n_Uv=vm_U\)となる．
+\(n_U=au+bv,m_U=a'u+b'v\)と置けば
+\[
+ a=a',\quad qb=b',\qquad a=qa',\quad b=b'.
+\]
+\(q\ne1\)より\(n_U=m_U=0\)となり，正確に\(\mathbb P(W)\)を得る．
+\(n_W=m_W=0\)なら，\(w\)との積から\(m\)は\(n\)に比例する．
+量子平面で\(n=au+bv\)が正規である条件は\((q-1)ab=0\)なので，
+残る二点は\(u,v\)である．表示した作用は六関係への代入で得られる．
+第二項の対の尽性は補題\ref{fsc-normal-pairs}で証明済みである．
+作用は\(\Theta_u(v)=-v,\Theta_v(u)=-u\)で，他の文字を固定する．
+
+第三項でも\(U=\langle x,y\rangle,W=\langle w,z\rangle\)と分ける．
+\(n_W\ne0\)なら\(m_W=n_W=cw+ez\)と規格化する．
+\(nx=\ell m\)の最高重みと次の重みから\(\ell=x\)である．
+\(nx=xn-cx^2\)なので\(m_U=n_U-cx\)となる．
+同様に\(ny=ym\)と\(ny=yn-ey^2\)から\(m_U=n_U-ey\)となる．
+従って\(cx=ey\)，すなわち\(c=e=0\)となり矛盾する．
+片方だけに\(W\)成分がある場合も最高重みで排除される．
+残る\(n,m\in U\)では\(nw\)の重み一成分から両者は比例する．
+\(n=ax+by\)の正規性は
+\[
+ ax^2=[n,w]\in nU,\qquad by^2=[n,z]\in nU
+\]
+を要求するので\(ab=0\)である．逆に\(x,y\)は正規で，
+記した作用を持つ．その比の\(N\)は\(w\mapsto x,z\mapsto-y\)，
+\(x,y\mapsto0\)なので最後の式も従う．
+\end{proof}
+
+\begin{theorem}[四つの表示群のindexed分離]
+\label{flclass-branch-separation}
+次の四群は，商を忘れたindexed同型について互いに素である：
+\begin{enumerate}
+ \item \(Q_q\)，\(q\in\kk^*\setminus\{1,-1\}\)．
+ \item \(\mathcal C(\alpha,\beta,\gamma)\)，\((\alpha,\beta,\gamma)\in\kk^3\)．
+ \item \(H(\kappa)\)，\(\kappa\in\kk\)．
+ \item 命題\ref{fcf-complete-presentations}の導分階数0または1の模型．
+\end{enumerate}
+第二群は\(\check{\mathcal B}(\alpha,\beta,\gamma)\)で置き換えても同じである．
+第一群に\(q=-1\)を加えると，その一点は第二群の
+\(\mathcal C(0,0,0)=\check Q_{-1}\)と正確に重なる．
+\end{theorem}
+
+\begin{proof}
+第四群は前補題の微分Ore模型であり，\(\delta\)が零の場合も含めて
+全正規対の作用比が射影的unipotent，恒等写像との差の階数は高々1である．
+第一・第二群は固有値比がそれぞれ\(q^{\pm1}\ne1\)，\(-1\)となる
+半単純な二作用比を持つので，第四群とは同型でない．
+第三群の異なる二対の比はunipotentで，恒等写像との差の階数が2である．
+よって第三群も第四群とは同型でなく，第一・第二群とも同型でない．
+
+第一群の正規対集合は射影直線と二孤立点の和である．
+第二群で係数が全て零でなければ二点だけなので，これらは同型で対応しない．
+第二群の零係数の場合は，一次元成分から離れた二点が内在的に定まり，
+その作用比の二固有値は射影的に\(1,-1\)である．
+第一群の同じ二孤立点の比は\(1,q^{-1}\)なので，
+点の交換と共通スカラーを許しても一致するのは\(q=-1\)の場合だけである．
+その場合の一致は関係表示から直ちに分かる．
+正規対集合の比較は次数二の積行列の階数条件で定まる集合の比較であり，
+点スキームの被約性や高次数の幾何を仮定していない．
+\end{proof}
+
+\begin{proposition}[Jordan表示と中心曲率表示の重複]
+\label{flclass-central-overlap}
+\(J\)は階数1表示の\([x,w]=x^2\)，他の五交換子が零，という模型と同型である．
+中心曲率の階数0表示のうち\([z_0,w_0]=x_0^2\)は，階数1表示の
+\([x,w]=y^2\)，他の五交換子が零，という模型と同型である．
+一方，四変数多項式環および階数2の中心曲率\([z_0,w_0]=x_0y_0\)は，
+導分階数1のどの表示ともindexed同型でない．
+\end{proposition}
+
+\begin{proof}
+\(J\)の関係を\([v,u]=u^2\)と書けば，\(x=u,w=-v\)とし，
+残る二つの多項式変数を\(y,z\)に取れば第一の表示を得る．
+中心曲率の平方の場合は
+\[
+ (x,y,z,w)=(w_0,x_0,y_0,-z_0)
+\]
+とすれば\([x,w]=y^2\)となる．
+
+残る分離には定理\ref{fri-indexed-graded-rigidity}により通常graded同型だけを考えればよい．
+多項式環は交換子空間が零なので，非零の導分を持つ階数1表示とは同型でない．
+中心曲率\(x_0y_0\)の模型では，次数一の中心\(K\)が二次元であり，
+\[
+ [A_1,A_1]=\kk x_0y_0\subset\operatorname{Sym}^2K
+\]
+は\(K\)上で階数2の二次形式の直線である．
+これらは通常graded同型で保存される．
+非零の微分Ore模型では次数一の中心は\(\ker(\delta|_H)\)，
+交換子空間は\(\delta(H)\)である．
+従って同型な階数1表示があれば，\(\delta(H)=\kk f\)，
+\(K=\ker(\delta|_H)\)は二次元であり，\(f\in\operatorname{Sym}^2K\)は階数2となる．
+しかし指定された二変数部分\(U\)についても\(f\in\operatorname{Sym}^2U\)である．
+ここでは補題\ref{fcr1-intrinsic-flag}の証明と同じ自然な対称化同型
+\(\operatorname{Sym}^2 A_1\cong A_2\)によって二つの積空間を比較している．
+階数2の二次形式に必要な最小の一次部分空間は二次元で一意なので\(U=K\)となり，
+\(\delta|_U=0\)に反する．ここで\(\delta|_U\ne0\)は導分階数1の条件そのものである．
+\end{proof}
+
+\begin{theorem}[四重直線への全持上げの同型類]
+\label{flclass-complete-indexed-classification}
+標数零の代数閉体上で，ある両側列\(\boldsymbol\delta\)について
+四重直線商\(S(\boldsymbol\delta)\)への二次全射を持つ
+四次元二項係数型AS正則\(\ZZ\)-代数を考える．
+商写像・その核・二変数部分を標識として保持しないindexed同型類は，
+次の六行の非交和で記述される．
+\[
+ \mathcal T=\{(s,p)\in\mathbb A^2(\kk):p\ne1\},
+ \qquad \mathbb G_m(\kk)=\kk^*
+\]
+と置き，各有限点集合には表で指定した代表を割り当てる．
+\begin{center}
+\small
+\begin{tabular}{p{0.24\linewidth}p{0.32\linewidth}p{0.33\linewidth}}
+\toprule
+模型 & 同型類の母数集合 & 代表と完全不変量\\
+\midrule
+量子模型 \(Q_q\) & \(\mathbb A^1\setminus\{2,-2\}\)
+ & \(q\ne0,\pm1\)，\(q+q^{-1}\)\\
+対称模型 \(\mathcal C\) & \(\mathbb A^1\sqcup\{4\text{点}\}\)
+ & \(\alpha\gamma\ne0\)で\(\beta^2/(\alpha\gamma)\)と四境界類\\
+二導分模型 \(H(\kappa)\) & \(\mathbb A^1\)
+ & \(\kappa^2\)\\
+一導分模型，\(r=2\)
+ & \(\{0,1\}\times(\mathcal T\sqcup\mathbb G_m\sqcup\{*\})\)
+ & 定理\ref{fcr1-image-two-forms}の型I--III\\
+一導分模型，\(r=1\)
+ & \(\mathbb P^1\sqcup\{12\text{点}\}\)
+ & 定理\ref{fcr1-image-one-forms}の型IV--VII\\
+残る中心曲率模型 & \(\{2\text{点}\}\)
+ & 四変数多項式環と\([z,w]=xy\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+最後の行では\(x,y\)は中心元であり，表示したもの以外の交換子は零である．
+対称模型の四境界類の代表は
+\[
+ (\alpha,\beta,\gamma)=(1,0,0),(1,1,0),(0,1,0),(0,0,0)
+\]
+である．一導分模型での\(r\)は一つの導分\(D:U\to\operatorname{Sym}^2U\)の階数であり，
+二導分の包の次元とは異なる．
+全ての代表はAS正則で，ある一定値の四重直線商を持ち，
+最小正indexed周期は1である．
+\end{theorem}
+
+\begin{proof}
+定理\ref{ffp-finite-frobenius-as}と系\ref{ffp-complete-lift-locus}により，
+商の係数列は一定である．系\ref{fli-all-fourfold-lifts-one-period}により
+全対象は一周期模型にindexed同型となる．
+非対称非可換な二変数関係を持つ場合は，
+定理\ref{fns-noncommutative-collapse}により\(Q_q\)または\(J\)である．
+量子模型の同一視は命題\ref{fns-quantum-indexed-isomorphisms}による
+\(q\leftrightarrow q^{-1}\)だけであり，\(q+q^{-1}\)が完全不変量となる．
+\(q=-1\)は対称模型の零係数に含まれる．
+対称関係の場合は系\ref{fsc-indexed-classes}が第二行を与える．
+
+可換な二変数関係の場合は命題\ref{fcf-complete-presentations}により
+導分対の階数0，1，2に分かれる．階数2は
+定理\ref{fcf-rank-two-isomorphism}が第三行を与える．
+階数1は系\ref{fcr1-unmarked-indexed}が第四・第五行を与え，
+その内部に追加の同一視はない．
+階数0の三類は命題\ref{fcf-rank-zero-isomorphism}により
+零曲率・平方曲率・階数2曲率である．
+命題\ref{flclass-central-overlap}により平方曲率と\(J\)は第五行に既に含まれ，
+零曲率・階数2曲率だけを最後の行へ置けば重複がなくなる．
+定理\ref{flclass-branch-separation}が他の全ての行間の同型を排除する．
+各代表のAS性と四重直線商の存在は各表示の構成で証明済みである．
+\end{proof}
+
+\begin{corollary}[認識から同型判定までの有限計算]
+\label{flclass-effective-classification}
+固定有限周期で与えた六関係\(R_i\subset Q_i\)について，
+純二変数関係一本・非退化・全始点の\(\dim A_{i,i+3}=20\)を検査すれば，
+AS性を決定できる．ASの場合には，有限な線型代数と代数方程式の求解によって
+定理\ref{flclass-complete-indexed-classification}の一つの行および母数へ帰着でき，
+二つの入力のindexed同型を判定できる．
+この計算可能性は，有効な零判定・有限消去・代数的拡大の演算を持つ
+係数体上の入力についての主張である．
+\end{corollary}
+
+\begin{proof}
+認識は系\ref{fcf-cubic-as-recognition}による．
+非退化な二変数関係の標準化，混合内的導分の消去，
+対称枝の偶奇符号の変更は，各該当節の明示式により有限計算で行える．
+一周期表示に対して，可換枝では二導分の係数行列の階数を取り，
+必要な基底変更と一次剪断を施す．一導分の場合は
+定理\ref{fcr1-image-two-forms}と定理\ref{fcr1-image-one-forms}の
+対角・三角変換が標準形と完全不変量を出力する．
+型Iの\((s,p)\)から\(B,C\)を選ぶには\(t^2-st+p=0\)，
+他の行でも平方根または立方根を取るだけで代表を選べる．
+各分岐条件は有限個の係数の零・非零である．
+別の有限判定として，一導分模型同士には
+系\ref{fri-effective-isomorphism-test}の18等式と一つの可逆性条件を使用できる．
+定理の表が全ての行間の非同型を保証するため，
+この有限な標準化と母数比較で全対象の同型判定が終了する．
+\end{proof}
+
+\begin{remark}[分類の範囲と残る問題]
+\label{flclass-scope}
+本定理は四重直線商のいずれかを持つ対象の同型類集合を分類する．
+母数集合を粗モジュライ空間のスキーム構造や，
+全自己同型を含むモジュライstackと同定してはいない．
+指定した商写像を保つ同型，各同型類に対する指定した\(\delta\)の商写像の存在・分類，
+族の退化・閉包関係も表から自動的には従わない．
+全四次元AS候補がこの枝に含まれるという主張はなく，
+最小周期4の既認証例はこの枝の外にある．
+
+導分単独の標準形は既知の二次元evolution algebraの分類\cite{CLOR14}と一致する．
+通常のgraded代数に対応する\(\ZZ\)-代数のindexed同型が
+Zhang twistに対応することも既知である\cite[Theorem~1.2, Corollary~4.4]{Sierra11}．
+その一般論から本族のgraded同型への剛性は従わず，
+定理\ref{fri-indexed-graded-rigidity}では平方値域条件によってEuler補正を排除した．
+曲率軌道・この剛性・正規対作用比による全表示の統合は本文で証明するが，
+それらを合わせた分類の新規性は既存のOre型分類との網羅的な照合を要する．
+\end{remark}
+
+
+有理係数の一導分表示については，実装
+\texttt{code/classify\_fourfold\_one\_derivation.py}が
+七係数\((a,b,c,d,r,s,t)\)を入力し，\(\kk=\mathbb C\)上の同型類の完全不変量を
+既約有理数字列を含むJSONとして出力する．
+ここで\(P=ax^2+by^2,Q=cx^2+dy^2,F=rx^2+sxy+ty^2\)である．
+平方根は取らず，型Vでは\(\beta^2\)を直接計算する．
+このCLIは零導分と中心曲率も扱うが，任意の六関係空間からの標準化や
+一般AS4の認識を実装したものではない．

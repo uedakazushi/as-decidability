@@ -32,6 +32,8 @@ verify:
 	python3 code/verify_fourfold_nonsymmetric_forms.py
 	python3 code/verify_fourfold_symmetric_classification.py
 	python3 code/verify_fourfold_commutative_forms.py
+	python3 code/verify_fourfold_rank_one_isomorphisms.py
+	python3 code/verify_fourfold_rank_one_normal_forms.py
 	python3 code/verify_unbalanced_cycle_obstructions.py
 	python3 code/verify_klein_bivariate_boundary.py
 	python3 code/verify_klein_bivariate_open.py

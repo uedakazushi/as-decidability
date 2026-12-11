@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.30}
+\date{2026年12月11日\quad v0.31}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -78,7 +78,10 @@ AS正則性の必要十分条件となる．平方零二矢の積の零化子商
 指定商の差分は零に限られる．対称型の全indexed同型類は
 アフィン直線と四点の非交和であり，選んだ一周期模型の通常graded同型類とは異なる．
 可換型では二つの導分の可換条件を五小行列式で記述し，
-導分階数零と二の全族内同型を決定する．導分階数一と全表示間の同型分離は残る．
+全導分階数の曲率を含む標準形を決定する．階数零・一の微分Ore模型では，
+任意indexed同型が位置別スカラーを除いて通常graded同型となることを証明する．
+正規一次矢の対の作用比によって異なる表示群を分離し，
+Jordan型と中心平方曲率の重複を除いて，全持上げのindexed同型類を明示する．
 また，純二変数関係の次元と非退化性を直接入力すれば，三次元数20だけで
 AS性を認識でき，固定周期のAS locusは有効な局所閉集合となる．
 また，速い小行列式条件も通過する三成分巡回の非Koszul切断環を構成し，
@@ -617,7 +620,29 @@ Jordan平面と二変数多項式環の積では，指定pencil \((x^2,y^2)\) �
 その全indexed同型条件は \(\kappa'=\pm\kappa\) である
 （定理\ref{fcf-rank-two-isomorphism}）．階数0は曲率の階数で三類となる．
 これらにより全持上げを逐次Ore模型で尽くす
-（系\ref{fcf-all-iterated-ore}）が，導分階数1と異なる表示間の全同型分離は残る．
+（系\ref{fcf-all-iterated-ore}）．
+階数1では\(\Delta(x),\Delta(y)\in\langle x^2,y^2\rangle\)，
+\(\Delta(z)\in\operatorname{Sym}^2\langle x,y\rangle\)となる微分Ore模型を用いる．
+この平方値域条件は，一般のindexed同型で現れるEuler導分の一次倍の補正を排除し，
+任意の同型を位置別スカラーと一つの通常graded同型へ帰着する
+（定理\ref{fri-indexed-graded-rigidity}）．
+二次元の導分単独の標準形は，双対のevolution algebraに対する既知分類
+\cite[Theorem~4.1]{CLOR14}と一致する．本稿では各安定化群の曲率商への作用も計算し，
+\(r=\dim\Delta(\langle x,y\rangle)=2\)では
+\(\{0,1\}\times(\{(s,p):p\ne1\}\sqcup\mathbb G_m\sqcup\{*\})\)，
+\(r=1\)では\(\mathbb P^1\sqcup\{12\text{点}\}\)を得る
+（系\ref{fcr1-unmarked-indexed}）．
+可換超平面と交換子像の最小支持空間を内在的に回復するため，
+商や二変数部分を保つ同型に制限していない．
+正規対\(nV=Vm\)の二作用の比はindexed同型で射影共役となり，
+その半単純固有値とunipotent部分の階数が量子・対称・二導分・微分Ore型を分離する．
+Jordan型と中心平方曲率を一導分の表へ統合すると，四重直線への全AS持上げについて
+重複のないindexed同型類の表を得る（定理\ref{flclass-complete-indexed-classification}）．
+Sierraの一般的なZhang twist対応\cite[Theorem~1.2]{Sierra11}だけからは，
+本族に固有のgraded同型への剛性は従わない．
+また微分Ore模型の点スキームはLozano--Vancliffの定理\cite[Theorems~3.10,4.1]{LV26}の
+直接の特殊化として三次式\(xQ-yP,xF-zP,yF-zQ\)で与えられるが，
+本稿の全同型分類の証明はその点スキームの被約性を仮定しない．
 その全模型のAS性を独立に証明することで，純二変数関係一本・非退化・
 \(\dim A_3=20\) だけを入力する三次認識も得る
 （系\ref{fcf-cubic-as-recognition}）．固定周期では関係線の開集合上で
@@ -899,6 +924,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/fourfold-nonsymmetric-forms}
 \input{sections/fourfold-symmetric-classification}
 \input{sections/fourfold-commutative-forms}
+\input{sections/fourfold-rank-one-isomorphisms}
+\input{sections/fourfold-rank-one-normal-forms}
+\input{sections/fourfold-lift-classification}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}

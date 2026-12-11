@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.30
+**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.31
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -10,9 +10,9 @@
 
 **四重直線商を持つ全六関係候補で、有限Frobenius条件とAS性が同値になる。** 任意の両側列δᵢと、S(δ)の八関係空間Qᵢ内の六次元空間Rᵢを取る。Aの二次双対Eについて、全始点で幅0〜5の次元が(1,4,6,4,1,0)、次数4への全積対合が完全であることは、Aが四次元二項係数型AS正則であることと同値である（`ffp-finite-frobenius-as`）。正規切断・整域性・表示の周期性は仮定しない。双対の平方零族W,Zの積ω=WZの零化子商から純二変数関係が一本かつ非退化と分かり（`fdf-frobenius-binary-rank`、`fdf-binary-nondegenerate`）、三次元数20が四つの重なりを全て解消する。従って全次数のPBW基底、左右Koszul性、H_A=(1−t)⁻⁴を得る。固定有限周期の入力なら幅5と有限個の積対合だけで判定でき、この候補族のAS locusは有効可構成である（`ffp-effective-finite-test`）。幅5の最適性や一般四次元候補への同じ判定幅は主張しない。
 
-**正規性を課さない全持上げの存在域はδ一定であり、全て最小indexed周期1である。** S(δ)が次数1で同型な二次商として四次元二項係数型AS代数から得られることは、δᵢが一定であることと同値である（`ffp-complete-lift-locus`）。二変数関係が非対称なら関係は定常であり、対称なら混合補正を内的導分として消した後、位置別の符号変更で一周期化できる（`fli-all-fourfold-lifts-one-period`）。全AS持上げで合成可能な非零経路の積も非零となる（`ffp-composable-domain`）。この枝の非正規持上げの残余は解消したが、指定した二次核が正規列になるとは結論しない。全持上げの逐次Ore表示は下記で尽くすが、階数1と表示枝間の全同型分離、一般AS4候補の有限被覆は未解決である。
+**正規性を課さない全持上げの存在域はδ一定であり、全て最小indexed周期1である。** S(δ)が次数1で同型な二次商として四次元二項係数型AS代数から得られることは、δᵢが一定であることと同値である（`ffp-complete-lift-locus`）。二変数関係が非対称なら関係は定常であり、対称なら混合補正を内的導分として消した後、位置別の符号変更で一周期化できる（`fli-all-fourfold-lifts-one-period`）。全AS持上げで合成可能な非零経路の積も非零となる（`ffp-composable-domain`）。この枝の非正規持上げの残余は解消したが、指定した二次核が正規列になるとは結論しない。全持上げの逐次Ore表示と全indexed同型分類は下記で尽くす。一般AS4候補の有限被覆は未解決である。
 
-**全持上げを逐次Ore模型で尽くし、同型分類の残余を導分階数1へ絞った。** 非対称非可換型は量子平面Q_qまたはJordan平面Jへの二変数多項式拡大となり、この表示枝では指定商のδは零である。Q_qの全indexed同型条件はq′=qまたはq⁻¹で、Jordan型とは分離される（`fns-noncommutative-collapse`、`fns-quantum-indexed-isomorphisms`）。対称型の全三係数族C(α,β,γ)のindexed同型類はA¹(C)と四点の非交和で、αγ≠0ではβ²/(αγ)、残る四点は(1,0,0)、(1,1,0)、(0,1,0)、(0,0,0)で代表される。従来のA(d,η)にない二つの境界類を含む。選んだ一周期模型Bの通常graded同型類はA¹(C)と六点となり、二つのrank一境界がそれぞれ二分される（`fsc-indexed-classes`、`fsc-graded-classes`）。可換型では二つの導分の可換条件が五つの小行列式で決まり、階数0は曲率二次形式の階数で三類、階数2はH(κ)のκ²で全indexed同型を分類できる。全模型は逐次Oreかつdouble extensionであり、通常graded模型のstrongly noetherian・Auslander regular・Cohen–Macaulay性はZZ09の既知定理から従う（`fcf-all-iterated-ore`）。全表示は尽くしたが、階数1と表示枝間の全同型分離は未完であり、Jordan型が階数1にも現れる実際の重複を保持する。
+**四重直線商を持つ全AS持上げのindexed同型類を分類した。** 指定商・その核・二変数部分を忘れた同型類は、量子型Q_q（q≠0,±1、q↔q⁻¹）、対称型C（A¹と四点）、二導分型H(κ)（κ²）、一導分型の二つの表、残る中心曲率二類の非交和である（`flclass-complete-indexed-classification`）。一導分型ではD:U→Sym²Uの階数r=2の類が{0,1}×({(s,p)∈A²:p≠1}⊔Gm⊔{*})、r=1の類がP¹と12点となる。全曲率軌道を明示し、可換三空間Hと二変数部分Uの内在的回復、中心・交換子像を用いて標識を忘れた通常graded分類を証明した（`fcr1-unmarked-graded`）。階数0/1の微分Ore模型の任意indexed同型は位置別スカラーを除いて一つのgraded同型である（`fri-indexed-graded-rigidity`）。正規一次矢の対の作用比を用い、量子・対称・二導分・一導分/中心曲率の四群を分離した。Jordan型と中心平方曲率だけを一導分r=1の表へ統合し、全表示の重複を除いた（`flclass-branch-separation`、`flclass-central-overlap`）。これはこの商を持つ対象の同型類集合の分類であり、全AS4の被覆やmoduli stack同値ではない。導分単独の分類はCLOR14の既知の二次元evolution algebra分類に対応し、曲率・indexed剛性・全枝統合の新規性は未確定である。
 
 **四重直線商の全候補は三次までの行列で認識でき、AS locusは局所閉である。** 純二変数関係が一本、その行列が非退化、全始点でA₃=20という三条件がAS性の必要十分条件となる（`fcf-cubic-as-recognition`）。固定周期では、関係線・非退化性の開集合上で64×48関係挿入行列の全45次小行列式を零とすればよい（`fcf-locally-closed-as-locus`）。双対四・五次と最高次数対合は入力しない。nc-p3の固定版1681f359に同じ三次認識があることを確認し、本稿では全Ore模型による独立証明を与えた。従来の幅5のFrobenius認識も有効であり、一般AS4の三次認識や最小判定幅は主張しない。
 
@@ -138,6 +138,7 @@ $$
 | --- | --- |
 | 四重直線商の全候補の有限認識 | `fdf-frobenius-binary-rank`、`ffp-finite-frobenius-as`、`ffp-effective-finite-test`。正規性なしで有限Frobenius iff PBW・KoszulなAS4。固定有限周期なら双対幅5と最高次数対合による有効可構成判定 |
 | 全持上げ存在域と一周期性 | `ffp-complete-lift-locus`、`fli-all-fourfold-lifts-one-period`。δ一定 iff AS持上げが存在。全て最小indexed周期1であり、非零合成可能経路の積も非零。二次核の正規性は結論しない |
+| 四重直線への全持上げのindexed分類 | `flclass-complete-indexed-classification`。六行の非交和で全同型類を分類。一導分の剛性・全曲率軌道・正規対作用比による枝分離。全AS4の被覆やstack同値ではない |
 | 交代AS族の全同型分類 | `fli-indexed-classification`、`fli-graded-classification`。A(d,η)のindexed同型類と一周期模型の通常graded同型類はP¹(C)⊔{*}。全持上げの分類やstack同値とは区別 |
 | 独立な二変数族の全AS locus | `biv-complete-as-locus`。AS locusと有限GK次元のlocusは𝒰=T∖(V(25u−28)∪Σ_bi)に一致し、そのGK次元は4。残る入力はすべて指数増大。全層を元のテンソルから再生成して認証。二変数の全同型分離は未決定 |
 | 二つの基本開集合と非基本開性 | `biv-two-principal-charts`、`biv-nonprincipal-open`。V(Φ,Ψ)は被約な四孤立点で、𝒰=D(HΦ)∪D(HΨ)。Frobenius候補Ω=D(H)内の𝒰は単一の正則函数の非消滅集合ではない |
@@ -230,12 +231,13 @@ $$
 
 ## 次の主課題
 
-四重直線商では三次認識と全逐次Ore表示が得られた。次は導分階数1の一段微分Ore表示`k[x,y,z][w;∂]`について、三次式xQ−yP、xF−zP、yF−zQと同型グラフを用い、可換三次元部分の内在的回復・任意indexed同型・他の表示との重複を決定する。Jordan型との実際の重複を既知の境界として扱い、導分階数を内在的不変量と仮定しない。また、双対の平方零族の積と零化子商の方法を、二重二次曲線など他の非被約商へ拡張する。全AS4の有限被覆は未解決で、この枝は最小周期4を含まない。
+四重直線商では三次認識・全逐次Ore表示・商を忘れた全indexed同型分類を決定した。次は双対の平方零族の積と零化子商の方法を、二重二次曲線など他の非被約商へ拡張する。完成した分類と既知のOre型分類の照合、指定商のfiberや退化関係も研究する。一般AS4の有限被覆は未解決で、この枝は最小周期4を含まないため、高次切断を併用する。
 
 最小周期4のindexed対象では、四次反標準切断とK₂商の有限証明書を引き続き具体化する。二次正規族にも既証明の周期制約があるため、高次数の切断と幾何的証明書を組み合わせる。一般の二正規族・次数保存グラフの有限incidenceは保持し、未知の候補族でどの入力が不足するかを判定する。次数を保存しない任意束列への拡張は非Koszul反例が妨げる。一次資料との比較と新規性の確認も継続する。一般次元の全候補被覆と計算可能な一様cutoff、独立な二変数族Aᵇⁱ(u,t)の全同型分離は未解決である。具体的な着手方法は[研究方針](research/PLAN.md)に記す。
 
 ## 現行資料
 
+- [一導分のindexed剛性](papers/sections/fourfold-rank-one-isomorphisms.tex)、[曲率を含む全標準形](papers/sections/fourfold-rank-one-normal-forms.tex)、[全持上げの分類表](papers/sections/fourfold-lift-classification.tex)。
 - [非対称非可換型の全標準形](papers/sections/fourfold-nonsymmetric-forms.tex)、[対称型の全indexed・graded分類](papers/sections/fourfold-symmetric-classification.tex)、[可換型・全Ore表示・三次認識](papers/sections/fourfold-commutative-forms.tex)。
 
 - [Frobenius双対の零化子と射影階数](papers/sections/fourfold-dual-frobenius.tex)、[全候補の有限認識・PBW性](papers/sections/fourfold-frobenius-pbw.tex)、[全一周期化と明示族の同型分類](papers/sections/fourfold-lift-isomorphisms.tex)。
@@ -309,7 +311,11 @@ python3 code/verify_fourfold_lift_isomorphisms.py
 python3 code/verify_fourfold_nonsymmetric_forms.py
 python3 code/verify_fourfold_symmetric_classification.py
 python3 code/verify_fourfold_commutative_forms.py
+python3 code/verify_fourfold_rank_one_isomorphisms.py
+python3 code/verify_fourfold_rank_one_normal_forms.py
 ```
+
+有理係数の一導分入力では、[分類CLI](code/classify_fourfold_one_derivation.py)が実装済みである。7係数a b c d r s tを整数・分数で入力すると、複素数体上のindexed同型類を表すJSONを返す。例えば `python3 code/classify_fourfold_one_derivation.py 1 1 0 0 0 2 1` は型V・β²=4を出力する。平方根・浮動小数計算は使わない。出力の一致はこの入力族内の同型と同値であり、任意の関係空間からの認識・標準化全体の実装ではない。
 
 新しい幾何的入力と正確なグラフ条件の検算は次で実行する。三曲線型それぞれについて通常積と対合Zhang twistを検査し、同じ台を持つ厚化をスキームとして区別する対照例も含む。任意束列の全Koszul性の根拠は本文の証明である。
 

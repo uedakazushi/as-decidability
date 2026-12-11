@@ -1,0 +1,349 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.31
+\subsection{導分階数一の曲率を含む全標準形}
+\label{fcr1-section}
+
+命題\ref{fcf-complete-presentations}の導分階数一の表示を分類する．
+この節で導分対の階数は常に一であるが，一つの導分の値域の次元は
+一または二となる．両者を区別するため
+\[
+ U=\kk x\oplus\kk y,\qquad H=U\oplus\kk z,\qquad
+ V=H\oplus\kk w,
+\]
+\begin{equation}
+\label{fcr1-presentation}
+ \begin{gathered}
+ A(D,F)=\operatorname{Sym}(H)[w;-\Delta],\qquad
+ \Delta|_U=D,\quad \Delta(z)=F,\\
+ [x,y]=[x,z]=[y,z]=0,\qquad
+ [x,w]=D(x),\quad [y,w]=D(y),\quad [z,w]=F
+ \end{gathered}
+\end{equation}
+と書き，
+\begin{equation}
+\label{fcr1-ranks}
+ r=\dim D(U),\qquad
+ \rho=\dim\Delta(H)=\dim\langle D(x),D(y),F\rangle
+\end{equation}
+と置く．ここで \(D\ne0\)，\(F\in\operatorname{Sym}^2U\) であり，
+最初の表示では
+\begin{equation}
+\label{fcr1-square-chart}
+ D(x)=a x^2+b y^2,\qquad D(y)=c x^2+d y^2
+\end{equation}
+を満たす．体は標数零の代数閉体とする．
+まず旗 \(U\subset H\subset V\) を保持するgraded同型を分類し，
+次に標識を忘れても分類表に同一視が増えないことを証明する．
+
+\begin{lemma}[標識を保持する同型の有限方程式]
+\label{fcr1-flag-isomorphisms}
+二つの表示 \(A(D,F)\)，\(A(D',F')\) の間の，
+旗 \(U\subset H\) を保持する全graded同型は
+\[
+ \phi|_U=P,\qquad
+ \phi(z)=h z'+\ell,\qquad
+ \phi(w)=\lambda w'+m,
+\]
+ただし \(P\in\operatorname{GL}(U)\)，
+\(h,\lambda\in\kk^*\)，\(\ell\in U\)，\(m\in H'\)，によって与えられ，
+必要十分条件は
+\begin{equation}
+\label{fcr1-flag-equations}
+ \operatorname{Sym}^2(P)D=\lambda D'P,\qquad
+ \operatorname{Sym}^2(P)F=h\lambda F'+\lambda D'(\ell)
+\end{equation}
+である．従って固定した \(D\) の曲率は
+\(\operatorname{Sym}^2U/D(U)\) 上の零ベクトルと，
+その射影化に対する \(D\) の安定化群の軌道により分類される．
+\end{lemma}
+
+\begin{proof}
+旗を保つ可逆な線型写像は表示した形に限られる．
+\(H'\) は可換なので \(m\) は全ての関係式から消える．
+\([u,w]=D(u)\) と \([z,w]=F\) の像はそれぞれ
+式\eqref{fcr1-flag-equations}となり，
+\(H\) 内の交換関係は自動的に保たれる．
+逆に同式を満たせば二次関係空間を写し，可逆な一次写像は
+同じ次元の関係空間を一致させるのでgraded同型となる．
+第二式の \(D'(\ell)\) が曲率の剰余類を与え，
+自由な \(h\) がその非零スカラー倍を同一視する．
+\end{proof}
+
+\begin{theorem}[値域が二次元の標準形]
+\label{fcr1-image-two-forms}
+\(r=2\)，すなわち \(ad-bc\ne0\) の場合は，
+式\eqref{fcr1-presentation}において次のいずれかに一意に帰着する．
+全ての行で \(\epsilon\in\{0,1\}\) である．
+\begin{center}
+\begin{tabular}{cclll}
+\toprule
+型 & \(D(x)\) & \(D(y)\) & \(F\) & 母数と同一視\\
+\midrule
+\(\mathrm{I}\) & \(x^2+B y^2\) & \(C x^2+y^2\)
+ & \(\epsilon xy\) & \(BC\ne1,\ (B,C)\sim(C,B)\)\\
+\(\mathrm{II}\) & \(x^2+\tau y^2\) & \(x^2\)
+ & \(\epsilon xy\) & \(\tau\in\kk^*\)\\
+\(\mathrm{III}\) & \(y^2\) & \(x^2\)
+ & \(\epsilon xy\) & 母数なし\\
+\bottomrule
+\end{tabular}
+\end{center}
+異なる行，異なる \(\epsilon\)，および明記した同一視以外の母数は，
+旗を保持するgraded同型では同一視されない．
+型 \(\mathrm{I}\) の母数商は
+\((s,p)=(B+C,BC)\) により
+\(\{(s,p)\in\mathbb A^2:p\ne1\}\) と表せる．
+\end{theorem}
+
+\begin{proof}
+\(D(U)=\langle x^2,y^2\rangle\) なので，
+式\eqref{fcr1-flag-equations}を満たす \(P\) はこの二次形式の鉛筆を保つ．
+\(P(x)=p x+q y\)，\(P(y)=r x+s y\) と書くと，
+\(P(x)^2,P(y)^2\) に \(xy\) 項がないことから \(pq=rs=0\) である．
+\(\det P\ne0\) より \(P\) は対角行列または反対角行列に限られる．
+反対角の場合は \(x,y\) の交換を分離する．
+
+\(P(x)=s x\)，\(P(y)=t y\)，\(u=s/\lambda\)，\(v=t/\lambda\)
+と書くと，係数に対する作用は
+\begin{equation}
+\label{fcr1-torus-action}
+ (a,b,c,d)\longmapsto
+ \left(au,\frac{b v^2}{u},\frac{c u^2}{v},dv\right),
+ \qquad u,v\in\kk^* .
+\end{equation}
+\(x,y\) の交換は \((a,b,c,d)\mapsto(d,c,b,a)\) である．
+
+\(ad\ne0\) なら \(u=1/a,v=1/d\) として型 \(\mathrm{I}\) を得る．
+その母数は
+\[
+ B=\frac{ab}{d^2},\qquad C=\frac{cd}{a^2}.
+\]
+正規化後に残る対角作用は恒等作用であり，
+交換だけが \((B,C)\sim(C,B)\) を与える．
+ちょうど一方の対角係数が非零なら，必要に応じて交換して
+\(a\ne0,d=0\) とする．このとき \(bc\ne0\) であり，
+\(u=1/a,v=c/a^2\) によって型 \(\mathrm{II}\) となる．
+その母数は \(\tau=bc^2/a^3\) である．
+この正規化を保つ対角作用は恒等作用で，交換は
+非零対角係数の位置を変えるため追加の同一視を与えない．
+\(a=d=0\) なら \(bc\ne0\) であり，
+\(u^3=(bc^2)^{-1}\)，\(v=cu^2\) と選べば型 \(\mathrm{III}\) を得る．
+対角係数の非零個数は上の全作用で不変なので，三つの型は異なる．
+
+曲率の平方項は \(D(U)=\langle x^2,y^2\rangle\) への加算で消せる．
+残る商は \(\kk\,xy\) であり，\(z\) の非零スカラー倍により
+零と \(xy\) の二軌道となる．
+\end{proof}
+
+\begin{theorem}[値域が一次元の標準形]
+\label{fcr1-image-one-forms}
+\(r=1\) の場合は，基底を取り直して
+\[
+ D(x)=f,\qquad D(y)=0
+\]
+とでき，曲率も含めた旗を保持するgraded同型類は，次の表で尽くされる．
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+型 & \(f\) & 曲率 \(F\) の代表\\
+\midrule
+\(\mathrm{IV}\) & \(x^2\) & \(0,\ xy,\ y^2,\ xy+y^2\)\\
+\(\mathrm{V}\) & \(x^2+y^2\)
+ & \(0,\ xy,\ y^2+\beta xy\quad(\beta\sim-\beta)\)\\
+\(\mathrm{VI}\) & \(xy\) & \(0,\ x^2,\ y^2,\ x^2+y^2\)\\
+\(\mathrm{VII}\) & \(y^2\) & \(0,\ xy,\ x^2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+型 \(\mathrm{V}\) では \(\beta\in\kk\) であり，
+\(y^2+\beta xy\) の完全不変量は \(\beta^2\) である．
+表に明記した符号以外に同一視はない．
+従って \(r=1\) の同型類集合は
+\(\mathbb P^1(\kk)\) と12点の非交和である．
+ここで射影直線は型 \(\mathrm{V}\) の非零曲率を表し，
+有限座標は \(\beta^2\)，無限遠点は \(F=xy\) である．
+\end{theorem}
+
+\begin{proof}
+\(\ker D\) の生成元を \(y\) とし，補空間の生成元を \(x\) とすれば
+\(D=f\partial_x\) と書ける．この形の二つの導分間の同型は
+\(\ker D=\kk y\) を保つので
+\[
+ P(x)=s x+t y,\qquad P(y)=u y,\qquad su\ne0
+\]
+に限られる．導分を一致させる条件は
+\begin{equation}
+\label{fcr1-parabolic-equation}
+ f(sx+ty,uy)=s\lambda f'(x,y)
+\end{equation}
+である．\(f=A x^2+Bxy+C y^2\) と書く．
+\(A\ne0\) の場合は \(t\) で混合項を消し，
+\(B^2-4AC\) が零か否かに従って \(x^2\) または \(x^2+y^2\) へ帰着する．
+\(A=0,B\ne0\) なら \(t\) で \(y^2\) 項を消して \(xy\) を得る．
+\(A=B=0\) なら \(y^2\) となる．
+これら四場合は三角行列による作用と非零スカラー倍で不変である．
+
+各 \(f\) を固定する組 \((P,\lambda)\) は
+式\eqref{fcr1-parabolic-equation}の係数比較から次のようになる：
+\[
+\begin{array}{c|c|c}
+ f & P & \lambda\\
+ \hline
+ x^2 & P(x)=s x,\ P(y)=u y & s\\
+ x^2+y^2 & P(x)=s x,\ P(y)=\eta s y,\ \eta=\pm1 & s\\
+ xy & P(x)=s x,\ P(y)=u y & u\\
+ y^2 & P(x)=s x+t y,\ P(y)=u y & u^2/s .
+\end{array}
+\]
+全ての行で \(s,u\) は，表示上の制約を除いて任意の非零スカラーである．
+以下では \(F\) を \(\kk f\) を法として考え，
+さらに \(z\) の尺度による非零スカラー倍を許す．
+
+\(f=x^2\) では商の基底 \(xy,y^2\) に対する重みは \(su,u^2\) である．
+二係数の各々が零か否かにより，ちょうど表の四軌道を得る．
+\(f=x^2+y^2\) では同じ商基底上の作用は，
+共通スカラーを除いて \((xy,y^2)\mapsto(\eta xy,y^2)\) だけである．
+零，\(xy\)，および \(y^2+\beta xy\) に分かれ，
+最後の同一視は正確に \(\beta\sim-\beta\) である．
+\(f=xy\) では商の基底 \(x^2,y^2\) に対する重みは \(s^2,u^2\) であり，
+代数閉性により再び四つの零・非零パターンを得る．
+\(f=y^2\) では
+\[
+ A x^2+Bxy\longmapsto
+ A s^2x^2+s(2At+Bu)xy\pmod{y^2}.
+\]
+\(A\ne0\) なら \(t\) により混合項を消して \(x^2\) とし，
+\(A=0,B\ne0\) なら \(xy\)，両方零なら零となる．
+これで全ての軌道と分離を得た．
+\end{proof}
+
+\begin{remark}[平方表示との関係と共通因子]
+\label{fcr1-common-factor}
+型 \(\mathrm{VI}\) の基底では \(D(x)=xy\) であるが，
+\(u=x+y,v=x-y\) と取り直すと
+\(D(u)=D(v)=(u^2-v^2)/4\) となる．
+従ってこの型も最初の平方表示\eqref{fcr1-square-chart}に属する．
+他の型は表のままで平方表示を持つ．
+また最初の二つの多項式 \(D(x),D(y)\) が一次独立なら，
+その張る空間は \(\langle x^2,y^2\rangle\) なので共通因子は定数だけである．
+一次従属ならその最大公約因子は \(f\) で次数二となる
+（一方が零の場合も同じ規約を用いる）．
+従って本族では共通因子がちょうど一次となる別の層はない．
+\end{remark}
+
+\begin{lemma}[曲率像が二次元以上のときの内在的な旗]
+\label{fcr1-intrinsic-flag}
+\(\rho\ge2\) なら，\(H\) は \(A(D,F)_1\) 内の唯一の
+三次元可換部分空間であり，\(U\) も代数から内在的に回復される．
+従ってこの範囲では任意のgraded同型が旗 \(U\subset H\) を保つ．
+\end{lemma}
+
+\begin{proof}
+別の三次元可換部分空間 \(H'\ne H\) があれば，
+\(T=H\cap H'\) は二次元であり，\(H'\) は
+\(w+h\)，\(h\in H\)，を含む．
+各 \(t\in T\) に対し
+\([t,w+h]=\Delta(t)=0\) となるので
+\(T\subset\ker(\Delta|_H)\) である．
+しかし後者の次元は \(3-\rho\le1\) であり矛盾する．
+
+PBW基底により自然な対称化写像
+\[
+ \sigma:\operatorname{Sym}^2V\longrightarrow A_2,\qquad
+ uv\longmapsto(uv+vu)/2
+\]
+は同型である．実際，\(\operatorname{Sym}^2H\) 上と \(w^2\) 上では
+恒等写像であり，\(hw\) を \(hw-\Delta(h)/2\) へ送る三角行列となる．
+従って交換子の像から
+\[
+ Q=\sigma^{-1}([V,V])=\Delta(H)\subset\operatorname{Sym}^2U
+\]
+を内在的に得る．二次形式の偏極縮約
+\(V^*\otimes Q\longrightarrow V\) の像を \(S(Q)\) とする．
+これは \(Q\subset\operatorname{Sym}^2S(Q)\) を満たす最小の一次部分空間で，
+本例では \(S(Q)\subset U\) である．
+\(\dim Q=\rho\ge2\) なので \(\dim S(Q)\le1\) は不可能であり，
+\(S(Q)=U\) を得る．
+\end{proof}
+
+\begin{theorem}[導分階数一の全graded分類]
+\label{fcr1-unmarked-graded}
+定理\ref{fcr1-image-two-forms}と定理\ref{fcr1-image-one-forms}の表は，
+商写像や \(U,H\) を保持する仮定を課さない
+\(A(D,F)\) の通常graded同型類の完全な分類でもある．
+\end{theorem}
+
+\begin{proof}
+\(\rho=\dim[V,V]\) はgraded同型で不変である．
+\(\rho\ge2\) では補題\ref{fcr1-intrinsic-flag}により全ての同型が
+標識を保持するので，既に得た表がそのまま完全分類となる．
+特に \(r=2,F=0\) と \(r=1,F\notin D(U)\) はともに \(\rho=2\) であるが，
+内在的な \(U,H\) 上の交換子写像 \(u\mapsto[u,w]\) の階数 \(r\)
+によって区別される．\(w\) の \(H\) への加算はこの写像を変えず，
+その非零スカラー倍も階数を変えない．
+
+\(\rho=1\) の場合は \(r=1,F\in D(U)\) なので，
+\(z\) の剪断により \(F=0\) とできる．従って表の
+\(\mathrm{IV}\)--\(\mathrm{VII}\) の各零曲率の四点だけを考えればよい．
+一次中心は
+\[
+ Z_1=\{v\in V:[v,V]=0\}=\ker(\Delta|_H)=\langle y,z\rangle
+\]
+である．前補題の対称化を用いて内在的に定まる交換子線
+\(Q=\kk f\subset\operatorname{Sym}^2V\) について，
+二次形式 \(f\) の階数と，
+\(\operatorname{Sym}^2(V/Z_1)\) におけるその像の階数は，順に
+\[
+ \begin{array}{c|cccc}
+ f&x^2&x^2+y^2&xy&y^2\\
+ \hline
+ (\operatorname{rank}f,\operatorname{rank}\overline f)
+   &(1,1)&(2,1)&(2,0)&(1,0)
+ \end{array}
+\]
+となる．両者ともgraded同型不変量であり，四点は互いに異なる．
+\end{proof}
+
+\begin{corollary}[導分階数一の全indexed分類]
+\label{fcr1-unmarked-indexed}
+定理\ref{fcr1-image-two-forms}と定理\ref{fcr1-image-one-forms}は，
+対応する \(\ZZ\)-代数のindexed同型類の完全な分類でもある．
+\end{corollary}
+
+\begin{proof}
+定理\ref{fri-indexed-graded-rigidity}により，本族のindexed同型の存在は
+通常graded同型の存在と同値である．
+定理\ref{fcr1-unmarked-graded}を適用する．
+\end{proof}
+
+\begin{remark}[他の表示枝との明示的な重複と分類の範囲]
+\label{fcr1-explicit-overlaps}
+型 \(\mathrm{IV}\) の \(F=0\) は，
+\(u=x,v=-w\) とすれば \(vu=uv+u^2\) となり，
+二つの中心変数 \(y,z\) を加えたJordan型 \(J\) である．
+型 \(\mathrm{VII}\) の \(F=0\) では \(y,z\) が中心元で
+\([x,w]=y^2\) だけが残るので，変数を付け替えると
+導分階数零の平方曲率型となる．
+従って導分対の階数は，指定した二変数部分を忘れた代数の不変量ではない．
+上の完全分類は導分階数一の族内に関する主張であり，
+他の全ての表示枝との重複は定理\ref{flclass-complete-indexed-classification}で判定する．
+\end{remark}
+
+\paragraph{二次元evolution algebraとの関係．}
+式\eqref{fcr1-square-chart}を双対化して \(U^*\) 上に可換積を入れると，
+双対基底 \(e_1,e_2\) は
+\[
+ e_1e_2=0,\qquad e_1^2=a e_1+c e_2,\qquad
+ e_2^2=b e_1+d e_2
+\]
+を満たす．これは二次元evolution algebraである．
+式\eqref{fcr1-flag-equations}の第一式に現れる \(\lambda\) は
+\(P\) を \(P/\lambda\) へ置き換えて吸収できるので，
+\(D\) 単独の分類はこの既知の代数分類と同じである．
+複素数体上の分類はCasas--Ladra--Omirov--Rozikovの
+Theorem~4.1に与えられている\cite{CLOR14}．
+本節では曲率商への安定化群作用を明示するために
+導分の標準化も独立に証明し，零対角係数の境界を含めて記した．
+導分単独の一覧を新規な分類とは主張しない．
+曲率を含む一覧と非可換代数の全同型との比較についても，
+関連する既知分類との新規性の照合は別に必要である．
