@@ -16,6 +16,12 @@
 
 正則であると保証された二対象のindexed同型性は既に有限多項式系へ帰着している。現在の核心は、候補から正則対象を認識する一様cutoff、または全正則対象を覆う有効な可構成証明書族の完全性である。有限型性・Noether性・有限次元Frobenius性だけでは、この核心は解けない。証明先は [finite-detection.tex](../papers/sections/finite-detection.tex) の `prop:fd-promised-isomorphism`、`prop:fd-certificates` と [NOTES §1–3](NOTES.md)。
 
+### 四次元の通常gradedと全indexedの区別
+
+**通常gradedの標準14641型では、as4の現行稿に可構成性の証明がある。** [as4固定main f8965ae](https://github.com/uedakazushi/as4/blob/f8965aec456812f369e91eef566f478e5fbd5087/papers/sections/as4-consequences.tex) の `cor:constructible-as-relation-locus` は、全許容点で正則な有限係数atlasの像にChevalleyを適用する。[有限判定の節](https://github.com/uedakazushi/as4/blob/f8965aec456812f369e91eef566f478e5fbd5087/research/proofs/MODULI_APOLAR_OPENNESS.tex) はそこから通常gradedのHilbert級数(1+t)^4のFrobenius代数のKoszul開性と一様有限cutoffの存在を導く。cutoffの数値は未算出だが、有限atlasからの多項式可解性による直接認識経路は既にある。
+
+従って「四次元でもconstructibilityが未解決」と通常gradedを含めて一括しない。本研究で未解決なのは全indexed標準14641型の候補locusである。as4の全許容点の正則性・全代数閉拡大体上の被覆を入力すれば周期1のindexed像も可構成となるが、最小周期2・4を含む全対象の可構成性は従わない。as4には全分類とその系の証明があることと、本研究側で全終端・全閉係数の依存を独立監査したことを分ける。後者は未実施であり、外部文献が問題として残していることをas4の現行到達点の否定に使わない。
+
 ## 主要到達点と確実性
 
 以下は現行原稿に証明がある結果を研究価値の順に整理したもの。今回の再読・計算済み範囲・形式証明・新規性の確定は別であり、[VALIDATION](VALIDATION.md) と [LITERATURE](LITERATURE.md) を参照する。詳細な定理一覧・係数・全証明・再現資産は [README](../README.md)、[主原稿](../papers/as-decidability.tex)、[NOTES](NOTES.md) に保持する。

@@ -66,6 +66,8 @@ BP94のTheorem 7.4直後のCorollaryとTheorem 7.6により、K_3は各因子の
 
 ## 6. 四次元の既存研究から有限認識を抽出する
 
+**状態の区別。** as4の[main f8965ae](https://github.com/uedakazushi/as4/blob/f8965aec456812f369e91eef566f478e5fbd5087/papers/sections/as4-consequences.tex)でも、通常graded標準14641型の可構成性と、それに依存するKoszul開性・一様cutoffの存在は本文の定理として保持されている。有限atlasの全許容fiber・全被覆という依存を明記することと、定理を未証明へ戻すことは異なる。全indexed候補の可構成性はnc-p3の現行版1932でも未証明である。通常gradedの結果、周期1 indexed像への条件付き移植、全indexed認識を分ける。
+
 **通常gradedのas4。** 固定出典は [as4, commit 9197144](https://github.com/uedakazushi/as4/tree/9197144423f730ba874fda5804a41c6e8bc36a54)。公開研究草稿の `thm:global-classification-atlas` は、全許容点でAS正則な有限個の係数族と、一回の通常自己同型twistで全対象を被覆する。`cor:constructible-as-relation-locus` は、この被覆の像を有限型パラメータからの射で表し、Chevalleyによる可構成性を得る。根・基底変換を補助変数に保持した所属判定式もあり、全係数の必要十分条件を入力として受け入れれば、数値cutoffを先に知らなくても有限多項式系で認識できる。
 
 同repoの `prop:moduli-apolar-open`、`cor:moduli-apolar-cutoff`、`thm:moduli-frobenius-koszul-open` は、その可構成性と有限bar複体からKoszul開性・一様cutoffの存在を導く。したがって本稿の一般原理は、既存の自研究で使っている経路の抽出・任意次元への整理として位置付け、独立の新規性を主張しない。今回この含意と所属判定式を読んだことと、as4の全終端・全特殊係数を独立監査したことは異なる。後者は未実施であり、本稿の一般定理はas4の全分類を仮定しない。成分総数の認証も、この帰着の入力ではない。

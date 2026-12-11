@@ -388,6 +388,8 @@ Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras 
 
 ## as4：通常graded四次元の有限認識
 
+**現行到達点の再確認。** 2026-12-12に[main f8965ae](https://github.com/uedakazushi/as4/blob/f8965aec456812f369e91eef566f478e5fbd5087/research/plan_ja.tex)の方針と、`GLOBAL_CLASSIFICATION_ATLAS.tex`、`as4-consequences.tex`の可構成性と所属判定、`MODULI_APOLAR_OPENNESS.tex`を確認した。通常graded標準14641型の有限係数atlas・可構成性・Koszul開性・一様有限cutoffの存在は現行稿の証明付き主張であり、「四次元で未解決」と一括しない。全依存の独立監査と数値cutoffの算出は未実施。全indexed対象は別である。以下の固定入力と確認範囲を保持し、外部文献で可構成性が未確定とされることと、as4の未投稿稿の結果を区別する。
+
 固定出典は [as4, commit 9197144423f730ba874fda5804a41c6e8bc36a54](https://github.com/uedakazushi/as4/tree/9197144423f730ba874fda5804a41c6e8bc36a54)。現行方針は研究509版・分類本体477・モジュライ31。2026-12-10のrepo APIでpublicを確認した。公開研究草稿であり、全依存の独立監査、人間による数学確認、外部査読の完了を意味しない。
 
 - [research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex](https://github.com/uedakazushi/as4/blob/9197144423f730ba874fda5804a41c6e8bc36a54/research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex)、`thm:global-classification-atlas`：有限個の全許容係数族Cと通常自己同型HからC^Hを構成して全対象を覆い、最終関係六平面で全同型を判定する。対象は標数零の通常graded標準14641型。domain・Noether・PBWは追加仮定でない。主定理の証明経路を読んだが、各終端の全閉係数の正則性と全被覆を支える依存全体は今回未監査。
