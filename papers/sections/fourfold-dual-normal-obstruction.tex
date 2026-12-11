@@ -1,5 +1,5 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-11 / v0.28
+% 2026-12-11 / v0.29
 \subsection{四重直線の双対射影と二次正規切断の階数障害}
 \label{fdno-section}
 
@@ -192,6 +192,8 @@
 \(R_i\cap T_i=\kk(x^2-y^2)\) であり，今回の階数条件を満たす．
 また，二次核が逐次正規列を持つことは任意のAS持上げから自動的には従わない．
 従って本定理をその追加仮定のない全持上げへ適用してはならない．
+正規性のない場合の同じ階数結論は，後の
+定理\ref{fdf-frobenius-binary-rank}でFrobenius対合と零化子商から独立に証明する．
 \end{remark}
 
 \begin{theorem}[四重直線の逐次正規AS持上げの全存在域]
@@ -250,10 +252,12 @@
 十分性は同じ一定係数のOre模型による．
 \end{proof}
 
-\begin{corollary}[非定常商のAS持上げに必要な一次零因子]
+\begin{corollary}[三次条件と双対消滅から得られる一次零因子障害]
 \label{fdno-linear-zero-divisor-obstruction}
-六次元関係空間 \(R_i\subset Q_i\) で定義される四次元二項係数型AS正則
-\(\ZZ\)-代数 \(A\) を取る．二次核の正規性は仮定しない．
+六次元関係空間 \(R_i\subset Q_i\) で定義される二次
+\(\ZZ\)-代数 \(A\) を取り，全位置で
+\(\dim A_{i,i+3}=20\)，\(A^!_{i,i+5}=0\) と仮定する．
+AS性や二次核の正規性は仮定しない．
 \(\boldsymbol\delta\) が非定常なら，ある位置 \(i\) と非零の一次矢
 \[
  u\in U_i\subset A_{i,i+1},\qquad
@@ -267,7 +271,7 @@
 
 \begin{proof}
 次元から \(\dim(R_i\cap T_i)\geq6+3-8=1\) である．
-全位置で等号なら，AS性から得られる \(\dim A_{i,i+3}=20\)，
+全位置で等号なら，仮定の \(\dim A_{i,i+3}=20\)，
 \(A^!_{i,i+5}=0\) と定理\ref{fbr-rank-five-rigidity}により
 \(\boldsymbol\delta\) は定常となる．従って非定常の場合には，
 ある \(i\) で \(\dim(R_i\cap T_i)\geq2\) である．
@@ -283,17 +287,19 @@
 関係が二次なので \(u,v\) の \(A\) における一次像は非零のままであり，
 その積は零である．
 
-最後の存在判定の必要性は以上から従う．十分性に使う一定係数のOre模型は
+AS持上げは二つの次数条件を満たすので，最後の存在判定の必要性は以上から従う．
+十分性に使う一定係数のOre模型は
 \(\kk[x,y,w][z;\partial]\)，\(\partial(w)=-dxy\)，
 \(\partial(x)=\partial(y)=0\) と書ける．\(z\) の最高次数の係数の積から
 これは整域なので，非零一次矢の積も非零である．
 \end{proof}
 
 この系はAS正則性一般から一次零因子の不存在を主張しない．
-正規切断を持たない非定常商へのAS持上げの存在問題は，
-ある位置で純二変数関係が二本以上となり，一次零因子を持つ層に限られる．
-その層のAS持上げを全て排除することは未解決である．
-この帰着は上の三次剛性と二次形式の計算だけに基づく．
+この帰着は三次剛性と二次形式の計算だけに基づく．
+後の定理\ref{fdf-frobenius-binary-rank}は，純二変数関係が二本以上となる層を
+有限Frobenius条件だけで全て排除する．従って非定常商へのAS持上げは存在しない
+（系\ref{ffp-complete-lift-locus}）．本系の二次形式の議論は，
+Frobenius性を使う前の幾何的障害として独立に有用である．
 
 \paragraph{厳密計算の範囲．}
 \texttt{code/verify\_fourfold\_dual\_normal\_obstruction.py} は，

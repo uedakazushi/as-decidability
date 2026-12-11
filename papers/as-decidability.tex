@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.28}
+\date{2026年12月11日\quad v0.29}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,11 +68,12 @@ Hern\'andez Ruip\'erezらのFourier--Mukai半安定性保存定理を用い，
 グラフの判定は射影イデアルの一致と三次小行列式の次数九での条件へ帰着する．
 この射影座標の次数を非可換Koszul認識の内部次数と混同しない．
 四重直線商の二段シフト同型域は二平面の和として決定する．
-四重直線商の逐次正規正則AS持上げの存在域は，非横断な関係空間も含めて
-差分係数が一定である範囲と正確に一致する．双対の二変数量子平面への射影で
-純二変数関係を一本に制限し，三次の重み比較と曲率恒等式から定常性を導く．
-持上げや商の表示の周期性は仮定しない．対称関係では交代する交換子補正を持つ
-AS表示が存在するため，商の定常性と持上げの全係数の定常性は区別する．
+四重直線商を持つ全六関係候補では，双対の幅五までの二項係数型Frobenius条件が
+AS正則性の必要十分条件となる．平方零二矢の積の零化子商から純二変数関係を一本に制限し，
+三次元数20と四つの重なりから全次数のPBW性を導く．
+持上げの存在域は差分係数が一定である範囲に等しく，切断の正規性や表示の周期性は不要である．
+全ての持上げはindexed同型で一周期化できる．
+交代補正を持つ明示二係数族の同型類集合は射影直線と一点の非交和となる．
 また，速い小行列式条件も通過する三成分巡回の非Koszul切断環を構成し，
 内部次数五の非境界Koszul cycleを明示する．
 
@@ -568,22 +569,32 @@ Jordan平面と二変数多項式環の積では，指定pencil \((x^2,y^2)\) �
 この横断チャート内のAS持上げ存在域は
 \(\delta_0=\delta_1=\delta_2=\delta_3\) の対角直線である
 （定理\ref{fnl-transverse-rigidity}，系\ref{fnl-transverse-lift-locus}）．
-さらに，横断性を仮定せず，逐次正規正則二次列による持上げの全存在域を決定する．
-純二変数関係の空間を \(T=\langle x^2,yx-xy,y^2\rangle\) とする．
-\(S(\delta)^!\) を残る二矢で割ると反可換二変数量子平面となり，
-その正規二次族を可換平面へ移して調べることで，有限双対へ至る逆順の二正規切断の像は
-全位置で独立でなければならないと分かる．これが
-\(\dim(R_i\cap T)=1\) を強制する（定理\ref{fdno-normal-lift-binary-rank}）．
-この全層では \(A_3=20\)，\(A^!_5=0\) と三次の曲率式から
-\(\delta_i\) の定常性が従う（定理\ref{fbr-rank-five-rigidity}）．
-従って，任意両側列の \(S(\delta)\) がそのようなAS持上げを持つことは
+横断性と正規性をともに外すと，より強い有限認識が得られる．
+任意の \(R_i\subset Q_i\)，\(\dim R_i=6\)，について，
+\(E=A^!\) の幅 \(0,\ldots,5\) の次元列が \((1,4,6,4,1,0)\) であり，
+幅4への全積対合が完全であることは，\(A\) のAS正則性と同値である
+（定理\ref{ffp-finite-frobenius-as}）．
+証明では，\(E\) の平方零矢 \(W,Z\) の積 \(\eta=WZ\) を使う．
+\(\eta\) の零化子商は \((1,r,1,0)\) 型となるが，\(r=1\) なら
+\(E\) の二次性から一矢の無限代数への商が得られるため，\(r=2\) でなければならない．
+その完全対合が \(\dim(R_i\cap T_i)=1\) と関係行列の非退化性を強制する
+（定理\ref{fdf-frobenius-binary-rank}，系\ref{fdf-binary-nondegenerate}）．
+さらに \(\dim E_3=4\) から \(\dim A_3=20\) が従い，
+三次剛性と四つの重なりの解消によって全次数のPBW性が得られる．
+従って，任意両側列の \(S(\boldsymbol\delta)\) がAS持上げを持つことは，
 \(\delta_i\) が一定であることと同値である
-（定理\ref{fdno-complete-normal-lift-locus}）．持上げ・切断・商の表示に周期性を課さない．
-対称関係 \(x^2-y^2\) では交代する交換子補正を持つAS表示が実在し，
-商の定常性を全係数の定常性へ強めることはできない
-（例\ref{fbr-alternating-as-family}）．
-正規性を仮定しない任意AS持上げの非定常部分には，非零一次矢の零積が必須となるが，
-その全排除は主張しない（系\ref{fdno-linear-zero-divisor-obstruction}）．
+（系\ref{ffp-complete-lift-locus}）．表示の周期性や二次核の正規性は不要である．
+固定有限周期の入力では，この幅5の判定は有効可構成なAS locusとPBW証明書を与える
+（系\ref{ffp-effective-finite-test}）．
+
+対称関係では交代する交換子補正を持つAS表示が実在するが，
+内的導分の消去と位置別の符号変更により，全ての持上げを一周期化できる
+（系\ref{fli-all-fourfold-lifts-one-period}）．
+例\ref{fbr-alternating-as-family}の明示族 \(A(d,\eta)\) については，
+全indexed同型を尽くし上げ，同型類集合を
+\(\mathbb P^1(\kk)\sqcup\{*\}\) と決定する
+（定理\ref{fli-indexed-classification}，系\ref{fli-graded-classification}）．
+これは明示族の分類であり，四重直線への全持上げの同型分類は残る．
 
 証明書を忘れた像と指定候補族内の補集合は有効可構成であるが，
 補集合を非ASとは結論しない．特に二次族の周期制約は残り，
@@ -849,6 +860,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/fourfold-normal-lifts}
 \input{sections/fourfold-binary-rigidity}
 \input{sections/fourfold-dual-normal-obstruction}
+\input{sections/fourfold-dual-frobenius}
+\input{sections/fourfold-frobenius-pbw}
+\input{sections/fourfold-lift-isomorphisms}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}
@@ -1099,11 +1113,11 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 証明書の存在する領域と残余を出力する．
 残る仮定は逐次正規二族の存在，必要な捩り，および被約枝でのグラフの次数保存である．
 共通対合と正規化自己同型の事前指定は定理\ref{snr-sequential-recognition}により不要となった．
-四重直線の逐次正規正則持上げは全関係空間を含めて存在域が対角に閉じた．
-残る四重直線の問題は，対角上の持上げ自体の同型分類と，正規性を仮定しない持上げである．
-後者の非定常部分は純二変数関係が二本以上となる位置と一次零積を持つため，
-その有限階数層のFrobenius対合・全Koszul性を調べる．
-一般の証明書探索では，今回の双対射影と正規族の零伝播を適用できる他の商を選ぶ．
+四重直線への全六関係持上げでは，正規性を仮定せず，有限Frobenius条件から
+PBW性とAS性を認識でき，存在域は対角に等しい．全持上げの最小正indexed周期も1である．
+残る四重直線の問題は，明示二係数族を越えた全持上げの同型標準形である．
+一般の証明書探索では，平方零矢の積による零化子商と完全対合の議論を
+他の非被約商へ適用し，有限Frobenius候補が全Koszul性を強制する範囲を広げる．
 次数保存を外した全束列のKoszul性は偽であり，
 三成分の反例は速い19/20小行列式条件も通過するので，この条件を独立に保持する．
 二次族が覆えない最小周期4の対象には，高次正規切断の証明書を併用する．

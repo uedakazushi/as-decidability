@@ -1,0 +1,318 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.29
+\subsection{交代する持上げ族の一周期化と同型類}
+\label{fli-section}
+
+例\ref{fbr-alternating-as-family}の交代係数は，最小indexed周期を増やさない．
+本節では明示的な一周期表示を与え，さらに四重直線への全AS持上げが
+一周期になることを示す．そのうえで，上記二係数族の全indexed同型類と，
+その一周期模型の通常graded同型類を決定する．
+指定した商写像を恒等で保つこと，商の核を保つこと，
+および商を忘れた同型は区別する．以下は代数閉体\(\kk\)の標数が零の場合の主張であり，
+この具体的な族と分類の既出性は未確認である．
+
+\paragraph{記法．}
+前節の第二母数\(c\)を本節では\(\eta\)と書く．
+\(U=\kk u\oplus\kk v\)，\(W=\kk w\oplus\kk z\)，
+\(u=(x+y)/2\)，\(v=(x-y)/2\)とすると，\(A(d,\eta)\)の関係は
+\begin{equation}
+\label{fli-indexed-relations}
+ vu=-uv,\qquad us=su,\quad vs=sv\quad(s=w,z),\qquad
+ zw-wz=-du^2+dv^2-4(-1)^i\eta uv.
+\end{equation}
+各積の二つの文字は位置\(i,i+1\)に属する．
+この関係空間を\(R_i(d,\eta)\subset V\otimes V\)，\(V=U\oplus W\)，と書く．
+指定商\(\pi_{d,\eta}:A(d,\eta)\twoheadrightarrow S(d)\)の核は二次族
+\begin{equation}
+\label{fli-marked-kernel}
+ q_{0,i}=u_i u_{i+1}+v_i v_{i+1},\qquad
+ q_{1,i}=-4u_i v_{i+1}
+\end{equation}
+で生成される．ここで\(S(d)=S(d,d,d,d)\)である．
+
+\begin{proposition}[明示一周期化]
+\label{fli-one-period-model}
+通常graded代数\(B(d,\eta)\)を四つの次数一生成元と関係
+\begin{equation}
+\label{fli-graded-relations}
+\begin{gathered}
+ uv=vu,\qquad uw=-wu,\qquad uz=-zu,\qquad
+ vw=wv,\qquad vz=zv,\\
+ zw-wz=d(u^2+v^2)-4\eta uv
+\end{gathered}
+\end{equation}
+で定める．全ての\(d,\eta\)について
+\[
+ A(d,\eta)\cong\check B(d,\eta)
+\]
+というindexed同型があり，位置\(i\)の生成矢上では
+\[
+ u_i\longmapsto(-1)^i u,\qquad
+ v_i\longmapsto v,\qquad w_i\longmapsto w,\qquad z_i\longmapsto z
+\]
+で与えられる．従って全ての\(A(d,\eta)\)の最小正indexed周期は1である．
+\(B(d,\eta)\)は四次元二項係数型AS正則代数である．
+指定した切断の核は\(\check B\)上の定常イデアル
+\[
+ J=(v^2-u^2,uv)
+\]
+へ移る．
+\end{proposition}
+
+\begin{proof}
+\(\sigma=\operatorname{diag}(-1,1,1,1)\)と置くと
+\[
+ R_i(d,\eta)=(\sigma^i\otimes\sigma^i)R_0(d,\eta).
+\]
+従って位置\(i\)で\(\sigma^i\)を適用した関係空間は
+\((1\otimes\sigma)R_0\)となり，これは式\eqref{fli-graded-relations}そのものである．
+二次関係空間を同型で移すので，全次数のindexed同型を得る．
+例\ref{fbr-alternating-as-family}で証明したAS性も移る．
+通常の語\(u^a v^b w^c z^e\)によるPBW表示を直接用いてもよい．
+実際，\(vu,wu,zu,wv,zv,zw\)を逆転対として還元すると，
+四つの三次重なりは全て解消する．
+
+切断元の像はそれぞれ
+\[
+ q_{0,i}\longmapsto v^2-u^2,\qquad
+ q_{1,i}\longmapsto-4(-1)^iuv
+\]
+であるから，その生成するイデアルは定常となる．
+商\(B(d,\eta)/J\)では\(\eta\)を含む項が消える．
+この商と\(S(d)\)の同定も上の位置別基底変換を用いるものであり，
+元の指定生成矢を恒等で保つ同定ではない．
+\end{proof}
+
+\begin{corollary}[四重直線への全AS持上げの一周期性]
+\label{fli-all-fourfold-lifts-one-period}
+任意の両側列\(\boldsymbol\delta\)と六次元関係空間\(R_i\subset Q_i\)について，
+対応する二次\(\ZZ\)-代数\(A\)が四次元二項係数型AS正則であるとする．
+このとき\(A\)は通常graded AS代数の\(\ZZ\)-代数とindexed同型であり，
+最小正indexed周期は1である．二次核の正規性，および関係や母数の周期性は仮定しない．
+\end{corollary}
+
+\begin{proof}
+AS性から双対は\((1,4,6,4,1,0)\)型Frobeniusとなる．
+定理\ref{fdf-frobenius-binary-rank}と系\ref{fdf-binary-nondegenerate}により，
+\(R_i\cap T_i\)は非退化な一つの関係で生成される．
+従って定理\ref{fbr-rank-five-rigidity}が適用できる．
+その二生成元関係\(r\)の交代成分が非零なら，全関係係数は既に位置に依存しない．
+
+残る対称な場合は，一定の二変数座標で\(vu=-uv\)とできる．
+定理\ref{fbr-rank-five-rigidity}の証明で得た導分は
+\[
+ D_s(u)=b_suv,\qquad D_s(v)=d_suv\qquad(s=w,z)
+\]
+という形である．ここで全係数は位置に依存しない．
+\[
+ \ell_s=-\frac{d_s}{2}u+\frac{b_s}{2}v
+\]
+と置くと\(D_s(a)=[a,\ell_s]\)である．従って\(s'=s-\ell_s\)と取り直せば
+\(u,v\)は\(w',z'\)と全て交換する．
+\(k=b_wd_z-b_zd_w\)と置くと，曲率式\eqref{fbr-curvature-identity}から
+\[
+ F_i=\alpha u^2+\gamma v^2+
+ \left(-\frac{k}{2}+(-1)^i\beta\right)uv
+\]
+となる．一方，\([\ell_z,\ell_w]=-kuv/2\)なので
+\[
+ [z',w']=F_i-[\ell_z,\ell_w]
+ =\alpha u^2+\gamma v^2+(-1)^i\beta uv.
+\]
+実際，\([z,\ell_w]=[\ell_z,w]=[\ell_z,\ell_w]\)を展開すれば，
+この座標変更の符号も直接確認できる．
+
+ここで位置\(i\)において\(u_i\mapsto(-1)^iu\)とし，\(v,w',z'\)を固定する．
+命題\ref{fli-one-period-model}と同じ計算により，関係は
+\[
+ uv=vu,\qquad us=-su,\qquad vs=sv\quad(s=w',z'),\qquad
+ z'w'-w'z'=-\alpha u^2+\gamma v^2+\beta uv
+\]
+という通常graded表示へ移る．これは全次数のindexed同型であるから，
+AS性を保ち，一周期性が従う．
+\end{proof}
+
+この系は，指定した商の二次核が正規列で生成されることを結論しない．
+座標変更は商側にも作用するため，固定した商\(S(\boldsymbol\delta)\)上で
+恒等となる同型とは区別する．以下の同型分類は明示族\(A(d,\eta)\)についてであり，
+この系で一周期化した全持上げの同型分類ではない．
+
+\begin{lemma}[二変数部分を回復する左点集合]
+\label{fli-left-point-locus}
+\(X_i(d,\eta)\subset\mathbb P(V^*)\)を，ある\(0\ne q\in V^*\)に対して
+全ての\(r\in R_i(d,\eta)\)が\(r(p,q)=0\)を満たす点\(p\)の集合とする．
+ここでは閉点の集合を扱い，点スキームの重複構造は主張しない．
+\(p=(a:b:c:e)\)を\((u,v,w,z)\)の双対座標とし，
+\[
+ L_W=\{a=b=0\},\qquad L_U=\{c=e=0\},\qquad
+ H_u=\{a=0\},\quad H_v=\{b=0\}
+\]
+と置くと，
+\begin{equation}
+\label{fli-point-loci}
+ X_i(d,\eta)=
+ \begin{cases}
+ L_W\ \cup\ \{(a:b:0:0):d(a^2+b^2)-4(-1)^i\eta ab=0\},&d\ne0,\\
+ H_u\cup H_v,&d=0,\ \eta\ne0,\\
+ H_u\cup H_v\cup L_U,&d=\eta=0.
+ \end{cases}
+\end{equation}
+特に\(d\ne0\)では\(L_W\)が唯一の正次元既約成分であり，
+\(d=0\)では二つの二次元既約成分の交わりが\(L_W\)である．
+\end{lemma}
+
+\begin{proof}
+\((c,e)\ne(0,0)\)とする．\((a,b)\ne(0,0)\)なら四つの混合交換関係から
+\(q\)は\(p\)に比例する．\(a=b=0\)なら，混合関係が\(q\)の\(u,v\)成分を消し，
+最後の関係が\(w,z\)成分の比例を与える．
+残る二関係は
+\[
+ 2ab=0,\qquad d(a^2-b^2)+4(-1)^i\eta ab=0
+\]
+となる．\(d\ne0\)なら\(a=b=0\)，\(d=0\)なら\(ab=0\)である．
+\((c,e)=(0,0)\)の場合は，混合関係から\(q=(A:B:0:0)\)となり，残る行列は
+\[
+ \begin{pmatrix}
+ b&a\\ da&-db+4(-1)^i\eta a
+ \end{pmatrix}.
+\]
+その行列式は\(-d(a^2+b^2)+4(-1)^i\eta ab\)である．
+\((a,b)\ne(0,0)\)なので最初の行は非零であり，行列式の消滅が必要十分となる．
+これらを合わせれば式\eqref{fli-point-loci}を得る．
+\(d\ne0\)の二次式の零点は一つまたは二つであり，\(L_W\)と交わらない．
+\end{proof}
+
+\begin{theorem}[交代族の全indexed同型類]
+\label{fli-indexed-classification}
+添字を固定する同型について，
+\(A(d,\eta)\cong A(d',\eta')\)となる必要十分条件は，次のいずれかである．
+\begin{enumerate}
+\item \(d,d'\ne0\)かつ\(\eta^2/d^2=(\eta')^2/(d')^2\)．
+\item \(d=d'=0\)かつ\(\eta\eta'\ne0\)．
+\item \(d=\eta=d'=\eta'=0\)．
+\end{enumerate}
+さらに，全てのindexed同型は各矢空間上の非零スカラーを除けば
+位置に依存しないブロック写像\(P\oplus M\)である．
+ここで\(P:U\to U\)，\(M:W\to W\)は可逆であり，\(\Delta=\det M\)とすると，
+次の二形だけが生じる．
+\begin{align}
+ P(u)=a u,\quad P(v)=b v:\quad&
+ da^2=db^2=\Delta d',\quad \eta ab=\Delta\eta',
+ \label{fli-diagonal-equations}\\
+ P(u)=a v,\quad P(v)=b u:\quad&
+ da^2=db^2=-\Delta d',\quad \eta ab=-\Delta\eta'.
+ \label{fli-antidiagonal-equations}
+\end{align}
+逆に，これらの条件を満たす写像と任意の位置別非零スカラーはindexed同型を与える．
+\end{theorem}
+
+\begin{proof}
+同型の一次部分を\(g_i:V\to V\)とする．左点集合は二次関係空間から定まり，
+\(g_i\)の双対で対応する．前補題の三場合は既約成分の次元と個数で区別される．
+それぞれの場合に\(L_W\)を内在的に回復できるので，その零化空間\(U\)も保たれる．
+従って
+\[
+ g_i=\begin{pmatrix}P_i&N_i\\0&M_i\end{pmatrix}
+ \quad\text{on }U\oplus W
+\]
+と書ける．\(P_i,M_i\)は可逆である．
+
+混合交換関係の\(U\otimes W\)成分と\(W\otimes U\)成分を比較すると
+\[
+ P_i\otimes M_{i+1}=P_{i+1}\otimes M_i
+\]
+となる．非零純テンソルの二つの表示は逆向きのスカラー倍でのみ異なるから，
+\(P_{i+1}=\lambda_iP_i\)，\(M_{i+1}=\lambda_iM_i\)を得る．
+位置別非零スカラーで\(g_i\)を割れば，\(P_i=P\)，\(M_i=M\)を全位置で一定にできる．
+この操作は二次関係空間を変えず，両無限の添字について行える．
+
+純二変数関係の像は
+\((P\otimes P)(uv+vu)\in\kk(uv+vu)\)となる．
+係数比較と\(\det P\ne0\)から，\(P\)は対角または反対角である．
+次に混合関係の残る二変数成分を，\(D=\kk\langle u,v\rangle/(vu+uv)\)で比較する．
+\(s\in W\)を固定し\(n_i=N_i(s)\)と置くと
+\[
+ a n_{i+1}=n_i a\qquad(a=u,v)
+\]
+である．\(n_i=p_i u+q_i v\)と書けば，\(a=u\)から
+\(p_{i+1}=p_i\)，\(q_{i+1}=-q_i\)，\(a=v\)から
+\(p_{i+1}=-p_i\)，\(q_{i+1}=q_i\)を得る．
+従って\(n_i=0\)であり，\(N_i=0\)となる．
+
+最後の関係を\(D_2\)で比較する．\(zw-wz\)は\(\Delta\)倍されるので，
+対角の場合は
+\[
+ -da^2u^2+db^2v^2-4(-1)^i\eta abuv
+ =\Delta\bigl(-d'u^2+d'v^2-4(-1)^i\eta'uv\bigr)
+\]
+となり，式\eqref{fli-diagonal-equations}を得る．
+反対角の場合は\(vu=-uv\)を使い，式\eqref{fli-antidiagonal-equations}を得る．
+\(d,d'\ne0\)なら\(a^2=b^2\)なので
+\(\eta'/d'=\pm\eta/d\)である．\(d=d'=0\)では，\(\eta=0\)と\(\eta'=0\)が同値となる．
+
+十分性も明示できる．第一の場合，\(\eta'/d'=\varepsilon\eta/d\)，
+\(\varepsilon\in\{1,-1\}\)，とし，
+\[
+ u\longmapsto u,\qquad v\longmapsto\varepsilon v,\qquad
+ w\longmapsto(d/d')w,\qquad z\longmapsto z
+\]
+とすればよい．第二の場合は\(u,v,z\)を固定し，
+\(w\mapsto(\eta/\eta')w\)とすればよい．
+第三の場合は恒等写像を用いる．一般の式\eqref{fli-diagonal-equations}，
+\eqref{fli-antidiagonal-equations}の十分性も六関係への代入から従う．
+\end{proof}
+
+\begin{corollary}[通常graded模型と同型類集合]
+\label{fli-graded-classification}
+通常graded代数\(B(d,\eta)\)と\(B(d',\eta')\)が同型となる必要十分条件も
+定理\ref{fli-indexed-classification}の三場合である．
+従って，この族のindexed同型類の集合，および\(B(d,\eta)\)の通常graded同型類の集合は，
+それぞれ
+\[
+ \mathbb P^1(\kk)\ \sqcup\ \{*\}
+\]
+と全単射を持つ．非零母数\((d,\eta)\)には\([d^2:\eta^2]\)を対応させ，
+原点には\(*\)を対応させる．これは同型類集合の記述であり，
+moduli schemeやstackの同値は主張しない．任意のindex shiftを許しても同型類は合併しない．
+\end{corollary}
+
+\begin{proof}
+通常graded同型は\(\check B\)のindexed同型を与えるので，
+命題\ref{fli-one-period-model}と前定理から必要性が従う．
+前定理の十分性で用いた対角写像は，式\eqref{fli-graded-relations}も直接保つから，
+通常graded同型を与える．代数閉体上では任意の非零元の平方根が存在するため，
+\([d^2:\eta^2]\)による表示は全射であり，前定理によりそのfiberは正確に同型類である．
+shiftについては，偶数shiftは関係を変えず，奇数shiftは\(\eta\)を\(-\eta\)にするだけである．
+これは既に同じindexed同型類である．
+\end{proof}
+
+\paragraph{商の標識の三つの意味．}
+\label{fli-marked-isomorphisms}
+第一に，商を忘れた同型は定理\ref{fli-indexed-classification}で全て扱った．
+第二に，\((A(d,\eta),\ker\pi_{d,\eta})\)という対の同型，すなわち
+商の間の同型を許して可換図式を作る同型を考える．
+前定理の十分性で使った写像は全て式\eqref{fli-marked-kernel}の二つの直線を保つので，
+この標識付き同型の存在条件も同じ三場合である．
+一般の同型\(P\oplus M\)がこの核を保つ条件は\(a^2=b^2\)である．
+従って\(d\ne0\)では全てのindexed同型が核を保つが，\(d=0\)では追加条件となる．
+例えば\(A(0,\eta)\)の
+\[
+ u\mapsto2u,\quad v\mapsto v,\quad w\mapsto2w,\quad z\mapsto z
+\]
+は\(\eta\ne0\)でも自己同型となるが，
+\(\langle u^2+v^2,uv\rangle\)を\(\langle4u^2+v^2,uv\rangle\)へ移すため，核を保たない．
+
+第三に，\(d\)を固定し，指定した同じ\(S(d)\)への写像について
+\(\pi_{d,\eta'}\circ\phi=\pi_{d,\eta}\)を要求する場合は，
+一次成分で両商写像が同型なので\(\phi_i=1\)が全位置で強制される．
+従ってそのような同型が存在するのは正確に\(\eta=\eta'\)の場合である．
+商の核を標識する場合と，商写像を恒等で固定する場合を混同してはならない．
+
+\paragraph{検算の範囲．}
+\path{code/verify_fourfold_lift_isomorphisms.py}は，\(\mathbb Q\)上の不定係数を用い，
+二つの偶奇位置での一周期化，切断元の像，通常graded模型の四つのPBW重なり，
+一般の対称二変数関係での内的導分の消去と曲率補正，
+左点集合を得る行列式，混合shearを消す階数4の線型系，
+および二形のパラメータ変換式を独立に再生成する．
+左点集合から\(U\)を回復する議論と任意indexed同型の尽くし上げは本文の証明による．
+有限個のパラメータ点での検査から全同型分類を外挿したものではない．

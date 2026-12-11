@@ -1,14 +1,32 @@
 # 原稿と組版
 
-2026-12-11 / v0.28
+2026-12-11 / v0.29
 
-主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。明示的なKlein一変数族については、全AS locus、最小認識幅、族内のindexed・shift同型類を決定した。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
+主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域と一周期性、明示的な交代族の同型類を決定した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
+
+## 四重直線商の有限認識と同型分類
+
+[有限Frobenius双対の階数](sections/fourfold-dual-frobenius.tex)は、S(δ)の双対を任意の二次二族で割った146410型Frobenius候補について、純二生成元関係が全位置で一本かつ非退化となることを証明する。[PBW性と有限認識](sections/fourfold-frobenius-pbw.tex)は、この結果と非周期な三次剛性を合わせ、六関係Rᵢ⊂Qᵢという四重直線商を持つ全候補で、AS性と有限Frobenius条件が同値であることを示す。三次の四つの重なりをA₃=20から解消し、全次数PBW性と左右Koszul性へ進む。正規列・整域性・Noether性・表示の周期性は入力しない。
+
+任意両側列δについて、四次元二項係数型AS持上げが存在することはδᵢが一定であることと同値である（`ffp-complete-lift-locus`）。固定周期pの候補ではEの幅0,…,5と幅4への全積対合だけで判定でき、PBW証明書も有限計算で構成できる（`ffp-effective-finite-test`）。この幅5の最適性や一般の四次元候補への同じ判定幅は主張しない。
+
+[持上げの一周期化と明示族分類](sections/fourfold-lift-isomorphisms.tex)は、全AS持上げが通常graded AS代数のZ代数にindexed同型となり、最小正indexed周期が1であることを証明する。対称関係で残る交代係数は、混合導分の内的表示と位置別の符号により消去する。明示族A(d,η)の全indexed同型類と一周期模型の通常graded同型類は、非零母数の[d²:η²]と原点によりP¹(ℂ)⊔{*}と同定される。これは明示族の同型類集合であり、全持上げの同型分類やmoduli scheme・stackの同値ではない。商写像を恒等で固定する場合と、核だけを保つ場合も区別する。
+
+普遍恒等式と明示模型の厳密検算はrepoルートから次を実行する。
+
+```sh
+python3 code/verify_fourfold_dual_frobenius.py --certificate-json build/fourfold-dual-frobenius-certificate.json
+python3 code/verify_fourfold_frobenius_pbw.py --certificate-json build/fourfold-frobenius-pbw-certificate.json
+python3 code/verify_fourfold_lift_isomorphisms.py --output build/fourfold-lift-isomorphisms-certificate.json
+```
+
+任意次数へのPBW結論、有限Frobenius条件からの全階数定理、任意indexed同型の尽くし上げは本文の証明である。これらのコードが任意の関係空間を入力する汎用認識CLIを実装したという意味ではない。既知のDiamond LemmaとKoszul--Frobenius対応、および本稿の具体的証明の関係は [文献比較](../research/LITERATURE.md) に記す。具体的な認識・分類の新規性は未確認である。
+
+既存の `fourfold-normal-lifts.tex` は商の周期と横断チャート、`fourfold-binary-rigidity.tex` は純二変数関係一本の全層での非周期剛性と交代AS族、`fourfold-dual-normal-obstruction.tex` は正規二切断による別証明と低次数の一次零積障害を担う。これらの有効な証明と検算を保持する。後二節の再現は `python3 code/verify_fourfold_binary_rigidity.py --certificate-json build/fourfold-binary-rigidity-certificate.json`、`python3 code/verify_fourfold_dual_normal_obstruction.py --certificate-json build/fourfold-dual-normal-obstruction-certificate.json`。全て主原稿の一部であり、独立論文ではない。
 
 ## 曲線による一様認証
 
-`sequential-normal-recognition.tex` は任意d・cの幅1逐次正規性からのAS認識、双対Hilbert等式によるKoszul持上げ、弱い低次数入力からの全正則性、およびJordan例を担う。四重直線については `fourfold-normal-lifts.tex` が商の周期と横断チャート、`fourfold-binary-rigidity.tex` が純二変数関係一本の全層での非周期剛性と交代AS族、`fourfold-dual-normal-obstruction.tex` が正規二切断からの関係一本化と全存在域δ一定を証明する。正規性を仮定しない残余には一次零積が必要となる。`unbalanced-graph-obstructions.tex` は19/20小行列式条件も通過する三成分の非Koszul例と最初のホモロジーを扱う。いずれも本文の一部であり、独立論文ではない。
-
-新しい四重直線の二節は `python3 code/verify_fourfold_binary_rigidity.py --certificate-json build/fourfold-binary-rigidity-certificate.json`、`python3 code/verify_fourfold_dual_normal_obstruction.py --certificate-json build/fourfold-dual-normal-obstruction-certificate.json` で厳密検算する。無限列の剛性と全次数の正則性は本文の証明による。
+`sequential-normal-recognition.tex` は任意d・cの幅1逐次正規性からのAS認識、双対Hilbert等式によるKoszul持上げ、弱い低次数入力からの全正則性、およびJordan例を担う。`unbalanced-graph-obstructions.tex` は19/20小行列式条件も通過する三成分の非Koszul例と最初のホモロジーを扱う。いずれも本文の一部であり、独立論文ではない。
 
 `uniform-elliptic-certificates.tex` は、非被約を含む種数1 Gorenstein曲線上の共通数値類・次数4の任意束列をFourier–Mukai半安定性保存からKoszul認証する。`reduced-elliptic-certificates.tex` は被約型の初等証明と全CIの有限次数保存判定、`fourfold-line-certificates.tex` は四重直線の明示非定常PBW表示を担う。`geometric-incidence.tex` が二正規族、任意CI、次数保存グラフを有限証明書へ接続する。いずれも主原稿から読み込み、独立論文ではない。一般の全AS候補被覆と系の新規性は未確定である。
 
@@ -100,6 +118,6 @@ python3 code/verify_klein_as_locus.py \
 
 ## 次の課題
 
-任意次元の逐次正規認識を、独立なKoszul商の有限証明書と接続する。四重直線の横断チャートは三次標準次元が全係数を定常化するため、対角外の探索を非横断層へ移す。S(0)への非横断AS例を基準とし、関係空間と⟨x²,y²⟩の交わり次元1,2でまず三次次元と有限Frobenius条件を課す。正規二次族を持つ対象の周期はgcd(d,2)を割るため、最小周期4等のambient対象には高次切断を併用する。全候補上のAS開性、一般次元の有限分類、新規性の確定は未解決である。
+四重直線の全AS持上げの存在域と一周期性は決定したため、非定常δの持上げを再探索する必要はない。全持上げを一周期化した後の同型分類、他の商で同様の有限Frobenius階数機構が使えるか、既知AS族との具体的な比較が残る。任意次元の逐次正規認識は、独立なKoszul商の有限証明書へ接続する。最小周期4等のambient対象は今回の四重直線商による枝に含まれないので、高次切断を併用する。全候補上のAS開性、一般次元の有限分類、新規性の確定は未解決である。
 
 各fiberの最小周期の全分類は副課題とする。五つの非Koszul代数の全Hilbert級数・全最小分解、他の族で初出Tor障害を遅らせる機構、中心上有限でないindexed対象を含む全被覆も残る。研究全体の優先順位と具体的な再開先は [研究方針](../research/PLAN.md) を正本とする。

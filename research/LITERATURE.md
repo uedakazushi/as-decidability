@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.28。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-11 / v0.29。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Ajitabh–Smith–Zhang (1999)：正規正則元とReesの補題
 
@@ -8,13 +8,19 @@ K. Ajitabh, S. P. Smith, J. J. Zhang, *Injective resolutions of some regular rin
 
 `snr-sequential-recognition` の寄与は、この既知原理を二次正規列の低次数の三角混合核と結び、二段の幅1正規性だけから全正則性と四次元AS性を回復する点にある。正規化作用の共通性・有限位数、第二の元のambient正規性を仮定しない。Jordan平面の例自体は既知のOre構成であり新しいAS代数族とは扱わない。この有限入力の正確な定式化の新規性は未確定である。
 
-四重直線族のPicard作用による二段シフト同型域、全逐次正規正則AS持上げの対角存在域、および三成分巡回の明示非境界cycleは本文で直接証明する。これらの正確な族・cycleが先行研究にないことの確認は未完である。後者のH₃,₅は右Koszul複体のホモロジーであり、Tor群と追加同定した先行結果として引用しない。
+四重直線族のPicard作用による二段シフト同型域、正規性を仮定しない全AS持上げの対角存在域、および三成分巡回の明示非境界cycleは本文で直接証明する。四重直線の全持上げの現行認識は次項にまとめる。これらの正確な族・cycleが先行研究にないことの確認は未完である。後者のH₃,₅は右Koszul複体のホモロジーであり、Tor群と追加同定した先行結果として引用しない。
 
-## 四重直線の全正規持上げ：既知入力と本稿の直接証明
+## 四重直線の全持上げの有限認識・一周期化・明示族分類
 
-`fdno-complete-normal-lift-locus` は、商S(δ)が四次元二項係数型AS代数の逐次正規正則二次切断として現れることと、δᵢが一定であることの同値であり、関係表示の周期性を仮定しない。正規切断の双対化は下記Goetz §3との関係を明示した `snr-dual-normal-cut` を使う。量子平面への射影、一正規切断の左右socle消滅、二切断像の独立性と純二変数関係の階数公式は本稿内で証明する。符号変換は式を与えたindexed同型であり、外部のtwist分類定理を仮定しない。
+[fourfold-dual-frobenius.tex](../papers/sections/fourfold-dual-frobenius.tex) の `fdf-frobenius-binary-rank` は、S(δ)の双対の任意の二次二切断が146410型Frobeniusなら、純二変数関係が全位置で一本となることを証明する。切断の正規性と表示の周期性は要求しない。二つの平方零一次族W,Zの積η=WZ、完全な中間次数対合、ηの零化子商、一次元矢の商が与える二次性と有限性の矛盾、混合二次対合を用いる。これらは本稿内の直接証明であり、一般のAS代数の整域性や、別研究の未監査の全分類を入力しない。`fdf-binary-nondegenerate` は唯一の二生成元関係の係数行列の非退化性も与える。
 
-`fbr-rank-five-rigidity` の非周期な三次剛性、対称関係でだけ許される交代補正、`fbr-alternating-as-family` のAS性と正規正則列も本文内の直接証明である。PBW法とKoszul双対のFrobenius判定そのものは既知手法として用いる。全AS代数の整域性や別研究の未監査の全分類は使用しない。正規性を仮定しない残余については、`fdno-linear-zero-divisor-obstruction` の一次零積という必要条件に留める。この正確な存在判定、射影による障害、および交代族に同一の既出結果があるかは未確認であり、先行研究調査の完了や新規性の確定を意味しない。
+[fourfold-frobenius-pbw.tex](../papers/sections/fourfold-frobenius-pbw.tex) は、この階数結論を `fbr-rank-five-rigidity` の非周期三次剛性へ接続する。六つの先頭語に対する四つの重なりとA₃=20から全次数PBW性を得る段階は、Bergman78 Theorem 1.2と線型圏版§9.4の具体的適用である。二次Gröbner基底からのKoszul性も既知のPBW原理であり、本文では有限な内部次数のbar濾過でindexed版を説明する。Koszul双対のFrobenius性からAS性への移行はLPWZ08 Corollary D・§9.3との関係を明記し、多項式増大はPBW Hilbert級数から別に示す。これらの既知原理自体を新規成果としない。
+
+この結果、六関係Rᵢ⊂Qᵢという四重直線商を持つ全候補上で、AS性と双対146410型Frobenius性が同値となる（`ffp-finite-frobenius-as`）。任意両側列δについてAS持上げが存在することとδᵢが一定であることも同値である（`ffp-complete-lift-locus`）。固定有限周期の入力ではEの幅0,…,5と最高次数対合だけで認識できるが、幅5の最適性や一般四次元候補への同じ認識幅は主張しない。正規二切断を使う `fdno-complete-normal-lift-locus` と、一次零積を導く `fdno-linear-zero-divisor-obstruction` は有効な別証明・中間障害として保持する。正規切断側の双対化には下記Goetz §3に対応する `snr-dual-normal-cut` を使うが、新しい全候補のFrobenius証明ではこの正規性を必要としない。
+
+[fourfold-lift-isomorphisms.tex](../papers/sections/fourfold-lift-isomorphisms.tex) の `fli-all-fourfold-lifts-one-period` は、非退化な二生成元関係と三次剛性から、全AS持上げが通常graded代数のZ代数にindexed同型となることを示す。対称関係の場合には混合導分を明示した内的導分で消し、位置別の符号で交代係数を一周期化する。外部のtwist分類定理を仮定しない。明示族A(d,η)については左点集合から二生成元部分を回復し、混合shearを消して任意のindexed同型を尽くす。`fli-indexed-classification` と `fli-graded-classification` は、非零母数の不変量[d²:η²]と原点に対応する一つの同型類により、この族のindexed同型類と一周期模型の通常graded同型類をそれぞれP¹(ℂ)⊔{*}として記述する。これは同型類集合の分類であり、moduli scheme・stackの同値でも、全持上げの同型分類でもない。指定した商写像を恒等で固定する場合と、核だけを保つ場合も区別する。
+
+非周期な三次剛性、対称関係でだけ残る交代補正、交代AS族と正規正則列の証明も保持する。全候補の有限認識、全持上げの存在域・一周期化、明示族の同型分類という正確な組合せについて、同一の既出結果の有無と新規性は未確認である。先行研究調査の完了や優先権の確定を意味しない。
 
 ## Etingof (2016)：中心の付値とPoisson障害
 
@@ -263,6 +269,8 @@ George M. Bergman, *The diamond lemma for ring theory*, Adv. Math. 29 (1978), 17
 
 Theorem 1.2, pp.181–182は、降鎖条件を持つ両側積と両立する順序について、包含・重なりambiguityの解消と既約語の基底性を同値にする。§9.4–9.5, pp.203–204はk線型圏と有限生成自由加群の商へ同じ議論を拡張し、代数還元と加群還元の混合ambiguityを明示する。著者訂正のLemma 1.1(ii)の帰納法補強も確認した。
 
+四重直線の認識ではTheorem 1.2と§9.4を用いる。`ffp-triangular-pbw` の長さ・w,z文字数・辞書式順序は停止し、三次の重なりはwvu,zvu,zwu,zwvの四つだけである。20個の既約三次語がA₃の基底になることから曖昧さを解消し、既知定理により全次数へ進む。頂点付きの主張を通常graded代数にのみ述べられた定理へ無条件に移すのではなく、端点を保つ線型圏版の適用としている。四重直線商のFrobenius条件からこの表示を導く部分はBergmanの定理の主張ではなく、本稿の別の証明である。
+
 本稿では有限斉次代数Gröbner基底に加え、有限個の微分像の加群Gröbner基底と所属の証人を入力する。既約な加群語は有限個の禁止部分語と端の条件で記述できるので、そのHilbert級数を有限オートマトンから有理式として計算できる。複体条件とH(P_n)=H(im d_n)+H(im d_{n+1})を合わせて全内部次数の完全性を保証し、自己同型で捩れた周期末尾へ移す。このHilbert計算と周期化は本稿で説明する帰結であり、Bergmanの定理自体がK₂性や周期分解の存在を主張するわけではない。
 
 参考として、Seok-Jin Kang and Kyu-Hwan Lee, *Gröbner–Shirshov bases for representation theory*, J. Korean Math. Soc. 37(1) (2000), 55–72の[著者公開本文](https://www2.math.uconn.edu/~khlee/Papers/GS-pair.pdf)、Definition 2.5とTheorems 3.1–3.2にも加群のComposition Lemmaがある。一方Green–Solberg, *An algorithmic approach to resolutions*, J. Symbolic Comput. 42 (2007), 1012–1033, [DOI:10.1016/j.jsc.2007.05.002](https://doi.org/10.1016/j.jsc.2007.05.002)、[arXiv:math/0509020v1](https://arxiv.org/pdf/math/0509020v1)の§5は一般の加群計算に有限なright tip-reduced Gröbner基底rt(G)を仮定する。有限な両側Gröbner基底だけから、任意の加群syzygy計算の停止を結論しない。本稿の証明書は必要な有限加群基底そのものを入力・検証するため、この存在問題を先取りしない。
@@ -300,6 +308,8 @@ Proposition 2.1は任意正次数mの正規元Ωについて、正則性とH_D(t
 Di Ming Lu, John H. Palmieri, Quan Shui Wu, James J. Zhang, *Koszul equivalences in A∞-algebras*, New York J. Math. 14 (2008), 325–378。[正式公開本文](https://nyjm.albany.edu/j/2008/14-16v.pdf)、[書誌](https://nyjm.albany.edu/j/2008/14-16.html)。
 
 Corollary D、Definition 9.1、§9.3の証明を確認した。connected graded代数Rについて、Ext_R^*(k,k)のFrobenius性とAS regular性を同値にする。Noether仮定はなく、定義は左右の有限injective dimensionと通常のglobal dimensionを含む。ただし有限GK dimensionはこの文献の定義に含まれないので、本稿の二項係数型ではKoszul Hilbert式から別にGKdim=dを得る。
+
+`ffp-finite-frobenius-as` では、先に四つの三次重なりから全Koszul性を証明した後にこの対応を使う。有限二次双対のFrobenius性だけを一般の代数でAS性と同一視してはいない。indexed版の線型Koszul複体と完全対合は頂点ごとに扱い、PBW基底が本稿のAS定義に含まれる多項式増大を供給する。Bergman78と本論文の上記箇所はこの適用に際して原典を再確認したが、具体的な四重直線の全存在判定や同型分類の既出性を確定したものではない。
 
 Koszulの場合の先行出典としてSmith, *Some finite dimensional algebras related to elliptic curves*, CMS Conf. Proc. 19 (1996), 315–348, Theorem 4.3 / Proposition 5.10を同論文が挙げる。Smithの[著者PDF](https://sites.math.washington.edu/~smith/Research/mexico.pdf)は取得できたが文字抽出が壊れており、当該箇所の直接読解は今回未完。Noether不要の引用は確認済みのLu–Palmieri–Wu–Zhangに置く。indexed版の積規約・Gorenstein shiftは本稿とBondal–Polishchukで別に扱う。
 

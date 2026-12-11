@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.28
+**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.29
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -8,7 +8,11 @@
 
 **任意次元の逐次二次正規列からAS性を有限認証できる。** 有限周期の二次Z代数Aの双対EがHilbert級数(1+t)^dのFrobenius代数であり、c≤d本の二次族が各段の商で幅1正規で、最終商Cを独立にKoszulかつH_C=(1−t²)^c/(1−t)^dと認証できれば、Aはd次元二項係数型AS正則となる。全段の商もKoszulで、切断列は左右正則となる（`snr-general-as-recognition`）。次数3の次元比較で各段の次数1単射性を得て、二次双対側の逆順正規列へ移す。両端のHilbert級数が一致するため、途中の零因子の最初の次数の寄与は相殺できず、双対列の全正則性が従う。四次元の二正規元認識はその特例であり、正規化自己同型・有限位数・共通対合・低次数単射性は入力しない。Aの周期はgcd(d,2)を割り、最後の正則二次元の正規化作用から最終商も二段シフト同型を持つ（`snr-final-quotient-period`）。既知の正規切断双対性とKoszul降下を用いた定式化で、新規性は未確定。全AS対象がこの証明書を持つことは未解決である。
 
-**四重直線商の逐次正規正則AS持上げは、非横断・非周期の表示も含めて存在域が閉じた。** 任意の両側列δᵢに対し、四次元二項係数型AS代数から二つの逐次正規正則二次族でS(δ)を得られることは、δᵢが一定であることと同値である（`fdno-complete-normal-lift-locus`）。S(δ)の双対を反可換二変数量子平面へ射影し、正規二切断の像が各位置で独立でなければ有限双対の商に無限次元の一切断が残ることを示す。従って純二変数関係は一本となる（`fdno-normal-lift-binary-rank`）。この全層ではA₃=20とE₅=0からδの定常性が従い、関係空間の周期性も仮定しない（`fbr-rank-five-rigidity`）。四周期の有限Frobenius・幅1正規証明書の全存在域も対角直線である。対称な二変数関係では交代する交換子補正を持つAS族があり、持上げの全係数が定常とは限らない（`fbr-alternating-as-family`）。正規性を仮定しない全AS持上げは別問題で、非定常δを持つものは必ず非零一次矢の積が零となる関係を含む（`fdno-linear-zero-divisor-obstruction`）。新規性は未確定。
+**四重直線商を持つ全六関係候補で、有限Frobenius条件とAS性が同値になる。** 任意の両側列δᵢと、S(δ)の八関係空間Qᵢ内の六次元空間Rᵢを取る。Aの二次双対Eについて、全始点で幅0〜5の次元が(1,4,6,4,1,0)、次数4への全積対合が完全であることは、Aが四次元二項係数型AS正則であることと同値である（`ffp-finite-frobenius-as`）。正規切断・整域性・表示の周期性は仮定しない。双対の平方零族W,Zの積ω=WZの零化子商から純二変数関係が一本かつ非退化と分かり（`fdf-frobenius-binary-rank`、`fdf-binary-nondegenerate`）、三次元数20が四つの重なりを全て解消する。従って全次数のPBW基底、左右Koszul性、H_A=(1−t)⁻⁴を得る。固定有限周期の入力なら幅5と有限個の積対合だけで判定でき、この候補族のAS locusは有効可構成である（`ffp-effective-finite-test`）。幅5の最適性や一般四次元候補への同じ判定幅は主張しない。
+
+**正規性を課さない全持上げの存在域はδ一定であり、全て最小indexed周期1である。** S(δ)が次数1で同型な二次商として四次元二項係数型AS代数から得られることは、δᵢが一定であることと同値である（`ffp-complete-lift-locus`）。二変数関係が非対称なら関係は定常であり、対称なら混合補正を内的導分として消した後、位置別の符号変更で一周期化できる（`fli-all-fourfold-lifts-one-period`）。全AS持上げで合成可能な非零経路の積も非零となる（`ffp-composable-domain`）。この枝の非正規持上げの残余は解消したが、指定した二次核が正規列になるとは結論しない。全持上げの同型標準形と、一般AS4候補の有限被覆は未解決である。
+
+**交代AS族A(d,η)の同型類は完全に決まった。** x²−y²=0、四つの混合交換関係、zw−wz=−d(xy+yx)/2+(-1)ⁱη(xy−yx)で定める族は、全て通常graded模型B(d,η)へ明示的に一周期化できる。族内のindexed同型類とBの通常graded同型類は、非零母数を[d²:η²]へ送る対応でP¹(C)と原点一類の非交和になる（`fli-indexed-classification`、`fli-graded-classification`）。商の核を保つ同型の存在条件も同じだが、同じS(d)上で商写像を恒等に固定するとηを変える同型はない。これは明示族の同型類集合の記述であり、全持上げの分類やmoduli stackの同値ではない。証明は[有限Frobenius認識](papers/sections/fourfold-frobenius-pbw.tex)と[一周期化・同型分類](papers/sections/fourfold-lift-isomorphisms.tex)。これらの具体的な定理の新規性は未確認である。
 
 **非被約枝の次数保存は自動である。** 純一次元CM曲線のgeneric multiplicityをmα、豊富な束の成分次数をdαとすると、Σmαdα=4、全dα>0となる。非被約なら少なくとも一つのmα≥2であり、可能な重複度の各組で正整数解dαは一意である（`ugo-nonreduced-automatic-balance`）。従って非被約な二次完全交叉間の同型グラフは成分次数を自動的に保存し、追加の平方評価検査は不要となる。被約な混合次数の枝は別に検査する。
 
@@ -130,6 +134,9 @@ $$
 
 | 主張 | 状態と証明先 |
 | --- | --- |
+| 四重直線商の全候補の有限認識 | `fdf-frobenius-binary-rank`、`ffp-finite-frobenius-as`、`ffp-effective-finite-test`。正規性なしで有限Frobenius iff PBW・KoszulなAS4。固定有限周期なら双対幅5と最高次数対合による有効可構成判定 |
+| 全持上げ存在域と一周期性 | `ffp-complete-lift-locus`、`fli-all-fourfold-lifts-one-period`。δ一定 iff AS持上げが存在。全て最小indexed周期1であり、非零合成可能経路の積も非零。二次核の正規性は結論しない |
+| 交代AS族の全同型分類 | `fli-indexed-classification`、`fli-graded-classification`。A(d,η)のindexed同型類と一周期模型の通常graded同型類はP¹(C)⊔{*}。全持上げの分類やstack同値とは区別 |
 | 独立な二変数族の全AS locus | `biv-complete-as-locus`。AS locusと有限GK次元のlocusは𝒰=T∖(V(25u−28)∪Σ_bi)に一致し、そのGK次元は4。残る入力はすべて指数増大。全層を元のテンソルから再生成して認証。二変数の全同型分離は未決定 |
 | 二つの基本開集合と非基本開性 | `biv-two-principal-charts`、`biv-nonprincipal-open`。V(Φ,Ψ)は被約な四孤立点で、𝒰=D(HΦ)∪D(HΨ)。Frobenius候補Ω=D(H)内の𝒰は単一の正則函数の非消滅集合ではない |
 | 二変数候補の最適cutoff | `biv-optimal-cutoff`。Ω上では右A-Koszul複体の内部次数7以下の完全性とAS性が同値。四孤立点は次数6まで完全で、次数7のH₂が非零。7はこの族の最小一様上限 |
@@ -221,12 +228,14 @@ $$
 
 ## 次の主課題
 
-二正規族・任意の二次完全交叉・実際の次数保存グラフを同時に記録する有限incidenceと、その像の有効可構成性を証明した。曲線型を個別に増やす課題は、共通数値類の下で非被約も含む一様定理により解消した。次は未知の具体的候補族に対して証明書存在域と残余を出力し、二正規族・共通対合・捩り・次数保存のどの入力が不足するかを特定する。次数を保存しない任意束列までの無条件拡張は、交換グラフの非Koszul例により偽である。どの追加条件で範囲を広げられるかは残る。二正規族の一般存在と全四次元候補の被覆は未証明である。
+四重直線商を持つ全候補では、正規性を使わない有限認識と全一周期性が得られた。次は非退化な二変数関係・二つの導分・曲率項を基底変更で整理し、明示二係数族を越える全持上げの同型標準形を求める。また、双対の平方零族の積とその零化子商を使う方法を、二重二次曲線など他の非被約曲線商へ拡張できるか調べる。全AS4の有限被覆は未解決であり、この枝は最小周期4の対象を含まない。
 
-二次正規族には既証明の周期制約があり、最小周期4のindexed対象には高次数の証明書が必要となる。四次反標準切断とK₂商の有限証明書を具体化し、中心上有限でない対象も含めて幾何的証明書と組み合わせる。並行して、三つの退化切断定理、二変数の全域認証、非基本開の例と最適cutoffについて一次資料との比較を進め、既知分類との関係と新規性を確定する。一般次元の全候補被覆と計算可能な一様cutoff、二変数族の全同型分離は未解決である。族の最小周期の全層別は副課題とし、詳細は[研究方針](research/PLAN.md)に記す。
+最小周期4のindexed対象では、四次反標準切断とK₂商の有限証明書を引き続き具体化する。二次正規族にも既証明の周期制約があるため、高次数の切断と幾何的証明書を組み合わせる。一般の二正規族・次数保存グラフの有限incidenceは保持し、未知の候補族でどの入力が不足するかを判定する。次数を保存しない任意束列への拡張は非Koszul反例が妨げる。一次資料との比較と新規性の確認も継続する。一般次元の全候補被覆と計算可能な一様cutoff、独立な二変数族Aᵇⁱ(u,t)の全同型分離は未解決である。具体的な着手方法は[研究方針](research/PLAN.md)に記す。
 
 ## 現行資料
 
+- [Frobenius双対の零化子と射影階数](papers/sections/fourfold-dual-frobenius.tex)、[全候補の有限認識・PBW性](papers/sections/fourfold-frobenius-pbw.tex)、[全一周期化と明示族の同型分類](papers/sections/fourfold-lift-isomorphisms.tex)。
+- [双対Frobeniusの厳密検算](code/verify_fourfold_dual_frobenius.py)、[普遍PBW重なりの検算](code/verify_fourfold_frobenius_pbw.py)、[一周期化・同型式の検算](code/verify_fourfold_lift_isomorphisms.py)。
 - [二変数関係の剛性と交代AS族](papers/sections/fourfold-binary-rigidity.tex)、[双対射影と全正規持上げ存在域](papers/sections/fourfold-dual-normal-obstruction.tex)。
 - [二変数剛性の厳密検算](code/verify_fourfold_binary_rigidity.py)、[双対射影・正規族・零化子の検算](code/verify_fourfold_dual_normal_obstruction.py)。
 
@@ -286,6 +295,14 @@ $$
 中心模型の型全体は、有限生成斉次中心部分環上で有限な通常graded・指定有限周期indexed対象を覆う。ただしこの部分クラス自体が非可構成になり得るので、型を有限リストに制限できない。固定Hesse族では幾何的な既知認証と高次ホモトピーにより全族を扱えるが、一般の全indexed被覆は未解決である。
 
 ## 再現
+
+四重直線商の全候補の有限認識と一周期化・同型分類を支える普遍係数の検算は次で再生成する。零化子商の全候補への議論、任意次数のDiamond Lemma、任意indexed同型の尽くし上げは本文に証明する。
+
+```sh
+python3 code/verify_fourfold_dual_frobenius.py
+python3 code/verify_fourfold_frobenius_pbw.py
+python3 code/verify_fourfold_lift_isomorphisms.py
+```
 
 新しい幾何的入力と正確なグラフ条件の検算は次で実行する。三曲線型それぞれについて通常積と対合Zhang twistを検査し、同じ台を持つ厚化をスキームとして区別する対照例も含む。任意束列の全Koszul性の根拠は本文の証明である。
 

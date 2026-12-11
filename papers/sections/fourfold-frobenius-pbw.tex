@@ -1,0 +1,234 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.29
+\subsection{四重直線商を持つ候補の有限認識とPBW性}
+\label{ffp-section}
+
+四重直線商 \(S(\boldsymbol\delta)\) を固定すると，
+有限Frobenius条件から残りのKoszul性も従う．
+本節では正規列を入力せず，商の表示の周期性も仮定しない．
+前節の二生成元関係の階数定理と
+定理\ref{fbr-rank-five-rigidity}を接続した後の論点は，
+三次元数20が四つの書換えの重なりを全て消すことである．
+このPBW判定はBergmanのDiamond Lemma
+\cite[Theorem~1.2, \S9.4]{Bergman78}の具体的な適用であり，
+PBW性やKoszul--Frobenius対応自体の新規性は主張しない．
+四重直線商の全候補に対する以下の有限認識の既出性は未確認である．
+
+\begin{lemma}[四つの三次重なりによるPBW判定]
+\label{ffp-triangular-pbw}
+標数零の代数閉体上で，全矢空間を同じ
+\(V=U\oplus\langle w,z\rangle\)，\(\dim U=2\)，と同一視する．
+二次 \(\ZZ\)-代数 \(A\) の各位置の六関係が
+\[
+ r,\qquad
+ su-us-P_{s,u,i}\quad(s=w,z,\ u=x,y),\qquad
+ zw-wz-F_i
+\]
+で張られているとする．ここで
+\(0\ne r\in\langle x^2,y^2,xy-yx\rangle\) は位置に依存せず，
+純平方の定数倍でなく，
+\(P_{s,u,i},F_i\in U^{\otimes2}\) とする．
+全始点で \(\dim A_{i,i+3}=20\) なら，固定した二生成元の基底変更後に
+\[
+ u^a v^b w^c z^d\qquad(a,b,c,d\geq0)
+\]
+が各始点の経路空間の基底となる．
+従って \(A\) は左右Koszulであり，各行のHilbert級数は
+\((1-t)^{-4}\) である．
+関係係数の周期性は不要である．
+\end{lemma}
+
+\begin{proof}
+補題\ref{fbr-binary-intertwiners}の二生成元の基底変更により，
+一つの固定基底 \(u,v\) で
+\[
+ vu=q\,uv\quad(q=0\text{ も許す}),\qquad\text{または}\qquad
+ vu=uv+u^2
+\]
+と書ける．各補正の \(vu\) 項をこの関係で消し，
+\(P_{s,u,i},F_i\) の代表を
+\(\langle u^2,uv,v^2\rangle\) に取る．
+補正の元の所属空間については，これ以上の制約を使わない．
+
+語をまず長さ，次に \(w,z\) の文字数，最後に
+\(u<v<w<z\) による辞書式順序で比較する．
+この順序は左右の連結と両立し，無限の降下列を持たない．
+六関係を
+\[
+\begin{gathered}
+ vu\longmapsto q\,uv\ \text{または }uv+u^2,\qquad
+ zw\longmapsto wz+F_i,\\
+ wu\longmapsto uw+P_{w,u,i},\qquad
+ wv\longmapsto vw+P_{w,v,i},\\
+ zu\longmapsto uz+P_{z,u,i},\qquad
+ zv\longmapsto vz+P_{z,v,i}
+\end{gathered}
+\]
+と向き付ける．
+交換した語は辞書式順序が下がり，補正は \(w,z\) の文字数が下がる．
+二生成元関係の右辺も辞書式順序が下がるので，全ての書換えは停止する．
+左辺は全て長さ2の異なる語であり，包含の曖昧さはない．
+重なりの曖昧さは正確に
+\begin{equation}
+\label{ffp-four-overlaps}
+ wvu,\qquad zvu,\qquad zwu,\qquad zwv
+\end{equation}
+の四つである．
+
+既約な三次語は非減少列であり，その個数は
+\(\binom{6}{3}=20\) である．停止性から，これらは
+\(A_{i,i+3}\) を張る．仮定の次元も20なので，その像は一次独立である．
+式\eqref{ffp-four-overlaps}の任意の重なりについて，
+二通りの最初の書換えをそれぞれ既約語まで還元する．
+その差は三次の関係イデアルに属し，既約三次語の線型結合でもあるから，
+全ての係数が零である．従って全ての重なりは解消する．
+
+Diamond Lemmaにより，全長の既約語が基底となる．
+頂点付きの場合も，書換えが両端を保ち，
+任意の固定した長さと始点には有限個の語しかないので同じ証明を適用できる
+\cite[\S9.4]{Bergman78}．
+既約語は正確に \(u^a v^b w^c z^d\) であり，
+長さ \(n\) の個数は \(\binom{n+3}{3}\) である．
+
+最後に，二次Gr\"obner基底を持つ代数のPBW--Koszul判定を各始点に適用する．
+この点も有限語で説明できる．固定した内部次数のbar複体を上の語順で濾過すると，
+随伴次数付き複体は六つの逆転語を零とする二次単項式代数のbar複体となる．
+二次単項式代数の最小分解は，隣接する二文字が順次禁止語となる鎖で記述され，
+各ホモロジー次数の生成元はその次数に集中する．
+各内部次数で濾過は有限なので，その集中性は \(A\) に持ち上がる．
+反対代数にも同じ議論を適用でき，左右Koszul性を得る．
+\end{proof}
+
+\begin{theorem}[四重直線商を持つ全候補の認識]
+\label{ffp-finite-frobenius-as}
+任意の両無限列 \(\boldsymbol\delta=(\delta_i)\) に対し，
+四重直線商の八関係空間 \(Q_i\) の中に
+六次元空間 \(R_i\subset Q_i\) を取り，
+\(A=T_{\ZZ}(V_i)/(R_i)\)，\(E=A^!\) と置く．
+次の二条件は同値である．
+\begin{enumerate}
+ \item \(A\) は四次元二項係数型AS正則 \(\ZZ\)-代数である．
+ \item 全始点で \(E\) の次元列は \(1,4,6,4,1,0\) であり，
+  全ての最高次数積
+  \[
+   E_{i,i+j}\otimes E_{i+j,i+4}\longrightarrow E_{i,i+4}
+   \qquad(0\leq j\leq4)
+  \]
+  が完全な対合である．
+\end{enumerate}
+これらが成立すると \(\delta_i\) は一定であり，
+固定した二生成元基底の変更後に \(A\) は前補題のPBW基底を持つ．
+正規切断列，整域性，Noether性，表示の周期性は仮定しない．
+\end{theorem}
+
+\begin{proof}
+第一条件から第二条件は，線型最小分解とAS--Gorenstein双対性による
+通常のKoszul--Frobenius対応である．
+この対応はNoether仮定を必要とせず
+\cite[Corollary~D]{LPWZ08}，頂点ごとの線型Koszul複体にも同じ証明が通る．
+
+逆に第二条件を仮定する．
+定理\ref{fdf-frobenius-binary-rank}により，全位置で
+\(\dim(R_i\cap U_i\otimes U_{i+1})=1\) となる．
+また二次双対の定義から
+\[
+ \dim A_{i,i+3}
+ =4^3-2\cdot6\cdot4+
+   \dim\bigl((R_i\otimes V_{i+2})\cap(V_i\otimes R_{i+1})\bigr)
+ =64-48+4=20.
+\]
+従って定理\ref{fbr-rank-five-rigidity}を適用でき，
+\(\delta_i\) と二生成元関係線は一定となり，
+その関係は純平方でない．残る五関係は同定理の形を持つので，
+補題\ref{ffp-triangular-pbw}から全次数のPBW性と左右Koszul性を得る．
+
+有限Frobenius双対との対応を再び用いると，
+各単純加群の左右最小分解は長さ4の線型Koszul分解となり，
+完全な最高次数対合がAS--Gorenstein性を与える．
+PBW基底から各行のHilbert級数は \((1-t)^{-4}\) であり，多項式増大も従う．
+従って \(A\) は指定された意味で四次元AS正則である．
+なお，系\ref{fdf-binary-nondegenerate}はこの適用で二生成元関係の行列も
+非退化であることを与えるが，前補題のPBW証明自体にはその強化を必要としない．
+\end{proof}
+
+\begin{corollary}[非零な合成可能経路の積]
+\label{ffp-composable-domain}
+定理\ref{ffp-finite-frobenius-as}の同値な条件の下で，
+任意の \(i\leq j\leq k\) と非零元
+\(a\in A_{i,j}\)，\(b\in A_{j,k}\) に対し \(ab\ne0\) である．
+これは本候補族で得られる結論であり，
+一般のAS正則代数の整域性を仮定しているのではない．
+\end{corollary}
+
+\begin{proof}
+系\ref{fdf-binary-nondegenerate}から二生成元関係の係数行列は可逆である．
+従って \(D=T(u,v)/(r)\) は \(q\ne0\) の量子平面またはJordan平面である．
+両者はそれぞれ
+\(\kk[u][v;\sigma]\)，\(\sigma(u)=qu\)，または
+\(\kk[u][v;\partial]\)，\(\partial(u)=u^2\)，というOre拡大であり，
+最高 \(v\) 次数の係数を比較すれば整域であることが分かる．
+
+\(u,v\) の重みを0，\(w,z\) の重みを1とする．
+PBW基底と六関係から，\(\operatorname{gr}A\) は
+定常な代数 \(D[w,z]\) に付随する \(\ZZ\)-代数と同型である．
+実際，最高重みの関係は \(r\) と五つの通常の交換関係であり，
+PBW基底がその商から随伴次数付き代数への全射を単射にもする．
+\(D[w,z]\) は整域なので，\(a,b\) の最高重み成分の積は非零である．
+従って元の積 \(ab\) も非零である．
+\end{proof}
+
+\begin{corollary}[正規性を仮定しない全持上げ存在域]
+\label{ffp-complete-lift-locus}
+任意の両無限列 \(\boldsymbol\delta\) に対し，
+\(S(\boldsymbol\delta)\) が四次元二項係数型AS正則 \(\ZZ\)-代数からの
+次数1で同型な二次商として得られるための必要十分条件は，
+\(\delta_i\) が一定であることである．
+この存在判定では，商の核が逐次正規正則列で生成されることを仮定しない．
+\end{corollary}
+
+\begin{proof}
+次数1の同型で生成元を同一視すると，
+持上げの六関係は必ず \(R_i\subset Q_i\) となるので，
+必要性は前定理による．十分性は
+定理\ref{fnl-naive-as-locus}の定常持上げで与えられる．
+\end{proof}
+
+\begin{corollary}[固定有限周期の入力に対する幅5の有限判定]
+\label{ffp-effective-finite-test}
+正整数 \(p\) を固定し，周期 \(p\) の \(\delta_i\) と
+\[
+ (R_i)_{i\in\ZZ/p\ZZ}\in
+ \prod_{i\in\ZZ/p\ZZ}\operatorname{Gr}(6,Q_i)
+\]
+を入力する．この候補上の四次元二項係数型AS性は，
+二次双対の幅 \(0,\ldots,5\) の階数と
+幅4への全積対合だけから決定できる．
+従ってこの候補族のAS locusは有効可構成である．
+肯定的な入力では，二生成元関係線の抽出と固定基底の変更に続き，
+式\eqref{ffp-four-overlaps}の各始点の四つの重なりを解消する
+PBW証明書も有限計算で出力できる．
+\end{corollary}
+
+\begin{proof}
+指定された幅は有限個のテンソル積と関係行列から計算できる．
+全始点で \(E_{i,i+5}=0\) なら，
+次数1による生成性から全てのより長い成分も零である．
+次元列と積対合の条件は有限個の階数条件であり，
+前定理によってAS性と同値となる．
+関係行列の階数層と基底を選ぶ小行列式の開集合を有限個に分ければ，
+二生成元関係の抽出と基底変更も有効な線型代数・代数方程式で行える．
+必要なら有限代数拡大で \(u,v\) を選び，
+係数体への忠実な拡大としてそのPBW証明書を保持する．
+\end{proof}
+
+\begin{remark}[判定幅と検算の範囲]
+\label{ffp-scope}
+幅5はこの商を持つ候補族に対する十分な有限入力であり，
+最小の判定幅を主張しない．また，一般の四次元Frobenius候補に対して
+Koszul性が幅5で決まるという結論ではない．
+\path{code/verify_fourfold_frobenius_pbw.py}は，
+二生成元関係と任意の二生成元補正を持つ六つの書換えについて，
+語順，四つの重なり，三次の44個の単元pivotと20個の標準語，
+および普遍な関係剰余を記号計算で検査する．
+この有限計算と，上の任意次数に対するDiamond Lemmaの証明は区別する．
+\end{remark}

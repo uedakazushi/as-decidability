@@ -1,16 +1,22 @@
 # 検証範囲
 
-2026-12-11 / v0.28
+2026-12-11 / v0.29
 
 ## 数学的点検
+
+`fourfold-dual-frobenius.tex` の全候補の階数定理をrootと執筆担当とは独立のAIが全文読解した。η=WZの零の両方向伝播、η=0の場合の中間対合による次元矛盾、ηの零化子の両側性を二段シフト同型なしで示す論理、商Fの行(1,r,1)と左右完全対合、r=1で二次性から無限の一矢商が生じる矛盾を点検した。r=2の場合の混合対合の符号と非退化性から二次切断の射影rank2を導き、純二変数関係の係数行列の非退化性まで確認した。切断の正規性、表示の周期性、AS代数一般の整域性は用いない。
+
+`fourfold-frobenius-pbw.tex` では、E₃=4からA₃=20を得る次元式、既存の非周期三次剛性への接続、長さ・w,z文字数・辞書式順序の停止性、四つの三次重なりと既約語20個の一次独立性をrootと独立AIが点検した。Diamond Lemmaによる全次数PBW性、左右Koszul性、Frobenius双対からAS性を得る順序を確認した。Bergman78 Theorem 1.2・§9.4とLPWZ08 Corollary D・§9.3を原典と照合し、多項式増大は別にHilbert級数から得る。非退化な二生成元平面Dとgr A=D[w,z]から、合成可能な非零経路の積の非消滅も結論する。正規性不要の全持上げ存在域はδ一定であり、固定周期の六関係候補では双対幅0,…,5と最高次数対合がAS性の必要十分条件となる。幅5の最適性や一般四次元候補への適用は主張しない。
+
+`fourfold-lift-isomorphisms.tex` はrootと独立AIが読解した。対称二生成元関係での混合導分の内的表示、w,zの平行移動と曲率の符号、位置別のuの符号による通常graded表示を確認した。これにより全AS持上げの最小正indexed周期は1となる。明示族A(d,η)の分類では、左点集合の三場合からUを内在的に回復する論理、混合関係から位置別写像を共通ブロックへそろえる操作、shear消滅、対角・反対角の必要十分式を点検した。非零母数の[d²:η²]と原点により同型類集合P¹(ℂ)⊔{*}を得る。これは明示族だけの全indexed・通常graded模型の同型分類であり、全持上げの同型分類やmoduli scheme・stackの記述ではない。商写像を恒等で固定する場合、核だけを保つ場合、商を忘れる場合も区別する。これらの証明読解と下記の厳密計算は、形式証明・人間の査読・新規性の確認とは別である。
 
 `sequential-normal-recognition.tex` の一般次元認識についてrootが新規部分を全文読解した。三次商次元による全prefixの幅1単射性、三次交わりの係数抽出による双対正規化、有限周期foldの全Hilbert級数、零化子の最小非零次数の正値性、半単純次数零での二行Tor列、全中間商のKoszul性と正則性の回収を点検した。Goetz v3 §3の一次本文と照合し、Prop.3.5の弱い仮定とProp.3.6の既知Koszul仮定を区別した。最終商の二段シフト同型は最後の元自身のイデアル保存から直接証明し、ambient pencilの保存を必要とする従来の説明を精密化した。原稿の全次元定理は全二項係数型Frobenius双対を仮定する。次数四以下の双対だけからの旧命題は全正則性・深さの弱形式として保持した。
 
 既存の四次元の別証明では、混合核の三角形状、A₄の上下界、正規化自己同型を得る順序、二段のTor上界、捩りを含むRees同型を点検済み。Jordan例と既知Heisenberg反例も保持する。後者では双対側の零化子Hilbert級数5t²+4t³+t⁴を求め、一般の無条件持上げが新定理に含まれない理由を明示した。
 
-`fourfold-dual-normal-obstruction.tex` の全存在判定はrootと執筆担当とは独立のAIが証明を読解した。双対正規列の逆順、二変数量子平面への射影、符号変換による可換平面とのindexed同型、重根を含む一切断商の左右socle消滅、零の両方向の伝播、二次汎函数の制限による階数公式を点検した。正規化が射影核を保存するという追加仮定は用いない。三次剛性と合わせた結論は、非横断・非周期も含む全逐次正規正則AS持上げの存在域がδ一定であること。正規性のない任意AS持上げでは、非定常δから純テンソル関係、従って非零一次矢の零積が必須となることも点検した。その残余層の不存在は証明していない。
+`fourfold-dual-normal-obstruction.tex` の正規切断による別証明はrootと執筆担当とは独立のAIが読解した。双対正規列の逆順、二変数量子平面への射影、符号変換による可換平面とのindexed同型、重根を含む一切断商の左右socle消滅、零の両方向の伝播、二次汎函数の制限による階数公式を点検した。正規化が射影核を保存するという追加仮定は用いない。三次剛性と合わせて、非横断・非周期も含む全逐次正規正則AS持上げの存在域δ一定を得る。`fdno-linear-zero-divisor-obstruction` はAS性を仮定せず、A₃=20とE₅=0を満たす非定常δの候補に純テンソル関係、従って非零一次矢の零積が必要となる低次数障害として保持する。有限Frobenius条件を加えた全残余層の排除は、上記 `fdf-frobenius-binary-rank` と `ffp-finite-frobenius-as` で完了した。
 
-`fourfold-binary-rigidity.tex` はrootと独立のAIが、純二変数関係が一本の全層の証明を読解した。重み別三次元数19/20、純平方をE₅=0で除く論理、混合導分と曲率の添字、q=0を含む量子型・Jordan型、可換型で等差変動を消す係数恒等式、反可換型で交代成分だけが残る計算を点検した。周期平均を使わず任意の両側列に適用する。交代AS族についてはPBW基底、双対146410と全対合、二切断の正規性、第一商の基底と左右正則性を点検した。表示が非定常であることから最小indexed周期や同型類の分離を結論しない。既存の横断chartの証明、非被約graph、Picard作用、商の周期同型、対角Ore構成も有効な特殊場合として保持する。
+`fourfold-binary-rigidity.tex` はrootと独立のAIが、純二変数関係が一本の全層の証明を読解した。重み別三次元数19/20、純平方をE₅=0で除く論理、混合導分と曲率の添字、q=0を含む量子型・Jordan型、可換型で等差変動を消す係数恒等式、反可換型で交代成分だけが残る計算を点検した。周期平均を使わず任意の両側列に適用する。交代AS族についてはPBW基底、双対146410と全対合、二切断の正規性、第一商の基底と左右正則性を点検した。表示の非定常性だけから最小indexed周期や同型類の分離を推論せず、その実際の一周期化と分類は上記 `fourfold-lift-isomorphisms.tex` の別証明による。既存の横断chartの証明、非被約graph、Picard作用、商の周期同型、対角Ore構成も有効な特殊場合として保持する。
 
 `unbalanced-graph-obstructions.tex` はrootに加え、執筆担当とは独立のAIがq=1での曲線・graph・pure cycleの証明を点検した。三成分の正規化と巡回方向、全chart、κ/u/vの二つのテンソル交叉への所属、cycle恒等式、λ(z)=1とλd₄=0を確認した。rootは普遍u/v/w版の関係式・対角変換・非境界証明と、非被約CM曲線の成分重複度表も読解した。q=1のH₃,₅の一次元性は有限QQ検算であり、他パラメータでは本文が非零性を証明する。H₃,₅をTor₃,₅と同一視せず、八関係商と切断環の全次数同型も結論しない。これらは形式証明や人間による査読ではなく、具体結果の新規性は未確認である。
 
@@ -274,29 +280,36 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 逐次正規列・四重直線持上げ・三成分障害の厳密検算
 
-新規の二変数剛性と双対射影の2本をrootが再実行してPASSを確認した。実行時間は順に0.489秒、0.284秒で、執筆担当の独立実行ともcanonical SHA256が一致した。逐次正規認識・横断持上げ・三成分障害のコードは変更しておらず、既確認の証明書を保持する。全て有理数または明記した多項式・Laurent係数環上の厳密計算であり、浮動小数点rankを使わない。
+有限Frobeniusの階数、普遍PBW、持上げ同型の新しい3本をrootと独立担当が再実行し、全てPASSした。rootの実測時間は順に0.035秒、2.461秒、0.080秒で、独立実行のハッシュと一致した。最初の2本は整列・圧縮JSONから計算するcanonical証明書SHA256、同型分類コードはJSON内の `source_sha256` に記すコード本体のSHA256であり、両者を区別する。実ファイルを読み戻してハッシュ対象を照合した。下表の同型分類以外のハッシュはcanonical証明書SHA256である。
 
-| 再現コマンド | 主な確認範囲 | 証明書SHA256 |
+既存の二変数剛性と正規双対射影については、rootの実測0.489秒、0.284秒のPASSと独立実行との証明書一致を保持する。逐次正規認識・横断持上げ・三成分障害も既確認の証明書を保持し、全てを今回一括再実行したとは扱わない。全計算は有理数または明記した多項式・Laurent係数環上で行い、浮動小数点rankを使わない。
+
+| 再現コマンド | 主な確認範囲 | SHA256（同型分類のみコード本体） |
 | --- | --- | --- |
+| `python3 code/verify_fourfold_dual_frobenius.py --certificate-json build/fourfold-dual-frobenius-certificate.json` | 任意隣接母数での双対直交関係・全12重なり、ηの幅1正規性、混合対合行列式、零積枝の階数不等式、QQ[d]上の146410模型・全最高次数対合・ηの左右乗法rank(1,2,1,0,0) | `cb405cea59efb45f3b1a4e0782c8f017cef654f4e0b57e9ee1b361be10f79eca` |
+| `python3 code/verify_fourfold_frobenius_pbw.py --certificate-json build/fourfold-frobenius-pbw-certificate.json` | 32独立係数の普遍書換え、48三次関係context・44単元pivot・20標準語・20×4残余行列、量子q=0/一般q・Jordan・反交換交代曲率、素朴非定常曲率の三次次元18 | `779e5faf01e59c733fb10407f3531b08e88a9a77f1bb5c30b95322c79c8ad6c3` |
+| `python3 code/verify_fourfold_lift_isomorphisms.py --output build/fourfold-lift-isomorphisms-certificate.json` | 偶奇二位置の一周期化・切断像、一般の混合内的導分と曲率補正後の全六関係、graded模型の四重なり、左点集合の行列式、shear rank4、対角/反対角の変換式と不変量[d²:η²] | コード本体 `9934a316d66f7e2700910bbb1e0ee1c31bf1b7362bc66ce16b22eedd5a1245ba` |
 | `python3 code/verify_fourfold_binary_rigidity.py --certificate-json build/fourfold-binary-rigidity-certificate.json` | 全9射影chartのbinary挿入行列、量子型・Jordan型の隣接係数式、q=±1の曲率恒等式、QQ[d,c]上の交代AS族の両parityで4+20重なり・全10最高次数対合・直交性・正規化・最終商 | `98673cd21c410e9a2f0fc280ff54bd9c955d95471b4aa5217efd05cd84f2b79c` |
 | `python3 code/verify_fourfold_dual_normal_obstruction.py --certificate-json build/fourfold-dual-normal-obstruction-certificate.json` | 双対関係の直交性と射影、符号変換、重根を含む正規二次商の階数、汎函数制限の全階数層、非正規な一切断が有限次元となる対照例 | `a31f1da5e85c686adee981f963ebe877fea56a6ae2a357f41c690470b0920439` |
 | `python3 code/verify_sequential_normal_recognition.py --certificate-json build/sequential-normal-recognition-certificate.json` | QQ[λ]上の4+20重なり、全Frobenius対合、正規化とpencil非正規性、独立な全テンソル商A/B/C≤4・E≤5、混合rank19、全8非被約graph chart、既知Heisenberg例と双対零化子、普遍Jordan逆双対列、(d,c)=(1,1),(2,1),(2,2),(5,1),(5,3),(5,5)の正規切断と双対Hilbert式 | `e2f126f380ac021a9f7ebf12fca156731f5b9bb46facfb8da2fa85fbe087cb75` |
 | `python3 code/verify_fourfold_normal_lifts.py --certificate-json build/fourfold-normal-lifts-certificate.json` | 四重直線graph、Picard作用、二段シフト同型域の消去と二平面の和の一致、普遍三次障害、対角上の双対Frobenius、全横断chartの普遍minorとshuffle/曲率式、binary intertwiner階数、非横断例の座標変換 | `3f3a581277a8d28ef42b67578597d5dfe0b6f51998d079545d0c2da3caa97c4c` |
 | `python3 code/verify_unbalanced_cycle_obstructions.py --certificate-json build/unbalanced-cycle-obstructions-certificate.json` | 正規化の積・graphとminor rank19/20、全挿入行列と独立な語同値による商、次数≤5の右Koszul微分とd²=0・rank、明示cycleと検出汎函数、Laurent環上の普遍非境界cycleとgraph変換 | `c7ad3b4e2e695cae77f2371abf3b3826128f0ba898c81d51053b699cb9f4e93f` |
 
-全次数の正則性・Koszul性・AS性やPicard作用からの必要性は本文の証明による。有限計算の一致だけから外挿していない。JSONは再生成物でありGitでは追跡しない。
+全候補に対するFrobenius階数定理、全次数の正則性・Koszul性・AS性、Picard作用からの必要性、任意indexed同型を尽くす分類は本文の証明による。有限計算の一致や有限個の母数点から外挿していない。JSONは再生成物でありGitでは追跡しない。同型分類JSONの実行時間は実行ごとに変わるため、そのJSON全体の固定ハッシュは認証値として用いない。
 
 ## 組版と編集環境
 
 日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、対応するLuaTeX-ja、HaranoAjiフォントで確認した。この実行環境のシステムTeXにはformat・日本語パッケージ・一部のfont mapが欠けていたため、既存のTeX Liveパッケージとkernelに対応するLuaTeX-jaを作業用環境で補い、相対cacheを使ってlatexmkを完走した。通常のLuaTeX-jaを含む整合したTeX Live/MacTeXで再生成する。環境固有のformat・cache・ラッパーは研究ソースに含めない。
 
-現行原稿は306頁。latexmkによる日本語LuaLaTeX組版が終了コード0で完了し、最終ログに未定義参照・引用、LaTeX/Package警告、overfull/underfull、欠落文字、重複定義がないことを確認した。218・223・224頁を画像で目視し、非周期三次剛性、双対射影の階数公式、全正規持上げ存在定理、有限認識系、一次零積の必要条件が欠けずに表示されることを確認した。既存本文の有効な数学内容と証明は保持した。全頁の目視検査や既存全コードの一括再実行は行っていない。
+新しい三節を含む現行原稿は316頁。latexmkによる日本語LuaLaTeX組版が終了コード0で完了し、最終ログに未定義参照・引用、LaTeX/Package警告、overfull/underfull、欠落文字、重複定義がないことを確認した。225・228・230・231・232・234頁を画像で目視し、Frobenius階数定理、四重なりとAS認識、一周期模型、全持上げの一周期化、同型分類、商の標識の区別が欠けずに表示されることを確認した。既存本文の有効な数学内容と証明は保持している。全頁の目視検査や既存全コードの一括再実行は行っていない。
 
-TeXソース63本・input62個・root指定62個、重複なしlabel740個、参照1232箇所、Bib全54キー中の使用52キー・引用出現154件を静的に確認した。全inputと参照、README・AGENTS・papers/README・research内のMarkdownローカルリンク115件、Python59本の構文、VS Code設定JSON2本と入力JSON3本、`git diff --check` および新規4ファイルの空白検査が正常である。全139対象の検査前後で内容変更はなく、未定義参照・引用、欠落リンクは零。外部リンクの網羅的な到達検査はしていない。
+TeXソース66本・input65個・root指定65個、重複なしlabel764個、参照1275箇所、Bib全54キー中の使用52キー・引用出現157件を静的に確認した。全inputと参照、README・AGENTS・papers/README・research内のMarkdownローカルリンク130件、Python62本の構文、VS Code設定JSON2本と入力JSON3本、`git diff --check` および新規6ファイルの空白検査が正常である。全145対象の検査前後で内容変更はなく、未定義参照・引用、欠落リンクは零。外部リンクの網羅的な到達検査はしていない。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 
 ## 未実施・未解決
+
+- 四重直線の全候補では、正規性不要の有限Frobenius認識、AS持上げ存在iffδ一定、全AS持上げの一周期化が証明済みである。明示族A(d,η)の同型類集合P¹(ℂ)⊔{*}も決定したが、全持上げの同型分類、一般四次元候補への幅5認識の拡張、判定幅5の最適性は結論していない。新しい三節・三検証器の正式な形式証明と新規性の確定は未実施である。
 
 - 同補完曲線と二変数族の全AS locus、二変数族の右Koszul最適cutoff7、二つのAS基本開上の任意基底変更後の分解、非AS locus全域の指数増大は証明済み。共通数値類の下では全二次完全交叉の曲線型を非被約も含めて一様に認証し、次数保存も有限条件化した。逐次正規二族・必要な捩り・被約枝の次数保存が全ambient候補で存在すること、次数不保存の束列でKoszulとなる範囲の特徴付け、最小周期4枝の高次認識、全同型分離は未解決。全代数的パラメータでの中心有限性・全中心表示・一般の非PI性、一般次元の全対象被覆も残る。一般incidence算法の全実装、新規性の最終確認、人間による独立査読、形式証明は未実施。
 

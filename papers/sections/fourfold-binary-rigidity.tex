@@ -1,5 +1,5 @@
 % !TeX root = ../as-decidability.tex
-% 2026-12-11 / v0.28
+% 2026-12-11 / v0.29
 \subsection{一つの二生成元関係を持つ全層での持上げ剛性}
 \label{fbr-section}
 
@@ -253,7 +253,8 @@ Jordan型では \((A,B,C)=(A_i,B_i,C_i)\)，
 は正規正則列となる．最終商は \(S(d,d,d,d)\) である．
 \(c\ne0\) では指定基底の関係空間は位置に依存するので，
 前定理の結論を全係数の定常性へ強めることはできない．
-これは表示に関する主張であり，最小indexed周期が2であるとは主張しない．
+これは表示に関する主張である．命題\ref{fli-one-period-model}の位置別基底変換により，
+最小正indexed周期は全母数で1と分かる．
 \end{example}
 
 \begin{proof}
@@ -299,6 +300,7 @@ ambientのPBW基底の最高語の積は非零なので，\(q_0\) は左右正�
 定理\ref{fbr-rank-five-rigidity}は，各位置で二生成元関係が一次元となる全層を扱い，
 正規性を仮定しない．\(\dim(R_i\cap U^{\otimes2})\geq2\) となる位置を持つ候補を
 この定理だけで除外することはできない．
+有限Frobenius条件を加えた場合の全排除は，定理\ref{fdf-frobenius-binary-rank}による．
 \path{code/verify_fourfold_binary_rigidity.py} は，量子型の例外方向，
 二生成元関係の三次挿入行列，交代族の普遍四重なり・双対二十重なり，
 全最高次数対合，正規化恒等式，および \(S(d)\) への商の関係空間を検算する．
