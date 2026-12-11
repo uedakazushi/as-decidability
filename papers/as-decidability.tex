@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.35}
+\date{2026年12月12日\quad v0.36}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -110,11 +110,14 @@ Clifford乗法と三次関係の階数から逐次正則正規切断を構成す
 \(\mathbb A^1\times\operatorname{Gr}(2,8)\) の有効局所閉集合である．
 任意のindexed持上げと非定常列の全認識，同型類の完全分類は未解決である．
 
-同じ四次認識を，可換四直線cycleへの全通常graded持上げにも証明する．
-二つの双曲Clifford平面では中心二像が独立なまま残る正例があり，
-Nakayama作用と四次traceから二本の正則正規切断を回復する．
-また一変数中心上のClifford切断の認識を二次形式の全ての正の階数へ広げ，
-任意の可換二次完全交叉について，中心方向を一つ切る全候補を一括認識する．
+任意の可換な二次二式の完全交叉への通常graded六関係持上げでは，
+双対の四次までの14641型完全対合の下で，AS正則性と多項式増大が同値である．
+失敗は一次独立な双対元 \(u,v\) による \(u^2=uv=vu=0\) と同値であり，
+このとき二生成一平方関係の指数増大商がある．
+切断の外積部分が定める直線とKlein二次曲面の交わりから，
+逐次正規列，二次PBW基底，または別の中心切断を構成する．
+全鉛筆で最適なbar判定の内部次数は四である．
+四直線cycleでは完全対合だけで十分だが，一般には反例がある．
 
 明示的な一変数・二変数族では，全AS locusを決定し，
 正しいFrobenius候補内の最適な一様内部次数cutoffが七であることを証明する．
@@ -149,9 +152,18 @@ Nakayama作用と四次traceから二本の正則正規切断を回復する．
 本稿の構造研究は，その全分類への依存を減らし，認証条件と全次数の性質を
 直接結ぶことを目指す．全indexed対象への被覆と，通常graded対象の結果は区別する．
 相対Noether性からの一般原理は定理\ref{thm:sno-koszul-open}と
-系\ref{kho-curve-openness}，Clifford模型の具体的な全認識は
-系\ref{cfr-all-lifts-recognition}と\ref{cfr-ci-central-intersection-recognition}に記す．
-いずれも全14641候補を分類なしで被覆したという主張ではない．
+系\ref{kho-curve-openness}に記す．
+
+定理\ref{ccir-main}は，四生成元六関係の可換化の二次関係が
+高々一本，または共通因子のない二本である全範囲に適用できる．
+可換な二次完全交叉への持上げを調べる際，四直線cycleの
+系\ref{cfr-all-lifts-recognition}と違って，完全な四次対合だけでは
+正則性を判定できない（例\ref{ccir-negative}）．
+追加すべき条件は双対の一次元二つの積の消滅を検査するだけであり，
+失敗した全候補に指数増大商を与える．判定には分類表もNoether性も使わない．
+系\ref{ccir-effective}はこの範囲でbar条件の最適内部次数四と \(\dim A_4=35\) による判定を与える．
+可換化の関係が共通一次因子を持つ二本の場合，三本以上の場合，
+および一般のindexed持上げにはこの証明を適用していない．
 
 \subsection{本稿で証明する帰着}
 
@@ -943,6 +955,10 @@ Hu--MoriのClifford二次完全交叉\cite[Definition~2.6, Theorem~3.28]{HM24}�
 また \(S_0\) を更に二次切断して有限商を作る既知の構成を双対化した
 \(P\twoheadrightarrow D_0\) と，本稿の \(A\twoheadrightarrow S_0\)，
 すなわち \(D_0\twoheadrightarrow A^!\) とは向きが異なる．
+定理\ref{ccir-main}では任意の可換完全交叉の双対から更に二方向を切り，
+その切断が中心とも正規とも仮定しない．とくに補題\ref{ccir-contained}では
+元の六関係代数で別の中心元を作る．この認識と指数増大の二者択一の
+既出性は未確認である．
 He--YeのClifford変形\cite[Definition~2.1, Proposition~2.2]{HY24}は，
 初めからKoszulなFrobenius代数のPBW変形を扱うため，
 任意の有限二次Frobenius商のKoszul性を与えるものではない．
@@ -1050,6 +1066,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/ribbon-nonzero-center}
 \input{sections/ribbon-nonzero-cut}
 \input{sections/clifford-flag-recognition}
+\input{sections/commutative-ci-recognition}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}

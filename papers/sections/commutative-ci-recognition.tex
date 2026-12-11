@@ -1,0 +1,525 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-12 / v0.36
+\subsection{任意の可換二次完全交叉への持上げと指数増大の二者択一}
+\label{ccir-section}
+
+四直線の例から一般の鉛筆に移ると，四次までの完全対合を全て満たす
+非Koszul点が現れる．この節では，そのような点を二次の積だけで
+検出する．特に鉛筆の判別式やSegre記号による分類を必要としない．
+
+\begin{theorem}[可換完全交叉への全通常graded持上げの認識]
+\label{ccir-main}
+四次元複素ベクトル空間 \(V\) に対し，\(q_0,q_1\in\operatorname{Sym}^2(V^*)\)
+を正則列とし，\(S=\operatorname{Sym}(V^*)/(q_0,q_1)\) と置く．
+\(A\) は \(T(V^*)\) の独立な六つの二次関係による商で，
+生成元上の恒等写像により \(S\) へ全射するとする．
+\(E=A^!\) と書く．次の二条件の連言が，\(A\) が標準14641型の
+AS正則代数であるための必要十分条件である．
+\begin{enumerate}
+\item[\textup{(F)}] \((\dim E_j)_{j=0}^4=(1,4,6,4,1)\)（各次数の次元列）であり，
+\(E_j\times E_{4-j}\to E_4\) は全て完全である．
+\item[\textup{(P)}] 一次独立な \(u,v\in E_1\) で
+\[
+                         u^2=uv=vu=0
+\]
+を満たすものは存在しない．\(v^2\) には条件を課さない．
+\end{enumerate}
+\textup{(F)} の下では，\(E\) は既にHilbert級数 \((1+t)^4\) の
+有限Frobenius代数であり，次は全て同値である．
+\[
+ \textup{(P)}\ \Longleftrightarrow\
+ E\text{ がKoszul}\ \Longleftrightarrow\
+ A\text{ がAS正則}\ \Longleftrightarrow\
+ A\text{ が多項式増大}.
+\]
+失敗すれば \(A\) は \(\kk\langle X,Y\rangle/(Y^2)\) に全射し，指数増大する．
+\end{theorem}
+
+ここでAS正則性は本稿の標準型について述べている．
+\textup{(P)} は，平方零の非零な \(u\) について，左右の一次零化子の
+交わりがちょうど \(\kk u\) であることとも書ける．
+証明に用いる正規列は途中で取り替えることがある．
+指定された \(A\to S\) の核が正規列を持つという主張は含めない．
+
+\begin{lemma}[両端の有限判定]
+\label{ccir-ends}
+\textup{(F)} から \(E_5=0\) が従う．また \textup{(P)} の失敗と，
+\(A\) から \(\kk\langle X,Y\rangle/(Y^2)\) への次数付き全射の存在は同値である．
+この二つの主張には指定商 \(S\) を必要としない．
+\end{lemma}
+\begin{proof}
+\(E_4=\kk\Omega\) とし，四次の値を \(\Omega\) の係数で測る．
+\(x,z\in E_1,\ y\in E_3\) に対し結合則は
+\(\langle x,y\rangle\Omega z=\langle y,z\rangle x\Omega\)
+を与える．各 \(z\ne0\) に対し，完全性から二つの \(y\) の汎函数が
+独立となる \(x\) を選べる．従って \(\Omega z=0\) である．
+次数一生成性により五次以降は全て消える．
+
+\(A\) の二次関係空間は乗法 \(V^{\otimes2}\to E_2\) の双対の像である．
+\(V^*\to\kk X+\kk Y\) を \(u,v\) での評価とすると，
+全関係の像が \(\kk Y^2\) に含まれる条件は正確に三つの消滅式である．
+この写像の全射性は二元の独立性と同値である．商の次数 \(n\) の基底は
+\(YY\) を含まない二文字語で，その数は \(F_{n+2}\)
+（\(F_0=0,F_1=1\) のFibonacci数）である．
+\end{proof}
+
+\paragraph{二次関係の外積部分．}
+系\ref{cfr-ci-central-intersection-recognition}の証明により，
+\(D=S^!\) は \(R=\operatorname{Sym}Z\)，\(Z=\kk h+\kk s\subset D_2\)
+上自由なClifford代数である．\(B:V\times V\to Z\) を
+\(xy+yx=2B(x,y)\) で定め，\(x\wedge y=xy-B(x,y)\) と書く．
+外積の反対称化で
+\[
+ D_2=Z\oplus\bigwedge^2 V,\qquad
+ D_3=(Z\otimes V)\oplus\bigwedge^3 V,\qquad
+ E=D/(F),\quad\dim F=2
+\]
+となる．以下 \textup{(F)}, \textup{(P)} を仮定する．
+\(F\cap Z\ne0\) なら上記の系が適用できるので，
+\(F\cap Z=0\) として \(Z\) を \(E_2\) の部分空間ともみなす．
+\(P\subset\bigwedge^2V\) を \(F\) の射影とする．
+
+\(p=x\wedge y,\ f=p-z\in F\) に対し，三次関係は
+\begin{equation}\label{ccir-cubic}
+ p\wedge w=z w,\qquad B(x,w)y=B(y,w)x\qquad (w\in V)
+\end{equation}
+を \(E\) で与える．実際 \(wf,fw\) の半和と半差を取ればよい．
+第一式の左辺は反対称化した三次積である．式は \(p\) に線型に延びる．
+また \(U=\langle x,y\rangle\) では積 \(U\times U\to Z\) の行列と
+その行列式が
+\begin{equation}\label{ccir-norm}
+ M_U=\begin{pmatrix}B(x,x)&B(x,y)+z\\ B(x,y)-z&B(y,y)\end{pmatrix},
+ \qquad N_U=\det M_U=z^2+B(x,x)B(y,y)-B(x,y)^2
+\end{equation}
+となる．行列式は \(E_4\) でなく \(R\) で計算する．
+\(D\) で \((p-z)(-p-z)=(-p-z)(p-z)=N_U\) だから，
+\(N_U\ne0\) なら \(f\) は左右正則である．
+特に \(z=0\) なら \textup{(P)} により \(N_U\ne0\) である．
+実際，特異対称二行二列行列の線型空間は高々一次元である．
+独立な二つの階数一対称行列は異なる直線の平方で，その和は可逆だからである．
+従って \(N_U=0\) なら \(M_U\) の係数行列には共通の非零核があり，
+その元 \(u\) と補元 \(v\) が \textup{(P)} に反する．
+
+\(p\mapsto p\wedge p\) の \(P\) への制限は二変数二次形式であり，
+その零点が分解可能な方向である．基底を適当に取ると次の三場合となる．
+\[
+\begin{array}{c|c|c}
+ &P&\dim(P\wedge V)\\ \hline
+ \text{異なる二根}&\langle a\wedge b,c\wedge d\rangle&4\\
+ \text{重根}&\langle a\wedge b,a\wedge d-b\wedge c\rangle&4\\
+ \text{恒等的に零}&\langle a\wedge b,a\wedge c\rangle&3
+\end{array}
+\]
+二つの分解可能方向の台が相補的なら第一行，一直線で交われば第三行である．
+重根では第二元の \(\bigwedge^2(V/\langle a,b\rangle)\) 成分が零で，
+混合成分は階数二である．第一元の倍を引き補空間の基底を取れば第二行になる．
+各行の最終欄は直接の外積計算による．
+
+\begin{lemma}[二根と重根]
+\label{ccir-proper}
+表の最初の二行では \(F\) は逐次正則正規列を基底に持つ．
+\end{lemma}
+\begin{proof}
+両場合とも \(E_3=ZV\) である．これは \(E/(Z)=\bigwedge V/(P)\)
+の三次成分が零であることによる．従って
+\begin{equation}\label{ccir-no-slice}
+ Zw=0\ \Longrightarrow\ w=0\quad(w\in V)
+\end{equation}
+である．実際 \(wE_3=0\) に完全性を用いればよい．
+\(p=a\wedge b,\ U=\langle a,b\rangle,\ W=\langle c,d\rangle,\ f=p-z\)
+とする．\(z\ne0\) なら式\eqref{ccir-cubic}から
+\[
+ zU=0,\qquad B(U,V)\subset\kk z.
+\]
+第二の包含は，交換子式を \(z\) と独立な中心方向で書くと，
+その方向で殺される \(U\) の元が得られるので，
+式\eqref{ccir-no-slice}からその係数がともに零となることによる．
+
+\emph{異なる二根．}
+\(z\ne0\) で \(N_U=0\) とすると，\(M_U\) は \(z\) の定数行列倍なので，
+\(Uu=0\) を満たす \(0\ne u\in U\) がある．
+\(uW\subset E_2\) は \(E_2/Z\) への射影により二次元であり，
+\(E_2=Z+WU\) である．\((WU)(uW)=0\) で，\(Z\) と \(uW\) の対合も
+\(zu=0\) により階数一以下である．これは二次対合の完全性に反する．
+よって \(z=0\) の場合と合わせて \(f\) は左右正則であり，
+同様に他方の元 \(g=c\wedge d-z'\) も左右正則である．
+\(Vf+fV\) と \(Vg+gV\) は，それぞれ
+\[
+ (Z\otimes U)\oplus(\textstyle\bigwedge^2 U\wedge W)
+       + zW,\qquad
+ (Z\otimes W)\oplus(U\wedge\textstyle\bigwedge^2 W)
+       + z'U
+\]
+に入る．ここで中心項の重なりには注意が要る．
+各空間の外積射影の核は式\eqref{ccir-cubic}の半和・半差から
+それぞれ \(Z\otimes U,\ Z\otimes W\) に含まれ，外積射影の像は交わらない．
+従って二空間の和は直和である．その次元は \(\dim D_3-\dim E_3=8\) であり，
+各空間は正則性から少なくとも四次元なので，ともに四次元となる．
+よって \(Vf=fV,\ Vg=gV\) であり，第二元は第一商でも正規である．
+
+\emph{重根．}
+\(g=a\wedge d-b\wedge c-z'\) と置く．三次半和の式を
+\(f\) には \(c,d\)，\(g\) には \(a,b\) で用いると
+\[
+ zc=-z'a,\qquad zd=-z'b.
+\]
+\(z=0,\ z'\ne0\) なら \(z'U=0\) なので，やはり
+\(B(U,V)\subset\kk z'\) となる．この場合 \(U,z'\) を零に写せば，
+\(E\) は残る一変数中心上の \(W\) のClifford代数へ全射する．
+実際，両追加関係は消え，残る中心変数は \(B\) の値から生成される．
+自由基底からこれは無限次元であり，補題\ref{ccir-ends}に反する．
+\(z\ne0,\ z'\in\kk z\) も \(U,z\) を零に写して同様に排除される．
+
+\(z,z'\) が独立なとき，\(zc,zd\) は式\eqref{ccir-no-slice}により独立である．
+\(g\) の交換子式
+\[
+ B(a,w)d-B(d,w)a-B(b,w)c+B(c,w)b=0
+\]
+で \(w\in U\) を取る．\(B(U,V)\subset\kk z\) と \(zU=0\) から
+\(B(a,w)=B(b,w)=0\) を得る．よって \(N_U=z^2\ne0\) である．
+残る \(z=z'=0\) の場合も式\eqref{ccir-norm}の後の議論により
+\(N_U\ne0\) である．
+
+\(L=Vf+fV\) とする．\(D_3/L\) において，\(gV\) と \(Vg\) の像は
+それぞれ四次元であることを示す．外積射影を \(p\wedge V\) で割ると，
+\(W\) からの二列は独立で，\(U\) からの列だけが残る検査対象である．
+\(w\in U\) について，\(gw\) または \(wg\) の外積成分を
+\(f\) の半和の式で消して \(Z\otimes W\) 成分を見る．この成分は
+\(L\cap(Z\otimes V)\subset Z\otimes U\) により一意である．
+\(z=z'=0\) なら符号を除いて
+\(B(a,w)d-B(b,w)c\) となり，\(N_U\ne0\) より単射である．
+独立な場合は \(B(U,U)=0\) なので縮約の \(W\) 成分はなく，
+\(w=\alpha a+\beta b\) に対し外積成分の置換から
+\(-z(\alpha c+\beta d)\) を得る．これも単射である．
+従って \(8=\dim(F)_3\ge\dim L+4\ge8\) となる．
+正則性より \(Vf=fV\)，第一商では \(V\bar g=\bar gV\) が従う．
+
+\emph{両場合の結論．}
+一次生成性より得られた等式は正規性を与える．
+補題\ref{ccir-ends}から \(H_E=(1+t)^4=(1-t^2)^2H_D\) なので，
+補題\ref{snr-hilbert-normal-regular}により第二元も第一商で左右正則である．
+\end{proof}
+
+\begin{lemma}[直線全体が分解可能な場合]
+\label{ccir-contained}
+表の第三行では，\(E\) が二次PBW代数となるか，
+または \(A\) が二次中心元による一切断で二次PBW代数となり，
+その商のHilbert級数は \((1-t^2)/(1-t)^4\) である．
+\end{lemma}
+\begin{proof}
+\(H=\langle a,b,c\rangle\) とする．\(aH,Ha\subset Z\) であり，
+\(E_3/ZV\) は \(bcd\) の像を基底とする一次元空間である．従って
+\[
+ K=\{x\in V:Zx=0\}
+\]
+も一次元である．実際 \(K\) は \(ZV\subset E_3\) の左直交補に等しい．
+一方の包含は中心性，逆は \(E_2\times E_2\) の完全性による
+（\(xZV=0\) なら \((xZ)E_2=0\)）．右直交補についても同じである．
+\(0\ne x\in K\) について \(xbcd\ne0\) であり，また \(xa=ax=0\) である．
+後者は \(aE_2,E_2a\subset ZV\) と二次対合の完全性から従う．
+\(E_2/Z\) で \(a\wedge x=0\) なので \(x\in H\) である．
+
+\emph{\(K=\kk a\) の場合．}
+\(a^2=0\) である．\(ab,ac\) は \(Z\) の基底となる．
+実際，\(a\) の右に \(\langle b,c,d\rangle\) の三元を掛ける積は
+\(aZ=0\) により交代的で，\(abcd\ne0\) である．
+\(ab,ac\) の交換子式から \(B(a,V)b=B(a,V)c=0\) を得る．
+\(z\in B(a,V)\) は従って \(a,b,c\) を零化し，さらに \(zZ=0\) となる．
+\(z d^2=0\) も従い \(zE_2=0\) なので，\(z=0\) である．
+ゆえに \(a\) は全一次元と反交換し，\(b,c,d\) の反交換子と平方は
+\(ab,ac\) の線型結合となる．\(a<b<c<d\) の次数辞書式順序で，
+平方と逆順の二文字を還元すると，順序付き平方自由語が張る．
+その個数と \textup{(F)} の次元が各次数で一致するから，二次PBW基底を得る．
+
+\emph{\(K\ne\kk a\) の場合．}
+\(H\) の基底を取り直して \(b=x\) とする．すると
+\[
+ ab=ba=0,\quad bZ=0,\quad h=b^2,\quad hcd\ne0,\quad ha=0.
+\]
+特に \(a\) を零化する \(Z\) の部分空間は \(\kk h\) に等しい．
+\(ab\) の交換子式から \(B(b,V)\subset\kk h\) となる．
+\(c,d\) から \(b\) の倍を引いて \(B(b,c)=B(b,d)=0\) としてよい．
+以下の標準形までは \textup{(P)} を使わない．
+\(ac,ca\in Z\) であるから，結合則により
+\((ac-ca)a=(ac-ca)c=0\) となる．
+\(ha=0,\ hc\ne0\) と \(Za\ne0\) から \(ac=ca\) を得る．
+従って二切断は純外積 \(a\wedge b,a\wedge c\) である．
+三次の半和の関係は純外積三次に属するので，
+\(Z\otimes V\to E_3\) の核は式\eqref{ccir-cubic}の交換子だけで張られる．
+この核は \(Z\otimes b\) を含み，\(b\) 成分への射影は
+\(B(a,V)\otimes b\) である．よって \(B(a,V)=Z\) である．
+\(B(a,y)c=B(c,y)a\) より \(Zc\subset Za\) となり，
+\(Zc=Za=\kk hc\) を得る．そこで \(s\in Z\) を \(sa=hc\) となるように選び，
+\(h\) の倍を引いて \(sc=0\) とする．
+\(B(a,y)\) の \(h\) 係数は \(B(c,y)\) の \(s\) 係数に等しい．
+従って係数は
+\begin{align*}
+ a^2&=\delta h+\theta s,& ac=ca&=\mu h+\delta s,& c^2&=\eta h+\mu s,\\
+ B(a,d)&=\ell h+m s,& B(c,d)&=n h+\ell s,& d^2&=r h+w s
+\end{align*}
+となる．\(\theta\ne0\) なら \(k=\delta/\theta\) として
+\(s,c\) を \(s+kh,c-ka\) に取り替える．\(sa=hc,\ sc=0\) は新基底でも成立し，
+係数を改めて書けば \(\delta=0\) となる．
+
+双対基底を \(X,Y,C,D'\) と書く．\(E_2/Z\) の基底は
+\(ad,bc,bd,cd\) の像であるから，\(A\) の関係は \(D'\) の中心性，
+\(YC=CY\)，および二つの対称関係
+\begin{equation}\label{ccir-family}
+\begin{aligned}
+ Y^2+\delta X^2+\mu(XC+CX)+\eta C^2+2\ell XD'+2n CD'+r(D')^2&=0,\\
+ \theta X^2+\delta(XC+CX)+\mu C^2+2m XD'+2\ell CD'+w(D')^2&=0
+\end{aligned}
+\end{equation}
+となる．
+
+まず \(\delta=0\) とする．\textup{(P)} により \(\theta\ne0\)
+（さもなければ \(u=a,v=b\)）かつ \(\mu\ne0\)
+（さもなければ \(\beta^2=-\eta,\ u=c+\beta b,v=a\)）である．
+\(X+(m/\theta)D', C+(\ell/\mu)D'\) を新しい \(X,C\) とすれば
+\[
+ \mu(XC+CX)+T=0,\qquad \theta X^2+\mu C^2+\tau (D')^2=0,\qquad
+ T=Y^2+\eta C^2+\rho CD'+\sigma(D')^2
+\]
+を得る．\(T\) は \(Y,C,D'\) と可換であり，
+\([X,XC+CX]=[X^2,C]=0\) より中心元である．
+
+次に \(\delta\ne0,\ \theta=0\) とする．
+\(C+(m/\delta)D'\) と \(X+(\ell-\mu m/\delta)D'/\delta\)
+を新しい \(C,X\) とすれば，第二式の \(XD',CD'\) と第一式の \(XD'\)
+が同時に消える．第二式で第一式の \(XC+CX\) を消去すると
+\[
+ XC+CX=f(C^2,(D')^2),\qquad Y^2+\delta X^2+g(C,D')=0
+\]
+を得る．\(f\) は一次式，\(g\) は斉次二次式である．
+\([X,C^2]=[XC+CX,C]=0\) なので \([X^2,C]=[X,f]=0\) であり，
+第二の表示から \([X^2,Y]=0\) でもある．従ってこの場合は \(T=X^2\)
+が中心元となる．
+
+いずれも \(A/(T)\) では \(D'<C<Y<X\) の次数辞書式順序で，
+\(D'\) を左に動かし，\(YC\to CY,\ XC\to-CX+f\) とし，
+\(Y^2\) を \(C,D'\) の二次式に，\(X^2\) を \(C^2,(D')^2\)
+の線型結合にする（最初の場合は \(f=0\)）．
+\(D'\) を含む重なりは中心性で一致する．
+\(Y^2C,Y^3\) は \(Y,C,D'\) の可換性で一致し，
+\(X^2C,X^3\) では \(XC^2\) が \(C^2X\) へ還元されるので
+\(Xf-fX\) も零に還元され，両経路が一致する．
+これらが全重なりであり，標準語は \((D')^i C^j\) に
+\(X,Y\) の交互語（空語を含む）を続けたものとなる．
+従って二次PBW性とHilbert級数
+\((1+t)/((1-t)^2(1-t))=(1-t^2)/(1-t)^4\) を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{ccir-main}の証明]
+必要性はKoszul双対性と補題\ref{ccir-ends}による．十分性について，
+中心交叉の場合は系\ref{cfr-ci-central-intersection-recognition}，
+二根と重根では補題\ref{ccir-proper}とKoszul降下
+（補題\ref{snr-koszul-normal-descent}）を使う．
+残る補題\ref{ccir-contained}の第一の場合は二次PBW性を使う．
+第二の場合は，補題\ref{ccir-ends}による五次消滅と
+\(T\) の中心性，商のKoszul性とHilbert級数により，
+定理\ref{snr-general-as-recognition}を周期一，\(d=4,c=1\) で適用する．
+ここで中心拡大一般にKoszul性が持ち上がるとは仮定していない．
+以上により全ての場合にKoszul性と標準型のAS正則性が従う．
+失敗時の指数増大は補題\ref{ccir-ends}による．
+\end{proof}
+
+\begin{proposition}[負の全候補の四次欠損]
+\label{ccir-defect}
+定理\ref{ccir-main}の範囲で \textup{(F)} が成立し \textup{(P)} が失敗すれば，
+\(\dim A_4\ge36\) である．
+\end{proposition}
+\begin{proof}
+正の証明のうち \textup{(P)} が必要だった箇所を調べる．
+まず補題\ref{ccir-proper}の二場合では，ある分解可能方向
+\(p=a\wedge b\) について \(z=0,\ N_U=0\) でなければならない．
+従って \(U\) の基底を選べば \(a^2=ab=ba=0\) である．
+異なる二根の場合，\(b^2=h\ne0\) なら \(ha=0\) なので，
+同補題の \((WU)(aW)=0\) による対合の矛盾がそのまま成り立つ．
+\(b^2=0\) なら \(WU,UW\) はともに四次元で \((WU)(UW)=0\)
+となり，やはり矛盾する．よって重根の場合だけが残る．
+このとき \(z'=0\) は同補題で \textup{(P)} を使わず示した．
+\(U\) の基底変更に合わせて \(W\) の基底も選び直し，
+\(g=a\wedge d-b\wedge c\) とする．
+
+\emph{重根で \(b^2\ne0\) は起こらない．}
+\(h=b^2,\ Z=\langle h,s\rangle,\ B=h B_h+s B_s\) と書く．
+\(ha=0,\ sa\ne0\) である．\(ad-bc=\rho=B(a,d)-B(b,c)\)
+に左から \(a,b\) を掛けると \(\rho\in\kk h,\ hc=-\rho b\) を得る．
+従って \(a\leftrightarrow c,\ b\leftrightarrow d\) で \(U,W\) を対応させると
+混合行列 \(M=B_s|_{U\times W}\) は対称であり，\(B_s(U,U)=0\) である．
+\(M=0\) なら \(U,h\) を殺す無限次元商が生じるので
+\(e=\rank M\ge1\) とする．
+
+いま \(E_3\) は \(hb,sa,sb,hd,sc,sd\) の六元で張られる．
+\(y\in W\) に対する \(p\) の交換子式は，初めの三元だけを使い，
+\(sa,sb\) 上の係数階数が \(e\) である．
+\(g\) の交換子式は，最後の二元 \(sc,sd\) 上の係数階数が \(e\) である．
+よって \(4\le6-2e\) から \(e=1\) で，これら二関係で全ての関係を尽くす．
+特に \(hb\ne0\) で，\(\langle hb,sa,sb\rangle/\kk hb\) は一次元である．
+\(M=\lambda LL^{\mathsf t}\) と書くと，\(p\) の交換子式から
+\(sx\bmod\kk hb\) は \(x\in U\) の一次形式 \(L\) の非零なベクトル倍となる．
+
+\(0\ne y\in W\) を \(L\) の核に取る．
+\(p\) の交換子式より \(B_h(a,y)hb=0\) なので \(B_h(a,y)=0\) である．
+\(g\) の交換子式の \(B(a,y)d\) は零で，\(B(b,y)c\in\kk hb\) となる．
+従って \(B_s(c,y)L(b)-B_s(d,y)L(a)=0\) であり，
+\(B_s(-,y)|_W\) は \(L\) の倍である．
+よって \(h=0,s=1\) と特殊化したClifford代数でさらに \(B_s\) の根基を殺すと，
+\(U\) の像は一本の直線で，\(y\) の像もその直線上にある
+（\(B_s(-,y)\) が \(U\) で零，\(W\) で \(L\) の倍であることによる）．
+この商では \(p,g\) はともに消える．実際，\(a,b\) の像を \(L(a)e_0,L(b)e_0\)
+と書けば \(g\) の像は \(e_0\wedge(L(a)d-L(b)c)\) となる．
+これは正次数元 \(s\) が非零単位元へ行く非零Clifford商を与え，
+有限次元性に反する．
+
+\emph{重根で \(U^2=0\) の場合．}
+\((WU)(UW)=0\) と二次の完全対合から，\(WU,UW\) はともに三次元である．
+実際 \(Z\) を法とすれば既に三次元である．従って \(ad-bc=0\) であり，
+\(B|_{U\times W}\) の二つの係数行列は対称である．これらは独立である．
+さもなければ \(U\) と \(B(U,W)\) を殺すと無限次元のClifford商が残る．
+以下，\(I\subset A\) を \(W^*\) で生成されるイデアルとし，
+\(V^*=U^*\oplus W^*\) の分解で語の中の \(W^*\) の個数を数える．
+
+まず \(\dim(A/I)_4=16\) である．次に \((I/I^2)_4\) は
+\(W^*\) を一つだけ含む64語を，混合二次関係の三位置への挿入で割ったものである．
+実際，全関係に \(U^*U^*\) 成分はない．混合関係空間 \(J\) は
+\(WU+UW\) の双対で次元五である．これは \(WU+UW\) が \(Z\) を含み，
+\(Z\) を法として三次元であることによる．従って挿入は \(3\cdot5\cdot4=60\) 列である．
+これらには少なくとも八つの独立な依存関係がある．
+実際 \(UWU=ZU\) は \(u w u'=2B(w,u')u\) から従い，その次元は二以上である．
+後者を確かめるには，式\eqref{ccir-cubic}の交換子を見る．
+\(p\) からは高々二本，\(g\) に \(a,b\) を入れたものは
+混合行列の対称性により \(p\) に \(c,d\) を入れたものと符号を除いて同じで，
+\(g\) に \(c,d\) を入れたものは \(Z\otimes W\) への射影が独立である
+（二つの独立な対称行列に共通核はない）．
+半和は純外積なので \(Z\otimes U\) 内の関係は高々二本である．
+
+三次積の双対 \(E_3^*\) を \(W^*\) 一個の成分へ射影すると，
+\(U^*W^*U^*\) に支えを持つ次元二以上の空間を得る．
+これは両方の括り方から \((J\otimes U^*)\cap(U^*\otimes J)\) に入る．
+独立な二元を選び，左または右に \(U^*\) の基底を付けると，
+隣接二位置からの挿入の差として八つの依存関係を得る．
+最初の挿入位置への係数射影で右付加の四つが独立で，
+最後の位置で左付加の四つが独立である．
+従って \(\dim(I/I^2)_4\ge64-60+8=12\) となる．
+
+最後に \(I^2\) の \(S\) での像を考える．その像を殺した可換商の四次元数は
+高々 \(5+8-6=7\) である．実際，\(W^*\) 一個の部分では，
+二つの混合形式に \(U^*\) の可換二次式を掛けた六式が独立である．
+混合行列を \(M_0,M_1\) とすると，変数列 \(x\) に対し \(M_0x,M_1x\) は
+有理関数体上独立である．鉛筆に可逆行列があるので，これを第一行列に選べば，
+従属は \(M_0^{-1}M_1\) が全直線を保つことを意味し矛盾する．
+\(\dim S_4=16\) より \(\dim(I^2)_4\ge9\)，結局
+\(\dim A_4\ge16+12+9=37\) を得る．
+
+\emph{全方向が分解可能な場合．}
+補題\ref{ccir-contained}で \textup{(P)} が必要だったのは
+式\eqref{ccir-family}で \(\delta=0,\ \theta\mu=0\) の場合だけである．
+ここでは二つの多項式行列の階数計算を用いる．
+\(D'\) が中心であることだけを先に使い，四次の列を
+\((D')^{4-|v|}v\)，\(v\) は \(X,Y,C\) の長さ四以下の語，と取る．
+列数は121である．三関係 \(YC-CY\) と式\eqref{ccir-family}の二行の
+それぞれを \(r_i\) とし，行を
+\[
+ (D')^{2-|p|-|q|}p r_i q,\qquad |p|+|q|\le2
+\]
+と取る．これが全関係を張り，行数は \(3(1+6+27)=102\) である．
+\(\theta=0\) と \(\mu=0\) のそれぞれで，他の七係数を独立変数に保つと，
+両行列の有理関数体上の階数はともに85となる．
+
+この有限計算の再現法を明記する．\(D'\) を省いた辞書で各行を保持し，
+行と列の非零数を \(r,c\)，成分 \(v\ne0\) の単項式数を \(m\) とする．
+\((r-1)(c-1)(5m-4)\) が最小の成分を選び，
+その行を \(P\)，列を \(j\) とし，他の各行 \(Q\) で \(Q_j\ne0\) なら
+\(Q\gets vQ-Q_jP\) とする．零行と使用済み行を除くと，両場合とも
+85回で空になる．全手順は \texttt{verify\_commutative\_ci.py} の
+\texttt{generic\_rank} に示す．各段は分数体での消去であるが，演算は
+整数係数多項式の加減乗算だけで，標本点での階数を用いていない．
+従って全ての86次小行列式は恒等的に零であり，
+例外係数を含む全特殊化で \(\dim A_4\ge121-85=36\) となる．
+\end{proof}
+
+\begin{corollary}[有効局所閉性と最適内部次数四]
+\label{ccir-effective}
+正則な二次形式の鉛筆と六関係持上げを同時に動かした入射空間で，
+標準AS正則locusは有効局所閉である．\textup{(F)} の下では
+\[
+ A\text{ が標準AS正則}
+ \quad\Longleftrightarrow\quad \dim A_4=35
+ \quad\Longleftrightarrow\quad E\in U_4.
+\]
+右端は命題\ref{prop:fd-open}の内部次数四までのbar条件である．
+この全族での一様なbar判定の最小内部次数は四である．
+\end{corollary}
+\begin{proof}
+\textup{(F)} は関係行列の階数条件と対合の行列式条件で有効局所閉である．
+旗多様体 \(\operatorname{Fl}(1,2;V)\) 上の標準束を \(L\subset M\) とすると，
+\textup{(P)} の失敗は \(LM=ML=0\) の閉集合の射影である．
+射影性により閉であり，各標準chartでの消去と可構成集合の演算で
+有効に記述できる．また定理\ref{ccir-main}と命題\ref{ccir-defect}より，
+正則なら \(\dim A_4=35\)，失敗すれば \(\dim A_4\ge36\) である．
+従って \(\dim A_4\le35\) という一つの階数開条件に置き換えられる．
+
+内部次数四までbarホモロジーが対角上だけにあれば，
+対角部 \(\Tor^E_j(\kk,\kk)_j=A_j^*\) と各次数のEuler標数により
+\[
+ \sum_{j=0}^{4}(-1)^j(\dim A_j)t^j
+ \equiv H_E(t)^{-1}=(1+t)^{-4}\pmod {t^5}.
+\]
+実際，対角部は隣接する各二因子の乗法核の共通部分であり，
+bar鎖群の交代和は \(\sum_i(-1)^i(H_E-1)^i\) である．
+従って \(E\in U_4\) なら \(\dim A_4=35\) となる．逆は定理による．
+二次代数では \(\Tor_1,\Tor_2\) がそれぞれ生成元と最小関係なので，
+内部次数三までは自動的に対角上にある．次の例が四の必要性を示す．
+なお四次での唯一の対角外候補は \(\Tor^E_3(\kk,\kk)_4\) であり，
+同じEuler標数によりその次元は \(\dim A_4-35\) である．
+\end{proof}
+
+\begin{corollary}[商の指定を外した適用範囲]
+\label{ccir-unmarked}
+四生成元六二次関係の通常graded代数について，関係空間の
+\(\operatorname{Sym}^2(V^*)\) への像を \(Q\) とする．
+\(\dim Q\le1\)，または \(\dim Q=2\) で共通の一次因子がないとき，
+定理\ref{ccir-main}と系\ref{ccir-effective}の判定が適用できる．
+この範囲は定理の指定商が存在する範囲と一致する．
+\end{corollary}
+\begin{proof}
+指定商の存在は \(Q\) が正則な鉛筆に含まれることと同値である．
+多項式環の二つの独立な二次式が正則列をなすことは共通因子がないことと
+同値であり，一つの非零二次式にはその因子を共有しない二次式を追加できる．
+判定自体には鉛筆の選択が残らない．
+\end{proof}
+
+\begin{example}[完全対合を持ち二生成自由代数に全射する双対]
+\label{ccir-negative}
+\(S=\kk[X,Y,C,D']/(C^2+YD',(D')^2+XC)\) とする．
+二つの階数三の二次式は既約かつ独立である．その双対のClifford代数で
+\(a,b,c,d\) を双対基底とし \(h=c^2,\ s=d^2\) と取ると，
+\(bd+db=h,\ ac+ca=s\) である．重根の場合の二切断
+\(a\wedge b,\ a\wedge d-b\wedge c\) を加えると
+\[
+ E=\kk\langle a,b,c,d\rangle/
+ (a^2,b^2,ab,ba,ad+da,bc+cb,ad-bc,cd+dc,ac+ca-d^2,bd+db-c^2).
+\]
+このとき \textup{(F)} が成立するが，\(\langle a,b\rangle^2=0\)
+なので \(A=E^!\) は二生成自由代数に全射する．
+実際 \(\dim A_4=38\) であり，\(\dim\Tor^E_3(\kk,\kk)_4=3\) となる．
+特に \textup{(F)} だけから正則正規列やKoszul性は従わない．
+\end{example}
+\begin{proof}
+語を \(a<b<c<d\) の辞書式昇順に並べて二次関係を全位置へ挿入し，
+行簡約した非pivot列を取る．二次から四次の基底は順に
+\[
+ (ca,cc,da,db,dc,dd),\quad(dcc,dda,ddc,ddd),\quad(dddd)
+\]
+となる．一次は \(a,b,c,d\) の順に取る．四次基底の係数で測った
+次数 \((1,3),(2,2),(3,1)\) の対合行列式は順に
+\(-1/8,-1/64,-1/8\) である．
+計算では，次数 \(j\) の列を語 \(w\) で添字付け，各関係
+\(r=\sum r_{xy}xy\) と \(|p|+|q|=j-2\) に対し
+\((\sum_{pxyq=w}r_{xy})_w\) を行とする．階数は \(10,60,255\) であり，
+対合は基底語を連結して最後の非pivot列へ還元した値である．
+さらに二次の十行の核の基底を六関係として同じ四次計算をすると階数218となる．
+この有理数計算は
+\texttt{code/verify\_commutative\_ci.py} で再現できる．
+\end{proof}
