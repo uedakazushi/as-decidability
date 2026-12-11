@@ -18,6 +18,12 @@ Artin–Small–Zhang Theorem0.1/Proposition2.2/Lemma3.3、Stacks Tag00IP、McCu
 
 81個のTeXファイル、922個の一意なlabel、内部参照と69個の一意なBibキーに欠落がないことを確認した。READMEと研究MD内の148件のローカルリンクも欠落なし。組版の最終状態は下記の組版欄へ記す。
 
+## 関連研究への反映の確認
+
+数学の固定出典はas-decidability 2eb174b56f8ca7f215183735797fbdc8e178419dである。nc-p3/main 9ccbf82c95696f6282a6e204970c16777ba50f1cの独立入力ノートv12・閲覧module v13と、as4/main ec79c94a7be50e77a71a87b8c09955dd6dbb59edの独立入力ノートv1・READMEを保存し、各二文書の遠隔全文一致を確認した。
+
+nc-p3では `python3 scripts/check_project.py` と `python3 scripts/check_research_structure.py` および差分検査が正常。新入力の4ソース・11ラベルを確認した。as4では出典の15ラベル、既存の有限atlas・可構成性・開性・cutoffの5ラベルとREADME導線を確認した。いずれも既存の本文・STATE・課題キュー・計算コードは変更しておらず、対象側の全数学検証・再組版を実行したという記録ではない。対象の保存とhubの反映は別に確認する。
+
 ## 研究方針評価で確認した範囲
 
 現行PLAN・README・NOTES・原稿の該当節と一次資料を読み、一般の全対象被覆、特殊な商を持つ全候補の認識、公表候補の新規性を区別して優先順位を再評価した。`elliptic-obstruction.tex`の一頂点のann対応、有限filtrationからの周期点、全二平面とcolonによる無限filtrationをrootと独立担当が読解した。`ea-nontorsion`の還元5・17による非捩れ性の証明もrootが再読した。これは形式証明や全369頁の再監査ではない。
