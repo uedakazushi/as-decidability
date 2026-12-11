@@ -1,8 +1,8 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.32。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-11 / v0.33。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
-## 二重二次曲線の全束列・双対構造と既知の斉次化sl₂
+## 二重二次曲線の全束列・双対構造と有限認識
 
 Dave Bayer and David Eisenbud, *Ribbons and their canonical embeddings*, Transactions of the American Mathematical Society 347 (1995), no. 3, 719–756。[著者公開本文](https://www.math.columbia.edu/~bayer/papers/Ribbons_BE95.pdf)のTheorem 1.2（PDF p.8）、Proposition 4.1（PDF p.22）と§4の束の貼合せを直接確認した。ribbonの平方零拡大をExt¹(Ω_C,J)で記述し、P¹上のPicard群を計算する。C=P¹、J=O(−2)ではExt¹=H¹(O)=0、H¹(J)=Cなので、抽象的にはsplitで制限次数を固定した束は加法一母数となる。これらの幾何自体は既知結果であり、本稿`rdp-split-ribbon`は必要な特殊化とČech座標を記す。
 
@@ -14,7 +14,21 @@ Lieven Le Bruyn and S. P. Smith, *Homogenized sl(2)*, Proceedings of the America
 
 **graded skew Clifford認識の訂正。** Cassidy–Vancliffの2010年論文Theorem 4.2は、既に得たgraded skew Clifford表示に対応する二次式系のnormalizing性とbase-point-free性による認識である。[2014年訂正本文](https://bpb-us-e1.wpmucdn.com/websites.uta.edu/dist/0/5123/files/2022/10/scliff-cor.pdf)、*JLMS* 90(2), 631–636、[DOI:10.1112/jlms/jdu030](https://doi.org/10.1112/jlms/jdu030)のDefinitions 1–2、Proposition 10、Corollary 11を確認した。base pointにはfat point moduleも含める必要があり、四変数では点スキームの空性だけでは足りない。有限次元性との同値にはnormalizing列の仮定がある。この結果から、任意のribbon持上げがその表示・正規列を持つとは結論しない。既存のordinary Clifford Theorem 1.1の適用は別のもので、今回の訂正により取り消す内容はない。
 
-nc-p3公開固定版9d0c3a58092f11f13641efa5d7ac1c0718b1fc42の[既存ribbon定理](https://github.com/uedakazushi/nc-p3/blob/9d0c3a58092f11f13641efa5d7ac1c0718b1fc42/sections/ribbon_and_graph_recognition.tex)、`thm:conic-ribbon-as`と`computations/verify_ribbon_trace.py`も読解した。split/Picard群、交互二束列のKoszul性、基点自由鉛筆からのAS構成は対象側で既に持つ。本稿の任意束列の明示双対と切断前の障害は別の入力であり、対象の鉛筆層の全認証を取り消さず、全AS持上げを尽くすとも解釈しない。対象の全依存・全分類の監査は行っていない。
+nc-p3公開固定版9d0c3a58092f11f13641efa5d7ac1c0718b1fc42の[既存ribbon定理](https://github.com/uedakazushi/nc-p3/blob/9d0c3a58092f11f13641efa5d7ac1c0718b1fc42/sections/ribbon_and_graph_recognition.tex)、`thm:conic-ribbon-as`と`computations/verify_ribbon_trace.py`も読解した。split/Picard群、交互二束列のKoszul性、基点自由鉛筆からのAS構成は対象側で既に持つ。本稿の任意束列の明示双対・切断前の障害・以下の通常graded認識とは、構成の向きと適用範囲を区別する。対象の鉛筆層の認証は保持し、その全依存・全分類の監査を済ませたとはしない。
+
+### Hu–MoriとHe–Ye：Clifford完全交叉・変形の適用範囲
+
+Haigang Hu and Izuru Mori, *Clifford quadratic complete intersections*, Mathematische Zeitschrift 308 (2024), article 30（`HM24`）。[出版社](https://link.springer.com/article/10.1007/s00209-024-03575-9)で書誌を確認し、[arXiv:2302.04446v3](https://arxiv.org/pdf/2302.04446v3)のDefinition 2.6、Proposition 3.23、Remark 3.27、Theorem 3.28を直接読解した。Theorem 3.28は、n変数・長さrのClifford二次完全交叉と、n変数・長さn−rの可換二次完全交叉を二次双対で対応させる。前者は、Noether・AS正則でHilbert級数(1−t)⁻ⁿのClifford ambientを、**そのambientの中心に最初から属する**二次正則列で割るという定義である。Remark 3.27は、各先行切断後に初めて中心となる逐次中心列との違いを明記する。Proposition 3.23の独立な中心二次元の正則性も、正則Clifford ambientへの主張であり、任意の商へ移さない。
+
+この双対性から、可換二重二次曲線S₀=C[x,y,z,w]/(w²,xz−y²)の双対D₀自体は既知のClifford二次完全交叉に属する。d≠0ではD_dの双対S(d)が非可換なので、同じ対応をD_dに適用する仮定が満たされない。一方、S₀に二次式を加えた有限可換完全交叉Fから得る全射は **F!→D₀** であり、本稿の **A→S₀とD₀→E=A!** という認識とは向きが異なる。一般のsection algebra Sから有限商Fを取って双対化する場合も同様である。逐次中心性を区別する具体例はD₀/(h,s−XY)：hを殺した後ではs−XYが中心正則だが、商にはW²=XY≠0が残る。本稿の直接PBW証明で得るこの商は、HM24のCorollary 3.24がいう長さnの同一ambient中心切断の唯一の商である外積代数とは異なる。
+
+Ji-Wei He and Yu Ye, *Clifford deformations of Koszul Frobenius algebras and noncommutative quadrics*, Algebra Colloquium 31 (2024), 63–82（`HY24`）。出版情報はHM24の出版社掲載文献と照合し、[arXiv:1905.04699v2](https://arxiv.org/pdf/1905.04699v2)のDefinition 2.1、Proposition 2.2、Lemma 2.8、Lemma 3.3を直接確認した。出発点E=T(V)/(R)には**KoszulかつFrobenius**を仮定し、(θ⊗1−1⊗θ)(V⊗R∩R⊗V)=0を満たすθ:R→kから定数項PBW変形E(θ)を作る。その随伴次数代数はEで、Frobenius対合も濾過を通じて持ち上がる。θと双対の中心二次元の対応はLemma 2.8である。これはZ/2次数を持つ濾過変形の理論であり、任意の次数付きFrobenius商のKoszul性を導く定理ではない。
+
+### 本稿の四次認識と既知模型の区別
+
+[ribbon-frobenius-center.tex](../papers/sections/ribbon-frobenius-center.tex)の`rfc-center-rank-bound`は、通常gradedのD₀の任意の二次二切断について、四次までの次元14641と完全対合から中心二次像の階数が1以下になることを直接証明する。`rcc-central-line-recognition`の逐次正則正規列の回復と組み合わせ、`rfc-all-graded-lifts-recognition`はS₀への全六関係持上げを四次までで認識し、`rfc-locally-closed-as-locus`はそのAS locusの有効な局所閉性を与える。E₅=0は入力せず帰結とする。Clifford完全交叉の既知の双対性、正規切断によるKoszul降下、Koszul–Frobenius対応は既知原理として使い、中心像の階数制限と全二切断の低次数認識は本文の証明を参照する。任意のindexed持上げやd≠0の全二切断への同じ認識は未証明であり、幅4の最適性とこの全認識の新規性は未確定である。
+
+`rcc-complete-h-cut`が扱うh=Y²を殺す許容枝は、標識を忘れると既知模型へ帰着する。d≠0ではu=0であり、primalのx,y,zをそれぞれ(p/d)w、(q/2d)w、(r/d)wだけ平行移動すると、既知の斉次化U(sl₂)となる。d=0では、u=v=0は四変数多項式環、u=0かつv≠0は第一Weyl代数の斉次化と一変数多項式環のテンソル積である。u≠0ならu=(1,0,0)へ正規化してτ=r=0となり、y−pw,z−qwが中心なのでJordan平面と二変数多項式環のテンソル積を得る。これらは本稿の関係式の座標変換による同定であり、新しいAS代数族の発見とは扱わない。この模型への帰着はh切断の枝だけのもので、他の中心直線を含む全持上げの同型分類ではない。
 
 ## Ajitabh–Smith–Zhang (1999)：正規正則元とReesの補題
 

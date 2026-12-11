@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.32}
+\date{2026年12月11日\quad v0.33}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -92,8 +92,15 @@ AS性を認識でき，固定周期のAS locusは有効な局所閉集合とな�
 隣接係数が一致しない位置の三次元数は20から16へ落ちる．
 一方，一定差分の普遍双対は二次中心二元上自由階数16の素環であり，
 通常の正規冪零元を持たない．差分零ではindexedな平方零正規一次族も存在しない．
-このため四重直線の零化子法は直接には移らず，二切断後の構造回復が新たな証明義務となる．
-二重二次曲線への全六関係持上げの有限認識は未解決である．
+四重直線の零化子法は直接には移らないが，二切断後の最高次数対合から正規構造を回復する．
+可換な二重二次曲線への通常の次数付き六関係持上げについて，
+双対の四次までの次元列 \((1,4,6,4,1)\) と次数4への完全対合が
+AS正則性の必要十分条件となる．有限次元性や五次以降の消滅は仮定しない．
+切断された中心二次空間の像の階数をNakayama自己同型により一以下に抑え，
+Clifford乗法のノルムから逐次正則正規切断を構成する．
+従って全持上げのAS locusは \(\operatorname{Gr}(2,8)\) の有効な局所閉集合である．
+また任意の一定差分について，第一中心平方を殺す全有限切断のAS条件を明示する．
+非零差分の残る切断と任意のindexed持上げの全認識は未解決である．
 
 明示的な一変数・二変数族では，全AS locusを決定し，
 正しいFrobenius候補内の最適な一様内部次数cutoffが七であることを証明する．
@@ -678,7 +685,33 @@ double extensionの既知定理\cite[Theorem~0.1(a),(b)]{ZZ09}の帰結として
 （命題\ref{rdo-normal-linear-pairs}）．
 さらに平方零元 \(XY\) の右零化子が両側でないことを具体的に示す．
 これは普遍双対の障害であり，二切断後の有限Frobenius商の非Koszul性を意味しない．
-任意の六関係持上げを覆う認識には，切断後に生じる正規構造や別の有限証明書が必要である．
+この障害を越えるため，切断後の最高次数対合から正規構造を回復する．
+\(h=Y^2\) を殺す全有限切断は
+\[
+ E=D_d/(h,W^2+uW+v),\qquad
+ u=aX+bY+cZ,\quad v=pXY+qXZ+rYZ
+\]
+と書け，そのAS条件は \(da=db=dc=0\)，\(ar-bq+cp=0\) である
+（定理\ref{rcc-complete-h-cut}）．
+差分零では \(h\) を殺すという仮定も除ける．
+次数四で切ったFrobenius代数のNakayama自己同型を直交標準形に帰着し，
+中心二次像の階数が二となる全場合を排除する
+（定理\ref{rfc-center-rank-bound}）．
+次いでClifford代数の三次乗法と二次元部分空間のノルムを用い，
+中心正則切断と第二の正則正規切断を回復する
+（定理\ref{rcc-central-line-recognition}）．
+これにより \(S_0=\kk[x,y,z,w]/(w^2,xz-y^2)\) への全ての通常の次数付き
+六関係持上げについて，双対の四次までの次元列 \((1,4,6,4,1)\) と
+次数4への全対合の完全性だけでAS性を認識できる
+（系\ref{rfc-all-graded-lifts-recognition}）．
+五次以降の消滅，Koszul性，切断の正規性は結論である．
+全切断平面のGrassmann多様体上で，三次・四次の関係挿入行列の階数と
+対合の行列式がAS locusを有効な局所閉集合として定める
+（系\ref{rfc-locally-closed-as-locus}）．
+\path{code/recognize_commutative_ribbon_lift.py}は有理係数の二切断を入力し，
+この必要十分条件を厳密線型代数で実行する．
+この認識は通常の次数付き \(d=0\) の全持上げについてであり，
+任意のindexed持上げや非零差分の全持上げには拡張していない．
 
 証明書を忘れた像と指定候補族内の補集合は有効可構成であるが，
 補集合を非ASとは結論しない．特に二次族の周期制約は残り，
@@ -865,6 +898,18 @@ graded skew Clifford代数の認識\cite[Theorem~4.2]{CV10}を用いるには，
 四変数ではpoint moduleだけでなくfat point moduleも排除する．
 この定理だけから二重二次曲線への任意の持上げの正規性は得られない．
 通常のClifford代数に対する同論文Theorem~1.1の既存の適用とは区別する．
+Hu--MoriのClifford二次完全交叉\cite[Definition~2.6, Theorem~3.28]{HM24}では，
+切断列の全元が周囲のClifford量子多項式環で同時に中心となることを要求する．
+同定理により \(D_0=S_0^!\) 自体は既知のClifford二次完全交叉に属するが，
+本稿で回復する第二切断は第一商での正規元であり，この既知の分類へ直ちには入らない．
+同論文Remark~3.27も周囲での中心性と逐次中心性を区別する．
+また \(S_0\) を更に二次切断して有限商を作る既知の構成を双対化した
+\(P\twoheadrightarrow D_0\) と，本稿の \(A\twoheadrightarrow S_0\)，
+すなわち \(D_0\twoheadrightarrow A^!\) とは向きが異なる．
+He--YeのClifford変形\cite[Definition~2.1, Proposition~2.2]{HY24}は，
+初めからKoszulなFrobenius代数のPBW変形を扱うため，
+任意の有限二次Frobenius商のKoszul性を与えるものではない．
+本稿の具体的な二重二次曲線の全持上げ認識の既出性と，幅4の最適性は未確認である．
 Noether仮定を置かないFrobenius双対によるAS正則性の判定は
 \cite[Corollary~D]{LPWZ08}にもあり，この対応自体を新規成果としない．
 高次数の議論はCassidy--Shelton\cite[\S6, (6.1), (6.2)]{CS08}の左右の
@@ -961,6 +1006,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/fourfold-lift-classification}
 \input{sections/ribbon-dual-presentation}
 \input{sections/ribbon-dual-obstruction}
+\input{sections/ribbon-central-cut}
+\input{sections/ribbon-frobenius-center}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}
@@ -1219,9 +1266,14 @@ PBW性とAS性を認識でき，存在域は対角に等しい．全持上げの
 一定差分の普遍双対は素環であり，四重直線で用いた正規冪零元を持たない．
 差分零のindexed正規一次族の排除と，\(XY\) の零化子が両側でない例から，
 切断前の同じ零化子商を使う方法には具体的な障害がある．
-次は二つの追加関係を課した有限Frobenius商での中心像の階数，
-新たに生じる正規族と零化子の両側性を有限行列で層別化する．
-標準六関係持上げの三次認識を，任意の六関係持上げの認識とは区別する．
+一方，差分零の通常の次数付き持上げでは，四次までの完全対合から
+中心像の階数を一以下に抑え，逐次正則正規切断を回復できた．
+系\ref{rfc-all-graded-lifts-recognition}はこの商への全六関係持上げを幅4で認識する．
+最高次数対合を落とすと，同じ四次までの次元列を持つ非AS候補が残る．
+任意の一定差分で \(Y^2\) を殺す枝も定理\ref{rcc-complete-h-cut}で閉じた．
+次は非零差分での他の中心方向と中心像階数二を調べ，
+位置依存の切断で同じ構造回復が可能かを決定する．
+通常graded認識をindexed同型分類や全四次元AS候補の被覆とは区別する．
 次数保存を外した全束列のKoszul性は偽であり，
 三成分の反例は速い19/20小行列式条件も通過するので，この条件を独立に保持する．
 二次族が覆えない最小周期4の対象には，高次正規切断の証明書を併用する．

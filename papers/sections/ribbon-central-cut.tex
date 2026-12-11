@@ -1,0 +1,360 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.33
+\subsection{中心平方を殺すribbon双対の全二切断}
+\label{rcc-section}
+
+一定差分のribbon双対 \(D_d\) に二つの独立な二次関係を加えた
+\(E=D_d/(L)\)，\(L\subset(D_d)_2\)，\(\dim L=2\) を考える．
+前節では切断前の双対に非零な正規冪零元がないことを示したが，
+本節では \(Y^2\) を殺す全ての切断について，有限性，Hilbert級数，
+Frobenius性，Koszul性を決定する．
+切断前の素性を切断後へ移さず，生じる外積部分を直接用いる．
+さらに差分零では，Clifford代数の三次乗法と最高次数対合を用いて，
+中心像の階数が一次元以下となる全Frobenius切断を認識する．
+
+\begin{lemma}[中心像の階数零と第一中心平方の切断]
+\label{rcc-center-zero}
+\(h=Y^2\)，\(s=W^2\) とし，
+\(\rho=\dim\operatorname{im}(\kk h+\kk s\to E_2)\) と置く．
+\(\rho=0\) なら \(L=\kk h+\kk s\) であり，
+\(E=D_d/(h,s)\) は定理\ref{rdp-canonical-lift}の有限Koszul Frobenius双対である．
+
+\(h\in L\) と仮定し，\(C_d=D_d/(h)\) と置く．
+\(C_d\) の標準語は
+\[
+ X^aY^bZ^cW^e,\qquad a,b,c\in\{0,1\},\quad e\geq0
+\]
+である．第二の二次関係を \(\bar f\in(C_d)_2\) とすると，
+\(C_d/(\bar f)\) が有限次元であることは，\(\bar f\) の \(W^2\) 係数が
+零でないことと同値である．そのときスカラーを正規化して一意に
+\begin{equation}
+\label{rcc-monic-cut}
+ f=W^2+uW+v,\qquad
+ u=aX+bY+cZ,\quad v=pXY+qXZ+rYZ
+\end{equation}
+と書ける．
+さらに \(W^2\) 係数が零の場合は，商の全ての正次数成分の次元が2以上である．
+従って有限次元性を仮定しなくても，四次成分が一次元ならこの正規化が可能である．
+\end{lemma}
+
+\begin{proof}
+\(D_d\to E\) の二次核はちょうど \(L\) である．
+中心像が零なら独立な \(h,s\) がともに \(L\) に入るので最初の主張を得る．
+\(h\) は中心正則元であり，命題\ref{rdp-moving-casimir}の自由基底から
+\(C_d\) の表示された標準語と
+\[
+ H_{C_d}(t)=\frac{(1+t)^3}{1-t}
+\]
+が従う．\(U=\kk X+\kk Y+\kk Z\) が生成する部分代数は \(\bigwedge U\) である．
+
+\(W^2\) 係数が零なら，\(X,Y,Z\) を零とする写像は
+\(C_d/(\bar f)\twoheadrightarrow\kk[W]\) を与えるので有限次元でない．
+より強い次数ごとの評価のため，この場合の \(\bar f=uW+v\) に対して
+\(\phi(u)=0\) となる非零の \(\phi\in U^*\) を選ぶ．
+\(x\in U\) を \(\phi(x)\epsilon\) に，\(W\) を \(W\) に写すと，
+\[
+ C_d/(\bar f)\twoheadrightarrow
+ \kk\langle\epsilon,W\rangle/(\epsilon^2,W\epsilon+\epsilon W)
+\]
+を得る．外積二次部分と差分 \(d\) を含む全二次補正が零に写り，
+\(uW\) も \(\phi(u)=0\) により消える．
+右辺の各正次数の基底は \(W^n,\epsilon W^{n-1}\) なので所要の下界を得る．
+係数が零でなければ，\(W^2\mapsto-uW-v\) を元の還元則へ加える．
+語長，\(W\) の総数，辞書式順序 \(X<Y<Z<W\) の順に比較すると，
+全ての還元が停止する．従って指数が全て \(0,1\) の十六語が商を張り，
+曖昧さの解消をまだ仮定せず有限次元性を得る．
+\end{proof}
+
+\begin{theorem}[\(Y^2\) を殺す全有限切断の認識]
+\label{rcc-complete-h-cut}
+任意の \(d,a,b,c,p,q,r\in\kk\) について，
+\(E=D_d/(h,f)\) を式\eqref{rcc-monic-cut}で定め，
+\[
+ \tau=ar-bq+cp
+\]
+と置く．次は同値である．
+\begin{enumerate}
+ \item \(E\) はHilbert級数 \((1+t)^4\) のFrobenius代数である．
+ \item \(\dim E_3=4\) である．
+ \item \(da=db=dc=0\) かつ \(\tau=0\) である．
+ \item \(f\) は \(C_d\) の通常の正規元である．
+\end{enumerate}
+これらが成り立つとき，\((h,f)\) は \(D_d\) の逐次正則正規列であり，
+\(E\) は二次PBWかつ左右Koszulである．
+その二次双対 \(A=E^!\) は四次元二項係数型AS正則で，
+元のribbon切断代数 \(S(d)\) へ全射する．
+
+中心の二次像の階数は，\(u=v=0\) の場合に零，それ以外の場合に一である．
+従ってこの定理は中心像が零となる唯一の切断と，
+中心核がちょうど \(\kk h\) である全ての有限切断を含む．
+\end{theorem}
+
+\begin{proof}
+まず \(f\) は係数に関係なく \(C_d\) で左右正則である．
+実際，\(W\) の個数による濾過の随伴次数代数は
+\[
+ (\bigwedge U)[W;\sigma],\qquad \sigma|_U=-1
+\]
+であり，\(f\) の先頭形 \(W^2\) はその左右正則元である．
+各通常次数で有限な濾過を用いて正則性を持ち上げる．
+
+\(\dim(C_d)_3=8\) であるから，\((2)\) の下で
+\((f)_3=f(C_d)_1+(C_d)_1f\) は四次元である．
+左右正則性により各和因子も四次元なので
+\[
+ f(C_d)_1=(C_d)_1f.
+\]
+次数一生成性から \(fC_d=C_df\) を得る．従って \((2)\Rightarrow(4)\) である．
+
+正規性を満たすとき，\(f\ell=\nu(\ell)f\) で定まる一次線型写像を考える．
+\(W\) の最高次数を比較すると
+\[
+ \nu(X)=X,\quad \nu(Y)=Y,\quad \nu(Z)=Z,\quad \nu(W)=W+2u
+\]
+でなければならない．\(C_d\) における実際の交換子は
+\begin{equation}
+\label{rcc-normality-defects}
+ [f,X]=-dc\,XYZ,\qquad
+ [f,Y]=2db\,XYZ,\qquad
+ [f,Z]=-da\,XYZ
+\end{equation}
+である．\(XYZ\ne0\) より \(du=0\) が従う．
+さらに
+\[
+ fW-(W+2u)f
+ =-2\tau XYZ+daXYW+2dbXZW+dcYZW
+\]
+なので \(\tau=0\) となる．これが \((4)\Rightarrow(3)\) を示す．
+逆にこの四条件が成り立てば，以上の四恒等式は
+\(f\ell=\nu(\ell)f\) を与える．
+\(U\) を固定して \(W\mapsto W+2u\) とする写像は，
+外積関係と \(WU+UW\) の関係を保ち，逆写像は \(W\mapsto W-2u\) である．
+従って \(\nu\) は \(C_d\) の自己同型であり，\(f\) は正規である．
+第一の切断 \(h\) の中心正則性と，既に示した \(f\) の正則性から，
+逐次正則正規列の主張も従う．
+
+次に全次数の性質を直接示す．十個の二次還元則の重なりは二十個あり，
+既存の十六個は零，追加された四個の左優先還元と右優先還元の差は
+\begin{equation}
+\label{rcc-critical-residuals}
+\begin{array}{c|l}
+ WWX&dc\,XYZ\\
+ WWY&-2db\,XYZ\\
+ WWZ&da\,XYZ\\
+ WWW&2\tau XYZ-daXYW-2dbXZW-dcYZW
+\end{array}
+\end{equation}
+となる．\((3)\) の下では全て零なので，Diamond lemmaから十六語の
+PBW基底を得る．従ってHilbert級数は \((1+t)^4\) で，左右Koszulである．
+\(W\) の個数による濾過では随伴次数代数が四生成元の外積代数となるから，
+最高次数への左右対合は完全である．これにより \((3)\Rightarrow(1)\) を得る．
+\((1)\Rightarrow(2)\) はHilbert級数から従う．
+Koszul--Frobenius対応により二次双対 \(A\) はAS正則であり，
+\(E\) が \(D_d=S(d)^!\) の二次商であることから \(A\twoheadrightarrow S(d)\) を得る．
+
+最後に \(h\) は零に写り，\(s\) が零に写るのは
+\(s\in\kk h+\kk f\) の場合，すなわち \(u=v=0\) の場合に限る．
+\end{proof}
+
+\begin{corollary}[全有限切断の厳密なHilbert級数]
+\label{rcc-hilbert-strata}
+上の全ての有限切断について，Hilbert級数は正確に
+\[
+ H_E(t)=
+ \begin{cases}
+ 1+4t+6t^2+4t^3+t^4&du=0,\ \tau=0,\\
+ 1+4t+6t^2+3t^3&du=0,\ \tau\ne0,\\
+ 1+4t+6t^2+2t^3&du\ne0
+ \end{cases}
+\]
+となる．特に許容される係数集合は
+\[
+ V(da,db,dc,ar-bq+cp)\subset\mathbb A^7_{d,a,b,c,p,q,r}
+\]
+であり，この有限切断の全族の中では二次・三次の計算だけでAS持上げを認識できる．
+\end{corollary}
+
+\begin{proof}
+長さ三の標準語は \(XYZ,XYW,XZW,YZW\) の四つである．
+64語のうち還元可能な60語について一つずつ還元関係を選ぶと，
+その60関係は停止順序に関して三角的で独立である．
+残る重なりの関係を消去したものは
+式\eqref{rcc-critical-residuals}の四行で尽くされる．
+\(du\ne0\) なら初めの三行は \(XYZ\) の一次元を張り，
+最後の行は \(XYW,XZW,YZW\) に非零係数を持つので階数2である．
+\(du=0\) なら階数は \(\tau\ne0\) のとき1，\(\tau=0\) のとき0となる．
+悪い二つの場合は \(XYZ=0\) が従い，唯一の四次標準語 \(XYZW\) も零となる．
+次数五以上の標準語は存在しない．これで全Hilbert級数を得る．
+\end{proof}
+
+\begin{lemma}[一変数中心上のClifford切断]
+\label{rcc-clifford-central-line}
+四次元ベクトル空間 \(V\) 上の二次形式 \(q\) の階数を3または4とし，
+その対称双線型形式を \(B_q\) とする．
+\[
+ C=\kk[h]\langle V\rangle/
+ (xy+yx-2B_q(x,y)h),\qquad \deg V=1,\quad\deg h=2
+\]
+を考える．\(C\) は \(\kk[h]\) 上の通常のClifford基底を持つものとする．
+\(0\ne f\in C_2\) とし，\(E=C/(f)\) が
+\[
+ \dim E_3=4,\qquad \dim E_4=1,
+ \qquad E_1\times E_3\longrightarrow E_4\text{ が非退化}
+\]
+を満たすなら，\(f\) は \(C\) の左右正則正規元である．
+\end{lemma}
+
+\begin{proof}
+\(q\) の階数が正なので，ある一次元の平方は \(h\) の非零スカラー倍である．
+従って \(C\) は次数一生成である．Clifford基底を外積の反対称化によって取ると
+\[
+ C_2=\bigwedge^2V\oplus\kk h,\qquad
+ C_3=\bigwedge^3V\oplus hV.
+\]
+\(f=\omega+\alpha h\) と書く．
+\(T_\omega(x)=\iota_x\omega\) を \(B_q\) による縮約とすると，
+\(C_1f+fC_1\) は
+\begin{equation}
+\label{rcc-clifford-cubic-images}
+ x\longmapsto(\omega\wedge x,\alpha x),\qquad
+ x\longmapsto(0,T_\omega(x))
+\end{equation}
+の像の和として記述される．ここでは第二成分の因子 \(h\) を省略した．
+\(C_3\) は八次元，\(E_3\) は四次元なので，この像の和の次元は4である．
+
+\(\omega=0\) なら \(\alpha\ne0\) であり，\(f=\alpha h\) は
+中心正則元なのでよい．\(\omega\ne0\) とする．
+四次元で二ベクトル \(\omega\) の階数は2または4である．
+階数4なら \(x\mapsto\omega\wedge x\) は同型であり，
+縮約 \(T_\omega\) の階数は \(B_q\) の階数，すなわち3以上である．
+式\eqref{rcc-clifford-cubic-images}の像は少なくとも七次元となり矛盾する．
+従って \(\omega=u\wedge v\) と書ける．以下では
+\[
+ U=\kk u+\kk v,\qquad
+ Q_u=q(u),\quad Q_v=q(v),\quad b=B_q(u,v),\qquad
+ N=\alpha^2+Q_uQ_v-b^2
+\]
+と置く．\(u\wedge v=uv-bh\) であるから
+\begin{equation}
+\label{rcc-clifford-norm}
+ f=uv+(\alpha-b)h,
+ \qquad f(\alpha h-\omega)=(\alpha h-\omega)f=Nh^2.
+\end{equation}
+この式は \(vu=2bh-uv\)，\(u^2=Q_uh\)，\(v^2=Q_vh\) から直接従う．
+
+\paragraph{二平面が二次形式の根基を含む場合．}
+\(U\cap\operatorname{rad}(B_q)\ne0\) とする．
+根基は高々一次元なので，この場合はその次元が1であり，
+\(T_\omega\) の像は \(U\) 内の一次元空間である．
+一方 \(x\mapsto\omega\wedge x\) の核は \(U\)，階数は2である．
+式\eqref{rcc-clifford-cubic-images}の像の次元は，
+\(\alpha=0\) なら \(1+2=3\)，\(\alpha\ne0\) なら
+\(1+2+\dim(U/\operatorname{im}T_\omega)=4\) となる．
+従って仮定から \(\alpha\ne0\) である．
+\(q|_U\) の行列式が零なので \(N=\alpha^2\ne0\) を得る．
+ここでは根基を含む \(U\) の中のもう一つの方向が非等方であるとは仮定しない．
+
+\paragraph{二平面と根基が交わらない場合．}
+今度は \(U\cap\operatorname{rad}(B_q)=0\) とする．
+縮約の像は \(U\) 全体となるので，交換子
+\(xf-fx=2hT_\omega(x)\) から
+\[
+ hU=0\qquad\text{in }E
+\]
+が従う．\(u,v\) を \(V\) の基底 \(u,v,r_1,r_2\) へ延ばす．
+\(uv=(b-\alpha)h\) と \(hU=0\) により，\(E_3\) は
+\[
+ ur_1r_2,\quad vr_1r_2,\quad hr_1,\quad hr_2
+\]
+で張られる．例えば \(\bigwedge^3V\) の残りの二つの成分は
+\(uvr_j\) を用いて表し，この関係で \(hr_j\) と \(hV\) の項へ移せる．
+基底の直交性は必要ない．
+この四つの生成元に対する \(U\) からの積は，後の二つでは零で，前の二つでは
+\begin{equation}
+\label{rcc-top-pairing-block}
+ \begin{pmatrix}
+  Q_u&b-\alpha\\ b+\alpha&Q_v
+ \end{pmatrix}hr_1r_2
+\end{equation}
+となる．行列式は \(N\) である．
+もし \(N=0\) なら，この行列の非零な左核の係数を持つ
+\(0\ne\ell\in U\) は \(E_3\) 全体を左から零化する．
+二次関係で割っても \(E_1=V\) は変わらないので，
+これは仮定した \(E_1\times E_3\) の非退化性に反する．
+\(hr_1r_2\) が零である場合も同じ矛盾が生じるため，
+この元の非零性を先に仮定する必要はない．
+従ってこの場合も \(N\ne0\) である．
+
+\(h\) は \(\kk[h]\) 上のClifford基底から左右正則である．
+式\eqref{rcc-clifford-norm}と \(N\ne0\) より \(f\) も左右正則となる．
+\((f)_3\) は四次元で，左右乗法像 \(fV,Vf\) はそれぞれ四次元だから
+\(fV=Vf\) である．次数一生成性により \(fC=Cf\) を得る．
+\end{proof}
+
+\begin{theorem}[差分零・中心像階数一以下の全Frobenius切断]
+\label{rcc-central-line-recognition}
+\(L\subset(D_0)_2\) を二次元部分空間とし，\(E=D_0/(L)\) の次数
+\(0,\ldots,4\) の次元が \((1,4,6,4,1)\) であり，
+\(E_j\times E_{4-j}\to E_4\) が全て完全であるとする．
+次数五以降の消滅や有限次元性は仮定しない．
+さらに \(\kk h+\kk s\to E_2\) の像の次元が1以下であると仮定する．
+このとき \(L\) には基底 \(c,f\) があり，
+\(c\) は \(D_0\) の中心正則な二次の元，
+\(\bar f\) は \(D_0/(c)\) の左右正則正規な二次の元である．
+従って \(H_E(t)=(1+t)^4\) となり，\(E\) は有限Frobeniusかつ左右Koszulで，
+\(E^!\) は四次元二項係数型AS正則代数となる．
+\end{theorem}
+
+\begin{proof}
+像の次元が零の場合は補題\ref{rcc-center-zero}による．
+一次元なら \(L\cap(\kk h+\kk s)\) は一本の直線である．
+それが \(\kk h\) なら，補題\ref{rcc-center-zero}の四次元数の下界により
+第二切断はmonicにできる．定理\ref{rcc-complete-h-cut}を
+\(\dim E_3=4\) という入力で適用すればよい．
+残る場合は，中心切断を
+\[
+ c=s-\kappa h\qquad(\kappa\in\kk)
+\]
+と正規化する．\(D_0\) は \(\kk[h,s]\) 上自由なので \(c\) は正則であり，
+\(C=D_0/(c)\) は \(\kk[h]\) 上階数16の自由加群となる．
+その四生成元空間における平方の二次形式は
+\[
+ q(\alpha X+\beta Y+\gamma Z+\varepsilon W)
+   =\beta^2-\alpha\gamma+\kappa\varepsilon^2.
+\]
+従って階数は \(\kappa=0\) のとき3，それ以外では4であり，
+反交換関係は補題\ref{rcc-clifford-central-line}のClifford表示を与える．
+\(L\) のもう一つの生成元を \(C\) に写した非零元 \(\bar f\) に同補題を適用すると，
+左右正則性と正規性を得る．仮定の完全対合を使ったのは，
+その補題の \(E_1\times E_3\) の対合の箇所である．
+
+\(D_0\) は定理\ref{rdp-dual-pbw}の二次PBW代数なのでKoszulである．
+\(c\)，次いで \(\bar f\) に補題\ref{snr-koszul-normal-descent}を適用すると，
+\(C\) と \(E\) は左右Koszulとなる．
+二つの正則正規二次切断のHilbert等式から
+\[
+ H_E(t)=(1-t^2)^2H_{D_0}(t)=(1+t)^4
+\]
+である．従って次数五以降は零となり，仮定された四次への完全対合は
+有限代数全体のFrobenius対合となる．Koszul双対性により，
+\(E^!\) は二項係数型AS正則である．
+\end{proof}
+
+\paragraph{仮定の範囲と再現．}
+本節は一定差分 \(d\) で二次核が \(h=Y^2\) を含む場合を尽くし，
+差分零では中心二次像が一次元以下となる全Frobenius切断を認識する．
+差分が非零で中心核が別の直線となる場合，中心二次像が二次元のまま残る場合，
+また位置依存差分の任意の二切断については本節だけでは結論していない．
+特に切断前の \(D_d\) が素環であることから \(f\) の正則性を導いたのではなく，
+\(h\) を殺した後の \(W\) に関する濾過で証明した．
+
+\path{code/verify_ribbon_central_cut.py} は
+\(\mathbb Q[d,a,b,c,p,q,r]\) 上で二十の重なり，四つの残差，
+三次階数の非零小行列式，正規化作用の恒等式を検算する．
+さらにClifford切断のノルム恒等式，最高次数対合の二次行列式，
+二ベクトルの外積写像と，根基を含む場合の三chartの小行列式を確認する．
+全最高次数対合の行列式は，許容イデアル
+\((da,db,dc,ar-bq+cp)\) を法として \(1\) または \(-1\) となることを検証する．
+数値標本から全係数への結論を外挿せず，本文の停止・基底・完全対合の証明と
+多項式恒等式を対応させている．
+この特定の切断族に対する完全な有限認識の新規性は未確定である．

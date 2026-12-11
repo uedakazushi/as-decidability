@@ -1,0 +1,326 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.33
+\subsection{可換二重二次曲線の四次対合が強制する中心像}
+\label{rfc-section}
+
+本節では通常の次数付き代数
+\[
+ S_0=\kk[x,y,z,w]/(w^2,xz-y^2),\qquad D_0=S_0^!
+\]
+だけを扱う．\(D_0\) の表示は式\eqref{rdo-relations}の \(d=0\) であり，
+\(h=Y^2\)，\(s=W^2\) と置く．
+二次二切断の四次までが14641型の完全対合を持つとき，\(h,s\) の像が独立である可能性を
+Nakayama自己同型と最高次数汎函数から排除する．
+これにより，中心一次元を切る前節の認識定理が全候補に適用できる．
+
+\begin{theorem}[四次対合からの中心像の階数制限]
+\label{rfc-center-rank-bound}
+\(F\subset (D_0)_2\) を二次元部分空間とし，
+\(E=D_0/(F)\) の次数 \(0,\ldots,4\) の次元が
+\((1,4,6,4,1)\) であり，次数4への全積対合が完全であるとする．
+このとき
+\[
+ \dim\langle\bar h,\bar s\rangle\leq1,
+ \qquad F\cap\langle h,s\rangle\ne0.
+\]
+切断の正規性，\(E\) のKoszul性・有限次元性・次数5の消滅，
+双対側の整域性は仮定しない．
+\end{theorem}
+
+\paragraph{最高次数汎函数とNakayama自己同型．}
+切断 \(E^{\le4}=E/\bigoplus_{n\ge5}E_n\) は，仮定の完全対合により
+次数付きFrobenius代数である．\(\lambda:E_4\to\kk\) を非零汎函数とし，
+\(E^{\le4}\) のその他の次数では零とする．そのNakayama自己同型を
+\[
+ \lambda(ab)=\lambda(b\nu(a))
+\]
+で定める．これは次数を保つ．中心元 \(z\) について
+\(\lambda(b\nu(z))=\lambda(zb)=\lambda(bz)\) なので，
+Frobenius対合の非退化性から \(\nu(z)=z\) となる．
+
+以下，\(\bar h,\bar s\) が独立であると仮定して矛盾を導く．
+\(V=E_1=U\oplus\kk W\)，\(U=\kk X\oplus\kk Y\oplus\kk Z\) と置くと，
+\(u=\alpha X+\beta Y+\gamma Z\) に対して
+\[
+ (u+eW)^2=(\beta^2-\alpha\gamma)h+e^2s.
+\]
+\(\nu\) は \(h,s\) を固定するので，二つの係数二次形式をそれぞれ保つ．
+階数一の形式 \(e^2\) の根基は \(U\)，
+階数三の形式 \(q(u)=\beta^2-\alpha\gamma\) の根基は \(\kk W\) である．
+従って
+\begin{equation}
+\label{rfc-nakayama-block}
+ \nu|_U\in O(q),\qquad \nu(W)=\eta W,\quad \eta\in\{1,-1\}.
+\end{equation}
+この線型写像は \(D_0\) の自己同型にも持ち上がる．
+
+\begin{lemma}[三次元直交変換の必要な標準形]
+\label{rfc-orthogonal-normal-forms}
+\(O(q)\) の元は，直交基底変更によって，次のいずれかになる．
+\[
+ \operatorname{diag}(r,\varepsilon,r^{-1}),\qquad
+ r\in\kk^*,\quad\varepsilon\in\{1,-1\},
+\]
+または
+\[
+ \varepsilon U_0,\qquad
+ U_0=\begin{pmatrix}1&2&1\\0&1&1\\0&0&1\end{pmatrix},\qquad
+ \varepsilon\in\{1,-1\}.
+\]
+最初が半単純，後者が非半単純の場合を尽くす．
+\end{lemma}
+
+\begin{proof}
+直交性から，一般化固有空間の対合は固有値の積が1となる組に限られる．
+\(r\ne\pm1\) が固有値なら残る固有値は \(r^{-1},\varepsilon\) であり，
+相異なるので半単純である．半単純で固有値が \(\pm1\) の場合も，
+非退化な固有空間に直交基底を選ぶと上の対角形にできる．
+
+非半単純の場合に固有値 \(1,-1\) が混在すれば，
+非退化な一般化固有空間の次元は1と2となる．
+二次元直交群では等方二直線を固定する元は対角的であり，
+交換する元は二乗が恒等なので，非自明な冪単元はない．
+従ってこの場合も半単純となり矛盾する．
+ゆえに非半単純な元は \(\varepsilon\) 倍の非自明な冪単元である．
+その対数 \(N\) は \(q\) に関して歪対称で冪零となる．
+歪対称行列の階数は偶数なので \(\rank N=2\)，従って \(N\) のJordan型は3である．
+
+\(N^2v\ne0\) となる \(v\) を選び，
+\(x=N^2v,y=Nv,z=v\) と置く．対称形式を \(B_q\) とすると
+\[
+ B_q(x,x)=B_q(x,y)=B_q(y,z)=0,
+ \qquad B_q(y,y)=-B_q(x,z)=a\ne0.
+\]
+\(z\) を \(z+c x\) に替えて \(q(z)=0\) にできる．
+さらに \(X=x/(2\sqrt a),Y=y/\sqrt a,Z=z/\sqrt a\) とすれば，
+二次形式は \(\beta^2-\alpha\gamma\) となり，
+\(NX=0,NY=2X,NZ=Y\) である．
+その指数が \(U_0\) となる．
+\end{proof}
+
+\paragraph{捩れたtraceの全解．}
+\(\lambda\) の \((D_0)_4\) への引戻しも同じ記号で表す．
+二次と四次のPBW基底を順に
+\begin{align*}
+ \mathcal B_2={}&(XY,XZ,XW,h,YZ,YW,ZW,s),\\
+ \mathcal B_4={}&(hXY,hXZ,hXW,XYZW,sXY,sXZ,sXW,h^2,\\
+ &\hspace{17mm}hYZ,hYW,hZW,hs,sYZ,sYW,sZW,s^2)
+\end{align*}
+とする．\(e_m\) は \(\mathcal B_4\) の語 \(m\) に対応する双対基底である．
+三次基底は \(X^aY^bZ^cW^e\)，\(a,c\in\{0,1\}\)，\(a+b+c+e=3\)
+の12語を \(X<Y<Z<W\) の辞書式に並べたものとする．必要な条件は48本の線型方程式
+\begin{equation}
+\label{rfc-trace-equations}
+ \lambda(vb-b\nu(v))=0\qquad
+ (v=X,Y,Z,W,\ b\in\mathcal B_3)
+\end{equation}
+である．二次積行列を
+\[
+ M_\lambda=(\lambda(ab))_{a,b\in\mathcal B_2}
+\]
+と置くと，Frobenius性によりその階数は6，左右の根基はともに \(F\) である．
+また \(h,s\) に対応する二行の階数は2である．
+
+半単純形において \(r\ne-1\) とし，\(\rho=r/(r+1)\) と置く．
+\[
+ H_r=e_{h^2}-\rho e_{hXZ},\quad
+ K_r=e_{hs}-\rho e_{sXZ},\quad
+ L_r=e_{hYW}+\rho e_{XYZW}
+\]
+と定める．式\eqref{rfc-trace-equations}の全解は次表である．
+\(A,B,C,D\) は任意のスカラーであり，表示しない係数は零である．
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+\(r\)&\((\varepsilon,\eta)\)&\(\lambda\)\\
+\midrule
+\(r\ne-1\)&\((+,+)\)&\(AH_r+BK_r+Ce_{s^2}\)\\
+&\((+,-)\)&\(AH_r\)\\
+&\((-,+)\)&\(Ae_{s^2}\)\\
+&\((-,-)\)&\(AL_r+Be_{sYW}\)\\
+\midrule
+\(-1\)&\((+,+)\)&\(Ae_{hXZ}+Be_{sXZ}+Ce_{s^2}\)\\
+&\((+,-)\)&\(Ae_{hXZ}+Be_{sXW}+Ce_{sZW}\)\\
+&\((-,+)\)&\(Ae_{sXY}+Be_{sXZ}+Ce_{sYZ}+De_{s^2}\)\\
+&\((-,-)\)&\(Ae_{XYZW}+Be_{sXW}+Ce_{sYW}+De_{sZW}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+非半単純形では
+\[
+ H_u=e_{hXZ}-2e_{h^2}+e_{hYZ},\quad
+ K_u=e_{sXZ}-2e_{hs}+e_{sYZ},\quad
+ L_u=e_{XYZW}+e_{hZW}
+\]
+と置くと，全解は
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\((\varepsilon,\eta)\)&\(\lambda\)\\
+\midrule
+\((+,+)\)&\(AH_u+BK_u+Ce_{s^2}\)\\
+\((+,-)\)&\(AH_u\)\\
+\((-,+)\)&\(Ae_{s^2}\)\\
+\((-,-)\)&\(AL_u+Be_{sZW}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+となる．これらの表は，八つの二次関係で
+\(vb-b\nu(v)\) を \(\mathcal B_4\) へ還元して得られる線型方程式の解である．
+半単純の \(r\ne-1\) の四行では方程式行列の階数は順に13,15,15,14であり，
+対応する極大小行列式として
+\[
+ -16r^{15}(r+1)^5,\quad -64r^{18}(r+1)^4,\quad
+ -32r^{17}(r+1)^5,\quad16r^{15}(r+1)^6
+\]
+を取れる．ここでは各方程式を \(r\) 倍して分母を払っている．
+表の各汎函数を代入すると零になるので，これらの階数により解を尽くす．
+\(r=-1\) の階数は13,13,12,12，非半単純形は13,15,15,14である．
+各行列の成分は式\eqref{rfc-trace-equations}と二つの明示PBW基底から一意に定まり，
+下記の検算は小行列式の行・列番号とその値も保存する．
+
+\begin{proof}[定理\ref{rfc-center-rank-bound}の証明]
+上の全解について，二次積の階数6と中心二行の独立性を両立させられるか調べる．
+
+まず半単純の \(r\ne-1\) の \((+,+)\) 行を考える．
+\(M_\lambda\) は
+\[
+ (XY,YZ),\quad(XW,ZW),\quad(YW),\quad(h,XZ,s)
+\]
+の四ブロックに分かれる．最初の二ブロックの行列式は
+\(-\rho(1-\rho)A^2\)，\(-\rho(1-\rho)B^2\)，
+第三の成分は \(-B\) であり，最後のブロックは
+\[
+ \begin{pmatrix}
+ A&-\rho A&B\\
+ -\rho A&\rho A&-\rho B\\
+ B&-\rho B&C
+ \end{pmatrix}.
+\]
+\(AB\ne0\) なら最後の左上二次小行列式も
+\(\rho(1-\rho)A^2\ne0\) なので全階数は7以上である．
+\(A=0,B\ne0\) なら階数は \(3+2=5\)，\(B=0\) なら高々5である．
+従って階数6にはならない．残る三符号の行では，それぞれ
+\(s\) の行が零，\(h\) の行が零，\(h,s\) の行が比例するため除かれる．
+
+半単純の \(r=-1,(+,+)\) 行では，中心二行の独立性は \(AC\ne0\) を要する．
+先ほどと同じ分割のうち \(YW\) ブロックは零となり，
+最後のブロックは
+\[
+ \begin{pmatrix}0&A&0\\A&-A&B\\0&B&C\end{pmatrix},
+ \qquad \det=-A^2C
+\]
+である．残る二ブロックの階数は2と，\(B=0\) かどうかに応じて0または2なので，
+全階数は5または7となる．\((-,+)\) と \((-,-)\) の行では \(h\) の行が零である．
+
+例外は \(r=-1,(\varepsilon,\eta)=(+,-)\) である．
+中心二行が独立なら \(A\ne0\)，\((B,C)\ne(0,0)\) であり，
+二次積の根基は
+\begin{equation}
+\label{rfc-exceptional-kernel}
+ F=\kk(YW)\oplus\kk\bigl((CX-BZ)W\bigr).
+\end{equation}
+実際，\((XY,YZ)\) と \((XZ,h)\) の二ブロックはともに非退化であり，
+\((XW,ZW,s)\) のブロックは
+\(\left(\begin{smallmatrix}0&0&B\\0&0&C\\B&C&0\end{smallmatrix}\right)\)
+である．\(YW\) の行・列は零となる．
+ところが式\eqref{rfc-exceptional-kernel}の二関係は，
+\(D_0\to\kk[W]\)，\(X,Y,Z\mapsto0\) の下でともに零となる．
+\(E\) はこの二次関係だけで定義されるから \(E\twoheadrightarrow\kk[W]\) となり，
+\(W^4\ne0\) が従う．ところがこの行では \(\nu(W)=-W\) なので
+\[
+ \lambda(W^4)=\lambda(W^3\nu(W))=-\lambda(W^4)=0
+\]
+となる．これは \(E_4\) が一次元で \(\lambda\ne0\) であることに反する．
+ここで二次性が必要であり，
+同じ二次根基を持つ高次切断付きFrobenius代数を排除しているわけではない．
+
+最後に非半単純形を考える．\((+,+)\) の積行列は
+\((XW,YW,ZW)\) と残る五基底のブロックに分かれる．
+三次ブロックの行列式は \(-2B^3\) であり，
+残るブロックの \((XY,XZ,h,YZ)\) 小行列式は \(-A^4\) である．
+従って \(AB\ne0\) なら階数は7以上となる．
+\(A=0,B\ne0\) なら，五次ブロックは最後の \(s\) の行・列以外が零となり
+階数2なので，全階数は5となる．\(B=0\) なら高々5である．
+残る三符号では，それぞれ \(s\) の行が零，\(h\) の行が零，
+\(h,s\) の行が同じ \(ZW\) 列だけに支持を持つため比例する．
+以上で全標準形を排除した．
+\end{proof}
+
+\begin{corollary}[可換二重二次曲線への全次数付き持上げの有限認識]
+\label{rfc-all-graded-lifts-recognition}
+\(V=\kk x\oplus\kk y\oplus\kk z\oplus\kk w\) と置き，
+\(Q\subset V^{\otimes2}\) を \(S_0\) の八次元二次関係空間とする．
+\(R\subset Q\) を任意の六次元部分空間とする．
+通常の次数付き代数 \(A=T(V)/(R)\) について，次は同値である．
+\begin{enumerate}
+ \item \(A\) は四次元二項係数型AS正則である．
+ \item \(E=A^!\) の次数 \(0,\ldots,4\) の次元は
+ \((1,4,6,4,1)\) であり，次数4への全積対合は完全である．
+\end{enumerate}
+従って，有効な係数体上では四次までの有限行列によってAS性を判定できる．
+\(E_5=0\) は入力せず，第二条件からの帰結である．
+\end{corollary}
+
+\begin{proof}
+第一条件から第二条件はKoszul双対性による．
+逆に \(E=D_0/(F)\) と書けば，第二条件と定理\ref{rfc-center-rank-bound}により
+\(F\) は非零な中心二次の元を含む．
+定理\ref{rcc-central-line-recognition}から \(E\) のKoszul性と \(A\) のAS正則性を得る．
+\end{proof}
+
+\begin{example}[四次までの次元条件だけでは十分でない]
+\label{rfc-degenerate-pairing-example}
+\(E=D_0/(s-h,XZ+h)\) とする．二次関係を用いる厳密な消去により，
+\(E_2,E_3,E_4\) の基底はそれぞれ
+\[
+ (XY,XW,YZ,YW,ZW,s),\qquad
+ (XYW,YZW,YW^2,W^3),\qquad (YW^3)
+\]
+となる．従って四次までの次元列は \((1,4,6,4,1)\) である．
+しかし \(XZ=-h\)，\(ZX=0\)，\(W^2=h\)，\(Xh=Zh=h^2=0\) から
+\(Z E_3=0\) を得る．\(Z\ne0\) なので最高次数対合は完全でなく，
+\(E^!\) は四次元二項係数型AS正則でない．
+表示した基底と次数 \(1,2,3\) の対合の階数 \(3,4,3\) は，
+\path{code/recognize_commutative_ribbon_lift.py}で有理数上の行基本変形により再現できる．
+\end{example}
+
+\begin{corollary}[全持上げの有効な局所閉AS locus]
+\label{rfc-locally-closed-as-locus}
+切断平面を表す \(G=\operatorname{Gr}(2,(D_0)_2)\simeq\operatorname{Gr}(2,8)\)
+において，四次元二項係数型AS持上げを与える点の集合は
+有効に定義される局所閉部分集合である．
+\end{corollary}
+
+\begin{proof}
+Grassmann chart上で切断平面 \(F\) の基底を二つ選ぶ．
+\(n\geq2\) に対し，イデアルの次数 \(n\) 成分は
+\[
+ I_n=\sum_{a+b=n-2}(D_0)_a F(D_0)_b
+\]
+である．PBW基底による積を用いれば，\(I_3,I_4\) の生成行列は
+それぞれ大きさ
+\[
+ 12\times16,\qquad16\times64
+\]
+を持つ．要求する階数は順に8,15であり，
+小行列式の消滅と非消滅による局所閉条件である．
+階数一定の部分集合では，各 \(E_n=(D_0)_n/I_n\) はベクトル束となる．
+\(E_4\) は階数一なので，積
+\(E_p\otimes E_{4-p}\to E_4\) が完全である条件は
+局所基底での行列式の非消滅，従って開条件である．
+有限個のchartでこれを計算でき，前系によって得られる集合はAS locusそのものとなる．
+\end{proof}
+
+\paragraph{検算と適用範囲．}
+\path{code/verify_ribbon_frobenius_center.py}は，明示PBW還元器を使い，
+上の48方程式の全解，例外値 \(r=-1\) を含む全12場合，
+各ブロックと小行列式，例外根基を有理関数・多項式係数で検算する．
+有限個の母数の標本から結論を外挿していない．
+直交標準形の完全性，Nakayama自己同型による帰着，
+二次性と \(\kk[W]\) 商の矛盾は本文の論証であり，形式証明器による検証ではない．
+本節の主張は \(d=0\) の通常の次数付き持上げについてである．
+任意のindexed持上げ，\(d\ne0\) の二重二次曲線商，
+または一般の四次元AS候補の認識へは拡張していない．
+幅4が最適であることと，この具体的な全持上げ認識の新規性は未確定である．

@@ -1,14 +1,18 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.32
+**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.33
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
 ## 現在の結論
 
+**可換二重二次曲線への全ての通常graded持上げを四次までで認識した。** S₀=C[x,y,z,w]/(w²,xz−y²)の八次元二次関係空間Qに含まれる任意の六次元Rに対して、A=T(V)/(R)が四次元二項係数型AS正則であることは、双対E=A!の次数0〜4の次元が(1,4,6,4,1)で、次数4への全積対合が完全であることと同値である（`rfc-all-graded-lifts-recognition`）。E₅=0や有限次元性は入力せず、定理から導く。双対の中心二次像が二次元のまま残る場合をNakayama作用と完全対合から排除し、必ず中心正則な二次の元、次いで商内の正則正規な二次の元による切断へ帰着する（`rfc-center-rank-bound`、`rcc-central-line-recognition`）。この候補族のAS locusはGr(2,8)内の有効局所閉集合であり、12×16・16×64行列の階数8・15と対合の非退化性で記述できる（`rfc-locally-closed-as-locus`）。通常graded・差分d=0の全持上げの認識であり、任意indexed切断、非零差分の全持上げ、同型類の完全分類、認識次数4の最小性は別の問題である。具体的な新規性は未確定である。
+
+**任意の一定差分で、h=Y²を殺す全有限切断も決定した。** D(d)/(h)で第二切断は有限性からf=W²+uW+v、u=aX+bY+cZ、v=pXY+qXZ+rYZに正規化できる。AS持上げとなる必要十分条件はda=db=dc=0とτ=ar−bq+cp=0である（`rcc-complete-h-cut`）。この場合は二次PBW・Koszul・Frobeniusで、逐次正則正規列を得る。全有限切断のHilbert列は、許容域で(1,4,6,4,1)、du=0・τ≠0で(1,4,6,3)、du≠0で(1,4,6,2)である（`rcc-hilbert-strata`）。hを殺す仮定を外した非零差分の全認識は未解決である。
+
 **二重二次曲線の全束列の表示と、零化子法の具体的な障害を得た。** 任意の直線束列を差分dᵢ=(λᵢ₊₁−λᵢ)/2で表し、八つの二次関係と、任意の位置依存係数に対する双対のPBW基底を明示した（`rdp-section-presentation`、`rdp-dual-pbw`）。一定差分の双対D(d)は全中心C[Y²,W²]上自由階数16の素環であり、通常の非零正規冪零元をどの次数にも持たない（`rdo-prime-normal-obstruction`、`rdo-exact-center`）。差分零ではindexedな平方零正規一次族も存在しない。全dで平方零元XYの右零化子は両側でなく、d=0では二つの平方零一次元の非零積も冪零にならない。従って四重直線の普遍的な平方零正規矢の積をそのまま使う方法には障害がある。二切断後には新たな正規元が生じ得るため、全持上げの有限認識を否定する結果ではない。[表示と標準持上げ](papers/sections/ribbon-dual-presentation.tex)、[中心・素性・零化子の障害](papers/sections/ribbon-dual-obstruction.tex)。
 
-**二重二次曲線への標準六関係持上げは三次で判定できる。** 八関係からw²とq=xz+zx−2y²だけを外したA(d)について、AS4であること、全三次元数が20であること、全dᵢが一定であることは同値である（`rdp-canonical-lift`）。隣接係数が違う位置の三次元数は厳密に16となる。一定係数ではw²,qが中心正則列で、非零係数の模型は既知の斉次化U(sl₂)である。この標準模型の認識を、任意の六次元関係空間による全持上げの認識とは区別する。
+**二重二次曲線への標準六関係持上げは三次で判定できる。** 八関係からw²とq=xz+zx−2y²だけを外したA(d)について、AS4であること、全三次元数が20であること、全dᵢが一定であることは同値である（`rdp-canonical-lift`）。隣接係数が違う位置の三次元数は厳密に16となる。一定係数ではw²,qが中心正則列で、非零係数の模型は既知の斉次化U(sl₂)である。差分零の通常graded持上げは上の全認識定理で扱い、非零差分や位置依存の任意の六関係にはこの標準模型の結論を広げない。
 
 **任意次元の逐次二次正規列からAS性を有限認証できる。** 有限周期の二次Z代数Aの双対EがHilbert級数(1+t)^dのFrobenius代数であり、c≤d本の二次族が各段の商で幅1正規で、最終商Cを独立にKoszulかつH_C=(1−t²)^c/(1−t)^dと認証できれば、Aはd次元二項係数型AS正則となる。全段の商もKoszulで、切断列は左右正則となる（`snr-general-as-recognition`）。次数3の次元比較で各段の次数1単射性を得て、二次双対側の逆順正規列へ移す。両端のHilbert級数が一致するため、途中の零因子の最初の次数の寄与は相殺できず、双対列の全正則性が従う。四次元の二正規元認識はその特例であり、正規化自己同型・有限位数・共通対合・低次数単射性は入力しない。Aの周期はgcd(d,2)を割り、最後の正則二次元の正規化作用から最終商も二段シフト同型を持つ（`snr-final-quotient-period`）。既知の正規切断双対性とKoszul降下を用いた定式化で、新規性は未確定。全AS対象がこの証明書を持つことは未解決である。
 
@@ -140,6 +144,9 @@ $$
 
 | 主張 | 状態と証明先 |
 | --- | --- |
+| 可換二重二次曲線への全graded持上げ認識 | `rfc-all-graded-lifts-recognition`。双対の次数0〜4の14641と全最高次数対合 iff AS4。E₅=0・有限性は帰結。普通のgraded・d=0に限定 |
+| 中心二次像と全中心直線 | `rfc-center-rank-bound`、`rcc-central-line-recognition`。階数2を排除し、中心正則切断と商内の正則正規切断へ帰着。全次数Koszul性を導く |
+| hを殺す全有限切断と局所閉性 | `rcc-complete-h-cut`、`rcc-hilbert-strata`。全一定dでdu=0,τ=0が必要十分。d=0の全AS locusは`rfc-locally-closed-as-locus`により有効局所閉 |
 | 四重直線商の全候補の有限認識 | `fdf-frobenius-binary-rank`、`ffp-finite-frobenius-as`、`ffp-effective-finite-test`。正規性なしで有限Frobenius iff PBW・KoszulなAS4。固定有限周期なら双対幅5と最高次数対合による有効可構成判定 |
 | 全持上げ存在域と一周期性 | `ffp-complete-lift-locus`、`fli-all-fourfold-lifts-one-period`。δ一定 iff AS持上げが存在。全て最小indexed周期1であり、非零合成可能経路の積も非零。二次核の正規性は結論しない |
 | 四重直線への全持上げのindexed分類 | `flclass-complete-indexed-classification`。六行の非交和で全同型類を分類。一導分の剛性・全曲率軌道・正規対作用比による枝分離。全AS4の被覆やstack同値ではない |
@@ -235,12 +242,14 @@ $$
 
 ## 次の主課題
 
-四重直線商では三次認識・全逐次Ore表示・商を忘れた全indexed同型分類を決定した。二重二次曲線では全束列の双対PBW表示を得たが、一定差分の普遍双対が素環となるため、切断前の正規冪零元を使う方法は進まない。次はD(d)の二次二切断後の146410型Frobenius商で、中心像⟨Y²,W²⟩の次元と乗法rankを層別化し、新たに生じる正規族または別の有限証明書を調べる。非定常列では移動するY²の交換子も保持する。標準六関係模型の非定常排除は全持上げには及ばない。一般AS4の有限被覆と最小周期4の高次切断も継続する。
+四重直線の全indexed同型分類と、可換二重二次曲線S₀への全通常graded持上げの四次認識は解決した。次は非零の一定差分dでh=Y²以外の中心方向を殺す切断と、中心二次像が二次元のまま残る場合を調べる。まずD(d)/(s−κh)の三次乗法と完全対合を計算し、d=0でのCliffordノルムと中心階数の証明のどこが変わるかを切り分ける。位置依存の関係空間への拡張では、通常のNakayama自己同型を無断で使わず、添字移動を含むFrobenius対合とWᵢhᵢ₊₁−hᵢWᵢ₊₂=(dᵢ₊₁−dᵢ)Ωᵢを保って条件を組み直す。既認識d=0の同型標準形・指定商のfiberは、他の候補を覆う手掛かりになる範囲で進める。一般AS4の有限被覆と最小周期4の高次切断も継続する。
 
 最小周期4のindexed対象では、四次反標準切断とK₂商の有限証明書を引き続き具体化する。二次正規族にも既証明の周期制約があるため、高次数の切断と幾何的証明書を組み合わせる。一般の二正規族・次数保存グラフの有限incidenceは保持し、未知の候補族でどの入力が不足するかを判定する。次数を保存しない任意束列への拡張は非Koszul反例が妨げる。一次資料との比較と新規性の確認も継続する。一般次元の全候補被覆と計算可能な一様cutoff、独立な二変数族Aᵇⁱ(u,t)の全同型分離は未解決である。具体的な着手方法は[研究方針](research/PLAN.md)に記す。
 
 ## 現行資料
 
+- [全中心方向とh切断の認識](papers/sections/ribbon-central-cut.tex)、[中心階数の排除・全graded持上げ認識](papers/sections/ribbon-frobenius-center.tex)。
+- [全graded持上げ判定CLI](code/recognize_commutative_ribbon_lift.py)、[中心切断の普遍検算](code/verify_ribbon_central_cut.py)、[中心階数の普遍検算](code/verify_ribbon_frobenius_center.py)。
 - [二重二次曲線の全束列・双対PBW・標準持上げ](papers/sections/ribbon-dual-presentation.tex)、[全中心・素性と零化子法の障害](papers/sections/ribbon-dual-obstruction.tex)。
 - [ribbon表示と三次障害の検算](code/verify_ribbon_dual_presentation.py)、[Clifford構造と零化子の検算](code/verify_ribbon_dual_obstruction.py)。
 
@@ -308,6 +317,39 @@ $$
 中心模型の型全体は、有限生成斉次中心部分環上で有限な通常graded・指定有限周期indexed対象を覆う。ただしこの部分クラス自体が非可構成になり得るので、型を有限リストに制限できない。固定Hesse族では幾何的な既知認証と高次ホモトピーにより全族を扱えるが、一般の全indexed被覆は未解決である。
 
 ## 再現
+
+### 可換二重二次曲線への全通常graded持上げの判定
+
+[判定CLI](code/recognize_commutative_ribbon_lift.py)には、D₀の二つの独立な二次切断を、順序付き基底
+
+`XY, XZ, XW, h=Y², YZ, YW, ZW, s=W²`
+
+の8係数で入力する。係数は整数・分数・有限小数を厳密な有理数として読み、複素数体上の二項係数型AS性を判定する。記号式と任意indexed入力は受け付けない。判定に次数5は使わない。
+
+```sh
+# h と s：AS、双対の次数0〜4は [1,4,6,4,1]
+python3 code/recognize_commutative_ribbon_lift.py \
+  --cut 0,0,0,1,0,0,0,0 --cut 0,0,0,0,0,0,0,1
+
+# h と s+XW+YZ：nonAS、双対の次数0〜4は [1,4,6,3,0]
+python3 code/recognize_commutative_ribbon_lift.py \
+  --cut 0,0,0,1,0,0,0,0 --cut 0,0,1,0,1,0,0,1
+
+# s-h と XZ+h：次元は14641だが対合が退化しnonAS
+python3 code/recognize_commutative_ribbon_lift.py \
+  --cut 0,0,0,-1,0,0,0,1 --cut 0,1,0,1,0,0,0,0
+```
+
+第三例は`rfc-degenerate-pairing-example`で、E₁×E₃・E₂×E₂・E₃×E₁のrankが3・4・3となる。次元列だけでは判定できないことを実際の入力で区別する。
+
+第一例の最高次数対合の行列式は出力基底で`[1,1,-1,1,1]`となる。`h,s+XY`も正の例で、第二切断を`--cut 1,0,0,0,0,0,0,1`とすればよい。JSONには次元、二次関係挿入行列の階数、商基底、対合行列式と失敗理由を返す。`--certificate-json build/ribbon-lift-result.json`で同じ結果を保存できる。先頭係数が負の場合は`--cut=-1,...`とする。入力エラーは数学的な`nonAS`判定と区別される。
+
+有限恒等式の再現は次を使う。全候補を尽くす根拠は本文の中心階数・正規切断の証明であり、これらは形式証明ではない。
+
+```sh
+python3 code/verify_ribbon_central_cut.py --certificate-json build/ribbon-central-cut-certificate.json
+python3 code/verify_ribbon_frobenius_center.py --certificate-json build/ribbon-frobenius-center-certificate.json
+```
 
 四重直線商の全候補の有限認識と一周期化・同型分類を支える普遍係数の検算は次で再生成する。零化子商の全候補への議論、任意次数のDiamond Lemma、任意indexed同型の尽くし上げは本文に証明する。
 
