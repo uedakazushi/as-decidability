@@ -1,14 +1,18 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.34
+**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.35
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
-**現在の優先順位。** 一般の有限認識と全対象被覆は未解決である。当面は、既存の楕円Sklyanin双対による有限／無限Koszul filtrationの分離と、ribbonへの全通常graded持上げの四次認識について、新規性・証明の依存を確定し、独立に評価できる公表原稿へまとめる。数学内容はv0.34を保持し、2026-12-12の方針評価で公表準備と全対象被覆への寄与を優先した。新定理の追加や一般決定問題の解決ではない。
+**現在の優先順位。** 全分類atlasに依存しないAS4の構造的な有限認識を進める。四直線cycleの全通常graded持上げについて四次のFrobenius条件から正則正規二切断を回復し、任意の可換(2,2)完全交叉でも中心方向を切る範囲を一括認識した。一般論では、相対strongly right Noetherian性からKoszul開性・一様cutoffを導き、曲線基底では通常の相対right Noetherian性へ弱めた。全14641候補での近傍仮定、全indexed被覆、数値cutoffは未解決。既存の公表候補は保持し、新規性の確定と形式証明は別の状態として扱う。
 
 **四次元の範囲。** 通常gradedの標準14641型については、as4の有限係数atlasからAS関係locusの可構成性、Frobenius双対のKoszul開性と一様有限cutoffの存在が現行稿に証明されている。数値cutoffは未算出。ここで未解決とする四次元の一般認識は、周期1に限らない全indexed対象についてである。全分類の独立再監査は別の確認事項として保持する。出典と依存は[研究方針](research/PLAN.md)と[文献比較](research/LITERATURE.md)に記す。
 
 ## 現在の結論
+
+**四直線cycleへの全通常graded持上げを四次で認識できる。** S□=k[x₁,x₂,x₃,x₄]/(x₁x₂,x₃x₄)の八関係から任意の六次元関係空間を取ったAについて、E=A!の次数0〜4が14641で全最高次数対合が完全であることは、Aが標準AS4であることと同値である（`cfr-all-lifts-recognition`）。双対D□は二つの双曲Clifford平面の積であり、二次中心h,sの像が独立なら追加二関係はba+qab, dc+rcd（q,r≠0,1）に強制される。中心像が一以下なら、任意の非零二次形式を許す `rcc-clifford-central-line` を使う。中心切断を持たない正例もあるため、一般化する構造は中心列でなく正規列である。[完全証明](papers/sections/clifford-flag-recognition.tex)。
+
+**相対双対の有限性から、全分類を使わずKoszul開性を導ける。** 有限型基底上の有限局所自由な二次族Eに対し、A=E!が基底上strongly right NoetherianならKoszul locusは開で、一様有限bar cutoffを持つ（`thm:sno-koszul-open`）。曲線基底ではAの通常のright Noetherian性、さらにcoherent性とtorsionイデアルの有限生成で足りる（`kho-curve-openness`、`kho-curve-coherent-criterion`）。全次数の平坦性を初めから仮定せず、既知のgeneric flatnessから有限層別化して既存のホモロジー生成補題を適用する。Koszul点では全Aₙの局所自由性が自動的であり、fiberがNoetherなら相対stalkもNoetherになるが、共通のZariski開近傍は追加の課題である。これらの組合せの新規性は未確認。[相対Noether原理](papers/sections/strong-noetherian-openness.tex)、[曲線版と基底変換障害](papers/sections/koszul-homology-openness.tex)。
 
 **任意の一定差分の二重二次曲線への全通常graded持上げを四次までで認識した。** S_dの八次元二次関係空間Q_dに含まれる任意の六次元Rに対して、A=T(V)/(R)が四次元二項係数型AS正則であることは、双対E=A!の次数0〜4の次元が(1,4,6,4,1)で、次数4への全積対合が完全であることと同値である（`rnc-all-stationary-lifts-recognition`）。d=0の可換商S₀=C[x,y,z,w]/(w²,xz−y²)に加え、全てのd≠0を含む。E₅=0・有限次元性・Koszul性・切断の正規性は入力しない。中心二次像の階数をNakayama作用から一以下に抑え、中心正則切断と第二正則正規切断を回復する。非零差分ではNakayama作用のU⊕kWへの分解を二次関係の次元から証明し、六つの直交標準形を全て排除する（`rnc-center-rank-bound`）。全差分と全切断平面を動かしたAS locusもA¹×Gr(2,8)内の有効局所閉集合である（`rnc-locally-closed-as-locus`）。任意indexed・非定常持上げ、標識を忘れた全同型分類、認識次数4の最小性、具体的な新規性は未確定である。
 

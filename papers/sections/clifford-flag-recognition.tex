@@ -1,0 +1,396 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-12 / v0.35
+\subsection{Clifford模型における低次対合からの正規旗の回復}
+\label{cfr-section}
+
+本節では，二重二次曲線における中心切断の強制を，中心上自由な
+Clifford模型一般へ外挿できないことを示す．同時に，四直線の可換完全交叉に
+対応する別の模型では，中心方向を一つも切らない領域でも，四次までの
+Frobenius条件が正則正規二切断を強制することを証明する．
+中心像の階数が一以下の場合は，非零の任意階数の二次形式へ一般化した
+補題\ref{rcc-clifford-central-line}によって扱い，この模型の全二次二切断の認識を得る．
+これは通常gradedの指定された商への持上げの結果であり，
+任意の14641型Frobenius代数の被覆を主張しない．本節の認識命題の
+既出性は未確認である．
+
+\paragraph{二つの双曲平面の模型．}
+以下では標数零の代数閉体を用いる．
+\[
+ D_{\square}=\kk\langle a,b,c,d\rangle/
+ (a^2,b^2,c^2,d^2,ac+ca,ad+da,bc+cb,bd+db),
+ \qquad h=ab+ba,\quad s=cd+dc
+\]
+と置く．これは可換完全交叉
+\[
+ S_{\square}=\kk[x_1,x_2,x_3,x_4]/(x_1x_2,x_3x_4)
+\]
+の二次双対である．従って，二重二次曲線とは異なる四直線のcycleを
+商に持つ候補を扱っている．
+
+\begin{lemma}[同じ中心階数を持つ別のClifford模型]
+\label{cfr-clifford-model}
+\(h,s\) は代数的に独立な中心元であり，
+\(D_{\square}\) は \(R=\kk[h,s]\) 上
+\[
+ a^i b^j c^k d^\ell\qquad (i,j,k,\ell\in\{0,1\})
+\]
+を基底とする自由加群である．さらに
+\[
+ Z(D_{\square})=R,\qquad
+ D_{\square}\otimes_R\operatorname{Frac}(R)
+       \simeq M_4(\operatorname{Frac}(R)),
+ \qquad H_{D_{\square}}(t)=\frac{(1+t)^4}{(1-t^2)^2}.
+\]
+特に \(D_{\square}\) は素環であり，左右Koszulである．
+\end{lemma}
+
+\begin{proof}
+\(B=\kk\langle a,b\rangle/(a^2,b^2)\) と置くと
+\(h=ab+ba\) は中心元である．交互語の還元により
+\(1,a,b,ab\) は \(\kk[h]\) 上の生成系となる．表示
+\[
+ a\longmapsto\begin{pmatrix}0&h\\0&0\end{pmatrix},\qquad
+ b\longmapsto\begin{pmatrix}0&0\\1&0\end{pmatrix}
+\]
+でこの四元は \(\kk[h]\) 上独立なので，基底をなす．
+\(C=\kk\langle c,d\rangle/(c^2,d^2)\) も同様である．
+定義関係から \(D_{\square}=B\otimes^{\mathrm{gr}} C\)，
+すなわち異なる因子の斉次元を次数の積の符号で交換するtensor積であり，
+自由基底とHilbert級数を得る．
+四つの平方を零にし，\(c,d\) を \(a,b\) の右へ反交換で動かす二次還元は
+停止し，重なりは平方による零または同じ交換符号へ還元される．
+従って定義関係は二次Gr\"obner基底であり，左右Koszul性も従う．
+
+\(K=\kk(h,s)\) とし，\(B_K\) を上の行列表示で \(M_2(K)\) と同定する．
+\(J=\operatorname{diag}(1,-1)\) は \(a,b\) と反交換する．
+\(C_K\simeq M_2(K)\) の表示を \(c_0,d_0\) と書けば，
+\[
+ a\mapsto a\otimes I_2,\quad b\mapsto b\otimes I_2,
+ \quad c\mapsto J\otimes c_0,\quad d\mapsto J\otimes d_0
+\]
+は \((D_{\square})_K\simeq M_4(K)\) を与える．
+中心元を自由基底で展開すると，局所化後に非定数基底の係数が全て零となるので，
+その中心は正確に \(R\) である．また非零な両側イデアルは局所化後にも非零であり，
+単純環の全体となる．二つの非零イデアルの積も非零となるので，素性が従う．
+\end{proof}
+
+\begin{theorem}[中心像が独立な領域の正規旗の強制]
+\label{cfr-independent-center-recognition}
+\(F\subset (D_{\square})_2\) を二次元部分空間とし，
+\(E=D_{\square}/(F)\) と置く．次の二条件は同値である．
+\begin{enumerate}
+\item 次数 \(0,\ldots,4\) の次元が \((1,4,6,4,1)\) であり，
+次数4への全積対合が完全であり，\(\bar h,\bar s\in E_2\) は独立である．
+\item ある \(q,r\in\kk^*\setminus\{1\}\) に対して
+\[
+ F=\langle ba+q ab,\ dc+r cd\rangle.
+\]
+\end{enumerate}
+このとき表示された二元は正則正規列をなし，\(E\) はHilbert級数
+\((1+t)^4\) のKoszul--Frobenius代数である．その二次双対は
+標準14641型のAS正則代数である．切断の正規性，\(E_5=0\)，
+有限次元性，Koszul性は第一条件の仮定ではない．
+\end{theorem}
+
+\begin{proof}
+まず第一条件を仮定する．切断 \(E^{\le4}\) はFrobenius代数である．
+その最高次数汎函数を \(\lambda\)，Nakayama自己同型を \(\nu\) とし，
+\(\lambda(xy)=\lambda(y\nu(x))\) の規約を用いる．
+中心元は \(\nu\) によって固定される．
+\(U=\langle a,b\rangle\)，\(W=\langle c,d\rangle\) と置くと
+\[
+ (xa+yb+zc+td)^2=xyh+zts.
+\]
+\(\bar h,\bar s\) の独立性から，\(\nu|_{E_1}\) は二つの係数二次形式を
+それぞれ保つ．それらの根基は \(W,U\) なので，\(\nu\) は両平面を保ち，
+各双曲形式の直交変換となる．従って \(D_{\square}\) の自己同型に持ち上がる．
+各平面上では，等方二直線を保つ対角形か，交換する反射形のいずれかである．
+後者は双曲形式を保つ基底変更によって生成元の単純な交換に正規化できる．
+
+\(\lambda\) を \((D_{\square})_4\) へ引き戻す．
+\((D_{\square})_2\) の基底を
+\[
+ \mathcal B_2=(ab,ba,cd,dc,ac,ad,bc,bd)
+\]
+とし，\(M_\lambda=(\lambda(uv))_{u,v\in\mathcal B_2}\) と置く．
+完全対合により \(\rank M_\lambda=6\) で，左右の根基は共に \(F\) である．
+\(h,s\) に対応する二行は独立である．以下では
+\[
+ \lambda(vz)=\lambda(z\nu(v))
+ \qquad(v=a,b,c,d,\ z\in(D_{\square})_3)
+ \tag{\(\ast\)}
+\]
+だけを用いて三場合を調べる．各因子の語は交互語に限られるので，
+四次の基底は二つの因子の次数分割 \((4,0),(3,1),(2,2),(1,3),(0,4)\)
+ごとにそれぞれ \(2,4,4,4,2\) 元である．
+
+これらの捩れたtraceの網羅性は，二文字代数
+\(P=\kk\langle x,y\rangle/(x^2,y^2)\) の交互語で確認できる．
+次数 \(m\ge2\) の二つの交互語を \(x\) から始まるもの，\(y\) から始まるものの順に並べる．
+自己同型が \(x\mapsto\gamma x,y\mapsto\gamma^{-1}y\) なら，
+捩れたtraceの値は偶数次数で \((T,\gamma^{-1}T)\)，奇数次数で零となる．
+自己同型が \(x\mapsto\varepsilon y,y\mapsto\varepsilon x\)，\(\varepsilon=\pm1\) なら，
+偶数次数で零，奇数次数で \((T,\varepsilon T)\) となる．
+これは語の先頭を末尾へ移すと，交互語を交換するか，隣接する平方が現れて零になることによる．
+次数1では汎函数が自己同型で不変という条件だけである．
+次数分割 \((m,n)\) のtraceにこの計算を適用するとき，第一因子で使う自己同型は
+\((-1)^n\nu|_U\)，第二因子では \((-1)^m\nu|_W\) となる．
+符号は他方の因子の語を一文字が通過することから生じる．
+両因子の条件は独立なので，以下の各場合で表示する値が全ての可能性を尽くす．
+
+\emph{両平面で対角形の場合．}
+\(\nu(a)=\alpha a,\nu(b)=\alpha^{-1}b,
+\nu(c)=\beta c,\nu(d)=\beta^{-1}d\) と書く．
+\((\ast)\) で交互語の先頭を末尾へ移すと，非零になり得る値は
+\begin{align*}
+ &\lambda(abab)=P,\quad \lambda(baba)=\alpha^{-1}P,\\
+ &\lambda(cdcd)=Q,\quad \lambda(dcdc)=\beta^{-1}Q,\\
+ &\lambda(abcd)=L,\quad \lambda(abdc)=\beta^{-1}L,
+ \quad\lambda(bacd)=\alpha^{-1}L,
+ \quad\lambda(badc)=(\alpha\beta)^{-1}L
+\end{align*}
+だけである．例えば \(aba c\) の先頭 \(a\) を末尾へ移すと
+\(ba c a=-ba a c=0\) となるので，次数分割 \((3,1)\) は消える．
+\((1,3)\) も同様である．この議論には \(\alpha,\beta\) の例外値の除外はない．
+
+積行列は最初の四基底と最後の四基底でブロック分解する．
+後者の非零成分は次の四箇所だけである．
+\[
+ \begin{aligned}
+ (ac,bd)&:\ -L, & (ad,bc)&:\ -L/\beta,\\
+ (bc,ad)&:\ -L/\alpha, & (bd,ac)&:\ -L/(\alpha\beta).
+ \end{aligned}
+\]
+\(L=0\) なら全階数は高々4なので，\(L\ne0\) である．
+従って最初のブロック
+\[
+ N=\begin{pmatrix}
+ P&0&L&L/\beta\\
+ 0&P/\alpha&L/\alpha&L/(\alpha\beta)\\
+ L&L/\alpha&Q&0\\
+ L/\beta&L/(\alpha\beta)&0&Q/\beta
+ \end{pmatrix}
+\]
+は階数2を持つ．\(P\ne0\) なら，左上二次ブロックによるSchur補行列の消滅から
+\[
+ \begin{pmatrix}Q&0\\0&Q/\beta\end{pmatrix}
+ =\frac{L^2}{P}(1+\alpha^{-1})
+   \begin{pmatrix}1&\beta^{-1}\\\beta^{-1}&\beta^{-2}\end{pmatrix}
+\]
+を得る．非対角成分から \(\alpha=-1\)，次いで \(Q=0\) となる．
+ところがこの場合，\(h\) の行は \((P,-P,0,0)\)，
+\(s\) の行は \(L(1+\beta^{-1})(1,-1,0,0)\) であり，独立ではない．
+\(Q\ne0\) も対称な議論で除かれる．従って \(P=Q=0\) であり，
+\[
+ F=\langle ba-\alpha^{-1}ab,\ dc-\beta^{-1}cd\rangle.
+\]
+中心二行の独立性は \(\alpha,\beta\ne-1\) と同値である．
+\(q=-\alpha^{-1},r=-\beta^{-1}\) とすれば求める表示を得る．
+
+\emph{一方だけが反射形の場合．}
+因子を交換すれば，\(\nu(a)=b,\nu(b)=a\) とし，
+\(c,d\) 上は上の対角形としてよい．\((\ast)\) により
+\((4,0),(2,2),(1,3)\) の値は全て零となる．
+全ての可能な非零値は
+\[
+ \begin{aligned}
+ &\lambda(aba c)=C_1,\qquad \lambda(aba d)=C_2,\\
+ &\lambda(bab c)=-C_1,\qquad \lambda(bab d)=-C_2,\\
+ &\lambda(cdcd)=Q,\qquad \lambda(dcdc)=\beta^{-1}Q
+ \end{aligned}
+\]
+であり，\((\beta+1)C_1=(\beta+1)C_2=0\) を満たす．\(\beta\ne-1\) では \(C_1=C_2=0\) となり，積行列の階数は高々2である．
+\(\beta=-1\) でも階数6には \(Q\ne0\) と \((C_1,C_2)\ne(0,0)\) が必要であり，
+そのとき積行列の根基は
+\[
+ F=\langle a(C_2c-C_1d),\ b(C_2c-C_1d)\rangle
+\]
+となる．この二次関係は \(a,b\mapsto0\) により消えるので，
+\(E\twoheadrightarrow\kk\langle c,d\rangle/(c^2,d^2)\) が存在する．
+右辺の四次成分は \(cdcd,dcdc\) を基底とする二次元空間であり，
+\(\dim E_4=1\) に反する．この排除には，\(E\) が二次関係だけで定義されることを使った．
+
+\emph{両方が反射形の場合．}
+\(\nu(a)=b,\nu(b)=a,\nu(c)=d,\nu(d)=c\) とする．
+\((\ast)\) の全解は，\((3,1)\) の四値
+\(C,-C,-C,C\) と \((1,3)\) の四値 \(D,-D,-D,D\) である．
+ここで前者の語順は \(aba c,aba d,bab c,bab d\)，
+後者は \(a cdc,a dcd,b cdc,b dcd\) とし，他の値は零とする．
+従って \(h,s\) の行は，最後の四基底に限ればそれぞれ
+\(C(1,-1,-1,1)\)，\(D(1,-1,-1,1)\) であり，
+最初の四基底では零である．中心二行の独立性に反する．
+以上で必要性を示した．
+
+逆に表示された \(F\) を取る．\(f=ba+qab\)，\(g=dc+rcd\) と置くと
+\[
+ af=q^{-1}fa,\quad bf=qfb,\quad cf=fc,\quad df=fd,
+ \qquad f(ba+q^{-1}ab)=(ba+q^{-1}ab)f=h^2.
+\]
+従って \(f\) は正規かつ左右正則である．
+さらに \(D_{\square}/(f)\) は
+\(\kk\langle a,b\rangle/(a^2,b^2,ba+qab)\) と \(C\) のgraded tensor積なので，
+\(C\) の正則正規元である \(g\) はこの商でも正則正規となる．
+両切断後の代数は
+\[
+ E_q\otimes^{\mathrm{gr}} E_r,
+ \qquad E_q=\kk\langle a,b\rangle/(a^2,b^2,ba+qab)
+\]
+である．関係は平方自由な順序付き単項式を基底とする二次Gr\"obner基底をなし，
+従ってKoszulである．最高次数元 \(abcd\) の係数を取る汎函数に対して，
+各平方自由単項式は相補単項式と非零の係数で対合するので，Frobenius性を得る．
+また \(\bar h=(1-q)ab\)，\(\bar s=(1-r)cd\) は独立である．
+Koszul双対性から双対のAS正則性が従う．
+\end{proof}
+
+\begin{corollary}[可換四直線cycleへの全通常graded持上げの四次認識]
+\label{cfr-all-lifts-recognition}
+任意の二次元部分空間 \(F\subset(D_{\square})_2\) に対し，
+\(E=D_{\square}/(F)\)，\(A=E^!\) と置く．次の三条件は同値である．
+\begin{enumerate}
+\item \(E_0,\ldots,E_4\) の次元が \((1,4,6,4,1)\) であり，
+次数4への全積対合が完全である．
+\item \(E\) はHilbert級数 \((1+t)^4\) の有限Koszul--Frobenius代数である．
+\item \(A\) は標準14641型のAS正則代数である．
+\end{enumerate}
+このとき \(F\) には基底 \(f_1,f_2\) があり，
+\(f_1\) は \(D_{\square}\) の正則正規な二次の元，
+\(\bar f_2\) は \(D_{\square}/(f_1)\) の正則正規な二次の元となる．
+中心二像が独立なら定理\ref{cfr-independent-center-recognition}の二元を取り，
+独立でなければ \(f_1\) を中心元に取れる．
+これは \(S_{\square}\) へ全射する全ての通常graded四生成元六二次関係候補を尽くす．
+\end{corollary}
+
+\begin{proof}
+第一条件を仮定する．\(\bar h,\bar s\) が独立なら
+定理\ref{cfr-independent-center-recognition}による．
+独立でなければ \(0\ne\chi\in F\cap\langle h,s\rangle\) を選ぶ．
+\(D_{\square}\) は \(\kk[h,s]\) 上自由なので，\(\chi\) は中心正則である．
+\(\kk[h,s]/(\chi)=\kk[t]\) と書き，\(h=\lambda t,s=\mu t\) とすると，
+\((\lambda,\mu)\ne(0,0)\) であり，
+\(C=D_{\square}/(\chi)\) は二次形式
+\[
+ q(x_a a+x_b b+x_c c+x_d d)
+     =\lambda x_a x_b+\mu x_c x_d
+\]
+の \(\kk[t]\) 上のClifford代数となる．その自由基底は
+補題\ref{cfr-clifford-model}の基底の \(R\to\kk[t]\) による基底変換で得られる．
+この \(q\) は非零であり，階数は2または4である．
+\(F\) のもう一つの基底元を \(\psi\) とすれば，
+\(0\ne\bar\psi\in C_2\) と \(C/(\bar\psi)=E\) に
+補題\ref{rcc-clifford-central-line}を適用できる．
+従って \(\bar\psi\) は左右正則正規である．
+
+いずれの場合も，二つの正則正規二次切断により
+\[
+ H_E(t)=(1-t^2)^2H_{D_{\square}}(t)=(1+t)^4
+\]
+を得る．従って \(E_5=0\) であり，入力された四次対合が有限代数全体の
+Frobenius対合となる．補題\ref{cfr-clifford-model}のKoszul性と
+補題\ref{snr-koszul-normal-descent}を二度用いれば \(E\) も左右Koszulである．
+第二条件から第三条件はKoszul--Frobenius双対性による．
+標準14641型のAS正則代数の二次双対は第二条件を満たすので，逆向きも従う．
+
+最後の主張は二次双対性による．\(S_{\square}\) の二次関係空間は八次元であり，
+その中の六次元関係空間を選ぶことは，\((D_{\square})_2\) の
+二次元追加関係空間 \(F\) を選ぶことと同値である．
+\end{proof}
+
+\begin{corollary}[全持上げ族の有効局所閉性]
+\label{cfr-locally-closed-as-locus}
+\(\operatorname{Gr}(2,(D_{\square})_2)\simeq\operatorname{Gr}(2,8)\) の中で，
+双対が標準14641型AS正則となる部分は，有効に定義される局所閉集合である．
+\end{corollary}
+
+\begin{proof}
+次数四までの商の次元条件は，各標準chart上で有限な関係行列の階数条件となる．
+その共通の局所閉集合上では各次数成分は有限階数局所自由であり，
+四次への積対合の完全性は行列式の非消滅で表される．
+従って全条件は有効な局所閉条件である．
+系\ref{cfr-all-lifts-recognition}が，この有限条件と全AS性の同値性を与える．
+\end{proof}
+
+\begin{corollary}[任意の可換二次完全交叉の中心交叉を持つ切断]
+\label{cfr-ci-central-intersection-recognition}
+\(V\) を四次元空間とし，\(q_0,q_1\in\operatorname{Sym}^2(V^*)\) を
+\(\operatorname{Sym}(V^*)\) の正則列とする．
+\[
+ S=\operatorname{Sym}(V^*)/(q_0,q_1),\qquad D=S^!
+\]
+と置く．\(D\) は中心多項式環 \(R=\kk[h,s]\)，\(\deg h=\deg s=2\) 上の
+自由階数16のClifford代数であり，\(Z_2=\langle h,s\rangle\subset Z(D)_2\) とする．
+\(F\subset D_2\) を二次元部分空間とし，
+\[
+ F\cap Z_2\ne0
+\]
+を仮定する．このとき \(E=D/(F)\) の四次までの14641型Frobenius条件と，
+\(E^!\) が標準14641型AS正則であることは同値である．
+条件を満たす場合，\(F\) の基底 \(\chi,\psi\) を，
+\(\chi\) が中心正則，\(\bar\psi\in D/(\chi)\) が左右正則正規となるように選べる．
+切断の正規性・正則性は仮定しない．
+\end{corollary}
+
+\begin{proof}
+最初にClifford表示と自由性を確認する．多項式環から二つの中心正則な二次の元を切るので，
+補題\ref{snr-koszul-normal-descent}により \(S\) はKoszulであり，
+\[
+ H_S(t)=\frac{(1-t^2)^2}{(1-t)^4},\qquad
+ H_D(t)=\frac{(1+t)^4}{(1-t^2)^2}.
+\]
+\(q_i\) の対称双線型形式を \(B_i\) とする．形式的な中心変数 \(h,s\) を用いたClifford代数
+\[
+ \mathcal C=R\langle V\rangle/
+ (uv+vu-2B_0(u,v)h-2B_1(u,v)s)
+\]
+は，順序付き平方自由単項式を \(R\) 上の基底とする．
+実際，交換関係によってこれらは生成系となり，
+\(\bigwedge_R V_R\) 上の外積作用と \(B_0h+B_1s\) による縮約作用の和を用いると，
+順序付き積を \(1\) に作用させた最高外積次数の項が対応する外積基底となるので，独立性も従う．
+\(q_0,q_1\) は独立であるから，\(h,s\) は \(V\) の二次積の線型結合となり，
+\(\mathcal C\) は \(V\) で生成される．二次直交関係から自然な全射
+\(D\twoheadrightarrow\mathcal C\) があり，上のHilbert級数との一致から同型である．
+またKoszul双対性によって \(D\) もKoszulである．
+
+\(0\ne\chi\in F\cap Z_2\) を選ぶと，自由性により中心正則である．
+\(R/(\chi)=\kk[t]\) として \(h=\lambda t,s=\mu t\) と書けば，
+\(D/(\chi)\) は二次形式 \(q=\lambda q_0+\mu q_1\) の \(\kk[t]\) 上のClifford代数である．
+\((\lambda,\mu)\ne(0,0)\) と \(q_0,q_1\) の独立性から \(q\ne0\) である．
+\(F\) の残る基底元の像 \(\bar\psi\ne0\) に，
+非零の全階数を許す補題\ref{rcc-clifford-central-line}を適用すると，左右正則正規性が従う．
+二つの正則正規二次切断から \(H_E=(1+t)^4\) が従い，
+補題\ref{snr-koszul-normal-descent}を二度使うと \(E\) はKoszulとなる．
+仮定された完全対合は有限代数全体のFrobenius対合となるので，
+双対のAS正則性を得る．逆向きは標準14641型のKoszul双対性による．
+\end{proof}
+
+\begin{corollary}[中心切断強制の一般化を妨げる例]
+\label{cfr-central-forcing-counterexample}
+\(D\) が中心二次元空間 \(Z(D)_2\) を持ち，その生成する多項式環上自由階数16の
+素なClifford模型であることと，\(D/(F)\) が14641型の二次Koszul--Frobenius代数であることだけからは
+\(F\cap Z(D)_2\ne0\) は従わない．実際，
+\[
+ D=D_{\square},\qquad F=\langle ba+2ab,\ dc+2cd\rangle
+\]
+では \(F\cap Z(D)_2=0\) であり，中心二像は独立である．
+\end{corollary}
+
+\begin{proof}
+補題\ref{cfr-clifford-model}と定理\ref{cfr-independent-center-recognition}を適用する．
+\(ab,ba,cd,dc\) の独立性から，\(ba+2ab\) の係数比は
+\(ab+ba\) の係数比と異なり，もう一方の因子でも同様なので，
+切断平面と中心二次元空間の交叉は零である．
+\end{proof}
+
+\paragraph{得られた範囲と残る問題．}
+この模型では，切断前の中心階数・自由階数・一般点での単純性は
+二重二次曲線の模型と同じである．一方，係数二次形式の分解は
+\(3+1\) ではなく \(2+2\) であり，中心方向が残る二切断が実際に存在する．
+従って，一般の認識原理を目指す際には，中心切断だけでなく
+正則正規列を回復する証明書を含める必要がある．
+定理\ref{cfr-independent-center-recognition}は，中心像が独立な別の層で，
+四次までのFrobenius条件から正規列を回復している．
+中心像の階数が一以下の層と合わせ，系\ref{cfr-all-lifts-recognition}では
+この可換四直線cycleへの全通常graded持上げを認識した．
+系\ref{cfr-ci-central-intersection-recognition}は，任意の可換二次完全交叉に対し，
+指定中心の像の階数が一以下の候補を一括して認識する．
+一般の二次形式の鉛筆における中心像階数二の候補，
+任意indexedの持上げ，および任意の14641型候補の被覆は，本節では扱っていない．

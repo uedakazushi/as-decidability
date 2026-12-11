@@ -189,7 +189,7 @@ Koszul--Frobenius対応により二次双対 \(A\) はAS正則であり，
 
 \begin{lemma}[一変数中心上のClifford切断]
 \label{rcc-clifford-central-line}
-四次元ベクトル空間 \(V\) 上の二次形式 \(q\) の階数を3または4とし，
+四次元ベクトル空間 \(V\) 上の二次形式 \(q\) を非零とし，
 その対称双線型形式を \(B_q\) とする．
 \[
  C=\kk[h]\langle V\rangle/
@@ -226,8 +226,10 @@ Koszul--Frobenius対応により二次双対 \(A\) はAS正則であり，
 中心正則元なのでよい．\(\omega\ne0\) とする．
 四次元で二ベクトル \(\omega\) の階数は2または4である．
 階数4なら \(x\mapsto\omega\wedge x\) は同型であり，
-縮約 \(T_\omega\) の階数は \(B_q\) の階数，すなわち3以上である．
-式\eqref{rcc-clifford-cubic-images}の像は少なくとも七次元となり矛盾する．
+縮約 \(T_\omega\) の階数は \(B_q\) の正の階数に等しい．
+第一の写像の像は \(\bigwedge^3V\) へ同型に射影するので，
+式\eqref{rcc-clifford-cubic-images}の像の次元は
+\(4+\rank B_q>4\) となり矛盾する．
 従って \(\omega=u\wedge v\) と書ける．以下では
 \[
  U=\kk u+\kk v,\qquad
@@ -244,15 +246,14 @@ Koszul--Frobenius対応により二次双対 \(A\) はAS正則であり，
 
 \paragraph{二平面が二次形式の根基を含む場合．}
 \(U\cap\operatorname{rad}(B_q)\ne0\) とする．
-根基は高々一次元なので，この場合はその次元が1であり，
-\(T_\omega\) の像は \(U\) 内の一次元空間である．
+\(T_\omega\) の像は \(U\) に含まれ，その階数は
+\(2-\dim(U\cap\operatorname{rad}(B_q))\le1\) である．
 一方 \(x\mapsto\omega\wedge x\) の核は \(U\)，階数は2である．
-式\eqref{rcc-clifford-cubic-images}の像の次元は，
-\(\alpha=0\) なら \(1+2=3\)，\(\alpha\ne0\) なら
-\(1+2+\dim(U/\operatorname{im}T_\omega)=4\) となる．
+従って \(\alpha=0\) なら，式\eqref{rcc-clifford-cubic-images}の像の次元は
+\(2+\rank T_\omega\le3\) となる．
 従って仮定から \(\alpha\ne0\) である．
 \(q|_U\) の行列式が零なので \(N=\alpha^2\ne0\) を得る．
-ここでは根基を含む \(U\) の中のもう一つの方向が非等方であるとは仮定しない．
+ここでは \(U\) 全体が根基に含まれる場合も許している．
 
 \paragraph{二平面と根基が交わらない場合．}
 今度は \(U\cap\operatorname{rad}(B_q)=0\) とする．

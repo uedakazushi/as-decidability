@@ -1,6 +1,18 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.34。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.35。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 相対Noether性・一般平坦性とClifford認識
+
+M. Artin, L. W. Small, J. J. Zhang, *Generic Flatness for Strongly Noetherian Algebras*, Journal of Algebra 221 (1999), no.2, 579–610, [DOI:10.1006/jabr.1999.7997](https://doi.org/10.1006/jabr.1999.7997)（`ASZGeneric99`）。既存のAjitabh–Smith–Zhangのキー`ASZ99`と区別する。2026-12-12に出版社一次本文のTheorem0.1（p.580）、Theorem0.2（p.581）、Proposition2.2（p.586）、Lemma3.3（p.593）を確認した。有限型体上の基底は同論文のadmissibleという仮定を満たす。Theorem0.1は基底上strongly right Noetherianな代数の有限右加群のgeneric flatnessを与える。Proposition2.2は有限被約局所閉層別化への移行を扱う。Lemma3.3は通常の右Noether加群の基底torsionを一つの係数で消せることと、Dedekind域上のtorsion-freeとflatの同値を与える。
+
+本稿 `thm:sno-koszul-open` はこれらの入力と既存の `lem:homology-generation-cutoff` を組み合わせる系である。曲線版 `kho-curve-openness` ではstrongを不要にできる。一般平坦性そのものやDedekind域上の議論を新結果と扱わず、組合せの独立新規性も未確認とする。元の基底で全次数flatを入力せず有限層へ分ける点と、数値cutoffを与えない点を明示する。
+
+The Stacks Project, [Lemma10.51.4, Tag00IP](https://stacks.math.columbia.edu/tag/00IP)（`StacksKrullIntersection`）を2026-12-12に確認した。Noether局所環上の有限加群に対するKrull intersectionを `lem:sno-stalk-noetherian` の各内部次数に用いる。無限次元代数全体へ有限加群の定理を直接適用する証明ではない。
+
+McCullough–Seceleanu, arXiv:2004.10237v2, Theorem5.1（PDF pp.10–12）を再確認した。係数αが二本の二次関係に線形に現れること、RのHilbert列(1,6,8)、idealizationのHilbert列(1,14,14,1)、整数α≥2で最初のα段だけ線型になることを一次本文で照合した。本稿 `prop:sno-ms-curve-nonnoetherian` はαを変数にした有限自由な一曲線族と、上の曲線開性定理の対偶から、二次性を満たす任意の非空開上で相対双対が右Noetherでないことを導く。既知の非Koszul例や無限遅延を新発見と扱わない。14641型への反例ではなく、特定fiberのNoether性も結論しない。
+
+Hu–Mori, *Clifford quadratic complete intersections*, arXiv:2302.04446v3, Theorem1.3/3.28と中心正則列を含む定義を2026-12-12に再読した。可換二次完全交叉の双対をClifford代数として扱うことは既知である。本稿 `cfr-ci-central-intersection-recognition` は、そのClifford表示・自由基底を自己完結に確認した上で、四次のFrobenius条件から第二切断の正則正規性を回復する。量子外積代数自体も既知であり、`cfr-independent-center-recognition` の焦点は四直線cycleの全候補の認識と正規構造の強制にある。これらの認識命題の既出性は未確認である。
 
 ## 二重二次曲線の全束列・双対構造と有限認識
 

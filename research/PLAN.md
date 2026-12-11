@@ -1,12 +1,16 @@
 # AS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-12 / 数学内容 v0.34 / 研究方針 2026-12-12
+2026-12-12 / 数学内容 v0.35 / 研究方針 2026-12-12
 
 ## 現在の判断
 
-**当面は、完成した結果の新規性と証明の依存を確定し、独立に評価できる公表原稿へまとめることを優先する。** 第一候補は楕円Sklyanin双対の「無限Koszul filtrationはあるが有限のものはない」という結果、第二候補は二重二次曲線への全通常graded持上げの四次認識である。一般の有限認識は長期目標として保持し、次の構造研究を「全対象の被覆をどこまで広げたか」で評価する。
+**現在の主課題は、通常graded AS4の可構成性に、全分類atlasを使わない構造的な証明を与えることである。** as4の現行稿には既に全分類からの可構成性の証明がある。その結果の位置付けを保ち、低次数のFrobenius対合から全次数の正規構造を回復する方法と、相対双対代数の有限性からKoszul開性を導く方法を進める。成功の基準は、分類への依存を減らすこと、認証される全候補の範囲を広げること、残る一様性の仮定を正確に特定することである。
 
-この優先順位は、特殊な商を持つ全候補の認識・分類と、一般の候補空間の被覆との距離を踏まえる。四重直線の全indexed分類と全一定差分ribbonの通常graded認識は得られたが、その延長が最小周期4の対象や一般次元へ届く保証はない。非定常ribbonの追加計算を自動的な第一課題とせず、既存結果の公表を待たせない。今回の方針評価は新定理の追加でも一般決定問題の解決でもない。
+四直線cycleの可換完全交叉への全通常graded持上げでは、四次までの14641と最高次数対合から正則正規二切断を回復した。中心像が二次元のまま残る場合も含む。これによりribbonで用いた「中心方向が一つ消える」という主張を一般化する必要はなく、正規列そのものを回復する方向へ進める。また任意の可換(2,2)完全交叉の双対では、切断平面が二次中心方向を含む範囲を、二次形式の全ての正の階数で一括認識できる。
+
+相対strongly right Noetherianな双対を持つ有限幅二次族では、一般平坦性による有限層別化とホモロジー有限生成からKoszul開性・一様cutoffを得る。曲線基底では通常の相対right Noetherian性で足りる。Koszul点での全次数の局所自由性と、Noether fiberから相対stalkへのNoether性の持上げも得られるが、一つのZariski開近傍への一様化は別である。これらは追加仮定付きの一般原理であり、全14641候補での仮定の成立や一般cutoffの数値を証明したものではない。
+
+楕円Sklyanin双対の有限／無限Koszul filtrationの分離と、ribbonの全通常graded認識は公表候補として保持する。新規性・依存の確定を続けつつ、今回の構造研究を理由に過去の有効な証明を削除しない。
 
 ## 目標と未解決の核心
 
@@ -36,7 +40,17 @@
 | 明示周期族の全AS locus・成長・最適cutoff7 | `ker-full-as-locus`、`biv-complete-as-locus`、`biv-optimal-cutoff`。正負全fiberと境界を認証し、四孤立点では次数6以下を通過して7で失敗 | この族の最適値は全AS4の上界ではない。二変数族の全同型分離や既知族照合は未完 |
 | 固定中心次数の相対・fiberwise認証と障害 | `rco-effective-maximal-open`、`rco-fibre-constructible`、`cbc-base-change`。固定型の有限算法と中心持上げの障害を明示 | 全型・全AS被覆は別。中心上有限な部分の非可構成性からAS locusの非可構成性は出ない |
 
-## 公表を優先する二つの課題
+## 分類に依存しない証明の次の課題
+
+1. **任意のClifford pencilの中心像階数二。** 中心像階数一以下は `rcc-clifford-central-line` と `cfr-ci-central-intersection-recognition` で認識できる。階数二では中心切断の強制は偽である。四直線cycleの `cfr-independent-center-recognition` を出発点に、二つの二次形式を点ごとに保つNakayama作用と四次traceの根基から、正規二列を回復できる範囲を調べる。任意pencilで成立すると予想を定理として書かない。
+2. **相対Noether性の共通近傍。** `thm:sno-koszul-open` と `cor:sno-local-neighbourhoods` の入力を、通常gradedのKoszul点で分類を使わず検証する。個別fiber・相対stalk・一つのZariski開近傍を区別する。既知のOre模型や中心上有限な模型では、係数を残した実際の族でNoether性を証明し、その族が候補空間の開近傍であるかまで確認する。
+3. **有限認識の効果性。** 上のNoether的原理が与えるcutoffの存在と、生成次数・分母の計算法を区別する。四直線cycleの幅四認識は双対の次元と対合の検査であり、一般14641型のbar cutoffが四という主張ではない。全indexedへの移植には周期と相対表示の確認が必要である。
+
+有限恒等式は `python3 code/verify_clifford_flag_recognition.py` で再現する。三trace分岐の例外値を保持する記号消去、全20重なり、最高対合と一般Cliffordノルムを厳密計算する。
+
+一般理論の再開先は [strong-noetherian-openness.tex](../papers/sections/strong-noetherian-openness.tex)、[koszul-homology-openness.tex](../papers/sections/koszul-homology-openness.tex)。構造回復の再開先は [clifford-flag-recognition.tex](../papers/sections/clifford-flag-recognition.tex) と、一般化した [ribbon-central-cut.tex](../papers/sections/ribbon-central-cut.tex) の `rcc-clifford-central-line`。証明の要点と障害はNOTES、一次資料との比較はLITERATURE、実際の検証範囲はVALIDATIONを参照する。
+
+## 公表候補として保持する二つの課題
 
 ### 1. 楕円並進とKoszul filtration
 

@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-12 / v0.34
+2026-12-12 / v0.35
 
 本文の証明を繰り返さず、未完の道筋と今後使える障害をまとめる。最初に[PLAN.md](PLAN.md)を読む。
 
@@ -31,21 +31,23 @@
 
 有限幅のEは全ての長さd+1の語が零なので、次数を保つ順序について有限Gröbner基底を持つ。従って**単に有限書換え系が存在すること**は、この側ではKoszul性を認証しない。二次性や線型性を全次数で保証する構造が必要となる。
 
-## 3. ホモロジー有限生成の道筋と障害
+## 3. 相対有限性による開性と残る一様化
 
-主原稿の補題 `lem:homology-generation-cutoff` は、有限長候補複体Kについて、各内部次数の項が基礎環上有限射影であり、H_i(K)が無限次元の双対A上で次数B以下に生成されれば、全ファイバーの完全性を次数Bまでで認識できることを示す。
+`lem:homology-generation-cutoff` は、有界候補複体Kの各内部次数の項が基礎環上有限射影で、Hᵢ(K)が双対A上で次数B以下に生成されるとき、fiber完全性を有限次数で認識する。基底変換前に低次数strandを局所環上で分裂し、H(K)⊗κ=H(K⊗κ)を無条件には使わない。
 
-基底変換の扱いが要点である。剰余体上の低次数strandの完全性から局所環上の分裂完全性を得て、その後にホモロジー生成を用いる。H(K)と任意の剰余体へのテンソルが可換と仮定してはならない。
+**相対strongly Noetherianな族。** `thm:sno-koszul-open` は有限型基底上の有限幅・有限局所自由な二次族Eに対し、相対双対A=E!が基底上strongly right NoetherianならKoszul locusが開で一様cutoffを持つと示す。Artin–Small–Zhang Theorem0.1/Proposition2.2によって全次数を同時に平坦にする有限層別化を取り、各層でAのNoether性からKのホモロジー有限生成を得る。元の基底での全次数平坦性は仮定しない。Frobenius・14641型もこの一般命題の仮定ではない。
 
-普遍候補族へ適用する際には、次を別々に示す。
+**曲線基底。** `kho-curve-coherent-criterion` ではAのright coherent性と各既約成分上の基底torsionイデアルの有限生成で足り、通常のrelative right Noether性は十分である。torsionを一つの係数で殺すと、正則曲線上のtorsion-free性がflatnessになる。これはASZ Lemma3.3と既存のホモロジー補題の組合せで、独立新規性は未確認。有限型曲線への全ての制限で開性を知るだけでは、高次元の基底の開性は従わない（`ex:sno-curvewise-insufficient`）。
 
-- Aの全次数での基礎環上の平坦性。Eの有限幅の次元が一定でもAの全次数の次元は制御されない。
-- 必要なH_i(K)のA上の有限生成性。有限幅のEがNoether的であることは、Aのcoherent性を与えない。
-- 斉次生成次数Bの有効な計算。coherent性による存在証明だけでは一様な計算手順が得られない。
+**局所環と共通の開近傍。** `kho-koszul-stalk-flat` はKoszul点pで全Aₙ,pが局所自由で相対Koszul複体が内部次数ごとに分裂完全となることを有限bar複体から示す。さらにfiber A(p)が右Noetherなら相対stalk Aₚも右Noetherである（`lem:sno-stalk-noetherian`）。各次数の有限Rₚ加群にKrull intersectionを使うため完備性は不要。一方、A_fがNoetherとなる一つのf、全次数に共通する平坦近傍、ホモロジー生成次数の有効上界はこれだけでは得られない。全Koszul点で実際のZariski近傍上のstrong相対Noether性を証明できれば `cor:sno-local-neighbourhoods` から目的の開性へ進める。
 
-個別ファイバーのnoetherian性から普遍族のcoherent性を推論しない。Noether性をAS正則性の定義へ追加する場合は、元の分類対象が狭くなることを明記する。
+**平坦性を消去する際の具体的な障害。** `kho-relative-strand-obstruction` は既存の四周期14641族のDVR D=Q[t]_(t−t*)、t*=36107/31164で、内部四次の相対Koszul strandが完全なのに特殊fiberのH₂が一次元となることを示す。A₄=D³⁵⊕D/(t−t*)のTor₁が障害である。K_{≥1}をA₄の分解とするとF₀=K₁,F₁=K₂なのでTor₁はfiber H₂に対応し、自動的に消えるH₁ではない。これは一strandの基底変換の反例であり、全相対ホモロジー有限生成だけからの開性を否定する完全な反例ではない。
 
-Piontkovskiの *Linear equations over noncommutative graded rings*, arXiv:math/0404419v2, Theorem 1.3 / Corollary 3.17の“effectively coherent”は、syzygy生成次数の関数上界の存在を意味する。同系直後には一般strongly Noetherian代数についてその評価を得ることが不明と記す。この名称だけで本研究の一様な計算アルゴリズムが得られたとしない。
+`prop:sno-ms-curve-nonnoetherian` では、McCullough–Seceleanuの係数αを一変数にした有限自由Frobenius族を構成し、二次性が成立する非空開上の相対双対が、任意の非空アフィン開へ縮めても右Noetherでないと示した。既知の遅い非Koszul fiberと曲線定理の対偶による帰結であり、一般fiberや個別fiberのNoether性を主張しない。
+
+相対Noether性を個別fiberのNoether性へ無断で置き換えない。有限幅のEがNoetherであることも無限次元Aの有限性を与えない。McCullough–Seceleanuの(1,14,14,1)型は一般Frobenius族における一様化の障害であり、標準14641型への反例ではない。
+
+Piontkovski, *Linear equations over noncommutative graded rings*, arXiv:math/0404419v2, Theorem1.3/Corollary3.17の“effectively coherent”はsyzygy生成次数の関数上界の存在を意味する。同系直後には一般strongly Noetherian代数の評価が不明と記す。名称だけから本研究の一様計算算法が得られたとしない。
 
 ## 4. 三次元：解決済みの認識と未完の数値cutoff
 
@@ -63,6 +65,16 @@ BP94のTheorem 7.4直後のCorollaryとTheorem 7.6により、K_3は各因子の
 - **一般Frobeniusの遅い非Koszul性はbinomial反例ではない。** McCullough–Seceleanuの固定Hilbert列(1,14,14,1)は、幅3に対する本稿の(1,3,3,1)と異なる。その例を引用するだけでは元の問題を否定できない。
 - **14641型Frobenius・二正規族・A≤6も十分ではない。** 本稿の二変数族の四孤立点はこれらを全て満たし、右A-Koszul複体も内部次数6以下で完全だが、次数7でH₂が生じ、自由corner商により指数増大する。商の独立な全Koszul認証と実際のグラフの検査は省略できない。`biv-isolated-negative`、`biv-optimal-cutoff`。
 - **有限群軌道とstackを区別する。** d=1は同型類が一つだが、無標識Z代数には各矢印の独立スカラー倍による無限個の自己同型データがある。有限テンソル軌道の安定化群がこれを全て表すわけではない。
+
+### Clifford pencilからの構造回復
+
+`rcc-clifford-central-line` は四次元Clifford模型C=k[h]⟨V⟩/(xy+yx−2B(x,y)h)で、二次形式の階数を正とする全ての場合へ一般化された。f=αh+ωについて、dim(C/(f))₃=4はω=0またはω=u∧vを強制する。最高次数対合の完全性はN=α²+q(u)q(v)−B(u,v)²≠0を強制し、f(αh−ω)=Nh²からregular性、三次左右像の一致からnormal性を得る。階数一・二でも同じ議論が通り、切断の正則性を入力する必要はない。
+
+従って任意の可換(2,2)完全交叉Sの双対Dで、二切断Fが中心二次空間と非零に交わるなら、四次14641Frobeniusから正則正規二列とAS性が従う（`cfr-ci-central-intersection-recognition`）。一般pencilで残るのは中心二像が独立な場合である。
+
+四直線cycle S□=k[x₁,x₂,x₃,x₄]/(x₁x₂,x₃x₄)では、この残りも `cfr-independent-center-recognition` で閉じた。Nakayamaは二つの双曲平面を個別に保ち、対角×対角・反射×対角・反射×反射の三場合の四次traceから、F=〈ba+qab,dc+rcd〉, q,r≠0,1に限られる。全候補でAS iff四次14641＋完全対合となり、AS locusはGr(2,8)の有効局所閉集合である。q=r=2は中心方向を全く切らない正例で、ribbonの中心像階数制限をClifford模型一般へ外挿できないことも示す。
+
+これは既知の量子外積代数を新しい代数族として提示する結果ではない。認識条件からその正規構造を強制することが今回の主張であり、既出性は未確認。四直線cycle全通常graded候補を覆うこと、任意CIの中心切断域を覆うこと、全AS4を覆うことは異なる。indexed非定常・一般pencilの中心階数二・非Clifford候補への拡張は未解決。
 
 ## 6. 四次元の既存研究から有限認識を抽出する
 

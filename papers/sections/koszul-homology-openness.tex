@@ -1,0 +1,261 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-12 / conceptual AS4 openness: curves and base-change obstruction
+
+\subsection{曲線基底の有限認識と平坦性の障害}
+\label{sec:koszul-homology-openness}
+
+前項のstrongly Noetherian性は任意次元の基底を扱うための十分条件である．
+基底の次元が高々一なら，通常の相対右Noether性まで弱められる．
+その理由は，Dedekind整域上ではtorsionを取り除くことが平坦性と同値に
+なるためである．この一般平坦性の入力は
+\cite[Lemma~3.3]{ASZGeneric99}に既にある．
+本節では，これと有限ホモロジー生成の判定を組み合わせて，
+曲線上のKoszul開性と有限cutoffを導く．この組合せの独立新規性は未確認である．
+
+一方，Koszul点における各次数の局所自由性と，全次数に共通する
+一つの開近傍上の平坦性は異なる．さらに，非平坦な族では相対Koszul
+ホモロジーが消えていてもfiberのホモロジーが消えるとは限らない．
+後半ではこの二点を正確に述べ，既存の14641型の族で後者を実現する．
+
+\subsubsection{曲線上のcoherent性と有限torsion}
+
+\begin{lemma}[曲線上のtorsionの一括除去]
+\label{kho-curve-torsion-flatness}
+$R$を有限型$k$-整域で$\dim R\leq1$とし，
+$A=\bigoplus_{n\geq0}A_n$を，$R$を中心に持ち各$A_n$が有限$R$-加群である
+次数付き代数とする．$R$-torsionイデアル
+\[
+ T_R(A)=\{a\in A\mid ra=0\text{ for some }0\ne r\in R\}
+\]
+が右$A$-加群として有限生成ならば，ある$0\ne f\in R$について
+$R_f$は正則で，$A_f$は$R_f$上平坦となる．
+特に全ての$(A_n)_f$は有限生成射影$R_f$-加群である．
+$A$が右Noetherなら，torsionイデアルの有限生成は自動的である．
+\end{lemma}
+
+\begin{proof}
+$\dim R=0$なら$R$は体なので主張は明らかである．以下では$\dim R=1$とする．
+有限型整域の正則locusは非空開であり，その補集合は有限個の閉点である．
+従ってある$0\ne g\in R$を逆にすれば$R_g$は正則となる．
+
+$T_R(A)$の右$A$-生成元を$a_1,\ldots,a_m$とし，
+$0\ne r_j\in R$で$r_ja_j=0$となるものを取る．
+$r_1\cdots r_m$は$R$の中心性により$T_R(A)$全体を零化する．
+$f=g\prod_jr_j$と置けば$A_f$は$R_f$-torsion-freeである．
+一次元正則Noether整域はDedekind整域であり，その上のtorsion-free加群は
+平坦であるから，$A_f$は平坦である．この議論は
+\cite[Lemma~3.3]{ASZGeneric99}の入力を，ここで必要な代数$A$自身へ適用したものである．
+各$(A_n)_f$は$A_f$の$R_f$-加群としての直和因子であるため平坦で，
+有限$R_f$-加群なので有限生成射影となる．
+最後に，$T_R(A)$は右イデアルであるから，右Noether性の下では有限生成である．
+\end{proof}
+
+\begin{lemma}[coherent性の中心的商への降下]
+\label{kho-central-coherent-quotient}
+$A$を右coherent環，$R$をその中心に写る可換Noether環とする．
+任意のイデアル$I\subset R$について$A/IA$は右coherentである．
+また$R$の乗法的部分集合による中心的局所化も右coherentである．
+\end{lemma}
+
+\begin{proof}
+$I$は有限生成なので$IA$は有限生成右$A$-加群であり，
+$B=A/IA$は有限表示右$A$-加群である．
+有限自由右$B$-加群間の写像$B^m\to B^n$を考える．
+両項は有限表示右$A$-加群であり，$A$の右coherent性からその核は
+有限表示右$A$-加群，特に有限生成である．
+この核は$I$で零化されるので，同じ生成元で有限生成右$B$-加群となる．
+従って$B$は右coherentである．
+中心的局所化については，有限行列の分母を払って$A$上の有限行列へ戻し，
+局所化の完全性と$A$上の核の有限生成を用いればよい．
+\end{proof}
+
+\begin{theorem}[曲線上のcoherent性と有限torsionによるKoszul開性]
+\label{kho-curve-coherent-criterion}
+$R$を$\dim R\leq1$の有限型可換$k$-代数，$X=\Spec R$とする．
+$E=\bigoplus_{i=0}^dE_i$を，$E_0=R$で各$E_i$が有限生成射影$R$-加群である
+次数一生成の二次代数とし，$A=E^!$を相対二次双対とする．
+次を仮定する．
+\begin{enumerate}
+ \item $A$は右coherentである．
+ \item $R$の各極小素イデアル$\mathfrak p$について，
+ $A^{(\mathfrak p)}=A\otimes_RR/\mathfrak p$の
+ $R/\mathfrak p$-torsionイデアルが右$A^{(\mathfrak p)}$-加群として有限生成である．
+\end{enumerate}
+このとき全スキーム点で定義した
+\[
+ K=\{s\in X\mid E\otimes_R\kappa(s)\text{ はKoszul}\}
+\]
+は開である．さらに，ある有限整数$N$について$K=U_N$となる．
+ここで$U_N$は命題\ref{prop:fd-open}の有限bar条件の開集合である．
+\end{theorem}
+
+\begin{proof}
+まず$X$の各既約成分を被約構造で考える．
+補題\ref{kho-central-coherent-quotient}により
+$A^{(\mathfrak p)}$は右coherentである．
+補題\ref{kho-curve-torsion-flatness}を各正次元成分に適用し，
+他成分との交点を必要に応じて除くと，各成分の非空開部分上で
+相対双対の全次数成分が同時に有限生成射影となる．
+残る部分は有限個の閉点である．零次元成分もこの閉点部分に加える．
+従って$X$の台は有限個の被約な局所閉アフィン部分$S_\lambda$に分かれ，
+各$S_\lambda$上で相対双対は右coherentかつ全次数で基礎環上有限生成射影である．
+nilpotentを除いても，各点の剰余体上の代数は変わらない．
+
+各層上で$E_i^*$を自由化する有限開被覆を取り，その一つを$T$とする．
+右Koszul候補複体
+\[
+ 0\longrightarrow E_d^*\otimes A_T\longrightarrow\cdots
+ \longrightarrow E_1^*\otimes A_T\longrightarrow A_T
+ \longrightarrow\mathcal O_T\longrightarrow0
+\]
+は有界で，各内部次数の項は基礎環上有限生成射影である．
+augmentation加群$\mathcal O_T$も有限表示右$A_T$-加群である．
+実際，augmentation idealは有限個の次数一生成元で生成される．
+右coherent性により全ホモロジーが有限生成となるので，
+系\ref{cor:coherent-koszul-certificate}からfiber完全性は$T$上の開条件である．
+体上の二次双対のKoszul判定により，これは$K\cap T$に等しい．
+
+従って$K$は有限個の局所閉部分上の開集合の和であり，$X$で可構成である．
+$E_i$は元の基底$X$上で有限生成射影だから
+$K=\bigcap_MU_M$という閉障害の表示を持つ．
+補題\ref{lem:fd-noetherian}を適用すると，ある$N$について$K=U_N$となる．
+これで開性も従う．
+\end{proof}
+
+\begin{corollary}[曲線上では通常の相対右Noether性で十分]
+\label{kho-curve-openness}
+定理\ref{kho-curve-coherent-criterion}の二次代数族について，
+$A=E^!$が右Noetherなら，Koszul locusは開であり，一様有限bar cutoffが存在する．
+相対strongly right Noetherian性を追加する必要はない．
+\end{corollary}
+
+\begin{proof}
+右Noether環は右coherentであり，その商$A^{(\mathfrak p)}$も右Noetherである．
+各torsionイデアルは右イデアルなので有限生成となる．
+従って定理\ref{kho-curve-coherent-criterion}の二条件を満たす．
+\end{proof}
+
+\begin{remark}[適用範囲と有効性]
+この結果はFrobenius性やHilbert列14641を仮定せず，有限幅の二次族に適用できる．
+$E_0=R^r$とし，有限周期の$\ZZ$-代数を折り畳んだ場合も同じ証明が成り立つ．
+この場合は$R$-射影性を各頂点成分で用い，augmentationを$R^r$へ取り替える．
+有限個の頂点単純のKoszul複体をまとめれば，上の有限生成と有限層別化は変わらない．
+
+右Noether性は相対代数$A$についての仮定であり，各fiberが右Noetherという
+仮定から代用してよいとは主張しない．また得られるのはcutoffの存在であり，
+torsionの生成元，平坦化する係数，ホモロジー生成系を計算する算法は別の入力である．
+特に，一つの有限型曲線族で任意に長い有限bar検査を通る非Koszul fiberが存在すると
+独立に証明できた場合，その相対二次双対は右Noetherではない，という対偶を得る．
+\end{remark}
+
+\subsubsection{Koszul点での次数別の局所自由性}
+
+\begin{lemma}[Koszul点の局所環における全次数の自由性]
+\label{kho-koszul-stalk-flat}
+$R$を可換Noether環，$E$を各斉次成分が有限生成射影$R$-加群である
+次数一生成の二次代数，$A=E^!$とする．
+$\mathfrak p\in\Spec R$で$E\otimes_R\kappa(\mathfrak p)$がKoszulならば，
+全ての$n\geq0$について$A_n\otimes_RR_{\mathfrak p}$は有限自由である．
+$E$が有限幅なら，$A\otimes_RR_{\mathfrak p}$上の標準Koszul複体は
+各内部次数で$R_{\mathfrak p}$-分裂完全である．
+\end{lemma}
+
+\begin{proof}
+$R$を局所環$R_{\mathfrak p}$へ置き換え，剰余体を$k'$とする．
+内部次数$n>0$のreduced bar複体$C^{(n)}$は，ホモロジー次数$1,\ldots,n$に
+ある有限自由$R$-加群の有界複体である．
+$E\otimes_Rk'$のKoszul性により，そのfiberホモロジーは次数$n$以外で消える．
+有限自由加群の複体を低いホモロジー次数から順に分裂することにより，
+$C^{(n)}$は有限自由加群をホモロジー次数$n$に置いた複体と可縮複体の直和になる．
+具体的には，最下端への微分はfiberで全射なので局所Nakayamaにより全射であり，
+標的が自由なので分裂する．この二項可縮複体を除いて繰り返せばよい．
+
+$C^{(n)}$を$R$-双対化したコチェイン複体の最高次余核は$A_n$である．
+実際，最高次の項は$(E_1^*)^{\otimes n}$，その直前からの像は
+$E_1\otimes E_1\to E_2$の双対が与える二次関係を全位置に挿入した和である．
+上の分裂によりこの余核は有限自由となる．$n=0$では$A_0=R$である．
+
+従って$E$が有限幅の場合，各内部次数の標準Koszul複体は有限自由
+$R$-加群からなる．そのfiberは$E\otimes_Rk'$のKoszul性と二次双対性により完全である．
+有限自由の有界複体についての分裂Nakayamaの議論をもう一度適用すれば，
+各内部次数で分裂完全となる．
+\end{proof}
+
+\begin{remark}[一つの局所環と一つの開近傍の差]
+補題\ref{kho-koszul-stalk-flat}は$R_{\mathfrak p}$上の全次数の平坦性を与える．
+従って各固定$n$には$A_n$を局所自由にする$\mathfrak p$の開近傍がある．
+しかし，その近傍を全$n$で共通に取れるとは結論しない．
+有限個の相対ホモロジー生成元の次数を選ぶ議論でも，その後のfiberへの
+基底変換には全次数の平坦性を同じ開集合上で確保する必要がある．
+定理\ref{kho-curve-coherent-criterion}と定理\ref{thm:sno-koszul-open}は，
+有限層別化によりこの別の証明義務を満たす．
+\end{remark}
+
+\subsubsection{非平坦な相対完全複体からfiber障害が生じる例}
+
+\begin{proposition}[14641型の四次strandにおける基底変換障害]
+\label{kho-relative-strand-obstruction}
+命題\ref{kst-simple-torsion}の族において
+\[
+ D=\mathbb Q[t]_{(t-t_*)},\qquad
+ t_*=\frac{36107}{31164},\qquad u=t-t_*
+\]
+と置く．各始点$i$について，右Koszul候補複体の内部次数4の相対strandは
+$D$上完全である．しかし，その特殊fiberでは
+\[
+ H_2(K(A)\otimes_DD/(u))_{i,4}\cong\mathbb Q
+\]
+であり，完全でない．この障害は
+\[
+ \Tor^D_1(A_{i,i+4},D/(u))\cong\mathbb Q
+\]
+に一致する．
+\end{proposition}
+
+\begin{proof}
+命題\ref{kst-first-obstruction}と\ref{kst-simple-torsion}により，次数3以下は
+一般fiberと特殊fiberで次元が一致して$D$-自由であり，
+$A_{i,i+4}\cong D^{35}\oplus D/(u)$である．
+従って考える相対strandは
+\[
+ 0\longrightarrow D\longrightarrow D^{16}\longrightarrow D^{60}
+ \longrightarrow D^{80}\longrightarrow A_{i,i+4}\longrightarrow0
+\]
+となる．最後の二項での完全性は二次表示から従う．
+特殊fiberの$H_4$と$H_3$は零なので，最初の$D\to D^{16}$は分裂単射である．
+この可縮な二項部分を除くと，残る$D^{15}\to D^{60}$も特殊fiberで単射であり，
+再び$D$上分裂単射となる．これも除くと
+\[
+ 0\longrightarrow D^{45}\xrightarrow{M}D^{80}
+ \longrightarrow A_{i,i+4}\longrightarrow0
+\]
+を得る．一般fiberはKoszulであるため$M$は一般点で単射であり，
+$D^{45}$がtorsion-freeなので$D$上でも単射である．
+これで元の相対strandの完全性が分かった．
+
+$M$のSmith標準形は，余核の表示により単元因子44個と因子$u$一個を持つ．
+可縮部分を除いた拡大複体の非平坦部分は
+\[
+ D\xrightarrow{u}D\longrightarrow D/(u)
+\]
+であり，この三項の位置はそれぞれKoszulホモロジー次数$2,1,0$である．
+この複体を$D/(u)$とテンソルすると，次数2に一つの非零ホモロジーが生じる．
+これは$A_{i,i+4}$の上記自由分解から計算した
+$\Tor^D_1(A_{i,i+4},D/(u))$そのものである．
+\end{proof}
+
+\begin{remark}[この反例が示す範囲]
+命題\ref{kho-relative-strand-obstruction}は，二項係数型Frobenius候補族の中でも，
+相対ホモロジーの消滅だけからfiberホモロジーの消滅へ移れないことを示す．
+用いたのは四周期indexed族であり，通常gradedの一頂点族の反例を
+ここで構成したものではない．
+ここでは一つの内部次数の相対完全性を証明したのであり，
+全相対Koszul複体の完全性や，その全ホモロジーの有限生成を証明したわけではない．
+従って「相対ホモロジーの有限生成だけではKoszul開性を導けない」という
+一般的な反例としては扱わない．
+また$K_{\geq1}$を$A_{i,i+4}$の自由分解として番号を振り直すと，
+$F_0=K_1$，$F_1=K_2$である．
+従って$\Tor_1^D$はfiberの$H_2(K)$に対応し，
+二次表示から自動的に消える$H_1(K)$には対応しない．
+この添字の差が，相対完全性から平坦性を帰納的に結論する議論を妨げる．
+\end{remark}

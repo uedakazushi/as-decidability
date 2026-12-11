@@ -1,0 +1,424 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-12 / conceptual AS4 openness: relative Noetherian criterion
+
+\subsection{相対strongly Noetherian性からのKoszul開性}
+\label{sec:strong-noetherian-openness}
+
+系\ref{cor:coherent-koszul-certificate}は，相対二次双対のcoherent性と
+全次数の基礎環上の射影性を仮定する．本節では
+Artin--Small--Zhangの一般平坦性定理を用い，
+相対二次双対のstrongly Noetherian性から有限層別化を通じて
+この二つの入力を得る．全次数の平坦性を初めから仮定する必要はない．
+これは既知の一般平坦性と本稿の有限ホモロジー生成補題の系であり，
+この組合せの独立新規性は未確認である．
+通常gradedの14641型に対しても追加仮定付きの十分条件であり，
+全候補への適用や全Koszul点での仮定の成立を主張しない．
+
+\subsubsection{相対代数に対する仮定と有限層別化}
+
+$k$を体，$R$を有限型可換$k$-代数とする．
+$R$を中心に持つ代数$A$が\emph{$R$上strongly right Noetherian}であるとは，
+任意の可換Noether $R$-代数$R'$に対して
+$A\otimes_RR'$が右Noetherであることをいう．
+この条件は$A$自身の右Noether性を含み，
+可換Noether基礎環への任意の基底変換後も同じ意味で成立する．
+特に商と中心的局所化に関して保存される．
+
+\begin{lemma}[全次数を同時に平坦にする有限層別化]
+\label{lem:sno-flat-stratification}
+$A=\bigoplus_{n\geq0}A_n$を局所有限な非負次数付き$R$-代数，
+すなわち各$A_n$を有限$R$-加群とする．
+$A$が$R$上strongly right Noetherianならば，
+$X=\Spec R$は有限個の被約な局所閉アフィンスキーム
+$S_\lambda=\Spec R_\lambda$で層別化でき，
+各$\lambda$について次が成立する．
+\begin{enumerate}
+ \item $A^{(\lambda)}=A\otimes_RR_\lambda$は
+ $R_\lambda$上strongly right Noetherianである．
+ \item 全ての$n\geq0$について
+ $A_n\otimes_RR_\lambda$は有限生成射影$R_\lambda$-加群である．
+\end{enumerate}
+層別化の計算算法や各層上で全次数を同時に自由化する一つの基底は，
+この主張に含まれない．
+\end{lemma}
+
+\begin{proof}
+任意の被約閉既約部分$Z=\Spec(R/\mathfrak q)$に対し，
+$A_Z=A\otimes_R(R/\mathfrak q)$は$R/\mathfrak q$上strongly right Noetherianである．
+$R/\mathfrak q$は有限型$k$-整域であり，
+\cite[Theorem~0.1]{ASZGeneric99}のadmissible domainの仮定を満たす．
+同定理を有限右$A_Z$-加群$A_Z$に適用すると，
+ある$0\ne f\in R/\mathfrak q$について
+$(A_Z)_f$は$(R/\mathfrak q)_f$上平坦となる．
+各斉次成分はその直和因子であるため平坦であり，
+Noether基礎環上の有限加群なので有限生成射影である．
+同じ結論は同論文のTheorem~0.2を$\mathbb Z$-次数付き加群$A_Z$へ
+適用しても得られる．
+
+各閉既約部分にこの非空開部分があるので，Noether帰納法により
+$X$を有限個の被約局所閉部分へ分け，各部分で全ての斉次成分を
+同時に平坦にできる．必要なら有限個のアフィン開に分け，
+重なりを局所閉部分に分割すれば所望のアフィン層別化を得る．
+この一般平坦性からの有限層別化は
+\cite[Proposition~2.2]{ASZGeneric99}と同じ原理である．
+strongly right Noetherian性は各基底変換後も保たれるので(1)も成立する．
+\end{proof}
+
+\subsubsection{二次双対への適用}
+
+以下では$\mathcal E=\bigoplus_{i=0}^d\mathcal E_i$を
+$X=\Spec R$上の次数付き代数とし，$\mathcal E_0=\mathcal O_X$，
+各$\mathcal E_i$を有限階数局所自由とする．
+さらに$\mathcal E$は次数一で生成され，二次表示
+\[
+ \mathcal E=T_{\mathcal O_X}(\mathcal V)/(\mathcal L),
+ \qquad \mathcal V=\mathcal E_1,
+ \qquad \mathcal L=\ker(\mathcal V\otimes\mathcal V\longrightarrow\mathcal E_2)
+\]
+を持つと仮定する．$\mathcal E_2$が局所自由なので
+$\mathcal L\subset\mathcal V\otimes\mathcal V$は局所的直和因子である．
+従って相対二次双対
+\[
+ \mathcal A=\mathcal E^!
+ =T_{\mathcal O_X}(\mathcal V^*)/(\mathcal L^\perp)
+\]
+の形成は基底変換と可換であり，各$\mathcal A_n$は有限型
+$\mathcal O_X$-加群である．全次数の局所自由性はここでは仮定しない．
+アフィン基底上でこの代数層に対応する次数付き$R$-代数を$A$と書く．
+
+\begin{theorem}[strongly Noetherianな相対双対の有限認識]
+\label{thm:sno-koszul-open}
+上記の仮定の下で，$A$が$R$上strongly right Noetherianであるとする．
+このとき全スキーム点で定義したKoszul locus
+\[
+ K=\{s\in X\mid\mathcal E_s\text{はKoszul}\}
+\]
+は開集合である．さらに，ある有限整数$N$が存在し，
+命題\ref{prop:fd-open}の記法で
+\[
+ K=U_N
+ =\{s\in X\mid
+    \Tor_i^{\mathcal E_s}(\kappa(s),\kappa(s))_j=0
+    \text{ for }1\leq i<j\leq N\}
+\]
+が成立する．$N$の数値や$N$を計算する算法の存在は，
+strongly right Noetherian性だけからはここでは結論しない．
+Frobenius性および二項係数型のHilbert級数は本定理の仮定ではない．
+\end{theorem}
+
+\begin{proof}
+補題\ref{lem:sno-flat-stratification}により有限層別化
+$X=\coprod_\lambda S_\lambda$を取る．
+各層で$\mathcal E_i^*$を自由化する有限アフィン開被覆を取り，
+その一つを$T=\Spec B$と書く．
+$A_T=A\otimes_RB$は右Noetherであり，
+全ての$(A_T)_n$は有限生成射影$B$-加群である．
+
+$\mathcal E_T$の乗法の双対から右$A_T$-加群のKoszul候補複体
+\[
+ 0\longrightarrow \mathcal E_{d,T}^*\otimes_B A_T
+ \longrightarrow\cdots\longrightarrow
+ \mathcal E_{1,T}^*\otimes_B A_T
+ \longrightarrow A_T\longrightarrow B\longrightarrow0
+\]
+を作る．$\mathcal E_{i,T}^*$の内部次数を$i$とする．
+この複体は有限長で，augmentationを除く項は有限生成自由$A_T$-加群である．
+各内部次数の項は有限生成射影$B$-加群である．
+右Noether性から各ホモロジーは$A_T$上有限生成であり，
+その有限斉次生成系の次数に共通の上界がある．
+従って系\ref{cor:coherent-koszul-certificate}により，
+この複体のfiberが完全となる点の集合は$T$で開である．
+二次双対のKoszul複体の判定により，これは$K\cap T$に等しい．
+
+したがって各$K\cap S_\lambda$は$S_\lambda$で開であり，
+有限個の局所閉部分上の開集合の和として$K$は$X$で可構成である．
+一方，$\mathcal E_i$は元の基底$X$全体で局所自由なので，
+命題\ref{prop:fd-open}により$K=\bigcap_MU_M$である．
+補題\ref{lem:fd-noetherian}を適用すれば
+ある$N$で$K=U_N$となり，特に$K$は開である．
+\end{proof}
+
+\begin{corollary}[全Koszul点の近傍で成立すれば十分]
+\label{cor:sno-local-neighbourhoods}
+$X$を有限型$k$-スキームとし，$\mathcal E$を上記の二次代数族とする．
+各$s\in K$がアフィン開近傍$W_s\subset X$を持ち，
+$\Gamma(W_s,\mathcal A)$が$\Gamma(W_s,\mathcal O_X)$上
+strongly right Noetherianであると仮定する．
+このとき$K$は開であり，$X$全体に共通する有限bar cutoffが存在する．
+\end{corollary}
+
+\begin{proof}
+定理\ref{thm:sno-koszul-open}から$K\cap W_s$は$W_s$で開であり，
+$s$を含む．これらの和が$K$なので$K$は$X$で開である．
+再び補題\ref{lem:fd-noetherian}を用いる．
+\end{proof}
+
+\begin{lemma}[次数別平坦性の下での特殊fiberからのNoether性の回収]
+\label{lem:sno-stalk-noetherian}
+$(R,\mathfrak m,\kappa)$を可換Noether局所環とし，
+$A=\bigoplus_{n\geq0}A_n$を$R$を中心に持つ非負次数付き代数とする．
+各$A_n$は有限生成平坦$R$-加群と仮定する．
+特殊fiber $\overline A=A/\mathfrak mA$が右Noetherなら，
+$A$自身も右Noetherである．$R$の完備性は不要である．
+\end{lemma}
+
+\begin{proof}
+$A$は平坦$R$-加群の直和であるから平坦であり，
+中心的な$\mathfrak m$進フィルトレーションについて
+\[
+ \operatorname{gr}_{\mathfrak m}A
+ \cong\overline A\otimes_\kappa\operatorname{gr}_{\mathfrak m}R
+\]
+が成立する．$\operatorname{gr}_{\mathfrak m}R$は
+$\mathfrak m/\mathfrak m^2$の有限個の元によって生成される可換$\kappa$-代数である．
+従って右辺は$\overline A$上の有限個の中心変数の多項式環の商であり，
+中心変数についてのHilbert基底定理から右Noetherである．
+
+$I\subset A$を内部次数について斉次な右イデアルとする．
+誘導された$\mathfrak m$進フィルトレーションについて
+\[
+ \operatorname{gr}_{\mathfrak m}I
+ =\bigoplus_{q\geq0}
+ \frac{I\cap\mathfrak m^qA}{I\cap\mathfrak m^{q+1}A}
+ \subset\operatorname{gr}_{\mathfrak m}A
+\]
+は右イデアルであり，従って有限生成である．
+内部次数と$\mathfrak m$進次数の両方について斉次な生成元を選び，
+これらを斉次元$a_1,\ldots,a_r\in I$へ持ち上げる．
+$J=\sum_{j=1}^ra_jA$と置く．
+
+固定した内部次数$n$と$a\in I_n$を考える．
+$a$の$\mathfrak m$進初項を上の生成元の右結合として表し，
+係数を$A$へ持ち上げて引けば，$a$を$J_n$を法として
+一段高い$\mathfrak m$進次数へ移せる．
+同じ操作を有限回繰り返すと，各$q$について
+\[
+ a\in J_n+\mathfrak m^qA_n
+\]
+を得る．ここで無限和を$A$の元として収束させることはしていない．
+$A_n/J_n$は有限$R$-加群なので，Krullの交叉定理
+\cite[Lemma~10.51.4, Tag~00IP]{StacksKrullIntersection}により
+\[
+ \bigcap_{q\geq0}\mathfrak m^q(A_n/J_n)=0.
+\]
+従って$a\in J_n$であり，全ての$n$について$I_n=J_n$，すなわち$I=J$となる．
+この結果，$A$の全ての斉次右イデアルは有限生成である．
+
+最後に任意の右イデアル$L\subset A$を，内部次数の最大値による
+増大フィルトレーションで考える．その初項イデアル
+$\operatorname{gr}L\subset A$は斉次右イデアルであるから有限生成である．
+有限個の斉次初項の生成元を$\ell_1,\ldots,\ell_s\in L$へ持ち上げる．
+任意の$\ell\in L$の最高次成分をこれらで消去すると内部次数の最大値が下がり，
+次数は非負なので有限回で停止する．従って$L=\sum_j\ell_jA$である．
+全ての右イデアルが有限生成となり，$A$は右Noetherである．
+\end{proof}
+
+\begin{corollary}[NoetherなKoszul fiberの相対stalk]
+\label{cor:sno-koszul-stalk-noetherian}
+定理\ref{thm:sno-koszul-open}の二次族の設定で，
+相対strongly Noetherian性は仮定しない．
+$s\in X$において$\mathcal E_s$がKoszulであり，
+$\mathcal A_s\otimes_{\mathcal O_{X,s}}\kappa(s)=\mathcal E_s^!$が右Noetherなら，
+相対stalk $\mathcal A_s$は右Noetherである．
+\end{corollary}
+
+\begin{proof}
+補題\ref{kho-koszul-stalk-flat}により，
+全ての$(\mathcal A_n)_s$が$\mathcal O_{X,s}$上有限自由である．
+補題\ref{lem:sno-stalk-noetherian}を適用する．
+\end{proof}
+
+\begin{remark}[四次元に適用する際の残余]
+\label{rem:sno-as4-gap}
+14641型の有限Frobenius候補空間へ本節を適用するには，
+個々のAS正則fiberのNoether性ではなく，
+候補空間内の実際のZariski開近傍上の相対二次双対に対して
+系\ref{cor:sno-local-neighbourhoods}の仮定を証明する必要がある．
+fiberのstrongly Noetherian性についても同じ区別が必要である．
+基底環の有限型性と有限次元Frobenius代数$\mathcal E$のNoether性は，
+無限次元の相対双対$\mathcal A$のこの性質を与えない．
+補題\ref{kho-koszul-stalk-flat}によれば，Koszul点$s$では
+全ての$(\mathcal A_n)_s$が局所環$\mathcal O_{X,s}$上自由であり，
+相対Koszul複体も内部次数ごとに分裂完全となる．
+しかし，各次数を自由化する開近傍の無限共通部分が
+一つの開近傍を含むことは，この局所的主張からは従わない．
+さらにfiberが右Noetherなら，系\ref{cor:sno-koszul-stalk-noetherian}は
+相対stalkの右Noether性まで回収する．その証明でも内部次数ごとに
+有限加群の$\mathfrak m$進分離性を使っており，
+相対代数がNoetherとなる一つのZariski開近傍の存在は別の証明義務である．
+本節のstrongly Noetherian性は，有限層別化と有限ホモロジー生成を通じて
+この全次数の一様性を保証する追加入力である．
+また，本稿のAS正則性の定義にはNoether性を含めていないので，
+この近傍仮定を全対象について自動的に追加してはならない．
+
+従って本節は分類を用いない十分条件を与えるが，
+通常gradedの全14641型でその仮定が成立するという証明は含まない．
+全点を覆うには相対strongly Noetherian性の構造的証明，
+またはその仮定を弱める別の認識法が必要である．
+既存の中心上有限な相対模型や，普遍係数環上で証明したOre型・PBW型の模型は
+この仮定を検証する候補となるが，それらの全対象被覆は別の主張である．
+\end{remark}
+
+\begin{example}[全代数曲線上の開性だけでは全体の開性は従わない]
+\label{ex:sno-curvewise-insufficient}
+$X=\mathbb A^2_{\mathbb C}$とし，
+\[
+ S=\{(n,2^n)\mid n\geq1\},\qquad
+ K_0=X\setminus S,\qquad
+ U_N=X\setminus\{(n,2^n)\mid1\leq n\leq N\}
+\]
+と置く．$K_0=\bigcap_NU_N$は一般化に関して安定であり，
+任意の有限型代数曲線$C$からの射$f:C\to X$について
+$f^{-1}(K_0)$は$C$で開である．しかし$K_0$は$X$で開ではない．
+
+実際，非零多項式$P(x,y)=\sum_{j=0}^mp_j(x)y^j$，$p_m\ne0$に対し，
+$n$が十分大きければ$p_m(n)2^{mn}$が他の全項の和を絶対値で上回る．
+従って$P(n,2^n)=0$となる正整数$n$は有限個であり，
+$S$は任意の真の閉部分と有限個でしか交わらない．
+これは$S$がZariski稠密で閉でないことを示す．
+一方，$\overline{f(C)}$の次元は高々一なので，
+$S\cap\overline{f(C)}$は有限閉集合であり，その逆像の補集合が
+$f^{-1}(K_0)$である．
+
+この例はKoszul代数族を構成するものではない．
+曲線ごとの有限認識から高次元の全係数空間の有限認識へ進むには，
+別の一様性の論証が必要であることを示す．
+定理\ref{thm:sno-koszul-open}では，相対strongly Noetherian性と
+全ての閉既約部分での一般平坦性がその論証を担う．
+\end{example}
+
+\subsubsection{一般の有限Frobenius族に対する適用限界}
+
+\begin{proposition}[固定Hilbert型でも相対strongly Noetherian性は自動でない]
+\label{prop:sno-frobenius-obstruction}
+$k=\mathbb C$とし，固定した次数付きベクトル空間
+\[
+ V=V_0\oplus V_1\oplus V_2\oplus V_3,
+ \qquad (\dim V_0,\dim V_1,\dim V_2,\dim V_3)=(1,14,14,1)
+\]
+上の，次数一生成・二次・可換Frobenius代数構造の有限型パラメータ空間を$Q$とする．
+任意の有限アフィン開被覆$Q=\bigcup_{a=1}^rW_a$に対し，
+少なくとも一つの相対二次双対
+\[
+ \Gamma(W_a,\mathcal E^!)
+\]
+は$\Gamma(W_a,\mathcal O_Q)$上strongly right Noetherianではない．
+どのchartがそうなるか，あるいはどの個別fiberがstrongly Noetherianでないかを
+この命題は指定しない．14641型への反例でもない．
+\end{proposition}
+
+\begin{proof}
+まず$Q$が有限型であることを具体的に説明する．
+次数付き乗法の構造定数に単位・結合律・可換性の多項式等式を課し，
+次数二・三の生成条件と最高次数への対合の非退化条件を課す．
+この開部分上で二次関係空間はベクトル部分束となる．
+二次関係の次数三での帰結が$V_1^{\otimes3}\to V_3$の核全体となり，
+次数四での帰結が$V_1^{\otimes4}$全体となることをさらに課す．
+前者の像は結合律により既にその核に含まれるので，
+両条件は有限行列の最大rankという開条件である．
+このとき二次関係だけによる商は全次数で$V$に一致する．
+従って$Q$は有限型の乗法構造スキームの開部分として取れる．
+普遍代数は次数付き加群として$V\otimes\mathcal O_Q$であり，
+定理\ref{thm:sno-koszul-open}の二次族の仮定を満たす．
+
+\cite[Theorem~5.1およびその証明]{McS20}によれば，任意の整数
+$\alpha\geq2$に対してHilbert級数
+\[
+ H_{E^{(\alpha)}}(t)=1+14t+14t^2+t^3
+\]
+を持つ二次可換Frobenius代数$E^{(\alpha)}$が存在し，
+非Koszulである一方，剰余体の最小自由分解は最初の$\alpha$段で線型である．
+Hilbert級数は，同論文の$R$のHilbert級数$1+6t+8t^2$と
+idealization $R\ltimes\omega_R(-3)$から得られる．
+斉次基底を選べば$E^{(\alpha)}$は$Q$の点$q_\alpha$を与える．
+
+任意の$N$に対し$\alpha\geq\max\{2,N\}$を選ぶと，
+$1\leq i<j\leq N$では$i<\alpha$なので
+\[
+ \Tor_i^{E^{(\alpha)}}(k,k)_j=0.
+\]
+従って$q_\alpha\in U_N\setminus K$であり，$Q$には一様有限bar cutoffが存在しない．
+
+もし被覆の全てのchart上で相対双対がstrongly right Noetherianならば，
+定理\ref{thm:sno-koszul-open}により$K\cap W_a$は各$W_a$で開となる．
+したがって$K$は$Q$で開であり，補題\ref{lem:fd-noetherian}により
+$Q$に一様有限cutoffが存在して矛盾する．
+\end{proof}
+
+この障害が排除するのは，有限型の係数空間と有限Frobenius性だけから
+全ての相対双対をstrongly Noetherianと扱う議論である．
+上のHilbert型は二項係数型ではなく，四次元標準型の可構成性の否定にはならない．
+
+\begin{proposition}[一つの曲線族の相対双対が右Noetherでない例]
+\label{prop:sno-ms-curve-nonnoetherian}
+$B_0=\mathbb C[\lambda]$とし，次の可換次数付き$B_0$-代数を考える．
+\[
+ C= B_0[u,v,w,x,y,z]/I_\lambda,
+\]
+\begin{align*}
+ I_\lambda=(\,&x^2,xy,y^2,yz,z^2,zu,u^2,uv,v^2,vw,w^2,\\
+             &xz+\lambda zw-uw,\quad zw+xu+(\lambda-2)uw\,).
+\end{align*}
+次数付き双対を用いたidealization
+\[
+ F=C\ltimes\operatorname{Hom}_{B_0}(C,B_0)(-3)
+\]
+は$B_0$上有限自由な可換Frobenius代数族であり，そのHilbert列は
+$(1,14,14,1)$である．
+ある非零多項式$g(\lambda)$，$g(2)\ne0$について，
+$B=(B_0)_g$と置くと$E=F\otimes_{B_0}B$は次数一生成の二次代数となる．
+その相対二次双対$A=E^!$は右Noetherではない．
+さらに，この二次族を任意の非空アフィン開部分へ制限しても，
+その相対二次双対は右Noetherではない．
+\end{proposition}
+
+\begin{proof}
+まず$C$の$B_0$-自由性を全パラメータで確認する．
+次数二の13関係は，11個の異なる単項式と，
+それらに現れない$xz,xu$をそれぞれ係数1で消去する2関係からなる．
+従って$C_2$は基底
+\[
+ xv,\ xw,\ yu,\ yv,\ yw,\ zv,\ zw,\ uw
+\]
+を持つ自由$B_0$-加群である．
+平方および$xy,yz,zu,uv,vw$による関係で既に消えるものを除くと，
+次数三の単項式は$xzv,xzw,xuw,yuw$の4個だけである．
+$r=xz+\lambda zw-uw$と置くと，$rv,rw,ry$によりそれぞれ
+$xzv,xzw,yuw$が零となり，$rx=\lambda xzw-xuw$により$xuw$も零となる．
+この消去ではパラメータの分母を用いない．
+よって$C_{\geq3}=0$であり，$C$はHilbert列$(1,6,8)$の有限自由$B_0$-加群である．
+
+従って$F$も有限自由で，次数付き双対の次元を加えると
+Hilbert列$(1,14,14,1)$を得る．
+最高次数への線型形式を双対成分の$1\in C_0$での評価として定めると，
+その積対合は
+\[
+ ((c,f),(c',f'))\longmapsto f'(c)+f(c')
+\]
+となる．これは有限自由$C_i$とその双対の標準対合からなるので完全である．
+したがって$F$は全パラメータでFrobeniusである．
+
+$\lambda=2$のfiberは\cite[Theorem~5.1]{McS20}のidealizationであり，
+次数一生成の二次代数である．
+命題\ref{prop:sno-frobenius-obstruction}の証明で用いた有限rank条件によれば，
+固定Hilbert列を持つこの有限自由代数族が次数一生成かつ二次となる条件は開である．
+従って$\lambda=2$を含む基本開$D(g)$上でこれらが成立する．
+ここで$g$は，生成写像と次数三・四の二次関係の帰結を表す有限行列について，
+$\lambda=2$で非零となる小行列式の積として取れる．
+その具体的係数や最小の開部分の計算は，この命題では行っていない．
+
+任意の整数$\alpha\geq2$について$F_\alpha$は同論文の代数であり，
+非Koszulである一方，剰余体の最小分解は最初の$\alpha$段で線型である．
+$g$の零点は有限個なので，任意の$N$に対して
+$\alpha\geq\max\{2,N\}$かつ$g(\alpha)\ne0$となる整数$\alpha$がある．
+従ってこの一つの曲線族にも一様有限bar cutoffは存在しない．
+もし$A$が右Noetherなら，系\ref{kho-curve-openness}がそのcutoffを与えるため矛盾する．
+さらに非空アフィン開部分へ制限しても，除かれる整数パラメータは有限個なので
+同じ議論が成立する．
+\end{proof}
+
+命題\ref{prop:sno-ms-curve-nonnoetherian}では，
+既知のMcCullough--Seceleanuの代数を一つの有限自由曲線族へまとめ，
+曲線上の有限認識の対偶を用いて相対双対の非Noether性を得た．
+この帰結の独立新規性は未確認である．
+一般fiberのKoszul性や，個別fiberのNoether性はここでは主張しない．
