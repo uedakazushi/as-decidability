@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact recognition over C from six rational relations of A (ccir-main).
+"""Exact recognition over C from six rational relations of A (ccir-four-commutators).
 
 Input is a JSON 6 by 16 array, tensor slots 00,01,...,33.  Entries must be
 integers or rational strings.  Only ordinary graded algebras are handled.
@@ -25,11 +25,11 @@ def in_scope(rows):
     syms = sp.Matrix([(sp.Matrix(4, 4, list(r)) + sp.Matrix(4, 4, list(r)).T)
                       .reshape(1, 16).tolist()[0] for r in rows.tolist()])
     q = syms.rowspace()
-    if len(q) != 2:
-        return len(q), len(q) < 2
+    if len(q) != 3:
+        return len(q), len(q) <= 2
     forms = [sp.Poly(sum(a*x[i//4]*x[i%4] for i, a in enumerate(r)),
                      *x, domain=sp.QQ) for r in q]
-    return 2, forms[0].gcd(forms[1]).total_degree() == 0
+    return 3, forms[0].gcd(forms[1]).gcd(forms[2]).total_degree() == 1
 
 
 def components(relations):
@@ -76,7 +76,22 @@ def bad_flag(mult):
     return None
 
 
-def recognize(array):
+def degree_four(rows):
+    mat = []
+    for i in range(3):
+        stride = 4**(2-i)
+        for p in range(4**i):
+            for q in range(stride):
+                for rel in rows:
+                    row = [0]*256
+                    for j, x in enumerate(rel):
+                        row[(16*p+j)*stride+q] = x
+                    mat.append(row)
+    return 256 - fmpq_mat(mat).rank()
+
+
+
+def recognize(array, *, with_flags=False):
     if not isinstance(array, list) or len(array) != 6 or any(
             not isinstance(r, list) or len(r) != 16 for r in array):
         raise ValueError("expected 6 rows of 16 coefficients")
@@ -97,13 +112,20 @@ def recognize(array):
                      for a in data[i][0]]).det() for i in (1, 2, 3)]
     out["pairing_determinants"] = list(map(str, det))
     if all(det):
-        flag = bad_flag(data[2][1])
-        out.update(bad_flag_chart=flag, standard_AS4=flag is None)
+        dim = degree_four([[str(x) for x in r] for r in rows.tolist()])
+        out.update(dim_A4=dim, off_diagonal_tor_3_4=dim-35, standard_AS4=dim == 35)
+        if with_flags:
+            flag = bad_flag(data[2][1])
+            out["bad_flag_chart"] = flag
+            if (flag is None) != (dim == 35):
+                raise ArithmeticError("flag and degree-four tests disagree")
     return out
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("relations", type=Path)
+    parser.add_argument("--flags", action="store_true",
+                        help="also test the annihilator flag by exact elimination")
     args = parser.parse_args()
-    print(json.dumps(recognize(json.loads(args.relations.read_text())), indent=2))
+    print(json.dumps(recognize(json.loads(args.relations.read_text()), with_flags=args.flags), indent=2))

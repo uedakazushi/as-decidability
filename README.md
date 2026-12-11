@@ -1,14 +1,18 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.35
+**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.36
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
-**現在の優先順位。** 全分類atlasに依存しないAS4の構造的な有限認識を進める。四直線cycleの全通常graded持上げについて四次のFrobenius条件から正則正規二切断を回復し、任意の可換(2,2)完全交叉でも中心方向を切る範囲を一括認識した。一般論では、相対strongly right Noetherian性からKoszul開性・一様cutoffを導き、曲線基底では通常の相対right Noetherian性へ弱めた。全14641候補での近傍仮定、全indexed被覆、数値cutoffは未解決。既存の公表候補は保持し、新規性の確定と形式証明は別の状態として扱う。
+**現在の優先順位。** 全分類atlasに依存しない有限認識を、交換子関係が四次元以上ある全通常graded候補から次の層へ広げる。正例での正規構造と、負例での指数増大商を同時に調べる。全indexedの被覆、全通常gradedでの分類非依存証明と数値cutoffは未解決。相対Noether性による一般原理と既存の公表候補も保持する。
 
 **四次元の範囲。** 通常gradedの標準14641型については、as4の有限係数atlasからAS関係locusの可構成性、Frobenius双対のKoszul開性と一様有限cutoffの存在が現行稿に証明されている。数値cutoffは未算出。ここで未解決とする四次元の一般認識は、周期1に限らない全indexed対象についてである。全分類の独立再監査は別の確認事項として保持する。出典と依存は[研究方針](research/PLAN.md)と[文献比較](research/LITERATURE.md)に記す。
 
 ## 現在の結論
+
+**四本以上の独立な交換子関係を持つ全候補で最適bar判定次数は四。** 四生成元六二次関係の通常graded代数 A で、関係空間 R の対称射影の階数が二以下、同値に dim(R∩Λ²)≥4 とする。E=A! の次数0〜4が14641で次数四への全対合が完全なら、標準AS正則、EがKoszul、多項式増大、dim A₄=35、E₁に独立な u,v で u²=uv=vu=0 となるものがないことは全て同値である。失敗時には A が二生成一平方関係代数に全射し、dim A₄≥36。実際に dim A₄=38 で二生成自由代数に全射する完全対合付き反例がある。内部次数三までのbar条件は二次性から自動。全可換(2,2)完全交叉への持上げと共通一次因子の両方を含む。さらに任意の標準三生成元AS3商があれば、四次対合条件から正則正規な一次核が自動的に得られる。[主定理と証明](papers/sections/commutative-ci-recognition.tex) の `ccir-main`、`ccir-defect`、`ccir-effective`、`ccir-hyperplane`、`ccir-four-commutators` を参照。
+
+**再現。** `python3 code/verify_commutative_ci.py` で反例・両境界の多項式行列・各枝の検算を実行する。`python3 code/recognize_commutative_ci.py input.json` は A の六関係を6行16列のJSON配列で受け取る。各行は 00,01,…,03,10,…,33 の辞書式順、係数は整数または分数字列。対称射影階数≤2および階数3で共通一次因子のある範囲で、複素数体上の判定を有理数行列だけで行う。`--flags` で旗の12 chartをGröbner基底で検査し、四次判定と照合できる。`in_scope=false` は適用外。数値実験による推定と区別する。
 
 **四直線cycleへの全通常graded持上げを四次で認識できる。** S□=k[x₁,x₂,x₃,x₄]/(x₁x₂,x₃x₄)の八関係から任意の六次元関係空間を取ったAについて、E=A!の次数0〜4が14641で全最高次数対合が完全であることは、Aが標準AS4であることと同値である（`cfr-all-lifts-recognition`）。双対D□は二つの双曲Clifford平面の積であり、二次中心h,sの像が独立なら追加二関係はba+qab, dc+rcd（q,r≠0,1）に強制される。中心像が一以下なら、任意の非零二次形式を許す `rcc-clifford-central-line` を使う。中心切断を持たない正例もあるため、一般化する構造は中心列でなく正規列である。[完全証明](papers/sections/clifford-flag-recognition.tex)。
 

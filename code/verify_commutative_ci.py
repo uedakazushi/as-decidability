@@ -3,8 +3,7 @@
 import itertools
 import json
 import sympy as sp
-from flint import fmpq_mat
-from recognize_commutative_ci import recognize, components
+from recognize_commutative_ci import recognize, components, degree_four
 
 a, b, c, d = [sp.eye(4).col(i) for i in range(4)]
 
@@ -38,12 +37,12 @@ def lift(h, s, cuts):
 
 
 def check(name, rows, expected=True):
-    info = recognize(rows)
+    info = recognize(rows, with_flags=True)
     print(name, json.dumps(info))
     assert info["in_scope"] and info["standard_AS4"] == expected
     assert info["dimensions"] == [1, 4, 6, 4, 1]
     assert "bad_flag_chart" in info
-    a4 = degree_four(rows)
+    a4 = info["dim_A4"]
     assert (a4 == 35) == expected
     assert expected or a4 >= 36
     return info
@@ -107,21 +106,6 @@ def generic_rank(theta_zero):
     return rank
 
 
-def degree_four(rows):
-    mat = []
-    for i in range(3):
-        stride = 4**(2-i)
-        for p in range(4**i):
-            for q in range(stride):
-                for rel in rows:
-                    row = [0]*256
-                    for j, x in enumerate(rel):
-                        row[(16*p+j)*stride+q] = x
-                    mat.append(row)
-    return 256 - fmpq_mat(mat).rank()
-
-
-
 def main():
     p, t = wedge(a, b), wedge(a, d)-wedge(b, c)
     # Independently start with the ten E-relations in Example ccir-negative.
@@ -164,7 +148,12 @@ def main():
     ss = 2*sym(a, c)
     check("contained/delta nonzero", lift(hh, ss, cuts))
     common = lift(sym(a, b), sym(a, c), cuts)
-    assert not recognize(common)["in_scope"]
+    assert recognize(common)["in_scope"]
+    for count in (2, 3):
+        # The following skew polynomial algebras have d as a common factor.
+        rel = [list(map(str, row(prod(x, y) - (2 if y == d and i < count else 1)*prod(y, x))))
+               for i, x in enumerate((a, b, c, d)) for y in (a, b, c, d)[i+1:]]
+        assert check("common linear factor", rel)["symmetric_rank"] == count
     assert not recognize([[int(i == j) for j in range(16)] for i in range(6)])["in_scope"]
     ranks = [generic_rank(branch) for branch in [True, False]]
     print("Polynomial matrices 102 x 121, ranks", ranks)

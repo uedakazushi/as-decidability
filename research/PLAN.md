@@ -1,12 +1,12 @@
 # AS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-12 / 数学内容 v0.35 / 研究方針 2026-12-12
+2026-12-12 / 数学内容 v0.36 / 研究方針 2026-12-12
 
 ## 現在の判断
 
 **現在の主課題は、通常graded AS4の可構成性に、全分類atlasを使わない構造的な証明を与えることである。** as4の現行稿には既に全分類からの可構成性の証明がある。その結果の位置付けを保ち、低次数のFrobenius対合から全次数の正規構造を回復する方法と、相対双対代数の有限性からKoszul開性を導く方法を進める。成功の基準は、分類への依存を減らすこと、認証される全候補の範囲を広げること、残る一様性の仮定を正確に特定することである。
 
-四直線cycleの可換完全交叉への全通常graded持上げでは、四次までの14641と最高次数対合から正則正規二切断を回復した。中心像が二次元のまま残る場合も含む。これによりribbonで用いた「中心方向が一つ消える」という主張を一般化する必要はなく、正規列そのものを回復する方向へ進める。また任意の可換(2,2)完全交叉の双対では、切断平面が二次中心方向を含む範囲を、二次形式の全ての正の階数で一括認識できる。
+**四本以上の独立な交換子関係を持つ全通常graded候補で、最適なbar判定次数四を得た。** 六関係の対称射影の階数≤2が正確な入力である。任意の可換(2,2)完全交叉への持上げでは、双対の四次完全対合だけから正規列を回復する当初の目標には反例がある。そこで独立な一次元 u,v の u²=uv=vu=0 を障害として取り出した。失敗時は指数増大、成功時は正規切断・PBW基底または別の中心切断からAS性を証明した。障害は dim A₄>35 と同値。共通因子を持つ二式は三次元正則商の自動正規性で閉じた。この範囲を公表候補に加え、分類に依存しない証明を次の層へ広げる。閉じた全域と、それを張るだけの一般点の証明を区別する。
 
 相対strongly right Noetherianな双対を持つ有限幅二次族では、一般平坦性による有限層別化とホモロジー有限生成からKoszul開性・一様cutoffを得る。曲線基底では通常の相対right Noetherian性で足りる。Koszul点での全次数の局所自由性と、Noether fiberから相対stalkへのNoether性の持上げも得られるが、一つのZariski開近傍への一様化は別である。これらは追加仮定付きの一般原理であり、全14641候補での仮定の成立や一般cutoffの数値を証明したものではない。
 
@@ -32,6 +32,7 @@
 
 | 成果 | 範囲・証明先 | 残る点 |
 | --- | --- | --- |
+| 四本以上の交換子関係の全認識 | 通常graded。四次対合と dim A₄=35 が必要十分。全可換CI・三次元正則商の自動正規性・自由商反例。`ccir-main` から `ccir-four-commutators` | 最適bar次数四の境界計算の独立点検、既出性、対称射影三以上への拡張 |
 | 有限と無限のKoszul filtrationを分離する8次元例 | 通常の一頂点Sklyanin双対。`thm:elliptic-filtration-gap`。非捩れ楕円並進が有限filtrationを妨げ、曲線と二平面族が無限filtrationを与える | Piontkovskiの問いとの定義の一致は点検した。既出解決・新規性は未確定。有限証明書一般の不存在は主張しない |
 | 二重二次曲線への全通常graded持上げを四次で認識 | 全一定差分・全六関係候補。`rnc-all-stationary-lifts-recognition`、`rnc-locally-closed-as-locus`。双対の次数0〜4が14641で全最高次数対合が完全 iff AS4 | 任意indexed・非定常候補、全同型分類、幅4の最小性は未解決 |
 | 四重直線への全AS持上げのindexed同型分類 | `flclass-complete-indexed-classification`、`fri-indexed-graded-rigidity`。全持上げ存在 iff 差分一定、全て最小周期1、曲率を含む六行の非交和。三次認識もある | 導分単独等は既知分類。全枝統合・曲率・標識を忘れた剛性の新規性を比較する。一般AS4被覆は含まない |
@@ -42,15 +43,16 @@
 
 ## 分類に依存しない証明の次の課題
 
-1. **任意のClifford pencilの中心像階数二。** 中心像階数一以下は `rcc-clifford-central-line` と `cfr-ci-central-intersection-recognition` で認識できる。階数二では中心切断の強制は偽である。四直線cycleの `cfr-independent-center-recognition` を出発点に、二つの二次形式を点ごとに保つNakayama作用と四次traceの根基から、正規二列を回復できる範囲を調べる。任意pencilで成立すると予想を定理として書かない。
+1. **対称射影階数三の残余と周期一表示。** [四次判定](../papers/sections/commutative-ci-recognition.tex) の `ccir-four-commutators` で階数二以下は閉じた。次は階数三で共通一次因子がなく、`ccir-hyperplane` の三生成元AS3商を持たない場合を対象とする。まず三二次式が正則列をなす領域で、三次元切断空間の外積射影とKlein二次曲面との交わり、低次の零化子、四次欠損を調べる。並行して、自己同型twistや実際に確認した周期一表示で既認識域へ移せる範囲を有限入射条件で測る。全indexedの一周期性を前提にしない。
+
 2. **相対Noether性の共通近傍。** `thm:sno-koszul-open` と `cor:sno-local-neighbourhoods` の入力を、通常gradedのKoszul点で分類を使わず検証する。個別fiber・相対stalk・一つのZariski開近傍を区別する。既知のOre模型や中心上有限な模型では、係数を残した実際の族でNoether性を証明し、その族が候補空間の開近傍であるかまで確認する。
-3. **有限認識の効果性。** 上のNoether的原理が与えるcutoffの存在と、生成次数・分母の計算法を区別する。四直線cycleの幅四認識は双対の次元と対合の検査であり、一般14641型のbar cutoffが四という主張ではない。全indexedへの移植には周期と相対表示の確認が必要である。
+3. **四次判定の公表準備。** `ccir-main` の指数増大との二者択一は一般係数の計算に依存しない。`ccir-defect` の包含直線の二境界で使う102×121行列の上界を、全行列での別計算に加え、可能なら明示的な17本の行依存式で説明する。既存の三次元正則商からの拡大定理と、一次核の自動回復を比較する。内部次数四の最小性は上記の全族でのbar検査についてであり、全14641への上界ではない。
 
-有限恒等式は `python3 code/verify_clifford_flag_recognition.py` で再現する。三trace分岐の例外値を保持する記号消去、全20重なり、最高対合と一般Cliffordノルムを厳密計算する。
+`python3 code/verify_commutative_ci.py` が二つの多項式行列の分数体階数85、反例の対合と四次元数、各枝の回帰例を再現する。六関係のCLIはREADME参照。四直線cycleでのより強い正規旗は `python3 code/verify_clifford_flag_recognition.py` で検算する。
 
-一般理論の再開先は [strong-noetherian-openness.tex](../papers/sections/strong-noetherian-openness.tex)、[koszul-homology-openness.tex](../papers/sections/koszul-homology-openness.tex)。構造回復の再開先は [clifford-flag-recognition.tex](../papers/sections/clifford-flag-recognition.tex) と、一般化した [ribbon-central-cut.tex](../papers/sections/ribbon-central-cut.tex) の `rcc-clifford-central-line`。証明の要点と障害はNOTES、一次資料との比較はLITERATURE、実際の検証範囲はVALIDATIONを参照する。
+一般理論の再開先は [strong-noetherian-openness.tex](../papers/sections/strong-noetherian-openness.tex)、[koszul-homology-openness.tex](../papers/sections/koszul-homology-openness.tex)。構造回復の再開先は [commutative-ci-recognition.tex](../papers/sections/commutative-ci-recognition.tex)、[clifford-flag-recognition.tex](../papers/sections/clifford-flag-recognition.tex) と、一般化した [ribbon-central-cut.tex](../papers/sections/ribbon-central-cut.tex) の `rcc-clifford-central-line`。証明の要点と障害はNOTES、一次資料との比較はLITERATURE、実際の検証範囲はVALIDATIONを参照する。
 
-## 公表候補として保持する二つの課題
+## 四次判定と並ぶ公表候補
 
 ### 1. 楕円並進とKoszul filtration
 
@@ -84,7 +86,7 @@ Hu–MoriのClifford quadratic complete intersectionは中心正則列を入力�
 
 ## 次の区切りの達成基準
 
-1. Filtration反例の一頂点の証明と既出性比較が、369頁の全稿を読まずに評価できる形で閉じる。
+1. Filtration反例の一頂点の証明と既出性比較が、全稿を読まずに評価できる形で閉じる。
 2. Ribbon認識の中心定理・必要性の新しい部分・既存理論への依存・未解決範囲を固定する。
 3. 公表候補ごとに「原稿に証明あり」「今回の独立読解」「厳密計算」「形式証明」「新規性確認」を別々に記す。
 4. 次の計算に入る前に、対象とする未被覆層と、成功時に除ける仮定を明記する。
