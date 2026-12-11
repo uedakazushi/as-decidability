@@ -26,9 +26,9 @@ Artin–Small–Zhang Theorem0.1/Proposition2.2/Lemma3.3、Stacks Tag00IP、McCu
 
 ## 関連研究への反映の確認
 
-数学の固定出典はas-decidability 2eb174b56f8ca7f215183735797fbdc8e178419dである。nc-p3/main 9ccbf82c95696f6282a6e204970c16777ba50f1cの独立入力ノートv12・閲覧module v13と、as4/main ec79c94a7be50e77a71a87b8c09955dd6dbb59edの独立入力ノートv1・READMEを保存し、各二文書の遠隔全文一致を確認した。
+四交換子判定の固定出典はas-decidability 8e44f39f3420f3ac858567163126c5c392fb6467。一般CIと三次元正則商の新本文を遠隔から読み戻し、定理ラベルと利用側の仮定を照合した。nc-p3/main 492af7cc88938e0651888b3747ec24c386c12b07の独立入力ノートv13・閲覧module v14と、as4/main 1dad3c31b992505c7a7e6ea308801113e3702811の独立入力ノートv2・READMEを保存し、各二文書の遠隔全文一致を確認した。
 
-nc-p3では `python3 scripts/check_project.py` と `python3 scripts/check_research_structure.py` および差分検査が正常。新入力の4ソース・11ラベルを確認した。as4では出典の15ラベル、既存の有限atlas・可構成性・開性・cutoffの5ラベルとREADME導線を確認した。いずれも既存の本文・STATE・課題キュー・計算コードは変更しておらず、対象側の全数学検証・再組版を実行したという記録ではない。対象の保存とhubの反映は別に確認する。
+nc-p3では `python3 scripts/check_project.py` と `python3 scripts/check_research_structure.py` が正常。両repoで差分検査・外部ノートの相対リンクを確認し、nc-p3の大域被覆の設定とas4の一定縮約階数の命題・CY四交換子の定理との適用関係を照合した。両者の数学版本体・STATE・キュー・本文・計算を変更せず、対象の全依存監査・全計算・再組版はしていない。
 
 ## 研究方針評価で確認した範囲
 
