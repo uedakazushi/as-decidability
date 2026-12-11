@@ -38,6 +38,8 @@ verify:
 	python3 code/verify_ribbon_dual_obstruction.py
 	python3 code/verify_ribbon_central_cut.py
 	python3 code/verify_ribbon_frobenius_center.py
+	python3 code/verify_ribbon_nonzero_center.py
+	python3 code/verify_ribbon_nonzero_cut.py
 	python3 code/verify_unbalanced_cycle_obstructions.py
 	python3 code/verify_klein_bivariate_boundary.py
 	python3 code/verify_klein_bivariate_open.py

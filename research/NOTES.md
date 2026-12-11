@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-11 / v0.33
+2026-12-12 / v0.34
 
 本文の証明を繰り返さず、未完の道筋と今後使える障害をまとめる。最初に[PLAN.md](PLAN.md)を読む。
 
@@ -121,13 +121,13 @@ as4の通常gradedな有限atlasをcanonical四窓へ移すと、全許容幾何
 
 ### 二重二次曲線の双対と切断後の構造
 
-証明の正本は[全束列と双対PBW](../papers/sections/ribbon-dual-presentation.tex)、[中心・素性・零化子の障害](../papers/sections/ribbon-dual-obstruction.tex)、[中心切断の全認識](../papers/sections/ribbon-central-cut.tex)、[中心階数と全graded認識](../papers/sections/ribbon-frobenius-center.tex)。C=P¹、J=O_C(−2)のribbonはExt¹(Ω_C,J)=H¹(O_C)=0によりsplitであり、制限次数2の束列はλᵢ∈C、差分dᵢ=(λᵢ₊₁−λᵢ)/2で表される。幾何の分裂とPicard群はBE95の既知結果であり、全λを同時に零にできるとはいわない。
+証明の正本は[全束列と双対PBW](../papers/sections/ribbon-dual-presentation.tex)、[中心・素性・零化子の障害](../papers/sections/ribbon-dual-obstruction.tex)、[中心切断の全認識](../papers/sections/ribbon-central-cut.tex)、[差分零の中心階数](../papers/sections/ribbon-frobenius-center.tex)、[非零差分の中心階数](../papers/sections/ribbon-nonzero-center.tex)、[全一定差分の認識と第二切断](../papers/sections/ribbon-nonzero-cut.tex)。C=P¹、J=O_C(−2)のribbonはExt¹(Ω_C,J)=H¹(O_C)=0によりsplitであり、制限次数2の束列はλᵢ∈C、差分dᵢ=(λᵢ₊₁−λᵢ)/2で表される。幾何の分裂とPicard群はBE95の既知結果であり、全λを同時に零にできるとはいわない。
 
 **保持する入力。** 八関係Q(dᵢ)と直交するD(d)には、任意の非定常列でもXᵃYᵇZᶜWᵉ（a,c∈{0,1}、b,e≥0）のPBW基底がある。hᵢ=YᵢYᵢ₊₁とΩᵢ=Y³−2XYZについてWᵢhᵢ₊₁−hᵢWᵢ₊₂=(dᵢ₊₁−dᵢ)Ωᵢ、Ωᵢ≠0。一定差分ならh=Y²,s=W²は全中心を生成し、その上の自由階数は16である。Ω²=h³、θ=Ω/h、T=W+(d/2)θにより、中心分数体上の非退化Clifford4へ移る。
 
 **失敗する方法の本質。** 一定差分D(d)は素環なので、通常の非零正規元は左右正則であり、正規冪零元は全次数で存在しない。d=0ではℓV=Vmから外積への射影によりm∝ℓとなり、位置依存の平方零正規一次族も存在しない。独立な平方零一次元ℓ,mの積は(ℓm)ⁿ=(2B_q(ℓ,m)h)ⁿ⁻¹ℓm≠0で、四重直線の平方零積を代用できない。別の平方零元ω=XYも、ωX=0に対してωZX=−hXY≠0なので右零化子が両側でない。正規性なしにD/ann(ω)を代数と扱ってはいけない。以上の任意次数の主張は通常の正規元についてで、非定常高次族は排除していない。
 
-**差分零の全通常graded認識。** S₀=C[x,y,z,w]/(w²,xz−y²)の全六次元関係空間R⊂Qについて、E=A!の次数0〜4の次元14641と最高次数への全積対合の完全性が、Aの二項係数型AS4性の必要十分条件となる（`rfc-all-graded-lifts-recognition`）。E₅=0・有限性は仮定せず、正則正規列とHilbert等式から導く。この次数4は十分な認識上界で、最小性は未証明である。通常gradedの同型類の分類やindexed入力への適用とは区別する。
+**全一定差分の通常graded認識。** 任意の一定dについてS_dの全六次元関係空間R⊂Q_dを取り、E=A!の次数0〜4の次元14641と最高次数への全積対合を課すことが、Aの二項係数型AS4性の必要十分条件となる（`rnc-all-stationary-lifts-recognition`）。d=0の旧定理`rfc-all-graded-lifts-recognition`を含む。E₅=0・有限性は仮定せず、正則正規列とHilbert等式から導く。次数4は十分な認識上界で、最小性は未証明。通常gradedの同型分類やindexed入力への適用とは区別する。
 
 **中心二次像の役割。** 切断L⊂(D₀)₂の次元は2である。中心像⟨h,s⟩→E₂の階数が零ならL=⟨h,s⟩。階数2は、四次までの有限Frobenius対合のNakayama作用、3+1次元分解と直交標準形を使って排除する（`rfc-center-rank-bound`）。残る階数1ではLに中心元cがあり、c=hまたはc=s−κhとする。後者の商はk[h]上の階数3/4 Clifford形式であり、第二切断f=ω+αhの三次元数からωが分解可能と分かる。ω=u∧v、b=B(u,v)とするとN=α²+q(u)q(v)−b²であり、f(αh−ω)=Nh²。N=0はE₁×E₃の完全対合に反するのでfが正則となり、三次元数4がfV=Vfを強制する。根基を含む二平面は別に扱う。完全な証明は`rcc-clifford-central-line`、`rcc-central-line-recognition`。
 
@@ -135,9 +135,13 @@ as4の通常gradedな有限atlasをcanonical四窓へ移すと、全許容幾何
 
 **h切断の既知の抽象的模型。** 許容域では双対Aの関係は[x,w]=aw²,[y,w]=bw²,[z,w]=cw²、[x,y]=d xw+pw²,[x,z]=2d yw+qw²,[y,z]=d zw+rw²となる。d≠0ではu=0なので、x'=x+(p/d)w、y'=y+(q/2d)w、z'=z+(r/d)wにより曲率を消し、既知の斉次化U(sl₂)へ戻る。d=0,u=0,v≠0では三変数の交代形式を標準化して[x,y]=w²、z,w中心となり、斉次化Weyl代数と一変数多項式環の積を得る。d=0,u≠0ではuをXに標準化するとτ=0はr=0となり、y'=y−pw,z'=z−qwで[x,w]=w²だけを残せるのでJordan平面と二変数多項式環の積である。u=v=0は可換四変数環である。これらは標識を忘れた代数の既知模型の同定であり、新しいAS族の発見や指定商のfiberの分類とは扱わない。h切断の有限認識全体の新規性は未確認である。
 
-**有効局所閉性と実装。** Gr(2,(D₀)₂)=Gr(2,8)上で、次数3の12×16挿入行列のrank8、次数4の16×64挿入行列のrank15と、最高次数対合の行列式の非消滅がAS locusそのものを定める（`rfc-locally-closed-as-locus`）。`code/recognize_commutative_ribbon_lift.py`は二つの独立な有理切断を基底`XY,XZ,XW,h,YZ,YW,ZW,s`で受け取り、次数4までの厳密行列によりAS/nonASを返す。h,sとh,s+XYはAS、h,s+XW+YZはnonASで次元列14630となる。さらにL=⟨s−h,XZ+h⟩では次元列14641を満たしてもZE₃=0で、最高次数対合のrankが3・4・3となるためnonASである（`rfc-degenerate-pairing-example`）。この反例は次元だけの判定への置換を妨げる。入力エラーはnonASと区別する。普遍係数の検算は`verify_ribbon_central_cut.py`と`verify_ribbon_frobenius_center.py`であり、CLIの有限計算と全候補に対する本文の証明の役割を分ける。
+**有効局所閉性と実装。** 全差分dも動かすA¹×Gr(2,8)上で、次数3の12×16挿入行列のrank8、次数4の16×64挿入行列のrank15と、最高次数対合の行列式の非消滅がAS locusそのものを定める（`rnc-locally-closed-as-locus`）。`code/recognize_commutative_ribbon_lift.py`は二つの独立な有理切断を基底`XY,XZ,XW,h,YZ,YW,ZW,s`で受け取り、`--difference d`（既定値0）を指定して次数4までの厳密行列によりAS/nonASを返す。以下の例はd=0で、h,sとh,s+XYはAS、h,s+XW+YZはnonASで次元列14630となる。さらにL=⟨s−h,XZ+h⟩では次元列14641を満たしてもZE₃=0で、最高次数対合のrankが3・4・3となるためnonASである（`rfc-degenerate-pairing-example`）。この反例は次元だけの判定への置換を妨げる。入力エラーはnonASと区別する。普遍係数の検算は`verify_ribbon_central_cut.py`、`verify_ribbon_frobenius_center.py`、`verify_ribbon_nonzero_center.py`、`verify_ribbon_nonzero_cut.py`であり、CLIの有限計算と全候補に対する本文の証明の役割を分ける。
 
-**残る課題。** 非零の一定差分でh以外の中心方向を殺す切断と中心階数2、位置依存の関係空間に対するindexed拡張を優先する。前者ではD(d)/(s−κh)の三次積、中心正則性、切断の左右乗法核を計算し、d=0のClifford表示の代替を探す。後者では通常のNakayama自己同型を流用せず、添字移動を含む完全対合を用いる。可換ribbonの全graded認識は解決済みだが、その同型標準形や指定商の選択のfiber、一般AS4被覆は別に残る。
+**非零差分の中心像と全第二切断。** `rnc-nakayama-lift`は中心像が独立ならν=(A,det A)、A∈O(q)と示す。ν(U)のW成分を初めから除かず、平方の欠陥が二次元Fに入ることとνの可逆性を使って排除する。六trace標準形の二次積行列で中心二行の独立性と全rank6が両立せず、中心線を得る。C=D_d/(s−κh)でK=W+(d/2)θ、θ=Ω/h、ρ=κ−d²/4とすると、KはUと反交換しK²=ρhとなる。K∉C₁でも、uK=uW+(d/2)φ(u)とhK=hW+(d/2)ΩによりClifford次数n≥2はC_nと一致する。WはPの全偶数次部分と可換である。純P₂の第二切断f=αh+φ(a)はN=α²−q(a)≠0なら正則正規となり、N=0の全正規形XY,XZ,ZXはE₁×E₃の左零化子を持つ。混合切断では二形式の分解可能性とSO(q)標準形から、三次rank4条件で非等方型f=YK、等方型f=XK+bXYに絞られる。後者は(b,ρ)≠(0,0)ならhX∈(f)₃となりXE₃=0、(b,ρ)=(0,0)ならE₃=5で排除される。前者はρ=0ならE₄≥4、ρ≠0なら正則正規・有限Frobeniusとなる。詳細は`ribbon-nonzero-center.tex`、`ribbon-nonzero-cut.tex`。
+
+**固定中心線での係数判定。** f=aXY+bXZ+cXW+eh+rYZ+gYW+ℓZWと書くと、許容条件は、(i) c=g=ℓ=0かつe²−eb+ar≠0、または(ii) (a,b,e,r)=(dc/2,dg,dg/2,dℓ/2)、g²−cℓ≠0、κ≠d²/4である（`rnc-coefficient-criterion`）。(i)にはκの制限がなく、退化中心線κ=d²/4にも正例がある。これは中心線を既に選んだ後の七係数判定であり、任意の二切断入力は既存CLIの有限行列で扱う。
+
+**混合正例と次の課題。** d=1、F=⟨s−κh,YW+XZ+h/2⟩、κ≠1/4はAS持上げを与える。Eの中間最高次数対合の行列式は−1,−(κ−1/4)²,−1となり、退化値κ=1/4はE₄=4で排除される。双対Aの次数一中心は零なので、中心一次元を持つ斉次化U(sl₂)とはgraded同型でない。これを全同型類の新しい分類と主張せず、既知AS4族との照合を残す。次は位置依存Fᵢと差分dᵢの周期2・4入力で、Nakayamaの代わりに添字四移動のFrobenius同型を使う。hᵢの交換欠陥を保ちながら中心に代わる輸送空間を検査し、定常証明のどの階数議論が残るかを調べる。指定商のfiber、graded/indexed同型、非定常列の持上げ存在域、一般AS4被覆は未解決である。
 
 **既知の正の模型。** Q(dᵢ)からw²,q=xz+zx−2y²を外した標準持上げでは、四つの三次残差のminorが4(dᵢ₊₁−dᵢ)⁴であり、隣接一致時20、不一致時16となる。全差分一定なら二次PBW・AS4で、w²,qは中心正則列。d≠0では(e,f,H,t)=(x,−z,−2y,dw)によりLe Bruyn–Smithの斉次化sl₂に一致する。既知のAS代数族を新発見とせず、任意の六次元関係空間の存在域とも混同しない。
 

@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.33。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.34。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 二重二次曲線の全束列・双対構造と有限認識
 
@@ -9,6 +9,8 @@ Dave Bayer and David Eisenbud, *Ribbons and their canonical embeddings*, Transac
 本稿`rdp-section-presentation`と`rdp-dual-pbw`は、その束列をλᵢで表し、dᵢ=(λᵢ₊₁−λᵢ)/2に対する八関係と双対の全PBW基底を明示する。十二の重なりは独立な隣接係数でも解消する。`rdp-canonical-lift`の標準六関係模型では、三次元数20/16と差分一定による必要十分条件を直接証明する。任意の六次元関係空間の認識を既知定理の帰結としてはいない。
 
 Lieven Le Bruyn and S. P. Smith, *Homogenized sl(2)*, Proceedings of the American Mathematical Society 118 (1993), no. 3, 725–730。[著者公開本文](https://sites.math.washington.edu/~smith/Research/Homog-sl2.pdf)の§2冒頭（印刷p.727、PDF p.4）で、中央のtと関係ef−fe=Ht、He−eH=2et、Hf−fH=−2ft、Hilbert級数(1−t)⁻⁴、Auslander regular dimension4等、および中心C[Ω,t]を確認した。本稿の一定d≠0の模型は(e,f,H,t)=(x,−z,−2y,dw)によりこの代数そのものに一致し、文献のCasimir Ω=H²+2ef+2feは本稿q=xz+zx−2y²の−2倍である。従って定常AS模型の存在・正則性・代数族を新発見と扱わない。本稿では任意の位置依存列での三次欠損を扱い、AS性の証明もPBWと有限双対の完全対合により自己完結に示す。
+
+Roberto Martínez-Villa, *The homogenised enveloping algebra of the Lie algebra sl(2,C)*, Glasgow Mathematical Journal 56 (2014), 551–568（`MV14`）。[DOI:10.1017/S0017089514000032](https://doi.org/10.1017/S0017089514000032)の[出版本文](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1ACBD8C5481894FDCFAF990D59069E74/S0017089514000032a.pdf/the-homogenised-enveloping-algebra-of-the-lie-algebra-s2.pdf)、§2の印刷pp.554–555を2026-12-12に確認した。四変数の二次PBW・Koszul性・大域次元4、有限双対の十関係と外積三変数部分C!に対する分解B!=C!⊕C!zを明示する。本稿d≠0のh切断の標準模型と一致する既知結果である。固定したこの模型の性質から任意のD_d/(F)の正規性・Koszul性や低次数認識は従わない。混合正例`rnc-mixed-positive-family`は次数一中心零によりこの模型とgraded同型でないが、既知の他のAS4族に含まれる可能性を排除しておらず、その文献照合と新規性は未確定である。
 
 `rdo-prime-normal-obstruction`と`rdo-exact-center`は、一定dの普遍双対が全中心C[Y²,W²]上自由階数16の素環であることを、明示的Clifford行列から証明する。普通の正規冪零元の全次数での不在、d=0のindexed正規一次対、平方零二矢の積と右零化子が両側でない例を認識法の障害へ用いる。Clifford代数の一般論と素環の一般原理は既知であり、この具体的な認識問題への適用の既出性は未確認である。二切断後の有限Frobenius商を排除した定理とは解釈しない。
 
@@ -26,7 +28,7 @@ Ji-Wei He and Yu Ye, *Clifford deformations of Koszul Frobenius algebras and non
 
 ### 本稿の四次認識と既知模型の区別
 
-[ribbon-frobenius-center.tex](../papers/sections/ribbon-frobenius-center.tex)の`rfc-center-rank-bound`は、通常gradedのD₀の任意の二次二切断について、四次までの次元14641と完全対合から中心二次像の階数が1以下になることを直接証明する。`rcc-central-line-recognition`の逐次正則正規列の回復と組み合わせ、`rfc-all-graded-lifts-recognition`はS₀への全六関係持上げを四次までで認識し、`rfc-locally-closed-as-locus`はそのAS locusの有効な局所閉性を与える。E₅=0は入力せず帰結とする。Clifford完全交叉の既知の双対性、正規切断によるKoszul降下、Koszul–Frobenius対応は既知原理として使い、中心像の階数制限と全二切断の低次数認識は本文の証明を参照する。任意のindexed持上げやd≠0の全二切断への同じ認識は未証明であり、幅4の最適性とこの全認識の新規性は未確定である。
+差分零の`rfc-center-rank-bound`と非零差分の`rnc-center-rank-bound`は、任意の二次二切断で四次までの次元14641と完全対合から中心二次像の階数を一以下に抑える。`rcc-central-line-recognition`と`rnc-central-line-recognition`の逐次正則正規列の回復を合わせ、`rnc-all-stationary-lifts-recognition`は全一定差分の通常graded六関係持上げを四次までで認識する。`rnc-locally-closed-as-locus`はA¹×Gr(2,8)上の有効局所閉性を与える。E₅=0は入力せず帰結とする。Clifford理論、正規切断のKoszul降下、Koszul–Frobenius対応は既知原理として使い、中心像制限と全二切断の認識は本文で証明する。任意indexed・非定常持上げは未解決で、幅4の最適性・全同型分類・具体的な新規性は未確定である。
 
 `rcc-complete-h-cut`が扱うh=Y²を殺す許容枝は、標識を忘れると既知模型へ帰着する。d≠0ではu=0であり、primalのx,y,zをそれぞれ(p/d)w、(q/2d)w、(r/d)wだけ平行移動すると、既知の斉次化U(sl₂)となる。d=0では、u=v=0は四変数多項式環、u=0かつv≠0は第一Weyl代数の斉次化と一変数多項式環のテンソル積である。u≠0ならu=(1,0,0)へ正規化してτ=r=0となり、y−pw,z−qwが中心なのでJordan平面と二変数多項式環のテンソル積を得る。これらは本稿の関係式の座標変換による同定であり、新しいAS代数族の発見とは扱わない。この模型への帰着はh切断の枝だけのもので、他の中心直線を含む全持上げの同型分類ではない。
 

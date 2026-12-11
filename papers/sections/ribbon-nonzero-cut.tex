@@ -1,0 +1,301 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-12 / v0.34
+\subsection{非零一定差分の中心直線切断と全持上げの四次認識}
+\label{rnc-cut-section}
+
+前節の中心像の制限を受け，\(d\ne0\) の中心直線 \(s-\kappa h\) を扱う．
+局所化で得るClifford生成元は元の代数の一次部分に属するとは限らない．
+以下ではこの違いを保ち，実際の生成元による三次乗法を用いる．
+\(U=\kk X+\kk Y+\kk Z\)，\(P=\kk\langle X,Y,Z\rangle\subset D_d\) とし，
+\(q\) と \(\phi\) は前節の記法とする．
+
+\begin{theorem}[非零差分の全中心直線切断]
+\label{rnc-central-line-recognition}
+\(d\ne0\)，\(C=D_d/(s-\kappa h)\)，\(0\ne f\in C_2\)，\(E=C/(f)\) とする．
+次は同値である．
+\begin{enumerate}
+ \item \(\dim E_3=4\)，\(\dim E_4=1\) で，\(E_1\times E_3\to E_4\) は非退化である．
+ \item \(f\) は次のいずれかの形である．
+ \begin{align}
+ f&=\alpha h+\phi(a),\quad a\in U,
+   &\alpha^2-q(a)&\ne0;\label{rnc-pure-cut}\\
+ f&=uW+\frac d2\phi(u),\quad u\in U,
+   &q(u)&\ne0,\quad\kappa\ne d^2/4.\label{rnc-mixed-cut}
+ \end{align}
+ \item \(f\) は \(C\) の左右正則正規元である．
+\end{enumerate}
+これらの下で \(E\) はHilbert級数 \((1+t)^4\) の有限Frobenius代数であり，
+左右Koszulである．従って \(E^!\) は四次元二項係数型AS正則である．
+第一条件に有限次元性や \(E_5=0\) は含めていない．
+二族の表示は指定された中心切断内の二次の元の記述であり，
+抽象的な次数付き同型類の完全分類を主張するものではない．
+\end{theorem}
+
+\begin{proof}
+\(D_d\) は \(\kk[h,s]\) 上自由なので，\(s-\kappa h\) は中心正則であり，
+\(C\) は \(\kk[h]\) 上自由階数16である．特に \(h\) は正則である．
+\(W\) を \(W/d\)，\(\kappa\) を \(\kappa/d^2\) に替え，計算では \(d=1\) とする．
+
+\paragraph{局所化と二次・三次の格子．}
+\(C[h^{-1}]\) において \(\theta=\Omega/h\)，\(K=W+\theta/2\)，
+\(\zeta=\kappa-1/4\) と置く．既知の \(\Omega^2=h^3\)，
+\(W\Omega+\Omega W=-h^2\)，\(\Omega u=h\phi(u)\) から
+\begin{equation}
+\label{rnc-local-clifford}
+ \theta^2=h,\quad Ku+uK=0\ (u\in U),\quad K^2=\zeta h,
+ \quad\theta u=u\theta,\quad K\theta=-\theta K
+\end{equation}
+を得る．\(V'=U\oplus\kk K\)，\(q'=q\oplus\langle\zeta\rangle\) と置く．
+\(\kk[h]\) 上のClifford格子を局所化内に取ると，その二次・三次部分は
+元の \(C\) の成分と一致し，
+\begin{equation}
+\label{rnc-degree-lattices}
+ C_2=\kk h\oplus\bigwedge^2V',\qquad C_3=hV'\oplus\bigwedge^3V'
+\end{equation}
+となる．実際，\(uK=uW+\phi(u)/2\)，\(hK=hW+\Omega/2\)，
+\(uvK=uvW+u\phi(v)/2\) は元の次数成分に属し，両辺の次元は7と8である．
+PBW自由基底により局所化への写像は単射である．
+ただし実際の一次部分は \(C_1=U\oplus\kk W\) であり，\(K\in C_1\) とは仮定しない．
+
+\paragraph{外積二次形式の階数．}
+\(f=\alpha h+\omega\)，\(\omega\in\bigwedge^2V'\) と書く．
+実際の一次の元 \(x\in U\) による左右積の和と差は
+\[
+ x\longmapsto(\alpha x,\omega\wedge x),\qquad
+ x\longmapsto(\iota_x\omega,0)
+\]
+を与える．\(\omega\) の階数が4なら \(\omega\wedge-:V'\to\bigwedge^3V'\) は同型である．
+また \(q'|_U=q\) が非退化なので縮約 \(x\mapsto\iota_x\omega\) も \(U\) 上で単射である．
+従って二つの像の和は六次元以上となり，\(\dim C_3-\dim E_3=4\) に反する．
+従って \(\omega\) は零または可分解である．
+
+\paragraph{混合項の三次条件．}
+\(f\notin P_2\) なら，可分解性から
+\(f=\alpha h+v\wedge(K+u)\)，\(0\ne v\in U\)，\(u\in U/\kk v\) と書ける．
+\(SO(q)\) は \(W\) を固定する \(D_1\) の自己同型として作用する．
+\(f\) のスカラー倍とこの作用により，\(q(v)\ne0\) の場合は
+\(v=Y\)，\(u=pX+q_0Z\) とでき，
+\[
+ f=-pXY+XZ+(\alpha+\tfrac12)h+q_0YZ+YW
+\]
+となる．三次関係行列 \(M\) の行と列を順に
+\begin{equation}
+\label{rnc-cubic-orders}
+ (hX,XYZ,XYW,XZW,hY,hZ,hW,YZW),\quad(fX,fY,fZ,fW,Xf,Yf,Zf,Wf)
+\end{equation}
+で表す．行 \((2,3,4,8)\)，最初の四列の小行列は
+\[
+ A_0=\begin{pmatrix}q_0&1&-p&0\\1&0&0&-p\\0&0&0&1\\0&0&-1&q_0\end{pmatrix},
+ \qquad\det A_0=-1.
+\]
+この四列で残りを消去した剰余は行 \((1,5,6,7)\) にだけ残り，
+\begin{equation}
+\label{rnc-nonisotropic-schur}
+ \begin{pmatrix}
+ 0&0&0&p(2\alpha+1)\\q_0&2\alpha&p&-2pq_0\\
+ 0&0&0&q_0(2\alpha-1)\\0&0&0&2\alpha
+ \end{pmatrix}
+\end{equation}
+となる．従って \(\operatorname{rank}M\le4\) は \(\alpha=p=q_0=0\) と同値で，\(f=YK\) だけが残る．
+
+\(q(v)=0\) の場合は \(v=X\)，\(u=bY+cZ\) とでき，
+\(f=XW+(b+1/2)XY+cXZ+(\alpha+c/2)h\) となる．
+同じ行列の行 \((1,2,3,4,7)\) と，列 \((1,2,3,4,7)\)，\((2,3,5,7,8)\)
+による二つの五次小行列式は，それぞれ
+\begin{equation}
+\label{rnc-isotropic-minors}
+ -(\alpha-c/2)^2,\qquad(\alpha+c/2)^2
+\end{equation}
+である．従って \(\alpha=c=0\) となり，\(f=XK+bXY\) だけが残る．
+これらの計算は \(\kappa\) の全ての値で成立する．
+
+\paragraph{退化した混合項．}
+\(f=YK\)，\(\zeta=0\) なら，\(W\mapsto-\theta/2\) は
+\(C\to P[h^{-1}]\) という次数付き準同型を与え，\(f\) を零に写す．
+像は \(P_4\) を含み，\(\dim P_4=4\) なので \(\dim E_4\ge4\) となる．
+従って第一条件の下では \(\zeta\ne0\) である．
+
+\(f=XK+bXY=XW+(b+1/2)XY\) の場合は
+\[
+ fY=-XYW+(b-\tfrac12)hX,\qquad Yf=-XYW-(b+\tfrac12)hX.
+\]
+\(b\ne0\) なら \(hX=XYW=0\) が \(E_3\) で従う．
+\(b=0\) の場合も \(fW+\tfrac12fY=\zeta hX\) より，\(\zeta\ne0\) なら同じ結論を得る．
+従って \(hXY=hXZ=hXW=0\) であり，\(XYWZ=-XYZW-hXZ\) から \(XYZW=0\) も従う．
+式\eqref{rnc-cubic-orders}の基底へ \(X\) を左から掛けると全て零となるため，
+非零な \(X\in E_1\) が \(E_1\times E_3\) の左根基に入る．
+残る \(b=\zeta=0\) では三次関係の像は
+\(\langle XYK,XZK,hK\rangle\) の三次元で，\(\dim E_3=5\) となる．
+従って等方的な混合項は第一条件を満たさない．
+
+\paragraph{純粋な項のノルム．}
+\(P_2=\kk h\oplus\phi(U)\) なので \(f=\alpha h+\phi(a)\) と一意に書ける．
+\(\phi(a)=\theta a\) から
+\begin{equation}
+\label{rnc-pure-norm}
+ f(\alpha h-\phi(a))=(\alpha h-\phi(a))f=(\alpha^2-q(a))h^2
+\end{equation}
+である．ノルムが零なら \(SO(q)\) とスカラー倍により \(f=XY,XZ,ZX\) のいずれかにできる．
+\(XY\) の場合は \(fY,fZ,Zf\) より \(hX=XYZ=hY=0\) が三次で従い，\(X E_3=0\) となる．
+\(XZ\) の場合も \(fX=-hX\)，\(fY=-XYZ\) より \(X E_3=0\) となる．
+\(ZX\) の場合は \(fZ=-hZ\) と \(ZX=0\) から \(Z E_3=0\) となる．
+一次部分は切断されていないため，いずれも第一条件に反する．
+これで第一条件から第二条件を得た．
+
+\paragraph{正則性と正規性．}
+ノルムが非零なら式\eqref{rnc-pure-norm}と \(h\) の正則性から \(f\) は左右正則である．
+\(W\) は \(P_2\) の全ての元と可換である．また \([\phi(a),u]\in hU\) とClifford関係から
+\[
+ f u(\alpha h-\phi(a))
+ =h^2\bigl((\alpha^2+q(a))u-2B_q(a,u)a\bigr)+\alpha h[\phi(a),u]\in h^2U.
+\]
+従って局所化での \(f\) による共役は \(U\) を保ち，\(W\) を固定する．
+逆共役も同様なので，実際の \(C\) の次数付き自己同型となり，\(f\) は正規である．
+混合項は \(SO(q)\) とスカラー倍により \(f=YK\) に帰着し，
+\[
+ f^2=-\zeta h^2,\qquad fX=Xf,\quad fY=-Yf,\quad fZ=Zf,\quad fW=-Wf
+\]
+より \(\zeta\ne0\) なら左右正則正規である．
+逆に左右正則正規ならHilbert等式により \(\dim E_3=4\) なので，上の三次分類が適用できる．
+除外した純粋項は式\eqref{rnc-pure-norm}で非零の零化元を持ち，
+除外した混合項 \(XK+bXY\) と \(YK\)（\(\zeta=0\)）は平方零である．
+従って第三条件からも第二条件を得る．
+
+\paragraph{全次数と正の族の完全対合．}
+\(D_1\) は二次PBWなので左右Koszulである．二つの正則正規二次切断に
+補題\ref{snr-koszul-normal-descent}を適用すると \(C,E\) は左右Koszulとなり，
+\(H_E=(1-t^2)^2H_{D_1}=(1+t)^4\) を得る．
+第二条件の全ての元について完全対合も確認する．純粋項では \(Q=P/(f)\) と置く．
+正則正規性から \(H_Q=(1+t)^3\) である．\(SO(q)\) とスカラー倍による標準形
+\[
+ h,\qquad h+XY,\qquad 2XZ+(\alpha+1)h\quad(\alpha^2\ne1)
+\]
+について，\(Q_2\) の基底を順に \((XY,XZ,YZ)\)，\((XY,XZ,YZ)\)，\((XY,h,YZ)\)，
+\(Q_3\) の基底を \(XYZ,XYZ,hY\) と取る．\(Q_1=(X,Y,Z)\) とすると，
+両向きの最高次数対合の行列式は順に \(1,1,-(\alpha^2-1)/4\) で，全て非零である．
+従って \(Q\) はFrobeniusである．\(Wf=fW\) によりOre表示は \(Q\) へ降下し，
+\(W^2-\kappa h\) によるmonicな商は \(Q\oplus QW\) である．
+\(W\) の個数による濾過の随伴次数代数は \(Q[W;\sigma]/(W^2)\) で，
+その最高次数対合は \(Q\) の完全対合と \(\sigma\) により完全である．
+各通常次数の有限な濾過の三角性から \(E\) の対合も完全となる．
+
+混合項 \(f=YK\)，\(\zeta\ne0\) では
+\[
+ E_2=(XY,XZ,XW,h,YZ,ZW),\quad E_3=(hX,hY,hZ,hW),\quad E_4=\kk\tau,\quad\tau=hXZ
+\]
+を基底にできる．三次関係と \(f^2=-\zeta h^2\) を用いると，
+\(C_4\) の標準語とその \(\tau\) 係数は，それぞれ
+\[
+ (hXY,hXZ,hXW,XYZW,h^2,hYZ,hYW,hZW),
+ \qquad(0,1,0,-1/2,0,0,-1,0)
+\]
+である．
+\(E_1=(X,Y,Z,W)\) とすると，両向きの \(1,3\) 対合の行列は
+\[
+ \begin{pmatrix}0&0&1&0\\0&0&0&-1\\-1&0&0&0\\0&-1&0&0\end{pmatrix}
+\]
+で行列式は \(-1\) である．\(2,2\) 対合の行列は
+\[
+ \begin{pmatrix}
+ 0&0&0&0&1&-1/2\\0&-1&0&1&0&0\\0&0&0&0&-1/2&1/2-\kappa\\
+ 0&1&0&0&0&0\\-1&0&1/2&0&0&0\\1/2&0&\kappa-1/2&0&0&0
+ \end{pmatrix}
+\]
+で行列式は \(-\zeta^2\ne0\) である．従ってこちらもFrobeniusとなる．
+これで第二条件から第一条件と全結論を得た．元の \(d\) に戻すと
+式\eqref{rnc-mixed-cut}の係数と例外値を得る．Koszul双対性により \(E^!\) はAS正則である．
+\end{proof}
+
+\begin{corollary}[指定中心直線内の係数判定]
+\label{rnc-coefficient-criterion}
+\(d\ne0\)，\(C=D_d/(s-\kappa h)\) において
+\[
+ f=aXY+bXZ+cXW+eh+rYZ+gYW+\ell ZW
+\]
+と書く．前定理の条件は次の二つのいずれかと同値である．
+\begin{align*}
+ &c=g=\ell=0,\qquad e^2-eb+ar\ne0;\\
+ &(a,b,e,r)=\left(\frac{dc}{2},dg,\frac{dg}{2},\frac{d\ell}{2}\right),
+ \qquad g^2-c\ell\ne0,\qquad\kappa\ne d^2/4.
+\end{align*}
+第一の場合には \(\kappa\) への制限はない．
+\end{corollary}
+\begin{proof}
+純粋項では \(\alpha=e-b/2\)，\(a_0=aX+(b/2)Y+rZ\) と置くと
+\(f=\alpha h+\phi(a_0)\) で，\(\alpha^2-q(a_0)=e^2-eb+ar\) である．
+混合項では \(u=cX+gY+\ell Z\) を式\eqref{rnc-mixed-cut}へ代入する．
+\end{proof}
+
+\begin{example}[非零差分の混合切断から得るAS族]
+\label{rnc-mixed-positive-family}
+\(d=1\)，\(\kappa\ne1/4\) として \(E=D_1/(s-\kappa h,YW+XZ+h/2)\) を取る．
+前定理により \(A=E^!\) は四次元二項係数型AS正則で，六つの関係は
+\begin{gather*}
+ [x,w]=[z,w]=0,\qquad[x,y]=xw,\qquad[y,z]=zw,\\
+ [x,z]=yw+wy,\qquad xz+zx=2y^2+2\kappa w^2
+\end{gather*}
+である．これらは \(S(1)\) の関係なので \(A\twoheadrightarrow S(1)\) である．
+\(A_2\) の基底は
+\[
+ x^2,xy,xw,y^2,yz,yw,wy,z^2,zw,w^2
+\]
+と取れる．
+\(v=ax+by+cz+ew\) が中心なら，\([v,x]=-bxw-c(yw+wy)=0\) より \(b=c=0\)，
+\([v,z]=a(yw+wy)=0\) より \(a=0\)，\([v,y]=e(wy-yw)=0\) より \(e=0\) となる．
+従って \(Z(A)_1=0\) であり，非零な一次の斉次化変数を中心に持つ
+斉次化 \(U(\mathfrak{sl}_2)\) とは次数付き同型でない．
+標準的な \(h,s\) 切断だけでは非零差分の全持上げを尽くさないことが分かる．
+族内の同型判定や具体的な新規性はここでは主張しない．
+\end{example}
+
+\begin{theorem}[任意の一定差分の全次数付き持上げの四次認識]
+\label{rnc-all-stationary-lifts-recognition}
+任意の \(d\in\kk\) に対し，\(Q(d)\subset V^{\otimes2}\) を
+定理\ref{rdp-section-presentation}の \(S(d)\) の八次元二次関係空間とし，
+\(R\subset Q(d)\) を任意の六次元部分空間とする．\(A=T(V)/(R)\) について，次は同値である．
+\begin{enumerate}
+ \item \(A\) は四次元二項係数型AS正則である．
+ \item \(E=A^!\) の次数 \(0,\ldots,4\) の次元は \((1,4,6,4,1)\) で，次数4への全積対合は完全である．
+\end{enumerate}
+これらの下で \(E=D_d/(c,f)\) と書け，\(c\) は中心正則な二次の元，
+\(\bar f\) は \(D_d/(c)\) の左右正則正規な二次の元である．
+\(E_5=0\)，有限次元性，切断の正規性，Koszul性は第二条件の追加入力ではなく，その帰結である．
+\end{theorem}
+
+\begin{proof}
+第一条件から第二条件はKoszul双対性による．逆向きは \(d=0\) なら
+系\ref{rfc-all-graded-lifts-recognition}である．\(d\ne0\) なら \(E=D_d/(F)\)，\(\dim F=2\) と書き，
+定理\ref{rnc-center-rank-bound}から非零な \(c\in F\cap\langle h,s\rangle\) を得る．
+\(c\) は中心正則である．\(c=h\) に正規化できる場合，\(\dim E_4=1\) と
+補題\ref{rcc-center-zero}から第二切断を \(W^2+uW+v\) とでき，
+定理\ref{rcc-complete-h-cut}を \(\dim E_3=4\) に適用する．
+その他の場合は \(c=s-\kappa h\) とでき，定理\ref{rnc-central-line-recognition}が適用できる．
+二つの正則正規二次切断から \(H_E=(1+t)^4\) と左右Koszul性が従い，
+入力された完全対合は有限代数全体のFrobenius対合となる．Koszul双対性により結論を得る．
+\end{proof}
+
+\begin{corollary}[一定差分の全族における有効局所閉AS locus]
+\label{rnc-locally-closed-as-locus}
+\(d\in\mathbb A^1\) と \(F\in\operatorname{Gr}(2,(D_d)_2)\simeq\operatorname{Gr}(2,8)\) をともに動かすと，
+四次元二項係数型AS持上げを与える集合は
+\(\mathbb A^1\times\operatorname{Gr}(2,8)\) の有効に定義される局所閉部分集合である．
+有効な係数体上では四次までの有限行列により各入力のAS性を判定できる．
+\end{corollary}
+
+\begin{proof}
+PBW基底は \(d\) に依存せず，積の係数は \(d\) の多項式である．
+Grassmann chart上で \(F\) の基底を選び，\(I_n=\sum_{a+b=n-2}(D_d)_aF(D_d)_b\) の行列を作る．
+\(I_3,I_4\) の行列の大きさは \(12\times16,16\times64\)，要求する階数は8,15である．
+これらは局所閉な階数条件であり，その上で \(E_j\times E_{4-j}\to E_4\) の完全性は
+ベクトル束の対合の開条件である．有限個のchartで有効に記述でき，前定理によりAS locusと一致する．
+\end{proof}
+
+\paragraph{検算と残る範囲．}
+\path{code/verify_ribbon_nonzero_cut.py}は \(\Omega u=h\phi(u)\)，ノルム，
+二つの混合chartの小行列式，例外値 \(\kappa=1/4\)，正の二族の最高次数対合，
+混合例の二次双対性と一次中心を厳密計算する．標本点からの外挿を用いず，
+行列式は多項式恒等式として確認する．外積の階数と \(SO(q)\) による帰着の完全性，
+局所化と元の次数成分の区別，全次数への降下は本文の証明に依存する．
+独立なAI読解と共有PBW還元器による検算は形式証明器の認証とは区別する．
+任意の位置依存差分と関係空間を許すindexed持上げ，抽象的同型類の全分類，
+四次上界の最適性，具体的な新規性は別に残る．

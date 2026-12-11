@@ -1,35 +1,40 @@
 # 原稿と組版
 
-2026-12-11 / v0.33
+2026-12-12 / v0.34
 
-主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。可換二重二次曲線への全通常graded持上げでは、双対の四次までの次元14641と全最高次数対合だけからAS性を認識した。次数5の消滅や有限性は入力せず、中心正則切断と商内の正則正規切断から導く。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域・一周期性・逐次Ore表示、曲率を含む全標準形と商を忘れた全indexed同型を決定した。純二変数関係と三次成分による局所閉な認識も独立に証明した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
+主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。全一定差分の二重二次曲線への通常graded持上げでは、双対の四次までの次元14641と全最高次数対合だけからAS性を認識した。次数5の消滅や有限性は入力せず、中心正則切断と商内の正則正規切断から導く。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域・一周期性・逐次Ore表示、曲率を含む全標準形と商を忘れた全indexed同型を決定した。純二変数関係と三次成分による局所閉な認識も独立に証明した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
 
 ## 二重二次曲線の全graded認識と残る範囲
 
-[中心階数と全持上げ認識](sections/ribbon-frobenius-center.tex)は、可換商S₀=C[x,y,z,w]/(w²,xz−y²)の八関係内の全六次元関係空間を扱う。通常gradedのAについて、E=A!の次数0〜4が14641で、次数4への全積対合が完全であることがAS4の必要十分条件となる（`rfc-all-graded-lifts-recognition`）。次数5は判定に使わない。中心二次像の階数2をNakayama作用と直交標準形で排除し、Gr(2,8)内の有効局所閉AS locusを得る。次数3・4の挿入行列は12×16・16×64で、必要な階数は8・15である。
+[差分零の中心像](sections/ribbon-frobenius-center.tex)と[非零差分の中心像](sections/ribbon-nonzero-center.tex)から、[全一定差分の認識](sections/ribbon-nonzero-cut.tex)を得る。S_dの八関係内の全六次元関係空間を扱い、E=A!の次数0〜4が14641で、次数4への全積対合が完全であることがAS4の必要十分条件となる（`rnc-all-stationary-lifts-recognition`）。次数5は判定に使わない。中心二次像の階数2をNakayama作用と直交標準形で排除し、残る第二切断の全場合を三次元数と四次対合で決定する。全差分と全切断を動かすA¹×Gr(2,8)内でAS locusは有効局所閉となる。次数3・4の挿入行列は12×16・16×64で、必要な階数は8・15である。
 
 [中心切断の認識](sections/ribbon-central-cut.tex)は、全一定差分dのh=Y²を殺す切断を完全に決定する。f=W²+uW+v、u=aX+bY+cZ、v=pXY+qXZ+rYZに対して、du=0とar−bq+cp=0が必要十分条件であり、悪い場合を含めて全Hilbert級数を与える。さらに差分零では他の全中心直線も扱い、Cliffordノルムと最高次数対合から第二切断の正則正規性を導く。有限性を入力しないため、h切断のW²係数は、係数零なら四次元数が2以上となる商によって排除する。
 
-[全束列の表示](sections/ribbon-dual-presentation.tex)は、既知のsplit ribbon幾何とPicard群から任意のλ列を記述し、八関係と双対の位置依存PBW基底を与える。標準六関係模型はAS iff 全差分一定で、隣接係数の一致・不一致による三次元数20・16を決定する。一定非零模型は既知の斉次化U(sl₂)である。[切断前の障害](sections/ribbon-dual-obstruction.tex)には、定常双対の全中心C[Y²,W²]上自由階数16の素性、通常の正規冪零元の不在、非両側零化子の例を保持する。この障害を越えて切断後に正規列を回復したのが上の二節である。
+[全束列の表示](sections/ribbon-dual-presentation.tex)は、既知のsplit ribbon幾何とPicard群から任意のλ列を記述し、八関係と双対の位置依存PBW基底を与える。標準六関係模型はAS iff 全差分一定で、隣接係数の一致・不一致による三次元数20・16を決定する。一定非零模型は既知の斉次化U(sl₂)である。[切断前の障害](sections/ribbon-dual-obstruction.tex)には、定常双対の全中心C[Y²,W²]上自由階数16の素性、通常の正規冪零元の不在、非両側零化子の例を保持する。この障害を越えて切断後に正規列を回復する。非零差分の混合型YW+(d/2)(2XZ+h)ではκ≠d²/4が正の条件であり、d=1で双対Aの次数一中心が零となる例も明示する。
 
-全通常graded・d=0の判定CLIはrepoルートから実行する。二つの切断の係数基底は`XY,XZ,XW,h,YZ,YW,ZW,s`である。
+全一定差分の通常graded判定CLIはrepoルートから実行する。`--difference d`の既定値は0である。二つの切断の係数基底は`XY,XZ,XW,h,YZ,YW,ZW,s`である。
 
 ```sh
-# AS、双対次元 [1,4,6,4,1]
+# 非零差分の混合正例：AS
+python3 code/recognize_commutative_ribbon_lift.py --difference 1 \
+  --cut 0,0,0,-1,0,0,0,1 --cut 0,1,0,1/2,0,1,0,0
+# d=0：AS、双対次元 [1,4,6,4,1]
 python3 code/recognize_commutative_ribbon_lift.py \
   --cut 0,0,0,1,0,0,0,0 --cut 0,0,0,0,0,0,0,1
 # nonAS、双対次元 [1,4,6,3,0]
 python3 code/recognize_commutative_ribbon_lift.py \
   --cut 0,0,0,1,0,0,0,0 --cut 0,0,1,0,1,0,0,1
+python3 code/verify_ribbon_nonzero_center.py
+python3 code/verify_ribbon_nonzero_cut.py
 python3 code/verify_ribbon_central_cut.py
 python3 code/verify_ribbon_frobenius_center.py
 ```
 
 `rfc-degenerate-pairing-example`の切断s−h,XZ+hは次元14641を保つが、対合rankが3・4・3なのでnonASとなる。CLIでは`--cut 0,0,0,-1,0,0,0,1 --cut 0,1,0,1,0,0,0,0`で再現できる。
 
-CLIは有理入力を複素数体上で解釈し、次元と全積対合を厳密に計算する。入力エラー、数学的なnonAS、検算と全候補への本文証明を区別する。任意indexedや非零差分の全持上げの判定ではない。既存の表示と障害の再現は`verify_ribbon_dual_presentation.py`と`verify_ribbon_dual_obstruction.py`。PBW語還元を共有し、独立した実装による形式証明とは扱わない。
+CLIは有理入力を複素数体上で解釈し、次元と全積対合を厳密に計算する。入力エラー、数学的なnonAS、検算と全候補への本文証明を区別する。任意indexed・非定常持上げの判定ではない。既存の表示と障害の再現は`verify_ribbon_dual_presentation.py`と`verify_ribbon_dual_obstruction.py`。PBW語還元を共有し、独立した実装による形式証明とは扱わない。
 
-全四節は主原稿の一部であり、独立した別論文ではない。Bayer–Eisenbudのribbon分類、Le Bruyn–Smithの斉次化sl₂、Hu–MoriのClifford二次完全交叉と今回の認識の範囲は[文献比較](../research/LITERATURE.md)に記す。全六関係に対する有限認識の新規性と認識次数4の最小性は未確定である。
+全六節は主原稿の一部であり、独立した別論文ではない。Bayer–Eisenbudのribbon分類、Le Bruyn–Smithの斉次化sl₂、Hu–MoriのClifford二次完全交叉と今回の認識の範囲は[文献比較](../research/LITERATURE.md)に記す。全六関係に対する有限認識の新規性と認識次数4の最小性は未確定である。
 
 ## 四重直線商の有限認識と同型分類
 
@@ -167,6 +172,6 @@ python3 code/verify_klein_as_locus.py \
 
 ## 次の課題
 
-四重直線の全AS持上げの存在域・一周期性・全indexed同型分類と、可換二重二次曲線への全通常graded持上げの四次認識は決定した。次は非零差分の他の中心方向、位置依存切断へのindexed拡張、他の候補の被覆に役立つ同型標準形を進める。任意次元の逐次正規認識は、独立なKoszul商の有限証明書へ接続する。最小周期4等のambient対象は今回の四重直線商による枝に含まれないため、高次切断を併用する。指定商のfiber、退化・閉包、moduli stack、全候補上のAS開性、一般次元の有限分類、新規性の確定は未解決である。
+四重直線の全AS持上げの存在域・一周期性・全indexed同型分類と、全一定差分の二重二次曲線への通常graded持上げの四次認識は決定した。次は位置依存切断へのindexed拡張、混合正例と既知AS4族の照合、他の候補の被覆に役立つ同型標準形を進める。任意次元の逐次正規認識は、独立なKoszul商の有限証明書へ接続する。最小周期4等のambient対象は今回の四重直線商による枝に含まれないため、高次切断を併用する。指定商のfiber、退化・閉包、moduli stack、全候補上のAS開性、一般次元の有限分類、新規性の確定は未解決である。
 
 各fiberの最小周期の全分類は副課題とする。五つの非Koszul代数の全Hilbert級数・全最小分解、他の族で初出Tor障害を遅らせる機構、中心上有限でないindexed対象を含む全被覆も残る。研究全体の優先順位と具体的な再開先は [研究方針](../research/PLAN.md) を正本とする。

@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.33}
+\date{2026年12月12日\quad v0.34}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -93,14 +93,17 @@ AS性を認識でき，固定周期のAS locusは有効な局所閉集合とな�
 一方，一定差分の普遍双対は二次中心二元上自由階数16の素環であり，
 通常の正規冪零元を持たない．差分零ではindexedな平方零正規一次族も存在しない．
 四重直線の零化子法は直接には移らないが，二切断後の最高次数対合から正規構造を回復する．
-可換な二重二次曲線への通常の次数付き六関係持上げについて，
+任意の一定差分の二重二次曲線への通常の次数付き六関係持上げについて，
 双対の四次までの次元列 \((1,4,6,4,1)\) と次数4への完全対合が
 AS正則性の必要十分条件となる．有限次元性や五次以降の消滅は仮定しない．
 切断された中心二次空間の像の階数をNakayama自己同型により一以下に抑え，
-Clifford乗法のノルムから逐次正則正規切断を構成する．
-従って全持上げのAS locusは \(\operatorname{Gr}(2,8)\) の有効な局所閉集合である．
-また任意の一定差分について，第一中心平方を殺す全有限切断のAS条件を明示する．
-非零差分の残る切断と任意のindexed持上げの全認識は未解決である．
+Clifford乗法と三次関係の階数から逐次正則正規切断を構成する．
+非零差分の中心線 \(s-\kappa h\) の商では，第二切断を
+純三変数の二次式型と混合型に帰着し，
+退化するノルムを四次対合で排除する．混合型には次数一中心が零のAS正例がある．
+全差分と全持上げを動かすAS locusは
+\(\mathbb A^1\times\operatorname{Gr}(2,8)\) の有効局所閉集合である．
+任意のindexed持上げと非定常列の全認識，同型類の完全分類は未解決である．
 
 明示的な一変数・二変数族では，全AS locusを決定し，
 正しいFrobenius候補内の最適な一様内部次数cutoffが七であることを証明する．
@@ -693,27 +696,41 @@ double extensionの既知定理\cite[Theorem~0.1(a),(b)]{ZZ09}の帰結として
 \]
 と書け，そのAS条件は \(da=db=dc=0\)，\(ar-bq+cp=0\) である
 （定理\ref{rcc-complete-h-cut}）．
-差分零では \(h\) を殺すという仮定も除ける．
-次数四で切ったFrobenius代数のNakayama自己同型を直交標準形に帰着し，
-中心二次像の階数が二となる全場合を排除する
-（定理\ref{rfc-center-rank-bound}）．
-次いでClifford代数の三次乗法と二次元部分空間のノルムを用い，
-中心正則切断と第二の正則正規切断を回復する
-（定理\ref{rcc-central-line-recognition}）．
-これにより \(S_0=\kk[x,y,z,w]/(w^2,xz-y^2)\) への全ての通常の次数付き
-六関係持上げについて，双対の四次までの次元列 \((1,4,6,4,1)\) と
-次数4への全対合の完全性だけでAS性を認識できる
-（系\ref{rfc-all-graded-lifts-recognition}）．
+差分零では，次数四で切ったFrobenius代数のNakayama自己同型を
+直交標準形に帰着して中心二次像の階数二を排除し，
+Cliffordノルムから正則正規切断を回復する
+（定理\ref{rfc-center-rank-bound}，\ref{rcc-central-line-recognition}）．
+非零差分でも同じ結論に達するが，Nakayama作用が三変数部分と
+残る一次元部分を保存することを先に仮定してはならない．
+平方の欠陥が二次元関係空間に入ることからこの分解を回復し，
+\(\nu=(A,\det A)\)，\(A\in O(q)\) に帰着する．
+六つの全trace標準形で二次積対合の階数を調べると，
+中心像の階数二は排除される（定理\ref{rnc-center-rank-bound}）．
+残る中心線 \(s-\kappa h\) の商では，局所化したClifford変換が
+二次以上で元の次数成分と一致することを使う．
+三次元数と四次対合から第二切断の全候補を決定し，
+左右正則性・正規性を導く（定理\ref{rnc-central-line-recognition}）．
+これにより，全ての一定差分 \(d\) と全ての六関係持上げについて，
+双対の四次までの次元列 \((1,4,6,4,1)\) と次数4への全対合の完全性だけで
+AS性を認識できる（定理\ref{rnc-all-stationary-lifts-recognition}）．
 五次以降の消滅，Koszul性，切断の正規性は結論である．
-全切断平面のGrassmann多様体上で，三次・四次の関係挿入行列の階数と
-対合の行列式がAS locusを有効な局所閉集合として定める
-（系\ref{rfc-locally-closed-as-locus}）．
-\path{code/recognize_commutative_ribbon_lift.py}は有理係数の二切断を入力し，
-この必要十分条件を厳密線型代数で実行する．
-この認識は通常の次数付き \(d=0\) の全持上げについてであり，
-任意のindexed持上げや非零差分の全持上げには拡張していない．
+全差分と全切断平面の積上で，三次・四次の関係挿入行列の階数と
+対合の行列式がAS locusを有効局所閉集合として定める
+（系\ref{rnc-locally-closed-as-locus}）．
+\path{code/recognize_commutative_ribbon_lift.py}は有理係数の二切断と
+一定差分を入力し，この必要十分条件を厳密線型代数で実行する．
+任意のindexed・非定常持上げにはまだ拡張していない．
 
-証明書を忘れた像と指定候補族内の補集合は有効可構成であるが，
+既知模型との比較では，Mart\'inez-Villa\cite[\S2, pp.~554--555]{MV14}も
+斉次化 \(U(\mathfrak{sl}_2)\) のKoszul性・AS正則性と有限双対の表示を与える．
+これは本稿の \(h=0\) の許容枝の模型であり，任意の二切断の認識定理ではない．
+一方，非零差分の混合切断からは次数一中心が零となるAS代数を得る
+（例\ref{rnc-mixed-positive-family}）．
+そのため全持上げを斉次化 \(U(\mathfrak{sl}_2)\) 一族に帰着させることはできない．
+この混合族と既知AS4族の完全な照合，および四次認識定理の新規性は未確定である．
+
+一般の幾何的認証incidenceでは，証明書を忘れた像と
+指定候補族内の補集合は有効可構成であるが，
 補集合を非ASとは結論しない．特に二次族の周期制約は残り，
 最小周期四には別の型の証明書が必要である．
 
@@ -1008,6 +1025,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/ribbon-dual-obstruction}
 \input{sections/ribbon-central-cut}
 \input{sections/ribbon-frobenius-center}
+\input{sections/ribbon-nonzero-center}
+\input{sections/ribbon-nonzero-cut}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}
@@ -1266,13 +1285,13 @@ PBW性とAS性を認識でき，存在域は対角に等しい．全持上げの
 一定差分の普遍双対は素環であり，四重直線で用いた正規冪零元を持たない．
 差分零のindexed正規一次族の排除と，\(XY\) の零化子が両側でない例から，
 切断前の同じ零化子商を使う方法には具体的な障害がある．
-一方，差分零の通常の次数付き持上げでは，四次までの完全対合から
+一方，全ての一定差分の通常の次数付き持上げでは，四次までの完全対合から
 中心像の階数を一以下に抑え，逐次正則正規切断を回復できた．
-系\ref{rfc-all-graded-lifts-recognition}はこの商への全六関係持上げを幅4で認識する．
+定理\ref{rnc-all-stationary-lifts-recognition}はこの全六関係持上げを幅4で認識する．
 最高次数対合を落とすと，同じ四次までの次元列を持つ非AS候補が残る．
-任意の一定差分で \(Y^2\) を殺す枝も定理\ref{rcc-complete-h-cut}で閉じた．
-次は非零差分での他の中心方向と中心像階数二を調べ，
-位置依存の切断で同じ構造回復が可能かを決定する．
+非零差分の混合切断には，斉次化 \(U(\mathfrak{sl}_2)\) と異なる正例も含まれる．
+次は添字移動を含むFrobenius同型と非定常な \(h_i\) の交換式を使い，
+位置依存の二切断に中心直線と正規構造を回復できるかを調べる．
 通常graded認識をindexed同型分類や全四次元AS候補の被覆とは区別する．
 次数保存を外した全束列のKoszul性は偽であり，
 三成分の反例は速い19/20小行列式条件も通過するので，この条件を独立に保持する．

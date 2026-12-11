@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Recognize ordinary graded lifts of the commutative double conic over QQ.
+"""Recognize ordinary graded lifts of a stationary double conic over QQ.
 
 Input two independent quadratic cuts in the ordered basis
     XY, XZ, XW, h=Y^2, YZ, YW, ZW, s=W^2
-of D_0=S_0!, where S_0=QQ[x,y,z,w]/(w^2,xz-y^2).
-The output concerns A=(D_0/(cuts))!: four-dimensional binomial AS regularity,
+of D_d=S_d!, where d is the constant ribbon difference.
+Use --difference d (default 0); d=0 gives the commutative double conic
+S_0=QQ[x,y,z,w]/(w^2,xz-y^2).
+The output concerns A=(D_d/(cuts))!: four-dimensional binomial AS regularity,
 interpreting the rational coefficients over C.  It uses only degrees 0--4,
-by rfc-all-graded-lifts-recognition in ribbon-frobenius-center.tex.
+by rnc-all-stationary-lifts-recognition in ribbon-nonzero-cut.tex.
+The historical filename is retained for compatibility; no indexed claim is made.
 
 Example:
     python3 code/recognize_commutative_ribbon_lift.py \
@@ -17,7 +20,7 @@ and finite decimal strings are parsed exactly by fractions.Fraction; symbolic
 expressions are not accepted.  Valid AS and nonAS results both exit with 0.
 Invalid input exits with 2 and is never reported as a mathematical nonAS result.
 
-as-decidability, 2026-12-11 / v0.33.
+as-decidability, 2026-12-12 / v0.34.
 """
 
 import argparse
@@ -74,7 +77,7 @@ def quotient_coordinates(relations):
     return free, projection, len(pivots)
 
 
-def recognize(cuts):
+def recognize(cuts, difference=0):
     """Return the exact degree-four certificate for two rational cut vectors."""
     if len(cuts) != 2 or any(len(cut) != 8 for cut in cuts):
         raise ValueError("exactly two cut vectors of length eight are required")
@@ -84,7 +87,10 @@ def recognize(cuts):
     if cut_matrix.rank() != 2:
         raise ValueError("the two quadratic cuts must be linearly independent")
 
-    model = RibbonNormalForms((0,))
+    if not isinstance(difference, (int, Fraction, sp.Rational)):
+        raise ValueError("the constant difference must be an exact rational number")
+    difference = sp.Rational(difference)
+    model = RibbonNormalForms((difference,))
     bases = {degree: model.basis(degree) for degree in range(5)}
     if [word_label(word) for word in bases[2]] != list(CUT_BASIS):
         raise ArithmeticError("the imported PBW basis has changed")
@@ -146,9 +152,10 @@ def recognize(cuts):
         reasons.append("at least one multiplication pairing to degree four is not perfect")
 
     return {
-        "version": "0.33", "status": status, "coefficient_field": "QQ",
-        "scope": "Ordinary graded d=0 lifts A=(D_0/(cuts))! of S_0=C[x,y,z,w]/(w^2,xz-y^2); four-dimensional binomial AS regularity only.",
-        "theorem": "rfc-all-graded-lifts-recognition",
+        "version": "0.34", "status": status, "coefficient_field": "QQ",
+        "scope": "Ordinary graded stationary lifts A=(D_d/(cuts))! of the double-conic section algebra S_d; four-dimensional binomial AS regularity over C only.",
+        "constant_difference": str(difference),
+        "theorem": "rnc-all-stationary-lifts-recognition",
         "tested_through_degree": 4, "degree_five_not_tested": True,
         "cut_coefficient_basis": list(CUT_BASIS),
         "cuts": [[str(value) for value in cut] for cut in cuts],
@@ -171,13 +178,20 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cut", action="append", required=True, metavar="C0,...,C7",
                         help="repeat exactly twice; coefficients in XY,XZ,XW,h,YZ,YW,ZW,s order")
+    parser.add_argument("--difference", default="0", metavar="D",
+                        help="constant rational ribbon difference (default: 0)")
     parser.add_argument("--certificate-json", type=Path,
                         help="also write the same exact JSON result to this path")
     args = parser.parse_args()
     try:
         if len(args.cut) != 2:
             raise ValueError("supply exactly two --cut arguments")
-        result = recognize([parse_cut(value) for value in args.cut])
+        try:
+            rational_difference = Fraction(args.difference.strip())
+        except (ValueError, ZeroDivisionError) as exc:
+            raise ValueError("--difference must be a rational number") from exc
+        difference = sp.Rational(rational_difference.numerator, rational_difference.denominator)
+        result = recognize([parse_cut(value) for value in args.cut], difference=difference)
     except ValueError as exc:
         parser.error(str(exc))
     encoded = json.dumps(result, ensure_ascii=False, indent=2)+"\n"

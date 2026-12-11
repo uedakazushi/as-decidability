@@ -1,0 +1,256 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-12 / v0.34
+\subsection{非零一定差分における中心像の階数制限}
+\label{rnc-section}
+
+本節では式\eqref{rdo-relations}の通常の次数付き代数 \(D_d\)，
+\(d\ne0\) を扱い，\(h=Y^2\)，\(s=W^2\) と置く．
+四次対合からの中心像の制限は，可換の場合と同様に成立する．
+ただし \(U=\kk X+\kk Y+\kk Z\) と \(\kk W\) が
+Nakayama自己同型で保たれることは平方の係数比較だけでは従わず，
+二次切断の次元を使って示す必要がある．
+
+\begin{theorem}[非零一定差分の四次対合が強制する中心切断]
+\label{rnc-center-rank-bound}
+\(d\in\kk^*\)，\(F\subset(D_d)_2\) を二次元部分空間とする．
+\(E=D_d/(F)\) の次数 \(0,\ldots,4\) の次元が
+\((1,4,6,4,1)\) であり，次数4への全積対合が完全ならば
+\[
+ \dim\langle\bar h,\bar s\rangle\leq1,
+ \qquad F\cap\langle h,s\rangle\ne0.
+\]
+切断の正規性，\(E\) のKoszul性・有限次元性・次数5の消滅は仮定しない．
+\end{theorem}
+
+\paragraph{三次元Clifford部分代数の共変写像．}
+\(W\) を \(W/d\) に替えると \(D_d\cong D_1\) となる．
+この変更は中心二次元空間を保つので，以下では \(d=1\) とする．
+\(U\) に二次形式と線型写像
+\[
+ q(\alpha X+\beta Y+\gamma Z)=\beta^2-\alpha\gamma,
+ \qquad
+ \phi(X)=XY,\quad \phi(Y)=2XZ+h,\quad \phi(Z)=YZ
+\]
+を定める．関係式は
+\[
+ u^2=q(u)h,\qquad Wu+uW=-\phi(u)\qquad(u\in U)
+\]
+と書ける．\(B_q\) は \(q\) の対称双線型形式とする．
+\(X,Y,Z\) の生成する部分代数において
+\[
+ \Omega=Y^3-2XYZ
+   =-\frac13\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma)
+        v_{\sigma(1)}v_{\sigma(2)}v_{\sigma(3)},
+ \qquad(v_1,v_2,v_3)=(X,Y,Z)
+\]
+は中心元であり，関係式から
+\begin{equation}
+\label{rnc-phi-orientation}
+ h\phi(u)=\Omega u,\qquad
+ A(\phi(u))=\det(A)\phi(Au)\quad(A\in O(q))
+\end{equation}
+を得る．実際，第二式は \(A(\Omega)=\det(A)\Omega\) と第一式から従う．
+ここで \(A\) は \(X,Y,Z\) の部分代数の自己同型を表し，
+\(h\) の消去は補題\ref{rdo-central-pbw}による正則性で正当化される．
+従って任意の \(A\in O(q)\) に対し
+\[
+ \sigma_A|_U=A,\qquad \sigma_A(W)=\det(A)W
+\]
+は \(D_1\) の次数付き自己同型である．
+
+\begin{lemma}[中心像が独立な場合のNakayama自己同型の持上げ]
+\label{rnc-nakayama-lift}
+定理\ref{rnc-center-rank-bound}の仮定の下で
+\(\bar h,\bar s\) が独立であると仮定する．
+\(E^{\le4}=E/\bigoplus_{n\ge5}E_n\) のNakayama自己同型 \(\nu\) は
+ある \(A\in O(q)\) に対し
+\[
+ \nu|_{E_1}=\sigma_A|_{(D_1)_1}
+\]
+となり，\(D_1\) の自己同型へ持ち上がる．
+\end{lemma}
+
+\begin{proof}
+完全対合により \(E^{\le4}\) は次数付きFrobenius代数であり，
+そのNakayama自己同型は中心元を固定する．
+\(Z_2=\langle h,s\rangle\) と置くと，仮定は \(F\cap Z_2=0\) である．
+\(\nu(u)=Au+\ell(u)W\) と書く．\(u^2=q(u)h\) と \(\nu(h)=h\) から
+\begin{equation}
+\label{rnc-square-defect}
+ (q(Au)-q(u))h+\ell(u)^2s-\ell(u)\phi(Au)\in F
+ \qquad(u\in U)
+\end{equation}
+となる．
+
+\(\ell\ne0\) と仮定する．\(\nu|_U\) の単射性により \(\rank A\ge2\) である．
+\(\ell(u)\ne0\) となる \(u\) と \(\ker\ell\) 内の方向を用いて偏極すると，
+\(\ell(u)\phi(Au)\) の張る空間は \(\phi(AU)\) に等しい．
+また \(\phi(U)\) は \(Z_2\) を法として三次元である．
+式\eqref{rnc-square-defect}を \(Z_2\) で割ると
+\(\rank A\le\dim F=2\) を得る．
+従って \(\rank A=2\) であり，\(0\ne u_0\in\ker A\) を選べる．
+単射性より \(\ell(u_0)\ne0\) だが，式\eqref{rnc-square-defect}は
+\[
+ -q(u_0)h+\ell(u_0)^2s\in F\cap Z_2=0
+\]
+を与え，矛盾する．ゆえに \(\ell=0\) である．
+同じ式と \(F\cap Z_2=0\) から \(A\in O(q)\) が従う．
+
+\(\nu(W)=b+eW\)，\(b\in U\)，\(e\ne0\) と書く．
+混合関係を \(\nu\) で移し，式\eqref{rnc-phi-orientation}を用いると
+\[
+ 2B_q(b,Au)h+(\det A-e)\phi(Au)\in F
+ \qquad(u\in U)
+\]
+となる．\(A\) は可逆なので，\(Z_2\) を法とする三次元性と \(\dim F=2\) により
+\(e=\det A\) である．その後 \(F\cap Z_2=0\) と \(B_q\) の非退化性から
+\(b=0\) となる．
+\end{proof}
+
+\paragraph{六つの捩れたtrace標準形．}
+補題\ref{rfc-orthogonal-normal-forms}と \(\sigma_A\) による基底変更により，
+持ち上げられた \(\nu\) は
+\[
+ \operatorname{diag}(r,\varepsilon,r^{-1},\varepsilon)
+ \quad(r\in\kk^*,\ \varepsilon=\pm1),
+ \qquad
+ \operatorname{diag}(\varepsilon U_0,\varepsilon)
+ \quad(\varepsilon=\pm1)
+\]
+のいずれかにできる．ここで
+\(U_0=\left(\begin{smallmatrix}1&2&1\\0&1&1\\0&0&1\end{smallmatrix}\right)\)
+である．前節の二次・三次・四次PBW基底を使い，
+\(e_m\) を四次基底 \(m\) の双対元とする．
+\(\lambda:E_4\to\kk\) の \((D_1)_4\) への引戻しは
+\begin{equation}
+\label{rnc-trace-equations}
+ \lambda(vb-b\nu(v))=0
+ \quad(v=X,Y,Z,W,\ b\in\mathcal B_3)
+\end{equation}
+という48本の線型方程式を満たす．
+
+\(r\ne-1\) では \(\rho=r/(r+1)\)，\(\tau=(r-1)/(2(r+1))\) と置き，
+\begin{align*}
+ H_r&=e_{h^2}-\rho e_{hXZ}+\tfrac{\rho}{2}e_{XYZW}+\tau e_{hYW},\\
+ K_r&=e_{hs}-\rho e_{sXZ}+\tau e_{sYW},\\
+ L_r&=e_{hYW}+\rho e_{XYZW}
+\end{align*}
+とする．さらに
+\begin{align*}
+ H_-&=-e_{hXZ}+\tfrac12e_{XYZW}+e_{hYW},\\
+ K_-&=-e_{sXZ}+e_{sYW},\\
+ H_u&=e_{h^2}-\tfrac12e_{hXZ}+\tfrac14e_{XYZW}
+          -\tfrac12e_{hYZ}+\tfrac14e_{hZW},\\
+ K_u&=e_{hs}-\tfrac12e_{sXZ}-\tfrac12e_{sYZ}+\tfrac14e_{sZW},\\
+ L_u&=e_{XYZW}+e_{hZW}
+\end{align*}
+と置く．式\eqref{rnc-trace-equations}の全解は次表である．
+\(A,B,C,D\) は自由なスカラーとする．
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+標準形&\(\varepsilon\)&\(\lambda\)\\
+\midrule
+半単純，\(r\ne-1\)&\(+\)&\(AH_r+BK_r+Ce_{s^2}\)\\
+&\(-\)&\(AL_r+Be_{sYW}\)\\
+半単純，\(r=-1\)&\(+\)&\(AH_-+BK_-+Ce_{s^2}\)\\
+&\(-\)&\(Ae_{XYZW}+Be_{sXW}+Ce_{sYW}+De_{sZW}\)\\
+非半単純&\(+\)&\(AH_u+BK_u+Ce_{s^2}\)\\
+&\(-\)&\(AL_u+Be_{sZW}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+最初の二行では方程式行列を \(r\) 倍して分母を払っている．
+六行の方程式行列の階数は順に \(13,14,13,12,13,14\) であり，
+対応する極大小行列式として順に
+\[
+ -16r^{15}(r+1)^5,\quad16r^{15}(r+1)^6,\quad
+ -64,\quad16,\quad-32,\quad-32
+\]
+を取れる．
+表示した汎函数の独立性はそれぞれの特徴的な座標の係数1から従い，
+代入による消滅とこれらの非零小行列式から全解を尽くす．
+最初の小行列式は \(r=1\) でも非零であり，その点を除外していない．
+小行列の行・列番号は後述の検算コードで固定され，証明書へ出力される．
+
+\begin{proof}[定理\ref{rnc-center-rank-bound}の証明]
+\(\bar h,\bar s\) が独立であると仮定する．
+\(M_\lambda=(\lambda(ab))_{a,b\in\mathcal B_2}\) の左右の根基は \(F\) であり，
+\(\rank M_\lambda=6\) である．また \(h,s\) の二行は独立である．
+上の六標準形でこの二条件が両立しないことを示す．
+
+\(\varepsilon=-1\) の三行では，中心二行の支持はそれぞれ
+同じ \(YW\) 列，\(h\) 行が零，同じ \(ZW\) 列となる．
+従ってその二行は独立ではない．
+
+半単純の \(r\ne-1,\varepsilon=1\) の場合，\(M_\lambda\) は
+\[
+ (XY,XW,YZ,ZW),\qquad (XZ,h,YW,s)
+\]
+の二ブロックに分かれる．第一ブロックは
+\[
+ \begin{pmatrix}0&K\\K/r&0\end{pmatrix},\qquad
+ K=\rho\begin{pmatrix}-A&A/2\\A/2&-A/2+B\end{pmatrix},
+ \qquad \det K=\frac{\rho^2}{4}A(A-4B)
+\]
+である．第二ブロックを \(N\) とすると
+\begin{equation}
+\label{rnc-semisimple-determinant}
+ \det N=\frac{r}{4(r+1)^2}A(A-4B)(AC-B^2).
+\end{equation}
+このブロック内の中心二行は
+\[
+ (-\rho A,A,\tau A,B),\qquad(-\rho B,B,\tau B,C)
+\]
+なので，その独立性は \(\Delta=AC-B^2\ne0\) と同値である．
+\(t=A(A-4B)\ne0\) なら両四次ブロックが非退化で全階数は8となる．
+\(t=0\) なら第一ブロックの階数は高々2，第二は高々3であるから，
+全階数は高々5となる．いずれも6ではない．
+
+半単純の \(r=-1,\varepsilon=1\) では，同じ分割の第一ブロックは
+\[
+ \begin{pmatrix}0&J_-\\-J_-&0\end{pmatrix},\qquad
+ J_-=\begin{pmatrix}-A&A/2\\A/2&-A/2+B\end{pmatrix}
+\]
+であり，第二ブロックは
+\[
+ N_-=\begin{pmatrix}
+ A&-A&-A/2&-B\\
+ -A&0&A&0\\
+ -A/2&A&0&B\\
+ -B&0&B&C
+ \end{pmatrix}.
+\]
+中心二行の独立性は \(AC\ne0\) と同値である．
+\(\det N_-=0\) だが，\((XZ,h,s)\) の三次小行列式は
+\(-A^2C\ne0\) なので \(\rank N_-=3\) となる．
+第一ブロックの階数は \(A-4B\) が零かどうかに応じて2または4であり，
+全階数は5または7である．
+
+非半単純の \(\varepsilon=1\) では
+\begin{equation}
+\label{rnc-unipotent-determinant}
+ \det M_\lambda=\frac1{4096}A^3(A-4B)^3(AC-B^2).
+\end{equation}
+\(v=(0,-1/2,0,1,-1/2,0,1/4,0)\) と置くと中心二行は
+\(Av+B e_s\)，\(Bv+C e_s\) である．従って再び
+\(AC-B^2\ne0\) となる．\(A(A-4B)\ne0\) なら全階数は8である．
+残る場合には，次の各三元が二次積の右根基に入る．
+\[
+ \begin{array}{c|ccc}
+ A=0&XY&2XZ+h&-XZ+YZ\\
+ A=4B&XY+2XW&2XZ+h+2YW&YZ+2ZW
+ \end{array}
+\]
+各行の三元は \((D_1)_2\) 内で独立だから，階数は高々5である．
+以上で全標準形を排除し，結論を得た．
+\end{proof}
+
+\paragraph{検算の範囲．}
+\texttt{code/verify\_ribbon\_nonzero\_center.py} は既存のPBW還元器を用い，
+式\eqref{rnc-phi-orientation}の基底恒等式，六つのtrace解空間の極大小行列式，
+式\eqref{rnc-semisimple-determinant}，\eqref{rnc-unipotent-determinant}，
+最後の根基三元を有理係数の記号計算で確認する．
+\(r,A,B,C,D\) は不定元であり，有限個のパラメータ例からの推測ではない．
+中心像独立性からの持上げと直交標準形の網羅性は本文の証明によるもので，
+この計算を形式証明器による確認とは扱わない．
