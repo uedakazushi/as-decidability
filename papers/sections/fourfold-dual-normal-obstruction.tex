@@ -1,0 +1,305 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.28
+\subsection{四重直線の双対射影と二次正規切断の階数障害}
+\label{fdno-section}
+
+本節では，四重直線の商を持つ二次持上げに対し，
+純二変数関係が二本以上になる層を排除する．
+使うのは二次双対の有限性と逐次正規切断の双対化であり，
+元の持上げの整域性やNoether性は仮定しない．
+結論は指定された平方対への横断性より弱く，
+例\ref{fnl-nontransverse-example}のAS持上げも対象に含む．
+この双対射影による定式化と全存在域の決定の既出性は未確認である．
+
+\paragraph{二変数量子平面への射影．}
+任意の列 \(\boldsymbol\delta=(\delta_i)_{i\in\ZZ}\) に対し，\(S(\boldsymbol\delta)\) の
+矢空間を \(V_i=\kk x_i\oplus\kk y_i\oplus\kk w_i\oplus\kk z_i\) とする．
+添字を省略すると，八次元の関係空間 \(Q_i\) は
+\[
+ x^2,\ y^2,\ yx-xy,\ xw-wx,\ yw-wy,
+ \ xz-zx,\ yz-zy,\ zw-wz+\delta_i xy
+\]
+で張られる．純二変数部分を
+\[
+ U_i=\kk x_i\oplus\kk y_i,\qquad
+ T_i=Q_i\cap(U_i\otimes U_{i+1})
+     =\operatorname{span}\{x^2,yx-xy,y^2\}
+\]
+と置く．二次双対 \(D=S(\boldsymbol\delta)^!\) の矢を
+\(X_i,Y_i,W_i,Z_i\) と記す．関係空間の直交補を取ると，
+\(W,Z\) を零にする射影は
+\begin{equation}
+\label{fdno-binary-projection}
+ \pi:D\twoheadrightarrow P,
+ \qquad
+ P=T(X_i,Y_i)/(X_iY_{i+1}+Y_iX_{i+1})
+\end{equation}
+を与える．例えば \(D\) の二次関係は，
+\(W^2,Z^2\)，\(WX+XW,WY+YW,ZX+XZ,ZY+YZ,ZW+WZ\)，
+および \(YX+XY+\delta_i WZ\) と取れる．
+従って式\eqref{fdno-binary-projection}は \(\boldsymbol\delta\) に依存しない．
+
+\begin{lemma}[二変数量子平面の正規二次族]
+\label{fdno-binary-normal-family}
+\(P\) を式\eqref{fdno-binary-projection}の \(\ZZ\)-代数とする．
+二次族 \(f_i\in P_{i,i+2}\) が幅1の正規性
+\[
+ f_iP_{i+2,i+3}=P_{i,i+1}f_{i+1}
+\]
+を満たすとする．このとき全 \(f_i\) が零であるか，全 \(f_i\) が非零である．
+後者の場合，この族は左右正則であり，商 \(P/(f_i)\) は
+ある非零二次式 \(F\in\kk[s,t]_2\) に対する
+\(\check{\kk[s,t]/(F)}\) とindexed同型である．特に全始点で
+\[
+ H_{P/(f_i),i}(t)=\frac{1-t^2}{(1-t)^2}
+                  =1+2t+2t^2+\cdots
+\]
+である．この商には，左または右から全一次矢に零化される非零元はない．
+\end{lemma}
+
+\begin{proof}
+\(\check H_{i,j}=H_{j-i}\) を通常次数付き代数に付随する
+\(\ZZ\)-代数とする．矢の変換
+\[
+ X_i\longmapsto s_i,\qquad Y_i\longmapsto(-1)^i t_i
+\]
+は \(P\cong\check{\kk[s,t]}\) を与える．実際，二次関係は
+\((-1)^{i+1}s_it_{i+1}+(-1)^it_is_{i+1}=0\) に移り，
+逆変換も同じ形で定義できる．有限周期を保持したい場合は，
+必要に応じて指定周期を \(2p\) へ増やせばよい．
+
+\(f_i\) の像を \(F_i\in\kk[s,t]_2\) と書くと，正規性は
+\[
+ F_i\kk[s,t]_1=\kk[s,t]_1F_{i+1}
+\]
+となる．\(\kk[s,t]\) は整域なので，\(F_i=0\) と \(F_{i+1}=0\) は同値である．
+全て非零なら，\(G=\gcd(F_i,F_{i+1})\)，\(F_i=Ga\)，\(F_{i+1}=Gb\)
+と書く．\(a,b\) は互いに素で，\(b\mid as\)，\(b\mid at\) であるから，
+\(b\) は \(s,t\) の両方を割り，従って定数である．同次数であるため
+\(a\) も定数であり，\(F_i,F_{i+1}\) は比例する．
+よって全ての \(F_i\) は共通二次式 \(F\) の非零スカラー倍である．
+族の生成するイデアルは \((F)\) に一致し，左右正則性とHilbert級数が従う．
+
+\(F\) の因子でない一次式 \(\ell\) を取る．\(F\mid\ell h\) なら
+\(F\mid h\) なので，\(\ell\) は \(\kk[s,t]/(F)\) 上で正則である．
+従って全ての一次矢に左または右から零化される元は零である．
+この議論は \(F\) が重根を持つ場合も含む．
+整域性を用いたのは明示された可換二変数多項式環だけである．
+\end{proof}
+
+\begin{proposition}[二段の正規切断の射影は各位置で独立]
+\label{fdno-two-normal-images}
+幅1で生成される \(\ZZ\)-代数 \(D\) と全射
+\(\pi:D\twoheadrightarrow P\) を取る．
+二次族 \(\theta_{1,i}\in D_{i,i+2}\) と，商
+\(D/(\theta_{1,i})\) 上の二次族 \(\overline\theta_{0,i}\) は，
+それぞれ幅1の正規性を満たすとする．
+\(\overline\theta_{0,i}\) の代表を \(\theta_{0,i}\in D_{i,i+2}\) とし，
+\[
+ E=D/(\theta_{1,i},\theta_{0,i})
+\]
+の各行は十分大きな幅で零になると仮定する．
+このとき \(\pi(\theta_{1,i}),\pi(\theta_{0,i})\) は，
+全ての位置 \(i\) で \(P_{i,i+2}\) 内の独立な二元である．
+\end{proposition}
+
+\begin{proof}
+幅1の乗法像の一致は任意の代数商へ射影できる．
+従って \(f_i=\pi(\theta_{1,i})\) は \(P\) 上の正規族である．
+この射影に正規化自己同型の存在や，その作用による \(\ker\pi\) の保存を
+別に仮定する必要はない．
+
+まず \(f_i\) が全位置で零なら，第二の族の射影は \(P\) 上の正規族となる．
+補題\ref{fdno-binary-normal-family}より，その全商は \(P\) 自身か
+一つの非零正規二次族による商であり，いずれも各行が任意に大きな幅まで非零である．
+これは \(E\) の商であるから，\(E\) の有限性に反する．
+従って全 \(f_i\) が非零である．
+
+\(B=P/(f_i)\) と置き，第二の族の像を \(g_i\in B_{i,i+2}\) とする．
+この族も
+\begin{equation}
+\label{fdno-zero-propagation}
+ g_iB_{i+2,i+3}=B_{i,i+1}g_{i+1}
+\end{equation}
+を満たす．もし \(g_i=0\) なら，右辺から \(g_{i+1}\) は
+全一次矢に左から零化されるので，前補題により \(g_{i+1}=0\) である．
+逆に \(g_{i+1}=0\) なら左辺と右socleの消滅から \(g_i=0\) となる．
+従って一位置での零は全位置へ伝播する．
+その場合 \(B\) 自身が \(E\) の商となり，再び有限性に反する．
+よって全 \(g_i\) は非零である．
+
+\((f)_{i,i+2}=\kk f_i\) であるため，\(g_i=0\) は
+\(\pi(\theta_{0,i})\in\kk\pi(\theta_{1,i})\) と同値である．
+全ての \(f_i,g_i\) が非零であることから要求された独立性が従う．
+\end{proof}
+
+正規性は不可欠である．通常次数付きの反可換平面で
+\(h=X^2+XY+Y^2\) を一つ割ると，
+\(hX-Xh=-2X^2Y\)，\(hY-Yh=2XY^2\) から
+\(X^2Y=XY^2=0\)，さらに \(X^3=Y^3=0\) となり，
+商はHilbert級数 \(1+2t+2t^2\) の有限次元代数である．
+この \(h\) は正規でなく，定数の族として前命題に適用することはできない．
+
+\begin{theorem}[逐次正規持上げの純二変数関係は一本]
+\label{fdno-normal-lift-binary-rank}
+\(Q_i\) を \(S(\boldsymbol\delta)\) の八次元関係空間とし，
+六次元部分空間 \(R_i\subset Q_i\) から二次 \(\ZZ\)-代数 \(A\) を定める．
+二次族 \(q_0,q_1\) によって \(A/(q_0,q_1)=S(\boldsymbol\delta)\) となり，
+\(q_0\) は \(A\) 上，\(\overline q_1\) は \(A/(q_0)\) 上で，
+全位置で非零，幅1正規，幅1左右単射であるとする．
+また \(E=A^!\) の各行は十分大きな幅で零になると仮定する．
+このとき全ての \(i\) について
+\begin{equation}
+\label{fdno-pure-relation-rank}
+ \dim(R_i\cap T_i)=1.
+\end{equation}
+従って，二項係数型AS持上げから逐次正則正規二次列で
+\(S(\boldsymbol\delta)\) を得る場合，純二変数関係が二本以上になる層は存在しない．
+\end{theorem}
+
+\begin{proof}
+補題\ref{snr-dual-normal-cut}を二段に適用すると，
+\(D=S(\boldsymbol\delta)^!\) から \(E=A^!\) へ逆順の二次正規列
+\(\theta_1,\theta_0\) を得る．その各族は幅1で正規である．
+前命題により，\(P_{i,i+2}\) への二元の射影は全位置で独立である．
+
+次元の対応を明示する．\(D_{i,i+2}\cong Q_i^*\) の自然な同一視により，
+\[
+ L_i:=\ker(D_{i,i+2}\to E_{i,i+2})
+     =R_i^\perp/Q_i^\perp
+     \cong(Q_i/R_i)^*
+\]
+は二次元で，\(\theta_{1,i},\theta_{0,i}\) がこれを張る．
+\(P_{i,i+2}\cong T_i^*\) であり，射影 \(\pi\) の次数2部分は
+汎函数の制限 \(Q_i^*\to T_i^*\) そのものである．従って
+\[
+ \rank(\pi|_{L_i})
+   =\dim T_i-\dim(R_i\cap T_i)
+   =3-\dim(R_i\cap T_i).
+\]
+左辺が2なので，式\eqref{fdno-pure-relation-rank}を得る．
+証明は \(A\) のFrobenius性，AS性，整域性を使用していない．
+\(\boldsymbol\delta\)，\(R_i\)，\(q_{r,i}\) の周期性も使用していない．
+有限周期の場合，双対の有限性は折り畳みが有限次元であるという通常の条件で足りる．
+\end{proof}
+
+\begin{remark}[既存の横断chartと任意持上げとの区別]
+式\eqref{fdno-pure-relation-rank}は
+\(R_i\to Q_i/T_i\) が全射，すなわち階数5であることと同値である．
+これは指定平方対 \(\langle x^2,y^2\rangle\) に関する
+式\eqref{fnl-transverse-chart}とは同じ条件ではない．
+例\ref{fnl-nontransverse-example}では
+\(R_i\cap T_i=\kk(x^2-y^2)\) であり，今回の階数条件を満たす．
+また，二次核が逐次正規列を持つことは任意のAS持上げから自動的には従わない．
+従って本定理をその追加仮定のない全持上げへ適用してはならない．
+\end{remark}
+
+\begin{theorem}[四重直線の逐次正規AS持上げの全存在域]
+\label{fdno-complete-normal-lift-locus}
+\(\boldsymbol\delta=(\delta_i)_{i\in\ZZ}\) を任意の両側無限列とする．
+四次元二項係数型AS正則 \(\ZZ\)-代数 \(A\) と，
+左右正則な逐次正規二次族 \(q_0,q_1\) によって
+\[
+ A/(q_0,q_1)\cong S(\boldsymbol\delta)
+\]
+と表せるための必要十分条件は，\(\delta_i\) が位置 \(i\) に依存しないことである．
+\(\boldsymbol\delta\)，\(A\) の関係表示，切断族のいずれにも周期性を仮定しない．
+\end{theorem}
+
+\begin{proof}
+必要性を示す．商写像は一次矢空間の同型を誘導するので，これにより
+\(A\) の六次元関係空間を \(R_i\subset Q_i\) と同定する．
+二項係数型の線型分解から
+\(\dim A_{i,i+3}=20\) および \(A^!_{i,i+5}=0\) である．
+定理\ref{fdno-normal-lift-binary-rank}により
+\(\dim(R_i\cap T_i)=1\) であり，
+定理\ref{fbr-rank-five-rigidity}が適用できるので，全 \(\delta_i\) は等しい．
+最後の商の二周期性をこの段階で追加して使う必要はない．
+
+逆に \(\delta_i=d\) が一定なら，
+定理\ref{fnl-naive-as-locus}の六関係のOre模型がAS持上げを与える．
+その中心正則列 \(x^2,y^2\) による商が \(S(\boldsymbol\delta)\) である．
+従って必要十分性を得る．
+\end{proof}
+
+\begin{corollary}[四周期の有限正規認識入力が存在する範囲]
+\label{fdno-finite-recognition-locus}
+\(\boldsymbol\delta\in\kk^4\) を四周期で延長する．
+次の有限条件を満たす四周期二次代数 \(A\) と二次族 \(q_0,q_1\) が存在する
+ための必要十分条件は
+\[
+ \delta_0=\delta_1=\delta_2=\delta_3
+\]
+である．
+\begin{enumerate}
+ \item 全位置で \(A^!\) の次数 \(0,\ldots,5\) の次元は
+ \((1,4,6,4,1,0)\) であり，最高次数への全積対合は完全である．
+ \item \(q_0\) は \(A\) 上で，\(\overline q_1\) は \(A/(q_0)\) 上で，
+ 幅1の正規性を満たす．
+ \item 指定された商は \(A/(q_0,q_1)\cong S(\boldsymbol\delta)\) である．
+\end{enumerate}
+正規化自己同型，低次数単射性，全次数の正則性は入力に含めない．
+\end{corollary}
+
+\begin{proof}
+全ての \(S(\boldsymbol\delta)\) は独立にKoszulであり，
+各行のHilbert級数は \((1-t^2)^2/(1-t)^4\) である
+（定理\ref{qll-koszul-section-algebra}）．
+従って定理\ref{snr-general-as-recognition}から \(A\) のAS性と
+切断列の左右正則性が従い，前定理が必要性を与える．
+十分性は同じ一定係数のOre模型による．
+\end{proof}
+
+\begin{corollary}[非定常商のAS持上げに必要な一次零因子]
+\label{fdno-linear-zero-divisor-obstruction}
+六次元関係空間 \(R_i\subset Q_i\) で定義される四次元二項係数型AS正則
+\(\ZZ\)-代数 \(A\) を取る．二次核の正規性は仮定しない．
+\(\boldsymbol\delta\) が非定常なら，ある位置 \(i\) と非零の一次矢
+\[
+ u\in U_i\subset A_{i,i+1},\qquad
+ v\in U_{i+1}\subset A_{i+1,i+2}
+\]
+が存在して \(uv=0\) となる．
+従って，全位置で任意の非零一次矢二本の積が非零であるAS持上げが
+\(S(\boldsymbol\delta)\) に存在するための必要十分条件も，
+\(\delta_i\) が一定であることである．
+\end{corollary}
+
+\begin{proof}
+次元から \(\dim(R_i\cap T_i)\geq6+3-8=1\) である．
+全位置で等号なら，AS性から得られる \(\dim A_{i,i+3}=20\)，
+\(A^!_{i,i+5}=0\) と定理\ref{fbr-rank-five-rigidity}により
+\(\boldsymbol\delta\) は定常となる．従って非定常の場合には，
+ある \(i\) で \(\dim(R_i\cap T_i)\geq2\) である．
+
+\(T_i\) の元 \(a x^2+g(xy-yx)+b y^2\) の係数行列は
+\[
+ \begin{pmatrix}a&g\\-g&b\end{pmatrix}
+\]
+なので，非零純テンソルの射影的な軌跡は二次曲線
+\(ab+g^2=0\) である．複素数体上では任意の射影直線がこの二次曲線と交わる．
+従って \(\mathbb P(R_i\cap T_i)\) は階数1の非零行列を含み，
+対応する関係は \(u\otimes v\)，\(u,v\ne0\) と分解する．
+関係が二次なので \(u,v\) の \(A\) における一次像は非零のままであり，
+その積は零である．
+
+最後の存在判定の必要性は以上から従う．十分性に使う一定係数のOre模型は
+\(\kk[x,y,w][z;\partial]\)，\(\partial(w)=-dxy\)，
+\(\partial(x)=\partial(y)=0\) と書ける．\(z\) の最高次数の係数の積から
+これは整域なので，非零一次矢の積も非零である．
+\end{proof}
+
+この系はAS正則性一般から一次零因子の不存在を主張しない．
+正規切断を持たない非定常商へのAS持上げの存在問題は，
+ある位置で純二変数関係が二本以上となり，一次零因子を持つ層に限られる．
+その層のAS持上げを全て排除することは未解決である．
+この帰着は上の三次剛性と二次形式の計算だけに基づく．
+
+\paragraph{厳密計算の範囲．}
+\texttt{code/verify\_fourfold\_dual\_normal\_obstruction.py} は，
+\(Q_i\) と表示した双対関係の直交性，\(W,Z\) を零にする二次射影，
+符号ゲージによる可換平面への変換を多項式係数上で確認する．
+二重根を含む二次式の具体例で，正規族の左右乗法と
+一次正則元の乗法を有理数上で検算し，純関係の各階数に対する
+\(3-\dim(R_i\cap T_i)\) の式も独立な行列計算で確認する．
+全位置の伝播と全次数の有限性障害は上の数学的証明による．

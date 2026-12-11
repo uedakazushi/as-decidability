@@ -1,6 +1,6 @@
 # 検証範囲
 
-2026-12-11 / v0.27
+2026-12-11 / v0.28
 
 ## 数学的点検
 
@@ -8,7 +8,9 @@
 
 既存の四次元の別証明では、混合核の三角形状、A₄の上下界、正規化自己同型を得る順序、二段のTor上界、捩りを含むRees同型を点検済み。Jordan例と既知Heisenberg反例も保持する。後者では双対側の零化子Hilbert級数5t²+4t³+t⁴を求め、一般の無条件持上げが新定理に含まれない理由を明示した。
 
-`fourfold-normal-lifts.tex` の横断チャートの全係数定常化はrootと執筆担当とは独立のAIが証明を読解した。重み別三次元数19/20、退化したbinary関係を含む交わりの次元、混合補正の位置差、曲率式の符号、GL₂変換、q=0を含む二生成元補題、有限周期のFourier分解を点検した。非横断AS例は量子平面への基底変換、商の自由加群表示、二元の正則性を確認した。横断チャート外の不存在を結論していない。既存の非被約graph、Picard作用、商の周期同型、対角Ore/PBWと双対Frobenius性の証明も保持する。
+`fourfold-dual-normal-obstruction.tex` の全存在判定はrootと執筆担当とは独立のAIが証明を読解した。双対正規列の逆順、二変数量子平面への射影、符号変換による可換平面とのindexed同型、重根を含む一切断商の左右socle消滅、零の両方向の伝播、二次汎函数の制限による階数公式を点検した。正規化が射影核を保存するという追加仮定は用いない。三次剛性と合わせた結論は、非横断・非周期も含む全逐次正規正則AS持上げの存在域がδ一定であること。正規性のない任意AS持上げでは、非定常δから純テンソル関係、従って非零一次矢の零積が必須となることも点検した。その残余層の不存在は証明していない。
+
+`fourfold-binary-rigidity.tex` はrootと独立のAIが、純二変数関係が一本の全層の証明を読解した。重み別三次元数19/20、純平方をE₅=0で除く論理、混合導分と曲率の添字、q=0を含む量子型・Jordan型、可換型で等差変動を消す係数恒等式、反可換型で交代成分だけが残る計算を点検した。周期平均を使わず任意の両側列に適用する。交代AS族についてはPBW基底、双対146410と全対合、二切断の正規性、第一商の基底と左右正則性を点検した。表示が非定常であることから最小indexed周期や同型類の分離を結論しない。既存の横断chartの証明、非被約graph、Picard作用、商の周期同型、対角Ore構成も有効な特殊場合として保持する。
 
 `unbalanced-graph-obstructions.tex` はrootに加え、執筆担当とは独立のAIがq=1での曲線・graph・pure cycleの証明を点検した。三成分の正規化と巡回方向、全chart、κ/u/vの二つのテンソル交叉への所属、cycle恒等式、λ(z)=1とλd₄=0を確認した。rootは普遍u/v/w版の関係式・対角変換・非境界証明と、非被約CM曲線の成分重複度表も読解した。q=1のH₃,₅の一次元性は有限QQ検算であり、他パラメータでは本文が非零性を証明する。H₃,₅をTor₃,₅と同一視せず、八関係商と切断環の全次数同型も結論しない。これらは形式証明や人間による査読ではなく、具体結果の新規性は未確認である。
 
@@ -272,10 +274,12 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 逐次正規列・四重直線持上げ・三成分障害の厳密検算
 
-更新した逐次正規認識・四重直線持上げの2本をrootが再実行してPASSを確認した。三成分障害のコードは変更しておらず、既確認の証明書を保持する。全て有理数または明記した多項式・Laurent係数環上の厳密計算であり、浮動小数点rankを使わない。
+新規の二変数剛性と双対射影の2本をrootが再実行してPASSを確認した。実行時間は順に0.489秒、0.284秒で、執筆担当の独立実行ともcanonical SHA256が一致した。逐次正規認識・横断持上げ・三成分障害のコードは変更しておらず、既確認の証明書を保持する。全て有理数または明記した多項式・Laurent係数環上の厳密計算であり、浮動小数点rankを使わない。
 
 | 再現コマンド | 主な確認範囲 | 証明書SHA256 |
 | --- | --- | --- |
+| `python3 code/verify_fourfold_binary_rigidity.py --certificate-json build/fourfold-binary-rigidity-certificate.json` | 全9射影chartのbinary挿入行列、量子型・Jordan型の隣接係数式、q=±1の曲率恒等式、QQ[d,c]上の交代AS族の両parityで4+20重なり・全10最高次数対合・直交性・正規化・最終商 | `98673cd21c410e9a2f0fc280ff54bd9c955d95471b4aa5217efd05cd84f2b79c` |
+| `python3 code/verify_fourfold_dual_normal_obstruction.py --certificate-json build/fourfold-dual-normal-obstruction-certificate.json` | 双対関係の直交性と射影、符号変換、重根を含む正規二次商の階数、汎函数制限の全階数層、非正規な一切断が有限次元となる対照例 | `a31f1da5e85c686adee981f963ebe877fea56a6ae2a357f41c690470b0920439` |
 | `python3 code/verify_sequential_normal_recognition.py --certificate-json build/sequential-normal-recognition-certificate.json` | QQ[λ]上の4+20重なり、全Frobenius対合、正規化とpencil非正規性、独立な全テンソル商A/B/C≤4・E≤5、混合rank19、全8非被約graph chart、既知Heisenberg例と双対零化子、普遍Jordan逆双対列、(d,c)=(1,1),(2,1),(2,2),(5,1),(5,3),(5,5)の正規切断と双対Hilbert式 | `e2f126f380ac021a9f7ebf12fca156731f5b9bb46facfb8da2fa85fbe087cb75` |
 | `python3 code/verify_fourfold_normal_lifts.py --certificate-json build/fourfold-normal-lifts-certificate.json` | 四重直線graph、Picard作用、二段シフト同型域の消去と二平面の和の一致、普遍三次障害、対角上の双対Frobenius、全横断chartの普遍minorとshuffle/曲率式、binary intertwiner階数、非横断例の座標変換 | `3f3a581277a8d28ef42b67578597d5dfe0b6f51998d079545d0c2da3caa97c4c` |
 | `python3 code/verify_unbalanced_cycle_obstructions.py --certificate-json build/unbalanced-cycle-obstructions-certificate.json` | 正規化の積・graphとminor rank19/20、全挿入行列と独立な語同値による商、次数≤5の右Koszul微分とd²=0・rank、明示cycleと検出汎函数、Laurent環上の普遍非境界cycleとgraph変換 | `c7ad3b4e2e695cae77f2371abf3b3826128f0ba898c81d51053b699cb9f4e93f` |
@@ -284,11 +288,11 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 ## 組版と編集環境
 
-日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、LuaTeX-ja、HaranoAjiフォントで確認した。この実行環境のシステムTeXにはformatと一部のfont mapが欠けていたため、既存のTeX Liveパッケージを参照する作業用環境で補い、latexmkを完走した。通常のLuaTeX-jaを含むTeX Live/MacTeXで再生成する。環境固有のformat・cacheは研究ソースに含めない。
+日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、対応するLuaTeX-ja、HaranoAjiフォントで確認した。この実行環境のシステムTeXにはformat・日本語パッケージ・一部のfont mapが欠けていたため、既存のTeX Liveパッケージとkernelに対応するLuaTeX-jaを作業用環境で補い、相対cacheを使ってlatexmkを完走した。通常のLuaTeX-jaを含む整合したTeX Live/MacTeXで再生成する。環境固有のformat・cache・ラッパーは研究ソースに含めない。
 
-現行原稿は298頁。latexmkによる日本語LuaLaTeX組版が完了し、最終ログに未定義参照・引用、LaTeX警告、overfull/underfull、欠落文字がないことを確認した。195・196・214・216頁を画像として目視し、一般次元の認識定理、最終商の二周期性、横断持上げの三次剛性、非横断AS例が欠けずに表示されることを確認した。既存本文の有効な数学内容と証明は保持した。全頁の目視検査や既存全コードの一括再実行は行っていない。
+現行原稿は306頁。latexmkによる日本語LuaLaTeX組版が終了コード0で完了し、最終ログに未定義参照・引用、LaTeX/Package警告、overfull/underfull、欠落文字、重複定義がないことを確認した。218・223・224頁を画像で目視し、非周期三次剛性、双対射影の階数公式、全正規持上げ存在定理、有限認識系、一次零積の必要条件が欠けずに表示されることを確認した。既存本文の有効な数学内容と証明は保持した。全頁の目視検査や既存全コードの一括再実行は行っていない。
 
-TeXソース61本、60個のinput、重複なしlabel720個、参照1205箇所、引用キー52個を静的に確認した。全inputと参照、README・AGENTS・papers/README・research内のMarkdownローカルリンク111個、Python57本の構文、VS Code設定JSON2本および `git diff --check` の整合検査が通った。外部リンクの網羅的な到達検査はしていない。
+TeXソース63本・input62個・root指定62個、重複なしlabel740個、参照1232箇所、Bib全54キー中の使用52キー・引用出現154件を静的に確認した。全inputと参照、README・AGENTS・papers/README・research内のMarkdownローカルリンク115件、Python59本の構文、VS Code設定JSON2本と入力JSON3本、`git diff --check` および新規4ファイルの空白検査が正常である。全139対象の検査前後で内容変更はなく、未定義参照・引用、欠落リンクは零。外部リンクの網羅的な到達検査はしていない。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 

@@ -1,0 +1,306 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.28
+\subsection{一つの二生成元関係を持つ全層での持上げ剛性}
+\label{fbr-section}
+
+固定平方空間への横断性を外し，二生成元部分の関係が一次元である全ての持上げを扱う．
+対称な二生成元関係では関係係数の非定常性が実際に残るが，
+商の母数 \(\delta_i\) は変動できない．商にも持上げにも表示の周期性は仮定しない．
+この区別は，後半の明示AS族で実現する．
+本節の障害は正規性や整域性を仮定せず，三次成分と二次双対の次数5だけを使う．
+以下の具体的な定式化と族の既出性は未確認である．
+
+\paragraph{二生成元部分と射影の階数．}
+全ての矢空間を指定基底で
+\(V=U\oplus W\)，\(U=\kk x\oplus\kk y\)，\(W=\kk w\oplus\kk z\) と同一視する．
+\[
+ T=\operatorname{span}\{x^2,y^2,c\}\subset U^{\otimes2},
+ \qquad c=xy-yx
+\]
+と置く．商 \(S(\boldsymbol\delta)\) の八関係の空間 \(Q_i\) は
+\(Q_i\cap U^{\otimes2}=T\) を満たす．従って六次元 \(R_i\subset Q_i\) に対する
+\(\dim(R_i\cap U^{\otimes2})=1\) は，
+\(R_i\to Q_i/T\) が五次元の全空間へ射影する条件と同値である．
+これは \(Q_i=R_i\oplus\langle x^2,y^2\rangle\) より広い条件である．
+
+\begin{lemma}[対称関係を含む二次スカラー捩り交換子]
+\label{fbr-binary-intertwiners}
+\(0\ne r=a x^2+b y^2+g(xy-yx)\in T\) は純平方の定数倍でないとし，
+\(D=T(U)/(r)\) と置く．\(\rho\ne1\) に対して
+\[
+ Z^2_\rho(D)=\{h\in D_2\mid hu=\rho uh\text{ for all }u\in U\}
+\]
+と定める．\(g\ne0\) なら \(Z^2_\rho(D)=0\) である．
+\(g=0\) なら \(ab\ne0\) であり，
+\[
+ Z^2_\rho(D)=
+ \begin{cases}
+  \kk\overline c,&\rho=-1,\\
+  0,&\rho\ne-1.
+ \end{cases}
+\]
+特に，非自明なスカラー捩りを持つ二次元は全て \(T/(r)\) の像に属する．
+\end{lemma}
+
+\begin{proof}
+代数閉包への拡大は忠実なので，そこで証明してよい．
+\(ab\ne0\) の場合，\(t^2=-b/a\)，\(u=x+ty\)，\(v=x-ty\) とすると
+\[
+ r=\left(\frac a2-\frac g{2t}\right)uv
+   +\left(\frac a2+\frac g{2t}\right)vu.
+\]
+必要なら \(u,v\) を交換し，\(vu=q uv\) の形にできる．
+\(q=0\) も許され，\(q=-1\) となるのは正確に \(g=0\) の場合である．
+\(ab=0\)，\(g\ne0\) の場合は，可換平面または
+\(vu=uv+u^2\) というJordan平面になる．
+\(ab=g=0\) は除外した純平方の場合である．
+
+量子型では \(u^i v^j\) が基底である．\(h=A u^2+Buv+C v^2\) に対し，
+\[
+\begin{aligned}
+ hu-\rho uh&=(1-\rho)A u^3+(q-\rho)B u^2v+(q^2-\rho)Cuv^2,\\
+ hv-\rho vh&=(1-\rho q^2)A u^2v+(1-\rho q)Buv^2+(1-\rho)C v^3.
+\end{aligned}
+\]
+従って \(A=C=0\) であり，\(B\ne0\) なら \(q=\rho=-1\) である．
+この場合は実際に \(uv\) が両生成元と反交換する．また
+\(c=(vu-uv)/(2t)=-uv/t\) なので，その空間は \(\kk\overline c\) である．
+Jordan型では，最初の捩り交換子の三係数が
+\[
+ ((1-\rho)A+B+2C,\ (1-\rho)B+2C,\ (1-\rho)C)
+\]
+なので \(A=B=C=0\) となる．
+\end{proof}
+
+\begin{theorem}[一つの二生成元関係を持つ層の剛性]
+\label{fbr-rank-five-rigidity}
+標数零で任意の両無限列 \(\delta_i\) と六次元関係空間
+\(R_i\subset Q_i\) を取る．対応する二次 \(\ZZ\)-代数 \(A\) について，全始点で
+\begin{equation}
+\label{fbr-rank-five-input}
+ \dim(R_i\cap U^{\otimes2})=1,\qquad
+ \dim A_{i,i+3}=20,\qquad A^!_{i,i+5}=0
+\end{equation}
+を仮定する．このとき \(\delta_i\) は一定である．\(\delta_i,R_i\) の周期性は不要である．
+さらに二生成元関係線は一定となり，その生成元を \(r\in T\) とすると，
+固定した \(T/(r)\) の代表を用いて関係を
+\begin{equation}
+\label{fbr-normal-form}
+ r=0,\qquad us-su=D_s(u)\quad(u=x,y,\ s=w,z),\qquad zw-wz=F_i
+\end{equation}
+と書ける．\(D_s\) は位置に依存しない．
+\(r\) の交代成分が非零なら \(F_i\) も位置に依存しない．
+\(r\) が対称なら
+\begin{equation}
+\label{fbr-alternating-curvature}
+ F_i=F_{\mathrm{st}}+(-1)^i h,\qquad
+ h\in\kk\overline c\subset D_2,\qquad D=T(U)/(r)
+\end{equation}
+という変動だけが許される．特に，指定基底での関係空間は常に二周期となり，
+二生成元関係 \(r\) の交代成分が非零の場合は一周期となる．
+\end{theorem}
+
+\begin{proof}
+\(R_i\cap U^{\otimes2}=\kk r_i\) とする．射影の階数が5なので，
+\(T/(r_i)\) の代表を選べば，残る五関係は
+\[
+ us-su=D_{s,i}(u),\qquad zw-wz=F_i,
+ \qquad D_{s,i}(u)\in T/(r_i),\quad F_i+\delta_i xy\in T/(r_i)
+\]
+と書ける．まず \(U\) の重みを0，\(W\) の重みを1とする．
+最高重みの二次関係 \(r_i,us-su,zw-wz\) だけを課した代数を \(C\) とすると，
+\(C\twoheadrightarrow\operatorname{gr}A\) がある．三次成分の重み別次元は
+\[
+\begin{array}{c|cccc}
+ \text{重み}&3&2&1&0\\ \hline
+ \text{次元}&4&6&2(4-\dim(\kk r_i+\kk r_{i+1}))&4+\varepsilon_i
+\end{array}
+\]
+であり，
+\[
+ \varepsilon_i=\dim((\kk r_i\otimes U)\cap(U\otimes\kk r_{i+1}))\leq1.
+\]
+実際，重み1では唯一の \(W\) 文字を左へ移すと，残る二文字に両位置の関係が課される．
+最後の交わりの非零元を \(r_i\otimes u=v\otimes r_{i+1}\) と書くと，
+\(r_i=v\otimes t\)，\(r_{i+1}=t\otimes u\) となるので，交わりは一次元以下である．
+従って関係線が隣接位置で異なれば，三次元数は高々 \(4+6+4+5=19\) となる．
+仮定から全ての関係線は同一であり，一つの \(r\) を固定できる．
+
+もし \(r\) が \(\ell\otimes\ell\) の定数倍なら，任意の長さ \(n\) で
+\[
+ 0\ne\ell^{\otimes n}\in
+ \bigcap_{j=0}^{n-2}V^{\otimes j}\otimes R_{i+j}\otimes V^{\otimes(n-j-2)}
+ = (A^!_{i,i+n})^*
+\]
+となる．これは \(n=5\) の仮定に反する．この議論は他の混合関係の係数に依存しない．
+従って \(r\) は純平方ではない．定常関係の三次交わりが非零となるのは
+純平方の場合だけなので，\(\dim D_2=3\)，\(\dim D_3=4\) であり，
+\(C_{i,i+3}\to(\operatorname{gr}A)_{i,i+3}\) は20次元同士の同型となる．
+
+語 \(uzw\) の二通りの交換から
+\[
+ 0=F_i u-uF_{i+1}
+ +zD_{w,i+1}(u)-D_{w,i}(u)z
+ +D_{z,i}(u)w-wD_{z,i+1}(u)
+\]
+を得る．その重み1成分は
+\[
+ z\otimes(D_{w,i+1}-D_{w,i})(u)
+ +w\otimes(D_{z,i}-D_{z,i+1})(u)=0
+ \quad\text{in }W\otimes D_2
+\]
+である．従って \(T/(r)\) に値を持つ \(D_{s,i}=D_s\) は位置に依存しない．
+\([r,s]=0\) を展開すると \(D_s(r)=0\) が \(D_3\) で成立するため，
+\(D_s\) は \(D\) 上の次数1導分へ延びる．先の恒等式は \(D_3\) 内で
+\begin{equation}
+\label{fbr-curvature-identity}
+ F_i u-uF_{i+1}=[D_z,D_w](u)\qquad(u=x,y)
+\end{equation}
+となる．
+
+\paragraph{周期を仮定しない変動の制限．}
+\(G_i=F_{i+1}-F_i\) と置き，式\eqref{fbr-curvature-identity}の隣接差を取ると
+\(G_i u=uG_{i+1}\) となる．補題\ref{fbr-binary-intertwiners}の標準座標を用いる．
+量子型 \(vu=q uv\) で \(G_i=A_i u^2+B_iuv+C_i v^2\) と書くと，
+二つの交換式は
+\[
+\begin{gathered}
+ A_i=A_{i+1},\qquad qB_i=B_{i+1},\qquad q^2C_i=C_{i+1},\\
+ A_i=q^2A_{i+1},\qquad B_i=qB_{i+1},\qquad C_i=C_{i+1}
+\end{gathered}
+\]
+を与える．従って \(q^2\ne1\) なら \(G_i=0\) である．
+Jordan型では \((A,B,C)=(A_i,B_i,C_i)\)，
+\((A',B',C')=(A_{i+1},B_{i+1},C_{i+1})\) と置くと，二式の係数は
+\[
+ A+B+2C=A',\quad B+2C=B',\quad C=C',\qquad
+ 2A'=0,\quad A=A'+B',\quad B=B'
+\]
+となる．これらから \(C=0\)，\(A'=0\)，\(A=B'=B\)，\(A+B=0\) を得て，
+全係数が零となる．したがってこれらの型では \(F_i\) は一定である．
+
+\paragraph{可換型と反交換型の曲率．}
+残る \(q=1\) の場合は，元の関係が \(r=c\) の定数倍であり，
+\(D=\kk[x,y]\)，\(D_s(x),D_s(y)\in\langle x^2,y^2\rangle\) である．
+\(K=[D_z,D_w]\) と書くと，導分の合成を展開するだけで
+\[
+ [x^3]K(x)=0,\qquad [y^3]K(y)=0,\qquad
+ [x^2y]K(x)=-[xy^2]K(y)
+\]
+を得る．ここで \([m]\) は単項式 \(m\) の係数を表す．
+曲率式は \(K(x)=(F_i-F_{i+1})x\)，\(K(y)=(F_i-F_{i+1})y\) なので，
+最初の二等式が \(F_i-F_{i+1}\) の \(x^2,y^2\) 係数を消し，
+最後の等式が \(xy\) 係数を消す．よってこの場合も \(F_i\) は一定である．
+
+\(q=-1\) の場合は \(r=a x^2+b y^2\)，\(ab\ne0\) である．
+上の座標では \(T/(r)=\langle u^2+v^2,uv\rangle\) となる．
+\[
+ D_s(u)=a_s(u^2+v^2)+b_suv,\qquad
+ D_s(v)=c_s(u^2+v^2)+d_suv
+\]
+と書いて関係 \(uv+vu\) を微分すると
+\[
+ 2a_s(u^2v+v^3)+2c_s(u^3+uv^2)=0
+\]
+を得るので，\(a_s=c_s=0\) である．従って
+\[
+ K(u)=k u^2v,\qquad K(v)=-k uv^2,\qquad
+ k=b_wd_z-b_zd_w.
+\]
+\(F_i=A_i u^2+B_iuv+C_i v^2\) と書き，曲率式の係数を比較すれば
+\[
+ A_i=A_{i+1},\qquad C_i=C_{i+1},\qquad B_i+B_{i+1}=-k
+\]
+となる．従って \(F_i=F_{\mathrm{st}}+(-1)^ih\)，\(h\in\kk uv=\kk\overline c\) である．
+この計算は無限列に対して成立し，周期性を使っていない．
+
+最後に，\(U^{\otimes2}\) 上の線型形式
+\[
+ L(x^2)=L(y^2)=0,\qquad L(xy)=L(yx)=1
+\]
+は \(T\) で零なので \(D_2\) に降り，\(L(F_i)=-\delta_i\) である．
+全ての非定常成分が \(T/(r)\) に入るため \(L(F_i)\) は一定となり，
+\(\delta_i\) の定常性が従う．
+\end{proof}
+
+\begin{corollary}[この層での全AS持上げ存在域]
+\label{fbr-rank-five-lift-locus}
+\(\dim(R_i\cap U^{\otimes2})=1\) を全位置で満たす
+四次元二項係数型AS持上げが \(S(\boldsymbol\delta)\) に存在するための
+必要十分条件は，\(\delta_i\) が一定であることである．
+\end{corollary}
+
+\begin{proof}
+必要性は前定理による．十分性は定理\ref{fnl-naive-as-locus}の持上げによる．
+\end{proof}
+
+\begin{example}[対称な二生成元関係と交代するAS表示]
+\label{fbr-alternating-as-family}
+\(d,c\in\kk\) に対し，二周期の六関係
+\begin{equation}
+\label{fbr-alternating-family-relations}
+\begin{gathered}
+ x^2-y^2=0,\qquad xw-wx=yw-wy=xz-zx=yz-zy=0,\\
+ zw-wz=-\frac d2(xy+yx)+(-1)^i c(xy-yx)
+\end{gathered}
+\end{equation}
+で定める \(\ZZ\)-代数を \(A(d,c)\) とする．全ての \(d,c\) で
+四次元二項係数型AS正則であり，
+\[
+ q_{0,i}=x_i x_{i+1},\qquad
+ q_{1,i}=x_i y_{i+1}-y_i x_{i+1}
+\]
+は正規正則列となる．最終商は \(S(d,d,d,d)\) である．
+\(c\ne0\) では指定基底の関係空間は位置に依存するので，
+前定理の結論を全係数の定常性へ強めることはできない．
+これは表示に関する主張であり，最小indexed周期が2であるとは主張しない．
+\end{example}
+
+\begin{proof}
+\(u=(x+y)/2\)，\(v=(x-y)/2\) と置く．関係は
+\[
+ vu=-uv,\qquad us=su,\quad vs=sv\quad(s=w,z),
+ \qquad zw-wz=F_i=-d u^2+d v^2-4(-1)^i c\,uv
+\]
+となる．文字順を \(w<z<u<v\) とし，逆転対を交換する．
+\(zw\) の補正は \(w,z\) の重みを減らすので，重みと辞書式順序を組み合わせれば
+還元は停止する．四つの三次重なりのうち \(vuw,vuz\) は交換だけで解消し，
+\(uzw,vzw\) はそれぞれ \(F_i u=uF_{i+1}\)，\(F_i v=vF_{i+1}\) により解消する．
+従って \(w^a z^b u^e v^f\) が全始点で基底となり，Hilbert級数は \((1-t)^{-4}\) である．
+
+二次双対は，位置 \(i\) で
+\[
+ W^2=Z^2=0,\qquad U^2=-dWZ,\quad V^2=dWZ,\qquad
+ VU=UV+4(-1)^i c\,WZ
+\]
+と，残る五つの通常の反交換関係を持つ．
+\(W,Z\) の重みを0，\(U,V\) の重みを1とする還元は停止する．
+二十個の三次重なりは解消する．実際，二次補正が関与する残差は
+定数係数 \(-d,d\) の隣接差と，\(4(-1)^i c\) の隣接和の倍数となる．
+従って相異なる文字を昇順に並べた語が基底であり，次元列は \(146410\) である．
+重み付き随伴次数は四生成元の量子外積代数なので，最高次数 \(WZUV\) への
+全ての積対合は完全である．同様にambientの随伴次数は量子平面と
+二変数多項式環の積であり，その二次PBW性からKoszulである．
+補題\ref{flc-filtered-bar}のbar比較と命題\ref{prop:frobenius-dual}の
+双対Frobenius条件から，\(A(d,c)\) はAS正則となる．
+
+\(q_0=u^2+v^2\)，\(q_1=-4uv\) である．\(q_0\) は全生成矢と交換し，
+\(q_1\) は \(u,v\) と反交換して \(w,z\) と交換する．
+これはそれぞれ二位置移動と，二位置移動に \(u,v\) の符号反転を伴う正規化同型を与える．
+ambientのPBW基底の最高語の積は非零なので，\(q_0\) は左右正則である．
+商 \(B=A/(q_0)\) は \(w^a z^b u^\varepsilon v^f\)，\(\varepsilon=0,1\)，で張られる．
+正則性から得る \(H_B=(1-t^2)/(1-t)^4\) はこの語集合の個数に一致するので，これは基底である．
+この基底で \(v\) は左右正則であり，\(u^2=-v^2\) から \(u\) も左右正則となる．
+従って \(q_1=-4uv\) は \(B\) 上で正規正則である．
+\(q_0=q_1=0\) を課せば \(x^2=y^2=0\)，\(xy=yx\)，\(zw-wz=-dxy\) となり，商は要求されたものになる．
+\end{proof}
+
+\paragraph{範囲と検算．}
+定理\ref{fbr-rank-five-rigidity}は，各位置で二生成元関係が一次元となる全層を扱い，
+正規性を仮定しない．\(\dim(R_i\cap U^{\otimes2})\geq2\) となる位置を持つ候補を
+この定理だけで除外することはできない．
+\path{code/verify_fourfold_binary_rigidity.py} は，量子型の例外方向，
+二生成元関係の三次挿入行列，交代族の普遍四重なり・双対二十重なり，
+全最高次数対合，正規化恒等式，および \(S(d)\) への商の関係空間を検算する．
+周期を仮定しない重み次元と曲率の議論，純平方による双対の全次数非消滅，
+および全次数のAS性・正則列の証明は本文による．

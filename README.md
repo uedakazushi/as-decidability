@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.27
+**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.28
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -8,7 +8,7 @@
 
 **任意次元の逐次二次正規列からAS性を有限認証できる。** 有限周期の二次Z代数Aの双対EがHilbert級数(1+t)^dのFrobenius代数であり、c≤d本の二次族が各段の商で幅1正規で、最終商Cを独立にKoszulかつH_C=(1−t²)^c/(1−t)^dと認証できれば、Aはd次元二項係数型AS正則となる。全段の商もKoszulで、切断列は左右正則となる（`snr-general-as-recognition`）。次数3の次元比較で各段の次数1単射性を得て、二次双対側の逆順正規列へ移す。両端のHilbert級数が一致するため、途中の零因子の最初の次数の寄与は相殺できず、双対列の全正則性が従う。四次元の二正規元認識はその特例であり、正規化自己同型・有限位数・共通対合・低次数単射性は入力しない。Aの周期はgcd(d,2)を割り、最後の正則二次元の正規化作用から最終商も二段シフト同型を持つ（`snr-final-quotient-period`）。既知の正規切断双対性とKoszul降下を用いた定式化で、新規性は未確定。全AS対象がこの証明書を持つことは未解決である。
 
-**四重直線商の横断チャートでは、AS持上げの存在域は対角直線だけである。** 八関係空間Qᵢに六次元Rᵢを置き、Qᵢ=Rᵢ⊕⟨x²,y²⟩とする一般の持上げを扱う。六交換関係に任意の平方補正を加えても、全始点の三次成分が20次元なら、全関係係数は位置に依存しない（`fnl-transverse-rigidity`）。従ってこのチャート内でS(δ)の二項係数型AS持上げが存在する必要十分条件はδ₀=δ₁=δ₂=δ₃である（`fnl-transverse-lift-locus`）。正規性すら仮定しない三次の障害であり、自然な六関係だけの計算を真に拡張する。商自体は全δでKoszulで、二段シフト同型域はP₊∪P₋である。正則な逐次二次切断の最終商にもこの条件が必要であり、ambientのpencil保存は不要となる（`fnl-sequential-period-obstruction`）。非横断な関係空間はこの定理の対象外で、S(0)には実際に非横断AS持上げが存在する（`fnl-nontransverse-example`）。全チャートを含む持上げ分類は未完である。
+**四重直線商の逐次正規正則AS持上げは、非横断・非周期の表示も含めて存在域が閉じた。** 任意の両側列δᵢに対し、四次元二項係数型AS代数から二つの逐次正規正則二次族でS(δ)を得られることは、δᵢが一定であることと同値である（`fdno-complete-normal-lift-locus`）。S(δ)の双対を反可換二変数量子平面へ射影し、正規二切断の像が各位置で独立でなければ有限双対の商に無限次元の一切断が残ることを示す。従って純二変数関係は一本となる（`fdno-normal-lift-binary-rank`）。この全層ではA₃=20とE₅=0からδの定常性が従い、関係空間の周期性も仮定しない（`fbr-rank-five-rigidity`）。四周期の有限Frobenius・幅1正規証明書の全存在域も対角直線である。対称な二変数関係では交代する交換子補正を持つAS族があり、持上げの全係数が定常とは限らない（`fbr-alternating-as-family`）。正規性を仮定しない全AS持上げは別問題で、非定常δを持つものは必ず非零一次矢の積が零となる関係を含む（`fdno-linear-zero-divisor-obstruction`）。新規性は未確定。
 
 **非被約枝の次数保存は自動である。** 純一次元CM曲線のgeneric multiplicityをmα、豊富な束の成分次数をdαとすると、Σmαdα=4、全dα>0となる。非被約なら少なくとも一つのmα≥2であり、可能な重複度の各組で正整数解dαは一意である（`ugo-nonreduced-automatic-balance`）。従って非被約な二次完全交叉間の同型グラフは成分次数を自動的に保存し、追加の平方評価検査は不要となる。被約な混合次数の枝は別に検査する。
 
@@ -226,6 +226,9 @@ $$
 二次正規族には既証明の周期制約があり、最小周期4のindexed対象には高次数の証明書が必要となる。四次反標準切断とK₂商の有限証明書を具体化し、中心上有限でない対象も含めて幾何的証明書と組み合わせる。並行して、三つの退化切断定理、二変数の全域認証、非基本開の例と最適cutoffについて一次資料との比較を進め、既知分類との関係と新規性を確定する。一般次元の全候補被覆と計算可能な一様cutoff、二変数族の全同型分離は未解決である。族の最小周期の全層別は副課題とし、詳細は[研究方針](research/PLAN.md)に記す。
 
 ## 現行資料
+
+- [二変数関係の剛性と交代AS族](papers/sections/fourfold-binary-rigidity.tex)、[双対射影と全正規持上げ存在域](papers/sections/fourfold-dual-normal-obstruction.tex)。
+- [二変数剛性の厳密検算](code/verify_fourfold_binary_rigidity.py)、[双対射影・正規族・零化子の検算](code/verify_fourfold_dual_normal_obstruction.py)。
 
 - [全CIの一様切断定理](papers/sections/uniform-elliptic-certificates.tex)、[被約型の初等証明と有限次数判定](papers/sections/reduced-elliptic-certificates.tex)、[四重直線の明示表示](papers/sections/fourfold-line-certificates.tex)。
 - [次数保存と非被約模型の有限検証](code/verify_balanced_curve_certificates.py)：四重直線の普遍12重なりと、次数を保存する／保存しない二つの直線＋三次曲線グラフ。

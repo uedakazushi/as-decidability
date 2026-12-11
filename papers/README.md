@@ -1,12 +1,14 @@
 # 原稿と組版
 
-2026-12-11 / v0.27
+2026-12-11 / v0.28
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。明示的なKlein一変数族については、全AS locus、最小認識幅、族内のindexed・shift同型類を決定した。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
 
 ## 曲線による一様認証
 
-`sequential-normal-recognition.tex` は任意d・cの幅1逐次正規性からのAS認識、双対Hilbert等式によるKoszul持上げ、弱い低次数入力からの全正則性、およびJordan例を担う。`fourfold-normal-lifts.tex` は四重直線商の二段シフト同型域、一般の横断持上げの全係数定常化と存在域、および非横断AS例を扱う。`unbalanced-graph-obstructions.tex` は19/20小行列式条件も通過する三成分の非Koszul例と最初のホモロジーを扱う。いずれも本文の一部であり、独立論文ではない。
+`sequential-normal-recognition.tex` は任意d・cの幅1逐次正規性からのAS認識、双対Hilbert等式によるKoszul持上げ、弱い低次数入力からの全正則性、およびJordan例を担う。四重直線については `fourfold-normal-lifts.tex` が商の周期と横断チャート、`fourfold-binary-rigidity.tex` が純二変数関係一本の全層での非周期剛性と交代AS族、`fourfold-dual-normal-obstruction.tex` が正規二切断からの関係一本化と全存在域δ一定を証明する。正規性を仮定しない残余には一次零積が必要となる。`unbalanced-graph-obstructions.tex` は19/20小行列式条件も通過する三成分の非Koszul例と最初のホモロジーを扱う。いずれも本文の一部であり、独立論文ではない。
+
+新しい四重直線の二節は `python3 code/verify_fourfold_binary_rigidity.py --certificate-json build/fourfold-binary-rigidity-certificate.json`、`python3 code/verify_fourfold_dual_normal_obstruction.py --certificate-json build/fourfold-dual-normal-obstruction-certificate.json` で厳密検算する。無限列の剛性と全次数の正則性は本文の証明による。
 
 `uniform-elliptic-certificates.tex` は、非被約を含む種数1 Gorenstein曲線上の共通数値類・次数4の任意束列をFourier–Mukai半安定性保存からKoszul認証する。`reduced-elliptic-certificates.tex` は被約型の初等証明と全CIの有限次数保存判定、`fourfold-line-certificates.tex` は四重直線の明示非定常PBW表示を担う。`geometric-incidence.tex` が二正規族、任意CI、次数保存グラフを有限証明書へ接続する。いずれも主原稿から読み込み、独立論文ではない。一般の全AS候補被覆と系の新規性は未確定である。
 

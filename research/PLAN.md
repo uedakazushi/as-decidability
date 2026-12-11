@@ -1,12 +1,12 @@
 # AS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-11 / v0.27
+2026-12-11 / v0.28
 
 ## 研究固有の目標と現状
 
 **任意次元の逐次二次正規列からAS性を有限認証できる。** 有限周期の二次Z代数Aの双対EがHilbert級数(1+t)^dのFrobenius代数であり、c≤d本の二次族が各段の商で幅1正規で、最終商Cを独立にKoszulかつH_C=(1−t²)^c/(1−t)^dと認証できれば、Aはd次元二項係数型AS正則となる。全段の商もKoszulで、切断列は左右正則となる（`snr-general-as-recognition`）。次数3の次元比較で各段の次数1単射性を得て、二次双対側の逆順正規列へ移す。両端のHilbert級数が一致するため、途中の零因子の最初の次数の寄与は相殺できず、双対列の全正則性が従う。四次元の二正規元認識はその特例であり、正規化自己同型・有限位数・共通対合・低次数単射性は入力しない。Aの周期はgcd(d,2)を割り、最後の正則二次元の正規化作用から最終商も二段シフト同型を持つ（`snr-final-quotient-period`）。既知の正規切断双対性とKoszul降下を用いた定式化で、新規性は未確定。全AS対象がこの証明書を持つことは未解決である。
 
-**四重直線商の横断チャートでは、AS持上げの存在域は対角直線だけである。** 八関係空間Qᵢに六次元Rᵢを置き、Qᵢ=Rᵢ⊕⟨x²,y²⟩とする一般の持上げを扱う。六交換関係に任意の平方補正を加えても、全始点の三次成分が20次元なら、全関係係数は位置に依存しない（`fnl-transverse-rigidity`）。従ってこのチャート内でS(δ)の二項係数型AS持上げが存在する必要十分条件はδ₀=δ₁=δ₂=δ₃である（`fnl-transverse-lift-locus`）。正規性すら仮定しない三次の障害であり、自然な六関係だけの計算を真に拡張する。商自体は全δでKoszulで、二段シフト同型域はP₊∪P₋である。正則な逐次二次切断の最終商にもこの条件が必要であり、ambientのpencil保存は不要となる（`fnl-sequential-period-obstruction`）。非横断な関係空間はこの定理の対象外で、S(0)には実際に非横断AS持上げが存在する（`fnl-nontransverse-example`）。全チャートを含む持上げ分類は未完である。
+**四重直線商の逐次正規正則AS持上げは、非横断・非周期の表示も含めて存在域が閉じた。** 任意の両側列δᵢに対し、四次元二項係数型AS代数から二つの逐次正規正則二次族でS(δ)を得られることは、δᵢが一定であることと同値である（`fdno-complete-normal-lift-locus`）。S(δ)の双対を反可換二変数量子平面へ射影し、正規二切断の像が各位置で独立でなければ有限双対の商に無限次元の一切断が残ることを示す。従って純二変数関係は一本となる（`fdno-normal-lift-binary-rank`）。この全層ではA₃=20とE₅=0からδの定常性が従い、関係空間の周期性も仮定しない（`fbr-rank-five-rigidity`）。四周期の有限Frobenius・幅1正規証明書の全存在域も対角直線である。対称な二変数関係では交代する交換子補正を持つAS族があり、持上げの全係数が定常とは限らない（`fbr-alternating-as-family`）。正規性を仮定しない全AS持上げは別問題で、非定常δを持つものは必ず非零一次矢の積が零となる関係を含む（`fdno-linear-zero-divisor-obstruction`）。新規性は未確定。
 
 **非被約枝の次数保存は自動である。** 純一次元CM曲線のgeneric multiplicityをmα、豊富な束の成分次数をdαとすると、Σmαdα=4、全dα>0となる。非被約なら少なくとも一つのmα≥2であり、可能な重複度の各組で正整数解dαは一意である（`ugo-nonreduced-automatic-balance`）。従って非被約な二次完全交叉間の同型グラフは成分次数を自動的に保存し、追加の平方評価検査は不要となる。被約な混合次数の枝は別に検査する。
 
@@ -64,7 +64,7 @@
 | --- | --- |
 | 逐次正規列による四次元認識 | `snr-sequential-recognition`、`snr-jordan-example`。幅1正規性から低単射と自己同型を回復し、二次商の独立Koszul認証からAS性へ。共通対合・ambientでの第二正規性は不要 |
 | 任意次元の逐次二次正規認識 | `snr-general-as-recognition`。有限二項係数型Frobenius双対・幅1逐次正規性・独立Koszul最終商から全AS性と全段Koszul性。双対の次数0〜4だけの場合の全正則性・左右深さは `snr-general-regularity-depth` |
-| 四重直線商と横断持上げのlocus | `fnl-transverse-rigidity`、`fnl-transverse-lift-locus`。全平方補正を許す横断チャートでも三次20次元が全係数定常化を強制し、AS持上げ存在域は対角直線。非横断層は未分類。商の二段シフト域はP₊∪P₋ |
+| 四重直線商の逐次正規持上げの全存在域 | `fdno-complete-normal-lift-locus`、`fdno-finite-recognition-locus`。非横断・非周期の提示も含めδ一定が必要十分。双対射影で純関係一本を強制し、`fbr-rank-five-rigidity`で定常性を得る。交代AS族と、正規性なしの残余に必要な一次零積を区別 |
 | 速いminor条件を通過する非Koszul例 | `ugo-exact-fast-graph`、`ugo-first-obstruction`。三成分巡回、19/20条件、最初の右KoszulホモロジーH₃,₅=kと純代数の非境界cycle |
 | 非被約を含む一様切断定理 | `uec-koszul-section-algebra`、`uec-ci-section-algebra`。共通数値類の任意列をHRLST09の半安定性保存から認証。全CIを含むが異なる成分次数の列は未被覆 |
 | 成分次数の有限判定と明示模型 | `rec-balance-square-test`、`qll-koszul-section-algebra`、`gic-unbalanced-exact-graph`。被約台上の平方による判定、四重直線の全PBW、次数不保存の非Koszul反例 |
@@ -110,13 +110,15 @@
 
 **核心：** 量子行列式の全候補上で、Koszul性を有限認識する計算可能な一様cutoff、または完全な有効証明書族があるか。候補空間の有限型性・Noether性・Frobenius性だけでは、減少する開集合列の停止は従わない。
 
-1. **逐次正規証明書の存在域と非横断な持上げを計算する。** 任意d・cについて、Frobenius双対、次数3の逐次正規性、独立なKoszul商証明書を有限incidenceへ接続する。四重直線の横断チャートの対角外は三次だけで排除できたため、同じチャートの大型消去は行わない。次はdim(Rᵢ∩⟨x²,y²⟩)=1,2の非横断層をGrassmannの階数チャートで記述し、まず三次20次元・双対の次数5までの条件を課す。S(0)への量子平面型の非横断例を基準入力に、P₊∪P₋の対角外にある非定常δの枝の存在・排除を調べる。二平面の外は最後の正則切断の周期障害で排除済みである。全候補被覆や、他の証明書を持たない点の非AS性は結論しない。
+1. **四重直線で閉じた存在判定を一般の証明書探索へ反映する。** 正規二切断による四重直線商の存在域は全関係空間を含めて対角直線と決まったため、非定常δの正規持上げを再探索する必要はない。対角上の持上げ自体の同型分類と、正規性を仮定しないAS持上げは別に残る。後者の非定常δでは純二変数関係が二本以上となる位置と非零一次矢の零積が必須なので、まずその有限階数層にA₃=20・E₅=0・Frobenius対合を課す。AS性から整域性や一次零積の不存在を無断で推論しない。一般d・cの有限incidenceでは、今回の双対射影と正規族の零伝播を使える商を選び、証明書の全存在域を次に決める。
+
+2. **最小周期4を覆う高次切断を優先する。** 二次正規族は周期2を強制するため、二次切断の存在判定を広げても最小周期4部分は覆えない。既認証の周期4入力で四次切断後のK₂証明書と有限高次ホモトピーを具体化し、商を独立に認証する条件を抽出する。全AS候補被覆・一般次元の一様cutoff・全同型分離は未解決のままである。
 
 族の全周期低下locusと入力極の別チャートでの延長は副課題とする。周期4なので最小周期の候補は1,2,4であり、既存の20点配置と全GL₄⁴同値の有限方程式を使えるが、S=S′だけで周期2 locusを決定しない。周期4の商の高次ホモトピーはd=m=4で次数6までの線型代数に帰着済みだが、全行列は未計算である。必要に応じて検証例として作るが、大型行列の生成自体を研究の主目標にしない。失敗した方法・具体入力・再開方法は [NOTES](NOTES.md) の該当項に集約する。
 
 ## 現行資料と再現
 
-正本は本repo/main。主原稿は `papers/as-decidability.tex`、研究ノートは `research/NOTES.md`。日本語LuaLaTeXの研究草稿であり、公表価値・全目標・新規性の確定を意味しない。`python3 -m pip install -r requirements.txt`、`make verify`、`latexmk` で再生成する。新しい逐次正規列、四重直線の持上げ、三成分反例は `python3 code/verify_sequential_normal_recognition.py`、`python3 code/verify_fourfold_normal_lifts.py`、`python3 code/verify_unbalanced_cycle_obstructions.py` で再生成する。共通数値類の有限模型は `python3 code/verify_balanced_curve_certificates.py --certificate-json build/balanced-curve-certificate.json` で、普遍重なり・非被約グラフ・次数不保存の非Koszul反例を再検証する。既約特異型の幾何的入力は `python3 code/verify_geometric_incidence.py --certificate-json build/geometric-incidence-certificate.json` で、既約節点・尖点・接触二conicと各対合twistを再検証する。一般の存在消去算法の実装とは区別する。二変数族の全認証は `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification.json` から、滑らか域・七直線・九交点・四孤立障害・負の直線をキャッシュなしで再構成する。計算はSymPy・NumPy・python-flintを使い、浮動小数点rank判定は使わない。全中心の追跡入力 `code/data/klein-central-quartics.json` は検証時に中央性を再確認する。PDFとSyncTeXはbuild/に生成し追跡しない。GitHub接続はmain更新に必要で、公開範囲を変更しない。
+正本は本repo/main。主原稿は `papers/as-decidability.tex`、研究ノートは `research/NOTES.md`。日本語LuaLaTeXの研究草稿であり、公表価値・全目標・新規性の確定を意味しない。`python3 -m pip install -r requirements.txt`、`make verify`、`latexmk` で再生成する。四重直線の全正規持上げの検算は `python3 code/verify_fourfold_binary_rigidity.py` と `python3 code/verify_fourfold_dual_normal_obstruction.py`。逐次正規列、横断持上げ、三成分反例は `python3 code/verify_sequential_normal_recognition.py`、`python3 code/verify_fourfold_normal_lifts.py`、`python3 code/verify_unbalanced_cycle_obstructions.py` で再生成する。共通数値類の有限模型は `python3 code/verify_balanced_curve_certificates.py --certificate-json build/balanced-curve-certificate.json` で、普遍重なり・非被約グラフ・次数不保存の非Koszul反例を再検証する。既約特異型の幾何的入力は `python3 code/verify_geometric_incidence.py --certificate-json build/geometric-incidence-certificate.json` で、既約節点・尖点・接触二conicと各対合twistを再検証する。一般の存在消去算法の実装とは区別する。二変数族の全認証は `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification.json` から、滑らか域・七直線・九交点・四孤立障害・負の直線をキャッシュなしで再構成する。計算はSymPy・NumPy・python-flintを使い、浮動小数点rank判定は使わない。全中心の追跡入力 `code/data/klein-central-quartics.json` は検証時に中央性を再確認する。PDFとSyncTeXはbuild/に生成し追跡しない。GitHub接続はmain更新に必要で、公開範囲を変更しない。
 
 as4は通常graded四次元、nc-p3はindexed四次元、非可換del Pezzo研究は幾何的復元を担う。本repoは任意次元の認識・効果性の一般原理と証明書を正本とし、分類本体を重複管理しない。
 
@@ -124,7 +126,7 @@ as4は通常graded四次元、nc-p3はindexed四次元、非可換del Pezzo研�
 
 本研究をAS正則代数・非可換代数幾何の共通理論基盤として運用する。一般定理・有限証明書・反例は本repoを正本とし、具体的な適用先（nc-p3、as4、非可換Fano・del Pezzo、重み付き射影空間、Ginzburg正則性等）はresearch-hubから選ぶ。新成果が他研究に有用な場合は、適用条件・既存結果との比較・実際に減る証明義務を確認し、対象repoのmainへ限定的な成果還元を行う。逆に対象研究の認識障害を共有可能な範囲で取り込む。主担当の自律性・実行状態・並行変更を維持し、外部成果を待つことを求めない。具体的な手順、共有範囲、検証・保存・hub更新は [AGENTS.md](../AGENTS.md) の「他研究への成果還元」に従う。現在の一般有限認識と全対象被覆の未解決性は変えない。
 
-**具体的な成果還元。** nc-p3の数学版1905を確認し、独立認識ノートv4と閲覧module v5に一般dの逐次正規認識、横断チャートの三次剛性、最後の段からの周期障害を統合し、main 1eb8f61へ保存・遠隔内容確認を完了した。本repoの一般定理は固定commit 1e6c129を出典とする。既認証純平方領域の別証明と共通数値類の一様定理は保持し、新しい未認証領域の被覆は主張しない。対象のSTATE・課題キュー・本文・計算は変更していない。固定参照はNOTESの「nc-p3への成果還元」を正本とする。
+**具体的な成果還元。** nc-p3の数学版1922の現行指示と方針を確認し、独立認識ノートv5と閲覧module v6へ、非周期も含む四重直線の全逐次正規正則AS持上げの存在判定を統合した。一般dの逐次正規認識、既認証純平方領域の別証明、共通数値類の一様定理は保持し、新しい未認証領域の被覆は主張しない。対象のSTATE・課題キュー・本文・計算は変更していない。本repoの証明を先に保存した後、固定出典を付けて対象のmainへ反映する。固定参照と反映結果はNOTESの「nc-p3への成果還元」を正本とする。
 
 ## 一般原則と保存許可
 
