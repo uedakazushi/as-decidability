@@ -1,20 +1,39 @@
 # 原稿と組版
 
-2026-12-12 / v0.34
+2026-12-12 / v0.39
 
-主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。全一定差分の二重二次曲線への通常graded持上げでは、双対の四次までの次元14641と全最高次数対合だけからAS性を認識した。次数5の消滅や有限性は入力せず、中心正則切断と商内の正則正規切断から導く。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域・一周期性・逐次Ore表示、曲率を含む全標準形と商を忘れた全indexed同型を決定した。純二変数関係と三次成分による局所閉な認識も独立に証明した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全indexed四次元候補の被覆は未解決である。通常gradedの標準14641型ではas4の有限atlasから可構成性が得られ、Koszul開性・一様有限cutoffの存在も同原稿に証明されている。cutoffの数値と全分類の独立監査は別に残り、通常gradedの可構成性を未解決とは記さない。
+主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
-## 公表の中心結果と構成
+## 一般次元の論理と読書順
 
-現行369頁は複数の成果を保持する統合研究草稿である。一般有限認識の完成を公表の条件にせず、次の二つを優先して独立に評価できる証明へまとめる。ここにあるのは公表構成の方針であり、独立論文のファイルはまだ作成していない。主原稿と有効な全証明は引き続き `as-decidability.tex` と分割節に保持する。
-
-| 優先 | 中心結果 | 公表前に閉じること |
+| 読む内容 | 証明先・主要ラベル | 現在残る義務 |
 | --- | --- | --- |
-| 第一候補 | [楕円並進とfiltrationの有限性](sections/elliptic-obstruction.tex)：一頂点8次元Koszul–Frobenius代数に無限filtrationがあり、有限filtrationがない | Piontkovski03 Q7.3／公刊2005年版Q6.3の後続調査、ann対応と全colon条件、[有理係数例](sections/elliptic-arithmetic.tex)の規約。既出性は未確定 |
-| 第二候補 | 全一定差分ribbonへの全通常graded持上げの四次認識 | 任意候補から中心・正則正規構造を強制する部分を主定理にし、既存Clifford・PBW結果との仮定の差を明記する |
-| 第三候補 | 四重直線への全AS持上げのindexed同型分類 | 既知の導分単独分類と、曲率・内在的復元・indexed剛性・枝間分離の貢献を分ける |
+| 有限候補とindexed同型 | [有限テンソル模型](sections/finite-model.tex)：`prop:quadratic-finite-test`、`thm:tensor-orbit-classification` | 候補の有限表示からKoszul性は従わない |
+| 可構成性・有限cutoff・有効分類の接続 | [有限認識](sections/finite-detection.tex)：`thm:fd-scheme`、`cor:fd-effective`、`prop:fd-certificates`、`thm:fd-orbits` | 各dの存在、一様算法、個別入力の判定を区別する。証明書の全対象被覆は未証明 |
+| 全次数を共通の開部分で制御する十分条件 | [相対strongly Noetherian性](sections/strong-noetherian-openness.tex)と[相対ホモロジー・基底変換](sections/koszul-homology-openness.tex) | 相対ホモロジー有限生成と同時平坦性を一般候補で得る。fiber、stalk、単一開近傍を区別する |
+| 正規切断と独立な商の認証 | [正規拡大](sections/normal-extensions.tex)、[indexed版](sections/indexed-normal-extensions.tex)、[高次切断](sections/higher-normal-indexed.tex)、[逐次認識](sections/sequential-normal-recognition.tex)、[K₂証明書](sections/finite-k2-certificates.tex) | 最終商のKoszul性・K₂性・全Hilbert級数の独立認証。二次切断の周期制約を残す |
+| 中心模型と局所認識 | [中心加群](sections/central-module-certificates.tex)、[indexed模型](sections/indexed-central-certificates.tex)、[導分評価](sections/euler-central-recognition.tex)、[相対中心](sections/relative-centre-open.tex) | 固定次数型の認証を全対象被覆と区別し、中心上非有限な対象も扱う |
+| 証明書の制約を検証する例 | [filtrationの障害](sections/elliptic-obstruction.tex)、[中心有限性の障害](sections/central-finiteness-obstruction.tex)、[超平面認識](sections/indexed-hyperplane.tex)、[相対完全性の障害](sections/koszul-homology-openness.tex) | 個別方式の不完全性から一般認識の不可能性を結論しない |
 
-有限filtrationの不存在は有限証明書一般の不存在ではない。混合ribbon族の中心一次部分が零であることも、他の全既知族やZhang twistとの相違を証明しない。これらの範囲はIntroductionでも保持する。一般の認識・幾何的証明書・中心模型・最適cutoff7は必要な依存と応用として用い、二つの短い公表核を全研究の完成まで待たせない。
+曲線上の相対Noether性の定理で制限する「一次元」はパラメータ基底の次元であり、AS次元dではない。一般理論を読むために四次元の分類を先に完成させる必要はない。任意dで成立する追加仮定付き定理と、全対象がその仮定を満たすという完全性定理を分ける。
+
+## 低次元で検証する範囲
+
+新しい低次元の計算・証明は、検証する一般次元の候補命題、一般認識への接続、継続・停止を判断する条件を先に明記した有限の検証として扱う。特定次元にしか成立せず一般化につながらないと確定した課題は、新たに追究しない。一般化の可能性が未判定な場合には、その可能性を判断する検証を行う。研究全体の主目標を、通常graded AS4や個別族の分類の完成へ置き換えない。
+
+以下の既存成果は、全証明を主稿と分割節に保持する。表は一般目標に対する役割を示し、新しい公表課題の優先順位を定めるものではない。
+
+| 保持する成果 | 一般認識での役割 | 範囲と確認事項 |
+| --- | --- | --- |
+| [楕円並進とfiltrationの有限性](sections/elliptic-obstruction.tex) | 有限リストのfiltrationだけでは不十分であることを示す障害 | 一頂点8次元Koszul–Frobenius代数。無限filtrationと有限filtrationの不存在を区別する。既出性は未確定 |
+| 全一定差分ribbonへの全通常graded持上げの四次認識 | 有限Frobenius対合から全次数の正規構造を回復する検証例 | 任意候補からの回復と既知Clifford・PBW結果の仮定の差を保持する |
+| 四重直線への全AS持上げのindexed同型分類 | 有限認識後の分類を実行した応用 | 曲率・内在的復元・indexed剛性を含む。一般AS4の被覆ではない |
+| 四本以上の交換子関係の四次認識とindexed超平面の七次認識 | 判定次数が延長できる条件と破れる機構の検証 | 最適値は各対象範囲の値であり、全Q₄や一般dの上界ではない |
+| 明示一変数・二変数族の全AS locusと最適cutoff七 | 開chartだけでなく閉境界まで証明書で覆う検証例 | 族内の全域認証・同型分離と、一般の全対象被覆を区別する |
+
+通常gradedの標準14641型では、as4の有限atlasから可構成性が得られ、Koszul開性・一様有限cutoffの存在も同原稿に証明されている。cutoffの数値と全分類の独立監査は別に残る。この結果を未解決とは扱わず、全indexed四次元候補や一般dへの拡張とも混同しない。
+
+本稿は複数の成果を保持する統合研究草稿である。独立論文のファイルはまだ作成していない。既存成果の新規性・依存の確認状態は [LITERATURE](../research/LITERATURE.md) と [VALIDATION](../research/VALIDATION.md) を参照する。有限filtrationの不存在は有限証明書一般の不存在ではなく、混合ribbon族の中心一次部分が零であることも他の全既知族との非同値性を証明しない。
 
 ## 二重二次曲線の全graded認識と残る範囲
 
@@ -90,7 +109,7 @@ python3 code/verify_fourfold_commutative_forms.py
 
 全三節は主原稿の一部であり、別の論文ではない。全次数証明と任意同型の尽くし上げは本文による。有限コードは普遍係数恒等式・対合・同型式の検算であり、形式証明ではない。
 
-## 曲線による一様認証
+## 逐次正規認識と四次元の曲線商
 
 `sequential-normal-recognition.tex` は任意d・cの幅1逐次正規性からのAS認識、双対Hilbert等式によるKoszul持上げ、弱い低次数入力からの全正則性、およびJordan例を担う。`unbalanced-graph-obstructions.tex` は19/20小行列式条件も通過する三成分の非Koszul例と最初のホモロジーを扱う。いずれも本文の一部であり、独立論文ではない。
 
@@ -108,7 +127,7 @@ python3 code/verify_fourfold_commutative_forms.py
 
 周期二の点の比較は `python3 code/verify_klein_euler_derivations.py --period-two --certificate-json build/klein-period-two-euler-certificate.json` で再生成する。HH¹₄=7、普遍syzygyのrank2・核3、全単一評価rank5/6・共同評価を認証する。[中心変形の節](sections/klein-centre-deformations.tex)は別の同補完曲線の実障害、中心3→5、中心のPoisson構造、二枝の節点での相対中心R³⊕(s)²と認証域D(s)/V(t)を証明する。前者の曲線ではcを相対認証できるが、全候補上では同次数の四中心を延長できない。
 
-実変形の一次認証は `python3 code/verify_klein_center_obstruction.py --certificate-json build/klein-center-obstruction-certificate.json`。一般点のQQ(t)中心とcへの特殊化は `python3 code/verify_klein_center_obstruction.py --generic --certificate-json build/klein-same-completion-centers-certificate.json` で再生成する。一般点ASの初期のgenerizationによる証明も保持するが、現在は同補完曲線の全域を切断代数から独立認証できる。有限のHilbert一致だけから結論しない。中心有限ASの斉次中心正規化上の自由性と、中心次数の一般の非有界性も第20節に証明した。
+実変形の一次認証は `python3 code/verify_klein_center_obstruction.py --certificate-json build/klein-center-obstruction-certificate.json`。一般点のQQ(t)中心とcへの特殊化は `python3 code/verify_klein_center_obstruction.py --generic --certificate-json build/klein-same-completion-centers-certificate.json` で再生成する。一般点ASの初期のgenerizationによる証明も保持するが、現在は同補完曲線の全域を切断代数から独立認証できる。有限のHilbert一致だけから結論しない。中心有限ASの斉次中心正規化上の自由性と、中心次数の一般の非有界性も[相対中心の節](sections/relative-centre-open.tex)に証明した。
 
 同補完曲線では `ker-universal-flatness` により、R₀=Q[t,(3t−5)⁻¹]上の全次数自由性と、任意可換R₀代数への基底変更後の14641型線型分解の完全性も得る。係数環上の各内部次数での分裂完全性を使い、中心の基底変更可換性や非体上のAS性は主張しない。
 
@@ -146,15 +165,15 @@ VS Codeではrepo全体を開き、LaTeX Workshopの既定レシピを使う。�
 
 本文は `sections/` に分割するが、同一論文として読む。前半では有限テンソル模型、有限認識・軌道分類、低次元、filtration証明書とその楕円障害、正規拡大、indexed正規族と周期制約、高次数のK₂商と反標準切断、双対イデアルの不存在証明書、商の周期的分解とTate証明書を扱う。高次数の持上げは商のK₂性と全Hilbert級数を独立の入力とし、そのための有限証明書と適用制限を明記する。
 
-第14節は中心上の有限模型、第15節は任意次元・有限周期indexedの高次ホモトピー、第16節は非PBWなClifford例と二次完全交叉の切断、第17節は中心上有限でないSklyanin例、有限体還元、三次商の実際の行列、中心模型の有限型被覆の障害を扱う。完全性を保証する理論証明と、個別の有理係数行列の厳密計算は区別する。
+[中心加群模型](sections/central-module-certificates.tex)と[任意次元の高次ホモトピー](sections/indexed-homotopy-certificates.tex)が一般の認証を担う。[Clifford例](sections/clifford-certificate.tex)と[楕円三次切断例](sections/elliptic-cubic-certificates.tex)では、非PBWな完全交叉、中心上非有限なSklyanin例、有限体還元、実際の行列、中心模型の有限型被覆の障害を検証する。完全性を保証する理論証明と、個別の有理係数行列の厳密計算は区別する。
 
-第18節は有限中心商からの模型構成と有限周期indexedの直接認識、第19節は中心自由性の有限幅、良い還元による持上げ、最小周期4の具体入力の独立認証、量子交換関係の一周期化を扱う。中心商と低次数の単なる一致ではなく、全次数へ進む論証を本文に含む。具体的indexed商の高次ホモトピー行列はまだ計算していない。
+[indexed中心模型](sections/indexed-central-certificates.tex)と[有限幅・還元](sections/modular-indexed-certificates.tex)は、有限中心商からの構成と有限周期indexedの直接認識、中心自由性の有限幅、良い還元による持上げを扱う。[Kleinの具体入力](sections/indexed-klein-example.tex)と[量子交換係数](sections/indexed-quantum-gauge.tex)は、最小周期4の独立認証と一周期化の検証例である。中心商と低次数の単なる一致ではなく、全次数へ進む論証を本文に含む。具体的indexed商の高次ホモトピー行列はまだ計算していない。
 
-第20節は中心を選んだ族の有効開認証、任意次元の導分評価による持上げ、相対中心次数型の最大開集合と階数層化、20点配置の射影非同値性の開性、明示的一変数族を扱う。Q(t)上の中心断面・双対と、有理基点での軌道接空間を厳密計算し、t=2を含む非空開集合上のAS性と最小周期4を証明する。全AS locusは第22節で決定する一方、最小周期4のlocus全体は別に残る。
+[中心族の開性](sections/central-family-openness.tex)、[導分評価](sections/euler-central-recognition.tex)、[相対中心次数型](sections/relative-centre-open.tex)は一般の局所認証を扱う。[四周期族](sections/period-four-family.tex)と[パラメータ族](sections/klein-parameter-family.tex)では、20点配置の射影非同値性と明示一変数族への適用を検証する。Q(t)上の中心断面・双対と、有理基点での軌道接空間を厳密計算し、t=2を含む非空開集合上のAS性と最小周期4を証明する。全AS locusは[族内の認識](sections/klein-as-locus.tex)で決定する一方、最小周期4のlocus全体は別に残る。
 
-第21節は曲線族の境界を扱う。既知一般点のHilbert下界と有限中心商による認証、中心格子の飽和、有限体一点から数体の全共役点への持上げを証明する。同じ一変数族で、正しい14641 Frobenius双対を保つU₆\U₇の四点とU₃\U₄の第五点、ASである七つの分母例外点、ASのまま最小周期2になる点を区別する。評価rank≤2の発生域を五点に決定し、自由corner、局所torsion、有限次元加群の完全充満忠実な埋込みを論証する。さらに全入力点での双対Frobenius性、次数5までの平坦性、三trace不変量による全パラメータのindexed・shift同型分離を証明する。
+[中心格子](sections/curve-central-saturation.tex)と[境界の認証](sections/klein-boundary-certificates.tex)以降の各節は、曲線族の境界での検証を扱う。既知一般点のHilbert下界と有限中心商による認証、中心格子の飽和、有限体一点から数体の全共役点への持上げを証明する。同じ一変数族で、正しい14641 Frobenius双対を保つU₆\U₇の四点とU₃\U₄の第五点、ASである七つの分母例外点、ASのまま最小周期2になる点を区別する。評価rank≤2の発生域を五点に決定し、自由corner、局所torsion、有限次元加群の完全充満忠実な埋込みを論証する。さらに全入力点での双対Frobenius性、次数5までの平坦性、三trace不変量による全パラメータのindexed・shift同型分離を証明する。
 
-第22節は中心上有限性、増大、左右Noether性、AS locusの全域認識を扱う。五中心商と残余点の認証により中心有限locusを決定し、一般の中心二次関係と一cornerの恒等式から、五点の外でGK次元がちょうど4となることも独立に証明する。四歩cornerの構造、中心のsocle厚化の可能性、三次数のAS十分条件を整理した後、四中心商の選択関係行による上界と全残余因子の認証によって、上記の判定多項式と最適cutoff 7を得る。
+[全中心と増大](sections/klein-full-center.tex)および[全AS locus](sections/klein-as-locus.tex)は、この族内の中心上有限性、増大、左右Noether性、AS locusの全域認識を扱う。五中心商と残余点の認証により中心有限locusを決定し、一般の中心二次関係と一cornerの恒等式から、五点の外でGK次元がちょうど4となることも独立に証明する。四歩cornerの構造、中心のsocle厚化の可能性、三次数のAS十分条件を整理した後、四中心商の選択関係行による上界と全残余因子の認証によって、上記の判定多項式と最適cutoff 7を得る。
 
 ## AS locusの再現
 
@@ -184,6 +203,10 @@ python3 code/verify_klein_as_locus.py \
 
 ## 次の課題
 
-まず上記二つの中心結果について、一次資料との比較と短い証明依存を閉じる。位置依存切断へのindexed拡張は、新しい未被覆層を認識するか、非定常性を排除する構造定理が得られる範囲で進める。任意次元の逐次正規認識は、独立なKoszul商の有限証明書へ接続する。最小周期4等のambient対象には高次切断を併用する。指定商のfiber、退化・閉包、moduli stack、全候補上のAS開性、一般次元の有限分類、新規性の確定は未解決である。
+主原稿末尾の「一般次元の有限認識に残る数学的問題」と [研究方針](../research/PLAN.md) に従い、次の三つを中心とする。
 
-各fiberの最小周期の全分類は副課題とする。五つの非Koszul代数の全Hilbert級数・全最小分解、他の族で初出Tor障害を遅らせる機構、中心上有限でないindexed対象を含む全被覆も残る。研究全体の優先順位と具体的な再開先は [研究方針](../research/PLAN.md) を正本とする。
+1. **共通開部分を与える一般原理。** 任意dの候補空間の、有効な有限データで与えられた任意の被約既約局所閉部分族で、generic fiberがKoszulなら、全次数の完全性を保証する非空開部分と有効な有限証明書を得る。これは未解決の中間目標である。相対ホモロジーの有限生成と同時平坦性を、二項係数型の構造から導く方法を調べる。個別fiberやstalkの性質から共通開近傍へ飛躍しない。
+2. **有効可構成な証明書族の全対象被覆。** 各証明書の健全性・支持の有効可構成性・完全性を分け、dに関する一様性を保持する。正規切断では最終商を独立に認証し、二次切断の周期制約や中心模型の非被覆部分を残す。既知証明書を増やすだけで完全性の進展としない。
+3. **固定dでの遅延による否定方向。** 一つのQ_d内で最初の対角外ホモロジーが任意に遅れるかを検討する。一般Frobenius型の反例、dとともに大きくなる検出次数、基底方向のjet遅延では代用しない。
+
+低次元の追加検証は、このいずれかに接続する候補命題と停止条件を明記して行う。非定常ribbon、個別族の全周期分類、非Koszul点の全Hilbert級数・全最小分解、指定商のfiberや閉包などを独立した優先課題として増やさない。一般化へ接続しないと確定した追究は止め、得られた証明・障害・再現資産を保持する。数学的結論の追加、計算の実行、全証明の監査、組版、保存の状態はそれぞれ区別する。
