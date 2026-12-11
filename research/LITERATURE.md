@@ -191,9 +191,19 @@ Theorem 8.3.1は、標数零・通常gradedの既約二次関係族で、一般�
 
 Lemma 5.4およびRemark 5.5の一次本文も確認した。単項関係を持つ商を作り、その語の指数増大または隣接行列から多項式増大を排除する。従って「商への全射から増大率の下界を得る」という原理自体は本研究の新規性ではない。本稿 `kro-rank-free-corner` と `kod-free-corner` は、偶位置対称テンソルの評価kernelを用いた線型の矢商と、indexedな四歩ブロックの自由cornerによりこの方針を実現する。五つの具体fiber、全rank locus、相対bar模型と有理不変量の組合せについて、外部文献との完全な重複調査は未完である。
 
-## Piontkovski (2003)：Koszul filtration
+## Piontkovski (2003/2005)：Koszul filtration
 
 Dmitri Piontkovski, *Noncommutative Koszul filtrations*, [arXiv:math/0301233v1](https://arxiv.org/abs/math/0301233)。Definition 4とProposition 2.1が非可換の線型生成右イデアル族とTorの二重帰納による十分条件。定義に有限性はない。Question 7.3は無限filtrationから有限filtrationへの移行を問題とする。本稿の半単純次数零・projective版と楕円障害は本文で証明したが、同問題の後続研究との重複は未確認。PDF再生成の日付とarXiv投稿年を混同しない。
+
+公刊版は *Koszul Algebras and Their Ideals*, Funct. Anal. Appl. **39** (2005), 120–130, [DOI:10.1007/s10688-005-0024-6](https://doi.org/10.1007/s10688-005-0024-6)。ロシア語原版はFunktsional. Anal. i Prilozhen. **39**(2), 47–60、[DOI:10.4213/faa39](https://doi.org/10.4213/faa39)。[MathNet書誌](https://www.mathnet.ru/eng/faa39)と[公刊ロシア語本文](https://www.mathnet.ru/links/3f58b9fb0d74bf9ff7c31ec2320ae70a/faa39.pdf)を確認した。印刷p.59のQuestion 6.3が同じ有限／無限filtrationの問いである。公刊版の定義にも有限性の限定はない。英訳本文は今回取得していないので、英訳中の問いの番号と頁を独立確認したとはしない。Bibキーは `PiontkovskiFiltrations05`。
+
+本稿の一頂点版 `thm:elliptic-filtration-gap` は、この定義の下で8次元二次Koszul–Frobenius代数の負例を与える。ordinary gradedと多頂点の違い、右annと点対応の向き、全二平面colonを確認対象とする。問題番号・有限／無限・Sklyanin・elliptic等による限定的な後続検索で既出解決を同定できなかったが、現時点の未解決性や優先権の根拠にはしない。新規性が確定するまで「新しい解決」とは表現しない。
+
+## Berghofer–Nicklasson–Thompson–Westerbäck (2026)：可換filtrationの構成と限界
+
+Emily Berghofer, Lisa Nicklasson, Peder Thompson, Thomas Westerbäck, *Constructing Koszul filtrations: existence and non-existence for G-quadratic algebras*, [arXiv:2602.06490v3](https://arxiv.org/abs/2602.06490v3), 2026-12-01改訂。Introduction、Theorem 1.2、Algorithms 5.2/5.4、Remark 5.5を確認した。可換標準次数代数を対象に、G-quadraticだがKoszul filtration自体を持たない例と、有限集合の一次形式からのfiltration構成を扱う。Remark 5.5は、無限体上ではその有限探索から一般のfiltration非存在を結論できないと明記する。
+
+本稿は非可換8次元代数で無限filtrationが存在する一方、有限filtrationが存在しないという区別を扱う。同論文の非存在例を本稿の反例と同一視せず、Piontkovskiの問いへの既出解決をこの論文から読み込まない。可構成な無限族を有限記号式で認証する動機付けとして比較する。Bibキーは `BNTW26`。
 
 ## Conca–Rossi–Valla (2001)：filtrationを持たない二次完全交叉
 
