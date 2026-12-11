@@ -1,0 +1,282 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.32
+\subsection{二重二次曲線の全束列と双対の二次標準形}
+\label{rdp-section}
+
+二重二次曲線の切断代数について，任意の直線束列を含む八関係表示を与える．
+双対には四重直線の場合の二つの平方零正規矢に代わり，
+三生成元の二次Clifford部分と，一つの追加矢が現れる．
+位置に依存する係数も許した二次標準形を先に確立し，
+その後，指定した六関係による標準持上げの有限認識を示す．
+これは八関係内の任意の六次元部分空間を分類する定理ではない．
+
+\begin{lemma}[種数一ribbonの分裂と直線束の座標]
+\label{rdp-split-ribbon}
+\(\mathcal R_{\mathrm{red}}=C\simeq\mathbb P^1\) とし，
+\(\mathcal R\) の冪零イデアルが
+\(J^2=0\)，\(J\simeq\mathcal O_C(-2)\) を満たすとする．
+\(\mathcal R\) は抽象的な曲線として分裂ribbon
+\(\mathcal O_C\oplus J\) に同型である．
+分裂と \(C\) の座標を一度選べば，
+\(L|_C\simeq\mathcal O_C(2)\) を満たす直線束は
+\(\lambda\in\kk\) により一意に表される．具体的には二つの座標近傍で
+\[
+ u=t^{-1},\qquad \eta=t^{-2}\epsilon,\qquad \epsilon^2=\eta^2=0,
+ \qquad e_\infty=t^2(1+\lambda\epsilon/t)e_0
+\]
+とできる．この \(L=L_\lambda\) の大域切断は，\(e_0\) を省略すると
+\[
+ a+bt+ct^2+\epsilon(s+\lambda ct),\qquad a,b,c,s\in\kk
+\]
+である．
+\end{lemma}
+
+\begin{proof}
+\(C\) が滑らかなので，平方零拡大は局所的に分裂し，
+分裂の貼合せの障害は
+\[
+ \operatorname{Ext}^1_C(\Omega_C,J)
+ =H^1(C,T_C\otimes J)=H^1(C,\mathcal O_C)=0
+\]
+に属する．従って環としての分裂が存在する．これは
+\cite[Theorem~1.2]{BE95}のribbon分類の特例でもある．
+\(1+J\simeq J\) と単元の完全列から，選んだ分裂に関して
+\[
+ \operatorname{Pic}(\mathcal R)
+ \simeq H^1(C,J)\times\operatorname{Pic}(C)
+ \simeq \kk\times\mathbb Z
+\]
+となる（\cite[Proposition~4.1]{BE95}）．
+\(H^1(C,J)\) のCech表示は
+\[
+ \kk[t,t^{-1}]\epsilon\big/
+ \bigl(\kk[t]\epsilon+t^{-2}\kk[t^{-1}]\epsilon\bigr)
+ =\kk\cdot[\epsilon/t]
+\]
+であるから，上記の遷移函数を得る．
+\(f(t)+g(t)\epsilon\) を \(e_\infty\) で書いたときの係数は
+\[
+ t^{-2}f(t)+\bigl(g(t)-\lambda t^{-1}f(t)\bigr)\eta.
+\]
+これが \(u=t^{-1}\) の多項式である条件から，切断の表示が従う．
+分裂の存在と，直線束列の全 \(\lambda_i\) を同時に零にできることとは異なる．
+\end{proof}
+
+任意の両側列 \((\lambda_i)\) に対して
+\[
+ d_i=\frac{\lambda_{i+1}-\lambda_i}{2},\qquad
+ x_i=1,\quad y_i=t+\frac{\lambda_i}{2}\epsilon,\quad
+ z_i=t^2+\lambda_i t\epsilon,\quad w_i=\epsilon
+\]
+を取る．逆に任意の両側列 \((d_i)\) はこの差分として得られる．
+以下では積の添字は左から連続するものとし，
+例えば \(xy\) は \(x_i y_{i+1}\) を意味する．
+
+\begin{theorem}[任意のribbon束列の八関係表示]
+\label{rdp-section-presentation}
+\(S(\boldsymbol d)=\mathcal S(\mathcal R,(L_{\lambda_i}))\) は，
+上の四つの一次矢と，各位置での次の八関係によって定まる．
+\begin{equation}
+\label{rdp-section-relations}
+\begin{gathered}
+ xw-wx=yw-wy=zw-wz=0,\qquad w^2=0,\\
+ xy-yx=d_i xw,\qquad yz-zy=d_i zw,\qquad xz-zx=2d_i yw,\\
+ xz+zx-2y^2=0.
+\end{gathered}
+\end{equation}
+全列に対して二次かつ左右Koszulであり，行Hilbert級数は
+\((1+t)^2/(1-t)^2\) である．
+\end{theorem}
+
+\begin{proof}
+表示された関係は \(\epsilon^2=0\) を用いた切断の実際の積から従う．
+例えば \(xy-yx=d_i\epsilon\)，
+\(yz-zy=d_i t^2\epsilon\)，\(xz-zx=2d_i t\epsilon\) であり，
+最後の対称関係の両辺も一致する．
+隣接束の積の切断は，\(\Lambda=\lambda_i+\lambda_{i+1}\) として
+\[
+ 1,t,t^2,t^3,t^4+\Lambda t^3\epsilon,\epsilon,t\epsilon,t^2\epsilon
+\]
+を基底に持つ．八つの積
+\(xx,xy,yy,yz,zz,xw,yw,zw\) は，この基底に関して行列式1の行列をなす．
+従って二積の核は八次元である．
+式\eqref{rdp-section-relations}の八式は，六つの反対称部分，
+\(w^2\)，\(xz+zx-2y^2\) を比較すれば独立である．
+よって二積の核全体を与える．
+定理\ref{dec-ribbon-section-algebra}の独立な幾何的証明により，
+この核が全関係を生成し，左右Koszul性とHilbert級数も従う．
+\end{proof}
+
+\begin{theorem}[双対の位置依存二次PBW表示]
+\label{rdp-dual-pbw}
+\(D(\boldsymbol d)=S(\boldsymbol d)^!\) は，双対矢 \(X,Y,Z,W\) による
+次の八つの還元則を持つ．
+\begin{equation}
+\label{rdp-dual-rules}
+\begin{aligned}
+ XX&\longmapsto0,& ZZ&\longmapsto0,&
+ YX&\longmapsto-XY,& ZY&\longmapsto-YZ,\\
+ ZX&\longmapsto-XZ-Y^2,&&&&\\
+ WX&\longmapsto-XW-d_iXY,&&&
+ WY&\longmapsto-YW-2d_iXZ-d_iY^2,\\
+ WZ&\longmapsto-ZW-d_iYZ.&&&&
+\end{aligned}
+\end{equation}
+任意の両側係数列について全ての曖昧さは解消され，各始点で
+\[
+ X^aY^bZ^cW^e,\qquad a,c\in\{0,1\},\quad b,e\geq0
+\]
+が基底となる．特に \(X,Y,Z\) の部分代数は，五関係
+\[
+ X^2=Z^2=0,\qquad XY+YX=YZ+ZY=0,\qquad XZ+ZX+Y^2=0
+\]
+だけを持つ．行Hilbert級数は \((1+t)^2/(1-t)^2\) である．
+\end{theorem}
+
+\begin{proof}
+八関係の直交補を取ると，式\eqref{rdp-dual-rules}の八式を得る．
+例えば \(WY+YW+d_i(XZ-ZX)=0\) を
+\(ZX=-XZ-Y^2\) により正規化したものが \(WY\) の規則である．
+文字順を \(X<Y<Z<W\) とした長さ優先辞書式順序で，
+各規則は真に語を小さくするため停止する．
+\(p=d_i,q=d_{i+1}\) と置くと，重なる二規則を持つ三文字は十二個であり，
+左右どちらから還元しても次の同じ式になる．
+\[
+\begin{array}{c|l}
+ \text{語}&\text{共通の還元結果}\\ \hline
+ XXX,YXX,ZXX,ZZX&0\\
+ ZZY,ZZZ,WXX,WZZ&0\\
+ ZYX&-XYZ+Y^3\\
+ WYX&-XYW+(p-q)XY^2\\
+ WZX&-XZW-Y^2W+(q-p)XYZ+(p-q)Y^3\\
+ WZY&-YZW+(p-q)Y^2Z
+\end{array}
+\]
+この表は \(p=q\) を使わない恒等式である．
+離れた二箇所の還元は係数の位置も含めて可換なので，
+Diamond lemmaから標準語の線型独立性と生成を得る．
+標準語の生成函数は \((1+t)^2/(1-t)^2\) である．
+\end{proof}
+
+\begin{proposition}[移動する二次元と定常係数の有限中心加群]
+\label{rdp-moving-casimir}
+\(h_i=Y_iY_{i+1}\)，
+\(\Omega_i=Y_iY_{i+1}Y_{i+2}-2X_iY_{i+1}Z_{i+2}\) と置くと
+\begin{equation}
+\label{rdp-h-commutator}
+ W_i h_{i+1}-h_iW_{i+2}=(d_{i+1}-d_i)\Omega_i.
+\end{equation}
+従って \(d_i\ne d_{i+1}\) なら，この式の右辺は零でない．
+
+\(d_i=d\) が一定のときは，通常の次数付き代数として
+\(h=Y^2\) と \(s=W^2\) は中心的であり，
+\begin{equation}
+\label{rdp-stationary-central-module}
+ D(d)=\bigoplus_{a,b,c,e\in\{0,1\}}
+ \kk[h,s]X^aY^bZ^cW^e
+\end{equation}
+は階数16の自由加群である．
+\end{proposition}
+
+\begin{proof}
+\(WY\) を二度還元すると式\eqref{rdp-h-commutator}を得る．
+\(Y^3\) と \(XYZ\) は相異なる標準語なので \(\Omega_i\ne0\) である．
+一定係数では，同じ還元則から各一次矢と \(Y^2,W^2\) の交換子が零となる．
+PBW基底で \(Y,W\) の指数を偶数部分と \(0,1\) の部分に分ければ，
+式\eqref{rdp-stationary-central-module}の直和分解を得る．
+特に \(h,s\) の代数的独立性もこの基底から従う．
+\end{proof}
+
+定常双対の全中心とClifford表示，およびその素性については
+命題\ref{rdo-central-pbw}と定理\ref{rdo-prime-normal-obstruction}で扱う．
+式\eqref{rdp-h-commutator}により，同じ中心表示を
+任意の位置依存列へそのまま適用することはできない．
+
+\begin{theorem}[標準六関係持上げの有限認識]
+\label{rdp-canonical-lift}
+\(A(\boldsymbol d)\) を式\eqref{rdp-section-relations}から
+\(w^2\) と \(xz+zx-2y^2\) の二関係だけを除いて得られる代数とする．
+次は同値である．
+\begin{enumerate}
+ \item \(A(\boldsymbol d)\) は四次元二項係数型AS正則である．
+ \item 全始点で \(\dim A_{i,i+3}=20\) である．
+ \item \(d_i\) は \(i\) によらず一定である．
+\end{enumerate}
+一定値を \(d\) とすると \(A(d)\) は二次PBWかつ左右Koszulであり，
+\(w^2\) と \(q=xz+zx-2y^2\) は中心正則列をなす．
+その商は \(S(d)\) である．
+\end{theorem}
+
+\begin{proof}
+文字順 \(x<y<z<w\) で，六関係を反転対の還元として向き付ける．
+例えば \(yx\mapsto xy-d_i xw\)，\(zx\mapsto xz-2d_i yw\) であり，
+\(w\) は他の三文字の右へ動かす．語順は長さ，\(x,y,z\) の総数，文字の辞書式順序の順に比較する．
+係数を含む補正項は第二の量を下げ，通常の交換は最後の量を下げるため，
+全ての還元が停止する．
+\(\Delta=d_{i+1}-d_i\) と置くと，
+左の対から還元した結果から右の対からの結果を引いた四つの差は
+\begin{equation}
+\label{rdp-canonical-cubic}
+\begin{array}{c|l}
+ wyx&\Delta xw^2\\
+ wzx&2\Delta yw^2\\
+ wzy&\Delta zw^2\\
+ zyx&2\Delta(xz-y^2-d_i yw)w
+\end{array}
+\end{equation}
+となる．長さ三の語は64個，標準語は20個である．
+還元可能な44語ごとに一つの還元を選ぶと，その関係は三角行列をなし独立である．
+残る四関係をこの44関係で消去したものが上の四つの差である．
+\(\Delta\ne0\) なら，\(xw^2,yw^2,zw^2,xzw\) の係数を比較して階数4となる．
+\(\Delta=0\) なら全て零である．従って厳密に
+\[
+ \dim A_{i,i+3}=
+ \begin{cases}20&d_i=d_{i+1},\\16&d_i\ne d_{i+1}\end{cases}
+\]
+を得る．これは \((2)\Leftrightarrow(3)\) を示し，
+二項係数型のHilbert級数から \((1)\Rightarrow(2)\) も従う．
+
+一定係数なら全ての重なりが解消されるので，
+\(x^a y^b z^c w^e\) がPBW基底となる．
+二次PBW性は左右Koszul性と \(H_{A(d)}=(1-t)^{-4}\) を与える．
+双対は \(D(d)/(Y^2,W^2)\) であり，
+式\eqref{rdp-dual-rules}に \(Y^2,W^2\mapsto0\) を加えた二十の重なりも解消される．
+その基底は \(X^aY^bZ^cW^e\)，\(a,b,c,e\in\{0,1\}\) である．
+\(W\) の個数による濾過の随伴次数代数は四生成元の外積代数となる．
+外積代数の最高次数対合が完全であることから，
+元の双対の最高次数対合も完全である．
+よって双対はHilbert級数 \((1+t)^4\) のFrobenius代数となり，
+Koszul双対によるAS正則性の判定から \((3)\Rightarrow(1)\) を得る．
+
+\(w\) の中央性は関係に含まれ，\(q\) の中央性は六関係による直接計算から従う．
+\(x,y,z\) に重み1，\(w\) に重み0を付けた濾過では，
+随伴次数代数は \(\kk[x,y,z,w]\) となり，
+\(w^2,q\) の先頭形は \(w^2,2(xz-y^2)\) である．
+これは可換多項式環の正則列である．
+全通常次数成分で有限な濾過を用いる正則性の持上げにより，
+\(w^2,q\) は元の代数でも正則列となる．
+\end{proof}
+
+一定係数の模型は既知の普遍包絡代数の斉次化としても理解できる．
+\(e=x\)，\(f=-z\)，\(H=-2y\)，\(\hbar=dw\) と置くと
+\[
+ [H,e]=2\hbar e,\qquad [H,f]=-2\hbar f,\qquad [e,f]=\hbar H
+\]
+となる．\(d\ne0\) では斉次化した \(U(\mathfrak{sl}_2)\) であり，
+\(d=0\) では四変数可換多項式環である．
+この既知の代数族自体の新規性は主張しない．
+
+\paragraph{範囲と検証．}
+定理\ref{rdp-canonical-lift}は，指定した六関係持上げの必要十分条件である．
+\(\boldsymbol d\) が非定常であることから，八関係内の別の六次元関係空間による
+AS持上げまで排除してはいない．
+また，双対が有限中心加群となる上記の結論は一定係数の \(D(d)\) についてのものである．
+\path{code/verify_ribbon_dual_presentation.py} は，
+束の切断の二積と行列式1，八関係の直交性，
+独立な隣接係数上の十二重なり，式\eqref{rdp-h-commutator}，
+定常双対の中心恒等式と \(\Omega^2=h^3\)，
+標準持上げの四つの三次障害，有限双対の二十重なりと全最高次数対合を
+有理係数の多項式恒等式として検算する．
+ribbonの分裂と直線束の分類は既知結果の適用であり，
+全係数列に対する主張は本文の証明による．
+この表示と標準持上げを組み合わせた定式化の新規性は未確定である．

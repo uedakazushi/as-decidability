@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.31}
+\date{2026年12月11日\quad v0.32}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -86,6 +86,14 @@ Jordan型と中心平方曲率の重複を除いて，全持上げのindexed同�
 AS性を認識でき，固定周期のAS locusは有効な局所閉集合となる．
 また，速い小行列式条件も通過する三成分巡回の非Koszul切断環を構成し，
 内部次数五の非境界Koszul cycleを明示する．
+
+二重二次曲線では，任意の直線束列の八関係と双対の位置依存PBW表示を与える．
+自然な六関係持上げは，差分係数が全位置で一定であるとき，かつそのときに限りAS正則となる．
+隣接係数が一致しない位置の三次元数は20から16へ落ちる．
+一方，一定差分の普遍双対は二次中心二元上自由階数16の素環であり，
+通常の正規冪零元を持たない．差分零ではindexedな平方零正規一次族も存在しない．
+このため四重直線の零化子法は直接には移らず，二切断後の構造回復が新たな証明義務となる．
+二重二次曲線への全六関係持上げの有限認識は未解決である．
 
 明示的な一変数・二変数族では，全AS locusを決定し，
 正しいFrobenius候補内の最適な一様内部次数cutoffが七であることを証明する．
@@ -654,6 +662,24 @@ Sierraの一般的なZhang twist対応\cite[Theorem~1.2]{Sierra11}だけから�
 double extensionの既知定理\cite[Theorem~0.1(a),(b)]{ZZ09}の帰結として用いる．
 同論文の26族の一覧はtrimmed dataを対象とし，今回の全同型分類の代用にはならない．
 
+二重二次曲線については，Bayer--EisenbudのribbonとPicard群の分類
+\cite[Theorem~1.2, Proposition~4.1]{BE95}を用い，
+任意の直線束列の差分 \(d_i\) による八関係を明示する
+（定理\ref{rdp-section-presentation}）．その双対は非定常な列でも
+二次PBW表示を持つ（定理\ref{rdp-dual-pbw}）．
+標準六関係持上げでは三次元数が隣接係数の一致時に20，不一致時に16となり，
+全位置での一致がAS性の必要十分条件となる（定理\ref{rdp-canonical-lift}）．
+一定の非零係数の模型は斉次化した \(U(\mathfrak{sl}_2)\) そのものであり，
+その既知の正則性や代数族を新規成果とはしない\cite[\S2, p.~727]{LS93}．
+双対の全中心は \(\kk[Y^2,W^2]\) で，その上自由階数16の素環となるため，
+通常の正規冪零元はどの次数にもない
+（定理\ref{rdo-prime-normal-obstruction}，系\ref{rdo-exact-center}）．
+差分零では位置依存の平方零正規一次族も排除できる
+（命題\ref{rdo-normal-linear-pairs}）．
+さらに平方零元 \(XY\) の右零化子が両側でないことを具体的に示す．
+これは普遍双対の障害であり，二切断後の有限Frobenius商の非Koszul性を意味しない．
+任意の六関係持上げを覆う認識には，切断後に生じる正規構造や別の有限証明書が必要である．
+
 証明書を忘れた像と指定候補族内の補集合は有効可構成であるが，
 補集合を非ASとは結論しない．特に二次族の周期制約は残り，
 最小周期四には別の型の証明書が必要である．
@@ -833,6 +859,12 @@ Le Bruyn--Smith--Van den Bergh\cite[Remark~2.2]{LBSVdB96}は二次の場合を�
 Cassidy--Shelton\cite[Theorem~1.5]{CS06}は次数1中心拡大の有限判定を扱う．
 一般の基底環を持つPBW変形の結果\cite{ASS22}との関係も区別し，
 本稿の正確な仮定・上界・indexedでの周期制約を本文に証明する．
+graded skew Clifford代数の認識\cite[Theorem~4.2]{CV10}を用いるには，
+その表示とnormalizingな二次式系を別に確立する必要がある．
+さらにbase-point-free性は訂正\cite[Definitions~1--2, Proposition~10, Corollary~11]{CV14}の意味であり，
+四変数ではpoint moduleだけでなくfat point moduleも排除する．
+この定理だけから二重二次曲線への任意の持上げの正規性は得られない．
+通常のClifford代数に対する同論文Theorem~1.1の既存の適用とは区別する．
 Noether仮定を置かないFrobenius双対によるAS正則性の判定は
 \cite[Corollary~D]{LPWZ08}にもあり，この対応自体を新規成果としない．
 高次数の議論はCassidy--Shelton\cite[\S6, (6.1), (6.2)]{CS08}の左右の
@@ -927,6 +959,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/fourfold-rank-one-isomorphisms}
 \input{sections/fourfold-rank-one-normal-forms}
 \input{sections/fourfold-lift-classification}
+\input{sections/ribbon-dual-presentation}
+\input{sections/ribbon-dual-obstruction}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}
@@ -1179,9 +1213,15 @@ nc-p3\cite{NCP3EulerLifting}の既存結果であり，新しい未解決課題�
 共通対合と正規化自己同型の事前指定は定理\ref{snr-sequential-recognition}により不要となった．
 四重直線への全六関係持上げでは，正規性を仮定せず，有限Frobenius条件から
 PBW性とAS性を認識でき，存在域は対角に等しい．全持上げの最小正indexed周期も1である．
-残る四重直線の問題は，明示二係数族を越えた全持上げの同型標準形である．
-一般の証明書探索では，平方零矢の積による零化子商と完全対合の議論を
-他の非被約商へ適用し，有限Frobenius候補が全Koszul性を強制する範囲を広げる．
+四重直線の全持上げのindexed同型類も定理\ref{flclass-complete-indexed-classification}で決定した．
+指定した商写像のfiber，退化・閉包とmoduli stackは別の問題である．
+二重二次曲線では任意の束列の双対PBW表示を得たが，
+一定差分の普遍双対は素環であり，四重直線で用いた正規冪零元を持たない．
+差分零のindexed正規一次族の排除と，\(XY\) の零化子が両側でない例から，
+切断前の同じ零化子商を使う方法には具体的な障害がある．
+次は二つの追加関係を課した有限Frobenius商での中心像の階数，
+新たに生じる正規族と零化子の両側性を有限行列で層別化する．
+標準六関係持上げの三次認識を，任意の六関係持上げの認識とは区別する．
 次数保存を外した全束列のKoszul性は偽であり，
 三成分の反例は速い19/20小行列式条件も通過するので，この条件を独立に保持する．
 二次族が覆えない最小周期4の対象には，高次正規切断の証明書を併用する．

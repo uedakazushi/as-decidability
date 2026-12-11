@@ -1,8 +1,14 @@
 # 検証範囲
 
-2026-12-11 / v0.31
+2026-12-11 / v0.32
 
 ## 数学的点検
+
+二重二次曲線の`ribbon-dual-presentation.tex`と`ribbon-dual-obstruction.tex`をrootと執筆から独立したAIが全文読解した。split/Picard群とČech符号、任意λ列の二積、双対の八関係と12重なり、移動するY²の交換子、標準持上げの44三角関係と4残差による次元20/16、有限双対の外積代数濾過と完全対合、w²,qの中心正則列を点検した。標準持上げの停止順序は(語長、x/y/z個数、辞書式)であり、単純辞書式ではない。rootは別の短い還元計算で四残差を再計算して一致を確認した。
+
+一定差分の双対では、中心上自由16基底、Ωの恒等式、中心分数体上のClifford変換、明示4×4行列と16積の独立性、単純性の降下、素性、全中心C[Y²,W²]を点検した。普通の正規冪零元の全次数不在とd=0のindexed一次族を区別し、平方零二矢の積・XYの右零化子の失敗・切断後の外積代数例を確認した。BE95 Theorem 1.2/Proposition 4.1、LS93 §2 p.727、CV10 Theorem 4.2とCV14の訂正版を一次資料で照合した。既知のribbon幾何と斉次化sl₂を新成果としていない。
+
+以下の既存部分の点検記録と証明書は現在有効な確認範囲として保持する。今回の二節の作業で既存全証明・全計算を一括再点検したとは扱わない。いずれもAIによる論理点検・厳密計算であり、形式証明・人間の全稿確認・新規性の確定ではない。
 
 一導分の新節 `fourfold-rank-one-isomorphisms.tex`、`fourfold-rank-one-normal-forms.tex` と全分類節 `fourfold-lift-classification.tex` は、本文の証明をrootと別担当が分担して独立点検した。前者は非零共通固有値二平面の排除、隣接可換三空間の比例、別Ore基底の中央曲率例外、位置依存性のEuler補正への帰着、平方値域への復帰不能を確認した。D′=0の多項式標的、曲率の全境界も含む。後者はr=2三型のtorus不変量、r=1四型の三角安定化群と全曲率軌道、ρ≥2でのH・Uの内在的回復、ρ=1四点の中心を用いた分離を確認した。全分類は正規対作用比の射影共役不変性、H(κ)のunipotent rank2と微分Ore型のrank≤1の相違、量子・対称型の半単純比による分離を確認し、六行の母数集合と全ての重複除去を独立に点検した。一般AS4の分類、moduli stack、形式証明、人間の査読を完了したという意味ではない。
 
@@ -147,6 +153,15 @@ nc-p3の固定commit `9cf1a65a747d259e2f2dcf86189775659a1ed654` では、Euler�
 `rco-central-finite-regular` の中心版Artin–Tate、斉次Noether正規化、有限長加群へのAS–Gorenstein条件の延長、hyper-Extの総次数a+q、Tor₁とgraded NakayamaによるP自由性を複数のAIとrootが独立読解した。`kpf-period-two-evaluation` は一corner上の中心の単射性、7代表×5中心の圧縮、225×35系の全係数恒等式から全gの7-minor恒等零への移行、曲線上の相対中心認証への所属を点検した。十分条件の失敗から持上げ不能を推論していない。
 
 ## 実行した厳密計算
+
+二重二次曲線の新2本をrootと独立担当が実行し、双方PASSした。表示の検算は切断積の行列式1、二次直交性、独立係数上の12重なり、中心恒等式、標準持上げの4残差とminor 4(dᵢ₊₁−dᵢ)⁴、有限双対の20重なりと全最高次数対合の行列式±1を確認する。障害の検算はClifford変換、行列表現の16元独立性（行列式の絶対値65536）、平方零二次曲線上の積、右零化子の例、外積商での乗法rank(1,2,1,0,0)を確認する。語還元器は2本で共有しており、独立実行を別実装による検証と混同しない。
+
+| 再現コマンド | canonical証明書SHA256 |
+| --- | --- |
+| `python3 code/verify_ribbon_dual_presentation.py --certificate-json build/ribbon-dual-presentation-certificate.json` | `5b8e319a628e1659c273baa4294849572dea60e4cf55d5ee7cd276c8adeffb92` |
+| `python3 code/verify_ribbon_dual_obstruction.py --certificate-json build/ribbon-dual-obstruction-certificate.json` | `940dce24ef603c27c223b52f2145086ed493dc9d18be4ed999aaeebe5b231521` |
+
+全束列の幾何的分類、全次数のPBW性・素性・AS性、正規一次対の尽くし上げは本文の証明による。有限係数恒等式から任意の六関係持上げへ外挿しない。
 
 一導分の剛性について `python3 code/verify_fourfold_rank_one_isomorphisms.py --certificate-json build/fourfold-rank-one-isomorphisms-certificate.json` をrootが再実行し、約0.62秒、PASSを確認した。一般係数での10×10対称化行列式1、隣接超平面の係数式、Euler補正の唯一候補と共通因子、位置別混合式、中心二変数型のSL₂と剪断、18軌道等式の係数を検算する。canonical証明書SHA256は `4a3a589bf48b6515e0f107c382d1cf99bf6fed8763e66f1cfab2d1ca15fe3386`。
 
@@ -315,13 +330,15 @@ bar複体については微分の二乗が零であることも有理数上で�
 
 日本語LuaLaTeXとBibTeXをlatexmkから実行する。組版環境はLuaHBTeX 1.18.0、LaTeX 2024-11-01 patch 2、対応するLuaTeX-ja、HaranoAjiフォントで確認した。この実行環境のシステムTeXにはformat・日本語パッケージ・一部のfont mapが欠けていたため、既存のTeX Liveパッケージとkernelに対応するLuaTeX-jaを作業用環境で補い、相対cacheを使ってlatexmkを完走した。通常のLuaTeX-jaを含む整合したTeX Live/MacTeXで再生成する。環境固有のformat・cache・ラッパーは研究ソースに含めない。
 
-一導分の剛性・曲率を含む標準形・全持上げの分類表を含む現行原稿は343頁。latexmkによる日本語LuaLaTeX組版が終了コード0で完了し、最終ログに未定義参照・引用、LaTeX/Package警告、overfull/underfull、欠落文字、重複定義がないことを確認した。249・251・253・254・259・260頁を画像で目視し、Euler補正排除、全indexed剛性、二つの全曲率標準形表、全持上げの六行分類表、有限計算とscopeが欠けずに表示されることを確認した。既存本文の有効な数学内容と証明は保持している。全頁の目視検査や既存全コードの一括再実行は行っていない。
+二重二次曲線の双対表示・標準持上げ・中心と素性の二節を含む現行原稿は350頁。latexmkによる日本語LuaLaTeX組版が終了コード0で完了し、最終ログに未定義参照・引用、LaTeX/Package警告、overfull/underfull、欠落文字、重複定義がないことを確認した。263・264・267・268頁を画像で目視し、双対八関係と12重なり、移動するY²の交換子、標準模型の三次残差、Clifford表示による素性と全中心、正規一次対・平方零積・右零化子の障害が欠けずに表示されることを確認した。既存本文の有効な数学内容と証明は保持している。全頁の目視検査や既存全コードの一括再実行は行っていない。
 
-TeXソース72本・input71個・root指定71個、重複なしlabel836個、参照1391箇所、Bib全59キー中の使用57キー・引用出現171件を静的に確認した。全inputと参照、README・AGENTS・papers/README・research内のMarkdownローカルリンク141件、Python68本の構文、VS Code設定JSON2本と入力JSON3本、git diff --checkおよび新規6ファイルの空白検査が正常である。全157対象の検査前後で内容変更はなく、未定義参照・引用、欠落リンクは零。外部リンクの網羅的な到達検査はしていない。
+TeXソース74本・input73個・root指定73個、重複なしlabel855個、参照1413箇所、Bib全62キー中の使用60キー・引用出現177件を静的に確認した。全inputと参照、README・AGENTS・papers/README・research内のMarkdownローカルリンク152件、Python70本の構文、VS Code設定JSON2本と入力JSON3本、git diff --checkおよび新規4ファイルの空白検査が正常である。全161対象の検査前後で内容変更はなく、未定義参照・引用、欠落リンクは零。外部リンクの網羅的な到達検査はしていない。
 
 PDF・SyncTeX・中間ファイルはbuild/に出力し、Git追跡対象外である。VS Code設定は静的な確認対象であり、エディタUIを実操作して検証したとは扱わない。
 
 ## 未実施・未解決
+
+- 二重二次曲線への全六関係持上げの有限認識・存在域・同型分類は未解決。標準六関係模型のAS iff d一定を別の六次元部分空間へ適用していない。非定常双対の全中心、非定常な高次数正規族、有限Frobenius二切断後の構造回復は今後の課題である。普遍双対の正規冪零障害をAS認識の決定不能性とは扱わない。
 
 - 四重直線の全候補では、正規性不要の有限Frobenius認識、純二変数関係と三次次元による認識、局所閉性、AS持上げ存在iffδ一定、全AS持上げの一周期化と逐次Ore表示が証明済みである。一導分の全曲率軌道、全indexed剛性と表示間の重複を決定し、商を忘れた全持上げの同型分類を完成した。一般四次元候補への有限認識の拡張、判定幅の最適性、各同型類での指定商のfiber・退化・moduli stackは未解決である。正式な形式証明と新規性の確定は未実施である。
 

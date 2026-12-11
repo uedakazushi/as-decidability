@@ -1,8 +1,16 @@
 # 原稿と組版
 
-2026-12-11 / v0.31
+2026-12-11 / v0.32
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域・一周期性・逐次Ore表示、曲率を含む全標準形と商を忘れた全indexed同型を決定した。純二変数関係と三次成分による局所閉な認識も独立に証明した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
+
+## 二重二次曲線の双対と標準持上げ
+
+[全束列の表示](sections/ribbon-dual-presentation.tex)は、既知のsplit ribbon幾何とPicard群から任意のλ列を記述し、八関係と双対の位置依存PBW基底を与える。標準六関係模型についてAS iff 全差分一定を証明し、隣接係数の一致・不一致で三次元数が20・16となることを決定する。一定非零模型は既知の斉次化U(sl₂)である。
+
+[零化子法の障害](sections/ribbon-dual-obstruction.tex)は、一定差分の双対が全中心C[Y²,W²]上自由階数16の素環であり、普通の正規冪零元を持たないことを示す。差分零ではindexed正規一次対も尽くす。XYの右零化子が両側でない例と、二切断後に外積代数となって障害が消える例を併記する。全持上げの有限認識や非定常な高次正規族の排除は主張しない。
+
+再現は`python3 code/verify_ribbon_dual_presentation.py`と`python3 code/verify_ribbon_dual_obstruction.py`。語の還元実装を共有し、独立な二つの実装による証明とは扱わない。両節は主原稿の一部であり、独立した別論文ではない。Bayer–Eisenbudのribbon分類、Le Bruyn–Smithの斉次化sl₂、および本稿の具体的な表示・障害の関係は[文献比較](../research/LITERATURE.md)に記す。
 
 ## 四重直線商の有限認識と同型分類
 

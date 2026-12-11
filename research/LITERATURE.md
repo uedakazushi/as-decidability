@@ -1,6 +1,20 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.31。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-11 / v0.32。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 二重二次曲線の全束列・双対構造と既知の斉次化sl₂
+
+Dave Bayer and David Eisenbud, *Ribbons and their canonical embeddings*, Transactions of the American Mathematical Society 347 (1995), no. 3, 719–756。[著者公開本文](https://www.math.columbia.edu/~bayer/papers/Ribbons_BE95.pdf)のTheorem 1.2（PDF p.8）、Proposition 4.1（PDF p.22）と§4の束の貼合せを直接確認した。ribbonの平方零拡大をExt¹(Ω_C,J)で記述し、P¹上のPicard群を計算する。C=P¹、J=O(−2)ではExt¹=H¹(O)=0、H¹(J)=Cなので、抽象的にはsplitで制限次数を固定した束は加法一母数となる。これらの幾何自体は既知結果であり、本稿`rdp-split-ribbon`は必要な特殊化とČech座標を記す。
+
+本稿`rdp-section-presentation`と`rdp-dual-pbw`は、その束列をλᵢで表し、dᵢ=(λᵢ₊₁−λᵢ)/2に対する八関係と双対の全PBW基底を明示する。十二の重なりは独立な隣接係数でも解消する。`rdp-canonical-lift`の標準六関係模型では、三次元数20/16と差分一定による必要十分条件を直接証明する。任意の六次元関係空間の認識を既知定理の帰結としてはいない。
+
+Lieven Le Bruyn and S. P. Smith, *Homogenized sl(2)*, Proceedings of the American Mathematical Society 118 (1993), no. 3, 725–730。[著者公開本文](https://sites.math.washington.edu/~smith/Research/Homog-sl2.pdf)の§2冒頭（印刷p.727、PDF p.4）で、中央のtと関係ef−fe=Ht、He−eH=2et、Hf−fH=−2ft、Hilbert級数(1−t)⁻⁴、Auslander regular dimension4等、および中心C[Ω,t]を確認した。本稿の一定d≠0の模型は(e,f,H,t)=(x,−z,−2y,dw)によりこの代数そのものに一致し、文献のCasimir Ω=H²+2ef+2feは本稿q=xz+zx−2y²の−2倍である。従って定常AS模型の存在・正則性・代数族を新発見と扱わない。本稿では任意の位置依存列での三次欠損を扱い、AS性の証明もPBWと有限双対の完全対合により自己完結に示す。
+
+`rdo-prime-normal-obstruction`と`rdo-exact-center`は、一定dの普遍双対が全中心C[Y²,W²]上自由階数16の素環であることを、明示的Clifford行列から証明する。普通の正規冪零元の全次数での不在、d=0のindexed正規一次対、平方零二矢の積と右零化子が両側でない例を認識法の障害へ用いる。Clifford代数の一般論と素環の一般原理は既知であり、この具体的な認識問題への適用の既出性は未確認である。二切断後の有限Frobenius商を排除した定理とは解釈しない。
+
+**graded skew Clifford認識の訂正。** Cassidy–Vancliffの2010年論文Theorem 4.2は、既に得たgraded skew Clifford表示に対応する二次式系のnormalizing性とbase-point-free性による認識である。[2014年訂正本文](https://bpb-us-e1.wpmucdn.com/websites.uta.edu/dist/0/5123/files/2022/10/scliff-cor.pdf)、*JLMS* 90(2), 631–636、[DOI:10.1112/jlms/jdu030](https://doi.org/10.1112/jlms/jdu030)のDefinitions 1–2、Proposition 10、Corollary 11を確認した。base pointにはfat point moduleも含める必要があり、四変数では点スキームの空性だけでは足りない。有限次元性との同値にはnormalizing列の仮定がある。この結果から、任意のribbon持上げがその表示・正規列を持つとは結論しない。既存のordinary Clifford Theorem 1.1の適用は別のもので、今回の訂正により取り消す内容はない。
+
+nc-p3公開固定版9d0c3a58092f11f13641efa5d7ac1c0718b1fc42の[既存ribbon定理](https://github.com/uedakazushi/nc-p3/blob/9d0c3a58092f11f13641efa5d7ac1c0718b1fc42/sections/ribbon_and_graph_recognition.tex)、`thm:conic-ribbon-as`と`computations/verify_ribbon_trace.py`も読解した。split/Picard群、交互二束列のKoszul性、基点自由鉛筆からのAS構成は対象側で既に持つ。本稿の任意束列の明示双対と切断前の障害は別の入力であり、対象の鉛筆層の全認証を取り消さず、全AS持上げを尽くすとも解釈しない。対象の全依存・全分類の監査は行っていない。
 
 ## Ajitabh–Smith–Zhang (1999)：正規正則元とReesの補題
 

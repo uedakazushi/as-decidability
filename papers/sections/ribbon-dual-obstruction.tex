@@ -1,0 +1,264 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.32
+\subsection{二重二次曲線の双対における正規冪零元の障害}
+\label{rdo-section}
+
+四重直線の証明で用いた平方零正規一次族は，二重二次曲線の双対へ
+そのまま移すことができない．本節では，一定差分の双対が素環であることを
+示し，通常の正規冪零元が任意の次数で存在しないと結論する．
+差分零では位置依存の正規一次族も排除する．
+これは二次二切断を課す前の双対についての障害であり，切断後の
+有限Frobenius双対に対するAS認識の不可能性は主張しない．
+
+\paragraph{一定差分の表示．}
+\(d\in\kk\) を固定し，\(D_d\) を次の関係を持つ次数一生成代数とする．
+これは前節の二重二次曲線の双対を一定差分に特殊化したものである．
+\begin{equation}
+\label{rdo-relations}
+\begin{gathered}
+ X^2=Z^2=0,\qquad YX=-XY,\qquad ZY=-YZ,\qquad
+ ZX=-XZ-Y^2,\\
+ WX=-XW-dXY,\qquad
+ WY=-YW-d(2XZ+Y^2),\qquad
+ WZ=-ZW-dYZ.
+\end{gathered}
+\end{equation}
+特に
+\[
+ D_0=\bigl(\kk[x,y,z,w]/(w^2,xz-y^2)\bigr)^!.
+\]
+この直交関係の同定では，\(xz-y^2\) を
+\((xz+zx)/2-y^2\) としてテンソル空間に持ち上げる．
+以下では \(h=Y^2\)，\(s=W^2\)，
+\(\Omega=Y^3-2XYZ\) と置く．
+
+\begin{lemma}[中心多項式環上のPBW基底]
+\label{rdo-central-pbw}
+\(h,s\) は代数的に独立な中心元であり，\(D_d\) は
+\(B=\kk[h,s]\) 上，次の16元を基底とする自由加群である．
+\[
+ X^aY^bZ^cW^e\qquad(a,b,c,e\in\{0,1\}).
+\]
+また \(P=\kk\langle X,Y,Z\rangle\subset D_d\) では
+\[
+ \Omega a=a\Omega\quad(a\in P),\qquad
+ \Omega^2=h^3,\qquad W\Omega+\Omega W=-d h^2.
+\]
+\end{lemma}
+
+\begin{proof}
+PBW基底は定理\ref{rdp-dual-pbw}による．
+\(h,s\) の中心性，代数的独立性と16元自由基底は
+命題\ref{rdp-moving-casimir}で既に示した．
+残る三恒等式を確認する．
+\(\sigma(a)=(-1)^{\deg a}a\) とし，次数一の
+\(\sigma\)-導分を
+\[
+ \delta(X)=-XY,\qquad
+ \delta(Y)=-(2XZ+h),\qquad
+ \delta(Z)=-YZ
+\]
+で定める．三変数の五関係への代入でこの導分が定義されることを確認でき，
+\(Wa=\sigma(a)W+d\delta(a)\) が成り立つ．
+三変数の関係から \(\Omega\) は \(P\) と可換であり，
+\(\Omega^2=h^3\) となる．さらに
+\(\delta(h)=0\)，\(\delta(XYZ)=-hXZ\) より
+\(\delta(\Omega)=-h^2\) を得る．
+\(\sigma(\Omega)=-\Omega\) と合わせれば最後の式も従う．
+\end{proof}
+
+\begin{theorem}[一定差分双対の素性と正規冪零元の不在]
+\label{rdo-prime-normal-obstruction}
+任意の \(d\in\kk\) に対して，\(D_d\) は素環である．
+従って \(D_d\) の非零な通常の正規元は左右正則であり，
+非零な通常の正規冪零元は，斉次性や次数によらず存在しない．
+\end{theorem}
+
+\begin{proof}
+\(K=\operatorname{Frac}B\) と置く．前補題の自由性により
+\(D_d\to D_d\otimes_B K\) は単射である．後者で
+\[
+ \theta=h^{-1}\Omega,\qquad T=W+\frac d2\theta
+\]
+と置く．\(\theta\) は \(P\) と可換で，
+\(\theta^2=h\)，\(W\theta+\theta W=-dh\) を満たす．
+また三生成元で \(h\delta(a)=-a\Omega\) なので，
+\[
+ Ta=-aT\quad(a=X,Y,Z),\qquad
+ T^2=s-\frac{d^2}4h.
+\]
+従って
+\[
+ U_1=X+Z,\quad U_2=X-Z,\quad U_3=Y,\quad U_4=T
+\]
+は互いに反交換し，その平方は順に
+\(-h,h,h,s-d^2h/4\) である．全て \(K\) で非零である．
+この表示は16次元の非退化Clifford代数を与える．
+以下で必要な単純性を行列によって確認する．
+
+\(u^2=h\)，\(v^2=s-d^2h/4\) を満たす体拡大 \(L/K\) を取り，
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ A=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ B_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\]
+とする．4次正方行列
+\[
+ \Gamma_1=J\otimes I_2,\quad
+ \Gamma_2=A\otimes I_2,\quad
+ \Gamma_3=B_0\otimes A,\quad
+ \Gamma_4=B_0\otimes B_0
+\]
+は互いに反交換し，平方は順に \(-I_4,I_4,I_4,I_4\) となる．
+異なる部分集合に対応する16個の順序付き積は，
+\(\operatorname{tr}(MN)\) に関して互いに直交し，
+各自己対合は \(4\) または \(-4\) である．従ってこれらは
+\(M_4(L)\) の基底である．
+\[
+ U_1\longmapsto u\Gamma_1,\quad
+ U_2\longmapsto u\Gamma_2,\quad
+ U_3\longmapsto u\Gamma_3,\quad
+ U_4\longmapsto v\Gamma_4
+\]
+により
+\(D_d\otimes_B L\simeq M_4(L)\) を得る．
+16次元であることは前補題により既に分かっている．
+体拡大は忠実なので，\(D_d\otimes_B K\) も単純である．
+
+\(D_d\) の二つの非零な両側イデアルを取る．
+自由性により，それらの \(K\) への局所化はともに非零であり，
+単純性から全環に等しい．従ってその積の局所化は非零であり，
+元の二イデアルの積も非零である．これが \(D_d\) の素性を示す．
+
+素環 \(R\) で \(0\ne a\) が \(aR=Ra\) を満たすとする．
+\(ab=0\) なら \(aRb=Ra b=0\) なので素性から \(b=0\) となる．
+\(ba=0\) についても同様である．従って \(a\) は左右正則であり，
+非零な冪零正規元は存在しない．
+\end{proof}
+
+\begin{corollary}[一定差分双対の全中心]
+\label{rdo-exact-center}
+任意の一定 \(d\in\kk\) に対して
+\[
+ Z(D_d)=\kk[Y^2,W^2]=\kk[h,s].
+\]
+\end{corollary}
+
+\begin{proof}
+前証明の \(K\)-代数 \(M=D_d\otimes_B K\) の中心を考える．
+中心元は \(L\) への体拡大後に \(M_4(L)\) の中心に入り，
+単位行列のスカラー倍となる．\(1\) を含む \(M\) の \(K\)-基底は
+体拡大後にも基底なので，この元の \(1\) 以外の基底係数は零である．
+従って \(Z(M)=K\) となる．
+一方，補題\ref{rdo-central-pbw}の \(B\)-基底も \(1\) を含むため，
+\(D_d\cap K=B\) である．よって \(Z(D_d)\subset B\) であり，
+逆の包含は \(h,s\) の中心性による．
+\end{proof}
+
+\paragraph{正規一次族に対するindexedな障害．}
+前定理の任意次数の主張は，通常の正規元についてのものである．
+位置によって異なる高次数の正規族を，この主張だけで排除してはいけない．
+一方，差分零の一次族には次の完全な記述がある．
+
+\begin{proposition}[差分零双対の正規一次対]
+\label{rdo-normal-linear-pairs}
+\(D_0\) の一次空間を \(V=U\oplus\kk W\)，
+\(U=\kk X\oplus\kk Y\oplus\kk Z\) とする．
+非零な \(\ell,m\in V\) が
+\(\ell V=Vm\subset (D_0)_2\) を満たすなら \(m\in\kk^*\ell\) である．
+通常の正規一次元の射影的集合はちょうど
+\[
+ \{[W]\}\ \sqcup\
+ \bigl(\mathbb P(U)\setminus V(\beta^2-\alpha\gamma)\bigr)
+\]
+であり，平方零一次元の集合
+\[
+ \{[\alpha X+\beta Y+\gamma Z]:\beta^2=\alpha\gamma\}
+\]
+とは交わらない．従って \(\check D_0\) には，全位置で非零で
+\[
+ \ell_iV=V\ell_{i+1},\qquad \ell_i\ell_{i+1}=0
+\]
+を満たす一次族は存在しない．
+\end{proposition}
+
+\begin{proof}
+\((D_0)_2\) を中心平方 \(h,s\) で割ると自然に
+\(\bigwedge^2V\) となり，積の像は外積である．
+\(\ell V=Vm\) は \(\ell\wedge V=V\wedge m\) を与える．
+もし \(\ell,m\) が独立なら，両者から独立な \(v\) に対して
+\(\ell\wedge v\) は \(m\wedge V\) に属さないので矛盾する．
+従って \(m\) は \(\ell\) に比例する．
+
+\(q(\alpha X+\beta Y+\gamma Z)=\beta^2-\alpha\gamma\) とし，
+その対称双線型形式を \(B_q\) と書く．
+\(\ell=u+\varepsilon W\)，\(a=v+\eta W\) に対して
+\[
+ \ell^2=q(u)h+\varepsilon^2s,\qquad
+ \ell a+a\ell=2B_q(u,v)h+2\varepsilon\eta s.
+\]
+\(\ell\) が正規なら，外積成分の比較から，各 \(a\) について
+\(\ell a=(-a+c(a)\ell)\ell\) と書ける．従って
+\[
+ 2B_q(u,v)h+2\varepsilon\eta s
+ =c(a)(q(u)h+\varepsilon^2s).
+\]
+\(u\ne0\) かつ \(\varepsilon\ne0\) なら左辺の像は二次元で，
+右辺の像は高々一次元なので不可能である．
+\(\varepsilon=0\) かつ \(q(u)=0\) の場合も，\(B_q\) の非退化性により
+左辺が恒等的に零ではないため不可能である．
+残る \(\ell=W\)，または \(\ell=u\in U\) かつ \(q(u)\ne0\) では，
+上の式で \(c(a)\) を選べば正規性を得る．具体的には
+\(u\) に対して \(v\mapsto-v+2B_q(u,v)u/q(u)\)，\(W\mapsto-W\)
+という可逆線型写像を用いればよい．
+平方零の記述も \(h,s\) の独立性から従う．
+各位置の正規対に最初の結論を適用すると，隣接する矢は比例する．
+従って族の平方零条件は各矢の通常の平方零条件を与え，
+indexedな主張を得る．
+\end{proof}
+
+\begin{corollary}[平方零二矢の積は冪零にならない]
+\label{rdo-square-zero-products}
+\(D_0\) の非零な平方零一次元 \(\ell,m\) について，
+\(\ell m=0\) となるのは両者が比例する場合に限る．
+比例しない場合，\(\ell m\) は冪零ではない．
+\end{corollary}
+
+\begin{proof}
+両者は非退化な三変数二次形式 \(q\) の等方ベクトルである．
+独立な等方ベクトルが互いに直交すれば，その二次元の張る空間は
+自分自身の直交補空間に含まれるが，直交補空間は一次元なので不可能である．
+従って \(b=B_q(\ell,m)\ne0\) である．外積への射影から
+\(\ell m\ne0\) であり，関係式から
+\[
+ (\ell m)^n=(2b h)^{n-1}\ell m\qquad(n\geq1)
+\]
+を得る．\(h\) は中心正則なので右辺は非零である．
+比例する場合は平方零性から積が零となる．
+\end{proof}
+
+\begin{example}[平方零元の零化子は両側にならない]
+\label{rdo-annihilator-not-ideal}
+全ての \(D_d\) において，\(\omega=XY\) は非零で \(\omega^2=0\) だが，
+右零化子 \(\{a:\omega a=0\}\) は左イデアルではない．実際，
+\[
+ \omega X=0,\qquad \omega ZX=-hXY\ne0.
+\]
+従って平方零性だけでは，零化子で割った空間を代数として扱えない．
+一方，\(D_0/(h,s)\) は四生成元の外積代数であり，
+\(XY\) の零化子で割ると残る二生成元の外積代数を得る．
+そのHilbert級数は \(1+2t+t^2\) で，最高次数対合は完全である．
+これは二切断後に新しい正規冪零元が生まれる具体例であり，
+本節の障害が切断後の認識を排除しないことを示す．
+\end{example}
+
+\paragraph{証明・計算・適用範囲．}
+\path{code/verify_ribbon_dual_obstruction.py}は，任意の一定 \(d\) に対する
+12重なり，中心性，\(\Omega\) の恒等式，局所化後のClifford変換，
+4次行列表現の16元独立性，および零化子の例を有理多項式係数で検算する．
+語の還元は \path{code/verify_ribbon_dual_presentation.py} の共通実装を用いる．
+素性，正規一次対の尽くし方，零化子が両側であることの必要性は本文の証明による．
+ここで使うClifford代数と素環の一般論は標準的であり，
+二重二次曲線の認識問題への具体的適用の新規性は未確認である．
+任意の位置依存差分の双対の素性，位置依存の高次正規族，
+全ての二切断後の有限Frobenius双対のKoszul性は，本節では結論していない．

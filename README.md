@@ -1,10 +1,14 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.31
+**AS正則Z代数の有限認識と有効分類** — 2026-12-11 / v0.32
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
 ## 現在の結論
+
+**二重二次曲線の全束列の表示と、零化子法の具体的な障害を得た。** 任意の直線束列を差分dᵢ=(λᵢ₊₁−λᵢ)/2で表し、八つの二次関係と、任意の位置依存係数に対する双対のPBW基底を明示した（`rdp-section-presentation`、`rdp-dual-pbw`）。一定差分の双対D(d)は全中心C[Y²,W²]上自由階数16の素環であり、通常の非零正規冪零元をどの次数にも持たない（`rdo-prime-normal-obstruction`、`rdo-exact-center`）。差分零ではindexedな平方零正規一次族も存在しない。全dで平方零元XYの右零化子は両側でなく、d=0では二つの平方零一次元の非零積も冪零にならない。従って四重直線の普遍的な平方零正規矢の積をそのまま使う方法には障害がある。二切断後には新たな正規元が生じ得るため、全持上げの有限認識を否定する結果ではない。[表示と標準持上げ](papers/sections/ribbon-dual-presentation.tex)、[中心・素性・零化子の障害](papers/sections/ribbon-dual-obstruction.tex)。
+
+**二重二次曲線への標準六関係持上げは三次で判定できる。** 八関係からw²とq=xz+zx−2y²だけを外したA(d)について、AS4であること、全三次元数が20であること、全dᵢが一定であることは同値である（`rdp-canonical-lift`）。隣接係数が違う位置の三次元数は厳密に16となる。一定係数ではw²,qが中心正則列で、非零係数の模型は既知の斉次化U(sl₂)である。この標準模型の認識を、任意の六次元関係空間による全持上げの認識とは区別する。
 
 **任意次元の逐次二次正規列からAS性を有限認証できる。** 有限周期の二次Z代数Aの双対EがHilbert級数(1+t)^dのFrobenius代数であり、c≤d本の二次族が各段の商で幅1正規で、最終商Cを独立にKoszulかつH_C=(1−t²)^c/(1−t)^dと認証できれば、Aはd次元二項係数型AS正則となる。全段の商もKoszulで、切断列は左右正則となる（`snr-general-as-recognition`）。次数3の次元比較で各段の次数1単射性を得て、二次双対側の逆順正規列へ移す。両端のHilbert級数が一致するため、途中の零因子の最初の次数の寄与は相殺できず、双対列の全正則性が従う。四次元の二正規元認識はその特例であり、正規化自己同型・有限位数・共通対合・低次数単射性は入力しない。Aの周期はgcd(d,2)を割り、最後の正則二次元の正規化作用から最終商も二段シフト同型を持つ（`snr-final-quotient-period`）。既知の正規切断双対性とKoszul降下を用いた定式化で、新規性は未確定。全AS対象がこの証明書を持つことは未解決である。
 
@@ -231,11 +235,14 @@ $$
 
 ## 次の主課題
 
-四重直線商では三次認識・全逐次Ore表示・商を忘れた全indexed同型分類を決定した。次は双対の平方零族の積と零化子商の方法を、二重二次曲線など他の非被約商へ拡張する。完成した分類と既知のOre型分類の照合、指定商のfiberや退化関係も研究する。一般AS4の有限被覆は未解決で、この枝は最小周期4を含まないため、高次切断を併用する。
+四重直線商では三次認識・全逐次Ore表示・商を忘れた全indexed同型分類を決定した。二重二次曲線では全束列の双対PBW表示を得たが、一定差分の普遍双対が素環となるため、切断前の正規冪零元を使う方法は進まない。次はD(d)の二次二切断後の146410型Frobenius商で、中心像⟨Y²,W²⟩の次元と乗法rankを層別化し、新たに生じる正規族または別の有限証明書を調べる。非定常列では移動するY²の交換子も保持する。標準六関係模型の非定常排除は全持上げには及ばない。一般AS4の有限被覆と最小周期4の高次切断も継続する。
 
 最小周期4のindexed対象では、四次反標準切断とK₂商の有限証明書を引き続き具体化する。二次正規族にも既証明の周期制約があるため、高次数の切断と幾何的証明書を組み合わせる。一般の二正規族・次数保存グラフの有限incidenceは保持し、未知の候補族でどの入力が不足するかを判定する。次数を保存しない任意束列への拡張は非Koszul反例が妨げる。一次資料との比較と新規性の確認も継続する。一般次元の全候補被覆と計算可能な一様cutoff、独立な二変数族Aᵇⁱ(u,t)の全同型分離は未解決である。具体的な着手方法は[研究方針](research/PLAN.md)に記す。
 
 ## 現行資料
+
+- [二重二次曲線の全束列・双対PBW・標準持上げ](papers/sections/ribbon-dual-presentation.tex)、[全中心・素性と零化子法の障害](papers/sections/ribbon-dual-obstruction.tex)。
+- [ribbon表示と三次障害の検算](code/verify_ribbon_dual_presentation.py)、[Clifford構造と零化子の検算](code/verify_ribbon_dual_obstruction.py)。
 
 - [一導分のindexed剛性](papers/sections/fourfold-rank-one-isomorphisms.tex)、[曲率を含む全標準形](papers/sections/fourfold-rank-one-normal-forms.tex)、[全持上げの分類表](papers/sections/fourfold-lift-classification.tex)。
 - [非対称非可換型の全標準形](papers/sections/fourfold-nonsymmetric-forms.tex)、[対称型の全indexed・graded分類](papers/sections/fourfold-symmetric-classification.tex)、[可換型・全Ore表示・三次認識](papers/sections/fourfold-commutative-forms.tex)。
