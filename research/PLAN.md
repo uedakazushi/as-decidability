@@ -1,6 +1,6 @@
 # AS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-12 / 数学内容 v0.37 / 研究方針 2026-12-12
+2026-12-12 / 数学内容 v0.38 / 研究方針 2026-12-12
 
 ## 現在の判断
 
@@ -34,7 +34,7 @@
 
 | 成果 | 範囲・証明先 | 残る点 |
 | --- | --- | --- |
-| indexed超平面と最適七次判定 | [本文](../papers/sections/indexed-hyperplane.tex) の `ihp-cutoff`〜`ihp-sharp`。左右単射は幅一だけ。三次元商への全射の有限探索、正例の中心元による一周期化、負例の指数増大。七次の上限に整数多項式行列の計算を使う | 超平面のない候補、幅一の退化、正則列一般の上限、独立査読と既出性 |
+| indexed超平面と最適七次判定 | [本文](../papers/sections/indexed-hyperplane.tex) の `ihp-cutoff`〜`ihp-class`。左右単射は幅一だけ。三次元商への全射の有限探索、正例の中心元による一周期化、負例の指数増大。七次で初めて脱落する全点のindexed同型類は A⁵/μ₃。上限と分類には多項式行列の計算を使う | 超平面のない候補、幅一の退化、正則列一般の上限、独立査読と既出性 |
 | 四本以上の交換子関係の全認識 | 通常graded。四次対合と dim A₄=35 が必要十分。全可換CI・三次元正則商の自動正規性・自由商反例。`ccir-main` から `ccir-four-commutators` | 最適bar次数四の境界計算の独立点検、既出性、対称射影三以上への拡張 |
 | 有限と無限のKoszul filtrationを分離する8次元例 | 通常の一頂点Sklyanin双対。`thm:elliptic-filtration-gap`。非捩れ楕円並進が有限filtrationを妨げ、曲線と二平面族が無限filtrationを与える | Piontkovskiの問いとの定義の一致は点検した。既出解決・新規性は未確定。有限証明書一般の不存在は主張しない |
 | 二重二次曲線への全通常graded持上げを四次で認識 | 全一定差分・全六関係候補。`rnc-all-stationary-lifts-recognition`、`rnc-locally-closed-as-locus`。双対の次数0〜4が14641で全最高次数対合が完全 iff AS4 | 任意indexed・非定常候補、全同型分類、幅4の最小性は未解決 |
@@ -46,7 +46,7 @@
 
 ## 分類に依存しない証明の次の課題
 
-1. **対称射影階数三の残余と周期一表示。** 超平面への制限が零となる組を四次形式から探し、該当すれば `ihp-full` と幾何学性を検査する。組が存在しない場合と全ての組で一次乗法が退化する場合を分ける。前者では三二次式が正則列をなす領域から、双対Clifford代数の三切断とKlein二次曲面の交わりを調べる。後者では隣接二つの一次零化空間の次元積が四以下という `ihp-quotient` の証明を利用する。目標はこの残余で七次上限を証明するか、内部七次を通る反例を構成すること。対象外の全indexed候補に一周期性を仮定しない。
+1. **対称射影階数三の残余と周期一表示。** `ihp-one-line` により最初の一本を射影三空間で動かし、三つの核を計算して超平面への零制限を調べる。該当すれば `ihp-full` と幾何学性を検査する。組が存在しない場合と全ての組で一次乗法が退化する場合を分ける。前者では三二次式が正則列をなす領域から、双対Clifford代数の三切断とKlein二次曲面の交わりを調べる。後者では隣接二つの一次零化空間の次元積が四以下という `ihp-quotient` の証明を利用する。目標はこの残余で七次上限を証明するか、内部七次を通る反例を構成すること。対象外の全indexed候補に一周期性を仮定しない。
 
 2. **相対Noether性の共通近傍。** `thm:sno-koszul-open` と `cor:sno-local-neighbourhoods` の入力を、通常gradedのKoszul点で分類を使わず検証する。個別fiber・相対stalk・一つのZariski開近傍を区別する。既知のOre模型や中心上有限な模型では、係数を残した実際の族でNoether性を証明し、その族が候補空間の開近傍であるかまで確認する。
 3. **四次判定の公表準備。** `ccir-main` の指数増大との二者択一は一般係数の計算に依存しない。`ccir-defect` の包含直線の二境界で使う102×121行列の上界を、全行列での別計算に加え、可能なら明示的な17本の行依存式で説明する。既存の三次元正則商からの拡大定理と、一次核の自動回復を比較する。内部次数四の最小性は上記の全族でのbar検査についてであり、全14641への上界ではない。
@@ -96,7 +96,7 @@ Hu–MoriのClifford quadratic complete intersectionは中心正則列を入力�
 
 ## 現行資料と再現
 
-超平面判定の証明と反例は `papers/sections/indexed-hyperplane.tex`。整数多項式消去と七次までの右Koszul複体は `python3 code/verify_indexed_hyperplane.py`。一般の超平面探索は `ihp-incidence` の有限消去手順を使う。検算コードは任意入力の消去ソルバーではない。
+超平面判定の証明と反例は `papers/sections/indexed-hyperplane.tex`。整数多項式消去、五変数上の左A-Koszul複体、七次までの右E-Koszul複体は `python3 code/verify_indexed_hyperplane.py`。一般の超平面探索は `ihp-incidence` の有限消去手順を使う。検算コードは任意入力の消去ソルバーではない。
 
 二重二次曲線の現行証明は`papers/sections/ribbon-dual-presentation.tex`、`ribbon-dual-obstruction.tex`、`ribbon-central-cut.tex`、`ribbon-frobenius-center.tex`、`ribbon-nonzero-center.tex`、`ribbon-nonzero-cut.tex`の六節。全一定差分の通常graded認識は`python3 code/recognize_commutative_ribbon_lift.py --difference 1 --cut 0,0,0,-1,0,0,0,1 --cut 0,1,0,1/2,0,1,0,0`で実行でき、この混合例はASとなる。基底は`XY,XZ,XW,h,YZ,YW,ZW,s`。`--difference`の既定値は0で、従来の可換商への入力も保持する。独立な二つの有理8係数列と有理差分を入力し、任意indexed・記号係数は扱わない。有限恒等式は`python3 code/verify_ribbon_nonzero_center.py`、`python3 code/verify_ribbon_nonzero_cut.py`で再現する。d=0とh切断、表示・切断前の障害は既存のribbon検算四本で再現できる。PBW語還元器を共有する厳密計算と、独立な証明読解・形式証明を区別する。
 

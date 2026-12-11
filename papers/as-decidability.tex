@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.37}
+\date{2026年12月12日\quad v0.38}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -126,7 +126,9 @@ indexedの四次元候補では，最高形式が四つの超平面の直積で�
 三重線型形式の幾何学性で全次数を認識できる．
 正例は一次中心元を持つ一周期表示に移り，負例は指数増大する．
 この範囲の最適な内部判定次数は七である．
-下限は三つの交換子関係を持ち，可換化の三式が正則列となる通常graded例で達成される．
+この範囲で七次に初めて失敗する全indexed同型類を
+\(\mathbb A^5/\mu_3\) として記述する．その全点は，三つの交換子関係を持ち，
+可換化の三式が正則列となる通常graded表示を持つ．
 
 明示的な一変数・二変数族では，全AS locusを決定し，
 正しいFrobenius候補内の最適な一様内部次数cutoffが七であることを証明する．
@@ -182,7 +184,10 @@ indexedの四次元候補では，最高形式が四つの超平面の直積で�
 七次判定と指数増大による特徴付けを与える．
 三次元正則商を持つことはすでにこの範囲に入る十分条件であり，
 全射の核も四つの超平面から復元できる（定理\ref{ihp-quotient}，
-系\ref{ihp-incidence}）．任意の三交換子候補での上限は未決定である．
+系\ref{ihp-incidence}）．系\ref{ihp-one-line}により最初の超平面から後続の三つを復元できる．
+定理\ref{ihp-class}はこの範囲で七次に初めて脱落する全点を分類する．
+その一次元どうしには非自明な零積がなく，旗条件も満たす．
+任意の三交換子候補での上限は未決定である．
 
 \subsection{本稿で証明する帰着}
 
@@ -1094,6 +1099,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/clifford-flag-recognition}
 \input{sections/commutative-ci-recognition}
 \input{sections/indexed-hyperplane}
+\section{四周期の明示族における正則性と境界の障害}
+ここからは四周期の補完曲線とその二係数への拡張に戻る．
+前節の超平面条件は仮定せず，具体的な係数族の全点を調べる．
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}
