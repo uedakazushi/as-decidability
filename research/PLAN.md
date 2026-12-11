@@ -1,6 +1,6 @@
 # AS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-11 / v0.29
+2026-12-11 / v0.30
 
 ## 研究固有の目標と現状
 
@@ -8,9 +8,11 @@
 
 **四重直線商を持つ全六関係候補のAS性を、正規性なしで認識できる。** 任意の両側列δᵢと、S(δ)の八関係空間Qᵢ内の六次元空間Rᵢを取る。Aが四次元二項係数型AS正則であることは、全始点で二次双対の幅0〜5の次元が(1,4,6,4,1,0)、次数4への全積対合が完全であることと同値である（`ffp-finite-frobenius-as`）。双対の平方零族W,Zの積ω=WZとその零化子商を使い、純二変数関係が一本かつ非退化と示す（`fdf-frobenius-binary-rank`、`fdf-binary-nondegenerate`）。三次元数20と四つの重なりから全次数のPBW基底、左右Koszul性、H_A=(1−t)⁻⁴を得る。固定有限周期なら双対幅5と最高次数対合で有限判定でき、AS locusは有効可構成となる（`ffp-effective-finite-test`）。表示の周期性・正規切断・整域性を定理の仮定に追加しない。幅5の最適性や全四次元Frobenius候補への同じ上界は未主張である。
 
-**全持上げの存在域はδ一定で、全て最小indexed周期1となる。** 正規性を課さない四重直線へのAS持上げはδᵢが一定の場合に限り、定常Ore模型により全ての一定値で存在する（`ffp-complete-lift-locus`）。対称な二変数関係では混合導分を次数1の元による内的導分として消し、交代項を位置別符号で一周期化する。非対称な場合は関係が既に定常である（`fli-all-fourfold-lifts-one-period`）。非零な合成可能経路の積も非零となる（`ffp-composable-domain`）。非正規持上げの存在・認識の残余は解消したが、指定した二次核の正規性は結論しない。この枝で最小周期4を探す必要はなくなり、残る全持上げの同型標準形と他の商への方法の拡張を優先する。
+**全持上げの存在域はδ一定で、全て最小indexed周期1となる。** 正規性を課さない四重直線へのAS持上げはδᵢが一定の場合に限り、定常Ore模型により全ての一定値で存在する（`ffp-complete-lift-locus`）。対称な二変数関係では混合導分を次数1の元による内的導分として消し、交代項を位置別符号で一周期化する。非対称な場合は関係が既に定常である（`fli-all-fourfold-lifts-one-period`）。非零な合成可能経路の積も非零となる（`ffp-composable-domain`）。非正規持上げの存在・認識の残余は解消したが、指定した二次核の正規性は結論しない。この枝で最小周期4を探す必要はなくなり、全逐次Ore表示から残る階数1・表示間同型と他の商への方法の拡張へ進む。
 
-**交代する明示族A(d,η)の同型類はP¹(C)⊔{*}である。** 非零母数は[d²:η²]、原点は別の一類となり、族内のindexed同型と一周期模型B(d,η)の通常graded同型に同じ必要十分条件を得る（`fli-indexed-classification`、`fli-graded-classification`）。商の核を保つ同型の存在条件も同じであるが、同じ指定商S(d)上の恒等を要求するとηは固定される。これは明示二係数族の同型類集合であり、全持上げの分類やmoduli stackの同値ではない。新しい具体的な定式化の新規性は未確認である。
+**全持上げを逐次Ore模型で尽くし、同型分類の残余を導分階数1へ絞った。** 非対称非可換型は量子平面Q_qまたはJordan平面Jへの二変数多項式拡大となり、この表示枝では指定商のδは零である。Q_qの全indexed同型条件はq′=qまたはq⁻¹で、Jordan型とは分離される（`fns-noncommutative-collapse`、`fns-quantum-indexed-isomorphisms`）。対称型の全三係数族C(α,β,γ)のindexed同型類はA¹(C)と四点の非交和で、αγ≠0ではβ²/(αγ)、残る四点は(1,0,0)、(1,1,0)、(0,1,0)、(0,0,0)で代表される。従来のA(d,η)にない二つの境界類を含む。選んだ一周期模型Bの通常graded同型類はA¹(C)と六点となり、二つのrank一境界がそれぞれ二分される（`fsc-indexed-classes`、`fsc-graded-classes`）。可換型では二つの導分の可換条件が五つの小行列式で決まり、階数0は曲率二次形式の階数で三類、階数2はH(κ)のκ²で全indexed同型を分類できる。全模型は逐次Oreかつdouble extensionであり、通常graded模型のstrongly noetherian・Auslander regular・Cohen–Macaulay性はZZ09の既知定理から従う（`fcf-all-iterated-ore`）。全表示は尽くしたが、階数1と表示枝間の全同型分離は未完であり、Jordan型が階数1にも現れる実際の重複を保持する。
+
+**四重直線商の全候補は三次までの行列で認識でき、AS locusは局所閉である。** 純二変数関係が一本、その行列が非退化、全始点でA₃=20という三条件がAS性の必要十分条件となる（`fcf-cubic-as-recognition`）。固定周期では、関係線・非退化性の開集合上で64×48関係挿入行列の全45次小行列式を零とすればよい（`fcf-locally-closed-as-locus`）。双対四・五次と最高次数対合は入力しない。nc-p3の固定版1681f359に同じ三次認識があることを確認し、本稿では全Ore模型による独立証明を与えた。従来の幅5のFrobenius認識も有効であり、一般AS4の三次認識や最小判定幅は主張しない。
 
 **非被約枝の次数保存は自動である。** 純一次元CM曲線のgeneric multiplicityをmα、豊富な束の成分次数をdαとすると、Σmαdα=4、全dα>0となる。非被約なら少なくとも一つのmα≥2であり、可能な重複度の各組で正整数解dαは一意である（`ugo-nonreduced-automatic-balance`）。従って非被約な二次完全交叉間の同型グラフは成分次数を自動的に保存し、追加の平方評価検査は不要となる。被約な混合次数の枝は別に検査する。
 
@@ -70,7 +72,10 @@
 | 任意次元の逐次二次正規認識 | `snr-general-as-recognition`。有限二項係数型Frobenius双対・幅1逐次正規性・独立Koszul最終商から全AS性と全段Koszul性。双対の次数0〜4だけの場合の全正則性・左右深さは `snr-general-regularity-depth` |
 | 四重直線商の全候補の有限認識 | `fdf-frobenius-binary-rank`、`ffp-finite-frobenius-as`、`ffp-effective-finite-test`。正規性なしで有限Frobenius iff PBW・KoszulなAS4。固定有限周期なら双対幅5と最高次数対合で決定 |
 | 全持上げ存在域・一周期性・積の非消滅 | `ffp-complete-lift-locus`、`fli-all-fourfold-lifts-one-period`、`ffp-composable-domain`。δ一定 iff 存在。全て最小indexed周期1で非零経路の積も非零。指定二次核の正規性とは別 |
-| 交代AS族の同型類 | `fli-indexed-classification`、`fli-graded-classification`。A(d,η)のindexed同型類とBの通常graded同型類はP¹(C)⊔{*}。商の核標識と商写像の恒等固定を区別。全持上げの同型分類は未完 |
+| 全持上げの逐次Ore表示と三次認識 | `fcf-all-iterated-ore`、`fcf-cubic-as-recognition`、`fcf-locally-closed-as-locus`。全表示を尽くし、純関係一本・非退化・A₃=20 iff AS。固定周期では局所閉。nc-p3の並行結果も固定出典で明記 |
+| 非対称非可換型の全同型 | `fns-noncommutative-collapse`、`fns-six-parameter-chart`、`fns-quantum-indexed-isomorphisms`。δ=0、六母数表示、量子q↔q⁻¹とJordan。根の位数を一般位置に制限しない |
+| 対称型の全indexed・graded同型 | `fsc-indexed-classes`、`fsc-graded-classes`。Cのindexed類はA¹⊔四点、一周期Bのgraded類はA¹⊔六点。二次正規対からUを回復。従来A(d,η)のP¹⊔{*}を包含 |
+| 可換型の導分階数と同型 | `fcf-commuting-rank`、`fcf-rank-zero-isomorphism`、`fcf-rank-two-isomorphism`。五小行列式、階数0三類、階数2κ²。階数1と表示間の全同型分離は未完、Jordanとの重複あり |
 | 速いminor条件を通過する非Koszul例 | `ugo-exact-fast-graph`、`ugo-first-obstruction`。三成分巡回、19/20条件、最初の右KoszulホモロジーH₃,₅=kと純代数の非境界cycle |
 | 非被約を含む一様切断定理 | `uec-koszul-section-algebra`、`uec-ci-section-algebra`。共通数値類の任意列をHRLST09の半安定性保存から認証。全CIを含むが異なる成分次数の列は未被覆 |
 | 成分次数の有限判定と明示模型 | `rec-balance-square-test`、`qll-koszul-section-algebra`、`gic-unbalanced-exact-graph`。被約台上の平方による判定、四重直線の全PBW、次数不保存の非Koszul反例 |
@@ -116,7 +121,7 @@
 
 **核心：** 量子行列式の全候補上で、Koszul性を有限認識する計算可能な一様cutoff、または完全な有効証明書族があるか。候補空間の有限型性・Noether性・Frobenius性だけでは、減少する開集合列の停止は従わない。
 
-1. **四重直線への全持上げの同型標準形を求める。** この候補族では正規性なしの有限認識・δ一定という全存在域・全一周期性が確定した。非定常δの持上げや最小周期4の対象をこの枝で再探索しない。次は非退化な二変数関係rを量子型・Jordan型へ正規化し、二つの導分D_w,D_zと曲率Fを、生成元の一次shear・GL(W)・indexed基底変更で整理する。A(d,η)のP¹(C)⊔{*}はその一部分の完全分類である。指定商の核を保つ同型と、商を忘れた同型を分けて全持上げを分類する。通常gradedの既存標準形と比較する際も、具体的な関係式と仮定を照合し、未監査の全分類へ依存しない。
+1. **導分階数1の全同型分離と表示間の重複を決定する。** 全持上げの逐次Ore表示、非対称非可換型・対称型の各全族内同型、可換階数0/2は解決した。残る階数1は`k[x,y,z][w;∂]`、∂(x)=−P、∂(y)=−Q、∂(z)=−F、P,Q∈⟨x²,y²⟩、F∈Sym²⟨x,y⟩である。最初に三次式xQ−yP、xF−zP、yF−zQの零点と同型グラフを分類し、一次正規対やgraphから可換三次元部分を回復できる範囲を決める。Jordan模型はP=−x²,Q=F=0の表示にも現れるので、異なる表示枝は既に重なる。指定商の核や写像を保つ同型は、商を忘れた分類と区別する。三次認識はnc-p3の同じ判定と独立Ore証明を照合済みで、対象側の未監査分類は入力しない。
 
 2. **双対の零化子商を他の非被約曲線商へ拡張する。** 二重二次曲線などの双対で、平方零一次族の積ωとE/ann(ω)が小さい非退化対合を持つ構造を探す。最初に、Frobenius性からωの非消滅・一次矢次元の一致・混合関係の排除までを有限行列で検査する。単なる有限次元性では一切断でも反可換平面が有限化する反例があるため、最高次数対合を使う箇所を明確にする。商のKoszul認証と、全持上げの有限認識を区別して一般化する。
 
@@ -126,7 +131,7 @@
 
 ## 現行資料と再現
 
-正本は本repo/main。主原稿は `papers/as-decidability.tex`、研究ノートは `research/NOTES.md`。日本語LuaLaTeXの研究草稿であり、公表価値・全目標・新規性の確定を意味しない。`python3 -m pip install -r requirements.txt`、`make verify`、`latexmk` で再生成する。四重直線の全候補の有限認識・全一周期化・明示族の同型式は `python3 code/verify_fourfold_dual_frobenius.py`、`python3 code/verify_fourfold_frobenius_pbw.py`、`python3 code/verify_fourfold_lift_isomorphisms.py` で検算する。二変数の剛性と正規射影の別証明は `python3 code/verify_fourfold_binary_rigidity.py` と `python3 code/verify_fourfold_dual_normal_obstruction.py` に保持する。逐次正規列、横断持上げ、三成分反例は `python3 code/verify_sequential_normal_recognition.py`、`python3 code/verify_fourfold_normal_lifts.py`、`python3 code/verify_unbalanced_cycle_obstructions.py` で再生成する。共通数値類の有限模型は `python3 code/verify_balanced_curve_certificates.py --certificate-json build/balanced-curve-certificate.json` で、普遍重なり・非被約グラフ・次数不保存の非Koszul反例を再検証する。既約特異型の幾何的入力は `python3 code/verify_geometric_incidence.py --certificate-json build/geometric-incidence-certificate.json` で、既約節点・尖点・接触二conicと各対合twistを再検証する。一般の存在消去算法の実装とは区別する。二変数族の全認証は `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification.json` から、滑らか域・七直線・九交点・四孤立障害・負の直線をキャッシュなしで再構成する。計算はSymPy・NumPy・python-flintを使い、浮動小数点rank判定は使わない。全中心の追跡入力 `code/data/klein-central-quartics.json` は検証時に中央性を再確認する。PDFとSyncTeXはbuild/に生成し追跡しない。GitHub接続はmain更新に必要で、公開範囲を変更しない。
+正本は本repo/main。主原稿は `papers/as-decidability.tex`、研究ノートは `research/NOTES.md`。日本語LuaLaTeXの研究草稿であり、公表価値・全目標・新規性の確定を意味しない。`python3 -m pip install -r requirements.txt`、`make verify`、`latexmk` で再生成する。全Ore表示と新分類の有限係数検算は `python3 code/verify_fourfold_nonsymmetric_forms.py`、`python3 code/verify_fourfold_symmetric_classification.py`、`python3 code/verify_fourfold_commutative_forms.py`。既存の四重直線の全候補の有限認識・全一周期化・明示族の同型式は `python3 code/verify_fourfold_dual_frobenius.py`、`python3 code/verify_fourfold_frobenius_pbw.py`、`python3 code/verify_fourfold_lift_isomorphisms.py` で検算する。二変数の剛性と正規射影の別証明は `python3 code/verify_fourfold_binary_rigidity.py` と `python3 code/verify_fourfold_dual_normal_obstruction.py` に保持する。逐次正規列、横断持上げ、三成分反例は `python3 code/verify_sequential_normal_recognition.py`、`python3 code/verify_fourfold_normal_lifts.py`、`python3 code/verify_unbalanced_cycle_obstructions.py` で再生成する。共通数値類の有限模型は `python3 code/verify_balanced_curve_certificates.py --certificate-json build/balanced-curve-certificate.json` で、普遍重なり・非被約グラフ・次数不保存の非Koszul反例を再検証する。既約特異型の幾何的入力は `python3 code/verify_geometric_incidence.py --certificate-json build/geometric-incidence-certificate.json` で、既約節点・尖点・接触二conicと各対合twistを再検証する。一般の存在消去算法の実装とは区別する。二変数族の全認証は `python3 code/verify_klein_bivariate_classification.py --certificate-json build/klein-bivariate-classification.json` から、滑らか域・七直線・九交点・四孤立障害・負の直線をキャッシュなしで再構成する。計算はSymPy・NumPy・python-flintを使い、浮動小数点rank判定は使わない。全中心の追跡入力 `code/data/klein-central-quartics.json` は検証時に中央性を再確認する。PDFとSyncTeXはbuild/に生成し追跡しない。GitHub接続はmain更新に必要で、公開範囲を変更しない。
 
 as4は通常graded四次元、nc-p3はindexed四次元、非可換del Pezzo研究は幾何的復元を担う。本repoは任意次元の認識・効果性の一般原理と証明書を正本とし、分類本体を重複管理しない。
 

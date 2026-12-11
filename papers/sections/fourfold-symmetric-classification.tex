@@ -1,0 +1,334 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.30
+\subsection{対称な二生成元関係を持つ全持上げの同型分類}
+\label{fsc-section}
+
+系\ref{fli-all-fourfold-lifts-one-period}で混合導分を消した対称枝には，
+例\ref{fbr-alternating-as-family}より二つ多くのindexed同型類がある．
+その境界では左点集合が一枚の平面に縮むため，
+補題\ref{fli-left-point-locus}の点集合による回復だけでは足りない．
+本節では次数二の乗法から定まる正規な一次矢の対を用い，
+全ての境界を含めて二生成元部分を回復する．
+この具体的な分類の既出性は未確認である．
+
+\paragraph{三係数族．}
+標数零の代数閉体上で，\(\alpha,\beta,\gamma\in\kk\) とし，
+\(\mathcal C(\alpha,\beta,\gamma)\) を次の二次 \(\ZZ\)-代数とする：
+\begin{equation}
+\label{fsc-indexed-family}
+ vu=-uv,\qquad us=su,\quad vs=sv\quad(s=w,z),\qquad
+ zw-wz=\alpha u^2+\gamma v^2+(-1)^i\beta uv.
+\end{equation}
+積の二文字は位置 \(i,i+1\) に属する．
+\(U=\langle u,v\rangle\)，\(W=\langle w,z\rangle\)，\(V=U\oplus W\) と置く．
+また通常graded代数 \(\mathcal B(\alpha,\beta,\gamma)\) を
+\begin{equation}
+\label{fsc-graded-family}
+\begin{gathered}
+ uv=vu,\qquad us=-su,\quad vs=sv\quad(s=w,z),\\
+ zw-wz=-\alpha u^2+\gamma v^2+\beta uv
+\end{gathered}
+\end{equation}
+で定める．従来の族との対応は
+\[
+ A(d,\eta)=\mathcal C(-d,-4\eta,d),\qquad
+ B(d,\eta)=\mathcal B(-d,-4\eta,d)
+\]
+である．
+
+\begin{proposition}[全係数でのAS性と指定商]
+\label{fsc-all-parameters-as}
+全ての \(\alpha,\beta,\gamma\) に対し，
+\(\mathcal C(\alpha,\beta,\gamma)\) と
+\(\mathcal B(\alpha,\beta,\gamma)\) は四次元二項係数型AS正則であり，
+\[
+ \mathcal C(\alpha,\beta,\gamma)
+ \cong\check{\mathcal B}(\alpha,\beta,\gamma),\qquad
+ u_i\longmapsto(-1)^iu,\quad v_i\longmapsto v,
+ \quad w_i\longmapsto w,\quad z_i\longmapsto z
+\]
+というindexed同型を持つ．
+\(\mathcal C\) の商を \((u^2+v^2,uv)\) で取って
+\(x=u+v,y=u-v\) と置くと，
+\[
+ S(\delta),\qquad \delta=\frac{\gamma-\alpha}{2}
+\]
+となる．特に三係数族の全てが四重直線商の持上げである．
+逆に，二生成元関係が対称な全AS持上げは，
+一定の二生成元基底変更と一次shearの後にこの族に属する．
+\end{proposition}
+
+\begin{proof}
+一周期化と最後の主張は，系\ref{fli-all-fourfold-lifts-one-period}の
+明示的な導分消去と同じ計算による．
+以下では，全係数でのAS性を直接確認する．
+式\eqref{fsc-graded-family}を \(vu,wu,zu,wv,zv,zw\) について解くと，
+四つの三次重なりは解消し，\(u^av^bw^cz^d\) がPBW基底となる．
+例えば \(zwu\) と \(zwv\) の残りは，
+\(F=-\alpha u^2+\gamma v^2+\beta uv\) が可換平面 \(\kk[u,v]\) の元であることから零となる．
+残る二つは \(vu=uv\) と二つの同じ符号規則の両立である．
+従って左右Koszul性と \(H_{\mathcal B}=(1-t)^{-4}\) を得る．
+
+双対の生成元を大文字 \(U,V,W,Z\) と書く．その関係は
+\begin{equation}
+\label{fsc-dual-rules}
+\begin{gathered}
+ U^2=-\alpha WZ,\quad V^2=\gamma WZ,\quad W^2=Z^2=0,
+ \quad VU=-UV+\beta WZ,\\
+ WU=UW,\quad ZU=UZ,\quad WV=-VW,\quad ZV=-VZ,
+ \quad ZW=-WZ.
+\end{gathered}
+\end{equation}
+まず語長，次に \(U,V\) の総数，最後に
+\(U<V<W<Z\) の辞書式順序で比較すれば，全書換えが下がる．
+重なりは弱減少な三文字列の20個である．二通りの還元の共通結果で
+非零なものは次の八個であり，残り12個は零となる：
+\[
+\begin{array}{c|cccc}
+ \text{語}&UUU&VUU&VVU&VVV\\ \hline
+ \text{還元}&-\alpha UWZ&-\alpha VWZ&\gamma UWZ&\gamma VWZ
+\end{array}
+\quad
+\begin{array}{c|cccc}
+ \text{語}&WVU&ZVU&ZWU&ZWV\\ \hline
+ \text{還元}&UVW&UVZ&-UWZ&-VWZ
+\end{array}
+\]
+従って厳密に増加する平方自由語が基底となり，双対のHilbert級数は
+\((1+t)^4\) である．最高次元の基底を \(UV WZ\) とする．
+各次数の基底を増加部分集合の辞書式順序で並べると，
+次数 \(j\) と \(4-j\) の積対合の行列式は順に
+\[
+ 1,\quad 1,\quad -1,\quad 1,\quad 1
+ \qquad(j=0,1,2,3,4)
+\]
+となる．例えば次数二の基底 \((UV,UW,UZ,VW,VZ,WZ)\) では行列は
+\[
+ \begin{pmatrix}
+ \beta&0&0&0&0&1\\
+ 0&0&0&0&-1&0\\
+ 0&0&0&1&0&0\\
+ 0&0&-1&0&0&0\\
+ 0&1&0&0&0&0\\
+ 1&0&0&0&0&0
+ \end{pmatrix}.
+\]
+従って双対は全母数でFrobeniusであり，
+Koszul--Frobenius対応 \cite[Corollary~D]{LPWZ08} からAS性が従う．
+indexed同型により \(\mathcal C\) も同じ性質を持つ．
+
+商では \(uv=vu=0\)，\(v^2=-u^2\) となるため
+\(x^2=y^2=0\)，\(xy=yx=2u^2\) であり，
+最後の関係は \(zw-wz=(\alpha-\gamma)u^2=-\delta xy\) となる．
+残る四つの混合関係もそのまま商のものなので，指定商は正確に \(S(\delta)\) である．
+\end{proof}
+
+\begin{lemma}[次数二の乗法から二生成元部分を回復する]
+\label{fsc-normal-pairs}
+位置 \(i\) の非零な一次矢 \(n,m\in V\) について
+\begin{equation}
+\label{fsc-normal-pair-condition}
+ nV=Vm\quad\text{in }\mathcal C_{i,i+2}
+\end{equation}
+を満たす射影的な対 \(([n],[m])\) を考える．
+\((\alpha,\beta,\gamma)\ne(0,0,0)\) なら，その全体は
+\[
+ ([u],[u]),\qquad([v],[v])
+\]
+の二点である．全係数が零なら，これらに
+\[
+ \{([s],[s]):[s]\in\mathbb P(W)\}
+\]
+だけを加えたものとなる．従って，どの係数でも \(U\) はこの対の集合から
+内在的に回復でき，任意のindexed同型で保たれる．
+\end{lemma}
+
+\begin{proof}
+添字 \(i\) を固定し，\(n=n_U+n_W,m=m_U+m_W\) と分ける．
+\(U\) の重みを0，\(W\) の重みを1とすると，次数二の最高重み部分は
+\(\operatorname{Sym}^2W\)，重み一部分は \(U\otimes W\) である．
+\(n_W\ne0\) なら式\eqref{fsc-normal-pair-condition}から
+\(n_WW=Wm_W\subset\operatorname{Sym}^2W\) となる．
+従って \(m_W\ne0\)，かつ \(m_W\) は \(n_W\) に比例する．
+スカラーを選び \(m_W=n_W\) としてよい．
+
+\(nu\in Vm\) を \(nu=\ell m\) と書く．重み二から \(\ell_W=0\)，
+重み一から \(\ell_U=u\) である．同様に \(nv=vm\) となる．
+\(n_U=au+bv,m_U=a'u+b'v\) と置くと，これらの重み零部分は
+\[
+ a=a',\quad -b=b',\qquad a=-a',\quad b=b'
+\]
+なので，全係数は零である．従って \(n=m\in W\) となる．
+\(n\) と一次独立な \(s\in W\) を選び \(ns=\ell n\) と書くと，
+再び重み二と一から \(\ell=s\) である．
+従って \([n,s]=0\) となるが，これは
+\[
+ F_i=\alpha u^2+\gamma v^2+(-1)^i\beta uv=0
+\]
+と同値である．PBW基底により，これは全係数が零の場合だけである．
+その場合には確かに任意の \(n\in W\) が条件を満たす．
+
+残る場合は \(n_W=m_W=0\) である．
+\(nw\in Vm\) の重み一部分から \(m\) は \(n\) に比例するので，\(m=n\) としてよい．
+反交換平面 \(D=\kk\langle u,v\rangle/(vu+uv)\) の次数二において，
+\(n=au+bv\) の左・右の積空間の係数行列は
+\[
+ \begin{pmatrix}a&0\\-b&a\\0&b\end{pmatrix},\qquad
+ \begin{pmatrix}a&0\\b&-a\\0&b\end{pmatrix}
+ \quad\text{in the basis }(u^2,uv,v^2).
+\]
+両空間が等しいための条件は \(ab=0\) である．
+例えば \(a,b\ne0\) なら，\(nu\in D_1n\) の \(u^2,v^2\) 係数が
+表現を \(un\) に強制する一方，\(uv\) 係数の符号が異なる．
+逆に \(u,v\) はそれぞれ条件を満たす．
+全係数が零の場合も，対の集合の一次元成分から離れた二点はこの二点だけであり，
+その線型包として \(U\) を回復できる．
+\end{proof}
+
+\begin{theorem}[対称枝の全indexed同型]
+\label{fsc-indexed-isomorphisms}
+\(\mathcal C(\alpha,\beta,\gamma)\) から
+\(\mathcal C(\alpha',\beta',\gamma')\) への任意のindexed同型は，
+各矢空間上の任意の非零スカラーを除けば，一定の \(P\oplus M\) である．
+ここで \(M\in\operatorname{GL}(W)\)，\(\Delta=\det M\)，
+\(P\) は次の二形のいずれかであり，表示した係数条件が必要十分である：
+\begin{align}
+ P(u)=a u,\quad P(v)=b v:\quad&
+ \alpha a^2=\Delta\alpha',\quad
+ \gamma b^2=\Delta\gamma',\quad
+ \beta ab=\Delta\beta',
+ \label{fsc-diagonal-conditions}\\
+ P(u)=a v,\quad P(v)=b u:\quad&
+ \gamma b^2=\Delta\alpha',\quad
+ \alpha a^2=\Delta\gamma',\quad
+ -\beta ab=\Delta\beta'.
+ \label{fsc-antidiagonal-conditions}
+\end{align}
+ここで \(a,b,\Delta\ne0\) である．これは商を忘れた同型を全て扱う．
+固定した商写像を保つ同型を意味しない．
+\end{theorem}
+
+\begin{proof}
+前補題から，各一次部分は
+\[
+ g_i=\begin{pmatrix}P_i&N_i\\0&M_i\end{pmatrix}
+ \quad\text{on }U\oplus W
+\]
+と書ける．混合交換関係の \(U\otimes W,W\otimes U\) 成分から
+\(P_i\otimes M_{i+1}=P_{i+1}\otimes M_i\) となる．
+従って，位置別非零スカラーを除けば \(P_i=P,M_i=M\) とできる．
+二変数関係の像が \(\kk(uv+vu)\) を張ることから，\(P\) は対角または反対角である．
+\(s\in W\)，\(N_i(s)=p_i u+q_i v\) と置くと，残る混合係数は
+\[
+ uN_{i+1}(s)=N_i(s)u,\qquad
+ vN_{i+1}(s)=N_i(s)v.
+\]
+その四係数は
+\(p_{i+1}-p_i,q_{i+1}+q_i,-p_{i+1}-p_i,q_{i+1}-q_i\)
+なので \(N_i=0\) である．
+最後の関係の \(u^2,uv,v^2\) 成分を比較すれば
+式\eqref{fsc-diagonal-conditions}または\eqref{fsc-antidiagonal-conditions}を得る．
+逆にこれらの条件を満たす写像は六関係を保つ．
+位置別スカラーは各二次関係全体を非零定数倍するだけなので自由に選べる．
+\end{proof}
+
+\begin{corollary}[全indexed同型類の集合]
+\label{fsc-indexed-classes}
+三係数族のindexed同型類の集合は
+\[
+ \mathbb A^1(\kk)\ \sqcup\ \{\mathrm R_0,\mathrm R_1,
+                                  \mathrm N,\mathrm O\}
+\]
+と全単射を持つ．各部分は次の通りである：
+\[
+\begin{array}{c|c|c}
+ \text{条件}&\text{完全不変量または代表}&\text{同型類}\\ \hline
+ \alpha\gamma\ne0&\beta^2/(\alpha\gamma)&\mathbb A^1(\kk)\\
+ \text{一方だけが非零},\ \beta=0&\mathcal C(1,0,0)&\mathrm R_0\\
+ \text{一方だけが非零},\ \beta\ne0&\mathcal C(1,1,0)&\mathrm R_1\\
+ \alpha=\gamma=0,\ \beta\ne0&\mathcal C(0,1,0)&\mathrm N\\
+ \alpha=\beta=\gamma=0&\mathcal C(0,0,0)&\mathrm O
+\end{array}
+\]
+表の「一方」は \(\alpha,\gamma\) の一方を指す．
+従来の \(A(d,\eta)\) は，\(d\ne0\) で
+\(\beta^2/(\alpha\gamma)=-16\eta^2/d^2\) を持ち，
+その全同型類は上の \(\mathbb A^1(\kk)\sqcup\{\mathrm N,\mathrm O\}\) に一致する．
+従って \(\mathrm R_0,\mathrm R_1\) が従来の明示族に含まれない二類である．
+\end{corollary}
+
+\begin{proof}
+式\eqref{fsc-diagonal-conditions}，\eqref{fsc-antidiagonal-conditions}は
+\(\alpha,\gamma\) の零の個数と \(\beta=0\) を保つ．
+\(\alpha\gamma\ne0\) では \(\beta^2/(\alpha\gamma)\) も保つ．
+逆に，平方根を選んで \(\alpha,\gamma\) をともに1へ移すと，
+残る係数は符号を除いてこの不変量の平方根である．符号は \(v\mapsto-v\) で変わる．
+一方だけが非零なら，必要に応じて反対角写像で \(\gamma=0\) とし，
+\(\alpha\) と非零な \(\beta\) を独立に規格化できる．
+両方が零の場合も，非零な \(\beta\) を1へ移せる．
+\(\Delta\) は \(\operatorname{GL}(W)\) の行列式として任意の非零値を取れるため，
+これらの規格化は全て実現する．この記述は同型類集合についてのものであり，
+moduli schemeやstackの同値は主張しない．
+\end{proof}
+
+\begin{corollary}[一周期模型の通常graded同型とindexed同型の差]
+\label{fsc-graded-classes}
+\(\mathcal B(\alpha,\beta,\gamma)\) の通常graded同型は，
+定理\ref{fsc-indexed-isomorphisms}の対角条件
+\eqref{fsc-diagonal-conditions}で正確に与えられる．
+従ってその同型類集合は \(\mathbb A^1(\kk)\) と六点の非交和である．
+indexed分類の \(\mathrm R_0,\mathrm R_1\) はそれぞれ，
+\(\alpha\ne0,\gamma=0\) と \(\alpha=0,\gamma\ne0\) の二類へ分かれる．
+例えば
+\[
+ \check{\mathcal B}(1,0,0)\cong\check{\mathcal B}(0,0,1),
+ \qquad
+ \mathcal B(1,0,0)\not\cong_{\mathrm{gr}}\mathcal B(0,0,1).
+\]
+従来の族 \(B(d,\eta)\) にはこの二つの境界がないため，
+系\ref{fli-graded-classification}とは両立する．
+\end{corollary}
+
+\begin{proof}
+\(\sigma=\operatorname{diag}(-1,1,1,1)\) とする．
+通常graded同型の一次部分 \(h\) は，\(\mathcal C\) の間のindexed同型
+\(g_i=\sigma^i h\sigma^i\) を誘導する．
+前定理により \(g_i\) は位置別スカラーを除いて一定の \(P\oplus M\) である．
+偶奇の二位置を比較すると，\(M\ne0\) なのでそのスカラー比は1となり，
+\(\sigma P\sigma=P\) が必要である．
+従って \(P\) は対角であり，反対角の場合は起こらない．
+逆に対角条件を満たす \(P\oplus M\) は
+式\eqref{fsc-graded-family}への直接代入で通常graded同型を与える．
+対角変換の軌道を前系と同様に整理すると，二つのrank一層だけがそれぞれ二分される．
+\end{proof}
+
+\paragraph{境界で点集合だけを使えない理由．}
+\label{fsc-point-boundary}
+左点集合を閉点の集合として計算すると，
+\(\alpha\gamma\ne0\) では \(L_W\) と
+\(\alpha a^2-\gamma b^2-(-1)^i\beta ab=0\) の \(L_U\) 上の一つまたは二つの点である．
+\(\alpha\ne0,\gamma=0\) では平面 \(H_u=\{a=0\}\) と，
+\(\beta\ne0\) のときだけ平面外の点
+\(((-1)^i\beta:\alpha:0:0)\) が加わる．
+\(\alpha=0,\gamma\ne0\) の場合は二変数を交換する．
+\(\alpha=\gamma=0\) では，\(\beta\ne0\) のとき \(H_u\cup H_v\)，
+\(\beta=0\) のとき \(H_u\cup H_v\cup L_U\) である．
+これらは補題\ref{fli-left-point-locus}と同様に，
+\(W\) 座標が非零なchartでは二点が比例し，\(W=0\) では
+\[
+ \det\begin{pmatrix}
+ b&a\\-\alpha a&-\gamma b-(-1)^i\beta a
+ \end{pmatrix}
+ =\alpha a^2-\gamma b^2-(-1)^i\beta ab
+\]
+となることから従う．特に \(\mathrm R_0\) の左点集合は一枚の平面だけであり，
+その被約集合から \(U\) を回復する議論は成立しない．
+補題\ref{fsc-normal-pairs}は，この欠落を次数二の乗法で補っている．
+
+\paragraph{検算の範囲．}
+\path{code/verify_fourfold_symmetric_classification.py}は有理数体上の不定係数で，
+一周期化，四つのPBW重なり，双対の20重なりと全五対合の行列式，
+指定商への写像，正規対とshearの係数式，二種類の同型変換式，
+および点集合の二変数行列式を再計算する．
+任意のindexed同型から \(U\) を回復する議論と軌道の尽くし上げは，
+有限個の数値例からの外挿ではなく上の証明による．

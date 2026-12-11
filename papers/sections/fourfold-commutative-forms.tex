@@ -1,0 +1,361 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.30
+\subsection{可換二変数部分を持つ持上げの導分階数と標準表示}
+\label{fcf-section}
+
+純二変数関係が \(r=xy-yx\) の場合は，非可換な二変数平面とは異なり，
+次数一の外的導分が残る．ただし指定した四重直線商に由来する値域の制限により，
+二つの導分が独立な場合は一つの一母数族に帰着する．
+以下では通常graded模型を記述し，その \(\ZZ\)-代数のindexed同型も区別して扱う．
+体は標数零の代数閉体とする．
+
+\paragraph{有限係数と可換条件．}
+\(D=\kk[x,y]\)，\(U=\kk x\oplus\kk y\) とする．
+定理\ref{fbr-rank-five-rigidity}により，全ての関係は定常であり，
+\begin{equation}
+\label{fcf-relations}
+ [x,y]=0,\qquad [a,s]=D_s(a)\quad(a=x,y,\ s=w,z),
+ \qquad [z,w]=F
+\end{equation}
+と書ける．ここで \([a,b]=ab-ba\)，
+\(D_s(U)\subset\langle x^2,y^2\rangle\)，\(F\in D_2\) である．
+\(F=f_{20}x^2+f_{11}xy+f_{02}y^2\) と書くと，指定商の母数は
+\(\delta=-f_{11}\) である．
+曲率式\eqref{fbr-curvature-identity}は正確に
+\([D_z,D_w]=0\) となる．
+
+\begin{lemma}[二次導分対の全可換条件]
+\label{fcf-commuting-rank}
+\begin{align*}
+ D_w&=(a x^2+b y^2)\partial_x+(c x^2+d y^2)\partial_y,\\
+ D_z&=(A x^2+B y^2)\partial_x+(C x^2+D y^2)\partial_y
+\end{align*}
+とする．\([D_w,D_z]=0\) であることは，行列
+\[
+ \begin{pmatrix}a&b&c&d\\ A&B&C&D\end{pmatrix}
+\]
+の二次小行列式のうち，第1列と第4列からなるものを除いた五つが
+全て零になることと同値である．従って次の二場合で尽くされる．
+\begin{enumerate}
+ \item \(\dim\langle D_w,D_z\rangle\leq1\)．
+ \item \(\langle D_w,D_z\rangle
+   =\langle x^2\partial_x,y^2\partial_y\rangle\)．
+\end{enumerate}
+第二の場合は \(w,z\) の一定の可逆線型変換により
+\(D_w=x^2\partial_x\)，\(D_z=y^2\partial_y\) とできる．
+\end{lemma}
+
+\begin{proof}
+導分の交換子を二つの生成元に作用させると
+\begin{align*}
+ [D_w,D_z](x)
+ &=2(Bc-Cb)x^2y+2(Ab-Ba)xy^2+2(Bd-Db)y^3,\\
+ [D_w,D_z](y)
+ &=2(Ca-Ac)x^3+2(Dc-Cd)x^2y+2(Cb-Bc)xy^2.
+\end{align*}
+これが五小行列式の条件である．
+係数行列が階数2なら，唯一残る小行列式 \(aD-dA\) が非零である．
+第1列と第4列が独立なので，第2列と第3列がそれぞれこの両列との
+小行列式を零にすることから，両列とも零となる．
+従って二つの導分は \(x^2\partial_x,y^2\partial_y\) の基底である．
+逆向きはこれらの二導分が可換であることから直ちに従う．
+\end{proof}
+
+\begin{proposition}[可換型の全持上げの表示]
+\label{fcf-complete-presentations}
+可換な純二変数関係を持つ四重直線への全AS持上げは，
+一定の \(w,z\) の基底変更と \(w,z\) への \(U\) の元の加算により，
+次のいずれかの通常graded表示の \(\ZZ\)-代数となる．
+\begin{enumerate}
+ \item \textbf{導分階数0：}
+  \(x,y\) は中心元で，\([z,w]=F(x,y)\)，\(F\in D_2\)．
+ \item \textbf{導分階数1：}
+  \[
+   \begin{gathered}
+    [x,y]=[x,z]=[y,z]=0,\qquad [z,w]=F(x,y),\\
+    [x,w]=a x^2+b y^2,\qquad [y,w]=c x^2+d y^2,
+   \end{gathered}
+  \]
+  ただし \((a,b,c,d)\ne0\)．固定した \(D_w\) と \(x,y,w\) のもとで
+  \(z\) を \(z+\ell\)，\(\ell\in U\)，に変える操作は，
+  \(F\) を \(F+D_w(\ell)\) に変える．従ってこの操作による曲率の残余は
+  \(D_2/D_w(U)\) である．
+ \item \textbf{導分階数2：} ある \(\kappa\in\kk\) に対し
+  \begin{equation}
+  \label{fcf-rank-two-relations}
+   \begin{gathered}
+    [x,y]=[x,z]=[y,w]=0,\qquad
+    [x,w]=x^2,\qquad [y,z]=y^2,\\
+    [z,w]=\kappa xy .
+   \end{gathered}
+  \end{equation}
+  この代数を \(H(\kappa)\) と書く．
+\end{enumerate}
+逆に，ここに現れる全ての係数は四次元二項係数型AS代数を与え，
+\((x^2,y^2)\) による商は \(S(\delta)\) である．
+ここで \(\delta\) は選んだ表示での \(-[xy]F\) であり，
+階数2では \(\delta=-\kappa\) である．
+
+この一覧は標識した二変数部分を用いた尽くし上げである．
+階数1の全母数を商を忘れたindexed同型で分離した，あるいは
+異なる項の間に同型がない，という主張は含めない．
+\end{proposition}
+
+\begin{proof}
+前補題により導分対を基底変更する．階数1では
+\(D_w\ne0,D_z=0\) とでき，階数0では両方が零である．
+一般に \(w'=w+\ell_w,z'=z+\ell_z\) とすると
+\begin{equation}
+\label{fcf-shear-curvature}
+ [z',w']=F-D_z(\ell_w)+D_w(\ell_z).
+\end{equation}
+従って階数1の主張を得る．階数2で
+\(F=f_{20}x^2+f_{11}xy+f_{02}y^2\) と書けば，
+\(w'=w+f_{02}y,z'=z-f_{20}x\) によって平方項が消える．
+
+逆向きのAS性は，既知のdouble extension定理の適用として示せる．
+実際，一般に可換な \(D_w,D_z\) と任意の \(F\in D_2\) に対して，
+式\eqref{fcf-relations}の代数は
+\begin{equation}
+\label{fcf-ore-presentation}
+ D[w;\mathrm{id},-D_w][z;\mathrm{id},\partial],
+ \qquad \partial|_D=-D_z,\quad\partial(w)=F
+\end{equation}
+という逐次Ore拡大である．第二の導分が第一の拡大に降りる条件は，
+関係 \(wa-aw+D_w(a)=0\) に \(\partial\) を作用させると
+\([D_w,D_z](a)=0\) となることから確認できる．
+これにより \(x^i y^j w^m z^n\) が基底となる．
+逆方向に生成元を動かしても最高項の係数は1なので，
+\(z^n w^m x^i y^j\) も基底となる．
+従って \(D\) の左右自由加群であり，両側で同じ二生成元 \(w,z\) を持つ
+double extensionである\cite[Definition~1.3]{ZZ09}．
+\(D\) は二次元AS正則であり，四つの生成元の次数は1なので，
+\cite[Theorem~0.1(a),(b)]{ZZ09}により14641型かつKoszulなAS代数となる．
+
+最後に \(x^2=y^2=0\) を加えると，四つの混合交換子は零となり，
+残る曲率は \(([xy]F)xy\) である．従って商の表示は正確に \(S(\delta)\) である．
+この逆構成では，二つの指定平方元が逐次正規であることを使っていない．
+\end{proof}
+
+\begin{proposition}[導分階数0の全indexed同型類]
+\label{fcf-rank-zero-isomorphism}
+命題\ref{fcf-complete-presentations}の階数0の族では，
+二つの代数がindexed同型であることと，二変数二次形式 \(F\) の階数が
+等しいことは同値である．従って代表は
+\[
+ F=0,\qquad F=x^2,\qquad F=xy
+\]
+の三つである．通常graded同型についても同じ結論となる．
+\end{proposition}
+
+\begin{proof}
+\(F\) の階数が等しければ，二変数の一定の基底変更と
+\(w\) の非零スカラー倍により通常graded同型が得られる．
+逆向きには左点集合を使う．左点 \(p\) の \(x,y\) 成分の少なくとも一つが
+非零なら，五つの交換関係から右点 \(q\) は \(p\) に比例し，
+最後の関係は \(F(p_x,p_y)=0\) となる．
+両成分が零なら混合交換式により \(q_x=q_y=0\) となり，
+最後の交換式が残る二成分の比例を与える．従って閉点集合は正確に
+\(V(F)\subset\mathbb P^3\) である．
+\(F=0\) では \(\mathbb P^3\)，階数1では一平面，階数2では二つの異なる平面となる．
+これらはindexed同型で保たれる次元と既約成分数で区別される．
+この議論は点スキームの重複構造の決定を必要としない．
+\end{proof}
+
+\begin{lemma}[階数2型の左点集合]
+\label{fcf-rank-two-points}
+\(H(\kappa)\) の二次関係の双線型化について，非零の相手を持つ
+左射影点の集合は，全ての \(\kappa\) で正確に
+\[
+ L_0=V(x,y),\qquad L_1=V(y,z),\qquad L_2=V(x,w)
+\]
+という三直線の和である．ここでは閉点集合のみを主張する．
+この三つの既約成分の中で，\(L_0\) は残る二直線の両方と交わる唯一のものである．
+相手の点は一意で，\(L_0\) 上は恒等写像，残る二直線上は
+\[
+ (a:0:c:0)\longmapsto(a:0:c+a:0),\qquad
+ (0:b:0:e)\longmapsto(0:b:0:e+b)
+\]
+で与えられる．
+\end{lemma}
+
+\begin{proof}
+左点を \(p=(a:b:c:e)\)，右点を \(q=(A:B:C:E)\) と書く．
+双線型方程式は
+\begin{gather*}
+ aB-bA=0,\quad aC-cA-aA=0,\quad bE-eB-bB=0,\\
+ aE-eA=0,\quad bC-cB=0,\quad eC-cE-\kappa aB=0.
+\end{gather*}
+\(ab\ne0\) なら最初と第四・第五式から \(q\) は \(p\) に比例するが，
+第二式がその比例係数を零にして矛盾する．
+\(a\ne0,b=0\) なら \(B=0\)，
+\(C=(c+a)A/a\)，\(E=eA/a\) であり，最後の式は \(eA=0\) となる．
+\(q\ne0\) より \(A\ne0\) なので \(e=0\) である．
+\(b\ne0,a=0\) も同様である．
+\(a=b=0\) では \((c,e)\ne(0,0)\) により \(A=B=0\)，
+\((C,E)\) は \((c,e)\) に比例する．これが全場合である．
+\end{proof}
+
+\begin{theorem}[階数2型の全indexed同型類]
+\label{fcf-rank-two-isomorphism}
+\[
+ \check H(\kappa)\cong\check H(\lambda)
+ \quad\Longleftrightarrow\quad \lambda=\kappa\ \text{または}\ \lambda=-\kappa .
+\]
+通常graded同型についても同じ必要十分条件が成り立つ．
+従ってこの族の同型類集合は \(\kappa^2\in\kk\) で分類される．
+商写像や \(U\) を保持することは同型の仮定に含めない．
+\end{theorem}
+
+\begin{proof}
+各矢空間上の同型を \(g_i\) とする．前補題の三直線と交点の配置から，
+\(g_i\) は \(L_0\) の零化空間 \(U\) を保ち，残る二直線を保つか交換する．
+相手点への対応が各直線を保つことから，この置換は \(i\) に依存しない．
+同時交換 \(x\leftrightarrow y,w\leftrightarrow z\) は
+\(\kappa\) を \(-\kappa\) に変えるので，まず全直線を保つ場合を考える．
+
+三直線の零化空間を保つため
+\[
+ g_i(x)=a_i x,\quad g_i(y)=b_i y,\quad
+ g_i(w)=p_i x+c_i w,\quad g_i(z)=q_i y+e_i z
+\]
+であり，\(a_i,b_i,c_i,e_i\ne0\) である．
+\([x,y]=[x,z]=[y,w]=0\) の像の係数を比較すると
+\begin{gather*}
+ a_i b_{i+1}=b_i a_{i+1},\\
+ a_i e_{i+1}=e_i a_{i+1},\quad
+ a_i q_{i+1}=q_i a_{i+1},\\
+ b_i c_{i+1}=c_i b_{i+1},\quad
+ b_i p_{i+1}=p_i b_{i+1}.
+\end{gather*}
+従って各 \(g_i\) を非零スカラーで割れば，六つの係数は全て一定になる．
+関係 \([x,w]=x^2\) と \([y,z]=y^2\) から
+\(c=a,e=b\) を得る．最後の関係の像は
+\(ab\lambda xy=ab\kappa xy\) なので \(\lambda=\kappa\) である．
+途中の係数比較はPBW基底によるので，\(\kappa=0\) でも成立する．
+逆に，恒等写像と上記の同時交換が二つの十分性を与える．
+これらは通常graded同型でもある．
+\end{proof}
+
+\begin{corollary}[全持上げの逐次Ore表示]
+\label{fcf-all-iterated-ore}
+四重直線商 \(S(\boldsymbol\delta)\) を持つ全ての四次元二項係数型AS代数は，
+次の通常graded代数のいずれかの \(\ZZ\)-代数とindexed同型である：
+\begin{enumerate}
+ \item \(Q_q\)，\(q\in\kk^*\setminus\{1,-1\}\)，または \(J\)
+  （定理\ref{fns-noncommutative-collapse}）．
+ \item \(\mathcal B(\alpha,\beta,\gamma)\)，\((\alpha,\beta,\gamma)\in\kk^3\)
+  （命題\ref{fsc-all-parameters-as}）．
+ \item 命題\ref{fcf-complete-presentations}の導分階数0，1，2の三表示．
+\end{enumerate}
+全ての表示は二次元AS平面に二つの次数一元を加えた逐次Ore拡大である．
+選んだ通常graded模型はdouble extensionでもあり，
+strongly noetherian，Auslander regular，Cohen--Macaulayなdomainとなる．
+\end{corollary}
+
+\begin{proof}
+回復した非退化な関係 \(r=a x^2+b y^2+g(xy-yx)\) を
+\(g\ne0,(a,b)\ne(0,0)\)，\(g=0\)，\(a=b=0\) の三場合に分けると，
+引用した三つの結果が全ての場合を尽くす．
+第一の場合は量子平面またはJordan平面への二つの通常の多項式拡大である．
+第三の場合は式\eqref{fcf-ore-presentation}である．
+第二の場合は可換平面 \(D=\kk[u,v]\) 上で
+\[
+ \begin{gathered}
+  D[w;\sigma][z;\tau,\partial],\qquad
+  \sigma(u)=-u,\quad\sigma(v)=v,\\
+  \tau|_D=\sigma,\quad\tau(w)=w,\quad\partial|_D=0,\qquad
+  \partial(w)=-\alpha u^2+\gamma v^2+\beta uv.
+ \end{gathered}
+\]
+と書ける．\(\sigma^2=1\) なので，\(wa=\sigma(a)w\) に
+\(\partial\) を作用させた残りは \(Fa-aF=0\) である．
+従って \(\partial\) は \(\tau\)-導分として正しく降りる．
+いずれの場合も両側のPBW基底と混合交換式を持つため，
+同じ二生成元による左右double extensionである．
+最後の性質は \cite[Theorem~0.1(a)]{ZZ09} の帰結である．
+\end{proof}
+
+\begin{corollary}[純二変数関係と三次成分による全候補の認識]
+\label{fcf-cubic-as-recognition}
+任意の両無限列 \(\boldsymbol\delta\) と六次元関係空間
+\(R_i\subset Q_i\) について，\(A=T_{\ZZ}(V_i)/(R_i)\) とする．
+\(A\) が四次元二項係数型AS正則であるための必要十分条件は，
+全ての \(i\) で次の三条件が成立することである：
+\[
+ \dim(R_i\cap U_i\otimes U_{i+1})=1,\qquad
+ \det(r_i)\ne0,\qquad \dim A_{i,i+3}=20.
+\]
+ここで \(r_i\) は第一の一次元空間の非零生成元を表す二次双線型行列である．
+\(r_i=a_i x^2+b_i y^2+g_i(xy-yx)\) と書けば，第二条件は
+\(a_i b_i+g_i^2\ne0\) である．
+双対の次数4，5や最高次数Frobenius対合はこの判定の入力に含めない．
+\end{corollary}
+
+\begin{proof}
+必要性は定理\ref{fdf-frobenius-binary-rank}，
+系\ref{fdf-binary-nondegenerate}とAS代数の三次元数による．
+逆向きでは，定理\ref{fbr-rank-five-rigidity}の証明を用いる．
+そこで \(A^!_{i,i+5}=0\) を使ったのは，三次元数から一定と分かった
+純二変数関係が純平方である場合を排除する箇所だけである．
+今回は関係行列の非退化性がこれを排除する．
+従って，同じ重み別三次元数の比較により関係線が一定となり，
+混合補正は定常な導分，曲率は非対称型で定常，対称型で定常成分と
+交代成分の和となる．商の母数 \(\delta_i\) も一定である．
+補題\ref{ffp-triangular-pbw}により，全次数のPBW基底が得られる．
+
+続いて定理\ref{fns-noncommutative-collapse}の内的導分消去，
+系\ref{fli-all-fourfold-lifts-one-period}の対称型のshear，
+命題\ref{fcf-complete-presentations}の可換導分対の整理を，
+得られた関係に直接適用する．これらの係数計算に先行するAS性は不要であり，
+必要なのは今得た非退化な二変数関係，三次剛性とPBW基底だけである．
+従って系\ref{fcf-all-iterated-ore}に列挙した模型のいずれかと同型になる．
+各模型のAS性は双対の直接計算または既知のdouble extension定理から
+独立に証明済みなので，結論を得る．この順序では認識したい代数の
+Frobenius性を途中で仮定していない．
+\end{proof}
+
+\begin{corollary}[固定周期のAS locusの局所閉性]
+\label{fcf-locally-closed-as-locus}
+固定周期 \(p\) の \(\delta_i\) と
+\(R_i\in\operatorname{Gr}(6,Q_i)\) を入力する候補空間上で，
+AS locusは有効な局所閉集合である．具体的には，純二変数関係の次元1と
+非退化性を課す開集合上で，関係挿入写像
+\[
+ (R_i\otimes V_{i+2})\oplus(V_i\otimes R_{i+1})
+ \longrightarrow V_i\otimes V_{i+1}\otimes V_{i+2}
+\]
+の \(64\times48\) 行列の全 \(45\times45\) 小行列式を零とすればよい．
+\end{corollary}
+
+\begin{proof}
+\(Q_i\to Q_i/T\) の標的は五次元なので，
+\(\dim(R_i\cap T)=1\) は制限写像の階数5という開条件である．
+その上で核は直線束となり，二次関係の行列式の非消滅も開条件である．
+この開集合上では，定理\ref{fbr-rank-five-rigidity}の証明の
+重み別上界から常に \(\dim A_{i,i+3}\leq20\) である．
+従って挿入行列の階数は44以上であり，45次小行列式の消滅は
+正確に階数44，すなわち \(\dim A_{i,i+3}=20\)，を課す．
+前系を適用する．Grassmannの標準chart上の有限行列で全条件を計算できる．
+\end{proof}
+
+同じ三次認識と局所閉性は，並行する公開研究資料 \texttt{nc-p3} の
+固定版1681f359の定理\texttt{thm:fourfold-line-cubic-recognition}にも
+記載されている\cite{NCP3Fourfold2026}．本節では全Ore表示を経由する独立の証明を与えた．
+この比較は，双対Frobenius条件のみを用いる定理\ref{ffp-finite-frobenius-as}を
+否定するものではない．三次認識では代わりに純二変数関係の階数と
+非退化性を直接検査する．一般四次元候補のKoszul性が三次までで決まることや，
+任意の有限認識に対する最小の幅を主張しているのではない．
+
+この全表示の尽くし上げと，全表示間の同型の分離は別の問題である．
+特に導分階数1の族における商を忘れたindexed同型，
+および異なる表示枝の間の重複については，ここでは全分類を主張しない．
+また，導分階数は指定した二変数部分に依存し，それを先に
+代数の内在的不変量として使わない．
+実際，Jordan模型 \(J\) の生成元を \((u,v,w,z)\) とすると，
+\((x',y',w',z')=(u,w,v,z)\) は，可換二変数部分 \(\langle x',y'\rangle\) と
+\(D_{w'}=-{x'}^2\partial_{x'},D_{z'}=0,F=0\) を持つ階数1の表示を与える．
+従って異なる表示枝の重複は実際に存在する．
+Zhang--Zhangの26族の一覧もtrimmed dataの分類であり，
+逐次Ore型を含むこの同型問題の解答としては用いない
+\cite[Theorem~0.1(c) and Introduction]{ZZ09}．

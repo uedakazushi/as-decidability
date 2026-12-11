@@ -1,0 +1,296 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-11 / v0.30
+\subsection{非可換な二生成元部分を持つ非対称枝の標準形}
+\label{fns-section}
+
+四重直線商の全持上げを分類するには，一周期化した後にも残る
+二つの導分と曲率を整理する必要がある．本節では，二生成元関係が
+非対称かつ非可換である枝では，それらを全て消去できることを示す．
+以下は代数閉体\(\kk\)の標数が零の場合の主張である．
+同型は指定商を忘れたindexed同型であり，商の生成矢を恒等で保つ同型ではない．
+二生成元代数そのものの導分・自己同型の計算を新規な結果とは扱わず，
+四重直線への持上げに対する尽性と\(\delta=0\)の制約を区別する．
+後者の既出性は未確認である．
+
+\begin{lemma}[一次導分の内的性と二次中心]
+\label{fns-inner-derivations}
+\(D_q=\kk\langle u,v\rangle/(vu-quv)\)，\(q\in\kk^*\setminus\{1\}\)，
+とする．全ての次数1の導分は
+\[
+ D(u)=buv,\qquad D(v)=euv,\qquad
+ D(a)=[a,\ell],\quad
+ \ell=\frac{e}{q-1}u+\frac{b}{1-q}v
+\]
+と書ける．\(q^2\ne1\)なら\(Z(D_q)_2=0\)である．
+
+また\(D_J=\kk\langle u,v\rangle/(vu-uv-u^2)\)に対し，
+\(D(u),D(v)\in\langle u^2,v^2\rangle\)を満たす次数1の導分は
+\[
+ D(u)=a u^2,\qquad D(v)=d u^2,\qquad
+ D(b)=[b,du-av]
+\]
+と書ける．この場合も\(Z(D_J)_2=0\)である．
+\end{lemma}
+
+\begin{proof}
+量子型では
+\[
+ D(u)=a u^2+buv+cv^2,\qquad
+ D(v)=d u^2+euv+fv^2
+\]
+と書く．\(D(vu-quv)\)の\(u^3,u^2v,uv^2,v^3\)の係数は
+\[
+ (1-q)d,\quad q(q-1)a,\quad q(q-1)f,\quad(1-q)c
+\]
+である．従って\(a=c=d=f=0\)となり，表示した内的導分の式を得る．
+この議論は\(q\)が1以外の1の冪根であっても成立する．
+\(h=A u^2+Buv+Cv^2\)について
+\[
+\begin{aligned}
+ [h,u]&=(q-1)B u^2v+(q^2-1)Cuv^2,\\
+ [h,v]&=(1-q^2)A u^2v+(1-q)Buv^2
+\end{aligned}
+\]
+なので，\(q^2\ne1\)なら二次中心は零である．
+
+Jordan型でも同じ六係数を使って導分を表示すると，
+\(D(vu-uv-u^2)\)の係数は
+\[
+ -b-2c+e+2f,\qquad-b-2c+2f,\qquad-2c,\qquad0
+\]
+である．従って\(b=2f,c=e=0\)となる．仮定の所属条件は\(b=e=0\)なので，
+\(f=0\)も従い，\(D(u)=a u^2,D(v)=d u^2\)を得る．
+\([u,du-av]=a u^2\)，\([v,du-av]=d u^2\)である．
+最後に
+\[
+ [h,u]=(B+2C)u^3+2Cu^2v,\qquad
+ [h,v]=-2Au^3-Bu^2v
+\]
+より，Jordan型でも二次中心は零となる．
+\end{proof}
+
+\begin{theorem}[非可換・非対称枝の全標準形]
+\label{fns-noncommutative-collapse}
+任意の両無限列\(\boldsymbol\delta\)について，
+\(S(\boldsymbol\delta)\)への四次元二項係数型AS持上げ\(A\)を考える．
+定理\ref{ffp-finite-frobenius-as}で回復される二生成元関係を
+\[
+ r=a x^2+b y^2+g(xy-yx),\qquad g\ne0,\qquad(a,b)\ne(0,0)
+\]
+とする．このとき\(\delta_i=0\)が全位置で成立する．
+さらに，位置に依存しない二生成元の基底変更と
+\(w,z\)への一次shearによって，\(A\)は次のいずれかの通常graded代数に
+付随する\(\ZZ\)-代数となる．
+\begin{enumerate}
+ \item \(ab\ne0\)の場合：
+ \[
+  Q_q=D_q\otimes\kk[w,z],\qquad q\in\kk^*\setminus\{1,-1\}.
+ \]
+ \item \(ab=0\)の場合：
+ \[
+  J=D_J\otimes\kk[w,z].
+ \]
+\end{enumerate}
+逆に，全ての上記標準形は\(S(0)\)へのAS持上げとして実現する．
+指定商の二次核の正規性は仮定しない．
+\end{theorem}
+
+\begin{proof}
+定理\ref{fbr-rank-five-rigidity}と系\ref{fdf-binary-nondegenerate}により，
+二生成元関係の係数行列は非退化で，\(D=T(x,y)/(r)\)は
+量子平面またはJordan平面となる．\(g\ne0\)なので全関係は定常であり，
+\[
+ [a,s]=D_s(a)\quad(a\in U,\ s=w,z),\qquad[z,w]=F,
+ \qquad D_s(U)\subset T/(r),\quad F+\delta xy\in T/(r)
+\]
+という表示を持つ．ここで\(T=\langle x^2,y^2,xy-yx\rangle\)であり，
+\(\delta_i=\delta\)は既に一定である．
+PBW基底により，\(D\)は\(A\)の部分代数として忠実に入る．
+
+\(ab\ne0\)なら，補題\ref{fbr-binary-intertwiners}の座標で
+\(D=D_q\)，\(q\ne0,1,-1\)，となる．前補題より，各\(D_s\)は
+\(D_s(a)=[a,\ell_s]\)，\(\ell_s\in U\)，と書ける．
+\(ab=0\)の場合は\(x,y\)を交換して\(a\ne0,b=0\)としてよい．
+\(u=x,v=(g/a)y\)と置くと\(vu-uv=u^2\)，
+\(T/(r)=\langle u^2,v^2\rangle\)である．従ってこの場合も
+前補題の所属条件が成立し，両導分は同じ形の内的導分となる．
+
+\(s'=s-\ell_s\)と置けば，\(u,v\)は\(w',z'\)と交換する．
+また
+\[
+ [z',w']=F-[\ell_z,\ell_w].
+\]
+実際，\([z,\ell_w]=[\ell_z,w]=[\ell_z,\ell_w]\)を代入すればよい．
+右辺は\(D_2\)に属し，左辺は\(u,v\)と交換するため，
+前補題の二次中心の消滅から零となる．従って
+\(A\cong\check{(D\otimes\kk[w',z'])}\)である．
+
+ここで\([\ell_z,\ell_w]\)は元の\(x,y\)による交換子の定数倍なので，
+\(T/(r)\)に属する．従って\(F\in T/(r)\)である．
+\(U^{\otimes2}\)上の線型形式
+\[
+ L(x^2)=L(y^2)=0,\qquad L(xy)=L(yx)=1
+\]
+は\(T\)を消し，\(D_2\)へ降りる．\(F+\delta xy\in T/(r)\)へ適用すると
+\(\delta=0\)が従う．この結論はshearが商の指定生成矢を保つことを必要としない．
+
+逆に\(Q_q\)では\(x=u+v,y=u-v\)と取り，
+\[
+ vu-quv=\frac{1-q}{4}(x^2-y^2)
+        +\frac{1+q}{4}(xy-yx)
+\]
+と書く．\(q\ne-1\)なので，さらに\(x^2=y^2=0\)を課した商は
+正確に\(S(0)\)となる．\(J\)では\(u^2=v^2=0\)を課せば同じ商を得る．
+
+AS性も直接確認できる．二生成元の一つの書換え\(vu\)には自己重なりがなく，
+両平面は二次PBWである．量子型の二次双対は
+\(U^2=V^2=0,\ UV+qVU=0\)，Jordan型の二次双対は
+\(V^2=0,\ U^2+VU=UV+VU=0\)で与えられる．
+いずれも次元列\((1,2,1,0)\)を持ち，\(VU\)を最高次数の基底に取った積対合は
+それぞれ
+\[
+ \begin{pmatrix}0&-q\\1&0\end{pmatrix},\qquad
+ \begin{pmatrix}-1&-1\\1&0\end{pmatrix}
+\]
+となり非退化である．多項式変数\(w,z\)を加えた双対は二変数外積代数との
+次数付きテンソル積なので，四次元のFrobenius対合を持つ．
+PBW--Koszul性とこの対合から，要求された四次元AS性を得る．
+\end{proof}
+
+\begin{corollary}[固定商表示上の六母数chart]
+\label{fns-six-parameter-chart}
+前定理の枝で\(r\)を\(g\)で割り，
+\[
+ r=a x^2+b y^2+c,\qquad c=xy-yx,
+ \qquad (a,b)\ne(0,0),\quad ab+1\ne0
+\]
+と正規化する．固定した生成矢\(x,y,w,z\)について，この枝の全AS関係空間は
+\[
+ (a,b,p_w,q_w,p_z,q_z)
+ \in\{(a,b)\in\kk^2:(a,b)\ne(0,0),\ ab+1\ne0\}\times\kk^4
+\]
+によって重複なく表示される．その六関係は
+\begin{equation}
+\label{fns-six-parameter-relations}
+\begin{gathered}
+ a x^2+b y^2+c=0,\\
+ [x,s]=q_s c,\qquad [y,s]=-p_s c\quad(s=w,z),\\
+ [z,w]=(p_zq_w-q_zp_w)c.
+\end{gathered}
+\end{equation}
+全ての表示は\(S(0)\)へのAS持上げとなる．この母数表示は固定生成矢に対する
+関係空間の表示であり，商を忘れた同型類の重複を除くものではない．
+\end{corollary}
+
+\begin{proof}
+二生成元関係の行列は
+\(\begin{psmallmatrix}a&1\\-1&b\end{psmallmatrix}\)なので，非退化条件は
+\(ab+1\ne0\)である．前定理の\(\ell_s\)を元の座標で
+\(\ell_s=p_sx+q_sy\)と書けば，表示した混合関係と曲率式を得る．
+逆にこの六関係から\(s'=s-\ell_s\)とすれば，
+\(D\otimes\kk[w',z']\)になるので前定理のAS性が適用できる．
+全関係は\(Q_0\)に入り，\(x^2=y^2=0\)を追加した商は\(S(0)\)である．
+
+関係空間から\(R\cap U^{\otimes2}=\kk r\)を回復し，\(c\)の係数を1と
+正規化すれば\(a,b\)は一意である．\((a,b)\ne(0,0)\)なので
+\(\overline c\ne0\) in \(D_2\)であり，混合関係の\(D_2\)での像から
+\(p_w,q_w,p_z,q_z\)も一意に回復できる．
+\end{proof}
+
+\begin{proposition}[量子標準形の全indexed同型]
+\label{fns-quantum-indexed-isomorphisms}
+\(q,q'\in\kk^*\setminus\{1\}\)とする．次は同値である．
+\[
+ \check Q_q\cong\check Q_{q'}\text{ as indexed algebras},
+ \qquad Q_q\cong Q_{q'}\text{ as graded algebras},
+ \qquad q'=q\text{ or }q'=q^{-1}.
+\]
+さらに全てのindexed同型は，各矢空間上の任意の非零スカラーを除けば，
+位置に依存しない\(P\oplus M\)である．ここで
+\(P:U\to U\)，\(M:W\to W\)は可逆であり，
+\(P\)は\(q'=q\)の場合の対角写像，または\(q'=q^{-1}\)の場合の反対角写像である．
+この命題には境界\(q=-1\)も含む．
+\end{proposition}
+
+\begin{proof}
+\(p=(a:b:c:e)\)を\((u,v,w,z)\)の双対座標とする．
+左点集合の被約な閉点集合は
+\[
+ X(Q_q)=H_u\cup H_v\cup L_U,
+ \qquad H_u=\{a=0\},\ H_v=\{b=0\},\ L_U=\{c=e=0\}.
+\]
+実際，\((c,e)\ne(0,0)\)なら混合交換式と\([z,w]=0\)が隣接点を
+\(p\)に比例させ，残る関係が\((1-q)ab=0\)を与える．
+\((c,e)=(0,0)\)なら，隣接点も\(L_U\)上にあり，二生成元の一つの
+双線型関係は常に一つの非零な隣接点を持つ．
+
+二つの二次元既約成分の交わり\(L_W=H_u\cap H_v\)は内在的に回復できる．
+従って，その零化空間\(U\)を保つ同型の一次部分は
+\[
+ g_i=\begin{pmatrix}P_i&N_i\\0&M_i\end{pmatrix}
+ \quad\text{on }U\oplus W
+\]
+となる．四つの混合交換式の\(U\otimes W,W\otimes U\)成分を比べると
+\(P_i\otimes M_{i+1}=P_{i+1}\otimes M_i\)である．
+従って位置別非零スカラーで割ることにより\(P_i=P,M_i=M\)とできる．
+
+\(s\in W\)を固定し\(N_i(s)=p_i u+t_i v\)と置く．
+混合式の残りは\(aN_{i+1}(s)=N_i(s)a\)，\(a=u,v\)，なので
+\[
+ p_{i+1}=p_i,\qquad t_{i+1}=q't_i,\qquad
+ q'p_{i+1}=p_i,\qquad t_{i+1}=t_i.
+\]
+\(q'\ne1\)より\(N_i=0\)となる．
+\(P(u)=a u+bv,P(v)=c u+dv\)と書き，二生成元関係を移すと
+\[
+ (1-q)ac=0,\quad(1-q)bd=0,\quad
+ ad(q'-q)+bc(1-qq')=0.
+\]
+可逆性と\(q\ne1\)から\(P\)は対角または反対角となり，それぞれ
+\(q'=q\)，\(q'=q^{-1}\)を得る．逆は各生成元への代入で確認できる．
+\end{proof}
+
+\begin{proposition}[Jordan標準形のindexed自己同型と枝の分離]
+\label{fns-jordan-indexed-isomorphisms}
+\(J\)は\(Q_q\)，\(q\ne1\)，のいずれともindexed同型でない．
+\(\check J\)の全indexed自己同型は，各矢空間上の任意の非零スカラーを除けば，
+位置に依存しない通常graded自己同型
+\[
+ u\longmapsto a u,\qquad
+ v\longmapsto a v+b u+n,\qquad
+ (w,z)\longmapsto M(w,z),
+ \qquad a\ne0,\ n\in W,\ M\in\operatorname{GL}(W)
+\]
+で与えられる．
+\end{proposition}
+
+\begin{proof}
+前証明と同じ双線型計算から
+\[
+ X(J)=H_u\cup L_U
+\]
+を得る．\(W\)成分が非零なら隣接点は比例し，Jordan関係が\(a^2=0\)，
+すなわち閉点上で\(a=0\)，を与える．\(W\)成分が零なら
+\(L_U\)上の一つの非零線型式だけが隣接点を制約する．
+これは\(Q_q\)の二平面と一直線からなる集合と異なるので，前半が従う．
+
+唯一の平面成分\(H_u\)の零化空間は\(\kk u\)，唯一の直線成分\(L_U\)の
+零化空間は\(W\)であり，いずれも自己同型で保たれる．従って
+\[
+ g_i(u)=a_i u,\quad
+ g_i(v)=b_i u+c_i v+n_i,\quad
+ g_i|_W=M_i,\qquad n_i\in W
+\]
+と書ける．\([u,W]=0\)から\(a_iM_{i+1}=a_{i+1}M_i\)となるので，
+位置別スカラーを除いて\(a_i=a,M_i=M\)とできる．
+\([v,W]=0\)の\(uW,vW,\operatorname{Sym}^2W\)成分を比較すると，
+それぞれ\(b_i,c_i,n_i\)も一定となる．
+最後にJordan関係の像は\(a(c-a)u^2\)なので，\(c=a\)である．
+逆に表示した全ての写像は六関係を保ち，可逆である．
+\end{proof}
+
+以上は非可換・非対称枝を完全に分類するが，二生成元関係が可換である枝や
+対称枝を含めた全持上げの同型類を自動的に分離する主張ではない．
+特に，指定商や二次核を保つ同型の分類は，ここでの商を忘れた分類と別である．
+\path{code/verify_fourfold_nonsymmetric_forms.py}は，導分の係数行列，二次中心，
+曲率消去の符号，二生成元座標変更，同型の係数式を厳密記号計算で確認する．

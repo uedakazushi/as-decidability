@@ -1,8 +1,8 @@
 # 原稿と組版
 
-2026-12-11 / v0.29
+2026-12-11 / v0.30
 
-主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域と一周期性、明示的な交代族の同型類を決定した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
+主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、一般次元の有限認識・有効分類の問題と、そのための有限証明書を扱う。四重直線商を持つ全候補では、正規性を仮定せず有限Frobenius条件とAS性の同値を証明し、全持上げの存在域・一周期性・逐次Ore表示、対称枝と可換導分階数0/2の全族内同型を決定した。純二変数関係と三次成分による局所閉な認識も独立に証明した。明示的なKlein一変数族の全AS locus、最小認識幅、族内のindexed・shift同型類も保持する。一般次元の全対象の有限認識や、全四次元候補の被覆は未解決である。
 
 ## 四重直線商の有限認識と同型分類
 
@@ -23,6 +23,20 @@ python3 code/verify_fourfold_lift_isomorphisms.py --output build/fourfold-lift-i
 任意次数へのPBW結論、有限Frobenius条件からの全階数定理、任意indexed同型の尽くし上げは本文の証明である。これらのコードが任意の関係空間を入力する汎用認識CLIを実装したという意味ではない。既知のDiamond LemmaとKoszul--Frobenius対応、および本稿の具体的証明の関係は [文献比較](../research/LITERATURE.md) に記す。具体的な認識・分類の新規性は未確認である。
 
 既存の `fourfold-normal-lifts.tex` は商の周期と横断チャート、`fourfold-binary-rigidity.tex` は純二変数関係一本の全層での非周期剛性と交代AS族、`fourfold-dual-normal-obstruction.tex` は正規二切断による別証明と低次数の一次零積障害を担う。これらの有効な証明と検算を保持する。後二節の再現は `python3 code/verify_fourfold_binary_rigidity.py --certificate-json build/fourfold-binary-rigidity-certificate.json`、`python3 code/verify_fourfold_dual_normal_obstruction.py --certificate-json build/fourfold-dual-normal-obstruction-certificate.json`。全て主原稿の一部であり、独立論文ではない。
+
+## 全Ore表示と境界を含む同型分類
+
+[非対称非可換型](sections/fourfold-nonsymmetric-forms.tex)はδ=0、量子平面・Jordan平面への二変数多項式拡大、固定座標の六母数chart、全indexed同型と自己同型を扱う。[対称型](sections/fourfold-symmetric-classification.tex)は三係数族C(α,β,γ)のAS性を明示双対で証明し、正規一次矢対からUを回復して全indexed類A¹⊔四点を決定する。選んだ通常graded模型Bの類はA¹⊔六点であり、二つのrank一境界だけが二分される。
+
+[可換型と認識](sections/fourfold-commutative-forms.tex)は二導分の五小行列式、階数0三類、階数2H(κ)のκ²分類、全持上げの逐次Ore表示を証明する。純二変数関係一本・非退化・A₃=20 iff ASを全Ore模型で証明し、固定周期のAS locusを局所閉と記述する。同じ三次判定が先に保存されたnc-p3固定版も引用し、本稿への独立の証明経路として整理する。導分階数1・全表示間同型は未解決で、Jordan型が階数1にも現れる実際の重複を明記する。ZZ09からの強Noether等の性質と具体的分類の新規性を区別する。
+
+```sh
+python3 code/verify_fourfold_nonsymmetric_forms.py
+python3 code/verify_fourfold_symmetric_classification.py
+python3 code/verify_fourfold_commutative_forms.py
+```
+
+全三節は主原稿の一部であり、別の論文ではない。全次数証明と任意同型の尽くし上げは本文による。有限コードは普遍係数恒等式・対合・同型式の検算であり、形式証明ではない。
 
 ## 曲線による一様認証
 

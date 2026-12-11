@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月11日\quad v0.29}
+\date{2026年12月11日\quad v0.30}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -73,7 +73,14 @@ AS正則性の必要十分条件となる．平方零二矢の積の零化子商
 三次元数20と四つの重なりから全次数のPBW性を導く．
 持上げの存在域は差分係数が一定である範囲に等しく，切断の正規性や表示の周期性は不要である．
 全ての持上げはindexed同型で一周期化できる．
-交代補正を持つ明示二係数族の同型類集合は射影直線と一点の非交和となる．
+さらに全持上げを二次元AS平面上の逐次Ore表示で尽くす．
+非対称非可換型は量子平面またはJordan平面への二変数多項式拡大となり，
+指定商の差分は零に限られる．対称型の全indexed同型類は
+アフィン直線と四点の非交和であり，選んだ一周期模型の通常graded同型類とは異なる．
+可換型では二つの導分の可換条件を五小行列式で記述し，
+導分階数零と二の全族内同型を決定する．導分階数一と全表示間の同型分離は残る．
+また，純二変数関係の次元と非退化性を直接入力すれば，三次元数20だけで
+AS性を認識でき，固定周期のAS locusは有効な局所閉集合となる．
 また，速い小行列式条件も通過する三成分巡回の非Koszul切断環を構成し，
 内部次数五の非境界Koszul cycleを明示する．
 
@@ -594,7 +601,33 @@ Jordan平面と二変数多項式環の積では，指定pencil \((x^2,y^2)\) �
 全indexed同型を尽くし上げ，同型類集合を
 \(\mathbb P^1(\kk)\sqcup\{*\}\) と決定する
 （定理\ref{fli-indexed-classification}，系\ref{fli-graded-classification}）．
-これは明示族の分類であり，四重直線への全持上げの同型分類は残る．
+この明示族を含む対称枝全体では，次数二の乗法から二生成元部分を回復し，
+全indexed同型類を \(\mathbb A^1(\kk)\sqcup\{\mathrm R_0,\mathrm R_1,\mathrm N,\mathrm O\}\)
+と決定する（系\ref{fsc-indexed-classes}）．従来の明示族の外に二つの境界類が残り，
+その選んだ一周期模型では通常graded同型とindexed同型が一致しない
+（系\ref{fsc-graded-classes}）．
+
+非対称非可換な二生成元部分では，導分の内的性と二次中心の消滅から，
+全持上げが量子平面またはJordan平面への二変数多項式拡大となる．
+この枝では指定商の母数は \(\delta=0\) であり，量子母数は
+\(q\leftrightarrow q^{-1}\) を除いてindexed同型を分離する
+（定理\ref{fns-noncommutative-collapse}，命題\ref{fns-quantum-indexed-isomorphisms}）．
+可換型では二つの導分の可換条件が五小行列式の消滅と同値となり，
+導分階数2の全持上げは \(H(\kappa)\) に帰着する．
+その全indexed同型条件は \(\kappa'=\pm\kappa\) である
+（定理\ref{fcf-rank-two-isomorphism}）．階数0は曲率の階数で三類となる．
+これらにより全持上げを逐次Ore模型で尽くす
+（系\ref{fcf-all-iterated-ore}）が，導分階数1と異なる表示間の全同型分離は残る．
+その全模型のAS性を独立に証明することで，純二変数関係一本・非退化・
+\(\dim A_3=20\) だけを入力する三次認識も得る
+（系\ref{fcf-cubic-as-recognition}）．固定周期では関係線の開集合上で
+\(64\times48\) 行列の全45次小行列式がAS locusを切り出し，
+全候補空間内で局所閉となる（系\ref{fcf-locally-closed-as-locus}）．
+同じ判定が並行する \texttt{nc-p3} の固定公開版にあることも明記し，
+本稿の全Ore模型による独立証明とそのRees変形による証明を区別する\cite{NCP3Fourfold2026}．
+模型のstrongly noetherian・Auslander regular・Cohen--Macaulay性は，
+double extensionの既知定理\cite[Theorem~0.1(a),(b)]{ZZ09}の帰結として用いる．
+同論文の26族の一覧はtrimmed dataを対象とし，今回の全同型分類の代用にはならない．
 
 証明書を忘れた像と指定候補族内の補集合は有効可構成であるが，
 補集合を非ASとは結論しない．特に二次族の周期制約は残り，
@@ -863,6 +896,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/fourfold-dual-frobenius}
 \input{sections/fourfold-frobenius-pbw}
 \input{sections/fourfold-lift-isomorphisms}
+\input{sections/fourfold-nonsymmetric-forms}
+\input{sections/fourfold-symmetric-classification}
+\input{sections/fourfold-commutative-forms}
 \input{sections/klein-elliptic-recognition}
 \input{sections/klein-bivariate-recognition}
 \input{sections/central-base-change}

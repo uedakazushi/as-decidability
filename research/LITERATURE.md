@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-11 / v0.29。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-11 / v0.30。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## Ajitabh–Smith–Zhang (1999)：正規正則元とReesの補題
 
@@ -10,7 +10,7 @@ K. Ajitabh, S. P. Smith, J. J. Zhang, *Injective resolutions of some regular rin
 
 四重直線族のPicard作用による二段シフト同型域、正規性を仮定しない全AS持上げの対角存在域、および三成分巡回の明示非境界cycleは本文で直接証明する。四重直線の全持上げの現行認識は次項にまとめる。これらの正確な族・cycleが先行研究にないことの確認は未完である。後者のH₃,₅は右Koszul複体のホモロジーであり、Tor群と追加同定した先行結果として引用しない。
 
-## 四重直線の全持上げの有限認識・一周期化・明示族分類
+## 四重直線の全持上げの有限認識・Ore表示・同型分類
 
 [fourfold-dual-frobenius.tex](../papers/sections/fourfold-dual-frobenius.tex) の `fdf-frobenius-binary-rank` は、S(δ)の双対の任意の二次二切断が146410型Frobeniusなら、純二変数関係が全位置で一本となることを証明する。切断の正規性と表示の周期性は要求しない。二つの平方零一次族W,Zの積η=WZ、完全な中間次数対合、ηの零化子商、一次元矢の商が与える二次性と有限性の矛盾、混合二次対合を用いる。これらは本稿内の直接証明であり、一般のAS代数の整域性や、別研究の未監査の全分類を入力しない。`fdf-binary-nondegenerate` は唯一の二生成元関係の係数行列の非退化性も与える。
 
@@ -21,6 +21,19 @@ K. Ajitabh, S. P. Smith, J. J. Zhang, *Injective resolutions of some regular rin
 [fourfold-lift-isomorphisms.tex](../papers/sections/fourfold-lift-isomorphisms.tex) の `fli-all-fourfold-lifts-one-period` は、非退化な二生成元関係と三次剛性から、全AS持上げが通常graded代数のZ代数にindexed同型となることを示す。対称関係の場合には混合導分を明示した内的導分で消し、位置別の符号で交代係数を一周期化する。外部のtwist分類定理を仮定しない。明示族A(d,η)については左点集合から二生成元部分を回復し、混合shearを消して任意のindexed同型を尽くす。`fli-indexed-classification` と `fli-graded-classification` は、非零母数の不変量[d²:η²]と原点に対応する一つの同型類により、この族のindexed同型類と一周期模型の通常graded同型類をそれぞれP¹(ℂ)⊔{*}として記述する。これは同型類集合の分類であり、moduli scheme・stackの同値でも、全持上げの同型分類でもない。指定した商写像を恒等で固定する場合と、核だけを保つ場合も区別する。
 
 非周期な三次剛性、対称関係でだけ残る交代補正、交代AS族と正規正則列の証明も保持する。全候補の有限認識、全持上げの存在域・一周期化、明示族の同型分類という正確な組合せについて、同一の既出結果の有無と新規性は未確認である。先行研究調査の完了や優先権の確定を意味しない。
+
+
+### Zhang–Zhang (2009)：double extensionの既知構造定理
+
+James J. Zhang and Jun Zhang, *Double extension regular algebras of type (14641)*, Journal of Algebra 322 (2009), no.2, 373–409, DOI [10.1016/j.jalgebra.2009.03.041](https://doi.org/10.1016/j.jalgebra.2009.03.041)、[arXiv:0712.2550v1](https://arxiv.org/pdf/0712.2550)。Theorem 0.1(a)(b)（PDF p.2）とDefinition 1.3（pp.4–5）を直接確認した。二次元AS正則代数のdouble extensionで四つの次数1元によって生成されるconnected graded代数は、strongly noetherian・Auslander regular・Cohen–Macaulayなdomainで14641型Koszulとなる。本稿の全持上げの一周期模型は左右PBW基底と双方向の混合式からdouble extensionであり、この既知定理を正確に適用する（`fcf-all-iterated-ore`）。任意のiterated Ore代数を条件なしにdouble extensionと呼んでいるのではない。
+
+同論文の26族はtrimmed dataと一部の非Ore型の分類であり、一般のtailや導分を含む全double extensionの同型類を分類したものではない（Theorem 0.1(c)とIntroduction）。今回の対称境界の全indexed同型や可換階数2のκ²分類は、その一覧から引用せず直接証明する。二次元量子平面・Jordan平面やその導分の一般理論自体は既知であり、新しい代数族の発見を主張しない。
+
+### nc-p3の並行結果との固定出典比較
+
+[main1681f359](https://github.com/uedakazushi/nc-p3/tree/1681f35995d5d6b9c506080816a6731b89d7a8d4)、`sections/global_component_coverage.tex` の `thm:fourfold-line-cubic-recognition` は、任意両側列δと六関係R⊂Qに対し、純二変数関係一本・非退化・三次元数20とAS性の同値、固定周期での局所閉性を証明する。必要性には本稿の固定v0.29の双対階数定理、十分性にはPBW Rees変形と対合の開性を用いる。今回、定理文と全証明を確認した。本稿 `fcf-cubic-as-recognition` は同じ判定へ全Ore模型から至る独立証明であり、新しくnc-p3で発見した適用として報告しない。同じ固定版の `thm:fourfold-nonsymmetric-quantum-stratum` もδ=0・六母数chart・量子/Jordan分類と量子成分所属を保持する。本稿はその成分分類やas4入力を依存に持たず、全indexed自己同型を直接計算する。量子成分への所属を本稿の独立な新成果に数えない。
+
+対称型CのA¹⊔四点、選んだ一周期Bのgraded類A¹⊔六点、可換階数0/2の全族内同型、全Ore表示による認識の正確な組合せについて新規性は未確定である。既知原理・並行結果・本稿の独立証明を分け、全rank1同型や枝間重複の解決を先取りしない。
 
 ## Etingof (2016)：中心の付値とPoisson障害
 
