@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.63。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.64。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 色付きの候補と片側の完全性
+
+[色の出現数と積](../papers/sections/color-forcing.tex) は既出の指標行列式と純色の周期の議論を用いる。一辺での重みの判定の四次元への適用は、nc-p3 [固定版の二重みの窓](https://github.com/uedakazushi/nc-p3/blob/8004066715349b6e5b499d07fa96bd21485eed61/sections/binary_torus_windows.tex) の thm:binary-torus-windows と重複する範囲がある。同定理は全位置で二重み以下の作用を仮定して通常表示やチャートを分類する。cf-edge は一辺の片方での重みから全位置へ移す。こちらの証明にその分類は使わない。[片側の完全性](../papers/sections/color-perfect.tex) では二重次数を固定した両側bar複体のスペクトル列を用いる。一般のAS正則環がcoherentであるという外部入力は使わない。
 
 ## 閉軌道での正則性と認識
 

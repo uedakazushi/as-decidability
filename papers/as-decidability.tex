@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.63}
+\date{2026年12月12日\quad v0.64}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -125,6 +125,9 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 一般次元で，各純色の閉軌道極限が正則なら，全順序の積のアフィン軌道閉包全体が
 正則となることを示す．全正則点でこの閉包条件が成立する次元では，
 閉軌道に限った有限認識から全点の有限認識へ検査次数を有効に移せる．
+各色の出現数が固定され先頭の縮約階数が各幅以上なら，色の大きさの
+最大公約数が二以下のとき，二つの行列式検査で積分解に帰着する．
+Koszulな場合には一方の次数付きcoherent性からも積分解を得る．
 一辺での独立な色の重複度が二以下なら，有限個の階数条件の下で，
 積分解とKoszul性および延長の一意性を証明する．
 周期表示に可換な自己同型を付加した商は，位置別のテンソルの商と
@@ -1371,6 +1374,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/four-closure}
 \input{sections/product-closure}
 \input{sections/closed-recognition}
+\input{sections/color-forcing}
+\input{sections/color-perfect}
 \input{sections/color-uniqueness}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}
