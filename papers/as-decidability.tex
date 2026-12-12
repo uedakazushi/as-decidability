@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.59}
+\date{2026年12月12日\quad v0.60}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -111,6 +111,10 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 また一辺ずつの片側の安定性から準射影商を構成し，
 点対応の両射影のファイバーが一点以下のときに
 二次元部分空間で安定性が破れる候補の有限次数の障害を与える．
+相補な切断のPl\"ucker半安定性から退化での階数保存と軌道閉包の判定を得る．
+四次元で全ての切断を扱い，全順序の積への移送を示す．
+一辺での独立な色の重複度が二以下なら，有限個の階数条件の下で，
+積分解とKoszul性および延長の一意性を証明する．
 周期表示に可換な自己同型を付加した商は，位置別のテンソルの商と
 行列の特性係数への射が有限である．これを用いて閉軌道での共通格子を構成し，
 混合積の濾過変形の閉軌道極限が正則となる条件を残余因子に帰着する．
@@ -1338,6 +1342,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/shear-extension}
 \input{sections/shear-filtration}
 \input{sections/point-edge-limit}
+\input{sections/pencil-overlap}
+\input{sections/complementary-cuts}
+\input{sections/color-uniqueness}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}
 \input{sections/residual-components}

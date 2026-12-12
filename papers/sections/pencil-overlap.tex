@@ -1,0 +1,212 @@
+% !TeX root = ../as-decidability.tex
+\subsection{低次元への射影と直前の辺による階数の低下}
+\label{sec:pencil-overlap}
+
+命題\ref{pp-edge-limit}の例を全窓に延ばすとき，幅二の乗法の階数下界を保つには，
+直前の辺が射影後の空間と十分に重なる必要がある．一般の射影像では
+この条件が幅二の乗法に大きな階数低下を強制する．
+以下 $d\ge 7$，$r=\binom d2$，$b=\binom d3$，
+$L_d=102$ とする．
+$W,U,U'$ を $d$ 次元とし，$\pi:U'\twoheadrightarrow D$ を
+四次元空間への全射とする．三因子の次元が異なる場合も，
+隣接二辺から作る三次の交わりの次元を $h$ と書く．
+
+\begin{theorem}[射影後の三次の重なり]\label{po-bound}
+$0\le c\le 3d$ とする．
+$\operatorname{Gr}(d+c,U\otimes D)$ のある空でないZariski開部分の
+各 $P$ について，次の主張が成り立つ．
+$r$ 次元の $T\subset W\otimes U$，$R\subset U\otimes U'$ が
+\[
+      (1\otimes\pi)R=P,\qquad h(T,R)=b
+\]
+を満たすなら，
+\[
+ \dim\big((T\otimes D)\cap(W\otimes P)\big)
+             \le r+cd-\frac{d^2-1}{12L_d}.
+\]
+特に $T,R$ が $Q_d$ の隣接辺で，$U'=U_i$，
+$H=\pi^*(D^*)\subset V_i$ なら，
+\[
+                  \dim E_{i-2,i}H \le r+cd-\frac{d^2-1}{12L_d}.
+\]
+従って $(cd+d-1)L_d<(d^2-1)/12$ なら，
+$H$ の全ての非零文字で式\eqref{ed-lower}の幅二の条件が破れる．
+両辺のいずれの半安定性も仮定しない．
+\end{theorem}
+
+\begin{proof}
+\paragraph{三つのユニタリ行列}
+$U$ の正規直交基底を $e_j$（$j\in\ZZ/d\ZZ$）とし，
+$Xe_j=e_{j+1}$，$Ze_j=\omega^je_j$，$\omega=\exp(2\pi\sqrt{-1}/d)$ と置く．
+共役によって $X^aZ^b$ を変換し，位相倍を除いて指数 $(a,b)$ にそれぞれ
+\[
+            A(a,b)=(a+2b,b),\qquad C(a,b)=(a,b+a)
+\]
+を作用させるユニタリ行列 $M,N$ がある．実際，
+$(X,X^2Z)$ と $(XZ,Z)$ はともに $ZX=\omega XZ$ と同じ交換関係を満たし，
+位相倍でそれぞれ $d$ 乗を恒等にできる．第二の行列の単位固有ベクトルを
+一つ選び，第一の行列を順次作用させれば，異なる固有値に属する正規直交基底となる．
+始点の固有値を $1$ に選べばよい．
+特に $NXN^{-1}$ は位相倍を除いて $XZ$ である．
+
+\paragraph{外側の半安定な部分空間}
+$B$ を次元 $1\le t\le d$ の空間，$J\subset B\otimes U$ を
+$B$ 側半安定，$\dim J=t\mu$ とする．一般の $P$ に対し
+\begin{equation}\label{po-semi}
+   h(J,P)\le t\mu+ct-\frac{t\mu(1-\mu/d)}{102}
+\end{equation}
+を全てのこのような $J$ について一斉に示す．
+まず $P$ が $U^{\oplus4}$ 内の部分空間
+$G=\{(v,Xv,Mv,Nv):v\in U\}$ を含む場合を扱う．
+補題\ref{qn-trace}の冒頭と同じく，$\mathrm{SL}(B)$ の軌道閉包で
+直交射影 $F$ が $\operatorname{Tr}_U F=\mu I_B$ を満たす点に移る．
+この移行で $h(J,P)$ は減らない．
+ユニタリ行列 $Y$ に対し
+\[
+        \delta(Y)=\dim(J+(1\otimes Y)J)-\dim J
+\]
+と置く．これは積について劣加法的で，逆元や位相倍で値が変わらない．
+$h(J,G)\ge h(J,P)-ct$ であり，$G$ の第一成分で
+この交わりを $J$ に埋め込めば，その像は $1\otimes X,1\otimes M,1\otimes N$
+のいずれでも $J$ に写る．従って
+\[
+ \Delta=\max\{\delta(X),\delta(M),\delta(N)\}\le t\mu+ct-h(J,P).
+\]
+また $Z$ は位相倍を除けば $X^{-1}NXN^{-1}$ なので $\delta(Z)\le4\Delta$ である．
+
+$\theta=t\mu(1-\mu/d)$ と置く．$\theta=0$ なら既に結論を得た．
+$\theta>0$ のとき，Hilbert--Schmidtノルムで
+\[
+       Q=\theta^{-1/2}\big(F-(\mu/d)I\big),\qquad
+       \lVert Q\rVert^2=1,\qquad \operatorname{Tr}_U Q=0
+\]
+となる．$F_Y=(1\otimes Y)F(1\otimes Y)^*$ とし $Q_Y$ も同様に書くと
+\[
+   \lVert Q-Q_Y\rVert^2
+    =\frac{2}{\theta}\big(t\mu-\operatorname{tr}(FF_Y)\big)
+    \le \frac{2}{\theta}\delta(Y).
+\]
+実際，二つの直交射影の積のトレースは像の交わりの次元以上である．
+
+\paragraph{指数の二つの領域}
+$Q$ を $U$ 側で正規直交基底 $d^{-1/2}X^aZ^b$ に展開し，
+各係数のノルムの二乗を指数 $(a,b)$ に割り当てる．
+こうして $(\ZZ/d\ZZ)^2$ 上に確率測度 $p$ を得る．部分トレースより
+$p(0,0)=0$ である．各指数は $[-d/2,d/2)$ の整数で表す．
+$X,Z$ の共役はそれぞれ $\omega^{-b},\omega^a$ を掛けるから，
+$\eta=\Delta/\theta$ と置けば
+\[
+       p(|b|\ge d/6)\le 2\eta,\qquad p(|a|\ge d/6)\le8\eta .
+\]
+実際，該当する指数では位相と $1$ の距離は $1$ 以上である．
+$K=\{(a,b):|a|,|b|<d/6\}$ とすれば $p(K)\ge1-10\eta$ となる．
+
+原点以外を
+\[
+ H_0=\{|a|>|b|\}\cup\{a=b\ne0\},\qquad
+ V_0=\{|b|>|a|\}\cup\{a=-b\ne0\}
+\]
+に分ける．$A^{\pm1}(V_0\cap K)$ は $H_0$ の中の互いに交わらない二集合であり，
+$C^{\pm2}(H_0\cap K)$ は $V_0$ の中の互いに交わらない二集合である．
+実際，この範囲では整数で計算でき，第一の二集合では
+$(a\pm2b)/b$ がそれぞれ $1$ 以上または $-1$ 未満となる．
+第二の二集合では $(b\pm2a)/a$ がそれぞれ $1$ より大きいか $-1$ 以下である．
+
+$Q_{M^{\pm1}}$ をそれぞれ第一の像の指数に制限したノルムは
+$\sqrt{p(V_0\cap K)}$ であり，$Q$ との差のノルムは高々 $\sqrt{2\eta}$ である．
+二集合の直交性と三角不等式により
+\[
+ \sqrt{p(V_0\cap K)}\le \sqrt{p(H_0)/2}+\sqrt{2\eta}.
+\]
+同様に $\delta(N^{\pm2})\le2\Delta$ を使えば
+\[
+ \sqrt{p(H_0\cap K)}\le \sqrt{p(V_0)/2}+\sqrt{4\eta}.
+\]
+二つの不等式を二次元のユークリッドノルムで合わせると
+$\sqrt{p(K)}\le 1/\sqrt{2}+\sqrt{6\eta}$ である．
+従って $1/2\le16\eta+\sqrt{12\eta}$ となる．
+$35^2>12\cdot102$ より $\eta>1/102$ であり，式\eqref{po-semi}を得る．
+
+式\eqref{po-semi}に違反する対の集合は半安定部分で閉かつ
+$\mathrm{SL}(B)$ 不変である．定理\ref{qn-quantum}の証明と同様に
+$J$ の半安定商を取るとその像は閉で，商は射影的なので
+$P$ への像も閉である．$t,\dim J$ の有限個の可能性に対し，
+この閉集合はどれも $G$ を含む $P$ を避ける．よって一般の $P$ で
+式\eqref{po-semi}が成り立つ．
+
+\paragraph{三次の次元による不安定性の制限}
+$T$ に対しては $W$ を濾過して，商 $B_j$（次元 $t_j$）における
+誘導部分空間 $J_j\subset B_j\otimes U$ が $B_j$ 側で半安定，
+$\mu_j=\dim J_j/t_j$ が狭義単調減少となるようにする．
+実際，各段階で非零部分空間 $B$ に対する
+$\dim(T\cap(B\otimes U))/\dim B$ が最大のもののうち次元最大のものを選び，
+商に移って繰り返せばよい．商で同じかそれ以上の傾きがあれば
+その逆像で選び方に反する．交わりの随伴次数空間を取ると
+$h(T,P)\le\sum_j h(J_j,P)$ である．
+
+$s=r/d=(d-1)/2$ とし，$\mu_j>d-s$ である初めの部分に対応する
+濾過の項を $B\subset W$ とする．$B\otimes R$ に対し
+第一，第二因子が $T\cap(B\otimes U)$ に入る条件を課すと
+\[
+  b=h(T,R)\ \ge\ r\dim B-d\big(d\dim B-\dim(T\cap(B\otimes U))\big)
+     =d\sum_j t_j(\mu_j-(d-s))_+ .
+\]
+ここで $x_+=\max(x,0)$ とした．従って
+\[
+ \sum_j t_j\mu_j(1-\mu_j/d)
+ \ \ge\ \sum_j t_j\big((s/d)\mu_j-(\mu_j-(d-s))_+\big)
+ \ \ge\ s^2-b/d=\frac{d^2-1}{12}.
+\]
+式\eqref{po-semi}を加えて所要の上界を得る．
+最後に $E_{i-2,i}H$ の次元は三次の縮約像を最後の位置で
+$D$ へ射影した像の次元であり，この像は
+$(T\otimes D)\cap(W\otimes P)$ に含まれる．
+\end{proof}
+
+命題\ref{pp-edge-limit}の $c=3$ では，例えば $d\ge4896$ なら
+$12\cdot102(4d-1)<d^2-1$ である．従ってその構成で一般の $P$ を選ぶと，
+幅二の下界を保つ $Q_d$ への延長は存在しない．幅二の下界を外した延長の有無や，
+特別な $P$ における延長はこの議論では決まらない．
+
+\begin{corollary}[三次元への射影]\label{po-three}
+定理\ref{po-bound}は $\dim D=3$，$0\le c\le2d$ とし，
+定数 $102$ を $228$ に替えても成り立つ．
+また $4\le\dim D\le d$，$0\le c\le(\dim D-1)d$ では
+定数 $102$ をそのまま使える．
+\end{corollary}
+\begin{proof}
+後半は $G$ に零成分を加えるだけでよい．
+前半では二行列から同じ二つのせん断と平行移動を作る．
+$\zeta=(-1)^d\exp(\pi\sqrt{-1}/d)$ とし，
+\[
+       F_0e_j=d^{-1/2}\sum_k\omega^{jk}e_k,\qquad
+       Ne_j=\zeta^{j^2}e_j,\qquad L=XF_0
+\]
+とする．ここで $F_0$ はFourier変換である．
+$\zeta^2=\omega$，$\zeta^{d^2}=1$ なので $N$ は添字の代表によらない．
+共役作用で $N$ は $X,Z$ を $\zeta XZ,Z$ に，
+$F_0$ は $X,Z$ を $Z,X^{-1}$ に移す．
+$L^2=XZF_0^2$ で $F_0^2e_j=e_{-j}$ は $N$ と可換だから，
+$L^2 N L^{-2} N^{-1}$ は位相倍を除いて $Z^{-1}$ に等しい．
+
+そこでグラフを $\{(v,Lv,Nv):v\in U\}$ とし，
+$\Delta=\max\{\delta(L),\delta(N)\}$ とする．
+上の交換子と $L$ による共役から
+$\delta(Z)\le6\Delta$，$\delta(X)\le8\Delta$ であり，
+$p(K)\ge 1-28\eta$ となる．また $L N^{-2} L^{-1}$ の指数上の作用は
+$A$ なので $M$ をこの四文字に替えればよい．
+従って $\sqrt{p(K)}\le1/\sqrt2+\sqrt{12\eta}$，
+すなわち $1/2\le40\eta+\sqrt{24\eta}$ である．
+$74^2>24\cdot228$ なので $\eta>1/228$ を得る．
+\end{proof}
+
+命題\ref{pp-edge-limit}自体も $d\ge8$ なら余次元三で成り立つ．
+実際，同命題の証明で $n=d-3$，$p=d+2$，$k=r-d-2$ と置く．
+$dn-k=(d^2-3d+4)/2$ なので，$m=n,3$ について
+対応する $a=k,p$ は $d+m-1\le a\le(d-1)(m-1)$ を満たす．
+また $k/n>p/3$，$(p/3)(dn-k)>d$，$3n<p(dn-k)$ も成立するため，
+同じ構成がそのまま使える．右側の傾き不等式での超過は $(d-7)/2$ である．
+一方，$R^\perp$ に非零純テンソルがない限り，余次元 $e=1,2$ の
+部分空間では右側半安定性の不等式に違反できない．
+実際，その商への射影像の次元は一方の非零双対文字による縮約の全射性から
+$d$ 以上であり，$e(d-1)/2$ より大きい．

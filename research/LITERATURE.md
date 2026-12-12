@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.59。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.60。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 切断・色の復元・三次の射影
+
+[cc-four、cc-product](../papers/sections/complementary-cuts.tex) で全標準AS窓に適用する際の入力は NCP3Edges46 の thm:all-as-semistable の辺の条件。テンソルの半安定性だけではこの適用に足りない。[cu-period](../papers/sections/color-uniqueness.tex) の具体例は NCP3Split26 のうち本文 sec:nt-input の分裂積の性質を使用。いずれも外部入力の再証明はしていない。[po-bound](../papers/sections/pencil-overlap.tex) の有限Weyl行列を使う一様評価は本文に証明を置き、展開性の外部定理は用いない。
 
 ## 量子点の近傍と一辺による分類
 
