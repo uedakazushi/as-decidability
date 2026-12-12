@@ -1,6 +1,15 @@
 # 検証範囲
 
-2026-12-12 / v0.66
+2026-12-12 / v0.67
+
+## 片側の有限性、特殊ファイバーと三文字の縮約
+
+- [fo-flat、fo-open](../papers/sections/flat-one.tex) で劣指数増大を用いる分母の左右の交換、有限長加群の双対Torと次数別逆極限、有限分解を作ってからの完備化、捩りの特殊ファイバーへの降下を点検。fo-quotient、fo-path は形式直線での次数別階数、商に残る累積次元と閉路の単射性を確認。後者は二項係数型で非可算な剰余体を使う。
+- [vg-chain、vg-ann、vg-lower、vg-end](../papers/sections/vertical-growth.tex) は socle の有限次元性、両側の有限表示性と自己準同型への評価、二重双対の端での微分、Euler標数の最高次係数を点検した。正の基底次元での必要条件であり、両側次数付きcoherent性だけからの平坦性は未証明。
+- [tc-main、tc-spectrum、tc-point、tc-universal、tc-rank、tc-edge](../papers/sections/three-cert.tex) は再帰での行列積の順序、縮約の両端、一次変化と共役の向き、固有値の消去、三文字の交わりによる商、tp-inject を二度用いる一意性を点検。任意の正則点での存在、一様な補助次元や周期は未証明。
+- [verify_three_cert.py](../code/verify_three_cert.py) をPython 3標準ライブラリで実行。tc-not-braid の全125語で組紐差を検算。可換三文字の例で $Q=\operatorname{diag}(1,-1)$ と非可換な作用の三条件を確認し、内部次数1から8までの全1,664基底ベクトルで $dH+Hd=[N]_Q$ と挿入先の交代性を整数演算で確認した。補助次元一、$Q=1$、交換写像の次の辺の線型系を可換点で有理数消去し、$d=2,\ldots,6$ の階数3、18、60、150、315を得た。verify_tensor_test.py も再実行した。
+
+- v0.67 はルートで latexmk が成功し673頁。未解決参照、重複ラベル、欠字、overfull なし。304、308、310、314頁の表示を確認した。形式証明、人間の査読、網羅的な新規性確認は未実施。
 
 ## 初回障害・相対平坦性・重複する重み
 

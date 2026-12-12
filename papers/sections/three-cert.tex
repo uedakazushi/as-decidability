@@ -1,0 +1,390 @@
+% !TeX root = ../as-decidability.tex
+\subsection{三文字の条件からの全Koszul複体の縮約}
+\label{tc-section}
+
+二次関係に対する局所的な線型写像から，内部次数ごとの縮約を同じ再帰式で作る．
+定理\ref{sb-window}の組紐関係が与える対称群表現はここでは必要としない．
+補助空間を全位置で一つだけ共有し，その上の行列の積は順序を保つ．
+以下，体は $\kk=\mathbb C$ とする．
+
+周期的な二次 $\ZZ$ 代数 $A$ について，$U_p=A_{p,p+1}$，
+$R_p\subset U_p\otimes U_{p+1}$ を二次関係とする．
+$U[p,j]=U_p\otimes\cdots\otimes U_{p+j-1}$，
+$W_{p,j}=(A^!_{p,p+j})^\vee\subset U[p,j]$ と書く．
+$W_{p,0}=\kk$，$W_{p,1}=U_p$ であり，$j\ge2$ では
+$W_{p,j}$ は隣接二文字に $R$ を入れた全空間の交わりである．
+特に $w\in Q_d$ では $A=E(w)^!$ として従来の記号に一致する．
+
+$0<\dim L<\infty$，$Q\in\End L$ を取り，周期的に
+\[
+       C_p\in\End\bigl(L\otimes U_p\otimes U_{p+1}\bigr)
+\]
+を指定する．長い語の上でも，$C_p$ は $L$ と位置 $p,p+1$ の二文字に作用し，
+他の文字をそのままにする写像を表す．同様に $Q$ は常に $L$ に作用する．
+式の中で途中の因子を越えて作用するときは，ベクトル空間の標準的な置換で
+指定の因子を集め，作用後に元の順に戻す．積は右から作用させる．
+例えば $C_pC_{p+1}$ は一つの $L$ に先に $C_{p+1}$，
+次に $C_p$ を作用させる．離れた位置の写像同士の可換性も仮定しない．
+
+\begin{theorem}[三文字による縮約の証明書]\label{tc-main}
+全始点で次の三条件を仮定する．
+\begin{align}
+    C_p|_{L\otimes R_p}&=-I, \label{tc-minus}\\
+    \im(C_p-Q)&\subset L\otimes R_p, \label{tc-quotient}\\
+    C_p C_{p+1}(L\otimes R_p\otimes U_{p+2})
+       &\subset L\otimes U_p\otimes R_{p+1}. \label{tc-slide}
+\end{align}
+$[N]_Q=I+Q+\cdots+Q^{N-1}$（$[0]_Q=0$）とする．
+内部次数 $N>0$ の右Koszul複体に $L$ をテンソルすると，
+$[N]_Q$ の作用は零にホモトピックである．従って $[N]_Q\ne0$ なら
+もとの複体はその内部次数で完全である．特に全ての $N>0$ で
+$[N]_Q\ne0$ なら $A$ はKoszulである．
+\end{theorem}
+\begin{proof}
+\emph{(i) 語からの一文字の分離．}
+$n\ge1$ に対して
+\[
+ \partial_{p,n}:L\otimes A_{p,p+n}\longrightarrow
+                L\otimes U_p\otimes A_{p+1,p+n}
+\]
+を次の式で定める．まず語の上で
+\begin{equation}\label{tc-derivative}
+ \partial_{p,n}(x a)=x\otimes a+
+                     C_p\bigl(x\otimes\partial_{p+1,n-1}(a)\bigr)
+\end{equation}
+とする．ここで $x\in U_p$，$a$ は残りの語で，$L$ の入力と恒等写像は
+省略した．$n=1$ の第二項は零とする．
+先頭二文字に関係があれば，右辺の第二項をもう一度展開すると，
+最初の二項は式\eqref{tc-minus}で相殺する．残る項には
+$C_pC_{p+1}$ が左から作用するので，式\eqref{tc-slide}により
+分離した文字の後ろに関係が入って消える．先頭以外から始まる関係については
+残りの語に関する帰納が使える．従って語商の上で良定義である．
+分離した文字を元に掛け戻す写像を $m$ とすれば，式\eqref{tc-quotient}から
+\begin{equation}\label{tc-multiply}
+                   m\partial_{p,n}=[n]_Q
+\end{equation}
+となる．実際，第二項を掛け戻した結果は $Q[n-1]_Q$ である．
+
+\emph{(ii) 分離した文字の交わりへの挿入．}
+最後の文字を分ける包含を
+$\Delta_{p,j}:W_{p,j}\hookrightarrow W_{p,j-1}\otimes U_{p+j-1}$ とする．
+\[
+ T_{p,j}:L\otimes W_{p,j}\otimes U_{p+j}
+                \longrightarrow L\otimes W_{p,j+1}
+\]
+を構成する．$T_{p,0}=I$ と置き，$j\ge1$ では
+\begin{equation}\label{tc-insertion}
+   \Delta_{p,j+1}T_{p,j}
+    =Q^j-(T_{p,j-1}\otimes I)\,C_{p+j-1}\,(\Delta_{p,j}\otimes I)
+\end{equation}
+とする．右辺の値が $L\otimes W_{p,j+1}$ に入ることを示す．
+先頭 $j$ 文字は帰納法で $W_{p,j}$ に入る．最後の二文字については，
+包含を省略して右辺をもう一段展開したとき，最初の二項
+\[
+                    Q^j-Q^{j-1} C_{p+j-1}
+\]
+は式\eqref{tc-quotient}により所要の関係に入る．$j=1$ ではこれで終わる．
+$j\ge2$ で残る項にはまず $C_{p+j-2}C_{p+j-1}$ が作用し，
+もとの $W_{p,j}$ の最後の関係を式\eqref{tc-slide}で一つ右へ移す．
+その後の $T_{p,j-2}$ は最後の二文字に作用しないので，$L$ の成分を変えても
+この関係は保たれる．これで $T_{p,j}$ が定まる．また式\eqref{tc-minus}より
+\begin{equation}\label{tc-on-intersection}
+                 T_{p,j}\Delta_{p,j+1}=[j+1]_Q
+\end{equation}
+である．実際，帰納式の右辺はこの部分で $Q^j+[j]_Q$ となる．
+
+\emph{(iii) 縮約の恒等式．}
+始点 $p$ と内部次数 $N>0$ を固定し，
+$K_j=W_{p,j}\otimes A_{p+j,p+N}$ とする．
+微分 $d_j$ は $\Delta_{p,j}$ で最後の文字を分離し後続経路に左から掛ける．
+$L\otimes K_j$ から $L\otimes K_{j+1}$ への写像を
+\[
+     H_j=(T_{p,j}\otimes I)\,(I\otimes\partial_{p+j,N-j})
+\]
+とする．$H_N=0$ とし，範囲外の項も零とする．
+$d_{j+1}H_j$ に式\eqref{tc-insertion}を，
+$H_{j-1}d_j$ に式\eqref{tc-derivative}を代入する．
+前者の第二項と後者の第二項は，ともにまず後続経路へ
+$\partial_{p+j,N-j}$ を，$W_{p,j}$ へ $\Delta_{p,j}$ を施してから，
+$C_{p+j-1}$，$T_{p,j-1}$ の順に施す項で，符号が逆である．
+ここで $\Delta$ は $L$ に作用しない．残る項はそれぞれ
+式\eqref{tc-multiply}と式\eqref{tc-on-intersection}で計算でき，
+\[
+       d_{j+1}H_j+H_{j-1}d_j
+               =Q^j[N-j]_Q+[j]_Q=[N]_Q
+\]
+となる．$j=0,N$ ではそれぞれ一方の項だけが残る．
+この計算では $Q$ と $C_p$ の順序も入れ替えていない．
+
+$[N]_Q\ne0$ ならば $\lambda([N]_Q z)=1$ となる
+$z\in L$，$\lambda\in L^*$ が取れる．入力に $z$ をテンソルし，
+$H_j$ を施してから $\lambda$ を取ると，$K_\bullet$ 自身の縮約になる．
+特に $[N]_Q$ の可逆性は不要である．
+\end{proof}
+
+\subsubsection{有限条件と初回障害に対する制約}
+
+\begin{proposition}[行列のスペクトルと無限小変化]\label{tc-spectrum}
+式\eqref{tc-minus}--\eqref{tc-slide}を課す．
+\begin{enumerate}
+\item $[N]_Q=0$ となる正整数 $N$ が存在することは，
+$Q$ が対角化可能で，全固有値が $1$ 以外の一の冪根であることと同値である．
+このとき $[N]_Q=0$ となるのはそれらの位数の最小公倍数の倍数に限り，
+その全てで零になる．
+\item $w\in Q_d$，$A=E(w)^!$ とする．$w\notin K_d$ で，
+最初の非対角bar障害の内部次数が $N$ ならば，補助空間の次元にかかわらず，
+全ての解で $[N]_Q=0$ である．さらに $w$ を固定して
+式\eqref{tc-minus}--\eqref{tc-slide}の解を双対数環上に
+$(Q+\epsilon\dot Q,C_p+\epsilon\dot C_p)$ と変化させると，必ず
+\[
+                 \dot Q\in\{XQ-QX:X\in\End L\}
+\]
+である．従ってこの包含を破る解と一次変化もKoszul性の有限証明書となる．
+\item $\dim L$ と周期を固定したとき，$Q$ が対角化不可能な解の存在，
+指定した代数的数で $1$ 以外の一の冪根でないものを固有値とする解の存在，
+または (2) の包含を破る一次変化の存在は，それぞれ有効な可構成条件である．
+また，解全体で現れる固有値の集合が無限であることも有効な可構成条件で，
+その場合も $w\in K_d$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) 多項式 $1+z+\cdots+z^{N-1}$ の根は $1$ 以外の $N$ 乗根で全て単根である．
+最小多項式で割り切れる条件を取ればよい．
+
+(ii) 補題\ref{kbc-truncated-koszul}と定理\ref{tt-first}の証明で使った
+両側のKoszul複体の内部次数別の双対性から，$A$ の右Koszul複体も
+内部次数 $N$ で完全ではない．従って定理\ref{tc-main}から $[N]_Q=0$ である．
+双対数環での解の各行列を
+\[
+       Q'=\begin{pmatrix}Q&\dot Q\\0&Q\end{pmatrix},\qquad
+       C'_p=\begin{pmatrix}C_p&\dot C_p\\0&C_p\end{pmatrix}
+\]
+に替えれば，$L\oplus L$ での解である．従って $Q'$ も対角化可能である．
+第一直和因子に対し $Q'$ 不変な補空間を取り，
+$(Xv,v)$ の形に書くと $QX+\dot Q=XQ$ となる．
+
+(iii) 有限個の線型包含と行列積の条件は多項式で書ける．一次変化は
+$\epsilon^2=0$ として同じ式の一次係数を取り，交換子空間に属さない条件は
+線型系の階数で検査する．対角化可能性は固有基底の存在を消去すればよい．
+最後の主張では $w$ と固有値 $z$ を残して解の存在を消去する．
+得られた有限個の多項式の $z$ に関する次数の和を $B$ とすれば，
+各 $w$ で $z$ の集合は，高々 $B$ 点の集合または補集合が高々 $B$ 点の集合である．
+実際，特殊化して恒等的に零となる多項式を除き，全ての根の外では
+条件の真偽が一定である．従って $B+1$ 個の相異なる固有値が現れ得るかを
+検査すればよい．無限なら正整数 $1,\ldots,B+1$ の少なくとも一つも現れ，
+(i) と定理\ref{tc-main}を適用できる．
+\end{proof}
+
+例えば $Q=0$，$Q=I$ はいずれも全次数を認証する．
+一方，固有値を自由に動かして一の冪根を全て除く操作そのものは
+複素Zariski可構成条件ではない．命題\ref{prop:fd-certificates}で列挙する際には
+命題\ref{tc-spectrum}(3)のような有限条件を用いる．
+また命題\ref{tt-central}の状況で，ある $R_f$ 上で固定した定数行列 $Q$ と
+自由な補助空間を用いる解があり，全 $N>0$ で $[N]_Q\ne0$ ならば，
+全ての剰余体で縮約が得られ，$f\in J$ である．
+
+\begin{corollary}[代数的な一点と補助空間の次元を固定した判定]\label{tc-point}
+代数的数で与えた $w\in Q_d$，正整数 $l$ および $d$ の倍数の周期を指定する．
+$\dim L=l$，指定した周期において，式\eqref{tc-minus}--\eqref{tc-slide}と
+全ての $N>0$ に対する $[N]_Q\ne0$ を満たす解の存在は決定できる．
+\end{corollary}
+\begin{proof}
+まず対角化不可能な解が存在するか，または全ての解で現れ得る固有値の集合が
+無限かを調べる．一方でも成立すれば命題\ref{tc-spectrum}により成功である．
+残る場合，固有値の候補は消去で得た一変数多項式の根の有限部分集合で，
+その全てを代数的数として計算できる．各々が $1$ 以外の一の冪根かどうかを
+検査すればよい．実際，次数 $a$ の代数的数が原始 $b$ 乗根なら
+$a=\varphi(b)$ であり，$b\le2a^2$ となる．最後の評価は
+$\varphi(p^j)^2/p^j=p^{j-2}(p-1)^2$ が素数冪 $p^j=2$ のときだけ
+$1$ を下回り，その値が $1/2$ であることから従う．
+解が全くない場合は固有値の集合が空となり，検査は失敗となる．
+\end{proof}
+
+\begin{proposition}[補助空間の大きさに依存しない障害]\label{tc-universal}
+矢空間の基底と周期を固定し，$C_p$ の二文字の入出力ごとの係数と $Q$ を
+非可換な変数として，式\eqref{tc-minus}--\eqref{tc-slide}の係数を関係とする
+単位的結合代数を $\Gamma$ とする．$Q$ の変数の像を $z\in\Gamma$ と書く．
+内部次数 $N>0$ で右Koszul複体が完全でなければ，
+\[
+                        1+z+\cdots+z^{N-1}=0
+                          \quad\text{in }\Gamma .
+\]
+特に完全でない二つの内部次数が互いに素なら $\Gamma=0$ である．
+\end{proposition}
+\begin{proof}
+各係数を左乗法として $L=\Gamma$ に作用させる．式\eqref{tc-slide}では
+右辺の部分空間による商への合成の係数を零とするので，
+この表現で三条件がそのまま成立する．定理\ref{tc-main}の縮約の証明は，
+最後に一つのベクトルと一つの線型汎関数を取るだけであり，
+無限次元の $L$ に対しても成立する．従って表示した元の左乗法は零であり，
+単位元に適用すればよい．互いに素な二つの次数で得る一変数多項式は
+共通根を持たないから，B\'ezoutの等式に $z$ を代入すると $1=0$ を得る．
+\end{proof}
+
+さらに $\Gamma\ne0$ で正の内部次数に失敗があれば，右Koszul複体の
+全ての失敗次数の最大公約数 $b$ は二以上であり，$[b]_z=0$ である．
+実際，最大公約数は有限個の失敗次数で実現され，それらの多項式の
+最大公約多項式は単根の記述から $[b]$ に等しい．従って正のホモロジーは
+全て右から正次数の元を掛けると消える．まず一文字を掛けると，
+その内部次数は $b$ で割り切れないので零であり，一次生成性を使えばよい．
+特に，二つの連続する内部次数での失敗は，補助空間の次元を問わず，
+さらには始点の周期をどの倍数に替えても，三条件を同時に満たす解を排除する．
+
+この障害は有限次元表現の存在を仮定しない．一方，$\Gamma$ の非零性や
+指定元の非消滅を一般に有効判定できること，また有限次元表現で全ての
+非零元を検出できることは用いていない．
+
+\subsubsection{三文字の交わりと最高次からの必要条件}
+
+\begin{proposition}[部分空間の間の行列積と最高次での可逆性]\label{tc-rank}
+$w\in Q_d$ とし，式\eqref{tc-minus}--\eqref{tc-slide}を満たす解を取る．
+三文字の区間内で $X=R_p\otimes U_{p+2}$，$Y=U_p\otimes R_{p+1}$，
+$Z=X\cap Y=W_{p,3}$ とし，$D_i=Q-C_i$ と置く．
+\begin{enumerate}
+\item $D_{p+1}$ と $D_p$ は順に
+\[
+  L\otimes(X/Z)\xrightarrow{\ \overline D_{p+1}\ }
+  L\otimes(Y/Z)\xrightarrow{\ \overline D_p\ } L\otimes(X/Z)
+\]
+を誘導し，合成は $Q\otimes I_{X/Z}$ である．特にそれぞれの階数は
+$\rank(Q)(d\binom d2-\binom d3)$ 以上で，$Q$ が可逆なら両方とも同型である．
+\item $Q$ が可逆なら，各 $C_p$ を
+\[
+   C_p(z\otimes e_i\otimes x)
+        =\sum_a e_a\otimes C_{p,ai}(z\otimes x)
+\]
+と書くとき，次の写像も可逆である．ここで $e_i$ は $U_p$ の基底で，
+表示の右辺は $L$ を第二因子に移している．
+\begin{equation}\label{tc-rearrange}
+ \begin{aligned}
+ L\otimes U_{p+1}\otimes U_{p+1}^*&\longrightarrow
+                        U_p^*\otimes U_p\otimes L,\\
+ z\otimes x\otimes\varphi&\longmapsto
+ \sum_{i,a}e_i^*\otimes e_a\otimes
+                  (1_L\otimes\varphi)C_{p,ai}(z\otimes x).
+ \end{aligned}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $D_i$ は像が対応する関係空間に入り，その上で $I+Q$ として作用する．
+従って表示した写像は良定義である．$L\otimes X$ 上で
+\[
+  C_p C_{p+1}= C_p Q-C_p D_{p+1}
+             =-Q-QD_{p+1}+D_pD_{p+1}
+\]
+であり，左辺と $QD_{p+1}$ の像は $L\otimes Y$ に入る．
+従って $D_pD_{p+1}-Q$ の像は $L\otimes Z$ に入る．
+次元は両側とも関係空間の次元と三文字の交わりの次元から求まる．
+
+(ii) 各 $C_i$ は関係空間上で $-I$，商上で $Q$ なので可逆である．
+連続する $j$ 文字について
+\[
+ B_{b,j}=C_b C_{b+1}\cdots C_{b+j-1}
+ :L\otimes W_{b,j}\otimes U_{b+j}\longrightarrow
+                 L\otimes U_b\otimes W_{b+1,j}
+\]
+は同型である．$j=0$ の空積は恒等写像とする．実際，もとの隣接関係を一つ固定すると，それより右での作用は
+この関係を保ち，式\eqref{tc-slide}の二操作で関係を一つ右へ移した後，
+残る左での作用は移動後の関係を保つ．全交叉に制限しても単射であり，
+二項係数型の次元から全射である．
+
+$b=p-d+1$ とし，$W_{b,d}$ と $W_{b+1,d}$ の生成元を
+$w_b=\sum_i v_i\otimes e_i$，$w_{b+1}$ とする．
+完全対合により $v_i$ は $W_{b,d-1}$ の基底であり，
+$\varphi\mapsto(1\otimes\varphi)w_{b+1}$ は
+$U_{p+1}^*\to W_{b+1,d-1}$ の同型である．
+$B_{b,d}(z\otimes w_b\otimes x)=g(z\otimes x)\otimes w_{b+1}$
+で同型 $g:L\otimes U_{p+1}\to L\otimes U_b$ を定める．
+この等式で末尾に $\varphi$ を代入し，$B_{b,d}=B_{b,d-1}C_p$ を使うと，
+\[
+ B_{b,d-1}\Bigl(\sum_{i,a} v_i\otimes e_a\otimes
+                   (1_L\otimes\varphi) C_{p,ai}(z\otimes x)\Bigr)
+       =g(z\otimes x)\otimes (1\otimes\varphi) w_{b+1}
+\]
+を得る．左辺の入力では $L$ を先頭へ戻す．右辺は三つの入力のテンソル積からの
+同型だから，$e_i^*\mapsto v_i$ を用いれば式\eqref{tc-rearrange}が従う．
+\end{proof}
+
+\begin{example}[組紐関係を満たさない縮約]\label{tc-not-braid}
+$d\ge5$ とし，通常の可換多項式環の文字空間 $U$ の基底から
+$x,a,b,c,e$ を取る．$R=\bigwedge^2 U$，$L=\kk$，$Q=1$ とし，
+交換写像 $\tau$ に対して $C=\tau+\delta$ を全位置で用いる．
+ここで $v\wedge w=v\otimes w-w\otimes v$ として
+\[
+      \delta(xx)=a\wedge b,\qquad
+      \delta(xb)=\delta(bx)=c\wedge e
+\]
+とし，他の基底語では零とする．$\delta$ は交代テンソルを消し，
+像は交代テンソルに入るから式\eqref{tc-minus}，\eqref{tc-quotient}が成立する．
+三文字の上で
+\[
+  C_1 C_2 C_1-C_2 C_1 C_2
+       =-2(a\wedge c\wedge e)\,(x^*)^{\otimes3}
+\]
+となる．右辺の外積は符号付き六項の和とする．実際，$\delta$ が零回の項は
+交換写像の組紐関係で消え，一回の項は三文字のどの二文字に $\delta$ を使うかで
+両辺の項が対になる．二回使えるのは $xxx$ に対し最初に $a\wedge b$，
+次に $b$ と残る $x$ から $c\wedge e$ を作る場合だけであり，
+三回は使えない．$u=c\wedge e$ と書くと $xxx$ での二回の項の差は
+$-2(a\otimes u+u\otimes a-c\otimes a\otimes e+e\otimes a\otimes c)$
+である．従って組紐差は非零だが $R\otimes U$ 上で零である．
+そこでは $C_1=-I$ なので，$C_1 C_2$ の像は $C_2$ の $-1$ 固有空間
+$U\otimes R$ に入る．これで式\eqref{tc-slide}も得られる．
+\end{example}
+
+この例は与えた写像について三文字の条件と組紐関係とを区別する．
+可換多項式環自体は通常の交換写像でも認証できる．従ってこの例から
+認証される代数の集合の真の拡大は結論しない．命題\ref{tc-rank}(2)の
+可逆性の制約は $Q$ が特異な場合には用いていない．
+全ての $K_d$ の点で，いずれかの有限補助空間について
+命題\ref{tc-spectrum}の有効な十分条件が成立するかは未解決である．
+
+\subsubsection{一辺からの証明書の延長}
+
+\begin{proposition}[一辺による一意復元]\label{tc-edge}
+$d\ge2$，$w\in Q_d$ とする．補助空間 $L$ と可逆な $Q$ を固定する．
+式\eqref{tc-minus}--\eqref{tc-slide}を満たす解は，
+一つの辺の $C_p$ を与えると一意に決まる．
+指定した周期での延長の存在は，逆行列と線型方程式で判定できる．
+特に $w$ の正則性も辺の安定性も仮定しない．
+\end{proposition}
+\begin{proof}
+命題\ref{tc-rank}の $X,Y,Z$ を用いる．まず $L=\kk$ として，
+$h:U_{p+1}\otimes U_{p+2}\to R_{p+1}$ が $R_{p+1}$ 上零であるとき，
+\[
+ h\longmapsto
+       \bigl[1\otimes h:X/Z\longrightarrow Y/Z\bigr]
+\]
+は単射である．実際，右辺が零なら $(1\otimes h)X\subset Z\subset X$ である．
+$x\in U_{p+2}$，$\lambda\in U_{p+2}^*$ を固定すると，$U_{p+1}$ 上の作用素
+\[
+               v\longmapsto (1\otimes\lambda)h(v\otimes x)
+\]
+を第二位置に作用させる写像は $R_p$ を保つ．恒等写像にその一般スカラー倍を
+加えると可逆なので，命題\ref{tp-inject}からこの作用素はスカラーである．
+全ての $x,\lambda$ を動かすと，ある $a\in\End U_{p+2}$ で $h=1\otimes a$
+と書ける．像は $R_{p+1}$ に入るので，再び同命題で $a$ 自身もスカラーである．
+$R_{p+1}$ は真部分空間だから $h=0$ となる．逆向きに $h\otimes1$ を
+$Y/Z$ に制限する写像の単射性も左右対称である．
+補助空間がある場合は各行列成分にこの単射性を適用する．
+
+$D_p=Q-C_p$ が与えられたら，命題\ref{tc-rank}(1)により
+$\overline D_p:L\otimes(Y/Z)\to L\otimes(X/Z)$ は可逆でなければならず，
+\[
+        \overline D_{p+1}
+                =(\overline D_p)^{-1}(Q\otimes I_{X/Z})
+\]
+が必要である．$D_{p+1}$ の像は $L\otimes R_{p+1}$ に入り，そこでの作用は
+$I+Q$ に指定されている．従って残る線型条件の解は上の単射性から高々一つである．
+この解があれば，式\eqref{tc-slide}は命題\ref{tc-rank}(1)の計算を逆に読んで
+確認できる．実際，$L\otimes X$ 上で $D_pD_{p+1}-Q$ の像が $L\otimes Z$ に入る．
+逆向きも同じく一意である．従って指定した周期だけ反復し，解の存在と
+出発時の行列への一致を検査すればよい．
+\end{proof}
+
+一つの辺での $D_p$ の自由な係数は，$l=\dim L$ として
+$l^2\binom d2\binom{d+1}2$ 個である．各段で逆にする行列の大きさは
+$l(d\binom d2-\binom d3)$ である．従って可逆な $Q$ に対しては，
+周期を延ばしても初期の変数の個数を増やさず，部分的に定義された
+有理写像の反復で解を調べられる．その周期に一様な上界は示していない．

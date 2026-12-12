@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.66}
+\date{2026年12月12日\quad v0.67}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -149,11 +149,16 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 パラメータ基底が曲線なら通常の相対right Noetherian性で足りる．
 基底の次元を問わず，相対二次双対の通常の両側Noether性でも十分である．
 実際，正則局所基底での片側の相対完全性と閉ファイバーの両側Noether性から
-全次数の平坦性を導く．さらに次元 $r$ の基底で，平坦性を仮定せずに
+全次数の平坦性を導く．片側は相対代数の次数付きcoherent性でもよい．
+さらに次元 $r$ の基底で，平坦性を仮定せずに
 初回の失敗を切り詰めた複体の $r+1$ 乗の正のホモロジーで検出する．
 Koszul点での全次数の局所自由性とNoether fiberから相対stalkへの持上げも示すが，
 一つの共通Zariski開近傍への一様化と，その有効な有限証明書は別の証明義務である．
 これらの相対有限性を全対象で導いたとは主張しない．
+
+補助空間を共有する行列の三文字の条件から，組紐関係を仮定せずに
+全Koszul複体の縮約を作る．非正則点でこの条件が成立すると，
+右Koszul複体が失敗する内部次数は二以上の共通の約数を持つ．
 
 具体的な十分条件として，Koszul filtration，正規切断，
 $\mathcal K_2$商と有限高次ホモトピー，中心上の有限加群模型を構成する．
@@ -419,7 +424,9 @@ Koszul点のstalkにおける局所自由性
 定理\ref{rf-flat}の仮定でそれは消える．この結果から通常の相対両側Noether性を
 用いた開性定理\ref{rf-open}を得る．一方，定理\ref{tt-first}，\ref{tt-segre}は
 テンソル冪により基底変換の問題も含めて生成次数の問題に帰着する．
-いずれの有限性も対象の定義には加えない．
+系\ref{fo-open}で片側のNoether性を次数付きcoherent性に弱め，
+系\ref{fo-path}では特殊ファイバーの非零経路の積からも判定する．
+これらの有限性や零積の不在を対象の定義には加えない．
 
 \paragraph{読書順と主張の範囲．}
 一般次元の問題を読む際は，次の順に主要な証明義務を確認できる．
@@ -1412,6 +1419,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/tensor-test}
 \input{sections/relative-cobar}
 \input{sections/relative-flatness}
+\input{sections/flat-one}
+\input{sections/vertical-growth}
+\input{sections/three-cert}
 \input{sections/filtration-certificates}
 \input{sections/elliptic-obstruction}
 \input{sections/symbolic-filtrations}
@@ -1699,6 +1709,11 @@ generic fiberのKoszul性を事前に判定できると仮定する算法は用�
 または命題\ref{tt-central}の根基の交わりを有限個で決められるかが問題となる．
 
 \subsection{有効可構成な証明書の完全性}
+
+定理\ref{tc-main}は三文字の計算で全次数の縮約を与える．
+命題\ref{tc-universal}の普遍代数では，有限次元表現を仮定せずに
+同じ障害を検出できる．この代数が零になる正則点があるか，
+縮約に使える有限次元表現が各正則点で存在するかを調べたい．
 
 第二の問題は，命題\ref{prop:fd-certificates}に適用できる証明書族を
 $d$に関して一様に構成し，全対象被覆を証明することである．
