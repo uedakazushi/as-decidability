@@ -1,6 +1,11 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.69。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.70。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 関係空間の分配性と自己準同型代数
+
+- [Positselski–Vishik v2](https://arxiv.org/pdf/alg-geom/9507010v2) §2.2, Definition 4, Lemma, Proposition 3 と証明（PDF 4–5頁）は体上の連結二次代数・余代数に対し、真部分族の分配性の下での交叉複体と有限段階の判定を扱う。[Raedschelders–Van den Bergh v1](https://arxiv.org/pdf/1509.03157v1) Propositions 2.3.1–2.3.2, Lemma 2.4.4（PDF 8–9頁）は局所有限な連結次数付き二次圏で同時適合基底、交叉複体、Koszul分解を扱う。[cb-main、cb-first](../papers/sections/compat-basis.tex) はこの既知の判定を、指定した一つの射影、初回の各分配則の欠損とTorとの対応、補空間の次元和の公式を含めて直接証明する。
+- [Kriegk–Van den Bergh v1](https://arxiv.org/pdf/1004.4210v1) §3 (3.1)–(3.2), Propositions 3.2–3.3（PDF 10–12頁）は任意の体、有限次元の生成空間での斉次関係を対象とする。[pm-detect](../papers/sections/projection-module.tex) の $B$ はその二次・周期的な場合で、各生成元の二因子を交換している。左余作用を用いて双対を合成代数と比べるときには反対代数が現れる。本文では線型空間と語の積を使い、余積を使わない。Hankel行列の行空間による実現は一般の形式級数でも標準的であり、pm-rank では点の固有値の正規化と有限表示への適用を含め直接証明した。新規性の調査は継続する。
 
 ## スカラーの制限と楕円曲線上の反例
 

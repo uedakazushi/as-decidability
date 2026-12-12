@@ -1,0 +1,200 @@
+% !TeX root = ../as-decidability.tex
+\subsection{有限区間の同時適合基底と一つの射影}
+\label{sec:compat-basis}
+
+二次代数のKoszul性と関係空間の生成する束の分配性についての
+Backelinの判定を，最初の障害の位置も分かる形で示す．
+有限段階の分配性と交叉複体の判定は
+\cite[\S2.2]{PV95}，次数付き圏では
+\cite[Propositions 2.3.1--2.3.2, Lemma 2.4.4]{RV17}を参照されたい．
+以下では一つの射影での判定と初回の欠損の計算を含め直接証明する．
+体上の任意の局所有限な周期的二次 $\ZZ$ 代数 $A$ を取り，
+$E=A^!$ とする．周期で折り畳んだ次数零環を $S$ とし，
+$\Tor^E_{j,n}(S,S)_p$ は始点 $p$，内部次数 $n$ の成分を表す．
+頂点成分の双対は定理\ref{tt-first}と同じく向きを保つ．
+$E$ の幅に上界を課さず，Frobenius性も仮定しない．
+
+$U_p=A_{p,p+1}$，$R_p\subset U_p\otimes U_{p+1}$ を二次関係とし，
+$U[p,n]=U_p\otimes\cdots\otimes U_{p+n-1}$，$U[p,0]=\kk$ と置く．
+始点 $p$，幅 $n\ge1$ を固定して
+\[
+ T=U[p,n],\qquad B=\{0,\ldots,n-2\},\qquad
+ X_i=U[p,i]\otimes R_{p+i}\otimes U[p+i+2,n-i-2]\subset T
+       \quad(i\in B)
+\]
+と書く．幅一では $B=\varnothing$ である．各 $X_i$ が基底の一部で
+張られるような $T$ の一つの基底を，この族の同時適合基底と呼ぶ．
+基底ベクトルが純テンソルであることは求めない．
+
+\begin{theorem}[有限段階の同値]\label{cb-main}
+正整数 $N$ に対し，次の四条件は同値である．
+\begin{enumerate}
+\item 全始点で $\Tor^E_{j,n}(S,S)_p=0$ が $j<n\le N$ で成立する．
+\item $A$ の右Koszul複体が全始点で内部次数 $1,\ldots,N$ において完全である．
+\item 全始点，幅 $1\le n\le N$ の各区間で $(X_i)_{i\in B}$ に
+同時適合基底がある．
+\item 全始点，幅 $2\le n\le N$ の各区間で，線型写像 $P:T\to T$ が存在し，
+\begin{equation}\label{cb-projection}
+             P|_{X_0}=I,\qquad P(T)\subset X_0,\qquad
+             P(X_i)\subset X_i\quad(1\le i\le n-2)
+\end{equation}
+を満たす．
+\end{enumerate}
+(4) の $X_0$ は区間ごとに任意に指定した一つの $X_a$ に替えてよい．
+射影は区間ごとに独立に選んでよい．
+\end{theorem}
+
+\begin{proof}
+\emph{(i) 部分空間の族の分配則．}
+$I\subset B$ に対して $X_I=\bigcap_{i\in I}X_i$，$X_\varnothing=T$ とし，
+添字が一つのときは $X_{\{i\}}=X_i$ とする．分配則の両辺の差を
+\begin{equation}\label{cb-defect}
+ D_I=
+ \frac{X_I\cap\big(\sum_{j\notin I}X_j\big)}
+      {\sum_{j\notin I} X_{I\cup\{j\}}}
+\end{equation}
+で測る．和の添字は $B$ 内で取り，空和は零である．
+同時適合基底があれば全ての $D_I$ が零である．
+逆に，全て零であるとする．各 $I$ について分母の $X_I$ における
+補空間 $Y_I$ を任意に選ぶ．包含の大きい添字集合からの帰納により
+$X_I=\sum_{J\supseteq I}Y_J$ である．
+総和が直和でないとすれば，$\sum_I y_I=0$，$y_I\in Y_I$ という関係で
+$y_I\ne0$ となる $I$ のうち濃度最小のものを選ぶ．
+他の非零項の添字 $J$ は $I$ に含まれないから，
+$y_J\in\sum_{j\notin I}X_j$ である．従って $y_I$ は式\eqref{cb-defect}の
+分子に属し，分母にも属するので矛盾する．各 $Y_I$ の基底を合わせればよい．
+
+\emph{(ii) 右Koszul複体で見える差．}
+内部次数 $n$ の第 $j$ 項を
+\[
+ K_j=(E_{p,p+j})^\vee\otimes A_{p+j,p+n}\qquad(0\le j\le n)
+\]
+とする．$I_j=\{i\in B:i<j-1\}$ と置くと，この項と微分は
+\[
+ K_j=\frac{X_{I_j}}{X_{I_j}\cap\big(\sum_{i\ge j}X_i\big)},
+ \qquad d_j:K_j\longrightarrow K_{j-1}\quad
+               \text{は包含から誘導される写像}
+\]
+と書ける．実際，先頭 $j$ 文字では二次関係の挿入空間の交わりを取り，
+後ろの $n-j$ 文字では挿入空間の和で割っている．この二つの区間は
+重ならないから，表示した分母は $\sum_{i\ge j}X_{I_j\cup\{i\}}$ に等しい．
+微分は先頭区間の最後の文字を後続の語に掛けるものである．
+従って $H_0(K_\bullet)=0$ であり，
+\begin{equation}\label{cb-koszul}
+             H_j(K_\bullet)=D_{I_j}\qquad(1\le j\le n).
+\end{equation}
+実際，核を $X_{I_j}$ に引き戻すと $X_{I_j}\cap\sum_{i\ge j-1}X_i$ で，
+境界の逆像は上記の分母に $X_{I_j}\cap X_{j-1}$ を加えたものである．
+$j=n$ では最後の加数を零とする．
+
+\emph{(iii) 真部分族とbar複体．}
+ここから幅 $n$ より短い全ての区間に同時適合基底があるとする．
+すると $(X_i)_{i\in B}$ のどの真部分族にも同時適合基底がある．
+実際，$X_a$ を一つ除けば
+\[
+               T=U[p,a+1]\otimes U[p+a+1,n-a-1]
+\]
+の両因子で別々に同時適合基底を取り，そのテンソル積を使える．
+
+この仮定の下では空でない全ての $I\subset B$ について
+\begin{equation}\label{cb-bar}
+           D_I\simeq \Tor^E_{n-|I|,n}(S,S)_p^\vee
+\end{equation}
+となる．これを示すため，$J\subset B$ に対して次の複体を取る．
+\[
+ C_b(J)=\bigoplus_{\substack{I\subseteq B\setminus J\\ |I|=b}}
+                    X_{J\cup I}\qquad(b\ge0).
+\]
+微分は $I$ の元を一つ除く包含の交代和であり，昇順で第 $q$ の元を
+除く符号を $(-1)^{q-1}$ とする．特に $C_0(J)=X_J$ である．
+$C_\bullet(\varnothing)$ は $E$ の内部次数 $n$ の正規化bar複体を
+双対化し，次数 $n-b$ を $b$ に読み替えたものである．
+実際，隣接文字間の切れ目を入れない位置の集合を $I$ とすると，
+対応するbar項の双対は $X_I$ であり，切れ目を追加する写像は包含である．
+左から第 $q$ の切れ目を消すbar微分の符号を $(-1)^{q-1}$ とすれば，
+双対化後に各 $I$ の成分を $(-1)^{\sum_{i\in I}i}$ 倍すれば符号も一致する．
+
+$a\in B\setminus J$ を取り，$I$ が $a$ を含まない項だけからなる
+部分複体を $C'_\bullet$ とする．これは正の次数で完全である．
+実際，$X_a$ を除いた族に適合する基底を使う．$X_J$ の各基底元ごとに，
+その元を含む $X_i$，$i\notin J\cup\{a\}$ の添字の全部分集合が現れる．
+そのような添字があれば一つ固定し，それがない項にだけ所定の符号で
+その添字を挿入すれば縮約となる．添字がなければ次数零の項だけである．
+
+商複体 $C_\bullet(J)/C'_\bullet$ は $C_\bullet(J\cup\{a\})$ を
+一段上げた複体である．符号は順序を一時的に $a$ が先頭となるように
+変え，各項に対応する置換の符号を掛けてよい．従って長完全列から
+\[
+ H_b(C_\bullet(J))\simeq H_{b-1}(C_\bullet(J\cup\{a\}))
+                         \qquad(b\ge2)
+\]
+となり，$H_1(C_\bullet(J))$ は次の包含が誘導する写像の核である．
+\[
+ \frac{X_{J\cup\{a\}}}{\sum_{i\notin J\cup\{a\}}X_{J\cup\{a,i\}}}
+ \longrightarrow
+ \frac{X_J}{\sum_{i\notin J\cup\{a\}}X_{J\cup\{i\}}}.
+\]
+右辺の分母は $X_a$ を除いた族の同時適合性により
+$X_J\cap\sum_{i\notin J\cup\{a\}} X_i$ に等しい．従ってこの核は
+$D_{J\cup\{a\}}$ である．$J=\varnothing$ から始め，
+指定した $I$ の元を順に加えると
+$H_{|I|}(C_\bullet(\varnothing))\simeq D_I$ を得る．
+これで式\eqref{cb-bar}が従う．
+
+\emph{(iv) 一つの射影と幅についての帰納．}
+真部分族に同時適合基底があるとき，指定した一つの $X_a$ への
+射影 $P$ が他の全ての $X_i$ を保つとする．
+$a\in I$ として，式\eqref{cb-defect}の分子の元 $x$ を取る．
+$X_a$ を除いた族に分配則を使えば
+\[
+ x\in X_{I\setminus\{a\}}\cap\sum_{j\notin I}X_j
+       =\sum_{j\notin I}X_{(I\setminus\{a\})\cup\{j\}} .
+\]
+$P$ を施せば $Px=x$ は式\eqref{cb-defect}の分母に入る．
+各 $1\le b\le n-1$ で $a$ を含む濃度 $b$ の集合が取れるので，
+式\eqref{cb-bar}から全ての $D_I$ が零となる．逆に同時適合基底があれば
+その基底に沿う射影を選べばよい．
+
+幅一では四条件は自動的である．短い全ての区間での同値を仮定すると，
+新しい幅 $n$ で (1) は式\eqref{cb-bar}と (i) から (3) と同値である．
+正の内部次数では $\Tor^E_{0,n}=0$ であることも使った．
+(2) については $I_j$ が濃度 $0,\ldots,n-1$ を全て通るので，
+式\eqref{cb-koszul}と式\eqref{cb-bar}から同じ結論となる．
+射影との同値は直前に示した．これで全始点について帰納が閉じる．
+\end{proof}
+
+\begin{corollary}[初回障害の位置と基底の本数]\label{cb-first}
+全始点で内部次数 $n-1$ まで定理\ref{cb-main}の条件が成り立ち，
+$n\ge2$ とする．幅 $n$ の各始点 $p$ で，式\eqref{cb-defect}の
+分母の $X_I$ における補空間 $Y_I$ を全ての $I$ で任意に取ると，
+\[
+ \sum_{I\subseteq B}\dim Y_I-\dim T
+ =\sum_{b=1}^{n-1}\binom{n-2}{b-1}
+                 \dim\Tor^E_{n-b,n}(S,S)_p .
+\]
+特に初回障害の内部次数 $\nu$ は式\eqref{cb-projection}の
+線型方程式がいずれかの始点で初めて解けなくなる幅である．
+そのような幅がなければ $\nu=+\infty$ とする．
+\end{corollary}
+\begin{proof}
+$Y_J$ は $H_0(C_\bullet(J))$ と同次元である．
+定理の証明の長完全列から
+$H_i(C_\bullet(J))\simeq H_{i+|J|}(C_\bullet(\varnothing))$ が
+$i>0$ で成立する．各 $C_\bullet(J)$ のEuler標数を全ての $J$ で足すと，
+$X_I$ の係数は $\sum_{J\subseteq I}(-1)^{|I|-|J|}$ であり，
+$X_\varnothing=T$ だけが残る．一方，ホモロジーで計算すると
+$H_b(C_\bullet(\varnothing))$ の正次数からの寄与の係数は
+\[
+          \sum_{a=0}^{b-1}(-1)^{b-a}\binom{n-1}{a}
+                     =-\binom{n-2}{b-1}\qquad(b\ge1).
+\]
+これを移項し，bar複体との同一視を使えば表示式を得る．
+最後の主張は定理\ref{cb-main}による．
+\end{proof}
+
+各区間で射影の存在を判定するには，先頭の関係空間への値域と
+その上の恒等性を指定し，残りの各挿入空間上で対応する商への合成を
+零とするだけでよい．冪等性は最初の二条件から従う．この射影は
+区間の全ての文字に作用してよく，異なる幅での整合性を要求していない．
+従ってこの同値だけでは幅の有限な上界も，全ての幅での射影の
+一つの再帰式による構成も得ていない．

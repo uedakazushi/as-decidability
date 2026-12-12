@@ -1,0 +1,302 @@
+% !TeX root = ../as-decidability.tex
+\subsection{先頭への射影を表す有限表示加群}
+\label{sec:projection-module}
+
+以下 $d\ge2$，$w\in Q_d$，$A=E(w)^!$ とする．
+$W_{p,i}=E(w)_{p,p+i}^*\subset U[p,i]$ と置く．
+$S$ を頂点環，$G=\bigoplus_{i\bmod d} G_i$ の成分 $G_i$ を
+頂点 $i$ から $i+1$ への矢空間として，周期的二次代数 $B$ を
+\[
+ G_i=U_i\otimes U_i^*,\qquad
+ B=T_S(G)/(R_i\otimes R_i^\perp:i\bmod d)
+\]
+とする．関係は因子を組み替えて $G_i\otimes G_{i+1}$ に入れる．
+これはManinの自己準同型代数の周期的な形である
+（\cite[\S3, Propositions 3.2--3.3]{KV15}の生成元の二因子を交換し，
+ここでは余積を用いない）．
+添字は周期で折り畳んでも幅を記録する．
+$x\otimes\lambda\in G_i$ と $T\in\End(U_i)$ の組を $\lambda(Tx)$ で
+対にすると，$B_{p,p+n}^*$ は $U[p,n]$ 上で各 $X_i$ を保つ
+自己準同型の空間となる．実際，各位置の関係を消す条件が
+$X_i$ から $U[p,n]/X_i$ への成分の消滅である．
+
+$\epsilon_i(x\otimes\lambda)=\lambda(x)$，
+$\theta_i=\frac1d\sum_a u_a\otimes u_a^*$ とする．ここで $(u_a)$ は $U_i$ の基底，
+$(u_a^*)$ はその双対基底である．各 $\epsilon_i$ は恒等写像の評価であり，
+隣接対での積は $B$ の関係を消す．
+
+\begin{lemma}[恒等写像に付随する点加群]\label{pm-identity}
+頂点 $s$ の元 $t$ を生成元とし，$t\ker\epsilon_s=0$ だけを課した
+右 $B$ 加群 $I_s$ は幅 $j\ge0$ ごとに一次元である．
+$t_j=t \theta_s\cdots \theta_{s+j-1}$ とすれば $t_j z=\epsilon_{s+j}(z)t_{j+1}$
+が $z\in G_{s+j}$ に対して成り立つ．
+\end{lemma}
+\begin{proof}
+$(\epsilon_i\otimes1)(R_i\otimes R_i^\perp)=\ker\epsilon_{i+1}$ である．
+実際，左辺の零化空間は $(1\otimes g)R_i\subset R_i$ を満たす
+$g\in\End(U_{i+1})$ の空間であり，命題\ref{tp-inject}により
+スカラー全体である（必要なら $g$ にスカラーを加えて可逆にする）．
+よって $t_j\ker\epsilon_{s+j}=0$ なら次の位置でも同じ関係が従う．
+$\epsilon_i(\theta_i)=1$ なので各幅は高々一次元であり，表示した作用式自体が
+各幅一次元の表現を与える．
+\end{proof}
+
+始点 $p$ ごとに $s=p+2$ と置く．右 $B$ 加群 $M_p$ を頂点 $s$ の
+幅零の生成空間 $F_p\oplus\kk v$，$F_p=U[p,2]\otimes R_p^*$ と
+次の関係で定める．
+\begin{align}
+ r\otimes\rho&=\rho(r)v\qquad(r\in R_p,\ \rho\in R_p^*),&
+ v\ker\epsilon_s&=0,\label{pm-initial}\\
+ (U_p\otimes R_{p+1})\otimes
+ \operatorname{Ann}_{(R_p\otimes U_s)^*}(W_{p,3})&=0 .
+ \label{pm-neighbor}
+\end{align}
+最後の左辺は因子を組み替えて $F_p\otimes G_s$ に入れた部分空間である．
+$v_j=v \theta_s\cdots \theta_{s+j-1}$，$h_s=\theta_s\cdots \theta_{s+d-1}$ と書く．
+
+\begin{theorem}[最初の失敗と一つの元の消滅]\label{pm-detect}
+$M_p$ の幅 $j$ の双対は，$n=j+2$ として
+\[
+ P:U[p,n]\longrightarrow X_0,\qquad P(X_i)\subset X_i\ (i\ge1),
+ \qquad P|_{X_0}=c\,I
+\]
+を満たす $(P,c)$ の空間である．$v_j$ での評価は $c$ を返す．従って
+\[
+ \nu=2+\min\{j\ge0:\exists p\bmod d,\ v_j=0\text{ in }M_p\}.
+\]
+空集合の最小値は $+\infty$ とする．特に次は同値である．
+\begin{enumerate}
+\item $w\in K_d$．
+\item 各 $p$ で $I_{p+2}\to M_p,\ t\mapsto v$ は単射である．
+\item 各 $p$ で $v h_s^a\ne0$ が全ての $a\ge0$ で成立する．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$F_p$ と後続の $j$ 個の $G$ の積の上の汎関数は，入力の $n$ 文字と
+出力の $R_p\otimes U[s,j]$ の双対を対にすることにより写像 $P$ を与える．
+後続の $B$ の関係が $i\ge2$ の条件を与える．$j\ge1$ では
+$X_0\cap X_1=W_{p,3}\otimes U[p+3,j-1]$ なので，
+式\eqref{pm-neighbor}とその右倍がちょうど $i=1$ の条件を与える．
+$v$ から始まる積の上の値は補題\ref{pm-identity}により $c$ と
+$\epsilon$ の積で決まり，式\eqref{pm-initial}の残りの条件が
+$P|_{X_0}=c\,I$ である．これらは全ての関係を尽くす．
+従って $v_j\ne0$ と $c=1$ の解の存在は同値である．
+系\ref{cb-first}を使えば $\nu$ の式を得る．$v_j$ が消えれば
+その後は全て消えるから，周期の倍数だけ調べてもよい．
+\end{proof}
+
+従って有限な消滅指数だけに計算可能な上界を与えれば，全候補の有限認識ができる．
+表示は $Q_d$ の各基底チャート上で作れ，余核の構成は特殊化と可換である．
+単射性は各点で調べる必要がある．一般の有限表示加群に対する
+消滅判定の可否からこの族での結論を引くことはできない．
+
+\subsection{有限次元商と射影の係数行列}
+\label{sec:pm-rank}
+ここでは周期 $d$ で折り畳んだ $B$ の加群を次数を忘れて考える．
+$\mathbf1$ は各頂点一次元で矢の作用が $\epsilon_i$ である単純加群とする．
+$M_p$ の全ての幅に式\eqref{cb-projection}の解を一つずつ選ぶと，
+定理\ref{pm-detect}により線型汎関数 $f:M_p\to\kk$ で $f(v_j)=1$ なるものを得る．
+生成空間の基底元に矢の語を続けたものを $a$，任意の頂点から始まる
+矢の語を $b$ として，Hankel行列を
+\[
+                    H_f(a,b)=f([a]b)
+\]
+で定める．矢は各 $G_i$ の基底から取り，長さ零の道を含め，
+頂点不一致の積は零とする．階数は全有限小行列の階数の上限である．
+
+\begin{theorem}[有限次元での実現]\label{pm-rank}
+正整数 $m$ と $p$ を固定する．次の条件は同値である．
+\begin{enumerate}
+\item 次元 $\le m$ の商 $M_p\to L$ があり，$v h_s^m$ の像が非零である．
+\item 次元 $\le m$ の商があり，$v$ の像が生成する部分加群が
+$\mathbf1$ と同型である．
+\item 全ての幅の射影を $\rank H_f\le m$ となるように選べる．
+\item 各 $N\ge2$ で幅 $2,\ldots,N$ の射影を選び，
+$ab$ の矢の長さが全成分で $N-2$ 以下である全ての有限部分行列の
+階数を同時に $m$ 以下にできる．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) の $L$ で $v$ の像を $u$ とする．$u\kk[h_s]$ 上の $h_s$ の作用は
+冪零でないので非零固有値 $\alpha$ を持つ．
+$u(h_s-\alpha)B$ で割ると $u$ は残る．実際，補題\ref{pm-identity}により
+この部分加群の頂点 $s$ 成分は $u\kk[h_s](h_s-\alpha)$ に等しく，
+固有値の選び方と巡回性から $u$ を含まない．
+全ての矢の作用を $\beta^d=\alpha^{-1}$ なる $\beta$ 倍にする．
+表示が斉次なので生成元の像を変えず再び商が得られ，$u h_s=u$ となる．
+各頂点で巡回部分は一次元であるから (2) が従う．
+
+(2) では $\mathbf1$ の各頂点の標準元（$u$ とその $\theta_i$ による後続元）で
+値 $1$ を取る汎関数を $L$ に延長する．引き戻した $f$ の行は
+$[a]$ の像を通じて決まるので (3) が従う．逆に (3) の行空間は
+$[a]\mapsto (b\mapsto f([a]b))$ による $M_p$ の商である．
+実際，右から $z$ を掛ける作用は行関数の引数を $b\mapsto zb$ とする作用である．
+長さ零の道で評価すれば $v h_s^m$ の行は非零で，(1) が従う．
+
+(3) は (4) を含意する．(4) なら全幅の線型方程式と全ての
+$m+1$ 次小行列式の消滅条件は有限個ずつ可解である．
+係数が生成する可算体上の可算変数の多項式環でこれらは真のイデアルを生成する．
+極大イデアルで割った体は可算であり，係数体上 $\kk=\mathbb C$ に埋め込める．
+これで (3) を得る．
+\end{proof}
+
+\begin{corollary}[点ごとの有限階数からの停止]\label{pm-cover}
+各 $p$ で定理\ref{pm-rank}の条件を満たす点の集合を $C_{d,m}$ とすると，
+これは $d,m$ から有効に計算できる可構成集合であり，
+$C_{d,m}\subset C_{d,m+1}\subset K_d$ である．
+もし全ての $d\ge2$ で各正則点がある $C_{d,m}$ に属すれば，全対象の有限認識と
+indexed 同型による有効分類が従う．
+\end{corollary}
+\begin{proof}
+頂点ごとの次元の総和を $m$ 以下として，全ての次元ベクトルを試す．
+矢の行列に $B$ の関係，生成元の像に式\eqref{pm-initial}，
+\eqref{pm-neighbor}を課し，$v h_s^m$ の像の非消滅を課す．
+像に制限できるので全射性を課す必要はない．量化消去と
+定理\ref{pm-detect}，\ref{pm-rank}で前半が従う．後半は
+命題\ref{prop:fd-certificates}を適用する（$d=1$ は自明）．
+\end{proof}
+
+各幅で別々に射影を取れることから，幅をまたぐ行列の階数の有界性は
+まだ従っていない．この差が系\ref{pm-cover}の被覆仮説で残る問題である．
+
+\subsection{有限次元商の構成と制約}
+
+\begin{proposition}[両側の三文字の解からの構成]\label{pm-sweep}
+定理\ref{tc-main}の $Q=0$ の三条件が，元の向きと逆の向きの
+それぞれで周期的な解を持てば，$w$ はある $C_{d,m}$ に属する．
+両者で補助空間と周期を変えてよい．
+\end{proposition}
+\begin{proof}
+補助空間のテンソル積を $L$ とし，各解は対応する因子に作用させる．
+始点からの相対位置を使い，$L\otimes X_i$ を簡単に $X_i$ と書く．
+両方向の解の符号を反転したものを $D_i,D'_i$ とすると，ともに
+$X_i$ への射影であり
+\[
+ D_iD_{i+1}X_i\subset X_{i+1},\qquad D'_iD'_{i-1}X_i\subset X_{i-1}.
+\]
+$\pi_i=1-D'_i$ とすると $\pi_i\pi_{i-1}X_i\subset X_{i-1}$ である．
+幅 $n$ で
+\[
+             P_n=\sum_{k=0}^{n-2}(-1)^k
+                D_0\cdots D_k\,\pi_{k-1}\cdots\pi_0
+\]
+と置く．像は $X_0$ に入り，$X_0$ 上では最初の項だけが残り恒等となる．
+$j\ge1$ に対し $X_j$ 上で考える．$k<j-1$ の項は $X_j$ を保つ．
+$k=j-1,j$ の二項の和は，符号を除き
+\[
+ D_0\cdots D_j D'_{j-1}\pi_{j-2}\cdots\pi_0
+\]
+に等しい．実際 $\pi_{j-2}\cdots\pi_0$ の後で $D_j$ は恒等である．
+$D'_{j-1}$ の像が $X_{j-1}$ に入るので，$D_{j-1}D_j$ で $X_j$ に戻る．
+$k>j$ の項では $\pi_j\pi_{j-1}$ で $X_{j-1}$ に入り，その後
+$D_{j-1}D_j$ までの作用はこれを保つ．よってこの場合も $X_j$ に戻る．
+離れた位置の積の順序は交換していない．$L$ の一つの行列対角成分を
+取り出せば求める射影になる．
+
+全幅でこの同じ成分を取るとHankel行列の行は有限次元空間に入る．
+実際，$F_p$ から始まる行は，先頭二文字の出力に対する $\rho$ を
+$U[p,2]$ へ延長して $P_n$ の係数として計算できる．
+先頭 $l\ge2$ 文字と残りの間で切ると，
+$k\le l-2$ の項の和は後続語には恒等として作用する．後続語が空の場合を
+別にし，$k=l-1$ では境界を横切る $D_{l-1}$ を二文字と補助空間の
+行列単位のテンソル積に展開する．$k\ge l$ の項の和は
+\[
+ D_0\cdots D_{l-1}
+ \left(\sum_{k=l}^{n-2}(-1)^k D_l\cdots D_k\pi_{k-1}\cdots\pi_l\right)
+ \pi_{l-1}\cdots\pi_0
+\]
+であり，二つの境界作用 $D_{l-1},\pi_{l-1}$ を同様に展開する．
+括弧内は補助空間と後続語にだけ作用する．従って行関数は，
+境界の行列単位と括弧の両端の補助添字を指定した後続語の係数関数の
+線型結合である．これらの関数は $l$ の偶奇と両解および文字の周期での
+剰余だけで決まる．$v$ から始まる行は $\epsilon$ の積で足りる．
+定理\ref{pm-rank}から結論を得る．
+\end{proof}
+
+\begin{proposition}[非分裂性と必要な核]\label{pm-top}
+定理\ref{pm-rank} (2) の $L$ では $\mathbf1\subset L$ は直和因子にならない．
+$L_i$ を頂点成分，$u_i$ をこの部分加群の各頂点の標準元とすると，
+$u_{i+1}\in L_i\ker\epsilon_i$ である．特に $\dim L_i\ge2$，$\dim L\ge2d$ である．
+さらに矢の作用を
+\[
+ Z_i:L_i\otimes U_i\to U_i\otimes L_{i+1},\qquad
+ z\otimes x\longmapsto\sum_a u_a\otimes z(x\otimes u_a^*)
+\]
+と書く．$Z_s$ から順に $d-1$ 文字を通す写像の制限
+\[
+ L_s\otimes W_{s,d-1}\longrightarrow W_{s,d-1}\otimes L_{s+d-1}
+\]
+は単射でない．従って $L$ の全組成因子でこの制限が単射になることもない．
+\end{proposition}
+\begin{proof}
+$F_p$ の像を $D:U[p,2]\to R_p\otimes L_s$ と読み替える．
+$D(r)=r\otimes u$，$u$ は $v$ の非零な像である．
+$D$ の後で $Z_s$ を通すと $U_p\otimes R_{p+1}$ が
+$W_{p,3}\otimes L_{s+1}$ に入る．もし $\mathbf1$ へのレトラクションがあれば，
+合成後は $Z_s$ が恒等となり，$R_p$ への射影 $D_0$ で
+$D_0\otimes1$ が $U_p\otimes R_{p+1}$ を保つものが得られる．
+$U_p$ の行列成分を取ると命題\ref{tp-inject}から $D_0=g\otimes1$ である．
+$R_p$ の第一因子の台は上端の完全対により $U_p$ 全体なので
+$g$ は全射となり，$R_p\ne U[p,2]$ に反する．
+
+もし $u_{i+1}\notin L_i\ker\epsilon_i$ なら，後者を消し
+$u_{i+1}$ で値一を取る汎関数 $\lambda_{i+1}$ がある．従って
+$\lambda_{i+1}(yz)=\lambda_i(y)\epsilon_i(z)$
+となる $\lambda_i$ が存在し，$\lambda_i(u_i)=1$ である．
+任意の $x\in L_{i-1}$ に対し，$z\mapsto\lambda_i(xz)$ は
+$B$ の関係により
+$(1\otimes\epsilon_i)(R_{i-1}\otimes R_{i-1}^\perp)=\ker\epsilon_{i-1}$
+を消す（補題\ref{pm-identity}の左右を交換する）．従って同じ操作で一つずつ遡り，
+矢 $s$ でこの式を満たす $\lambda_s,\lambda_{s+1}$ を得る．
+すると $D_0=(1\otimes\lambda_s)D$ で上と同じ矛盾を得る．
+各 $u_i$ は $\ker\epsilon_i$ で消えるから次元の下界も従う．
+
+$B$ の関係により連続する $Z$ の積は関係の挿入空間を各々保ち，
+従って各 $W$ を保つ．$U_p\otimes W_{p+1,d}$ に $D$ を作用させると，
+$R_p\otimes L_s\otimes W_{s,d-1}$ 内に非零の像が得られる．
+実際，$W_{p+1,d}$ の第一因子の台は $U_{p+1}$ 全体で $D\ne0$ である．
+この後 $d-1$ 文字を通すと，先頭二つの関係の条件と
+$W_{s,d-1}$ の保存から出力は $W_{p,d+1}\otimes L_{p+d+1}=0$ に入る．
+これが所要の核を与える．組成列の各段で誘導される写像が単射なら
+全体も単射なので，最後の主張も従う．
+\end{proof}
+
+\begin{proposition}[正則点における点加群の分解]\label{pm-resolution}
+$w\in K_d$ なら $B$ はKoszulであり，次数付きの $I_s$ は長さ $d-1$
+の線型最小射影分解を持つ．第 $j$ 項の重複度は
+\[
+ b_j=\sum_{i=0}^j(-1)^{j-i}\binom di\binom{d+i-1}{i}
+ \qquad(0\le j\le d-1)
+\]
+である．
+\end{proposition}
+\begin{proof}
+幅 $n$ で $B$ の関係を入れた空間は，因子を組み替えると
+$X_i\otimes X_i^\perp$ である．定理\ref{cb-main}の同時適合基底と
+その双対基底の積はこれらに同時に適合する．従って $B$ もKoszulである．
+全ての挿入空間の交わりは
+$W_{p,n}\otimes A_{p,p+n}^*$ である．
+
+$B$ の左Koszul分解に $I_s$ をテンソルする．内部次数 $n$，終点 $q=s+n$
+での第 $i$ 項は，$0\le i\le\min(n,d)$ で
+$W_{q-i,i}\otimes A_{q-i,q}^*$ であり，微分は先頭の対を $\epsilon_{q-i}$
+で縮約する．双対を取って上端 $W_{q-d,d}$ の生成元を固定すると各項は
+\[
+ E_{q-i,q}\otimes A_{q-i,q}
+       \simeq W_{q-d,d-i}\otimes A_{q-i,q}
+\]
+となる．右辺への同型は上端の末尾 $i$ 文字を $E_{q-i,q}$ で縮約するもの
+である．双対微分は先頭に双対基底と基底の対を挿入して掛けるので，
+右辺では残った $d-i$ 文字の最後を $A$ の左に掛ける．
+従ってこれは $A$ の始点 $q-d$，内部次数 $d$ の完全な右Koszul複体を
+$i\le n$ に切り詰めたものである．ホモロジーは $i=n<d$ にしか残らず，
+次元はEuler標数から表示式となる．$n=d-1$ では切り落とした最後の項
+$A_{q-d,q}$ の次元がそのまま残り，零でない．
+最小分解を $S$ とテンソルすれば微分は零になるので，これらの
+$\Tor$ の次元は各項の重複度を与える．
+\end{proof}
+
+命題\ref{pm-resolution}は恒等写像の点加群に対する有限性である．
+これだけから，それを含む $M_p$ の有限次元商で指定した元を残せることは
+従わない．特に命題\ref{pm-top}が要求する核は，恒等写像の点だけを
+組成因子に使う反復拡大では作れない．
