@@ -1,6 +1,11 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.70。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.71。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 楕円曲線上の反例と差分方程式
+
+- [pme-obstruction](../papers/sections/pm-elliptic.tex) と [po-main](../papers/sections/periodic-obstruction.tex) で使う幾何学的入力は ss-obstruction (i) と共通である。体拡大後の切断環の次数付き有限性、有界な加群の中心元の作用、点列の移動は直接示した。点加群以外の全分類に依存しない。
+- [Ovchinnikov–Pogudin–Scanlon v3](https://arxiv.org/pdf/1712.01412v3) Definition 2.10、Theorem 3.1、Corollary 3.2（PDF 7–8頁）、Definition 6.2、Proposition 6.3、Definition 6.4、Lemma 6.5（16–18頁）を確認。非可算な代数閉体 $\mathbb C$ に恒等自己同型を入れ、未知の列にシフトを使う。[np-path](../papers/sections/nonperiodic-projection.tex) の両側無限列と有効な有限検査の同値はこの定理の適用である。可構成関係の各枝の非零条件を一つの積にまとめ、枝ごとにシフト零の補助変数を取る。本文では既約な対応の両射影を用いる独立の定性的証明と停止算法も与える。与えた初期状態からの延長や周期点の存在には適用しない。
 
 ## 関係空間の分配性と自己準同型代数
 

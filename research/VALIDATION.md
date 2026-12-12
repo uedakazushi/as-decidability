@@ -1,6 +1,16 @@
 # 検証範囲
 
-2026-12-12 / v0.70
+2026-12-12 / v0.71
+
+## 周期解の反例と非周期の有限判定
+
+- [aux-ranks、aux-local](../papers/sections/aux-local.tex) の誘導写像の向きと旗での評価を点検した。[aux-local.py](../code/aux-local.py) を実行し、二つの行列式35、14次小行列式、切断と移動の係数恒等式、両端の階数18を有理数上で確認した。別の解の延長の否定には使っていない。
+- [pm-square](../papers/sections/projection-module.tex) は最後に階数が増えない段を選ぶため、作用の次元 $h$ は $r+1$ 以下である。階数の一致で一文字と二文字の右作用、幅零と一の生成関係、長さ $h$ での指定元の非消滅を確認した。
+- [pme-bounded、pme-generated、pme-socle、pme-obstruction、pme-polynomial、pme-zero](../papers/sections/pm-elliptic.tex) では中心元で割った分解の行列式、全次数付き加群への延長、有限長層の台の並進、飽和後の次数と共通核、$x_{-1}$ による階数二の束の同型、延長の正則性を点検。多項式拡大の巡回符号と射影の制限も確認した。
+- [po-extension、po-main、po-skew](../papers/sections/periodic-obstruction.tex) は任意の有限補助次元と周期について点商の延長、部分束と商束の符号、中心元による三段移動、反対代数での作用の順序、第一因子からの二項の相殺を点検。反例は局所有限な設定であり、無周期列への排除には使わない。
+- [np-path、np-rank](../papers/sections/nonperiodic-projection.tex) では最小閉部分を選ぶ際に合成回数の上界を動かすこと、支配的な対応の合成、主開集合の列挙、切断位置ごとの行空間の作用と全始点での共有を確認した。差分零点定理の仮定は [LITERATURE](LITERATURE.md) 参照。これらは数学的な論証の検査であり、形式化や一般の消去算法の実装ではない。
+
+- v0.71 はルートで latexmk が成功し706頁。最終ログに未解決参照、重複ラベル、欠字、overfull なし。324、335、341、344、346頁を画像で確認した。
 
 ## 先頭への射影と有限次元商
 

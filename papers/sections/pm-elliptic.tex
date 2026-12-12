@@ -1,0 +1,343 @@
+% !TeX root = ../as-decidability.tex
+\subsection{楕円並進による有限次元商の排除}
+\label{sec:pm-elliptic}
+
+系\ref{pm-cover}の被覆仮説には反例がある．
+定理\ref{ss-obstruction}と同じ三次元Sklyanin代数 $A$ を取る．
+ここでは補助空間の次元を制限せず，点列に沿う作用から，
+高次数の写像を低次数まで一意に延長する．
+延長した写像に極がないことを示すため，曲線の一般点での生成性から
+全ての点での共通核の消滅を導く．
+
+$U=A_1$，$R\subset U^{\otimes2}$ を関係空間，$w$ を巡回的な最高次テンソルとする．
+定理\ref{ss-obstruction}の証明の記号 $D,\mathcal L,\sigma(x)=x+\eta,g$
+を用い，先頭への射影に用いる代数 $B$ と区別して
+\[
+         T=A/(g)=B(D,\mathcal L,\sigma)
+\]
+と書く．特に $\eta$ は無限位数で，$g$ は次数三の中心正則元である．
+
+\begin{lemma}[有界な次元と中心元の作用]\label{pme-bounded}
+体拡大 $F/\kk$ に対し，$A_F=A\otimes_\kk F$ は右次数付きNoetherであり，
+有限生成次数付き右 $A_F$ 加群 $M$ の各次数の次元が有界ならば，
+ある $b$ で $Mg^b=0$ である．
+\end{lemma}
+\begin{proof}
+まず $T_F$ の有限階の次数付き自由加群の斉次部分加群を考える．
+以下で必要なのは生成元が全て次数零の場合である．
+$D_F$ 上で $\mathcal L^{[a]}=\bigotimes_{j=0}^{a-1}(\sigma^j)^*\mathcal L$ とし，
+次数 $a$ の部分空間を $(\mathcal L^{[a]})^{-1}$ にテンソルして
+自明束内で像の和を取る．定理\ref{ss-obstruction}の証明 (v) と同じく，
+有限個の次数の像でこの和を生成でき，高次数では，対応する部分層に
+$\mathcal L^{[n]}$ を掛けた大域切断がちょうどもとの部分加群の次数 $n$ になる．
+実際，有限和から像への全射の核に同じ直線束を掛けると第一コホモロジーが
+消え，得られる積は $(\sigma^a)^*$ で後続の切断を引き戻す右乗法である．
+これを右イデアルに使えば，低次数の有限個の生成元を加えて
+$T_F$ の右次数付きNoether性を得る．また次数零の有限次元空間で生成される
+$T_F$ 加群の高次数部分は，同じ議論で商層の切断として表される．
+
+$g$ による濾過の随伴次数環は $g$ の中心性と正則性から $T_F[t]$ で，
+$t$ は内部次数三の中心変数である．これは右次数付きNoetherである
+（最高項を使って $T_F$ の通常の右Noether性を得てHilbertの基底定理を使える）．
+各内部次数で濾過は有限なので，斉次右イデアルの初項の生成元を持ち上げれば
+$A_F$ でも有限生成となる．
+
+$M$ の $g$ のある冪で消える元全体を除いた商を $J$ とする．$J\ne0$
+と仮定し，シフトして非負次数に置く．$J$ は有限生成次数付き自由加群の
+有限分解を持つ．実際，各段有限の最小分解を取れば，反対側の自明加群の
+長さ三のKoszul分解により第四段以降は零である．この分解で $A_F(-a)$ の
+重複度の交代和を $c_a$ とし，$p(t)=\sum_a c_a t^a$ と置く．
+$H_J(t)=p(t)/(1-t)^3$ の係数は有界，かつ $g$ が単射なので
+最終的に正の定数 $e$ となる．従って
+\[
+              p(1)=p'(1)=0,\qquad \sum_a\binom a2 c_a=e .
+\]
+分解を $T_F$ に移すと，高次Torは $g$ の単射性で消え，$J/Jg$ も
+有限次元なので十分大きい全内部次数で完全となる．
+
+ここで $T_F(-a)_n$ は $(\sigma^a)^*$ によって
+\[
+ H^0\bigl(D_F,(\mathcal L^{[a]})^{-1}\otimes\mathcal L^{[n]}\bigr)
+                    \qquad(n\ge a)
+\]
+と同一視される．$T_F(-a)\to T_F(-c)$ の成分が $f\in (T_F)_{a-c}$ の
+左乗法なら，対応する束の射は $(\sigma^c)^* f$ を掛けるものである．
+従って $(\mathcal L^{[a]})^{-1}$ を用いた束の複体が得られ，これは完全である．
+実際，有限個の核，像，ホモロジー層について，$\mathcal L^{[n]}$ を掛けた後の
+第一コホモロジーは十分大きな $n$ で消え，非零層には大域切断が残る．
+後者は曲線上のRiemann--Rochと有限長層での計算による．
+よって完全複体の行列式から
+\[
+                 \bigotimes_a(\mathcal L^{[a]})^{\otimes c_a}
+                          \simeq\mathcal O_{D_F}
+\]
+となる．一方，$\mathcal L^{[a]}$ と $\mathcal L^{\otimes a}$ との差は
+$\operatorname{Pic}^0(D_F)$ で $-3\binom a2\eta$ である．
+上式は $3e\eta=0$ を与え，矛盾する．従って $J=0$ で，
+有限個の生成元を同時に消す冪を取れる．
+\end{proof}
+
+以下 $F=\kk(D)$ とし，$x$ を曲線の動点，$x_i=\sigma^i x$，
+$\mathcal L_i=(\sigma^i)^*\mathcal L$ と置く．全整数 $i$ について
+$\Lambda_0=\mathcal O_D$，$\Lambda_{i+1}=\Lambda_i\otimes\mathcal L_i$
+で直線束を定める．曲線上のベクトル束の列と作用
+\begin{equation}\label{pme-action}
+       m_i:\mathcal P_i\otimes U\longrightarrow
+                          \mathcal P_{i+1}\otimes\mathcal L_i
+\end{equation}
+を取り，連続二段が $\mathcal P_i\otimes R$ を消すとする．
+さらに正整数 $P$ があって，$P$ 段移動した束と作用は
+$(\sigma^P)^*$ による引戻しであるとする．
+$\mathcal P_i\otimes\Lambda_i$ では右 $A$ 作用となり，$P$ 段後は引戻しに
+共通の $\Lambda_P$ を掛けたものとなる．
+
+\begin{lemma}[長い積からの生成と一般点での延長]\label{pme-generated}
+一般点で $\mathcal P_{i-n}$ からの長さ $n$ の積の像を
+$\mathcal P_i$ 内で取り，直線束の因子を外す．全ての $i$ で
+この空間は十分大きな $n$ に対して一様に安定する．安定した空間を
+$\mathcal P_i$ で飽和して得る部分束を $\mathcal I_i$ とする．
+これは式\eqref{pme-action}で保たれ，$P$ 段後は引戻しとなる．
+\[
+  \mathcal V_i=\mathcal I_i\otimes\Lambda_i,\qquad
+  V=\bigoplus_{i\in\ZZ}(\mathcal V_i)_F
+\]
+と書く．添字 $F$ はここでは一般点でのファイバーを表す．このとき
+$V_i U_F=V_{i+1}$ である．さらに任意の $n\ge0$，$a\in\ZZ$ について
+次数零の右加群準同型の制限
+\[
+       \Hom_{\mathrm{gr}\, A_F}(A_F,V(a))
+          \longrightarrow
+       \Hom_{\mathrm{gr}\, A_F}((A_F)_{\ge n},V(a))
+\]
+は同型である．ここで $V(a)_j=V_{a+j}$ とし，両側に無限な次数付き加群も含む圏で考える．
+\end{lemma}
+\begin{proof}
+固定した終点で像は有限次元空間内の減少列をなし，$P$ 個の終点で
+調べればよい．最後の一文字を分けると一般点での生成性を得る．
+滑らかな曲線上で飽和により得た部分束は商が局所自由であり，
+一般点での包含は全曲線へ延びる．引戻しとの両立も従う．
+
+$V_{\ge0}$ は $V_0$ で生成され，補題\ref{pme-bounded}の証明の通り
+各段有限の有限自由分解がある．$F$ を自明右加群として，全内部次数を
+合わせた $\Ext_{A_F}^q(F,V_{\ge0})$ は有限次元である．実際，
+$A_F$ へのExtはAS--Gorenstein性から第三段の一次元だけであり，
+この計算を有限自由分解に適用すればよい．
+従って次数零の $\Ext_{\mathrm{gr}\, A_F}^q(F(-j),V)$ は
+$j$ が十分大きいとき消える．ここで $F(-j)$ の線型分解を使うと，
+$j\ge0$ では $V$ と $V_{\ge0}$ で同じ計算になる．
+$j$ を $P$ だけ増やすと計算する複体は体 $F$ の自己同型による
+係数変換と共通の一次元因子のテンソル積で移る．
+従って全ての整数 $j$ でこのExtは零である．
+$A_F/(A_F)_{\ge n}$ の有限長濾過に $q=0,1$ の消滅を使えば，
+シフトを含めて制限の同型が従う．
+\end{proof}
+
+\begin{lemma}[全ての点での共通核の消滅]\label{pme-socle}
+式\eqref{pme-action}とその引戻しの条件を満たす束の列で，
+一般点で全段の作用が全射とする．このとき任意の $i$，任意の点で，
+全ての文字が消す非零ベクトルはない．特に補題\ref{pme-generated}の
+$\mathcal I_i$ に制限した作用はこの性質を持つ．
+\end{lemma}
+\begin{proof}
+一般点で $\mathcal P_i\otimes\Lambda_i$ を取った右 $A_F$ 加群を $M$ とする．
+非負次数の部分は有限生成で，各次数の次元は有界だから，
+補題\ref{pme-bounded}と引戻しにより $Mg^b=0$ が全整数位置で成り立つ．
+$Mg^a$ による有限濾過を取り，各商を $H$ と書く．中心性により
+$H_i U_F=H_{i+1}$ であり，$H$ は $T_F$ 上の加群となる．
+この濾過は $P$ 段後の引戻しと両立する．
+
+各 $H$ についてさらに，一つの点での評価によって作用が定まる商を
+持つ濾過を作る．まず $F$ の代数閉包上で考える．
+補題\ref{pme-bounded}の証明の切断の計算を $H_{\ge0}$ に使えば，
+高次数部分は $D_{\overline F}$ 上の連接層に $\mathcal L^{[i]}$ を掛けた
+切断の列であり，文字は $(\sigma^i)^*$ で引き戻して作用する．
+次元が有界だからこの層は有限長である．高次数部分が零なら
+引戻しによって全体が零である．
+
+層が非零のとき，十分大きな $i$ での作用から得る集合
+\[
+   \bigl\{y\in\mathbf P(U^*_{\overline F}):
+         \text{ある }0\ne v\in H_i\otimes_F\overline F
+                      \text{ が }v\ker y=0\text{ を満たす}\bigr\}
+\]
+は層の台を $\sigma^i$ で移した有限集合である．実際，各点での
+局所成分において，その点で消えない切断は局所自明化の下で可逆に作用する．
+またその点で消える一次切断は局所環の極大イデアルを生成する．
+従って対応する共通核はその局所成分で極大イデアルに消される部分に等しく，
+非零である．これらは平面埋込みが点および接方向を分離することによる．
+
+この集合は $F$ 上の作用から決まるので，定理\ref{ss-obstruction}の
+証明 (v) と同じく，第一射影の一般ファイバーで共役な点をまとめ，
+$D\times D$ 内の被約閉包 $Z_i$ を取れる．
+$Z_{i+P}=(1,\sigma^P)Z_i=(\sigma^{-P},1)Z_i$ なので，
+$Z_i$ は対角並進 $(\sigma^P,\sigma^P)$ で不変である．
+各閉点の軌道の閉包は一つの並進のグラフであり，$Z_i$ は純一次元だから，
+その各成分は並進のグラフとなる．一つを選び，次の位置では評価点を
+$\sigma$ で移して $y_i(x)=x_i+c$ と書く．この選択は $P$ 段後の
+引戻しと両立する．よって
+\[
+                        J_i=\{v\in H_i:v\ker y_i=0\}
+\]
+は $F$ 上定義される．局所成分での記述から，$J_i$ は次の $J_{i+1}$ に
+移り，作用は評価を経た後に同型を与える．実際，評価が非零な文字を
+選べば極大イデアルに消される部分の間で同型となる．
+高次数で得たこの性質は引戻しにより全整数位置で成り立つ．
+商 $H/J$ にも生成性と引戻しの条件が残る．従って各位置の次元を減らして
+同じ操作を繰り返せば有限濾過を得る．
+
+全ての濾過を $M$ に引き戻し，$\Lambda_i$ の因子を外してから
+$\mathcal P_i$ 内で飽和する．部分束の濾過の各商を $\mathcal T_i$ とすると，
+評価の核を消す条件が一般点から全曲線へ延びるので，作用は
+\[
+       \mathcal T_i\otimes y_i^*\mathcal L
+             \longrightarrow \mathcal T_{i+1}\otimes\mathcal L_i
+\]
+を経由する．これは一般点で同型である．両直線束の次数はともに三なので，
+行列式を取ると $\deg\mathcal T_i\le \deg\mathcal T_{i+1}$ となる．
+$P$ 段後は引戻しだから全て等号であり，行列式は零点を持たない．
+ゆえに各商の作用はどの点でも全ての文字に共通の非零核を持たない．
+部分束の濾過はファイバーでも完全なので，全体でも同じ結論を得る．
+\end{proof}
+
+\begin{theorem}[楕円並進による有限次元商の障害]\label{pme-obstruction}
+定理\ref{ss-obstruction}の $A$ について，各始点 $p$ で
+定理\ref{pm-rank}の有限次元商は存在しない．特に $w\in K_3$ であるが，
+どの幅でも存在する先頭への射影を，Hankel行列が有限階数になるように
+一斉に選ぶことはできない．
+\end{theorem}
+\begin{proof}
+$s=p+2$ からの相対位置を $i$ で表す．仮に有限次元商があれば，
+定理\ref{pm-rank} (2) と命題\ref{pm-top}の表示により，有限次元空間の列
+$L_i$，非零元 $u_i\in L_i$，線型写像
+\[
+          Z_i:L_i\otimes U\longrightarrow U\otimes L_{i+1}
+\]
+がある．これらが満たす条件は
+\begin{align*}
+         Z_i(u_i\otimes a)&=a\otimes u_{i+1},\\
+     (1\otimes Z_{i+1})(Z_i\otimes1)(L_i\otimes R)
+                       &\subset R\otimes L_{i+2}
+\end{align*}
+である．さらに $\delta:U\otimes U\to R\otimes L_0$ があって
+\begin{equation}\label{pme-neighbor}
+ \delta(r)=r\otimes u_0\quad(r\in R),\qquad
+ (1_R\otimes Z_0)(\delta\otimes1)(U\otimes R)
+                           \subset \kk w\otimes L_1 .
+\end{equation}
+$L_i,u_i,Z_i$ は三周期だが，以下の矛盾は任意の正周期 $P$ で成り立つ．
+
+$\mathcal P_i=L_i\otimes\mathcal O_D$，
+$m_i=(x_i\otimes1)Z_i$ とする．連続二段での出力を
+$x_i\otimes x_{i+1}$ で評価すれば $R$ が消えるので，
+式\eqref{pme-action}の条件と $P$ 段後の引戻しの条件を満たす．
+補題\ref{pme-generated}の $\mathcal I_i,\mathcal V_i,V$ を取る．
+各 $u_i$ は点列に沿う作用を受けるため，任意の長さの過去からの像に入り，
+$\mathcal I_i$ の大域切断である．
+
+先頭への射影の出力側で，階数二の商束
+\[
+  \mathcal H=(R\otimes\mathcal O_D)/
+       \im\bigl(\mathcal L_0^{-1}\xrightarrow{\,w(-,-,x_0)\,}
+                                               R\otimes\mathcal O_D\bigr)
+\]
+を取る．第二因子に $x_{-1}$ を代入することで
+\begin{equation}\label{pme-bundle}
+       \mathcal H\xrightarrow{\ \sim\ }
+         \mathcal K_{-2}\otimes\mathcal L_{-1},\qquad
+       \mathcal K_{-2}=\ker(x_{-2}:U\otimes\mathcal O_D\to\mathcal L_{-2})
+\end{equation}
+を得る．実際，像が右辺に入るのは $(x_{-2},x_{-1})$ が点対応に
+属するからである．核には巡回性と $(x_{-1},x_0)$ の点対応により
+$w(-,-,x_0)$ の直線が入る．各点での階数は滑らかさから二である．
+
+右 $A$ 加群 $U\otimes A_{\ge1}$ の次数 $n$ を $U\otimes A_n$ とする．
+次数一で $\delta$ の第一因子を $\mathcal H$ に移し，後続文字に
+$m_i$ を用いると，右作用を保つ射
+\begin{equation}\label{pme-tail}
+ \theta_n:U\otimes A_n\otimes\mathcal O_D
+             \longrightarrow
+       \mathcal H\otimes\mathcal P_{n-1}\otimes\Lambda_{n-1}
+                        \qquad(n\ge1)
+\end{equation}
+を得る．実際，$A_n$ の最初の二文字の関係は式\eqref{pme-neighbor}により，
+次の出力を $x_0$ で評価したとき $w(-,-,x_0)$ の直線に入って消える．
+それ以外の二次関係は $m_i$ の作用で消える．
+また全ての $n$ に対して $\theta_n$ は一般点で非零である．
+$r\in R$ に後続の $n-1$ 文字を掛けると，$\mathcal H$ における
+$r$ の像と $u_{n-1}$ のテンソル積に，点列での後続語の値を掛けたものが
+得られるからである．
+
+十分大きな $n$ では像は $\mathcal H\otimes\mathcal V_{n-1}$ に入る．
+これは一般点では積の像の安定性によるもので，商が局所自由だから
+全曲線上で成り立つ．従って補題\ref{pme-generated}の制限同型を
+$a=-1$ に使い，一般点で式\eqref{pme-tail}の高次数部分を
+$U_F\otimes_F A_F$ 上へ延長できる．その次数零の項は
+\[
+            U_F\longrightarrow
+                    (\mathcal H\otimes\mathcal V_{-1})_F
+\]
+という非零写像である．
+
+この写像は全曲線上正則である．実際，補題\ref{pme-socle}により，
+各点の $\mathcal V_{-1}$ の任意の非零元には，次々と文字を選んで
+任意の指定した長さまで非零の積を作れる．よって
+\[
+         \mathcal V_{-1}\longrightarrow A_n^*\otimes\mathcal V_{n-1}
+\]
+は各点で単射，従って部分束への同型である．これに $\mathcal H$ を
+テンソルした射と先の次数零の写像との合成は，十分大きな $n$ で
+$\theta_n$ から得る正則写像である．部分束の商が局所自由であることから，
+この正則写像は全曲線で部分束を経由し，次数零の写像も正則となる．
+一方，$\Lambda_{-1}=\mathcal L_{-1}^{-1}$ だから式\eqref{pme-bundle}より
+\[
+       \mathcal H\otimes\mathcal V_{-1}
+           \simeq\mathcal K_{-2}\otimes\mathcal I_{-1}
+           \ \subset\ \mathcal K_{-2}\otimes L_{-1}.
+\]
+平面三次曲線は直線に含まれないので
+$H^0(D,\mathcal K_{-2})=0$ である．よって非零写像は存在できず，矛盾する．
+\end{proof}
+
+\begin{corollary}[全ての次元三以上での反例]\label{pme-polynomial}
+$d\ge3$ とする．上の $A$ に $d-3$ 個の中心変数を添加した
+\[
+                   A^+=A[z_1,\ldots,z_{d-3}]
+\]
+の最高次テンソルは $K_d$ に属し，どの $C_{d,m}$ にも属さない．
+特に $S(1,2,3)$ から全ての $d$ で有理係数の例が得られる．
+\end{corollary}
+\begin{proof}
+Koszul分解およびその双対のテンソル積から二項係数型のAS正則性を得る．
+双対で追加した外積の文字はもとの文字と符号付きで交換し，
+もとの最高次テンソルは巡回的である．従って最高次で先頭の一文字を
+末尾へ移す倍率は全ての文字について $(-1)^{d-1}$ である．
+よって最高次テンソルによる周期表示でも関係空間は全位置で同じである．
+$U^+=(A^+)_1$ とし，包含 $\iota:U\to U^+$ と追加文字を零にする射影
+$\pi:U^+\to U$ を取る．両者は対応する二次関係空間を保つ．
+従って三文字の交わりも保つ．もし有限次元商があれば，前定理の証明の
+$L_i,u_i$ をそのまま用い，
+\[
+   Z_i'=(\pi\otimes1)Z_i(1\otimes\iota),\qquad
+   \delta'=(\pi^{\otimes2}\otimes1)\delta\,\iota^{\otimes2}
+\]
+とすれば $A$ に対する全ての包含と式\eqref{pme-neighbor}が成り立つ．
+実際，各入力に $\iota$ を施し，各出力に $\pi$ を施すことに等しく，
+$\pi\iota=1$ である．周期 $P=d$ で前定理の証明に矛盾する．
+\end{proof}
+
+\begin{corollary}[任意の有限補助次元での零行列の排除]\label{pme-zero}
+系\ref{pme-polynomial}の全ての例に対し，任意の非零有限次元補助空間
+$L$ と任意の周期で，$Q=0$ とした式\eqref{tc-minus}--\eqref{tc-slide}の
+解は存在しない．
+\end{corollary}
+\begin{proof}
+$S(a,b,c)$ の反対代数は $S(b,a,c)$ であり，二文字 $y,z$ を交換すると
+もとの表示に戻る．追加した中心変数はそのままでよい．
+従って一方の向きでの解は，逆順の代数の関係空間へこの同型で移せる．
+命題\ref{pm-sweep}から有限次元商が得られて，系\ref{pme-polynomial}に反する．
+\end{proof}
+
+この反例は，各幅での射影の存在と，全幅の射影を一つの有限次元商で
+与えることの差を示す．特に定理\ref{pm-square}より，各始点で
+幅 $2m+2$ までのどの選択でも $\rank H_{m,m}\ge m+1$ となる．
+次に三文字の方法自体を行列 $Q$ に制限を置かずに調べる．
