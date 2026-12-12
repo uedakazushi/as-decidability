@@ -1,0 +1,253 @@
+% !TeX root = ../as-decidability.tex
+\subsection{指標行列式の剛性と任意の色の大きさでの積分解}
+\label{sec:cyclic-rigidity}
+
+始点による次元の変動を，行列式の対数の二次項から直接排除する．
+これにより定理\ref{cf-product}の最大公約数の条件も，
+系\ref{cf-coherent}の有限性の仮定も不要となる．
+さらに一つの色順での二文字の単射性を使えば，全幅の縮約階数を仮定せずに済む．
+
+$d\ge2$ とし，$S_{pq}=\delta_{q,p+1}$ を $d$ 位置の巡回行列とする．
+幅 $r$ の項を $t^r\operatorname{diag}_p(c_{p,r})S^r$ と書く．
+$H=(I-tS)^{-d}$，$\tau=d^{-1}\operatorname{tr}$ と置く．
+級数 $f$ に対し，$[t^N]f$ が正の $d$ の倍数 $N$ 上で
+次数 $d-1$ 以下の多項式で表されるとき，その多項式の $N=1$ での値を
+$\mathcal L(f)$ と書く．これは一般に $[t]f$ とは異なる．
+
+\begin{lemma}[巡回する跡の補間]\label{cy-trace}
+$D=\sum_{r=1}^d t^r\operatorname{diag}_p(c_{p,r})S^r$ とする．
+\begin{enumerate}
+\item $\mathcal L(\tau(HD))=d^{-1}\sum_p c_{p,1}$ であり，
+$\tau(HD)=0$ なら全ての幅で $\sum_p c_{p,r}=0$ となる．
+\item $c_{p,r}$ は実数で，各幅で始点平均が零とする．このとき
+$\mathcal L(\tau(HDHD))$ は定義され，$D\ne0$ なら負である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) 正の $d$ の倍数 $N$ では係数は
+\[
+       \sum_{r=1}^d \binom{N-r+d-1}{d-1}\frac1d\sum_p c_{p,r}
+\]
+である．この多項式を $N=1,\ldots,d$ で評価すると対角成分一の
+下三角行列になる．
+
+(2) $Z_\zeta=\operatorname{diag}_p(\zeta^p)$ と置き，始点について
+Fourier展開する．
+\[
+ D=\sum_{\substack{\zeta^d=1\\\zeta\ne1}} Z_\zeta G_\zeta(tS),
+ \qquad G_\zeta(x)=\sum_{r=1}^d
+       \left(\frac1d\sum_p \zeta^{-p}c_{p,r}\right)x^r .
+\]
+$G_{\zeta^{-1}}$ は $G_\zeta$ の係数を複素共役した多項式である．
+$SZ_\zeta=\zeta Z_\zeta S$ であり，跡に寄与するのは互いに逆な
+二つの指標の組だけである．よって $N$ が正の $d$ の倍数なら
+\[
+ [t^N]\tau(HDHD)=\sum_{\zeta\ne1}[t^N]R_\zeta(t),\qquad
+ R_\zeta(t)=\frac{G_\zeta(t)G_{\zeta^{-1}}(\zeta t)}
+                  {(1-t)^d(1-\zeta t)^d}.
+\]
+実際，$HD_{\zeta^{-1}}HD_\zeta$ は $D_\zeta=Z_\zeta G_\zeta(tS)$ として
+$R_\zeta(tS)$ である．
+
+$R_\zeta$ は無限遠で有界で，極は $1,\rho=\zeta^{-1}$ の二点に限られ，
+その位数は高々 $d$ である．$N>0$ で $[t^N]R_\zeta$ は
+$t^{-N-1}R_\zeta(t)\,dt$ のこの二点での留数の和の負である．
+各点 $a$ で $t=a(1+v)$ と書くと，
+$t^{-N-1}dt=a^{-N}(1+v)^{-N-1}dv$ だから，留数は $a^{-N}$ と
+次数 $d-1$ 以下の $N$ の多項式の積になる．従って補間では
+$a^{-N}$ を一に固定したまま，多項式だけを $N=1$ で評価する．
+$A_a$ を $t^{-2}R_\zeta(t)\,dt$ の $a$ での留数とすれば
+\[
+             \mathcal L(R_\zeta)=-A_1-\rho A_\rho=-(1-\rho)A_1 .
+\]
+最後に $A_1+A_\rho=0$ を使った．実際，両分子因子の定数項が零であり，
+この微分は零でも無限遠でも正則である．
+
+$\zeta=e^{i\phi}$，$0<\phi<2\pi$，$\alpha=e^{-i\phi/2}$ とする．
+$t=\alpha u$ と置くと，実軸上で二つの分子因子は互いに複素共役となり，
+上半平面には $t=1$ に対応する極しかあり得ない．半円上の積分は
+半径を大きくすると零に収束するので，留数定理から
+\[
+ 2\pi i\alpha A_1=
+ \int_{\mathbb R}\frac{|G_\zeta(\alpha u)|^2}
+  {u^2(1-2u\cos(\phi/2)+u^2)^d}\,du .
+\]
+$1-\rho=2i\alpha\sin(\phi/2)$ だから，$\mathcal L(R_\zeta)$ は
+この積分の $-\sin(\phi/2)/\pi$ 倍である．積分は $G_\zeta\ne0$ なら正である．
+全ての非自明な指標について加えれば主張を得る．
+\end{proof}
+
+\begin{theorem}[巡回行列と同じ行列式を持つ変形]\label{cy-rigid}
+$P,C$ は幅零から $d$ までの項からなる行列で，幅零の項は $I$，
+係数は実形式冪級数環 $\mathbb R[[s]]$ に属するとする．
+$C$ の各幅の係数は始点によらず，
+\[
+ P|_{s=0}=C|_{s=0}=(I-tS)^d,\qquad \det P=\det C
+\]
+とする．幅一の項が $P,C$ で一致すれば $P=C$ である．
+\end{theorem}
+\begin{proof}
+差があれば $\Delta=P-C=\sum_{j\ge k}s^jD_j$，$D_k\ne0$，$k\ge1$
+と書く．形式的な対数を取り，
+\[
+ 0=\tau(C^{-1}\Delta)-\tfrac12\tau(C^{-1}\Delta C^{-1}\Delta)
+          \pmod {s^{2k+1}}
+\]
+を得る．これは $\log\det(I+xM)$ を $x$ で微分して展開してもよい．
+$C^{-1}$ の $s$ の各係数は巡回行列で，定数項は $H$ である．
+$k\le j<2k$ について，$D_j$ の各幅の始点平均は零である．
+実際，先行する $D_i$ の各幅の平均が零なら，どの巡回行列を掛けても
+跡は零であり，$s^j$ の項は $\tau(HD_j)=0$ となる．
+補題\ref{cy-trace}(1)を用いて帰納できる．
+今度は $s^{2k}$ の項から
+\[
+        \tau(HD_{2k})=\tfrac12\tau(HD_kHD_k)
+\]
+となる．$\mathcal L$ を施すと，幅一での一致により左辺は零であるが，
+同補題(2)により右辺は負である．
+\end{proof}
+
+\begin{corollary}[全幅の外積指標]\label{cy-exterior}
+$\S\ref{sec:character-obstruction}$ の指標行列 $P(t,z)$ で，
+全位置の文字の重みが共通の多重集合 $\nu_1,\ldots,\nu_d$ であるとする．
+このとき次の二式は同値である．
+\begin{align}
+ F(u,z)&=\prod_{j=1}^d(1-u z^{d\nu_j}),\label{cy-char-det}\\
+ P(t,z)&=\prod_{j=1}^d(I-tz^{\nu_j}S).\label{cy-char-full}
+\end{align}
+さらに式\eqref{st-rank-cond}の下では，式\eqref{cho-product}の分解が
+あればこの二式が成立する．特にその階数条件を持つ $K_d$ の点では，
+全ての $p,r$ で $\chi_{p,r}$ は幅一の表現の第 $r$ 外積の指標である．
+重みのアフィン独立性は要らない．
+\end{corollary}
+\begin{proof}
+式\eqref{cy-char-full}から行列式を取れば式\eqref{cy-char-det}を得る．
+逆に $z^\nu$ を $e^{s\lambda(\nu)}$ で置き換える．ここで $\lambda$ は
+両辺の全ての文字を分離する整数線型形式とする．
+定理\ref{cy-rigid}を $P$ と式\eqref{cy-char-full}の右辺に適用できる．
+異なる実指数の指数関数は零での微分値のVandermonde行列により
+形式的にも一次独立であるから，指標の等式を得る．
+
+最後の主張のため，式\eqref{cho-product}の因子の文字 $m_j$ と
+$d\nu_j$ をも分離する $\lambda$ を取る．$u_j=\lambda(\nu_j)$ を昇順に並べ，
+$s_a=\sum_{j=1}^a u_j$ とする．全ての幅 $a$ の非零の積を与える語の重みは
+$s_a$ 以上であり，各始点で等号が実現する．実際，先頭から順に
+第 $j$ 歩で重み $u_j$ 以下の基底文字で非零のまま延長できる．
+これは式\eqref{st-rank-cond}による右の零化空間の次元上界から従う．
+反対の重みでも同じ議論ができ，最高次の重みは $s_d$ に等しい．
+任意の非零の幅 $a$ の語を第 $a+1$ 歩から同様に補えば下界を得る．
+最初からこの方法で取った語の各接頭語が等号を与える．
+ここで基底文字には双対側の重み，すなわち $\chi_{p,1}$ での値を記した．
+
+$[u^k]F$ の行列式展開で各行の幅を $a_p$ とすると $\sum_p a_p=kd$ だから，
+重みは凸性により $\sum_p s_{a_p}\ge d s_k$ である．
+$u_k<u_{k+1}$ なら等号は全ての行の幅が $k$ の場合に限る．
+この場合の列置換は一つで，最低重みの係数は符号を除いて正の整数の積だから
+相殺されない．$k=0,d$ でも等号である．一方，式\eqref{cho-product}では
+$[u^k]F$ の最低重みは $\lambda(m_j)$ の小さい方から $k$ 個の和である．
+この和は $k$ の凸関数で，$d s_k$ 以上，その全折点と両端で等しい．
+従って折点間でも等しく，差分から $\lambda(m_j)$ の多重集合は
+$d u_j$ の多重集合となる．これで式\eqref{cy-char-det}が従う．
+\end{proof}
+
+\begin{theorem}[一つの色順での二文字の単射からの次元帰納]\label{cy-order}
+$w\in Q_d(\mathbf m)$ とする．一つの色順で，全ての $b<c$ と全始点 $p$ に対し
+\begin{equation}\label{cy-order-inj}
+ V_{p,b}\otimes V_{p+1,c}\longrightarrow E_p[\mathbf e_b+\mathbf e_c]
+ \quad\text{が単射}
+\end{equation}
+と仮定する．このとき，次の三条件は同値である．
+\begin{enumerate}
+\item 色の倍率について式\eqref{cf-determinant}が成り立つ．
+\item 全ての始点と多重次数で $\dim E_p[\beta]=\prod_c\binom{m_c}{\beta_c}$ である．
+\item 定理\ref{col-product}の全順序の積条件が成り立つ．
+\end{enumerate}
+$w\in K_d$ ならこれらは必ず成り立つ．従って仮定の下で，
+$K_d$ への所属は，(1) と全ての $B_c$ のKoszul性を合わせた条件と同値である．
+縮約階数，最大公約数，片側coherent性のいずれにも条件を付けない．
+\end{theorem}
+\begin{proof}
+(1) と (2) の同値性は系\ref{cy-exterior}の最初の主張による．
+(2) ならば式\eqref{cy-order-inj}は全射にもなるから定理\ref{col-product}を使える．
+逆に全順序の積なら (2) が成り立つ．
+
+$w\in K_d$ とする．定理\ref{cho-factor}の分解で各因子の単項式は
+$-[u]F$ に現れるから，非負指数で次数 $d$ である．
+$z_c^d$ の重複度を $l_c$ とすると $\sum_c l_c\le d$ である．
+$A=E^!$ の各純色部分 $A_c$ は $B_c$ の二次双対で，$B_c$ は
+bar複体の純色部分を取ってKoszulである．
+$P(t,z)$ に $z_c=1$，他の変数を零と代入した行列を $P_c(t)$ とすると，
+\[
+    \det P_c(t)=(1-t^d)^{l_c},\qquad H_c(t)=P_c(t)^{-1}
+\]
+で，$H_c$ は $A_c$ の $d$ 周期でのHilbert行列である．
+
+式\eqref{cy-order-inj}の双対により，$A$ の混合関係の
+$b,c$ の順の二文字への射影が全射である．従って $A$ では
+昇順の二文字を降順に直せる．一方向だけで全ての語を降順に整列できるので，
+命題\ref{cf-pole}の増大の比較により
+\[
+             (1-t)^{-d}\le \prod_c\sum_{p,q\bmod d} H_c(t)_{pq}
+                  \qquad(0<t<1).
+\]
+各因子の極の位数は高々 $l_c$ だから $\sum_c l_c\ge d$ である．
+従って混合単項式の因子はなく，最高次の指標の比較から $l_c=m_c$ となり，
+(1) を得る．最後に系\ref{col-koszul}を使えばよい．
+\end{proof}
+
+\begin{corollary}[先頭の縮約階数による判定]\label{cy-product-all}
+$w\in Q_d(\mathbf m)$ が式\eqref{st-rank-cond}を満たすとする．
+色の倍率についての式\eqref{cho-product}の成立と，
+全順序の積条件は同値である．従って一つの指標行列式の検査で
+$w\notin K_d$ と決定するか，因子の判定へ帰着できる．
+この仮定の下の正則点では，定理\ref{cf-perfect}の両側の完全性は常に成立する．
+\end{corollary}
+\begin{proof}
+式\eqref{cho-product}が成立すれば，補題\ref{cf-top}により
+式\eqref{cf-determinant}と式\eqref{cy-order-inj}が成立する．
+よって定理\ref{cy-order}を適用できる．逆は積の指標を取ればよい．
+\end{proof}
+
+\begin{corollary}[二文字の重み和による判定]\label{cy-pairs}
+$w\in Q_d$ に式\eqref{st-rank-cond}を課し，その直線を保つトーラスの
+文字の重みが全位置で共通とする．異なる重みを $\chi_c$ とし，
+$\chi_b+\chi_c=\chi_i+\chi_j$ が重複を許した無順序対の一致を意味するとする．
+このとき各重み空間を一色とすれば，系\ref{cy-product-all}を適用できる．
+特に系\ref{cf-edge}の素数次元および四次元で，一辺の第一位置での
+アフィン独立性をこの二文字の条件に置き換えてよい．
+\end{corollary}
+\begin{proof}
+両辺の重み和が二文字の色の個数を決めるので，二次関係は色ごとの
+個数について斉次である．二次性から全幅でこの次数が定まり，最高次は
+一次元だから台にある全ての語で出現数が一致する．
+各色の大きさを $m_c$ とすると，式\eqref{st-rank-cond}により
+幅 $m_c$ までその色だけで非零のまま延ばせ，さらに最高次に補える．
+従って各色の出現数は $m_c$ 以上で，総和から等しい．
+最後の主張では系\ref{cf-edge}の前半の議論で共通の重みを得る．
+二文字の和の分離は一般の一径数部分群への制限で保たれ，
+同系の後の台による探索でも有限個の線型不等式（非等号）だけで検査できる．
+\end{proof}
+
+全順序の積を持つかどうかは，定理\ref{col-product}で既に有限判定できる．
+ここで新たに得たのは，式\eqref{cy-order-inj}または式\eqref{st-rank-cond}
+の下ではその失敗が非正則性を証明することである．また
+系\ref{cy-exterior}の指標の一致だけでは，同じ重み和を持つ
+異なる色対を分離できない．
+
+\begin{corollary}[因子の検査次数の一様な利用]\label{cy-bound}
+色の大きさを $M$ 以下とし，各 $m\le M$ について $K_m=U_{m,N_m}$
+が分かっているとする．各位置での基底を動かし，式\eqref{cy-order-inj}
+または式\eqref{st-rank-cond}を満たす $Q_d(\mathbf m)$ の点で，
+さらに式\eqref{cf-determinant}を満たすもの全体を $Y$ とする．
+$N=\max_{m\le M}N_m$ とすれば，全ての $d$ で
+\[
+                     Y\cap K_d=Y\cap U_{d,N}
+\]
+である．$Y$ は有効可構成であり，候補から色分解をあらかじめ指定する必要はない．
+\end{corollary}
+\begin{proof}
+各 $d$ では色の大きさと色順は有限通りで，分解の存在は基底の変数を消去して
+検査できる．定理\ref{cy-order}と系\ref{cy-product-all}で積を得た後，
+系\ref{col-koszul}の有限段階の同値を使う．
+行列式で除外した点にまで同じ検査次数が通用するとは主張しない．
+\end{proof}

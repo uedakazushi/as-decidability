@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.64。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.65。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 巡回行列式と量子極限
+
+[cy-trace、cy-rigid](../papers/sections/cyclic-rigidity.tex) の負定値性は級数の係数と留数の比較で本稿内に証明する。cy-exterior と cy-order では既出の cho-factor の必要条件とKoszul複体のEuler式を使い、一般のAS正則代数の指標が外積型であるという外部定理は仮定しない。[cy-jump、cy-profile、cy-second](../papers/sections/positive-jump.tex) は ft-jumps と ft-rank、[cy-square](../papers/sections/square-limit.tex) は sw-stabilizer、cho-quantum と pc-small の一文字因子の場合に基づく。外部の四次元分類への依存はない。特殊次元の重みごとの既存分類との優先関係は網羅的に調査していない。
 
 ## 色付きの候補と片側の完全性
 
