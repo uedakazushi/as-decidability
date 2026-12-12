@@ -122,7 +122,7 @@ def color(word):
     return tuple(sum(i//2 == c for i in word) for c in range(3))
 
 
-def check(q):
+def check(q, extra=None):
     w = extend(split_tensor(), q)
     # Logarithmic derivative q*d/dq counts the Y letters to the right of z.
     velocity = {a: x*sum(i >= 2 for i in a[a.index(4)+1:]) % P
@@ -139,12 +139,18 @@ def check(q):
     tangent = Counter(map(color, FIVE)) - Counter(map(color, pivots(tested_rows())))
     action = Counter(map(color, pivots(orbit(w))))
     assert tangent[2, 2, 1] == 40
-    assert tangent == action + Counter({(2, 2, 1): 1})
-    assert sum(tangent.values()) == len(pivots(chain(orbit(w), [velocity]))) == 120
+    assert tangent == action + Counter({(2, 2, 1): 1}) + Counter(extra or {})
+    assert sum(action.values()) == 119
+    assert len(pivots(chain(orbit(w), [velocity]))) == 120
     for c in sorted(tangent):
         print(f"colors={c} tangent={tangent[c]} orbit={action[c]}")
-    print(f"p={P} q={q} tangent=120 orbit=119 off-color=80 extra=q derivative")
+    print(f"p={P} q={q} tangent={sum(tangent.values())} orbit=119 extra={tangent-action}")
 
 
 if __name__ == '__main__':
     check(2)
+    # Extra tangent weights of the width-two minors only. No lifting
+    # or integrability claim follows from these special fibers.
+    two_weights = {(3, 0, 2): 1, (0, 3, 2): 1}
+    check(1, two_weights)
+    check(P - 1, {**two_weights, (1, 1, 3): 1})
