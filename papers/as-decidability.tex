@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.44}
+\date{2026年12月12日\quad v0.45}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -60,6 +60,10 @@ $\log N_d\ge 2d\log d-2d\log\log d-O(d)$を示す．
 これらも一つの点を共有する．さらに同じ因子を複数使い，$N_0=1$として
 全成分数の下界$\sum_{s=0}^{\lfloor d/4\rfloor}N_{d-4s}$を得る．証明には多重次数による積分解，
 一般の捩りでの全始点の変形の消滅と，部分代数の特殊化を用いる．
+この積の近傍の全成分を残りの代数と可換な自己同型の組から認識する．
+$d=4s$では，四次元因子だけを使う族は全ての交換倍率を合わせて
+滑らかな一つの既約かつ連結な成分をなす．一方，$d=4s+1$で一文字を加えると，
+対応する既約成分に別の成分が接続する．
 
 全次数の完全性を有限化する方法として，相対二次双対が基底上
 strongly right Noetherianなら，一般平坦性による有限層別化と
@@ -199,7 +203,7 @@ Kontsevichの形式量子化\cite[\S6.4]{Kontsevich97}を使い非被約構造�
 任意の$d\ge5$で，閉包を$Q_d$内で取っても量子点を全く含まない成分がある．
 系\ref{nt-growth}は，このような成分のうち一つの指定点を共有するものだけで，
 行列式点についての対数下界と同じ漸近下界を与える．両方の一覧に共通する成分はないが，
-両者が別の連結成分に入るかは残る問題である．
+その間の交叉の有無は，個々の族について調べる必要がある．
 
 証明は次元を四つ上げる構成である．四次元の二平面分解を持つ孤立例
 \cite{NCP3Split26}に，より低い次元で行列式点を通る各成分の通常表示を組み合わせる．
@@ -217,6 +221,23 @@ HochschildコホモロジーにはBriggs--Witherspoon\cite[Theorem~3.1]{BW20}が
 残りの因子の同型類を開近傍で回復でき，この重複は起きない．
 特に全ての$d\ge4$で量子点に会わない成分上にKoszul開近傍を得る．
 系\ref{nt-cross}はそのような積の近傍で，小さい次元の成分の交叉も持ち上げる．
+
+定理\ref{mix-chart}，\ref{mix-global}はこの積を通る成分の一覧を，
+残りの代数の通常表示と可換な自己同型の組から決定する．
+形式的にはPoisson構造とその無限小対称性の組になる（定理\ref{dec-chart}）．
+残りの代数が六成分の交叉を動くことからも新しい大域成分が生じ，
+$d$が$12$以上の四の倍数なら既約成分数の上記の和による下界に
+さらに$1$を加えられる（定理\ref{vert-six}）．
+
+\paragraph{既約成分を連結成分として認識できるか．}
+四次元での正則な極限の比較\cite{NCP3Val}を，全始点のKoszul複体の
+行列式により一般化し，交換係数の三角積に極が出ないことを示す
+（定理\ref{val-product}）．これと全倍率での変形の計算により，
+$d=4s$では，一つの滑らかな連結成分の全点と全indexed同型類を決定する
+（定理\ref{kun-clopen}，系\ref{kun-class}）．
+$d=4s+1$では対応する既約成分の全点を同様に決定できるが，
+中心変数を使う変形で別の成分に移れる（定理\ref{be-central}，\ref{kun-one}）．
+これらは未認識の成分に対するKoszul判定を要しない．
 
 \paragraph{相対有限性と共通開近傍．}
 全次数条件を有限化する一般原理は，定理\ref{thm:sno-koszul-open}と
@@ -1146,6 +1167,11 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/color-deformation}
 \input{sections/product-exclusion}
 \input{sections/nonquantum-transfer}
+\input{sections/mixed-relations}
+\input{sections/poisson-symmetries}
+\input{sections/path-valuations}
+\input{sections/isolated-extension}
+\input{sections/isolated-connected}
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}

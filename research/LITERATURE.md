@@ -1,12 +1,16 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.44。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.45。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 色で分解した代数と量子点を含まない成分
 
 2026-12-12確認。Conner–Goetz, [The Koszul Property for Graded Twisted Tensor Products](https://arxiv.org/pdf/1708.02514) §2 と Theorem 5.3 は通常次数付きの片側条件における二次性とKoszul性の順方向の移行を扱う。Briggs–Witherspoon, [Hochschild cohomology of twisted tensor products](https://arxiv.org/pdf/2005.01087) Theorem 3.1 は有限性仮定下の双指標による二因子の捩れテンソル積のコホモロジー分解を与える。本稿では有限Frobenius候補の積写像から全順序の積を回復し、全始点でのbar検査の同値と、全indexed変形を許す開近傍を扱う。通常表示の既知のKoszul移行自体を新規としない。極大トーラスの共役は Milne, [Algebraic Groups](https://math.ucr.edu/home/baez/qg-fall2016/Milne_iAG.pdf) v2.00, Theorem 18.14 による。
 
 四次元の入力は共同研究 nc-p3、固定commit 5fb0b8a2039ad4fc2948aecd60165376eee8f4bd の [二平面の可逆部](https://github.com/uedakazushi/nc-p3/blob/5fb0b8a2039ad4fc2948aecd60165376eee8f4bd/sections/split_inverse_windows.tex) `thm:split-inverse-regularity`、[孤立六次型](https://github.com/uedakazushi/nc-p3/blob/5fb0b8a2039ad4fc2948aecd60165376eee8f4bd/sections/split_bell_locus.tex) `thm:split-bell-locus` の第三型、[開軌道と通常表示](https://github.com/uedakazushi/nc-p3/blob/5fb0b8a2039ad4fc2948aecd60165376eee8f4bd/sections/isolated_split_component.tex) `thm:isolated-split-component` と `thm:isolated-split-graded-fiber`。必要な仮定は `sec:nt-input` で列挙した。複数の因子の識別には、射影軌道次元59から従う射影安定化群の次元一も使う。一色指定の分解の有限性は同じ二平面の節の `cor:split-finite-unmarking` に先例がある。本稿は一位置の忠実性で全次元の明示上界を与え、四次元の一例から高次元で量子点を含まない成分を作る。四次元の例そのものは同共同研究に帰属する。一般の移送定理と漸近下界の新規性は未確定。
+
+2026-12-12確認。混合関係とその同型判定には上記の孤立例の全射影安定化群が一つのトーラスであることも使う。共同研究 nc-p3 の固定commit [0e2d26c の節](https://github.com/uedakazushi/nc-p3/tree/0e2d26cbf80f8ee4137cfb233964433d96347b04/sections) の `regular_orbit_valuations.tex` の `thm:regular-orbit-valuations`、`pbw_valuative_boundaries.tex` の `thm:pbw-valuative-boundaries` は四次元で経路格子の比較とPBWの極を扱う。本稿の `val-compare`、`val-pbw` は任意の幅 d について級数の極の次数から行列式を比較し、`val-product` は異色交換の付値を全ての順序で評価する。積の閉軌道は同じ四文字のGram計算を使い、ノルムの最小化から本文で証明した。
+
+同じ固定版の `polynomial_window_poisson_components.tex` の `thm:polynomial-poisson-slice`、`thm:polynomial-six-global-components-and-orbit-parameters` を六成分の相異性に使う。Pym [arXiv:1403.6444](https://arxiv.org/abs/1403.6444) §3、Theorem 3.1、式 (12) の六型と例外型の一形式を確認。六成分への共通特殊化と可換な対称性を加えた高次元成分は本文で論証する。完備化の被約性は Stacks [032E](https://stacks.math.columbia.edu/tag/032E)、[07NZ](https://stacks.math.columbia.edu/tag/07NZ)。既存の四次元分類、量子化、可換行列の線型代数そのものの新規性は主張しない。成分の分離と追加成分の文献上の優先性は未確定。
 
 ## 行列式点・共通周期・指標
 

@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.44
+2026-12-12 / v0.45
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -19,6 +19,8 @@
 | 安定化群の階数と候補の認識 | [安定化群の射影](sections/torus-projection.tex) の `tp-inject`、`tp-count`、`tp-gap`、`tp-quantum` | 最大階数で純テンソル関係がある場合は追加検査を要する |
 | 色の積と全候補への開性 | [積分解](sections/color-product.tex) の `col-product`、`col-koszul`、`col-period` と [色を保つ変形](sections/color-deformation.tex) の `cd-preserve`、`cd-three`、`cd-test` | 一般の交換倍率と特殊な倍率を区別する。有限行列検査は十分条件。五次元の接条件の検算は `python3 -B code/verify_color_example.py` |
 | 量子点を含まない成分の移送 | [部分空間の閉条件](sections/product-exclusion.tex) の `px-incidence`、[成分の移送](sections/nonquantum-transfer.tex) の `nt-transfer`、`nt-common`、`nt-separate`、`nt-growth`、`nt-cross` | 四次元で一つの孤立例を入力。複数因子の回復と交叉の持上げは指定開近傍で使う。量子点の不在から量子多項式成分との非交叉は出ない |
+| 積を通る全成分と交叉への射影 | [混合関係](sections/mixed-relations.tex) の `mix-chart`、`mix-global` と [Poisson構造と可換な対称性](sections/poisson-symmetries.tex) の `dec-chart`、`vert-six`、`vert-pbw`、`vert-family` | 残りの通常表示と可換な自己同型を使う。形式枝の数と大域成分数は一般には区別する |
+| 一つの連結成分の全点と一文字追加の効果 | [付値比較](sections/path-valuations.tex) の `val-product`、[中心変数を使う変形](sections/isolated-extension.tex) の `be-central`、[全倍率の積](sections/isolated-connected.tex) の `kun-clopen`、`kun-class`、`kun-one` | 四次元因子だけなら開閉。一文字追加では別成分と接続。固定入力は `python3 -B code/verify_block_rigidity.py` で検査 |
 | 全次数を共通の開部分で制御する十分条件 | [相対strongly Noetherian性](sections/strong-noetherian-openness.tex)と[相対ホモロジー・基底変換](sections/koszul-homology-openness.tex) | 相対ホモロジー有限生成と同時平坦性を一般候補で得る。fiber、stalk、単一開近傍を区別する |
 | 正規切断と独立な商の認証 | [正規拡大](sections/normal-extensions.tex)、[indexed版](sections/indexed-normal-extensions.tex)、[高次切断](sections/higher-normal-indexed.tex)、[逐次認識](sections/sequential-normal-recognition.tex)、[K₂証明書](sections/finite-k2-certificates.tex) | 最終商のKoszul性・K₂性・全Hilbert級数の独立認証。二次切断の周期制約を残す |
 | 中心模型と局所認識 | [中心加群](sections/central-module-certificates.tex)、[indexed模型](sections/indexed-central-certificates.tex)、[導分評価](sections/euler-central-recognition.tex)、[相対中心](sections/relative-centre-open.tex) | 固定次数型の認証を全対象被覆と区別し、中心上非有限な対象も扱う |
