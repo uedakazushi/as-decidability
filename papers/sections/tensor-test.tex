@@ -1,0 +1,316 @@
+% !TeX root = ../as-decidability.tex
+\subsection{相対Koszul複体のテンソル冪による最初の障害の検出}
+\label{tt-section}
+
+命題\ref{kho-relative-strand-obstruction}では，相対複体から最後の項
+$A_4$ を外すと，特殊化で生じる障害が長さ一の自由分解に残る．
+この自由分解を二つテンソルすれば，特殊化する前に既に正のホモロジーが出る．
+一般の有限次元基底でも，基底の次元で決めた回数だけ同じ内部次数の複体を
+テンソルすると，最初の障害を相対ホモロジーで検出できる．
+全次数での相対二次双対の平坦性は仮定しない．
+
+$R$ をKrull次元 $r<\infty$ の可換Noether環，$S=R^v$ とする．
+$E_0=S$，$E_i=0$（$i>d$）で，各頂点成分が有限生成射影 $R$ 加群である
+次数一生成の二次代数 $E$ と，その相対二次双対 $A=E^!$ を取る．
+頂点成分の双対はもとの向きに置く．幅の上界 $d$ と頂点数 $v$ は
+異なってもよい．二次の積の全射は $R$ 上分裂するので，$A$ の形成は
+基底変換と可換である．右Koszul候補複体からホモロジー次数零の項を外し，
+残りを一段下げた複体を $P$ とする．すなわち
+\[
+  P_i=E_{i+1}^{\vee}\otimes_S A(-i-1),\qquad 0\le i\le d-1 .
+\]
+ここで $E_{i+1}^{\vee}$ をシフト前の次数零に置いた．
+内部次数 $N$ の複体を $P(N)$ と書く．$N>0$ で
+$H_0(P(N))=A_N$ である．実際，最初の二文字に関係を入れる写像の
+余核を取れば，残りの関係は既に後続の語商に入っている．
+以下，複体のテンソル冪は全て $R$ 上の通常のテンソル積の全複体である．
+
+\subsubsection{局所環上の最小複体と深さ}
+
+\begin{lemma}[有限自由複体の最高次数]\label{tt-depth}
+可換Noether局所環 $(T,\mathfrak m)$ の次元を $c<\infty$，
+深さを $s$ とする．$F$ は非負ホモロジー次数の有界な有限自由複体で，
+微分の全成分が $\mathfrak m$ に属するとする．
+$F$ の最後の非零項を $F_b$ とし，
+\[
+       a=\max\bigl(\{i>0:H_i(F)\ne0\}\cup\{0\}\bigr)
+\]
+と置く．このとき $b\le a+s$ である．特に正のホモロジーが全て零なら
+$b\le s\le c$ である．さらに正の全ホモロジーが有限長なら
+\[
+                         a=\max(0,b-s).
+\]
+\end{lemma}
+\begin{proof}
+$T$ のパラメータ系 $x_1,\ldots,x_c$ のKoszul複体を $L$ とし，
+$h=\max\{j:H_j(L)\ne0\}$ と置く．各 $x_i$ の作用は外積による
+ホモトピーで零になるから，$H_j(L)$ は全て有限長である．
+ここで $s=c-h$ となることを確認しておく．
+Koszul複体の外積対合から $\Hom_T(L,T)$ の最初の非零コホモロジー次数は
+$c-h$ である．一般に有限な非零 $T$ 加群 $M$ について
+$\Hom_T(L,M)$ の最初の非零コホモロジー次数を $u$ とする．
+最高次の余核は $M/(x_1,\ldots,x_c)M\ne0$ であり，$u$ は存在する．
+$u=0$ は $M$ に $\mathfrak m$ で消える非零元があることと同値である．
+実際，パラメータの生成するイデアルは $\mathfrak m$ の冪を含む．
+$u>0$ なら $\mathfrak m$ は $M$ の随伴素イデアルでなく，
+有限個の随伴素イデアルを避けて $M$ 上正則な $y\in\mathfrak m$ を取れる．
+そのようなどの $y$ でも，$M$ を $M/yM$ に替えると $u$ は一つ下がる．
+実際，乗法 $y$ の短完全列から来る長完全列で，
+第 $u$ コホモロジーへの $y$ の作用は有限長性により非零の核を持つ．
+これで $u$ が正則列の最大長であることが分かる．$M=T$ として $s=c-h$ を得る．
+
+$F\otimes_T L$ で先に $L$ のホモロジーを取る．第二頁
+$H_i(F\otimes_T H_j(L))$ の $(b,h)$ は非零である．実際，$H_h(L)$ から
+$\mathfrak m$ で消える非零元を取り，$F_b$ の基底元にテンソルすると，
+最小性によりサイクルで，入る境界はない．この項には高次微分の出入りもなく，
+全複体の最大非零ホモロジー次数は $b+h$ である．
+逆順の第二頁 $H_j(L\otimes_T H_i(F))$ からは，この次数は $a+c$ 以下である．
+$a>0$ で $H_a(F)$ が有限長なら，同様に $\mathfrak m$ で消える非零元により
+$H_c(L\otimes_T H_a(F))\ne0$ であり，高次微分の出入りはない．
+従ってこの場合は $b+h=a+c$ となり，結論を得る．
+\end{proof}
+
+\subsubsection{失敗次数と基底の次元}
+
+$\mathfrak p\in\Spec R$ で，命題\ref{prop:fd-open}のfiberの
+非対角barホモロジーが最初に出る内部次数を $\nu(\mathfrak p)$ と書く．
+存在しないときは $+\infty$ とし，以下の空集合の最小値も同様とする．
+
+\begin{theorem}[同じ内部次数のテンソル冪による判定]\label{tt-first}
+$q=r+1$ とする．任意の $\mathfrak p\in\Spec R$ で
+\begin{equation}\label{tt-first-formula}
+ \nu(\mathfrak p)=
+ \min\{N>0:\ H_i(P(N)^{\otimes_R q})_{\mathfrak p}\ne0
+                         \text{ となる }i>0\text{ がある}\}.
+\end{equation}
+特に右辺では，テンソル冪のホモロジーを基底上で取ってから局所化するだけでよい．
+\end{theorem}
+\begin{proof}
+$T=R_{\mathfrak p}$，$k=\kappa(\mathfrak p)$ と置く．
+$0<N\le\nu(\mathfrak p)$ とする．補題\ref{kho-koszul-stalk-flat}の
+bar複体の分裂は内部次数ごとの議論なので，$j<N$ で $A_j\otimes_R T$ は
+有限自由である．よって $P(N)\otimes_R T$ の全項は有限自由である．
+このために $A_N$ を複体から外した．
+
+体 $k$ 上の右Koszul複体の内部次数 $N$ の第 $j$ 項は
+$E_j^\vee\otimes_S A_{N-j}$ の基底変換である．頂点ごとに双対化すると
+左側の $E\otimes_R k$ のKoszul複体の第 $N-j$ 項になる．
+微分の対応は，片側で一文字を分離して他方に掛ける操作の双対が
+逆の操作となることによる．従って $i>0$ で $H_i(P(N)\otimes_R k)$ の双対は，
+この左複体の第 $N-i-1$ ホモロジーである．
+補題\ref{kbc-truncated-koszul}を左側に適用すれば，$1\le i\le N-2$ では
+これは $\Tor^{E\otimes_R k}_{N-i,N}(S\otimes_R k,S\otimes_R k)$ に等しく，
+それより大きい $i$ では零である．
+次数一生成性により正の内部次数での $\Tor_0$ と $N>1$ での
+$\Tor_{1,N}$ は零だから，これで全ての非対角障害を調べている．
+
+$P(N)\otimes_R T$ の微分の単元成分を順に消し，可縮な二項直和因子を
+除いて最小自由複体 $F$ を得る．各項の階数は上のfiberのホモロジー次元に
+等しい．$N<\nu(\mathfrak p)$ なら $F$ は次数零だけにあり，
+任意の正のテンソル冪でも正のホモロジーは消える．ここで可縮な複体との
+通常のテンソル積は，縮約ホモトピーをテンソルすればやはり可縮である．
+
+$N=\nu(\mathfrak p)<\infty$ ならば
+\begin{equation}\label{tt-ell}
+ \ell=\max\{i>0:H_i(P(N)\otimes_R k)\ne0\}
+     =N-\min\{j<N:\Tor^{E\otimes_R k}_{j,N}(S\otimes_R k,S\otimes_R k)\ne0\}
+\end{equation}
+は $1\le\ell\le d-1$ を満たす．$F^{\otimes_T q}$ はやはり最小であり，
+最後の項は次数 $q\ell$ にあって非零である．$q\ell\ge r+1>\dim T$ なので
+補題\ref{tt-depth}により正のホモロジーを持つ．局所化はホモロジーと
+テンソル積に可換であり，式\eqref{tt-first-formula}を得る．
+\end{proof}
+
+\begin{corollary}[最初の障害の成分における深さと位置]\label{tt-component}
+$U_N$ を内部次数 $N$ までのbar検査の開部分とし，
+$\mathfrak p$ を $U_{N-1}\setminus U_N$ の既約成分の生成点とする．
+$s=\operatorname{depth} R_{\mathfrak p}$，$\ell$ を式\eqref{tt-ell}とする．
+全ての $j\ge1$ について
+\[
+ \max\Bigl(\{i>0:H_i(P(N)^{\otimes_R j})_{\mathfrak p}\ne0\}
+             \cup\{0\}\Bigr)=\max(0,j\ell-s).
+\]
+特に相対ホモロジーで初めて検出できる冪は
+$\lfloor s/\ell\rfloor+1$ である．
+$s\ge\ell$ のとき，$(A_N)_{\mathfrak p}$ の射影次元は $\ell$ であり，
+fiberの右Koszul候補複体の内部次数 $N$ では
+ホモロジー次数 $2,\ldots,\ell+1$ の全てで障害が現れる．
+\end{corollary}
+\begin{proof}
+$\Spec R_{\mathfrak p}$ の閉点以外は全て $U_N$ に入る．実際，
+$U_{N-1}$ は開であり，$\mathfrak p$ はその上の第 $N$ 障害の極小点である．
+定理\ref{tt-first}の証明から，これらの点では全ての冪で正のホモロジーが消える．
+各ホモロジーは局所環上有限生成だから，正のものは有限長である．
+$F^{\otimes j}$ に補題\ref{tt-depth}の等号を適用すればよい．
+$s\ge\ell$ なら $j=1$ の場合から $F$ は $(A_N)_{\mathfrak p}$ の
+最小自由分解である．その正の次数の途中に零項があれば，それより上は
+有界な完全最小自由複体になり，最下端からNakayamaの補題を使うと全て零となる．
+従って最後の項まで全て非零である．番号を一つ戻して最後の主張を得る．
+\end{proof}
+
+例えば基底が滑らかなら $s$ はこの成分の余次元である．
+最初の障害が右Koszul候補複体の次数 $\ell+1>2$ だけに現れるには，
+余次元は $\ell$ 未満でなければならない．
+命題\ref{kho-relative-strand-obstruction}では $s=\ell=1$ であり，
+相対的には二乗の第一ホモロジーで初めて検出される．実際，同命題の
+$D\xrightarrow{u}D$ を二つテンソルした部分から $D/(u)$ が出る．
+
+\subsubsection{Segre積上の有限生成と有限判定}
+
+$q=r+1$ とし，$R$ 上の $q$ 個の因子の内部次数を揃えたSegre積と，
+その上の複体を
+\[
+ B=\bigoplus_{N\ge0} A_N^{\otimes_R q},\qquad
+ D_\bullet=\bigoplus_{N\ge0}P(N)^{\otimes_R q}
+\]
+と置く．$B$ の次数は共通の $N$ とし，$D_\bullet$ の微分はこの次数を保つ．
+右 $B$ 作用は各因子での右乗法である．
+
+\begin{theorem}[平坦性を仮定しない生成次数の判定]\label{tt-segre}
+正の全ホモロジー $H_i(D_\bullet)$ が右 $B$ 上で内部次数 $b$ 以下の
+元により生成されれば，全スキーム点について $K=U_b$ である．
+$B$ が右次数付きcoherentなら，このような有限な $b$ が存在する．
+\end{theorem}
+\begin{proof}
+定理\ref{tt-first}により $\mathfrak p\in U_b$ ならば，
+局所化した正のホモロジーは $N\le b$ で全て零である．
+従って生成次数の仮定により全次数で零であり，再び同定理で主張を得る．
+
+後半のために $D_\bullet$ の各項が有限表示であることを示す．
+その有限直和分解の一つの成分は，$1\le a_j\le d$，
+$a=\max_j a_j$ として
+\[
+ M_N=\bigotimes_{j=1}^q
+    \bigl(E_{a_j}^{\vee}\otimes_S A_{N-a_j}\bigr)
+       \quad(N\ge a),\qquad M_N=0\quad(N<a)
+\]
+で与えられる．外側のテンソル積は $R$ 上である．
+一次生成性から $M_a\otimes_{B_0} B_k\to M_{a+k}$ は全射である．
+さらにこの表示の核は $k=1$ の部分で右生成される．
+実際，単独の因子で
+\[
+       A_l\otimes_S A_k\longrightarrow A_{l+k}
+\]
+の核は，切れ目をまたぐ二次関係の像で生成される．
+両側の内部だけに入る関係は既に左辺で消えているからである．
+従って $l,k\ge1$ のときこの核は $k=1$ の核に
+$A_{k-1}$ を右から掛けた像であり，$l=0$ のときは零である．
+$E_{a_j}^{\vee}$ を左からテンソルしても成り立つ．
+各因子の全射を $R$ 上でテンソルした写像の核は，一つの因子をその核に
+替えたテンソル積からの像の和である．これは各因子を順に商に替えるときの
+右完全性による．他の因子では $A_1\otimes_S A_{k-1}\to A_k$ の全射を使えば，
+この和も $k=1$ の核に $B_{k-1}$ を掛けた像である．
+特に，核をテンソルしても単射が保たれるという仮定は用いていない．
+
+$B_0=S^{\otimes_R q}$ はNoetherであり，$M_a$ と $k=1$ の核は
+$B_0$ 上有限生成である．$M_a$ の有限表示を $B$ に延ばして，
+この核からの有限個の関係を追加すれば，$M$ の有限表示を得る．
+従って右次数付きcoherent性から $H_i(D_\bullet)$ も有限表示である．
+複体は有界なので，共通の生成次数の上界が存在する．
+\end{proof}
+
+この定理は，全次数の平坦性を別に証明する代わりに，一つのSegre積上の
+有限長複体を使う．$A$ 自身の右coherent性から $B$ の右coherent性が
+従うとは仮定していない．また有効な判定には，生成次数の上界の取得にも
+証明書が必要である．
+
+\subsubsection{中心の元による共通の開近傍}
+
+有限生成を仮定せず，$R$ 上の有限加群とその零化イデアルを
+\[
+ M_N=\bigoplus_{i>0} H_i(D_\bullet)_N,\qquad
+ I_N=\operatorname{Ann}_R M_N,\qquad
+ I_{\le b}=\bigcap_{1\le N\le b}I_N
+\]
+と置く．二つのイデアル
+\[
+  I=\operatorname{Ann}_R\Bigl(\bigoplus_{N>0}M_N\Bigr)
+       =\bigcap_{N>0}I_N,\qquad
+  J=\bigcap_{N>0}\sqrt{I_N}
+\]
+を区別する．$f\in J$ とは，$f$ の冪で各 $M_N$ が消え，その指数を
+$N$ に応じて選んでよいことをいう．
+
+\begin{proposition}[全次数に共通する中心的局所化]\label{tt-central}
+次の主張が成り立つ．
+\begin{enumerate}
+\item $K$ に含まれる最大の開部分は $\Spec R\setminus V(J)$ である．
+特にKoszul点 $\mathfrak p$ が全次数でKoszulな開近傍を持つことは，
+$f\in J\setminus\mathfrak p$ が存在することと同値である．
+\item $K=U_b$ の必要十分条件は $J=\sqrt{I_{\le b}}$ である．
+\item $\sqrt I=\sqrt{I_{\le b}}$ は，$K=U_b$ となり，かつ
+ある $e\ge1$ で $J^e M_N=0$ が全ての $N>0$ に対して成り立つことと同値である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+各 $M_N$ は有限 $R$ 加群なので，その台は $V(I_N)$ である．
+式\eqref{tt-first-formula}から
+\[
+  \Spec R\setminus K=\bigcup_{N>0}V(I_N),\qquad
+  \Spec R\setminus U_b=V(I_{\le b})
+\]
+を得る．最初の和集合の閉包は $V(J)$ であり，(1) が従う．
+二番目の閉集合は最初の和集合に含まれるから，その和集合と等しいことは
+閉包 $V(J)$ と等しいことと同値である．これで (2) を得る．
+常に $\sqrt I\subset J\subset\sqrt{I_{\le b}}$ である．
+$R$ はNoetherなので $J\subset\sqrt I$ は，ある $e$ で $J^e\subset I$ と
+同値である．実際，有限個の生成元の冪を一つずつ $I$ に入れればよい．
+これで (3) が従う．
+\end{proof}
+
+例えば既約な被約基底の一般点がKoszulなら，非空開部分での全次数の
+Koszul性の存在は $J\ne0$ と同値である．$f\in J$ の検査は
+正の全ホモロジーの $R_f$ 上での消滅に等しい．各固定次数での
+零化イデアルの有効計算だけから，全次数についてのこの検査が停止するとは
+結論しない．
+
+\begin{example}[零化する冪の指数が有界でない二次族]\label{tt-unbounded}
+上の一般の有限幅二次族では，$K=U_b$ でも $\sqrt I=\sqrt{I_{\le b}}$ は
+成立しないことがある．$R=\kk[u]$ とし，頂点 $0,1,2,3$ を持つ矢
+\[
+ a:0\longrightarrow1,\quad x:1\longrightarrow1,\quad
+ t_0,t_1:1\longrightarrow2,\quad y:2\longrightarrow2,\quad
+ b:2\longrightarrow3
+\]
+の経路代数を，左から右に合成して
+\[
+      a(t_0-t_1),\qquad t_0y-xt_0,\qquad t_1y-uxt_1,\qquad t_0 b
+\]
+で割ったものを $A$ とする．これらの二次関係は異なる単元の支点を持つ．
+$E=A^!$ は次数二まで有限自由で，次数三から零である．
+実際，どの剰余体でも二次関係の両側への一文字延長の交わりは零である．
+始点 $1$ なら，前二文字に関係を置いた元における $t_i y y,t_i y b$
+の係数が後二文字に関係を置くと全て零となり，交わりは零である．
+始点 $0$ で最初の二文字に関係を置くと
+$a(t_0-t_1)y$ または $a(t_0-t_1)b$ の倍数になる．
+前者は $axt_0$ の係数を比べれば，後者は $at_1b$ の係数を比べれば，
+後ろ二文字に関係を置いた空間に非零では入らない．従って
+$E_3$ の各fiberは零で，Nakayamaの補題により $E_3=0$ である．
+
+このとき $P(N)$ は二項以下である．始点 $1$ の関係 $t_i y-u_i x t_i$
+（$u_0=1,u_1=u$）の後ろには $y^k$ または $y^k b$ だけが続き，
+微分の $t_i$ で始まる成分で独立性が分かる．$t_0 b$ の後ろには
+正の長さの語は続かない．始点 $0$ の関係に $y^k$ を続けたときの像は
+\[
+               a\otimes x^k(t_0-u^k t_1)
+\]
+である．実際，始点 $1$，終点 $2$ の長さ $k+1$ の語商は
+$x^kt_0,x^kt_1$ を基底とする．$x^j t_i y^{k-j}$ を
+$u_i^{k-j}x^k t_i$ に送る写像が関係を消してこの基底候補上で恒等だからである．
+終点を $3$ にして $b$ を続けると，追加の関係は $x^k t_0b$ の消滅だけである．
+従って始点 $0$，終点 $3$ では $N=k+3$ に対して
+\[
+          P(N)_{0,3}=\bigl[R\xrightarrow{-u^k}R\bigr]
+\]
+となる．以上で全ての関係を尽くしたので，fiberがKoszulであるのは
+$u\ne0$ のときであり，$u=0$ では $k=1$，すなわち内部次数四で
+初めて失敗する．
+
+ここでは $q=2$ である．表示した二項複体の二乗は $P(k+3)^{\otimes_R2}$ の
+直和因子であり，その第一ホモロジーは $k\ge1$ で $R/(u^k)$ である．
+実際，二本の同じ元のKoszul複体なので，第一微分の核は二つの基底元の差で
+自由生成され，第二微分の像はその $u^k$ 倍である．よって
+$K=U_4$，$J=(u)$ である一方，$I\subset\bigcap_{k\ge1}(u^k)=0$ である．
+これは有限幅二次族における共通の冪の要請に対する反例であり，
+二項係数型Frobenius族 $Q_d$ でこの現象を示したものではない．
+\end{example}

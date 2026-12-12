@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.65}
+\date{2026年12月12日\quad v0.66}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -132,6 +132,9 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 両端と第二位置の縮約階数条件の下で，正則点を保つトーラスの重みは
 位置ごとの平行移動を除いて全て一致する．単純な重みで異なる二文字の和が
 互いに異なる場合には，平方補正を許して量子点への退化を得る．
+一辺の単純な重みからの有限認識には二文字の重み和の制限は不要である．
+共通の重みと外積指標の下では先頭の階数条件から昇順の積の基底が得られ，
+重複度三以下の場合のKoszul性を導ける．
 一辺での独立な色の重複度が二以下なら，有限個の階数条件の下で，
 積分解とKoszul性および延長の一意性を証明する．
 周期表示に可換な自己同型を付加した商は，位置別のテンソルの商と
@@ -144,6 +147,10 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 strongly right Noetherianなら，一般平坦性による有限層別化と
 ホモロジー有限生成からKoszul開性と一様cutoffを導く．
 パラメータ基底が曲線なら通常の相対right Noetherian性で足りる．
+基底の次元を問わず，相対二次双対の通常の両側Noether性でも十分である．
+実際，正則局所基底での片側の相対完全性と閉ファイバーの両側Noether性から
+全次数の平坦性を導く．さらに次元 $r$ の基底で，平坦性を仮定せずに
+初回の失敗を切り詰めた複体の $r+1$ 乗の正のホモロジーで検出する．
 Koszul点での全次数の局所自由性とNoether fiberから相対stalkへの持上げも示すが，
 一つの共通Zariski開近傍への一様化と，その有効な有限証明書は別の証明義務である．
 これらの相対有限性を全対象で導いたとは主張しない．
@@ -406,9 +413,13 @@ $U_s=Q_d\setminus\pi(\overline I_s\setminus I_s)$ は全多安定Koszul点を含
 曲線版で制限するのはパラメータ基底の次元であり，AS次元$d$ではない．
 Koszul点のstalkにおける局所自由性
 （補題\ref{kho-koszul-stalk-flat}）だけでは，共通の開近傍は得られない．
-また非平坦な族での相対完全性はfiber完全性を保証しない
+また非平坦な族での一つの内部次数の相対完全性はその次数のfiber完全性を保証しない
 （命題\ref{kho-relative-strand-obstruction}）．
-相対strongly Noetherian性は十分条件であり，対象の定義に加える仮定ではない．
+全次数の相対完全性があれば命題\ref{rc-base}で特殊化の障害を計算でき，
+定理\ref{rf-flat}の仮定でそれは消える．この結果から通常の相対両側Noether性を
+用いた開性定理\ref{rf-open}を得る．一方，定理\ref{tt-first}，\ref{tt-segre}は
+テンソル冪により基底変換の問題も含めて生成次数の問題に帰着する．
+いずれの有限性も対象の定義には加えない．
 
 \paragraph{読書順と主張の範囲．}
 一般次元の問題を読む際は，次の順に主要な証明義務を確認できる．
@@ -1383,6 +1394,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/cyclic-rigidity}
 \input{sections/positive-jump}
 \input{sections/square-limit}
+\input{sections/weight-blocks}
 \input{sections/color-uniqueness}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}
@@ -1397,6 +1409,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}
+\input{sections/tensor-test}
+\input{sections/relative-cobar}
+\input{sections/relative-flatness}
 \input{sections/filtration-certificates}
 \input{sections/elliptic-obstruction}
 \input{sections/symbolic-filtrations}
@@ -1665,7 +1680,8 @@ $Q_d$の既約成分とその二重交叉の成分に限定しても，系\ref{c
 二項係数型の構造から導けるかが第一の問題である．
 一つのKoszul点のstalkでは全次数の局所自由性が得られるが，
 全次数に共通する一つのZariski開近傍の構成は残る．
-相対strongly Noetherian性，曲線上のcoherent性とtorsion有限生成は，
+相対両側Noether性，相対strongly right Noetherian性，
+曲線上のcoherent性とtorsion有限生成は，
 この問題に対する既存の十分条件である．各fiberのNoether性を確認するだけで
 これらの相対条件を満たしたとは扱わない．
 
@@ -1678,7 +1694,9 @@ generic fiberがKoszulなら，
 generic fiberのKoszul性を事前に判定できると仮定する算法は用いず，
 有限bar反証と健全な正証明書の探索を接続する方法を求める．
 十分条件として相対ホモロジーの有限生成を用いる際にも，
-同時平坦性またはそれに代わる基底変換の保証を独立に示す必要がある．
+通常の複体なら同時平坦性またはそれに代わる基底変換の保証が必要である．
+テンソル冪の複体なら，定理\ref{tt-segre}の生成次数を有効に抑えられるか，
+または命題\ref{tt-central}の根基の交わりを有限個で決められるかが問題となる．
 
 \subsection{有効可構成な証明書の完全性}
 

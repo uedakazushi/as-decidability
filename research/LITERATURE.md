@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.65。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.66。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 相対完全性と初回障害
+
+[tt-first](../papers/sections/tensor-test.tex) の深さの比較、[rc-base](../papers/sections/relative-cobar.tex) のbar双対の比較は本文で証明した。[rf-flat、rf-open](../papers/sections/relative-flatness.tex) は既出の is-duality、is-goldie、is-concentration の議論を閉点を含む局所基底に移す。Artin–Small–Zhang の generic flatness を通常の両側Noether環へ拡張する主張はしていない。[wb-three](../papers/sections/weight-blocks.tex) は先に因子の全ての非零スライスの階数下界を証明してから既出の BP94 による判定を適用した。これらの結果の新規性は未確定。
 
 ## 巡回行列式と量子極限
 

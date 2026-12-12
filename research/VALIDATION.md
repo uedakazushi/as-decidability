@@ -1,6 +1,14 @@
 # 検証範囲
 
-2026-12-12 / v0.65
+2026-12-12 / v0.66
+
+## 初回障害・相対平坦性・重複する重み
+
+- [tt-depth、tt-first、tt-component](../papers/sections/tensor-test.tex) は二つのスペクトル系列の端、最小複体の長さ、bar障害と右Koszulホモロジーで一段ずれる添字を点検。tt-segre の有限表示は関係を切断の両側と境界に分け、平坦性を使わない。tt-central では根基と無限交叉の順を区別した。
+- Python 3、SymPy 1.14.0 で [verify_tensor_test.py](../code/verify_tensor_test.py) を実行。tt-unbounded の始点0終点3の全経路の表示について $0\le k\le12$ で $\mathbb Q[u]$ 上のSmith標準形、接尾語の単元小行列式と商写像を検査。二項複体の $1\le q\le8$ 乗で共通係数を外した微分の符号、合成零、階数を確認した。一般の指数は本文の証明による。
+- [rc-base](../papers/sections/relative-cobar.tex) の分割の符号、写像錐の幅零部分、左右の比較と帰納の向きを確認。[rf-flat、rf-open](../papers/sections/relative-flatness.tex) は頂点単純の両側の分解、完備化と各次数での極限、単射包での冪零性、素商での局所化と二重双対の端、頂点ごとのEuler標数、パラメータによる逐次降下、被約閉部分族への帰納を点検した。一般の開性や有効な次数上界を得たとはしない。
+- [wb-simple、wb-factor、wb-ordered、wb-three、wb-retract](../papers/sections/weight-blocks.tex) で、最低重みの語の存在、部分積の独立性、純色の関係の濾過、三次元の全スライスの階数、二次性を使う箇所を確認。既存の verify_cyclic_trace.py も再実行した。中間の大きな色での無条件の逆向きは未証明。
+- v0.66 はルートで latexmk が成功し660頁。未解決参照、重複ラベル、欠字、overfull なし。228、231、294、297、300、302頁を画像で確認した。人間による査読、形式証明、全結果の新規性調査は未実施。
 
 ## 巡回行列式の剛性、重みの一致、平方補正
 
