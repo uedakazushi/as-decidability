@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.67}
+\date{2026年12月12日\quad v0.68}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -159,6 +159,8 @@ Koszul点での全次数の局所自由性とNoether fiberから相対stalkへ�
 補助空間を共有する行列の三文字の条件から，組紐関係を仮定せずに
 全Koszul複体の縮約を作る．非正則点でこの条件が成立すると，
 右Koszul複体が失敗する内部次数は二以上の共通の約数を持つ．
+非零スカラーの場合，証明書の列は連続する $2d$ 辺と安定化群の一元から
+復元され，列の周期を指定しなくても存在を有限判定できる．
 
 具体的な十分条件として，Koszul filtration，正規切断，
 $\mathcal K_2$商と有限高次ホモトピー，中心上の有限加群模型を構成する．
@@ -1422,6 +1424,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/flat-one}
 \input{sections/vertical-growth}
 \input{sections/three-cert}
+\input{sections/tc-period}
 \input{sections/filtration-certificates}
 \input{sections/elliptic-obstruction}
 \input{sections/symbolic-filtrations}
@@ -1711,6 +1714,8 @@ generic fiberのKoszul性を事前に判定できると仮定する算法は用�
 \subsection{有効可構成な証明書の完全性}
 
 定理\ref{tc-main}は三文字の計算で全次数の縮約を与える．
+定理\ref{tc-period}と系\ref{tc-unfold}は非零スカラーのときに
+解の列の長さの制約を除く．
 命題\ref{tc-universal}の普遍代数では，有限次元表現を仮定せずに
 同じ障害を検出できる．この代数が零になる正則点があるか，
 縮約に使える有限次元表現が各正則点で存在するかを調べたい．

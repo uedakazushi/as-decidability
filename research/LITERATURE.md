@@ -1,10 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.67。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.68。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 特殊ファイバーの増大と三文字の縮約
 
 [fo-fractions、fo-duality](../papers/sections/flat-one.tex) での分数環の議論は既出の is-goldie と prp-local を劣指数増大の下で使い、完備化後の局所双対は本文で比較した。[vg-ann、vg-end](../papers/sections/vertical-growth.tex) では有限射影分解上のテンソルとHomの評価および二重双対を用いた。[tc-main](../papers/sections/three-cert.tex) は組紐関係に基づく既出の認識とは仮定が異なり、三文字の関係式から直接証明している。量子微分やKoszul複体の縮約に関する一般文献との網羅的比較、新規性の確定は未了である。
+
+[tc-period、tc-unfold](../papers/sections/tc-period.tex) の二色の積の標準表示・最高次トレースによる復元は本稿中で証明した。安定化群の射影には既出の tp-inject を使う。組紐関係や安定化群の有限性は仮定しない。
 
 ## 相対完全性と初回障害
 

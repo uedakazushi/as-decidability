@@ -159,6 +159,54 @@ def check_extension(d):
 
 
 
+def check_top(d, q, rule):
+    # Check the two crossings on every coefficient of the top tensor.
+    letters = tuple(range(d))
+    top = list(alternating(letters))
+    cyclic = (-1) ** (d - 1)
+    g = []
+    for i in letters:
+        initial = Counter({(0, w + (i,)): c for w, c in top})
+        moved = initial
+        for j in reversed(letters):
+            moved = apply(moved, local(j, rule))
+        column = [cyclic * moved[0, (j,) + letters] for j in letters]
+        assert moved == Counter({(0, (j,) + w): cyclic * column[j] * c
+                                 for j in letters for w, c in top})
+        g.append(column)
+        for j in letters:
+            moved = apply(moved, local(j, rule))
+        assert moved == Counter({key: q ** (d + 1) * c for key, c in initial.items()})
+
+    def simultaneous(s, i, j):
+        for a, b in product(letters, repeat=2):
+            yield s, a, b, g[i][a] * g[j][b]
+
+    for i, j in product(letters, repeat=2):
+        word = Counter({(0, (i, j)): 1})
+        x, y = local(0, simultaneous), local(0, rule)
+        assert apply(apply(word, x), y) == apply(apply(word, y), x)
+
+
+def hecke(q):
+    def operator(s, i, j):
+        if i <= j:
+            yield s, j, i, q
+        else:
+            yield s, j, i, 1
+            yield s, i, j, q - 1
+    return operator
+
+
+def check_scalar_period():
+    for d in range(2, 6):
+        for q in (-2, -1, 1, 2):
+            check_top(d, q, hecke(q))
+    check_top(5, 1, modified_swap)
+    print("tc-period: 16 scalar examples and non-braid example OK")
+
+
+
 if __name__ == "__main__":
     check_braid()
     check_relations(3)
@@ -166,3 +214,4 @@ if __name__ == "__main__":
     print("tc-not-braid: 125 words OK")
     print(f"tc-main: d=3, N=1..8, {total} basis vectors OK")
     print("tc-edge: d=2..6, ranks", [check_extension(d) for d in range(2, 7)])
+    check_scalar_period()
