@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.72。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.73。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 低成長の昇鎖条件と各始点での増大
+
+[vg-sections、vg-chain](../papers/sections/vertical-growth.tex) は切断からの射を用い、単純加群からの Hom と一次の Ext の有限次元性を rf-simple の分解から直接導いた。非可換射影スキームの一般的な Noether 性や点加群のパラメータ空間の安定化を前提にしない。[vg-cut、vg-strip](../papers/sections/vg-faithful.tex) は通常の随伴素イデアルによる零因子の記述、Nakayama の補題、正則パラメータ系の Koszul 分解を使う。一般の次数付き coherent 環の昇鎖条件との新規性比較は未完である。
 
 ## 増大次数による商と一元の両側イデアル
 
