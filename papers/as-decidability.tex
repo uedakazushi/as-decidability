@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.71}
+\date{2026年12月12日\quad v0.72}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -150,6 +150,11 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 基底の次元を問わず，相対二次双対の通常の両側Noether性でも十分である．
 実際，正則局所基底での片側の相対完全性と閉ファイバーの両側Noether性から
 全次数の平坦性を導く．片側は相対代数の次数付きcoherent性でもよい．
+両側の相対次数付きcoherent性の下では，特殊ファイバーで一つの閉路が
+生成する両側イデアルの片側有限生成性からも開性の十分条件を得る．
+平坦性が崩れれば，ある始点からの長い閉路の中に，どの非零元も
+左右少なくとも一方で有限生成でない両側イデアルを生成する線型部分空間が，
+幅について少なくとも一次の次元で現れる．
 さらに次元 $r$ の基底で，平坦性を仮定せずに
 初回の失敗を切り詰めた複体の $r+1$ 乗の正のホモロジーで検出する．
 Koszul点での全次数の局所自由性とNoether fiberから相対stalkへの持上げも示すが，
@@ -1438,6 +1443,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/relative-flatness}
 \input{sections/flat-one}
 \input{sections/vertical-growth}
+\input{sections/vg-faithful}
 \input{sections/three-cert}
 \input{sections/tc-period}
 \input{sections/tc-trace}
@@ -1723,6 +1729,10 @@ $Q_d$の既約成分とその二重交叉の成分に限定しても，系\ref{c
 曲線上のcoherent性とtorsion有限生成は，
 この問題に対する既存の十分条件である．各fiberのNoether性を確認するだけで
 これらの相対条件を満たしたとは扱わない．
+定理\ref{vf-open}では，両側の相対次数付きcoherent性の下で
+閉点の条件を長い閉路の線型部分空間の次元に緩めた．
+定理\ref{vf-product}の商で二度の乗法が低成長になる現象を
+二項係数型の完全対合から排除できるかは未解決である．
 
 検討する一般的な中間目標は，任意$d$の候補空間の，
 有効な有限データで与えられた\emph{任意の被約既約局所閉部分族}において，

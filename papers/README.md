@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.71
+2026-12-12 / v0.72
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -63,6 +63,7 @@
 | 周期的な有限行列による全被覆の反例 | [pme-bounded、pme-generated、pme-socle、pme-obstruction、pme-polynomial](sections/pm-elliptic.tex)、[po-extension、po-main、po-skew](sections/periodic-obstruction.tex) | 有界な加群の中心元、一般点から全点への延長、点列の移動。全 $d\ge3$ で有限次元商と周期的な三文字解を排除 |
 | 位置ごとの認証 | [np-path、np-rank](sections/nonperiodic-projection.tex) | 周期を課さず各切断位置の階数を指定した存在判定。被覆は未証明 |
 | 一次元の補助空間の限界 | [零スカラー](sections/tc-zero.tex) の tc-zero-rank、tc-zero-elliptic、tc-zero-simple、[楕円並進](sections/sklyanin-slide.tex) の ss-obstruction、ss-uniform | 無限位数の楕円例を全スカラーで排除。[aux-local](sections/aux-local.tex) は一つの区間でのみ成功 |
+| 低成長を除いた圏と閉路 | [忠実性と一元の両側イデアル](sections/vg-faithful.tex) の vf-ideal、vf-length、vf-faithful、vf-adjunction、vf-generator、vf-socle、vf-product、vf-width、vf-finite、vf-open | 非平坦性から商の平方零イデアルと、左右同時の有限生成性が崩れる閉路の線型部分空間を得る。開性の十分条件であり有効な次数上界は未証明 |
 | 左右の有限性の弱化 | [片側Noether性](sections/flat-one.tex) の fo-flat、fo-open、fo-path、[閉点のイデアル](sections/vertical-growth.tex) の vg-chain、vg-ann、vg-lower、vg-end | 両側次数付きcoherentの場合に高次双対に残る増大を除くこと、相対有限性自体の証明 |
 | 初回障害と生成次数 | [テンソル冪](sections/tensor-test.tex) の tt-first、tt-component、tt-segre、tt-central、tt-unbounded | 全次数にわたる生成次数上界または根基の交わりの安定化を有効に保証する |
 | 両側Noether性からのKoszul開性 | [基底変換の公式](sections/relative-cobar.tex) の rc-base、[相対平坦性](sections/relative-flatness.tex) の rf-flat、rf-open | 一般の正則点から共通の開部分での有限性を導けるか。通常のNoether性も追加仮定 |
