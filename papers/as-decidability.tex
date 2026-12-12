@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.57}
+\date{2026年12月12日\quad v0.58}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -97,9 +97,12 @@ $d=4s+1$の可約な連結成分では全点が一周期表示を持ち，同型
 両端の縮約階数が各幅以上なら，最小重み零の旗の第 $j$ の跳びは
 位置について $\gcd(d,j)$ 周期となる．一位置の射影基底を固定したときに
 同型関係が閉となる条件と，周期を仮定しない正規直線の探索法を与える．
-両側Noetherな場合には，Chen--Liuの方法を周期表示に移し，
+折り畳みが右Noetherかつ左次数付きcoherentな場合には，
+Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 合成可能な非零斉次経路の積が非零となることを示す．
 従って超平面の旗での等号は正則性を保つ．
+内部次数 $d$ までのbar条件の下で，一辺が量子多項式環型ならば
+その延長は一意でKoszulとなる．一辺の安定化群の階数から延長数の上界も与える．
 また一辺ずつの片側の安定性から準射影商を構成し，
 点対応の両射影のファイバーが一点以下のときに
 二次元部分空間で安定性が破れる候補の有限次数の障害を与える．
@@ -1296,6 +1299,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/pair-smooth}
 \input{sections/pair-atlas}
 \input{sections/pair-normalization}
+\input{sections/quantum-edge}
+\input{sections/rank-multiplicity}
 \input{sections/color-product}
 \input{sections/color-deformation}
 \input{sections/product-exclusion}
@@ -1313,6 +1318,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/central-torsion}
 \input{sections/indexed-semiprime}
 \input{sections/indexed-domain}
+\input{sections/perfect-prime}
+\input{sections/onesided-path}
 \input{sections/periodic-limits}
 \input{sections/flag-transport}
 \input{sections/local-rank}

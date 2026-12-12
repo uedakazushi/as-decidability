@@ -1,0 +1,108 @@
+% !TeX root = ../as-decidability.tex
+\subsection{最大増大の素商と片側の有限性による経路の積}
+\label{sec:onesided-path}
+
+引き続き $d\ge2$，$A\in\mathcal A_d$ とし，$R$ をその折り畳みとする．
+まず $R$ の有限性条件を使わず，どの素商が $R$ 自身の中に見えるかを調べる．
+
+\begin{proposition}[平坦次元零と最大増大]\label{osp-growth}
+定理\ref{prp-concentration}の仮定と記号の下で，
+$g$ を $\dim B_{\le n}$ の最終的な多項式の次数とする．このとき
+\[
+ h=0\quad\Longleftrightarrow\quad g=d
+      \quad\Longleftrightarrow\quad \dim\mathfrak p_{\le n}=O(n^{d-1}).
+\]
+これらを満たす $\mathfrak p$ は高々一つであり，この場合
+$B$ 内でも合成可能な非零斉次経路の積は非零である．
+\end{proposition}
+\begin{proof}
+$h=0$ なら $Q$ は左 $R$ 上平坦である．$B$ が有限次元ならば $B=Q$ で，
+右加群としても $B$ は $R$ 上平坦となる．これは $B$ の次数付き右最小分解に
+$R_0$ をテンソルすると正の分解次数の項が消えることを意味し，
+$B$ が有限個の頂点射影加群のシフトの非零直和となるので不可能である．
+従って $B_{\ge1}$ は非零両側イデアルであり，正則元を含む．
+各頂点の右単純加群は $Q$ をテンソルすると零になる．
+定理\ref{is-path}の差分の議論で，有限生成右 $R$ 加群 $M$ に対し
+$\lambda(M)=\operatorname{length}_Q(M\otimes_R Q)$ と置けば，
+$\lambda(e_iR)$ は共通の正整数 $a$ となる．$B$ は右 $R$ 上完全であり，
+$\lambda(B)=\lambda(R)=da$ だから，その分解の頂点射影加群の個数の交代和は $d$ である．
+各シフトの累積次元の最高項は $n^d/d!$ だから $g=d$ である．
+
+逆に $g=d$ とする．無限次元の商では全頂点が残る．一つでも消えれば
+幅 $d$ 以上の語が全て消えるからである．各 $e_iB$ は $B$ の直和因子なので
+右 $R$ 上完全であり，その累積次元は補題\ref{prp-local}の証明により
+$n^d$ の正の定数倍以上である．従ってその最高項の係数は $1/d!$ の
+正の整数倍で，$e_iR$ の対応する係数以下だから，ちょうど $1/d!$ になる．
+これで $\dim\mathfrak p_{\le n}=O(n^{d-1})$ を得る．
+
+この最後の評価が成り立つとする．$\mathfrak p$ は右 $R$ 上有限生成であるから，
+右斉次生成元 $p_j$ を使った写像 $x\mapsto(xp_j)_j$ の核
+$L=\{x\in R:x\mathfrak p=0\}$ は余次元が次数 $n$ 以下で $O(n^{d-1})$ である．
+$L$ は $\Hom_R(B,R)$ と右 $B$ 加群として同型である．
+ここで右作用は $B$ 上の左乗法による前合成である．
+$L$ は有限生成右 $B$ 加群でもある．実際，$\omega$ は右 $R$ 上
+正則加群のシフトなので定理\ref{prp-concentration}の証明の (i) が使える．
+もし $L\otimes_B Q=0$ ならば各斉次生成元は右からある正則元で消え，
+補題\ref{prp-local}の証明の $B/sB$ の評価により $\dim L_{\le n}=O(n^{d-1})$
+となって矛盾する．従って $h=0$ である．
+
+二つのそのような素商があれば，一方の核の他方での像は増大が高々
+$O(n^{d-1})$ の両側イデアルだから零である．逆も同様で核は一致する．
+最後に $0\ne x\in e_iB_m e_j$ を取る．右 $B$ 上 $xB$ は
+次数付きcoherent性により有限表示だから，補題\ref{prp-resolution}から右 $R$ 上完全である．
+先ほどと同じ増大と整数性の議論から $xB$ の最高項も $n^d/d!$ で，
+$e_jB\to xB$ の核の増大は $O(n^{d-1})$ となる．非零の右イデアルは
+全て増大次数 $d$ だから，核は零である．
+\end{proof}
+
+\begin{corollary}[左零化域による検出]\label{osp-test}
+定理\ref{prp-concentration}の素商 $B=R/\mathfrak p$ に対し，
+$N\subset R$ を斉次両側イデアルとし，$\mathfrak p N=0$ とする．
+$Q\otimes_B N\ne0$ ならば $g=d$ であり，$N\not\subset\mathfrak p$ である．
+特に $N$ が右有限生成で $\mathfrak p=\operatorname{ann}_l N$ ならば
+この結論が成り立つ．左右を入れ替えてもよい．
+\end{corollary}
+\begin{proof}
+$N\hookrightarrow\Hom_{R^{\mathrm{op}}}(B,R)$ を $n\mapsto(b\mapsto bn)$
+で与える．$Q$ は右 $B$ 上平坦だから，定理\ref{prp-concentration}の左右逆の主張で
+$h=0$ を得る．従って命題\ref{osp-growth}が使え，$Q$ は右 $R$ 上も平坦である．
+よって $Q\otimes_B N=Q\otimes_R N\to Q$ が単射となり，
+$N$ は $\mathfrak p$ に含まれない．最後の場合は右生成元 $n_1,\ldots,n_u$ により
+$b\mapsto(bn_i)_i$ で左 $B$ 加群の単射 $B\hookrightarrow N^u$ があるからよい．
+\end{proof}
+
+\begin{theorem}[片側Noetherの場合の障害]\label{osp-path}
+$R$ を右Noetherとする．合成可能な非零斉次経路の積で零となるものがあれば，
+ある非零斉次両側イデアル $N$ が $N^2=0$ を満たし，
+$\mathfrak p=\operatorname{ann}_l N$ は素であり，$B=R/\mathfrak p$ は
+次の少なくとも一方を満たす．
+\begin{enumerate}
+\item $B$ は左 $R$ 上完全加群でない．
+\item $B$ は左次数付きcoherentでない．
+\end{enumerate}
+特に $R$ がさらに左次数付きcoherentならば，
+定理\ref{is-path}と系\ref{is-hyperplane}の結論が成り立つ．左右を入れ替えてもよい．
+\end{theorem}
+\begin{proof}
+定理\ref{is-path}の半素性を得た後の議論は右Noether性だけを使う．
+従って零積があれば $R$ は半素でない．定理\ref{is-semiprime}と同じく
+非零斉次平方零イデアル $I$ を取り，非零斉次両側イデアル $N\subset I$ のうち
+左零化域 $\mathfrak p$ が極大なものを取る．両側イデアルの昇鎖条件で十分である．
+斉次両側イデアル $J$ が $\mathfrak p$ に含まれなければ
+$JN\ne0$ かつ $\operatorname{ann}_l(JN)=\mathfrak p$ なので，
+$\mathfrak p$ は斉次素であり，最高次を取れば通常の意味でも素である．
+$N$ は右有限生成であり，$N\subset I\subset\mathfrak p$ である．
+$B$ は右Noetherで右 $R$ 上完全であり，補題\ref{is-goldie}の証明で
+単純Artinな右古典商環を持つ．従って二つの障害が共になければ
+系\ref{osp-test}に矛盾する．
+
+$R$ が左次数付きcoherentなら，$\mathfrak p$ は $N$ の右斉次生成元を使った
+左 $R$ 線型写像 $x\mapsto(xn_i)_i$ の核なので左有限生成である．
+よって $B$ は左 $R$ 上有限表示，従って左次数付きcoherent性と有限大域次元から
+完全加群である．さらに有限階の左自由 $B$ 加群間の斉次写像の核は
+左 $R$ 上有限表示だから左 $B$ 上も有限生成である．よってどちらの障害もない．
+超平面と一次正規族には系\ref{is-hyperplane}の証明がそのまま使える．
+\end{proof}
+
+右Noether性だけからこの二つの障害を排除できるかは未解決である．
+また上の議論は，次数付きcoherent性を候補から有限判定するものではない．
