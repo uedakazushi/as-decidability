@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.62
+2026-12-12 / v0.63
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -19,6 +19,9 @@
 | 直交射影と半単純代数 | [組紐関係](sections/braid-neighbor.tex) の bn-mixed、bn-regular、[等号の代数](sections/sharp-braid.tex) の sb-rigid、[窓の復元](sections/braid-window.tex) の sb-window、bn-open | 直交性を持たない閉軌道の近傍 |
 | 閉軌道の最小周期と全幅を仮定しない切断判定 | [置換族](sections/braid-period.tex) の bp-edge、bp-count と [切断の等号](sections/braid-nonquadratic.tex) の bq-equality、bq-last | 残り三位置以上で二次性を仮定しない判定 |
 | 半安定性の仮定と延長の障害 | [巡回群](sections/braid-chain.tex) の bc-class、bc-sharp、[圧縮](sections/braid-compression.tex) の br-bound、br-half、br-last、br-period | 窓の前半で最初の不安定性が生じる場合 |
+| 閉軌道と有限認識 | [商](sections/closed-recognition.tex) の cl-transfer、cl-incidence、cl-four と [四次元](sections/four-closure.tex) の fc-four | 一般次元の閉包条件と安定点での判定。四次元の全正則点への適用は nc-p3 の辺の定理に依存 |
+| 積の次元帰納 | [軌道閉包](sections/product-closure.tex) の pc-product、pc-small と [切断](sections/cyclic-product.tex) の cy-product | 積への退化がない点の制御 |
+| 延長の判別 | [零積](sections/front-bound.tex)、[残り三位置](sections/three-remainder.tex)、[反射](sections/braid-parabola.tex)、[重複度](sections/braid-purity.tex) の fr-zero、tr-gap、bp-parabola、bp-nested | 全幅の階数の下での不安定性 |
 | 切断と一辺からの復元 | [相補切断](sections/complementary-cuts.tex) の cc-orbit、cc-four、cc-product と [色の復元](sections/color-uniqueness.tex) の cu-product、cu-period | 全幅の同時半安定性、閉極限での二次性、幅二の下界の除去 |
 | 一辺の延長の障害 | [低次元への射影](sections/pencil-overlap.tex) の po-bound、po-three | 特殊な射影像、幅二の階数を課さない場合 |
 | 量子点を通る成分と量子点への退化 | [三次重なりの極値](sections/quantum-neighbor.tex) の qn-trace、qn-quantum、qn-open、[二辺と一辺の模型](sections/quantum-incidence.tex) の qi-components、qi-orbit、qi-model | 量子点に会わない交叉と、近傍の外側不安定な候補の認識は残る |

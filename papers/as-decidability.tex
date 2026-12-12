@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.62}
+\date{2026年12月12日\quad v0.63}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -112,7 +112,8 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 半安定な隣接辺を半単純代数の表現で分類する．
 行列環の判定を繰り返して半安定な窓の存在を決定し，
 存在すればKoszul性と軌道の閉性を得る．
-素数次元では最後の一辺で初めて失敗する例を構成する．
+素数次元では各辺が二位置同時に多安定でも最後の一辺で初めて失敗する例を構成する．
+追加辺の安定性を零積の次元で検査し，表現の重複度の二乗和を一位置の部分トレースから決定する．
 巡回群上の置換族のindexed同型類と最小周期を決定し，
 全ての正整数を閉軌道の最小周期として実現する．
 特に $d=2^e$，$e\ge4$ で最小周期 $d/8$ を得る．
@@ -120,7 +121,10 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 点対応の両射影のファイバーが一点以下のときに
 二次元部分空間で安定性が破れる候補の有限次数の障害を与える．
 相補な切断のPl\"ucker半安定性から退化での階数保存と軌道閉包の判定を得る．
-四次元で全ての切断を扱い，全順序の積への移送を示す．
+四次元では両端の縮約階数条件の下でKoszul性まで保存される．
+一般次元で，各純色の閉軌道極限が正則なら，全順序の積のアフィン軌道閉包全体が
+正則となることを示す．全正則点でこの閉包条件が成立する次元では，
+閉軌道に限った有限認識から全点の有限認識へ検査次数を有効に移せる．
 一辺での独立な色の重複度が二以下なら，有限個の階数条件の下で，
 積分解とKoszul性および延長の一意性を証明する．
 周期表示に可換な自己同型を付加した商は，位置別のテンソルの商と
@@ -1352,6 +1356,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/braid-compression}
 \input{sections/braid-period}
 \input{sections/braid-nonquadratic}
+\input{sections/front-bound}
+\input{sections/three-remainder}
+\input{sections/braid-parabola}
+\input{sections/braid-purity}
 \input{sections/point-planes}
 \input{sections/point-hyperplane}
 \input{sections/shear-extension}
@@ -1359,6 +1367,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/point-edge-limit}
 \input{sections/pencil-overlap}
 \input{sections/complementary-cuts}
+\input{sections/cyclic-product}
+\input{sections/four-closure}
+\input{sections/product-closure}
+\input{sections/closed-recognition}
 \input{sections/color-uniqueness}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}

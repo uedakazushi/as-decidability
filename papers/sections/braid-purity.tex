@@ -1,0 +1,85 @@
+% !TeX root = ../as-decidability.tex
+\subsection{表現の重複度と一位置の部分トレース}
+\label{sec:braid-purity}
+
+定理\ref{bp-parabola}で別々に得た辺の多安定性と，同じ内積での均衡との
+差を測る．以下 $\|\cdot\|_2$ はHilbert--Schmidtノルムとする．
+
+\begin{proposition}[重複度の二乗和]\label{bp-multiplicity}
+定理\ref{sb-rigid}で $S$ を右側のノルム最小点に取り，
+$G=I-2P_S$，$K=\operatorname{Tr}_W G$ とする．
+対応する表現の互いに同値でない既約成分の重複度を $u_i$ とすると
+\[
+              \|K-I_V\|_2^2=d\left(\sum_i u_i^2-1\right).
+\]
+従って，直前の対合の内積のまま両側を同時に均衡させられるのは，
+右側安定な場合に限る．
+\end{proposition}
+\begin{proof}
+定理\ref{sb-rigid}の $D$ から行列因子への射影を $\tau_i$，
+行列サイズを $t_i$ とする．$N^\perp$ の異なる行列因子は，
+単位元に当たる直交冪等元の左乗法が自己随伴なので直交する．
+同定理の最後の議論により，各因子の内積は通常の行列の内積の
+$\lambda_i$ 倍である．同定理の組紐関係から対合を得る計算は，
+表現空間の次元が $t_i$ のときも同じである．
+よってブロック行列 $(\tau_i(e_{ab}))$ はユニタリで，
+\[
+   \frac{t_i^2}{\lambda_i}=\sum_{a,b}\|\tau_i(e_{ab})\|_2^2=dt_i .
+\]
+左の等号は線型写像 $\tau_i$ のノルムの二乗を二つの正規直交基底で計算した．
+従って $D$ 上の汎関数 $\operatorname{tr}\circ\tau_i$ は互いに直交し，
+ノルムの二乗は $t_i/\lambda_i=d$ である．
+$K$ の成分はこれらの重複度付き和の $e_{ab}$ での値であり，
+$\operatorname{tr}K=d$ だから式を得る．
+\end{proof}
+
+\begin{theorem}[一位置での離散的な差]\label{bp-purity}
+命題\ref{tr-gap}の $w$ を単位ベクトルとし，その部分トレースを $\rho$ と書く．
+$\dim S\le r$，$\rho_B=I/d$ とし，$\rho_Z$ が階数 $N$ の直交射影の
+$1/N$ 倍とする．このとき元の内積で $S$ は右側のノルム最小点で，
+直前の対合と組紐関係を満たす．$V=U_{l-1}$，$A=U_0\otimes\cdots\otimes U_{l-1}$，
+$m=\binom dl$ とすると，前命題の記号で
+\[
+ \rho_V=\frac{I}{d}-\frac{K-I}{d(d-1)},\qquad
+ \left\|\rho_V-\frac{I}{d}\right\|_2^2
+            =\frac{\sum_i u_i^2-1}{d(d-1)^2},\qquad
+ \left\|\rho_A-\frac{P_l}{m}\right\|_2^2
+            =\frac{l(\sum_i u_i^2-1)}{(l+1)N(d-1)} .
+\]
+\end{theorem}
+\begin{proof}
+式\eqref{tr-spectral}は成立し，命題\ref{tr-gap}から $\dim S=r$ で，
+$Z^*$ で縮約した像 $L$ は $j_l(S)=N$ の交わり全体である．
+$\rho_{A\otimes B}=P_L/N$ であり，$\rho_B=I/d$ なので
+$L$ のPl\"uckerベクトルは $B$ 側でノルム最小である．
+定理\ref{sb-rigid}により $g\in\mathrm{SL}(B)$ で $S$ を最小点に移せば，
+$gL$ は符号空間で，補題\ref{bq-equality}の証明と同じく左から部分トレースを
+取れば $gL$ も $B$ 側で最小となる．従って極分解で $gL=uL$ となる
+ユニタリ $u$ がある．$S$ は $L$ を末尾二位置まで縮約した像だから
+$gS=uS$ であり，元の内積での主張が従う．
+
+恒等因子を省けば $P_L=P_l(I-lG)P_l/(l+1)$ である．従って
+\[
+          \rho_A-P_l/m
+             =-\frac{l}{(l+1)N}P_l(K-I)P_l .
+\]
+$K-I$ は跡零なので，補題\ref{br-moment}を使い，右辺で $V$ 以外を
+消す部分トレース，および右辺の二乗の跡を計算すれば，前命題から結論を得る．
+\end{proof}
+
+\begin{corollary}[片側安定化群を調べない認識]\label{bp-nested}
+系\ref{tr-three}で追加辺の次元上界だけを残す．
+その (1) は，最初の $l$ 位置を固定し残りの各位置の内積を選んで，
+単位ベクトルにした $w$ について次を同時に満たせることと同値である．
+\begin{enumerate}
+\item $l-1,\ldots,d-2$ の各位置の部分トレースが $I/d$ である．
+\item $j=l,\ldots,d-2$ で，位置 $j+1,\ldots,d-1$ への部分トレースは
+階数 $\binom d{j+1}$ の直交射影を跡一にしたものである．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+前定理により各段階で $\sum_i u_i^2=1$ であり，
+定理\ref{sb-rigid}から元の内積のまま式\eqref{bn-basis}の鎖が一つ伸びる．
+最後の位置での非退化性も (2) に含まれる．逆は定理\ref{sb-window}の
+符号射影による構成から従う．
+\end{proof}

@@ -1,0 +1,163 @@
+% !TeX root = ../as-decidability.tex
+\subsection{三位置の階数軌跡と零積の次元による延長判定}
+\label{sec:front-bound}
+
+窓の前半も含め，式\eqref{bn-basis}を満たす辺の次で片側不安定性が
+生じるかどうかを，二次双対の乗法の零点集合の次元で判定できる．
+特に $d\ge7$ では，一つの元による乗法の階数軌跡だけで足りる．
+以下 $d\ge4$，$w\in Q_d$，$b=\binom d3$，
+$c=\binom{d-1}2=3b/d$ とする．完全対合により
+\[
+ Y_i=W_{i,3}=E_{i,i+3}^*\simeq E_{i+3,i+d},
+ \qquad V=V_{i+2}=E_{i+2,i+3}
+\]
+と置く．$N\ge1$ に対してアフィン錐
+\[
+ \Sigma_{q,N}=\left\{(\xi_1,\ldots,\xi_N)\in Y_i^N:
+  \rank\big(V\longrightarrow E_{i+2,i+d}^N,\ %
+            y\longmapsto(y\xi_j)_{j=1}^N\big)\le q\right\}
+\]
+を考える．これは三位置のテンソル $N$ 本に共通の末尾の台が
+$q$ 次元以下という条件である．実際，$y\xi_j$ を $E_{i,i+2}$ と
+対合させると $x\mapsto \xi_j(xy)$ を得る．
+
+\begin{theorem}[零積の次元による判定]\label{fr-zero}
+$R_i$ が式\eqref{bn-basis}を満たすとする．次の条件は同値である．
+\begin{enumerate}
+\item $R_{i+1}$ は右側半安定である．
+\item $\dim\Sigma_{q,3}\le cq$ が $1\le q<d$ で成立する．
+\item 次のアフィン代数集合の次元が $3b$ である．
+\[
+ Z_i=\left\{((\xi_j)_j,(y_a)_a)\in Y_i^3\times V^c:
+           y_a\xi_j=0\quad(1\le a\le c,\ 1\le j\le3)\right\}.
+\]
+\end{enumerate}
+成立時には (2) は全て狭義で，$Z_i$ の最大次元の既約成分は
+$Y_i^3\times 0$ と $0\times V^c$ の二つに限る．
+不成立時には $Z_i$ に次元が $3b$ を超える線型部分空間がある．
+\end{theorem}
+\begin{proof}
+$D\subset V^*=U_{i+2}$，$\dim D=q$ に対し
+$Y_D=Y_i\cap(R_i\otimes D)$ と書く．(1) が破れたとき，
+定理\ref{br-transfer}の証明で $l=2$ とし，末尾の最小傾き商を取る．
+その核を $D$，商の次元を $t=d-q$，射影した辺の傾きを $\mu$ とすれば，
+$0<q<d$，$\mu<s=(d-1)/2$ で，命題\ref{br-bound}より
+\begin{equation}\label{fr-gap}
+ b-\dim Y_D\ \le\ f(t,\mu):=
+ \frac{(d-1)(d-2)t\mu}{2(2(d-1)-\mu)}
+ \ <\ \frac{bt}{d}.
+\end{equation}
+従って $Y_D^3\subset\Sigma_{q,3}$ は次元が $cq$ を超え，
+$Y_D^3\times(D^\perp)^c\subset Z_i$ の次元は $3b$ を超える．
+
+逆に (1) の下では，定理\ref{sb-rigid}により，内積を選んで
+$Y_i$ を三位置の符号射影の像にできる．実際，隣接対は組紐関係を満たし，
+$Q_d$ における交わりの次元は $b$ である．命題\ref{br-bound}で
+$l=3$，$W=\kk$，$S=D\subset V^*\otimes\kk$ と取る．
+この $S$ は一次元の因子の側で自動的に半安定である．
+$d=4$ では $l=d-1$ となるが，補題\ref{br-moment}の
+部分トレースの計算も，命題\ref{br-bound}の二つのモーメントの計算も
+この幅まで同じであり，分母も正である．従って
+\[
+ \dim Y_D\le A_q:=
+ \left\lfloor\frac{bq(d-3)}{d(3(d-1)-2q)}\right\rfloor,
+ \qquad
+ \dim\Sigma_{q,N}\le q(d-q)+N A_q .
+\]
+第二式は $D$ をGrassmann多様体で動かして $Y_D^N$ を合わせた上界である．
+$A_q=0$ なら $\Sigma_{q,N}=\{0\}$ である．ここで
+\begin{equation}\label{fr-diff}
+ \frac{Nbq}{d}-N A_q
+ \ \ge\ \frac{2Nbq(d-q)}{d(3(d-1)-2q)}
+\end{equation}
+だから，$N=3$ なら $2Nb/d=(d-1)(d-2)>3(d-1)-2q$ より
+$\dim\Sigma_{q,3}<cq$ となる．ただし $d=4,q=1$ のときは
+この比較が逆になるので $A_1=0$ を使う．
+
+$Z_i$ を第一因子へ射影すると，階数がちょうど $q$ である点の上の
+ファイバーの次元は $c(d-q)$ である．従って (2) から (3) が従い，
+狭義のとき $0<q<d$ の階数層の逆像は全て次元 $3b$ 未満である．
+両座標空間はともに次元 $3b$ だから，最大次元成分についても主張を得る．
+\end{proof}
+
+\begin{corollary}[一つの元による判定]\label{fr-single}
+定理\ref{fr-zero}で $d\ge7$ とすると，その同値条件は
+\[
+       \dim\Sigma_{q,1}\le q(d-q)+A_q\qquad(1\le q<d)
+\]
+とも同値である．$d\ge10$ では右辺を $bq/d$ に替えてもよい．
+\end{corollary}
+\begin{proof}
+必要性は定理の証明による．$d\ge11$ では $2b/d\ge 3(d-1)-2q$
+だから式\eqref{fr-diff}によって $q(d-q)+A_q\le bq/d$ である．
+$d=10$ でも $q\ge2$ なら同じで，$q=1$ では $9+A_1=12=b/d$
+である．一方，不安定なら式\eqref{fr-gap}の $Y_D$ により
+ある $q$ で $\dim\Sigma_{q,1}>bq/d$ となる．
+
+$d=7,8,9$ では $t\mu$ が整数なので，
+$\mu_t=(\lceil st\rceil-1)/t$ とすると，不安定な場合の同じ $q$ で
+$\dim\Sigma_{q,1}\ge b-\lfloor f(t,\mu_t)\rfloor$ である．
+この下界から $q(d-q)+A_q$ を引いた値を $q=1,\ldots,d-1$ の順に書くと
+\[
+ \begin{array}{c|l}
+ d&\text{差}\\ \hline
+ 7&1,1,1,3,6,6\\
+ 8&1,1,1,5,7,10,9\\
+ 9&3,3,5,7,10,14,16,14
+ \end{array}
+\]
+となり，いずれも正である．
+\end{proof}
+
+これらの次元上界は斉次方程式を射影化して得る $Q_d$ 上の
+有効な群不変開条件である．$R_0$ が式\eqref{bn-basis}を満たせば，
+$i=0,\ldots,d-4$ での $\dim Z_i=3b$ は
+定理\ref{sb-window}の延長であるための必要十分条件となる．
+実際，定理\ref{fr-zero}と定理\ref{sb-rigid}を順に適用すればよい．
+従ってこの開条件の下で $w\in K_d$ となり，最初の二位置を固定した
+基底変更を除き一意である．系\ref{br-half}の階数仮定の下では
+$i\le\lfloor(d-3)/2\rfloor-2$ の検査で足り，検査が必要な場合は
+常に系\ref{fr-single}を使える．
+
+\begin{corollary}[前半で検査する階数の範囲]\label{fr-front}
+系\ref{br-half}の仮定の下，$R_0$ が式\eqref{bn-basis}を満たすとする．
+$2\le l\le\lfloor(d-3)/2\rfloor$ で，$i=l-2$ における
+系\ref{fr-single}の検査を
+\[
+                      l+1\le q\le d-l-2
+\]
+に限っても，定理\ref{sb-window}の延長の必要十分条件となる．
+$d\ge9$ ではこの範囲で $\dim\Sigma_{q,1}\le bq/d$ を使える．
+
+また，各 $l$ について上の検査を，始点を $0$ に固定した
+次の検査に取り替えてもよい．$m=\binom d{l+1}$ として
+\[
+ \dim\left\{\xi\in E_{l+1,d}:
+      \rank(V_l\xrightarrow{\ \cdot\xi\ } E_{l,d})\le q\right\}
+       \le \frac{mq}{d}
+       \qquad(l+1\le q\le d-l-2)
+\]
+を課す．ここで $l=2$ かつ $d=7,8$ の場合だけは
+右辺に系\ref{fr-single}の $q(d-q)+A_q$ を使う．
+\end{corollary}
+\begin{proof}
+最初の右側不安定な辺を $R_{l-1}$ とすると，その最小傾き商を
+定理\ref{br-transfer}と式\eqref{fr-gap}で共通に取れる．
+系\ref{br-half}の証明から $l+2\le t\le d-l-1$ で，
+$q=d-t$ は所定の範囲に入る．従って局所的な三位置での検査に失敗する．
+さらに $E_{0,l}H$ の零化域は完全対合により
+$E_{l+1,d}$ 内の次元が $mq/d$ を超える線型空間で，
+その全ての元が $H$ から零を掛けられるため，始点を固定した検査にも失敗する．
+$d\ge9$ なら $q\ge3$ より $2b/d\ge3(d-1)-2q$ であり，
+式\eqref{fr-diff}から三位置の簡略化が従う．
+
+成功した延長では，始点を固定した幅 $l+1$ の切断は符号空間である．
+従って定理\ref{fr-zero}の証明と同様に命題\ref{br-bound}を
+幅 $l+1$ と一次元の追加因子に使うと，検査する左辺は
+\[
+ q(d-q)+\frac{m q(d-l-1)}{d((l+1)(d-1)-lq)}
+\]
+以下である．$l\ge3$ なら $d\ge9$，$m\ge\binom d4$ だから
+$lm/d\ge (l+1)(d-1)-lq$ となり，この上界は $mq/d$ 以下である．
+$l=2$ については三位置での結果そのものである．
+\end{proof}

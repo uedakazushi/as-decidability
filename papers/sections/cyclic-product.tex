@@ -1,0 +1,171 @@
+% !TeX root = ../as-decidability.tex
+\subsection{色の語の巡回移動による全幅の半安定性}
+\label{sec:cyclic-product}
+
+定理\ref{cc-product}の平均には，色ごとにまとめた一語とその巡回移動だけを
+使える．巡回移動では高々一色が両端に分かれる．その一色の切断の一部を
+一つの空間にまとめて扱うと，異色交換が個々の文字の同型に分かれるという
+仮定を外すことができる．
+
+\begin{lemma}[一因子の拡大と積空間への移動]\label{cy-enlarge}
+$L=\bigotimes_i L_i$，$G_L=\prod_i\mathrm{SL}(L_i)$ とし，
+$0\ne S\subset L\otimes K$ が $G_L\times\mathrm{SL}(K)$ に関して
+Pl\"ucker半安定であるとする．$T$ を非零有限次元空間とする．
+\begin{enumerate}
+\item $S\otimes T\subset L\otimes(K\otimes T)$ は
+$G_L\times\mathrm{SL}(K\otimes T)$ に関して半安定である．
+\item $M_h$ もそれぞれ複数の空間のテンソル積とし，$G_{M_h}$ を
+それらの特殊線形群の積とする．$K'_h\subset M_h$ がいずれも
+$G_{M_h}$ に関して半安定ならば，任意の線型同型
+$\Phi:K\otimes T\xrightarrow{\sim}\bigotimes_h K'_h$ に対して
+\[
+     (1_L\otimes\Phi)(S\otimes T)\subset L\otimes\bigotimes_h M_h
+\]
+は $G_L\times\prod_h G_{M_h}$ に関して半安定である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) 各空間にHermite内積を入れる．$S$ のPl\"uckerベクトルの軌道閉包で
+ノルム最小の元を取る．これは非零で，分解可能な外積の錐は閉だから
+部分空間 $S_0$ を定める．$S_0$ への直交射影を $P$ とする．
+各 $L_i$ および $K$ の一つを $D$ とし，その因子だけを残す部分トレースを
+$P_D$ と書くと，$P_D$ はスカラー行列である．実際，その因子で
+跡零のHermite行列 $H$ による $\exp(tH)$ を作用させると，
+正規直交基底の外積のノルムの二乗の零での微分は
+$2\operatorname{tr}(HP_D)$ である（補題\ref{qn-trace}の証明参照）．
+
+$S_0\otimes T$ への射影 $P\otimes I_T$ の各 $L_i$ への部分トレースは
+$(\dim T)P_{L_i}$，$K\otimes T$ への部分トレースは $P_K\otimes I_T$ で，
+全てスカラーである．従って拡大後の群についても上記の微分は全て零である．
+複数の因子で同時にこの指数作用を施しても，固有基底で書けばノルムの二乗は
+指数関数の非負結合で凸である．極分解により $S_0\otimes T$ の外積は
+拡大後の群の軌道上でノルム最小となる．
+
+$T$ の基底 $t_1,\ldots,t_q$ を固定し，$S$ の外積を各写像
+$z\mapsto z\otimes t_j$ の外冪で送ってから順に外積する．
+これは $S\otimes T$ の外積を与える斉次多項式写像であり，
+元の群について $g_K\mapsto g_K\otimes I_T$ を通じて同変である．
+よって先の非零最小点をこの写像で送った点は，$S\otimes T$ の外積の
+拡大後の軌道閉包にある．この点は半安定だから，元の $S\otimes T$ も半安定である．
+ここでは簡約群の半安定部分が不変開であることを用いた．実際，零を含まない
+軌道閉包上で一，零で零となる多項式を極大コンパクト群で平均すれば，
+同群のZariski稠密性により同じ値を持つ不変式を得る．
+
+(ii) $N=\dim(K\otimes T)$，$r_h=\dim K'_h$ とする．
+$g_h\in G_{M_h}$ について
+\[
+     A=\Bigl(\bigotimes_h(g_h|_{K'_h})\Bigr)\Phi=JP
+\]
+と極分解する．$J$ は等長埋め込み，$P$ は正定値である．
+正規直交基底での行列式の絶対値を使うと，
+\[
+   \det P=|\det\Phi|\prod_h
+    \left\|\textstyle\bigwedge^{r_h}(g_h|_{K'_h})\right\|^{N/r_h}
+\]
+である．これはテンソル積の特異値が各特異値の積であることによる．
+半安定性により右辺には群の元によらない正の下界がある．
+$P/(\det P)^{1/N}$ は特殊線形変換なので，(i) を使うと
+任意の $g_L\in G_L$ に対し $g_L\otimes A$ で送った外積のノルムは
+ある正定数の $(\det P)^{\dim(S\otimes T)/N}$ 倍以上である．
+よって主張を得る．
+\end{proof}
+
+定理\ref{col-product}の積条件を仮定し，$U_{p,c}=V_{p,c}^*$，
+\[
+ L_c(p,r)=\bigotimes_{i=0}^{r-1}U_{p+i,c},\qquad
+ X_c(p,r)=B_c(p,r)^*\subset L_c(p,r)
+\]
+と書く．$L_c(p,r)$ の各位置の特殊線形群の積を $G_c(p,r)$ とする．
+純色の幅 $a+b$ の積を途中で切ると，その双対により
+\begin{equation}\label{cy-compress}
+\begin{aligned}
+ X_c(p,a+b)&\subset L_c(p,a)\otimes X_c(p+a,b),\\
+ X_c(p,a+b)&\subset X_c(p,a)\otimes L_c(p+a,b)
+\end{aligned}
+\end{equation}
+を得る．第一の表示では $G_c(p,a)\times\mathrm{SL}(X_c(p+a,b))$，
+第二の表示では $\mathrm{SL}(X_c(p,a))\times G_c(p+a,b)$ を作用させる．
+
+\begin{theorem}[異色交換に条件を課さない全幅の移送]\label{cy-product}
+各純色の全ての切断 $X_c(p,r)$（$1\le r\le m_c$）が
+$G_c(p,r)$ に関して半安定とする．各 $c$ と
+\[
+                a,b\ge2,\qquad a+b\le m_c-2
+\]
+について，式\eqref{cy-compress}のいずれか一方の表示で
+全始点において半安定と仮定する．このとき積の全幅の切断が半安定である．
+特に各 $m_c\le5$ なら追加の表示に関する仮定は不要である．
+
+この積に射影軌道退化する $F_d$ の各点のアフィン軌道閉包は $F_d$ に含まれる．
+特に各 $m_c\le4$ で純色が全てKoszulなら，
+定理\ref{st-rank}(3)と同じ外部入力の下で，任意の混合交換についてこの結論を得る．
+\end{theorem}
+\begin{proof}
+\emph{(i) 仮定から除いた分割．}
+$a,b>0$，$a+b\le m_c$ とする．$b=1$ なら第一の表示，$a=1$ なら第二の表示が
+通常の切断である．$t=m_c-a-b\in\{0,1\}$ のときは第一の表示が使える．
+実際，純色の最高次の非零形式を
+\[
+   v\in L_c(p,a)\otimes X_c(p+a,b)\otimes L_c(p+a+b,t)
+\]
+と見る．幅零の因子は $\kk$ とする．中央の因子を縮約した像は，
+命題\ref{prop:frobenius-periodicity}の巡回同一視を用いて，
+幅 $t+a$ の切断 $X_c(p+a+b,t+a)$ に位置別同型と置換を施したものである．
+完全対合から縮約写像は単射であり，この像は仮定により半安定である．
+よって $v$ は中央の因子の特殊線形群も含む三因子の上記の作用で半安定である．
+実際，中央からの縮約写像の最大外冪は中央の特殊線形変換で変わらず，
+他の位置の変換でもノルムに正の下界がある．
+最後の $t$ が零ならこれが第一の表示の半安定性である．
+$t=1$ なら，最後の因子を縮約した像が第一の表示の $X_c(p,a+b)$ である．
+その外積を零に近付けられれば，最後の一位置の特殊線形変換で
+縮約写像の全特異値を幾何平均に揃え，$v$ を零に近付けられる．
+これも半安定性を与える．
+
+\emph{(ii) 巡回移動した語への射影．}
+長さ $k>0$ の区間と $|\alpha|=k$，$\alpha\le\mathbf m$ を固定する．
+切断の多重次数 $\alpha$ の部分は $E_p[\alpha]^*$ で，その次元は
+$n_\alpha=\prod_c\binom{m_c}{\alpha_c}$ である．
+各色をひとまとめにした一語を選ぶ．この語とその全ての巡回移動に対し，
+その語の成分への射影は単射で，像はその語の各位置の各指定色の
+特殊線形群の積について半安定であることを示す．
+各色が一つの区間なら，式\eqref{col-multiplication}の双対により
+像は各純色の切断のテンソル積であり，定理\ref{cc-product}の証明と同様である．
+
+色 $c$ が二つに分かれた場合の語は $c^a\tau c^b$ と書け，
+$\tau$ は他の各色をひとまとめにした語である．まず式\eqref{cy-compress}の
+第一の表示が使える場合を考える．語 $c^{a+b}\tau$ への射影像を
+\[
+ S\otimes T,\qquad S=X_c(p,a+b)\subset L_c(p,a)\otimes K,\qquad
+ K=X_c(p+a,b)
+\]
+と書く．$T$ はこの配置の $\tau$ の各純色切断のテンソル積である．
+始点 $p+a$ の残りの区間には，$c^b\tau$ と $\tau c^b$ の両順序で
+式\eqref{col-multiplication}の同型がある．その双対を比較して
+\[
+        \Phi:K\otimes T\xrightarrow{\sim}T'\otimes K'
+\]
+を得る．右辺の各純色切断は移動後の始点で取る．結合性により，
+まず最初の $a$ 文字と残りの積に分け，残りだけの積表示を変えればよいから，
+求める射影は元の単射に $1\otimes\Phi$ を施したものである．
+補題\ref{cy-enlarge}によりその像は半安定となる．
+第二の表示が使える場合は語 $\tau c^{a+b}$ から出発し，
+最後の $b$ 文字を固定して $\tau c^a$ を $c^a\tau$ に移す．
+このときは $K=X_c(p+|\tau|,a)$ をまとめて同じ補題を適用できる．
+
+\emph{(iii) 平均．}
+切断が不安定なら，定理\ref{cc-product}の証明と同じく，
+補題\ref{st-flag}の最適な旗を色の倍率が保つ．従って各位置で色別に
+基底を取り，位置 $i$ の色 $c$ の平均重みを $u_{i,c}$ と書ける．
+各色の重みからその平均を引いて (ii) を用い，平均を戻せば，
+多重次数 $\alpha$ での外積の最小重みは各巡回移動 $\sigma$ に対し
+$n_\alpha\sum_i u_{i,\sigma_i}$ 以下である．
+重複を含めて $k$ 回の巡回移動で平均すると，各位置で色 $c$ が
+ちょうど $\alpha_c$ 回現れる．異なる多重次数の座標は互いに素なので
+最小重みを足し合わせられ，全外積の最小重みは
+\[
+     \sum_{i,c}u_{i,c}\sum_{|\alpha|=k}n_\alpha\frac{\alpha_c}{k}
+       =\frac{\binom dk}{d}\sum_{i,c}m_c u_{i,c}=0
+\]
+以下となり矛盾する．最後の主張は切断の半安定性の不変開性，
+定理\ref{cc-orbit}(1)および定理\ref{cc-product}の証明末尾による．
+\end{proof}
