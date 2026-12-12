@@ -11,6 +11,9 @@ verify:
 	python3 -B code/verify_color_example.py
 	python3 -B code/verify_block_rigidity.py
 	python3 -B code/verify_residual_components.py
+	python3 -B code/verify_binary_ci.py
+	python3 -B code/verify_single_pbw.py
+	python3 -B code/count_single_components.py
 	python3 code/verify_finite_model.py
 	python3 code/verify_sklyanin_identity.py
 	python3 code/verify_normal_extensions.py

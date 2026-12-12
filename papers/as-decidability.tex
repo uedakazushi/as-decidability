@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.47}
+\date{2026年12月12日\quad v0.48}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,11 +68,15 @@ $d=4s$では，四次元因子だけを使う族は全ての交換倍率を合�
 有限判定する．四次元因子と残りの通常表示の混合積の近傍では，全ての有限bar検査を
 残りの因子に帰着する．認識した連結成分では，既約成分の多重交叉を
 交換倍率の族の上で判定でき，その神経は錐になる．これにより全ての$d\ge4$で$K_d$は非連結であり，
-特に$d=4s+3$，$s\ge1$で連結成分数は
-$1+\binom{s+15}{15}-\binom{s+3}{3}$以上である．
+さらに
+\[
+ \log_2\#\pi_0(K_d)\ge d^2/8+(3/8)d\log_2d-O(d)
+\]
+を得る．用いる二次完全交叉の双対は，ホモロジー行列式と通常の行列式の比の
+位数が$m$文字で最大の$2^{m-1}$になる例でもある．
 $d=4s+1$の可約な連結成分では全点が一周期表示を持ち，同型類と既約成分を
 固定した一因子のPBW変形と整数行列によって決定できる．
-$s\ge2$ならこの中に少なくとも$\binom{s+8}{8}$個の既約成分がある．
+この中の全既約成分と任意の交叉を有限グラフで分類し，成分数の公式を得る．
 
 全次数の完全性を有限化する方法として，相対二次双対が基底上
 strongly right Noetherianなら，一般平坦性による有限層別化と
@@ -270,6 +274,21 @@ $d=4s+1$では，正規な一次の直線列を一意に回復し，これを中
 補題\ref{pbw-split}では平行移動後の全ての補正が一因子ごとに分かれることを示す．
 定理\ref{one-space}はその表示による既約成分と交叉の計算を正当化し，
 定理\ref{one-many}は多数の成分をその交叉条件とともに構成する．
+
+さらに一因子に可能な全補正を計算すると，二種類の重みが指数三の格子を張る．
+従って因子間の倍率に三乗根の選択が現れる．定理\ref{single-graphs}は
+成分と交叉をグラフで記述し，定理\ref{single-count}は置換での固定点を数えることで，
+この一つの連結成分の中の既約成分数を与える．初項は$6,152,6476$である．
+
+\paragraph{連結成分数の増大と行列式の比．}
+定理\ref{bc-max}は$m$文字の標準Koszul通常表示について，
+\cite[Theorem~3.3]{MS15hdet}で最高次の倍率として計算されるホモロジー行列式を
+通常の行列式で割ったときの位数の最良界を与える．
+\cite[Theorem~3]{IKV12}の対角対称性の上界と共通の整数行列が現れる．
+ここでは等号のときの固有値の関係を導き，その各型を二次完全交叉の双対で実現する．
+対応する混合関係の孤立性を示すことで，定理\ref{bc-components}は
+$m=d-4s\ge3$を自由に選んで有限認識できる連結成分を作る．
+特に$s$を$d/8$に近く取ると要旨の下界を得る．
 
 \paragraph{相対有限性と共通開近傍．}
 全次数条件を有限化する一般原理は，定理\ref{thm:sno-koszul-open}と
@@ -1209,6 +1228,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/filtered-limits}
 \input{sections/residual-components}
 \input{sections/one-letter-pbw}
+\input{sections/single-components}
+\input{sections/binary-chain}
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}
