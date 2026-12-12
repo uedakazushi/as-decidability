@@ -1,0 +1,177 @@
+% !TeX root = ../as-decidability.tex
+\section{色ごとの出現数が一定のテンソルと積分解}
+\label{sec:color-product}
+
+各始点$p$の矢空間を
+\[
+ V_p=\bigoplus_{c=1}^r V_{p,c},\qquad
+ \dim V_{p,c}=m_c>0,\qquad
+ V_{p+d,c}=V_{p,c},\qquad \sum_c m_c=d
+\]
+と分ける．$\mathbf m=(m_1,\ldots,m_r)$とし，$Q_d(\mathbf m)\subset Q_d$を，
+各色$c$がちょうど$m_c$回現れる語の外で零となるテンソルのなす部分とする．
+以下，$w\in Q_d(\mathbf m)$，$E=E(w)$とする．
+色$c$の多重次数を$\mathbf e_c$とし，始点$p$，多重次数$\alpha$の成分を
+$E_p[\alpha]\subset E_{p,p+|\alpha|}$と書く．
+実際，apolar核は多重斉次であり，$\alpha\not\le\mathbf m$なら$E_p[\alpha]=0$である．
+色集合$J$の矢だけで生成される部分代数を$B_J$とし，
+$B_c=B_{\{c\}}$，$B_c(p,a)=E_p[a\mathbf e_c]$と略記する．
+他色を零とする射は包含の左逆である．多重次数が非負なので，
+$B_J$は$J$内の二次関係だけで定義される．
+
+\begin{theorem}[一方向の積から全順序の積分解へ]\label{col-product}
+次の条件は同値である．各条件では全ての始点を取る．
+\begin{enumerate}
+\item 各色について$\dim B_c(p,a)\le\binom{m_c}{a}$が$0\le a\le m_c$で成立し，
+      各$b<c$について積
+      \[
+       V_{p,b}\otimes V_{p+1,c}\longrightarrow E_p[\mathbf e_b+\mathbf e_c]
+      \]
+      が全射である．
+\item 各$B_c$は幅$m_c$の二項係数型Frobenius代数であり，
+      各$b<c$について
+      \[
+       B_b(p,m_b)\, B_c(p+m_b,m_c)\ne0
+      \]
+      である．
+\item 各$B_c$は幅$m_c$の二項係数型Frobenius代数であり，
+      色の任意の順序$(c_1,\ldots,c_r)$と任意の$\alpha\in\mathbb N^r$に対し，
+      $p_j=p+\sum_{k<j}\alpha_{c_k}$と置くと積は同型
+      \begin{equation}\label{col-multiplication}
+       \bigotimes_{j=1}^r B_{c_j}(p_j,\alpha_{c_j})
+            \xrightarrow{\ \sim\ } E_p[\alpha]
+      \end{equation}
+      を与える．
+\end{enumerate}
+このとき任意の空でない色集合$J$に対しても，$B_J$は幅
+$m_J=\sum_{c\in J}m_c$の二項係数型Frobenius代数である．
+色を任意にまとめ直しても三条件は成立する．
+\end{theorem}
+
+\begin{proof}
+(1)を仮定する．隣接する降順の異色対を昇順の積の和に直すと転倒数が減る．
+従って昇順での式\eqref{col-multiplication}は全射である．
+幅$n$で全多重次数を合わせると
+\[
+ \binom dn=\sum_{|\alpha|=n}\dim E_p[\alpha]
+ \ \le\ \sum_{|\alpha|=n}\prod_c\dim B_c(p_c,\alpha_c)
+ \ \le\ [t^n]\prod_c(1+t)^{m_c}=\binom dn .
+\]
+ここで$p_c=p+\sum_{b<c}\alpha_b$である．従って各色の次元上界は等号であり，
+昇順の積は各多重次数で同型である．
+
+一色の完全対合もここから従う．$0\ne x\in B_c(p,a)$の左に，
+$c$より小さい全色の最高次を昇順に掛ける．始点は$p-\sum_{b<c}m_b$であり，
+積分解によりこの積は非零である．$E$の完全対合で右から補うとき，
+残る色は$c$の$m_c-a$個と大きい色の全てである．この補元を昇順の積で書けば，
+ある$y\in B_c(p+a,m_c-a)$で$xy\ne0$である．
+両空間は同次元で積の値域が一次元だから，対合は完全である．
+これで(2)を得る．
+
+逆に(2)を仮定する．$b<c$，$0\le i\le m_b$，$0\le j\le m_c$について
+\[
+ B_b(p,i)\otimes B_c(p+i,j)\longrightarrow E_p[i\mathbf e_b+j\mathbf e_c]
+\]
+は単射である．実際，左から$B_b(p-m_b+i,m_b-i)$，
+右から$B_c(p+i+j,m_c-j)$を掛けると，二つの完全対合のテンソル積に
+最高次同士の非零な積を合成したものになる．特に幅二で各異色部分の次元は
+$m_bm_c$以上である．同色部分と合わせると
+$\sum_c\binom{m_c}{2}+\sum_{b<c}m_bm_c=\binom d2$だから，全て等号となる．
+よって(1)が成立する．
+
+次に逆順の最高次同士の積も非零と示す．各色の最高次を昇順に掛けた積は
+全始点で非零である．これを$w$の巡回表示で色$c$が先頭になるまで回す．
+各色の記号でその最高次を表し，$A$を$b$より小さい色の列，
+$B$を$b,c$の間の色の列，$C$を$c$より大きい色の列とすると，
+回した後の色の並びは
+\[
+ c\,C\,A\,b\,B\ \longrightarrow\ c\,A\,b\,C\,B\
+             \longrightarrow\ A\,c\,b\,C\,B
+\]
+の左端である．ここでは最高次を矢の語に持ち上げて回している．
+矢の始点も一緒に移すので，巡回性から最高次での評価は非零のままである．
+二つの矢印は降順の隣接二文字だけの交換で実現できる．
+従って右端の並びを持つ積の和が非零となり，その中の$c,b$の最高次同士の積は
+零ではあり得ない．最初の始点を動かせばこの対の始点は全てを走る．
+先の単射の証明を$c,b$の順にも適用すれば，混合した二文字の積は両順序で同型となる．
+任意の順序に(1)の議論を適用でき，(3)を得る．(3)から(1)は明らかである．
+
+最後に，各組の色が連続する順序を使うと，式\eqref{col-multiplication}を
+組の内部と組同士の二段に分けられる．組の内部で次元を加えると二項係数になり，
+組同士でも全順序で積が同型となる．一色の完全対合の証明を組に適用すればよい．
+\end{proof}
+
+\begin{corollary}[多重次数別のbarホモロジー]\label{col-koszul}
+定理\ref{col-product}の同値な条件を仮定する．
+$H_j(E;p,\alpha)$を始点$p$，多重次数$\alpha$の正規化bar複体の
+第$j$ホモロジーとし，一色では多重次数の代わりに幅を記す．
+幅零では第零ホモロジーだけを$\kk$とする．
+$c_1,\ldots,c_r$を降順に並べ，$p_k$を式\eqref{col-multiplication}と同様に取ると
+\[
+ H_j(E;p,\alpha)\simeq
+ \bigoplus_{j_1+\cdots+j_r=j}
+       \bigotimes_{k=1}^r H_{j_k}(B_{c_k};p_k,\alpha_{c_k}).
+\]
+従って$E$がKoszulであることと，全ての$B_c$がKoszulであることは同値である．
+内部次数$N$までの検査についても同値であり，色をまとめ直してもよい．
+\end{corollary}
+
+\begin{proof}
+命題\ref{rr-block}の色語の辞書式濾過を使う．ここでは同色内の二次関係は
+そのまま用い，異色の降順対だけを昇順に直す．昇順の積分解から，
+随伴次数代数は各$B_c$の関係と降順異色対の消滅だけで定義される．
+同色内に特別な単項式基底は要らない．
+多重次数を固定してbar複体の随伴次数を取ると，上昇位置のある色語の部分は
+命題\ref{rr-block}と同じ切れ目の挿入で可縮である．
+残るのはただ一つの非増加色語で，その部分は同色区間のbar複体のテンソル積である．
+従って有限濾過のホモロジーはこの一段だけで決まり，
+体上のK\"unneth公式から表示式を得る．一色だけの多重次数も含むので，逆向きも従う．
+\end{proof}
+
+\begin{proposition}[最高次との交換と周期]\label{col-period}
+定理\ref{col-product}の条件の下，空でない$J$に対して$B_J$は
+\[
+ \gcd\bigl(m_J,\ (m_c)_{c\notin J}\bigr)
+\]
+を周期に持つ．特に各$B_b$は$\gcd(m_1,\ldots,m_r)$を周期に持つ．
+さらに大きさ一の色があれば，$E$自体も一周期である．
+\end{proposition}
+\begin{proof}
+$c\notin J$とし，始点ごとに$B_c(p,m_c)$の基底$\omega_p$を取る．
+二通りの積分解により，各$x\in (B_J)_{p,q}$について
+\[
+ x\omega_q=\omega_p\,\sigma(x),\qquad
+ \sigma(x)\in(B_J)_{p+m_c,q+m_c}
+\]
+で線型同型$\sigma$が定まる．実際，両辺はそれぞれ$J$と$c$をこの順または
+逆順に掛けた積で，同じ多重次数の各成分を尽くす．
+結合律と表示の一意性から$\sigma(xy)=\sigma(x)\sigma(y)$である．
+この$m_c$移動を各$c\notin J$について取り，
+$B_J$の完全対合による$m_J$移動と逆写像も使えば主張を得る．
+
+$m_c=1$では$J$を残りの全色とする．$\sigma$で$B_J$の各始点の成分を
+同一視し，$\omega_p$を共通の文字$\omega$と書けば，上の式は可換関係となる．
+また$\omega^2=0$であり，積分解によりこれ以外に必要な関係は$B_J$内の
+関係だけである．従って$E$は，この同一視で得る通常次数付き代数と
+$\kk[\omega]/(\omega^2)$の通常のテンソル積に付随する$\ZZ$代数である．
+色が一つだけなら最後の主張は明らかである．
+\end{proof}
+
+\begin{corollary}[積分解を持つ点の相対開近傍]\label{col-open}
+定理\ref{col-product}の条件は$Q_d(\mathbf m)$の中で有効な開条件である．
+従って積分解を持つ点のこの相対開近傍で，Koszul性の認識は
+各$Q_{m_c}$のうち$\gcd(m_1,\ldots,m_r)$を周期に持つ候補の認識に帰着する．
+小さい側の有限検査次数が与えられれば，その最大値を使える．
+特に全ての$m_c$が三以下なら，この開部分のKoszul locusは有効な相対開集合である．
+\end{corollary}
+
+\begin{proof}
+色の多重次数による分解は$Q_d(\mathbf m)$上の各幅のベクトル束の直和分解なので，
+各多重次数の階数は局所定数である．従って(1)の次元上界と積の全射性は，
+一周期についての有限個の階数条件で検査できる開条件である．
+命題\ref{prop:apolar-reconstruction}により，最高次の基底を局所的に選べば
+$B_c$を表す$Q_{m_c}$の点が正則に得られる．
+系\ref{col-koszul}と命題\ref{col-period}，系\ref{cor:d-one-two}，命題\ref{prop:three-dimensional-effective-open}
+から結論を得る．色の出現数を固定しない$Q_d$全体での開性や，
+混合積の条件を全てのKoszul点が満たすことは，この帰着には含まれない．
+\end{proof}

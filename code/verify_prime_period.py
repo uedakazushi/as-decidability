@@ -35,7 +35,15 @@ def check_paths():
         m2 = 1 + max(0, b[1]-a[1], a[2]-b[2])
         assert m1 in (1, 2, 3) and m2 in (1, 2, 3)
         assert m1*b[1] == m2*a[1]
-        ends.update((Fraction(m1*a[0], b[0]), Fraction(m2*b[2], a[2])))
+        m0, m3 = Fraction(m1*a[0], b[0]), Fraction(m2*b[2], a[2])
+        ends.update((m0, m3))
+        # Additional local constraints for the even-cycle argument in NOTES.
+        if m1 == 3:
+            assert m0 == m2 == 1
+        if m2 == 3:
+            assert m1 == m3 == 1
+        if m1 == m2 == 2:
+            assert m0 == m3 == 1
     assert count == 10**4
     assert divisors == {*range(19), 20, 25}
     assert ends == {1, Fraction(3, 2), 2, 3, 4, 6}

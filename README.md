@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.42
+**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.43
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -14,6 +14,17 @@
 
 **生成点の正の認証。** 成分または交叉成分の関係空間への像の閉包で、双対の幅 d+1 までの二項係数型を保つ一点がKoszulなら、生成点がKoszulとなる。特殊点ではFrobenius性を失ってよく、数体上の水平閉包で正標数の点も使える。任意の生成点で成功する一様な正の半判定法は未解決であり、成分安定化次数の存在からその計算法は従わない。
 
+**量子点だけでは全成分を認証できない。** 任意の d≥5 で、Q_d 内の閉包がどの量子多項式環の点も含まない成分を構成した。[成分の移送](papers/sections/nonquantum-transfer.tex)の `nt-transfer`、`nt-common`、`nt-growth` により、このような成分のうち一つのKoszul点を共有するものの数 M_d は、行列式点を通る成分数 N_d に対して
+
+$$
+M_d\ge \left\lceil N_{d-4}/\binom d4\right\rceil,\qquad
+\log M_d\ge 2d\log d-2d\log\log d-O(d).
+$$
+
+四次元の[孤立した二平面分解の例](https://github.com/uedakazushi/nc-p3/blob/5fb0b8a2039ad4fc2948aecd60165376eee8f4bd/sections/isolated_split_component.tex)と d−4 文字の多項式環を取り、二色と多項式環との交換倍率を一般に選ぶ。その点を通る**全成分**がこの性質を持ち、有限計算で認識できる。この点でのKoszul開性は d−4 文字の行列式点での開性と同値であり、特に d=5,6,7 では成立する。行列式点を通る成分群との間に別のKoszul点を介した接続があるかは未解決。
+
+**生成点・交叉の判定。** [安定化群](papers/sections/torus-projection.tex)は一つの位置に忠実に作用し、純テンソル関係がない最大階数の候補は量子点になる。[色別の積分解](papers/sections/color-product.tex)を持つ候補では全ての内部次数でbar検査が各色に帰着する。[変形複体](papers/sections/color-deformation.tex)は、色の分解を全候補の開近傍へ広げられることを有限行列で認証する。量子点への特殊化は[部分空間と最高次直線の閉条件](papers/sections/product-exclusion.tex)で排除する。
+
 **行列式点を通る全成分の有限認識（d≥4）。** [行列式点とPoisson構造](papers/sections/determinant-poisson.tex)では、位置別基底変更の軌道方向を分けた完備局所環が、射影空間 P^{d−1} のPoisson構造の原点での完備局所環になる。Poisson成分は形式枝と一対一に対応する。正規化した符号付き巡回切片の各成分の接錐と、基底変更群による飽和の閉包を比較し、同じ大域成分となる枝をまとめる。行列式点一つで全ての組の生成点のKoszul性と相互の接続が決まる。これで行列式点に来ない成分を尽くしたことにはならない。
 
 **一般の量子点と残余の判定。** [共鳴の零和部分](papers/sections/resonance-reduction.tex)で文字をまとめ、各組が三文字以下なら全候補中で有効なKoszul開近傍を得る。より大きい組を持つ一般のブロック型量子点では、四組以上なら小さい行列式点の開性との同値を得た。共鳴の整数関係から近傍の共通周期も決まり、[素数次元](papers/sections/prime-period.tex) d≥23 では全量子点を含む開集合で一周期表示が存在する。[指標行列式](papers/sections/character-obstruction.tex)は全候補に対する必要条件を与える。置換語の外で零の候補ではKoszul性は全 d! 個の置換係数の非消滅と同値。
@@ -24,7 +35,7 @@
 
 **基本の二成分と交叉。** [量子多項式環の変形](papers/sections/quantum-components.tex)では始点依存の三次関係を使い、負位置一つの共鳴がなく、二つの負位置を持つ共鳴重みの負と正の台が全体で分離するとき、全indexed候補の完備局所環と全点Koszulの開近傍を得た。d≥4で量子多項式成分のアフィンテンソル次元は D=d³−2d+2+binom(d−1,2)。d≥5で平方補正と異文字積補正から互いに異なる次元 D−d+4 の二成分を得る。各々と量子多項式成分との交叉に次元 D−d+3 の成分があり、いずれも行列式点を含む。d=4では次元61と63の成分が次元60の部分で交わる。全成分の列挙・全連結分割の決定は未了。先行する通常gradedの変形理論および四次元共同研究との重複は[文献比較](research/LITERATURE.md)を参照。新規性の確定・形式証明は未実施。
 
-再開は [PLAN](research/PLAN.md) の成分認識から。小さい検算は `python3 code/verify_quantum_components.py`（有限体の接次元）と `python3 code/verify_resonance_paths.py`（整数と有理数での三次項・共鳴・道の同一視）。行列式点の一次交換子は `python3 -B code/verify_cyclic_slice.py`、素数次元の証明に使う有限検査は `python3 code/verify_prime_period.py`。四本とも Python 3.9 以上の標準ライブラリで実行できる。
+再開は [PLAN](research/PLAN.md) の成分認識から。小さい検算は `python3 code/verify_quantum_components.py`（有限体の接次元）と `python3 code/verify_resonance_paths.py`（整数と有理数での三次項・共鳴・道の同一視）。行列式点の一次交換子は `python3 -B code/verify_cyclic_slice.py`、素数次元の証明に使う有限検査は `python3 code/verify_prime_period.py`。三色の変形の五次元例は `python3 -B code/verify_color_example.py`（標数109、幅二の接条件）。五本とも Python 3.9 以上の標準ライブラリで実行できる。
 
 ## 一般次元への到達点と残る核心
 
@@ -294,7 +305,7 @@ $$
 
 ## 次の主課題
 
-成分認識を先行させる。行列式点を通る成分の和の外に残る成分と、未接続ブロック間の交叉の生成点に絞る。指標の必要条件と水平閉包の正例を対にし、開性には四文字以上の同重み部分への帰着を使う。全点認識については以下を維持する。
+成分認識を先行させる。行列式点と、非量子成分の指定点で得た二つの一覧を基準とし、その外の生成点と両一覧を結ぶ交叉を調べる。指定点を共有する各一覧は一頂点にまとめられる。全点認識については以下を維持する。
 
 1. **任意dの相対有限性と共通の開近傍。** `lem:homology-generation-cutoff`、`thm:sno-koszul-open`、`cor:sno-local-neighbourhoods` を入口とし、各Koszul点の近傍で必要なホモロジー生成と基底変換を一様に制御する条件を検討する。個別fiber、相対stalk、一つのZariski開近傍を分け、Noether性を全対象の仮定へ追加しない。
 2. **有効可構成な証明書族の完全性。** 正規切断、高次K₂商、中心模型、filtration等の既存の健全性定理を整理し、任意dの全対象被覆に不足する存在命題を特定する。二次正規族の周期制約や中心次数の非有界性を回避する別型が必要であり、認証済みの個別族を増やすだけでは達成としない。

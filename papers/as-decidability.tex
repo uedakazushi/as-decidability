@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.42}
+\date{2026年12月12日\quad v0.43}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,6 +55,10 @@ $d$が$23$以上の素数なら，全量子点を含む開部分で一周期表�
 原点での完備局所環と同定し，形式枝の大域的な同一視を有限計算で決定する．
 行列式点を共有する大域既約成分の個数$N_d$について
 $\log N_d\ge 2d\log d-2d\log\log d-O(d)$を示す．
+さらに，四次元の孤立した二平面分解の例を用い，$d\ge5$では
+量子点を含まない成分を少なくとも$\lceil N_{d-4}/\binom d4\rceil$個構成する．
+これらも一つの点を共有する．証明には多重次数による積分解，
+一般の捩りでの全始点の変形の消滅と，部分代数の特殊化を用いる．
 
 全次数の完全性を有限化する方法として，相対二次双対が基底上
 strongly right Noetherianなら，一般平坦性による有限層別化と
@@ -189,6 +193,26 @@ Kontsevichの形式量子化\cite[\S6.4]{Kontsevich97}を使い非被約構造�
 全置換係数の非消滅が必要十分となる（定理\ref{cho-quantum}）．
 また$d$が$23$以上の素数なら，全量子点のある開近傍で一周期表示が存在する
 （定理\ref{pp-prime}）．この結論には長さ四の道についての有限整数検査を用いる．
+
+\paragraph{量子点を含まない成分をどう認識するか．}
+任意の$d\ge5$で，閉包を$Q_d$内で取っても量子点を全く含まない成分がある．
+系\ref{nt-growth}は，このような成分のうち一つの指定点を共有するものだけで，
+行列式点についての対数下界と同じ漸近下界を与える．両方の一覧に共通する成分はないが，
+両者が別の連結成分に入るかは残る問題である．
+
+証明は次元を四つ上げる構成である．四次元の二平面分解を持つ孤立例
+\cite{NCP3Split26}に，より低い次元で行列式点を通る各成分の通常表示を組み合わせる．
+捩れテンソル積のKoszul性にはConner--Goetz\cite[Theorem~5.3]{CG17}の
+片側条件の下での結果があり，双指標による捩れテンソル積の
+HochschildコホモロジーにはBriggs--Witherspoon\cite[Theorem~3.1]{BW20}がある．
+本稿で問題となるのは，この積を取った後で全indexed候補の中を動かしても
+因子を取り出せるかどうかである．
+定理\ref{col-product}と系\ref{col-koszul}で出現数を保つ候補の積分解と
+多重次数別のbarホモロジーを求める．定理\ref{cd-preserve}は始点移動を残す
+一次変形複体を用いて，色の分解が全候補中の開近傍で保てることを示す．
+命題\ref{px-incidence}で特殊化による量子点の出現を排除し，
+系\ref{tp-count}で異なる小さい成分が同じ大域成分にまとまる個数を抑える．
+この三つの操作を分けることが，大域成分の下界のために必要となる．
 
 \paragraph{相対有限性と共通開近傍．}
 全次数条件を有限化する一般原理は，定理\ref{thm:sno-koszul-open}と
@@ -1113,6 +1137,11 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/prime-period}
 \input{sections/determinant-poisson}
 \input{sections/character-obstruction}
+\input{sections/torus-projection}
+\input{sections/color-product}
+\input{sections/color-deformation}
+\input{sections/product-exclusion}
+\input{sections/nonquantum-transfer}
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}
