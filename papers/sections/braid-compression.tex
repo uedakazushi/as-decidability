@@ -1,0 +1,145 @@
+% !TeX root = ../as-decidability.tex
+\subsection{長い区間の圧縮と片側の不安定性の移動}
+\label{sec:braid-compression}
+
+定理\ref{sb-window}では追加する辺に片側半安定性を課した．
+ここではこの条件が破れるとき，長い区間での階数がどれだけ下がるかを求める．
+位置 $0,\ldots,l-1$ の間の各対合が式\eqref{bn-basis}を満たし，
+隣接する対合の間に式\eqref{bn-yb}が成立するとする．
+$2\le l\le d-2$ とし，区間での符号表現への直交射影を $P_l$，
+$m=\binom dl$，最後の位置を $V=U_{l-1}$ と書く．
+
+\begin{lemma}[末尾の行列の圧縮]\label{br-moment}
+$\operatorname{Tr}_{<l}$ を最後以外の全位置を消す部分トレースとすると，
+任意の $M\in\End(V)$ に対して
+\[
+  \Psi_l(M)=\operatorname{Tr}_{<l}\big(P_l(I\otimes M)P_l\big)
+   =\frac{m}{ld(d-1)}
+          \big((d-l)M+(l-1)\operatorname{tr}(M)I\big).
+\]
+\end{lemma}
+\begin{proof}
+まず $M$ と $\operatorname{tr}(M)I$ の定係数線型結合になることを
+$l$ の帰納法で示す．$l=1$ なら恒等写像である．
+$B=P_{l-1}\otimes I$，最後の二位置の対合を $F$ とし，恒等因子を省けば
+\[
+                  P_l=\frac1l B\big(I-(l-1)F\big)B .
+\]
+実際，対称群の最後の文字を固定する部分群による両側剰余類は二つであり，
+符号付き平均を両側から $B$ で挟むと恒等元と最後の隣接交換が
+それぞれ $1/l,(l-1)/l$ の割合で符号付きで残る．
+
+$\Psi_l$ の式に代入すると，$F$ が一回以下の項は
+$P_{l-1}$ と $F$ の部分トレースがスカラーなので $M$ の定数倍である．
+二回の項では $F=\sum e_{ij}\otimes F_{ij}$ と展開したとき
+$F_{ij}M F_{ab}$ の係数は共通因子を除けば
+$\operatorname{tr}(\Psi_{l-1}(e_{ij})e_{ab})$ となる．帰納法から
+$\delta_{ib}\delta_{ja}$ と $\delta_{ij}\delta_{ab}$ の線型結合であり，
+\[
+       \sum_{ij} F_{ij}M F_{ji}=\operatorname{tr}(M)I,\qquad
+       \sum_i F_{ii}=I
+\]
+により主張を得る．
+
+係数を定めるには $\Psi_l(I)=(m/d)I$ に加え，線型作用素としての跡
+\[
+    \sum_{i,j}\operatorname{tr}\big(e_{ji}\Psi_l(e_{ij})\big)
+      =\operatorname{tr}\big((\operatorname{Tr}_V P_l)^2\big)
+      =\frac{m^2}{\binom d{l-1}}
+\]
+を使う．最初の等式は $P_l$ の $V$ 側の対角ブロックの積の和であり，
+二番目は末尾の部分トレースの漸化式による．これで表示した式が従う．
+\end{proof}
+
+\begin{proposition}[片側半安定な商との重なり]\label{br-bound}
+$\dim W=t$，$S\subset V\otimes W$ は $W$ 側で半安定，
+$\dim S=t\mu$，$0<\mu<d$ とする．このとき
+\[
+ \dim\left((\im P_l\otimes W)\cap
+           (U_0\otimes\cdots\otimes U_{l-2}\otimes S)\right)
+ \le mt\,\frac{\mu(d-l)}{d\big(l(d-1)-(l-1)\mu\big)}.
+\]
+特に $\mu<(d-1)/2$ なら右辺は $\frac td\binom d{l+1}$ 未満である．
+\end{proposition}
+\begin{proof}
+$W$ 側の最小点に移すと交わりの次元は減少しないので，
+$S$ への直交射影 $Q$ は $\operatorname{Tr}_V Q=\mu I_W$ を満たすとしてよい．
+恒等因子を省き，$Q$ を $\im P_l\otimes W$ に圧縮した作用素を $T$ とする．
+その固有値の平均と二乗平均は
+\[
+ a=\frac{\operatorname{tr}T}{mt}=\frac\mu d,\qquad
+ \frac{\operatorname{tr}T^2}{mt}
+  =\frac{\operatorname{tr}\big(Q(\Psi_l\otimes\mathrm{id})(Q)\big)}{mt}
+  =a\,\frac{d-l+(l-1)\mu}{l(d-1)}=:a y .
+\]
+ここで補題\ref{br-moment}と $\operatorname{tr}(Q^2)=t\mu$ を使った．
+交わりの次元は固有値 $1$ の重複度に等しい．この重複度を $mt$ で割った値を
+$z$ とすれば，他の固有値についてのCauchy--Schwarz不等式から
+$(a-z)^2\le(1-z)(ay-z)$ となる．従って
+$z\le a(y-a)/(1-2a+ay)$ で，代入すれば所要の上界を得る．
+これは $\mu$ について狭義単調増加である．
+\end{proof}
+
+\begin{theorem}[不安定性の移動と最後の一辺]\label{br-transfer}
+$w\in Q_d$ で $R_0,\ldots,R_{l-2}$ が上記の対合の負固有空間とする．
+$R_{l-1}$ が右側不安定なら，ある $H\subset V_l$，$0<t=\dim H<d$ で
+\[
+                   \dim E_{0,l}H<\frac td\binom d{l+1}
+\]
+となる．すなわち $W_{0,l+1}$ も末尾の位置だけで不安定である．
+特に $l=d-2$ なら
+\[
+       HL=0,\qquad \dim H+\dim L>d
+              \quad\text{となる}\quad L\subset V_{d-1}
+\]
+が存在する．従ってこのような零積がなければ，最後の $R_{d-3}$ の
+右側半安定性を仮定せずに定理\ref{sb-window}の結論が成り立つ．
+特に式\eqref{ed-lower}を位置 $d-2$ で $k=d-2$ について課せば十分である．
+\end{theorem}
+\begin{proof}
+$R_{l-1}$ の右因子の非零商 $W$ を動かし，
+射影像 $S\subset U_{l-1}\otimes W$ について
+$\mu=\dim S/\dim W$ が最小のものを取る．
+片側不安定性と式\eqref{eq:edge-kappa}の弱い不等式の破れにより
+$\mu<(d-1)/2$ である．一位置での非退化性から $\mu>0$ であり，
+さらに商を取っても比は下がらないから $S$ は $W$ 側半安定である．
+$H=W^*$ とすれば $E_{0,l}H$ の次元は $W_{0,l+1}$ の末尾を
+$W$ に射影した像の次元に等しい．この像は命題\ref{br-bound}の
+交わりに含まれるので所要の狭義不等式を得る．
+
+$l=d-2$ のとき右辺は $t$ である．完全対合により
+$E_{0,d-2}H$ の $V_{d-1}$ での零化域は
+$L=\{x:Hx=0\}$ であるから，$\dim L>d-t$ となる．
+一方，式\eqref{ed-lower}の指定した下界があれば，
+$\dim E_{0,d-2}H\ge d-1\ge t$ となり矛盾する．
+\end{proof}
+
+従って系\ref{bc-sharp}の $d-3$ 辺をそのまま含む $Q_d$ の点は，
+全ての点対応の両射影のファイバーが高々一点という条件の下では存在しない．
+実際，右側半安定な次の辺では同系の障害があり，右側不安定なら
+定理\ref{br-transfer}に反する．ここで固定しているのは $d-3$ 辺の鎖である．
+その最初の辺だけを固定して途中に不安定な辺を許した場合は別問題である．
+
+\begin{corollary}[窓の後半での自動的な安定性]\label{br-half}
+$w\in Q_d$ が式\eqref{ed-lower}と，式\eqref{st-rank-cond}の末尾での
+条件を全位置で満たすとする．$R_0$ が式\eqref{bn-basis}の一辺なら，
+定理\ref{sb-window}の右側半安定性を仮定する必要があるのは
+\[
+                 R_1,\ldots,R_{\lfloor(d-3)/2\rfloor-1}
+\]
+だけである（上端が一未満なら空）．特に $4\le d\le6$ なら
+追加辺の安定性は全て自動的である．
+\end{corollary}
+\begin{proof}
+最初に右側不安定な辺を $R_{l-1}$ とする．それ以前は
+定理\ref{sb-rigid}を順に適用できるので，定理\ref{br-transfer}の
+仮定が満たされる．同定理の $H$ について
+\[
+         \binom{d-1}l\le \dim E_{0,l}H
+                  <\frac{t}{l+1}\binom{d-1}l
+\]
+だから $t\ge l+2$ である．一方，$t<d$ より $E_{0,l}H$ は
+$E_{0,l+1}$ 全体でない．従ってこれを消す $W_{0,l+1}$ の非零元を取れる．
+その末尾の縮約の核は $H$ を含むから $t\le d-l-1$ となる．
+合わせると $2l\le d-3$ であり，主張を得る．
+\end{proof}

@@ -1,0 +1,234 @@
+% !TeX root = ../as-decidability.tex
+\subsection{三次の重なりの等号と組紐関係}
+\label{sec:braid-neighbor}
+
+定理\ref{qn-quantum}の結論を，量子型に限らない一辺に拡張する．
+古典点の三次のトレースの代わりに，二つの直交射影から組紐関係を導き，
+その係数比較で行列環の積を復元する．
+以下 $d\ge4$ とする．
+
+\begin{theorem}[一辺の直交射影による判定]\label{bn-mixed}
+$R\subset U\otimes V$，$\dim U=\dim V=d$，$\dim R=r=\binom d2$ とする．
+あるHermite内積について，$R$ への直交射影 $P_R$ による
+$F=I-2P_R$ が次を満たすとする．
+\begin{equation}\label{bn-basis}
+ \operatorname{Tr}_U F=I_V,\qquad
+ F=\sum_{i,j} E_{ij}\otimes F_{ij},\qquad
+ \operatorname{tr}(F_{ij}^*F_{kl})=\delta_{ik}\delta_{jl}.
+\end{equation}
+ここで $E_{ij}$ は $U$ の正規直交基底での行列単位，
+$\operatorname{Tr}_U$ は正規化しない部分トレースである．
+$W$ を $d$ 次元とし，右側半安定な $r$ 次元部分空間 $S\subset V\otimes W$ を取る．
+\begin{enumerate}
+\item $h(R,S)\le b=\binom d3$ である．
+\item 等号を与える右側\emph{安定}な $S_0$ が一つでもあれば，
+等号を与える右側\emph{半安定}な $S$ は全て $W$ のみの基底変更で
+$S_0$ に一致する．
+\end{enumerate}
+また $R$ は両側で安定である．
+\end{theorem}
+\begin{proof}
+\emph{(i) 安定性とノルム最小点．}
+$F_{ij}$ は $\End(V)$ の正規直交基底だから，
+$I_V=\sum_i F_{ii}$ により $\operatorname{tr}F_{ij}=\delta_{ij}$ である．
+従って $\operatorname{Tr}_V F=I_U$ も成り立つ．
+また $V$ 側でブロックに分けても，係数行列がユニタリ行列の転置なので
+同じ正規直交性を持つ．$s=(d-1)/2$ とすると，
+$P_R$ の両部分トレースはそれぞれ $sI$ である．
+部分空間 $D\subset V$ への直交射影を $P_D$ として
+\[
+ \dim(R\cap(U\otimes D))\le \operatorname{tr}\big(P_R(I\otimes P_D)\big)
+                  =s\dim D.
+\]
+等号なら $R$ のうち交わりに直交する部分は $U\otimes D$ に直交するから，
+$P_R$ は $I\otimes P_D$ と可換である．
+すると $P_D$ は $F_{ij}$ の全てと可換であり，$D=0,V$ に限られる．
+左右を入れ替えても同じである．
+
+補題\ref{qn-trace}冒頭の通り，$V$ の内積を保ち，
+$S$ を $\mathrm{SL}(W)$ に関するPl\"uckerベクトルの軌道閉包の
+ノルム最小点に移す．この操作で $h$ は減少しない．
+最小点を改めて $S$，その直交射影を $P$ とすれば
+$\operatorname{Tr}_V P=sI_W$ である．元の $S$ が右側安定なら，
+この最小点は元の軌道にある．これは定理\ref{edge-quotient}の証明(iii)の
+特異値分解の議論を一因子に用いればよい．
+
+\emph{(ii) 等号から組紐関係へ．}
+$X=P_R\otimes I_W$，$Y=I_U\otimes P$ とし，
+$T=Y(F\otimes I_W)|_{\im Y}$ と置く．式\eqref{bn-basis}より
+\[
+ \operatorname{tr}T=r,\qquad
+ \operatorname{tr}T^2=
+ \operatorname{tr}\left(P\sum_{i,j}(F_{ij}\otimes I_W)P(F_{ij}^*\otimes I_W)\right)
+       =\operatorname{tr}\big((\operatorname{Tr}_V P)^2\big)=rs.
+\]
+実際，和の部分は $\End(V)$ の正規直交基底によらず，
+行列単位で計算すると $I_V\otimes\operatorname{Tr}_V P$ となる．
+従って補題\ref{qn-trace}と同じく
+$\operatorname{tr}(T-\tfrac12 I)^2=9b/4$ で，
+$-1$ 固有空間が $\im X\cap\im Y$ に等しいことから (1) を得る．
+
+等号なら残りの固有値は全て $1/2$ であり，
+$YXY$ の $\im Y$ 上の固有値は $1,1/4$ に限られる．
+$X,Y$ の階数は等しく，$YXY$ と $XYX$ は
+$(XY)^*(XY)$ と $(XY)(XY)^*$ なので，
+$XYX$ の $\im X$ 上の固有値も同様である．
+両者の $1$ 固有空間は交わりであるから
+\[
+                YXY-Y/4=XYX-X/4 .
+\]
+両辺は交わりへの直交射影の $3/4$ 倍である．
+$G=I-2P$ と置き，この等式は
+\begin{equation}\label{bn-yb}
+                 (F\otimes I_W)(I_U\otimes G)(F\otimes I_W)=(I_U\otimes G)(F\otimes I_W)(I_U\otimes G)
+\end{equation}
+に等しい．
+
+\emph{(iii) 行列環の積．}
+$G=(G_{ab})_{a,b=1}^d$ と $V$ 側でブロックに分ける．
+$V$ 上の任意の行列 $M=\sum_{ij}c_{ij}F_{ij}$ に対し，
+式\eqref{bn-yb}の第一位置のブロックの線型結合を取ると
+\[
+ G(M\otimes I_W)G
+    =\sum_{i,j,k} c_{ij}(F_{ik}\otimes I_W)G(F_{kj}\otimes I_W).
+\]
+$M$ を行列単位 $E_{pq}$ として $(a,b)$ ブロックを取れば，
+任意の積 $G_{ap}G_{qb}$ が，$F$ だけで定まる係数で
+$G_{uv}$ の線型結合に書ける．
+$\sum_aG_{aa}=I_W$，$G_{ab}^*=G_{ba}$ なので，
+ブロックの線型包は単位元を含み随伴で閉じた部分代数である．
+
+今，$S_0$ の最小点についてこれを適用し，得られた行列を $G^0$ と書く．
+そのブロックの代数は $W$ に既約に作用する．実際，共通不変部分空間が
+あればその直交射影は全ブロックと可換で，(i) の部分トレースの
+不等式で等号となり，右側安定性に反する．
+よってこの代数は $\End(W)$ に等しい．確認のため，代数内の非零な
+直交射影のうち階数最小のものを取る．その像への代数の圧縮は
+スカラーだけである．さもなければ圧縮内の非スカラー自己共役元の
+スペクトル射影で階数が下がる．その像の中に互いに直交する二つの単位ベクトルがあれば，
+一方を代数で動かしても他方と直交したままとなり既約性に反する．
+従って階数一の射影があり，左右から掛ければ任意の階数一の行列を得る．
+
+こうして $d^2$ 個の $G^0_{ab}$ は行列環の基底である．
+任意の等号の最小点について，$G^0_{ab}\mapsto G_{ab}$ は上の積公式により
+単位的な行列環の準同型を与える．単純性と次元から自己同型であり，
+これは基底変更による共役である．実際，行列単位の像を $e_{ij}$ とし，
+$e_{11}$ の像内の非零な $v$ から基底 $(e_{i1}v)_i$ を取ればよい．
+従って最小点は $S_0$ の軌道に属する．この軌道は右側安定性により
+最大次元である（命題\ref{edge-extend}の最初の線型系）．
+ゆえに元の $S$ もこの軌道に入り，(2) が従う．
+\end{proof}
+
+\begin{theorem}[ユニタリな対称群作用からの閉軌道]\label{bn-regular}
+$U$ を $d$ 次元Hermite空間とし，$F\in\End(U\otimes U)$ を
+ユニタリな対合で
+\[
+  (F\otimes I)(I\otimes F)(F\otimes I)=(I\otimes F)(F\otimes I)(I\otimes F),
+                       \qquad \operatorname{Tr}_1 F=I
+\]
+を満たすものとする．$R=\ker(F+I)$ と置く．このとき
+\begin{enumerate}
+\item 式\eqref{bn-basis}が成り立つ．
+\item $T(U)/(R)$ は標準の二項係数型のKoszul AS正則代数となり，
+対応するテンソルは $K_d$ に属し，その位置別特殊線形群によるアフィン軌道は閉じている．
+\item 右側半安定な $r$ 次元部分空間 $S$ に対し $h(R,S)\le b$ であり，
+等号となるものは新しい位置の基底変更を除き $R$ だけである．
+左向きでも同様である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+隣接二位置に $F$ を作用させると $U^{\otimes n}$ に対称群のユニタリ表現を得る．
+$P_n$ を符号表現の部分への直交射影とする．
+$\operatorname{Tr}_1 F=I$ から
+\[
+                 \operatorname{Tr}_1 P_n=\frac{d-n+1}{n}P_{n-1}.
+\]
+実際，符号付き平均を位置 $2,\ldots,n$ の部分群の右剰余類で分ける．
+隣接交換を $s_i$ として，代表 $1,s_1,s_1s_2,\ldots,s_1\cdots s_{n-1}$ を
+部分群の右に取れば，恒等項は $d$ 倍，残りは最初の交換が部分トレースで消え，
+各々符号込みで $-1$ 倍を与える．
+よって $\rank P_n=\binom dn$ である．
+
+$P_d$ の像の単位ベクトルを $w$ とする．
+最初の $d-1$ 位置を消した部分トレースが $I/d$ だから，正規直交基底で
+\[
+        w=d^{-1/2}\sum_i v_i\otimes e_i,\qquad
+                  (v_i)_i\text{ は }\im P_{d-1}\text{ の正規直交基底}
+\]
+と書ける．$s_1s_2\cdots s_d$ を $w\otimes x$ に作用させると
+$g x\otimes w$ となり，$g$ はユニタリである．これは最初の $d$ 位置の
+対称群を最後の $d$ 位置の対称群に移す置換だからである．従って
+\[
+ (I^{\otimes(d-1)}\otimes F)(w\otimes x)
+       =(s_{d-1}\cdots s_1)(gx\otimes w).
+\]
+末尾の $e_j$ の係数を比較すると
+\[
+   \sum_{i,a}v_i\otimes e_a\, (F_{ai}x)_j
+             =(s_{d-1}\cdots s_1)(gx\otimes v_j).
+\]
+$x=e_b$ として $j,b$ を動かすと右辺は正規直交系である．
+ゆえに行 $(i,a)$，列 $(j,b)$，成分 $(F_{ai})_{jb}$ の正方行列は
+ユニタリであり，行の直交性から (1) を得る．
+
+定理\ref{bn-mixed}の証明(i)により $\operatorname{Tr}_2 F=I$ も成り立つ．
+従って $P_n$ の末尾の部分トレースにも同じ漸化式が使える．
+$E=(T(U)/(R))^!$ について，$E_n^*$ は全ての隣接対で $-1$ 固有空間に
+入る部分だから $\im P_n$ である．$ww^*=P_d$ の最初または最後の
+$d-n$ 位置の部分トレースは $P_n/\binom dn$ である．
+ゆえに $w$ で評価した相補対合は完全である．
+
+さらに上の各 $n$ での対称群表現は通常の文字の置換表現と同じ指標を持つ．
+実際，各巡回置換を連続区間上の隣接交換の積で書いた代表元で計算すれば，
+最初の位置から順に部分トレースを取って一巡回ごとに $d$ が残る．
+従って複素有限群の表現として同型である．各内部次数 $n$ でこの同型は
+各隣接対に $R$ を挿入した空間を通常の交代関係を挿入した空間に移す．
+従ってその双対同型でも $R^\perp$ の各挿入空間が対応する．
+bar複体の各項は語空間を指定位置の挿入空間の和で割ったものの直和で，
+微分はその商写像の符号付きの和である．ゆえに内部次数ごとに
+通常の多項式環および外積代数とbar複体が同型となり，Koszul性を得る．
+命題\ref{prop:frobenius-dual}を適用すればAS正則性が従う．
+
+また両端から部分トレースを反復すれば $ww^*$ の任意の一位置における
+縮約は $I/d$ である．従って各位置の跡零のHermite行列によるノルムの
+一次変化は零であり，ノルム最小化判定\cite[Theorem~2.2]{AKRS20}から
+アフィン軌道は閉じている．最後に $R$ は両側で安定であり，
+$h(R,R)=\rank P_3=b$ なので，定理\ref{bn-mixed}により (3) を得る．
+\end{proof}
+
+\begin{example}[量子型に属さない閉軌道]\label{bn-cycle}
+$d=n+1$，$n\ge3$ とし，正規直交基底 $x_1,\ldots,x_n,z$ と
+$n$ 巡回置換 $\sigma$ を取る．
+$x_i\otimes x_j$ では $i\ne j$ のときだけ符号を負にして交換し，
+$z\otimes z$ は固定し，
+$z\otimes x_i$ と $x_{\sigma(i)}\otimes z$ は互いに交換する．
+この $F$ はユニタリ対合で最初の部分トレースは恒等である．
+組紐関係は $x$ だけの三文字では符号付き交換から従う．
+$z$ が一つなら，二つの添字の同異は同時に $\sigma$ または
+$\sigma^{-1}$ を施しても変わらないから両側の符号は等しい
+（$x_i,z,x_j$ では $\sigma^{-1}(i)=j$ と $i=\sigma(j)$ を比較する）．
+各 $x$ に作用する置換は $z$ を横切る向きと回数で定まり，
+$z$ が二つ以上の場合も含め両側で一致する．よって定理\ref{bn-regular}を適用できる．
+
+この一辺の二因子の射影安定化群の次元は一である．
+実際，関係は
+\[
+           x_i x_j+x_j x_i=0\quad(i\ne j),\qquad
+           zx_i=x_{\sigma(i)}z .
+\]
+二位置の無限小基底変更を
+$A x_i=\sum_k C_{ki}x_k+a_i z$，$D x_i=\sum_k H_{ki}x_k+b_i z$，
+$A z=\alpha z+u$，$D z=\beta z+v$ とする．
+最初の関係の変化で平方の係数と，第三の添字を使う係数を比較すると，
+非対角で $C_{ki}+H_{ki}=C_{ki}-H_{ki}=0$ である．
+また $C_{ii}-H_{ii}$ は一定である．混合項は
+\[
+ a_i x_{\sigma(j)}+a_j x_{\sigma(i)}+b_j x_i+b_i x_j=0 .
+\]
+$j=\sigma(i)$ を使えば全ての $a_i$，次いで全ての $b_i$ が零となる．
+第二の関係で $u x_i=x_{\sigma(i)}v$ の平方の係数を取ると $u=v=0$ である．
+さらに $\alpha+H_{ii}=C_{\sigma(i),\sigma(i)}+\beta$ なので
+$C_{ii}$ も $H_{ii}$ もそれぞれ一定である．
+二位置のスカラーを除くと $z$ の共通の倍率だけが残る．
+量子型では次元が少なくとも $d-1$ なので，この辺は量子型ではない．
+\end{example}

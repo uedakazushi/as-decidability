@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.60}
+\date{2026年12月12日\quad v0.61}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -108,6 +108,11 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 これにより量子点を通る既約成分と量子点を通る多重交叉の枝を，
 隣接二辺の三次条件から決定する．量子点へ退化する全対象については
 一辺の空間の可構成部分による分類を与え，軌道の閉包への所属も決定する．
+一辺から作る対合のブロックが正規直交基底をなし一方の部分トレースが恒等なら，
+半安定な隣接辺を半単純代数の表現で分類する．
+行列環の判定を繰り返して半安定な窓の存在を決定し，
+存在すればKoszul性と軌道の閉性を得る．
+素数次元では最後の一辺で初めて失敗する例を構成する．
 また一辺ずつの片側の安定性から準射影商を構成し，
 点対応の両射影のファイバーが一点以下のときに
 二次元部分空間で安定性が破れる候補の有限次数の障害を与える．
@@ -1337,6 +1342,11 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/edge-quotient}
 \input{sections/quantum-neighbor}
 \input{sections/quantum-incidence}
+\input{sections/braid-neighbor}
+\input{sections/sharp-braid}
+\input{sections/braid-window}
+\input{sections/braid-chain}
+\input{sections/braid-compression}
 \input{sections/point-planes}
 \input{sections/point-hyperplane}
 \input{sections/shear-extension}
