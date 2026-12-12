@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.48}
+\date{2026年12月12日\quad v0.49}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -77,6 +77,10 @@ $d=4s$では，四次元因子だけを使う族は全ての交換倍率を合�
 $d=4s+1$の可約な連結成分では全点が一周期表示を持ち，同型類と既約成分を
 固定した一因子のPBW変形と整数行列によって決定できる．
 この中の全既約成分と任意の交叉を有限グラフで分類し，成分数の公式を得る．
+一般の混合積への濾過を指定した空間からの射影は\'etaleであり，
+その像のKoszul点は全て二周期，奇数次元なら一周期である．
+上記の二次完全交叉から作った連結成分では全点に一周期表示を与え，
+各成分内の全既約成分と多重交叉を決定する．
 
 全次数の完全性を有限化する方法として，相対二次双対が基底上
 strongly right Noetherianなら，一般平坦性による有限層別化と
@@ -289,6 +293,25 @@ $d=4s+1$では，正規な一次の直線列を一意に回復し，これを中
 対応する混合関係の孤立性を示すことで，定理\ref{bc-components}は
 $m=d-4s\ge3$を自由に選んで有限認識できる連結成分を作る．
 特に$s$を$d/8$に近く取ると要旨の下界を得る．
+
+\paragraph{濾過の回復と全点の分類．}
+命題\ref{ir-etale}と定理\ref{ir-degree}により，
+四次元因子を取り出す混合積への濾過は有限個であり，
+$t$個の四次元因子を持つ指定した族への退化点の近傍では
+$s$個を取り出す濾過の数は$\binom ts$である．
+ここでは，存在する濾過が無限小に動かないことと，
+特殊化で濾過が失われないことを別々に示す．
+系\ref{ir-generic}は成分と交叉の生成点の問題を小さい通常表示へ移す．
+
+濾過の指定後には，定理\ref{rg-kill}で補空間の選択を一意に規格化し，
+定理\ref{rg-pbw}で全位置の補正を一位置の三次の検査に帰着する．
+残りの代数のPBW性や整域性は仮定しない．さらに定理\ref{rg-two}は
+基準対の二色の交換作用を比較してこの範囲で二周期性を証明する．
+二次完全交叉の族ではClifford代数の二次の中心から
+補正の可能性を絞り，定理\ref{ba-model}と定理\ref{ba-all}で
+全点の一周期表示，indexed同型，既約成分の個数と全交叉を求める．
+一般の有限認識へ残る課題は，こうした濾過を持たない候補の被覆と，
+残りの通常表示が自由に動くときの生成点の認証である．
 
 \paragraph{相対有限性と共通開近傍．}
 全次数条件を有限化する一般原理は，定理\ref{thm:sno-koszul-open}と
@@ -1230,6 +1253,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/one-letter-pbw}
 \input{sections/single-components}
 \input{sections/binary-chain}
+\input{sections/intrinsic-filtration}
+\input{sections/residue-gauge}
+\input{sections/binary-lifts}
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}

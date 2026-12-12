@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.48。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.49。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 濾過の指定とエタール射
+
+2026-12-12確認。The Stacks Project の [024T](https://stacks.math.columbia.edu/tag/024T) は不分岐射の切断の開埋込み、[02LC](https://stacks.math.columbia.edu/tag/02LC) は普遍単射なエタール射の開埋込み、[02LS](https://stacks.math.columbia.edu/tag/02LS) は固有かつ有限ファイバーの射の有限性、[02K9](https://stacks.math.columbia.edu/tag/02K9) は有限局所自由射の次数分解に使う。特殊な濾過の境界排除と二項係数の計算は定理28.3の本文による。§29の係数付きの重なりと移動の行列は本文で証明し、§30のClifford表示は順序語とHilbert級数を用いて導出する。全般の先行研究に対する優先権は未確認。
 
 ## 行列式比と連結成分の個数
 

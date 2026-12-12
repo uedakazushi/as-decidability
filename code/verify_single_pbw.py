@@ -95,3 +95,19 @@ for j, t in enumerate((1, L)):
         R = clean(Aq.subs(q, b))
         assert rank(R) == rank(R.row_join(c))
 print("Constant ranks 3,2,3 and simultaneous PBW lifting verified.")
+
+# Moving coefficients in D: the mixed right sides must admit eigenvector lifts.
+for j in (0, 1):
+    for i in (0, 1):
+        lj = clean(K(I[:, j], I)-L**(2*j)*K(H, I[:, j]))[1, :]
+        ri = clean(K(I, I[:, i])-L**(2*i)*K(I[:, i], H))[1, :]
+        cij = (I[:, i]*lj).reshape(4, 1)
+        dij = (I[:, j]*ri).reshape(4, 1)
+        assert not any(clean((-L)**i*P*cij - (-L)**j*dij))
+        for sign in (1, -1):
+            rho, sigma = sign*(-L)**j, sign*(-L)**i
+            delta = red(rho*sigma**4)
+            assert not red(delta**6 - 1)
+            O = clean(delta*Aq.subs(q, delta**5))
+            assert rank(O) == rank(O.row_join(cij)) == (4 if sign == 1 else 3 - i*j)
+print("Shifted mixed identities and eight augmented ranks verified.")
