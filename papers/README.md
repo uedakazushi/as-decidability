@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.49
+2026-12-12 / v0.50
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -23,11 +23,13 @@
 | 一つの連結成分の全点と一文字追加の効果 | [付値比較](sections/path-valuations.tex) の `val-product`、[中心変数を使う変形](sections/isolated-extension.tex) の `be-central`、[全倍率の積](sections/isolated-connected.tex) の `kun-clopen`、`kun-class`、`kun-one` | 四次元因子だけなら開閉。一文字追加では別成分と接続。固定入力は `python3 -B code/verify_block_rigidity.py` で検査 |
 | 全倍率の近傍での有限検査 | [混合積の濾過](sections/filtered-reduction.tex) の `ht-filter`、`ht-effective`、`ht-character` | 残りの通常表示と可換な自己同型に帰着。残りの次元は任意 |
 | 積の閉軌道と退化 | [安定性](sections/product-stability.tex) の `st-rank`、`st-closed`、`st-twist` と [付値と連結性](sections/filtered-limits.tex) の `good-order`、`filt-limit`、`filt-nerve` | 交換倍率以外を固定した色付き積を使う。純色の良い還元、極大トーラス等の仮定を確認 |
+| 動く色付き一般点の閉軌道極限 | [安定性](sections/product-stability.tex) の `ccr-valuative`、`ccr-colored` | 有限拡大後の色別格子は構成できる。純色の完全対合・混合交換・通常表示の良い模型は別条件 |
 | 全ての d≥4 の非連結性 | [二文字・三文字の分離](sections/residual-components.tex) の `two-residual`、`three-residual`、`res-components` | 既約成分の神経が錐になる連結成分を有限認識。`python3 -B code/verify_residual_components.py` は巡回と小さい個数の検算 |
 | 可約な一つの連結成分の全同型類と多重交叉 | [一文字の中心化](sections/one-letter-pbw.tex) の `one-pbw` 、`pbw-split` 、`one-space` 、`one-many` | d=4s+1 の指定成分で、全点が一周期。規格化と成分の対応を証明。`python3 -B code/verify_isolated_extension.py` は一因子の補正の恒等式を検査 |
 | 一文字の全既約成分・交叉・個数の公式 | [グラフによる分類](sections/single-components.tex) の `single-fibre`、`single-graphs`、`single-count` | d=4s+1 の指定した一つの連結成分の内部 |
 | 固有値の等号条件と連結成分数 | [二次完全交叉](sections/binary-chain.tex) の `bc-max`、`bc-rigid`、`bc-components` | 行列式比の最良界と任意 m≥3 での孤立した系列。全 K_d の被覆は未決 |
 | 残りの文字の有限選択と生成点 | [濾過の回復](sections/intrinsic-filtration.tex) の `ir-etale`、`ir-degree`、`ir-generic` | 任意 m でエタール。有限性を族で保証する範囲と点別の有限性を区別する |
+| 多安定なKoszul点での濾過の境界 | [濾過の境界](sections/intrinsic-filtration.tex) の `fb-minimum`、`fb-block-ranks`、`fb-frobenius-test` | 最小部分・全多重次数の階数・純色Koszul性を保存。濾過の延長は有限個の純色対合の完全性と同値 |
 | 濾過を指定した全変形と二周期 | [交換の規格化](sections/residue-gauge.tex) の `rg-kill`、`rg-pbw`、`rg-all`、`rg-two` | 残りのKoszul性を前提とする。奇数次元なら一周期 |
 | 最大位数の族の全点・全交叉 | [中心二次部分での検査](sections/binary-lifts.tex) の `ba-model`、`ba-all`、`ba-dim` | 定理27.4の各連結成分で一周期、全交叉と次元を決定 |
 | 全次数を共通の開部分で制御する十分条件 | [相対strongly Noetherian性](sections/strong-noetherian-openness.tex)と[相対ホモロジー・基底変換](sections/koszul-homology-openness.tex) | 相対ホモロジー有限生成と同時平坦性を一般候補で得る。fiber、stalk、単一開近傍を区別する |

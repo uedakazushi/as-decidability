@@ -4,6 +4,7 @@ paper:
 	latexmk
 
 verify:
+	python3 -B code/verify_closed_boundary_examples.py
 	python3 code/verify_quantum_components.py
 	python3 code/verify_resonance_paths.py
 	python3 -B code/verify_cyclic_slice.py

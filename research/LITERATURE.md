@@ -1,6 +1,16 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.49。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.50。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 固定点商の有限性と閉軌道極限
+
+2026-12-12に Michael Bate–Haralampos Geranios–Benjamin Martin, *Orbit closures and invariants*, Mathematische Zeitschrift **293** (2019), 1121–1159, [DOI](https://doi.org/10.1007/s00209-019-02228-6)、[arXiv:1604.00924v2](https://arxiv.org/pdf/1604.00924)（`BGM19`）の Theorem 1.1、Proposition 4.1、Remarks 4.2(i),(iii) を一次本文で確認した。標数零の簡約部分群 $H$ は $G$-completely reducible であり、$X^H/\!/N_G(H)\to X/\!/G$ は有限。固定点の正規化群軌道が閉じていることと全群軌道が閉じていることを比較できる。本稿 `ccr-valuative` はこの既知のLuna型有限性を、元の一般軌道を保つ有限拡大後の模型へ適用する。有限性定理・閉軌道比較自体を本研究の成果とはしない。
+
+有限multisectionには The Stacks Project の [01TI](https://stacks.math.columbia.edu/tag/01TI)（準有限部分の開性）、[01TC](https://stacks.math.columbia.edu/tag/01TC)（準有限射と残差体の有限性）、[00IA](https://stacks.math.columbia.edu/tag/00IA)（局所整域を支配する付値環）、[09E8](https://stacks.math.columbia.edu/tag/09E8)（有限分離拡大でのDVRの整閉包と延長）を確認した。曲線の切り出しとReynoldsによる $B^N=\mathcal O$ は本文に証明を置く。
+
+濾過の境界の `fb-minimum`〜`fb-frobenius-test` は、既存の色別積分解、純粋な四次元因子の全倍率での閉性、全安定化群 $H_B$ を具体的に使う。全仮定を含む同一の一般次元の境界条件の既出性は未確定。二生成元の量子外積代数の退化例と二行二列の共役例は一般的方法の限界を示す基本例であり、新しいAS境界の構成ではない。
+
+共同研究 nc-p3 の [固定mainの `split_regular_limits.tex`](https://github.com/uedakazushi/nc-p3/blob/6bdbd874cf0b879f55488399285f676ef0315692/sections/split_regular_limits.tex)（`NCP3SplitLimits26`）の `thm:split-regular-limits` と証明「分解を保つ群の商への延長」を2026-12-12に確認した。可逆な二平面分解とその閉軌道への流入の族について、中心化群の不変式環の有限性と純成分の体積公式から正則特殊化の閉性を示す既存特殊例である。本稿の任意次元・元の一般軌道を保つ模型という結論と、同稿の射影規格化・可逆性・非閉軌道も許す正則特殊点の制御を区別する。この照合からnc-p3の現行仮定を削減したという結論は得ていない。
 
 ## 濾過の指定とエタール射
 
