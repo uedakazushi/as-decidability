@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.58}
+\date{2026年12月12日\quad v0.59}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -103,6 +103,11 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 従って超平面の旗での等号は正則性を保つ．
 内部次数 $d$ までのbar条件の下で，一辺が量子多項式環型ならば
 その延長は一意でKoszulとなる．一辺の安定化群の階数から延長数の上界も与える．
+量子型の近傍では，三次の重なりの次元を射影のトレースで抑え，
+外側で半安定な延長の商を第一辺の閉部分として求める．
+これにより量子点を通る既約成分と量子点を通る多重交叉の枝を，
+隣接二辺の三次条件から決定する．量子点へ退化する全対象については
+一辺の空間の可構成部分による分類を与え，軌道の閉包への所属も決定する．
 また一辺ずつの片側の安定性から準射影商を構成し，
 点対応の両射影のファイバーが一点以下のときに
 二次元部分空間で安定性が破れる候補の有限次数の障害を与える．
@@ -1326,6 +1331,13 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/edge-stable}
 \input{sections/edge-degree}
 \input{sections/edge-quotient}
+\input{sections/quantum-neighbor}
+\input{sections/quantum-incidence}
+\input{sections/point-planes}
+\input{sections/point-hyperplane}
+\input{sections/shear-extension}
+\input{sections/shear-filtration}
+\input{sections/point-edge-limit}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}
 \input{sections/residual-components}

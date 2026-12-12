@@ -1,0 +1,104 @@
+% !TeX root = ../as-decidability.tex
+\subsection{点対応のファイバー条件を使わない延長}
+\label{sec:shear-filtration}
+
+\begin{theorem}[一次の補正が一方向の場合]\label{sf-extension}
+定理\ref{se-extension}のうち $a\le1$ の場合，点対応の両射影の
+ファイバーの仮定を外せる．特に $d\ge4$ で，$U_{d,d}$ への所属と
+全辺に純テンソル関係がないことだけを延長側に課せば，
+式\eqref{se-relations}の一辺から全ての辺が決まる．
+\end{theorem}
+
+\begin{proof}
+定理\ref{se-extension}の証明の $Y,N_y,B_y,U,R$ を使う．
+$B_y$ は互いに可換である．実際，射影的な交換子は零であり，
+行列の交換子はトレース零だから零である．
+$D_y=N_y\otimes1+1\otimes B_y$ は $R$ を保つ．
+
+\emph{可換な冪零作用による濾過．}
+$F_0=0$，$F_j=\{v\in U:B_yv\in F_{j-1}\ \text{for all }y\in Y\}$
+とし，$Q_j=F_j/F_{j-1}$，$q_j=\dim Q_j$ と書く．
+可換な冪零行列は共通の非零核を持ち，その商で反復すれば同時に
+厳密上三角化できるので，この濾過は $U$ を尽くす．
+$Q_j$ は $v\mapsto(y\mapsto B_y^{j-1}v)$ によって
+$\operatorname{Sym}^{j-1}(Y^*)\otimes F_1$ に単射に写る．
+これは可換性と極化による．
+
+$R_j'=R\cap(U_1\otimes F_j)$ とする．
+$D_y^j R_j'=j(N_y\otimes B_y^{j-1})R_j'$ は第一因子が $z$ に限られるので零である．
+従って $R_j'/R_{j-1}'\subset U_1\otimes Q_j$ を $Y^*\otimes Q_j$ に射影すると，
+その像は多項式の乗法
+\[
+       Y^*\otimes Q_j\longrightarrow\operatorname{Sym}^j(Y^*)\otimes F_1
+\]
+の核に入る．この核の次元は高々 $\binom{q_j}2$ である．
+実際，$F_1$ の基底番号も付けて $Q_j$ の階段基底の相異なる先頭単項式を取り，
+それぞれに $n=\dim Y$ 変数を掛けた集合を作る．
+二つの集合の共通部分は高々一元なので，乗法像の次元は
+$nq_j-\binom{q_j}2$ 以上である．
+$j=1$ では $R_1'$ は $(a+1)\times q_1$ 行列空間で純テンソルを避けるので
+$\dim R_1'\le a(q_1-1)$ である．従って
+\begin{equation}\label{sf-budget}
+ \binom d2
+ \le a(q_1-1)+\sum_{j\ge2}\left((a+1)q_j+\binom{q_j}2\right)
+ = a(d-1)+\sum_{j\ge2}\binom{q_j+1}2 .
+\end{equation}
+
+\emph{濾過の長さ．}
+$a=0$ なら $\sum_{j\ge2}q_j=d-q_1\le d-1$ なので，
+上の比較で $q_1=1,\ q_2=d-1$ が必要である．
+$a=1$ とする．$n=d-2\ge2$ であり，
+$\sum_{j\ge2}\binom{q_j+1}2\ge\binom{n+1}2$ でなければならない．
+従って $q_1\le2$ であり，$q_1=2$ なら $q_2=n$ で等号である．
+
+$q_1=1$ が不可能であることを示す．まず $1\le q_2\le n$ である．
+$Z=Y^\perp\subset V$ は直線であり，$R_2'/R_1'$ は
+$Z\otimes Q_2$ と非零の交わりを持たない．実際，そのような元の持上げ $r$ に
+$D_y$ を施すと，$R_1'=0$ と $F_1$ が直線であることから結果は零である
+（$(N_y\otimes1)r$ も $U_1\otimes F_1$ に入る）．
+ところが第一因子で $z$ を法とすれば，ある $y$ に対して非零となる．
+従って式\eqref{sf-budget}の $j=2$ の上界からさらに $q_2$ を引ける．
+
+$q_2=1$ ならその後も全て $q_j\le1$ である．実際，任意の
+$Q_j$ の多項式の $j-2$ 階偏微分は $Q_2$ の直線に属するため，
+その一次式だけの冪に限られる．ゆえに
+$\sum_{j\ge2}\binom{q_j+1}2-q_2=n<\binom{n+1}2$ となる．
+$2\le q_2\le n$ のときは
+\[
+ \sum_{j\ge2}\binom{q_j+1}2-q_2
+ \ \le\ \binom{q_2}2+\binom{n+2-q_2}2
+ \ <\ \binom{n+1}2 .
+\]
+最後は凸な二次式の両端で確かめられる．いずれも矛盾である．
+
+\emph{平行移動の回復．}
+以上より両場合とも $q_1=a+1,\ q_2=n$ であり，
+式\eqref{sf-budget}の全ての評価が等号となる．
+特に $f:Y\to Q_2$ で $B_y f(y)=0$ を全 $y$ で満たす線型写像の
+空間は次元 $\binom n2$ である．もしある $B_{y_1}:Q_2\to F_1$ の
+階数が二以上なら，$y_1$ を最初とする基底を順に選び，
+$B_{y_1},\ldots,B_{y_j}$ の共通核が零になるまで各段で
+次元が少なくとも一つずつ減るようにできる．全体の共通核は零だからである．
+$f(y_1)=\cdots=f(y_{j-1})=0$ なら，極化により $f(y_j)$ は
+第 $j$ 段の共通核に入る．従って写像の空間の次元は
+$(n-2)+(n-3)+\cdots+1$ 以下（$n=2$ では零）で，矛盾する．
+
+よって全ての非零 $B_y$ は階数一で，共通の像直線 $\kk z'$ を持つ．
+実際，共通の双対直線を持てば $Q_2$ での共通核が非零になる．
+$B_y=z'\otimes f(y)$ と書けば $f:Y\to Q_2^*$ は同型である．
+$V\to Y^*$ の分裂を一つ取り，$V=Y^*\oplus Z$ とする．
+$Q_2$ を $f$ により $Y^*$ に同一視すれば，式\eqref{sf-budget}の
+等号から $R$ の $V\otimes Q_2$ への射影は
+$\bigwedge^2 Y^*\oplus(Z\otimes Y^*)$ 全体である．
+従って $D_yR$ を第一位置で $z$ を法として取り，全 $y$ で張れば
+$V\otimes z'$ となる．ここでは $n\ge2$ を使った．
+前定理と同じく $zU=U_1z'$ を得る．
+
+これで $U$ を $U_1$ に同一視すれば，$z'=z$ である．
+$zv-vz$ に $D_y$ を施すと $(f(y)(v)-y(v))z\otimes z$ が
+$R$ に入るため，純テンソルの除外により $f(y)=y$ となる．
+そこで $R$ の $V\otimes V$ への射影 $P$ は，前定理と同様に
+$\bigwedge^2 V+\operatorname{Sym}^2 Z$ に入る．
+残りの三次の交わりと一辺からの反復には点対応の仮定は不要であり，
+同じ結論を得る．
+\end{proof}

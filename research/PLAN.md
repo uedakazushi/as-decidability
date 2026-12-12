@@ -1,6 +1,6 @@
 # 一般次元のAS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-12 / v0.58（一辺からの量子点の認識、階数別の延長数、素商の双対）
+2026-12-12 / v0.59（量子点を通る成分・退化の決定、超平面の一辺からの三次判定）
 
 ## 主目標と課題の選び方
 
@@ -55,7 +55,11 @@ Codexは以下の七課題と一般次元の原則を基準に、現時点で価
 
 **当面の優先順位（提案を現行方針に統合）。** CとBを最優先にし、Aの一般原理およびGの障害探索を並行する。DはC・BとPoisson幾何の接続として、FはC・Aの次元帰納として進める。Eは独立した公表価値があり、一般上界につながる構成・不変量を優先する。目安として成分認識・GIT 35%、有限認識原理25%、古典成分15%、漸近理論10%、反例探索10%、公表原稿の監査・整理5%。これは固定配分や進捗率ではなく、成果・障害に応じ変更する。
 
-**一辺の対称性と延長。** [qe-twist、qe-single、qe-rank](../papers/sections/quantum-edge.tex) で、内部次数 $d$ までの条件の下で量子多項式環型の一辺を持つ全候補の延長は一意かつKoszul。他の辺を含めた純テンソル関係の不在は不要。[qe-count](../papers/sections/rank-multiplicity.tex) で射影安定化群の階数が $d-1-s$ 以上の部分では延長数と既約成分数の対数が $O((d^3+ds^4)\log d)$。特殊点での一意性が生成点に移るかを、三次の重なりの階数と一辺の半安定性で調べる。候補空間から出る別の枝を排除できなければ、点対応の大きな線型空間から全次数を決定する条件を追う。
+**一辺の対称性と延長。** [qe-twist、qe-single、qe-rank](../papers/sections/quantum-edge.tex) で、内部次数 $d$ までの条件の下で量子多項式環型の一辺を持つ全候補の延長は一意かつKoszul。他の辺を含めた純テンソル関係の不在は不要。[qe-count](../papers/sections/rank-multiplicity.tex) で射影安定化群の階数が $d-1-s$ 以上の部分では延長数と既約成分数の対数が $O((d^3+ds^4)\log d)$。一辺での一意性を近傍で使う条件は以下の qn-open による。
+
+**量子型を通る成分の復元。** [qn-trace、qn-quantum、qn-open](../papers/sections/quantum-neighbor.tex) と [qi-components、qi-orbit、qi-model](../papers/sections/quantum-incidence.tex) が B・C・D の入口。$d\ge4$ で量子点を通る $K_d$ の既約成分と量子点を通る多重交叉の枝を、二辺の三次条件で決定。異なる成分は一辺の像の閉包が異なり、個数の対数は $O(d^4\log d)$。別に、量子点へ軌道退化する全対象について一辺上の有効可構成な分類と退化の必要十分条件を得た。成分内で係数を動かすことと、軌道の閉包とを区別する。次は他の正則な閉軌道に対し、右半安定な隣接辺の三次重なりが最大値で一軌道となるかを検証する。複数軌道なら有限性とファイバーの被約性を判定し、正の次元が出れば同じ方法での一意性の追究を止める。
+
+**一辺だけの延長検査。** [pp-plane、pp-ann](../papers/sections/point-planes.tex) は点対応の線型空間から乗法像と共通零化域を決定する条件を与える。[pp-single、pp-cubic](../papers/sections/point-hyperplane.tex) により、点対応が超平面を含み、両射影が高々一点のファイバーを持ち、純テンソル関係のない一辺では、中央の文字を揃えた同じ辺二つの三次条件が、外側半安定な窓の存在と同値。成立すれば一周期でKoszul。[se-extension](../papers/sections/shear-extension.tex)、[sf-extension](../papers/sections/shear-filtration.tex) は括弧の像が小さいとき、平行移動で半安定性の仮定を代替する。[pp-edge-limit](../papers/sections/point-edge-limit.tex) は $d\ge7$ で点対応が空、片側の安定化群が左右とも自明でも半安定性を破る一辺を与える。全窓への延長は未証明。次はこの辺の不安定な部分空間と隣接対の重なりを同時に調べる。一辺だけの条件を増やす方向には進まない。
 
 **同型判定の変数の削減。** [edge-minors](../papers/sections/edge-quotient.tex) で全 $Q_d$（$d\ge3$）の射影同型の変数を一つおきの位置に減らした。次数 $d^2$ の方程式と次数 $d(d^2-1)$ 以下の追加の開条件で足りる。両側で安定な辺では追加条件が消え、四次元なら一つの射影行列の判定となる。[有理数版](../code/edge_isomorphism.py) は指定された奇数位置から同型を復元する。個別同型判定を全正則点の有限認識と区別する。次はこの判定で延長候補の重複を除き、Bの幾何生成点で未認証の個数を制御する。
 
@@ -63,7 +67,7 @@ Codexは以下の七課題と一般次元の原則を基準に、現時点で価
 
 **片側の有限性と素商の検出。** [prp-comparison、prp-local、prp-concentration](../papers/sections/perfect-prime.tex) は全体のNoether性を使わず、両側で次数付きcoherentかつ左右の $R$ 上完全な素商に単純Artinな右古典商環があれば、その左右の平坦次元を双対の集中次数で決める。[osp-growth、osp-test、osp-path](../papers/sections/onesided-path.tex) は最大増大の素商の一意性と、右Noetherかつ左次数付きcoherentの場合に零積を排除する。右Noether性のみでは平方零イデアルの部分双加群の左零化域による素商が、左完全性または左次数付きcoherent性を失う可能性が残る。有限分解上の核の有限性を仮定なしに使わない。
 
-**経路の零積と超平面。** [is-duality、is-concentration、is-semiprime](../papers/sections/indexed-semiprime.tex) と [is-path、is-hyperplane](../papers/sections/indexed-domain.tex) により、両側Noetherな場合は合成可能な非零経路の積は消えず、超平面の旗の等号極限は正則になる。Noether性は追加仮定。上記の片側条件でも同じ結論を得た。全対象への次の検証は、純テンソル関係を排除する辺の階数条件と、超平面を含む点対応から正規族と全次数の正則性を復元すること。幅ごとの増大だけでは進まなければ、点列の移動と共通零化域を使い、一辺だけから推論できる限界も検査する。
+**経路の零積と超平面。** [is-duality、is-concentration、is-semiprime](../papers/sections/indexed-semiprime.tex) と [is-path、is-hyperplane](../papers/sections/indexed-domain.tex) により、両側Noetherな場合は合成可能な非零経路の積は消えず、超平面の旗の等号極限は正則になる。Noether性は追加仮定。上記の片側条件でも同じ結論を得た。超平面を含む点対応からの正規族の復元は上記 pp-hyperplane を参照。全対象については、幅ごとの乗法の階数を退化で検査できない場合に、点列の移動と共通零化域を使う。
 
 **標識と成分認識。** [sw-atlas](../papers/sections/pair-atlas.tex) で、少なくとも一位置の射影基底を指定した全 $Q_d$ の商を代数空間として計算し、分離性の判定を得た。$d\ge4$ の $U_{d,d}$ で三位置を指定した商は [sw-pair](../papers/sections/pair-smooth.tex) により隣接二辺上準有限エタール。[sw-generic-count](../papers/sections/pair-normalization.tex) でBの十分な入力を正規化の二重ファイバー積の各幾何生成点でのKoszul延長数に絞った。次はその上で対角外Torが消える延長を正に認証する。各 $d$ で候補を列挙できるが、有限段階の個数が数回一致しても停止根拠にはならない。Eでは像の相異なる閉包の個数の対数が $O(d^4\log d)$。この上界を全成分へ移すには一つの二辺の上にある成分の多重度を抑える必要がある。
 
