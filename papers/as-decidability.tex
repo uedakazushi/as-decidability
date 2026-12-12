@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.54}
+\date{2026年12月12日\quad v0.55}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -90,6 +90,9 @@ $d=4s+1$の可約な連結成分では全点が一周期表示を持ち，同型
 この付値的な閉性により，多安定なKoszul点上では濾過の境界が空となり，
 その全てを含む有効な開集合上で濾過の射影は有限\'etaleとなる．
 境界の排除には内部次数 $O(d^5)$ までの検査で足りる．
+両端の縮約階数が各幅以上なら，最小重み零の旗の第 $j$ の跳びは
+位置について $\gcd(d,j)$ 周期となる．一位置の射影基底を固定したときに
+同型関係が閉となる条件と，周期を仮定しない正規直線の探索法を与える．
 また周期表示に可換な自己同型を付加した商は，位置別のテンソルの商と
 行列の特性係数への射が有限である．これを用いて閉軌道での共通格子を構成し，
 混合積の濾過変形の閉軌道極限が正則となる条件を残余因子に帰着する．
@@ -1293,7 +1296,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/filtered-reduction}
 \input{sections/product-stability}
 \input{sections/two-step-flag}
+\input{sections/normal-lines}
 \input{sections/periodic-limits}
+\input{sections/flag-transport}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}
 \input{sections/residual-components}

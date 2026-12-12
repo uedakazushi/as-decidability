@@ -1,7 +1,7 @@
-"""Exact checks for col-polynomial-cutoff, sw-count and pl-finite."""
+"""Exact checks for col-polynomial-cutoff, sw-count pl-finite, ft-sharp and nl-central."""
 from fractions import Fraction
 from itertools import product
-from math import comb, factorial, prod
+from math import comb, factorial, gcd, prod
 
 import sympy as sy
 
@@ -50,6 +50,35 @@ def check_swaps():
                 assert counts == limits
 
 
+def check_intervals():
+    # A basis jump at level j on a residue class mod gcd(d,j).
+    # Every interval-growing order has the same total weight.
+    for d in range(3, 11):
+        for start in range(d):
+            for steps in product((-1, 1), repeat=d-2):
+                left = right = start
+                order = [start]
+                for sign in steps:
+                    if sign < 0:
+                        left = (left-1) % d
+                        order.append(left)
+                    else:
+                        right = (right+1) % d
+                        order.append(right)
+                order.append((right+1) % d)
+                assert sorted(order) == list(range(d))
+                for j in range(1, d):
+                    g = gcd(d, j)
+                    for c in range(g):
+                        assert sum(j - d*(k < j) for k, i in enumerate(order)
+                                   if i % g == c) == 0
+    for d in range(3, 33):
+        h = d - 1
+        a3 = d**3 - 2*d*comb(d, 2) + comb(d, 3)
+        b3 = a3 - comb(d+1, 2)
+        assert b3 - h**3 + 2*h*comb(h, 2) == comb(h, 3)
+
+
 def check_cyclic_seam():
     # Rotation on two factors is transposition. Start with a skew form,
     # then undo the correction for distinct reciprocal eigenvalues.
@@ -74,5 +103,6 @@ if __name__ == "__main__":
     for dimension in range(2, 33):
         check_interpolation(dimension)
     check_swaps()
+    check_intervals()
     check_cyclic_seam()
-    print("OK: d=2..32, all binary words of length 2..10, two cyclic twists")
+    print("OK: d=2..32, words 2..10, interval orders 3..10, two cyclic twists")

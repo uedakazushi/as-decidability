@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.54。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.55。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 基底を指定した商の計算
+
+[ft-quotient](../papers/sections/flag-transport.tex) で使う不変式環の計算は既知のDerksenの方法である。2026-12-12 に Harm Derksen–Gregor Kemper, [Computing Invariants of Algebraic Group Actions in Arbitrary Characteristic](https://www.math.cit.tum.de/fileadmin/w00ccg/algebra/people/kemper/kemper.reductive.pdf), 著者版 2007-04-11 の p.10 Algorithm 1.7 直前の標数零についての記述、p.11 §1.3 の二組の変数の片側を零にする手順、文献 [1] を確認。正標数の Algorithm 1.7 や正規既約性を要する Algorithm 1.10 は適用していない。Harm Derksen, [Computation of Invariants for Reductive Groups](https://doi.org/10.1006/aima.1998.1787), Adv. Math. 141 (1999), 366–384 の書誌を照合。1999年の原論文全文は取得できていない。本文はここで必要な標数零の錐に対する消去・平均化の証明を含む。四次元への適用は nc-p3 の全AS窓の辺の定理を引き続き仮定する。
 
 ## 周期表示、一辺の延長と有限境界
 
