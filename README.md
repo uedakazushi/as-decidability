@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.50
+**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.51
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -10,9 +10,9 @@
 
 ## 一般次元の成分認識
 
-**閉軌道を持つ正則極限と濾過の境界。** 任意次元で、色付きの一般点に正則模型があり特殊点の非零最高次テンソルが多安定なら、有限体拡大後に色を保つ共通格子を選べる（[色別格子](papers/sections/product-stability.tex) の `ccr-valuative`、`ccr-colored`）。元の一般軌道を保ち、一般点の軌道が閉じていることは要求しない。これは固定点商の有限性についての既知の定理の付値的帰結である。
+**色付き積の特殊化と濾過の有限エタール性。** 任意次元・任意の色の重複度で、色分解を保つ二項係数型Frobenius候補のDVR族を考える。一般点に色の積分解があり特殊点がKoszulなら、特殊点でも純色の完全対合と全順序の積分解が保たれる（[付値比較](papers/sections/path-valuations.tex) の col-specialization、col-product-closed）。純色のFrobenius性や多安定性を仮定しない。積条件の部分は、固定した色のKoszul locus内で開閉となる。 さらに色付き積の閉包で積構造を失う境界には、全点を一括で除外する有限bar次数が存在し、その次数は停止保証付き探索で求められる（col-boundary-certificate）。これは積領域内部や全 $Q_d$ のKoszul判定次数ではない。
 
-$d=n+m,\ n=4s$ として、$\overline I_s$ の多安定なKoszul点では個数最小の部分は消えず、各多重次数の次元は $\binom n{r-a}\binom ma$ のまま保たれる。純色部分は二次Koszulとなる。その点が再び $I_s$ に入るための必要十分条件は、両純色部分の最高次数対合が全て完全なことであり、一周期の高々 $d(d-2)$ 個の行列式で検査できる（[濾過の境界](papers/sections/intrinsic-filtration.tex) の `fb-minimum`、`fb-block-ranks`、`fb-frobenius-test`）。全正則点の多安定性や純色対合の自動的な完全性は未証明。色別格子だけから残りの通常表示・交換行列の良い模型を得たとも主張しない。
+$d=4s+m,\ s,m\ge1$ では、$\overline I_s$ の多安定なKoszul点上に境界はなく、純色対合は自動的に完全となる。$U_s=Q_d\setminus\pi(\overline I_s\setminus I_s)$ は有限消去で構成できる開集合で、全ての多安定なKoszul点を含み、$I_s|_{U_s}\to U_s$ は有限エタールである（[濾過の境界](papers/sections/intrinsic-filtration.tex) の fb-no-boundary、fb-finite-etale）。濾過数はこの開集合で局所一定で、正則な閉軌道へ退化する点でもその閉軌道と等しい。次数零も許すので全点に濾過が存在するとは限らない。[ccr-product](papers/sections/product-stability.tex) は、色付き積の閉軌道極限で純色の良い還元と可逆な交換を持つindexed模型を与える。非閉軌道の正則点の最小成分が再び正則になること、通常表示・指定した交換自己同型の共通模型、全Koszul locusの有効認識は別に残る。
 
 **任意次元での連結成分数。** [定理27.1・27.4](papers/sections/binary-chain.tex) で、m 文字の標準Koszul通常表示に対するホモロジー行列式と通常の行列式の比の最大位数を $2^{m-1}$ と決定した。等号ならスペクトルは単純である。各固有値系を二次完全交叉の双対で実現し、四次元因子との混合関係が孤立することを使う。$d=4s+m,\ s\ge1,\ m\ge3,\ M=2^{m-1}$ について
 

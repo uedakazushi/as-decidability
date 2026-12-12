@@ -402,7 +402,7 @@ $(w,L)\in\overline I_s$ とし，$w\in K_d$ が多安定であるとする．
 \]
 特に $E_U,E_L$ は二次Koszul代数で，行Hilbert級数はそれぞれ
 $(1+t)^n,(1+t)^m$ である．また，両順序で純色の最高次同士の積は非零である．
-この段階では $E_U,E_L$ のFrobenius性は結論しない．
+Frobenius性には，この次元の議論に加えて後述の付値比較を用いる．
 \end{proposition}
 \begin{proof}
 一般点が $I_s$ に入り特殊点が $(w,L)$ となる曲線を取り，
@@ -560,8 +560,73 @@ $(C_c\otimes C_c)R=R$ を満たす．幅 $m+1$ までが最初の $d$ 位置に�
 特殊点でも式\eqref{mix-rel}が得られ，$(w,L)$ は $I_s$ の定義を満たす．
 \end{proof}
 
-\paragraph{この補題群が解決しない点．}
-純色部分のKoszul性とHilbert級数だけでは，最後の対合条件を省けない．
+\begin{theorem}[多安定なKoszul境界の排除]\label{fb-no-boundary}
+$(w,L)\in\overline I_s$ で $w\in K_d$ が多安定ならば，
+$(w,L)\in I_s$ である．特に命題\ref{fb-frobenius-test}の
+純色の最高次数対合は全て自動的に完全となる．
+\end{theorem}
+\begin{proof}
+命題\ref{fb-block-ranks}の曲線と離散付値環を取り，
+$L$ の個数最小の成分だけを残す．一般ファイバーは混合積の最高次テンソルであり，
+特殊ファイバーは補題\ref{fb-minimum}により $w$ と同型である．
+両端で縮約階数と二次性を満たすので，これは固定した二色 $(n,m)$ の
+$Q_d$ 内の模型である．特殊ファイバーがKoszulなら，有限内部次数ごとの
+bar条件の開性から一般ファイバーもKoszulである．
+一般ファイバーは $U,L$ の積分解を持つので，
+補題\ref{col-specialization}により特殊ファイバーでも全順序の積分解と
+両純色部分のFrobenius性が従う．
+命題\ref{fb-frobenius-test}の十分性を適用すればよい．
+\end{proof}
+
+\begin{corollary}[有限エタール性を保証する開集合]\label{fb-finite-etale}
+$\pi:Z\to Q_d$ を射影とし，
+\[
+ D_s=\pi\bigl(\overline I_s\setminus I_s\bigr),\qquad
+ U_s=Q_d\setminus D_s
+\]
+と置く．$D_s$ は閉で，$U_s$ は全ての多安定なKoszul点を含む
+$G_d$ 不変な開集合である．射
+\[
+ \pi_s^{-1}(U_s)\longrightarrow U_s
+\]
+は有限\'etaleである．従って濾過の個数
+$\nu_s(w)=\#(I_s)_w$ は $U_s$ で局所一定であり，
+$\Omega_s\cap U_s$ は $U_s$ の開閉部分である．
+有限型の入力が有効係数体上で与えられていれば，$U_s$ とその有限\'etale射は
+有限消去計算から構成できる．$K_d$ の可構成性を入力しない．
+
+さらに，$w\in Q_d$ の軌道閉包が多安定な $w_0\in K_d$ を含めば，
+$w\in U_s\cap K_d$ であり，$\nu_s(w)=\nu_s(w_0)$ となる．
+\end{corollary}
+\begin{proof}
+$Z$ はGrassmann多様体の積の閉部分なので $Q_d$ 上射影的である．
+$I_s$ は $Z$ の開部分であるから，$\overline I_s\setminus I_s$ は
+$Z$ の閉部分であり，その射影像 $D_s$ は閉である．
+定理\ref{fb-no-boundary}は $D_s$ が多安定なKoszul点を含まないことを示す．
+構成の全条件は位置別基底変更に不変なので，$D_s,U_s$ も不変である．
+
+$U_s$ 上では $I_s$ はその閉包全体に一致するから，射影は固有である．
+命題\ref{ir-etale}により\'etaleかつ準有限なので有限となる
+\cite[Tag 02LS]{StacksMark}．有限\'etale射は有限局所自由であり，
+その階数は幾何学的ファイバーの点数に一致して局所一定である
+\cite[Tag 02K9]{StacksMark}．像は階数が正の部分だから開閉である．
+有限多項式条件による $I_s$ の構成，閉包，閉補集合，射影像を順に計算すれば
+$U_s$ が得られる．この手順は $K_d$ の方程式を求めるものではない．
+
+最後に，$w\notin U_s$ なら不変な閉集合 $D_s$ は
+$Q_d$ 内の軌道閉包も含み，$w_0\in U_s$ と矛盾する．
+各有限bar条件も不変な開条件なので，$w_0\in K_d$ から $w\in K_d$ が従う．
+$U_s$ と軌道閉包との交わりは既約であり，その上の有限\'etale射の階数は
+一定だから，二つの個数が等しい．
+\end{proof}
+
+この結論は任意の $s,m\ge1$ に適用できる．非閉軌道を持つ正則点の
+閉軌道極限が再び $K_d$ に属すか，あるいは不安定な正則点で何が起こるかは，
+この議論には含まれない．また，色分解を持つ全てのKoszul点が
+積分解を持つことは主張していない．積分解を持つ一般点からの特殊化が仮定である．
+
+\paragraph{純色だけを退化させる場合との違い．}
+純色部分のKoszul性とHilbert級数だけでは，完全対合を導けない．
 例えば
 \[
  F_q=\kk\langle x,y\rangle/(x^2,y^2,yx-qxy)
@@ -574,6 +639,6 @@ $q\ne0$ では最高次対合が完全だが，$q=0$ では退化する．
 $\left(\begin{smallmatrix}0&1\\q&0\end{smallmatrix}\right)$ である．
 これは純色条件の論理的な独立性を示すだけであり，
 $I_s$ の境界がKoszulなambientに実在する例を構成したものではない．
-ambientの多安定性・完全対合から純色の完全対合が従うかは，
-上の議論では未解決である．
+定理\ref{fb-no-boundary}では，ambientの正則な色付き模型と
+一般点での積分解を使うことにより，この純色単独の退化を排除している．
 この例の全三次重なりと対合行列は\path{code/verify_closed_boundary_examples.py}で厳密に検算できる．

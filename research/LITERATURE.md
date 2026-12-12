@@ -1,6 +1,14 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.50。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.51。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 色付き積の特殊化と既知のKoszul保存
+
+2026-12-12に一次本文を確認。Pascual Jara, Javier López Peña, Dragoş Ştefan, *Koszul pairs and applications*, J. Noncommut. Geom. 11 (2017), no. 4, 1289–1350, [DOI](https://doi.org/10.4171/JNCG/11-4-3)（JLPS17）。[arXiv:1011.4243v3](https://arxiv.org/pdf/1011.4243v3) §4.15, p.25 と Theorem 4.18, p.26 は、可逆なtwisting・entwining mapと整合条件を入力してKoszul pairの積を構成する。刊行版では §5.15, pp.1325–1326、Theorem 5.18, p.1327 へ番号が変わる。本文の引用はarXiv v3と明記する。
+
+Andrew Conner, Peter Goetz, *The Koszul property for graded twisted tensor products*, J. Algebra 513 (2018), 50–90, [DOI](https://doi.org/10.1016/j.jalgebra.2018.07.030)。既存の書誌キーCG17を保持して刊行情報を補った。[arXiv:1708.02514v2](https://arxiv.org/pdf/1708.02514v2) Theorem 1.1, p.3 は二重次数を保つ可逆なtwisting mapによるKoszul保存を既知結果として引用する。§2.1, pp.4–5 の内部積分解の定義では積写像が既にベクトル空間同型であり、Proposition 2.4, p.7 はそこからtwisting mapを一意に復元する。刊行版の個別定理の頁は未確認。
+
+本稿の col-specialization、col-product-closed は、二項係数型Frobenius候補のDVR族で一般点の積分解をKoszulな特殊点へ延ばす。特殊点の積写像の可逆性・純色Frobenius性を入力しないことが上記保存定理との相違である。純色Koszul複体の整なトーション、交換回数の二次評価、ambientの最高幅の完全対合を用いる。同じ一般閉性定理の既出性は今回の限定した調査では確認できておらず、優先権・新規性は未確定。
 
 ## 固定点商の有限性と閉軌道極限
 
@@ -8,7 +16,7 @@
 
 有限multisectionには The Stacks Project の [01TI](https://stacks.math.columbia.edu/tag/01TI)（準有限部分の開性）、[01TC](https://stacks.math.columbia.edu/tag/01TC)（準有限射と残差体の有限性）、[00IA](https://stacks.math.columbia.edu/tag/00IA)（局所整域を支配する付値環）、[09E8](https://stacks.math.columbia.edu/tag/09E8)（有限分離拡大でのDVRの整閉包と延長）を確認した。曲線の切り出しとReynoldsによる $B^N=\mathcal O$ は本文に証明を置く。
 
-濾過の境界の `fb-minimum`〜`fb-frobenius-test` は、既存の色別積分解、純粋な四次元因子の全倍率での閉性、全安定化群 $H_B$ を具体的に使う。全仮定を含む同一の一般次元の境界条件の既出性は未確定。二生成元の量子外積代数の退化例と二行二列の共役例は一般的方法の限界を示す基本例であり、新しいAS境界の構成ではない。
+濾過の境界の fb-no-boundary、fb-finite-etale は、色付き積の閉性を既存の色別積分解、純粋な四次元因子の全倍率での閉性、全安定化群 $H_B$ と組み合わせる。純色の対合条件は多安定Koszul境界で自動的に成立する。有限エタール性への移行には Stacks の固有準有限射の有限性を使い、この一般原理自体を新規とはしない。二生成元の純色退化例と二行二列の共役例はAS境界の反例ではない。
 
 共同研究 nc-p3 の [固定mainの `split_regular_limits.tex`](https://github.com/uedakazushi/nc-p3/blob/6bdbd874cf0b879f55488399285f676ef0315692/sections/split_regular_limits.tex)（`NCP3SplitLimits26`）の `thm:split-regular-limits` と証明「分解を保つ群の商への延長」を2026-12-12に確認した。可逆な二平面分解とその閉軌道への流入の族について、中心化群の不変式環の有限性と純成分の体積公式から正則特殊化の閉性を示す既存特殊例である。本稿の任意次元・元の一般軌道を保つ模型という結論と、同稿の射影規格化・可逆性・非閉軌道も許す正則特殊点の制御を区別する。この照合からnc-p3の現行仮定を削減したという結論は得ていない。
 
