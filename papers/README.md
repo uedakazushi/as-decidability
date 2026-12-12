@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.61
+2026-12-12 / v0.62
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -17,7 +17,8 @@
 | 素商での集中と片側の有限性 | [素商上の双対](sections/perfect-prime.tex) の prp-comparison、prp-local、prp-concentration、[増大と経路の積](sections/onesided-path.tex) の osp-growth、osp-test、osp-path | 片側Noetherかつ反対側次数付きcoherentで経路の積は非零。片側Noetherのみは未解決 |
 | 両側Noetherな周期表示 | [局所双対と半素性](sections/indexed-semiprime.tex) の is-duality、is-concentration、is-semiprime、[斉次経路の積](sections/indexed-domain.tex) の is-path、is-hyperplane | 両側Noether性そのものは仮定。一般点での自動性、任意の重みへの拡張が残る |
 | 直交射影と半単純代数 | [組紐関係](sections/braid-neighbor.tex) の bn-mixed、bn-regular、[等号の代数](sections/sharp-braid.tex) の sb-rigid、[窓の復元](sections/braid-window.tex) の sb-window、bn-open | 直交性を持たない閉軌道の近傍 |
-| 半安定性の仮定と延長の障害 | [巡回群](sections/braid-chain.tex) の bc-class、bc-sharp、[圧縮](sections/braid-compression.tex) の br-bound、br-half | 窓の前半で最初の不安定性が生じる場合 |
+| 閉軌道の最小周期と全幅を仮定しない切断判定 | [置換族](sections/braid-period.tex) の bp-edge、bp-count と [切断の等号](sections/braid-nonquadratic.tex) の bq-equality、bq-last | 残り三位置以上で二次性を仮定しない判定 |
+| 半安定性の仮定と延長の障害 | [巡回群](sections/braid-chain.tex) の bc-class、bc-sharp、[圧縮](sections/braid-compression.tex) の br-bound、br-half、br-last、br-period | 窓の前半で最初の不安定性が生じる場合 |
 | 切断と一辺からの復元 | [相補切断](sections/complementary-cuts.tex) の cc-orbit、cc-four、cc-product と [色の復元](sections/color-uniqueness.tex) の cu-product、cu-period | 全幅の同時半安定性、閉極限での二次性、幅二の下界の除去 |
 | 一辺の延長の障害 | [低次元への射影](sections/pencil-overlap.tex) の po-bound、po-three | 特殊な射影像、幅二の階数を課さない場合 |
 | 量子点を通る成分と量子点への退化 | [三次重なりの極値](sections/quantum-neighbor.tex) の qn-trace、qn-quantum、qn-open、[二辺と一辺の模型](sections/quantum-incidence.tex) の qi-components、qi-orbit、qi-model | 量子点に会わない交叉と、近傍の外側不安定な候補の認識は残る |

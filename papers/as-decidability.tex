@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.61}
+\date{2026年12月12日\quad v0.62}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -113,6 +113,9 @@ Chen--Liuの方法を素商上の双対と増大の比較により拡張し，
 行列環の判定を繰り返して半安定な窓の存在を決定し，
 存在すればKoszul性と軌道の閉性を得る．
 素数次元では最後の一辺で初めて失敗する例を構成する．
+巡回群上の置換族のindexed同型類と最小周期を決定し，
+全ての正整数を閉軌道の最小周期として実現する．
+特に $d=2^e$，$e\ge4$ で最小周期 $d/8$ を得る．
 また一辺ずつの片側の安定性から準射影商を構成し，
 点対応の両射影のファイバーが一点以下のときに
 二次元部分空間で安定性が破れる候補の有限次数の障害を与える．
@@ -1347,6 +1350,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/braid-window}
 \input{sections/braid-chain}
 \input{sections/braid-compression}
+\input{sections/braid-period}
+\input{sections/braid-nonquadratic}
 \input{sections/point-planes}
 \input{sections/point-hyperplane}
 \input{sections/shear-extension}

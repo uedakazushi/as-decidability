@@ -1,8 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.61。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.62。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 組紐関係、半単純代数と窓の復元
+
+[br-last、br-period](../papers/sections/braid-compression.tex) は本文の重み判定、半安定な隣接辺の一意性、極分解からの帰結であり、追加の分類定理には依存しない。[bp-edge、bp-count](../papers/sections/braid-period.tex) は有限Weyl行列の基底で積の台を比較しており、置換解の同型分類は仮定しない。[bq-equality](../papers/sections/braid-nonquadratic.tex) は部分トレースで等号と接条件を移す。既存の周期構成や量子情報での射影の評価との関係は未調査。
 
 [bn-mixed](../papers/sections/braid-neighbor.tex) と [sb-rigid](../papers/sections/sharp-braid.tex) でのノルム最小化は既出の AKRS20 と片側の重み計算を使う。組紐関係を満たす代数のKoszul性には外部の分類を仮定せず、各内部次数の対称群表現と挿入空間で直接証明した。入出力は位置ごとに異なる対合を許す。ユニタリな対合型解、構造モノイド、対称群表現による既存の正則性・Koszul性の諸判定と新規性を比較する調査は残る。半単純代数による全半安定隣接軌道の記述と接空間、[窓の反復判定](../papers/sections/braid-window.tex) の主張を切り分けて照合する。
 

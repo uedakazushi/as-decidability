@@ -1,0 +1,147 @@
+% !TeX root = ../as-decidability.tex
+\subsection{長い区間での等号と，一つの切断だけを課した分類}
+\label{sec:braid-nonquadratic}
+
+定理\ref{br-last}では $Q_d$ の点を調べた．二次性も全幅の階数も課さず，
+指定した鎖の符号空間に入るテンソルから出発する場合にも，
+残り二位置について半安定なら，一つの切断の最小階数を達成する全軌道が
+定理\ref{sb-rigid}の代数で決まる．そのために長い区間での
+命題\ref{br-bound}の等号を，接条件まで含めて幅三に移す．
+
+\begin{lemma}[長い区間と三次の等号]\label{bq-equality}
+補題\ref{br-moment}の区間を取り，$\dim W=d$ とする．
+$S\subset V\otimes W$ を右側半安定，$\dim S=r$ とする．
+末尾 $k$ 位置での符号射影を $P_k$ とし，$j_k(S)$ を
+その $k$ 位置と $W$ における $\im P_k\otimes W$ と
+末尾二位置に $S$ を入れた空間との交わりの次元とする．
+このとき
+\[
+              j_l(S)\ge\binom d{l+1}
+          \quad\Longleftrightarrow\quad j_2(S)\ge b .
+\]
+半安定部分で両条件の小行列式スキームはともに滑らかで一致する．
+\end{lemma}
+\begin{proof}
+まず $j_2(S)\ge b$ なら，定理\ref{sb-rigid}から
+$W$ の基底を変えて $S$ をノルム最小点にできる．
+$S$ への直交射影を $Q$ とすれば，$I-2Q$ は直前の対合と組紐関係を満たし，
+$\operatorname{Tr}_V Q=s I_W$，$s=(d-1)/2$ である．
+従って $l+1$ 位置に対称群のユニタリ表現ができる．
+最後に加えた対合も第一因子を消す部分トレースは恒等だから，
+定理\ref{bn-regular}の部分トレースの漸化式を常に左端から用いて，
+符号空間の次元 $j_l(S)=\binom d{l+1}$ を得る．
+
+逆向きでは，まず $j_l(S)\ge\binom d{l+1}$ を満たす最小点で考える．
+恒等因子を省略して $T_k=P_k Q P_k$，
+$c_k=(k-1)/(2k)$ と置く．
+$\operatorname{Tr}_{\rm first}$ を各区間の先頭を消す部分トレースとすると，
+$k\ge2$ に対し
+\begin{align}
+ \operatorname{Tr}_{\rm first}T_k
+   &=\frac{(k-1)(d-k)}{k^2} T_{k-1}
+             +\frac1{k^2} P_{k-1}\otimes\operatorname{Tr}_V Q ,
+                  \label{bq-reduce}\\
+ \operatorname{Tr}_{\rm first}(T_k-c_kP_k)
+   &=\frac{(k-1)(d-k)}{k^2}(T_{k-1}-c_{k-1}P_{k-1}). \label{bq-center}
+\end{align}
+実際，第一式は任意の $Q$ について成り立つ．
+$B=I\otimes P_{k-1}$，最初の二位置の対合を $F$ として
+$P_k=B(I-(k-1)F)B/k$ と書く．
+$k=2$ では $\operatorname{Tr}_{\rm first} F=I$ と
+$\operatorname{Tr}_{\rm first}(FQF)=I\otimes\operatorname{Tr}_V Q$ から従う．
+$k\ge3$ でもブロックの正規直交性から
+\[
+ \operatorname{Tr}_{\rm first}\big(F(I\otimes T_{k-1})F\big)
+               = I\otimes\operatorname{Tr}_{\rm first} T_{k-1}
+\]
+となる．右辺を $P_{k-1}$ で挟み，
+$P_{k-1}(I\otimes T_{k-2})P_{k-1}=T_{k-1}$ を使う．
+帰納法により $T_{k-1}$ の係数の分子は
+$d-2(k-1)+(k-2)(d-k+1)=(k-1)(d-k)$ となる．
+第二式は $\operatorname{Tr}_{\rm first}P_k=(d-k+1)P_{k-1}/k$ と
+$\operatorname{Tr}_V Q=sI_W$ を代入して得る．
+
+命題\ref{br-bound}により $j_l(S)=\binom d{l+1}$ である．
+同命題のCauchy--Schwarz不等式の等号から，
+$\im P_l\otimes W$ のうち交わりに直交する部分で $T_l$ はスカラーであり，
+一次のトレースからその値は $c_l$ である．従って
+$(I-Q)(T_l-c_lP_l)=0$ となる．
+式\eqref{bq-center}で $k=2$ まで順に先頭を消すと，
+係数は正で $Q$ の位置は消さないので
+\[
+                       (I-Q)(T_2-c_2P_2)=0.
+\]
+従って $T_2-c_2P_2$ の像は交わりに入り，そこで $1-c_2$ 倍となる．
+トレースを取れば $j_2(S)=b$ である．
+
+ここで最小点への移行では短い区間の交わりが増える可能性があるため，
+長い区間の接条件も短い区間に移す．
+この最小点で $j_l\ge\binom d{l+1}$ の接ベクトルを取り，
+定理\ref{sb-rigid}の証明と同様に，$W$ の軌道接方向を引いた上で
+Grassmann多様体内の実解析的な曲線 $S(t)$ の微分で表す．
+すなわち $Q(t)$ をその直交射影として
+$\operatorname{Tr}_V Q(t)=sI_W+O(t^2)$ とできる．
+このとき式\eqref{bq-center}も $O(t^2)$ の誤差で成り立つ．
+
+$T_l(t)$ を $\im P_l\otimes W$ 上で考える．
+交わりの基底が一次まで持ち上がるので，
+定理\ref{sb-rigid}の接条件の証明と同じく，大きい方の
+$\binom d{l+1}$ 個の固有値は $1-O(t^4)$ である．
+実際，この次元の部分空間で $I-Q(t)$ のノルムが $O(t^2)$ である．
+一方，$T_l(t)$ の跡は一定で，二乗の跡の変化は補題\ref{br-moment}により
+定数倍を除き $\operatorname{tr}((\operatorname{Tr}_V Q(t)-sI_W)^2)=O(t^4)$ である．
+従って $\operatorname{tr}((T_l(t)-c_l I)^2)$ の比較で，
+残りの固有値は全て $c_l+O(t^2)$ となる．
+大きい方の固有空間では $I-Q(t)$ のノルムが $O(t^2)$ だから
+\[
+                   (I-Q(t))(T_l(t)-c_lP_l)=O(t^2).
+\]
+式\eqref{bq-center}で同じ式を $k=2$ に移せる．
+従って元の幅三の交わりの各元 $x$ について
+$(T_2(t)-c_2P_2)x/(1-c_2)$ は $\im P_2\otimes W$ 内の一次までの持上げである．
+これは $j_2\ge b$ の接条件だから，定理\ref{sb-rigid}から元の接ベクトルも
+軌道接方向である．従って長い区間の条件でも最小点では滑らかで軌道は開である．
+任意の半安定な解の軌道閉包はこのような最小点を含むので，元の軌道も
+その軌道に一致する．これで両条件は同じ点集合を持ち，ともに滑らかである．
+\end{proof}
+
+\begin{theorem}[一つの切断の階数と二位置の商]\label{bq-last}
+定理\ref{br-last}の鎖を取り，$l=d-2$，$B=U_{d-2}$，$C=U_{d-1}$ とする．
+$0\ne w\in\im P_l\otimes B\otimes C$ が
+$\mathrm{SL}(B)\times\mathrm{SL}(C)$ 半安定ならば，
+$U_{l-1}\otimes B$ への切断階数は $r$ 以上である．
+階数 $r$ となる射影テンソルの $B,C$ のみの基底変更による軌道は，
+$R_{d-4}$ に対する定理\ref{sb-rigid}の代数の
+$d$ 次元単位的表現の同型類に一対一に対応する．
+全てこの二位置について多安定であり，
+$Q_d$ に属することは表現が既約であることと同値である．
+この場合には $K_d$ に属し，全位置についても多安定である．
+\end{theorem}
+\begin{proof}
+切断像を $S\subset U_{l-1}\otimes B$ とし，$\dim S\le r$ とする．
+$\dim S<r$ または $S$ が右側不安定ならば，
+定理\ref{br-transfer}と同様に，$B$ の非零商 $W$ での
+射影像が $W$ 側半安定で傾き $\mu<s$ となるものを選べる．
+ここで $W=B$ も許す．半安定性より $w$ は $B,C$ の各位置で非退化なので
+$\mu>0$ である．$B$ を $W$ に射影した $w$ の $C$ での切断階数は，
+命題\ref{br-bound}により $\dim W$ 未満となる．
+従って $W^*\subset B^*$ と $C^*$ のある部分空間の次元の和が $d$ より大きく，
+両方からの縮約が零になる．定理\ref{br-last}の重みを使えば半安定性に反する．
+
+従って $\dim S=r$ かつ右側半安定である．$C$ での非退化性と
+命題\ref{br-bound}から $j_l(S)=d$ である．
+補題\ref{bq-equality}と定理\ref{sb-rigid}で $S$ が表現に対応し，
+$w$ は $C^*$ からこの交わりへの同型を与えるので，
+$C$ の基底変更を除いて一意に決まる．
+
+逆に表現に対応する最小点 $S$ を取り，この交わりの正規直交基底 $(v_i)_i$ と
+$C$ の正規直交基底 $(e_i)_i$ により
+$w=d^{-1/2}\sum_i v_i\otimes e_i$ とする．
+$ww^*$ の $C$ を消した部分トレースは幅 $l+1$ の符号射影の $1/d$ 倍である．
+補題\ref{bq-equality}冒頭の左端からの部分トレースを繰り返すと，
+$U_{l-1}\otimes B$ には $S$ への直交射影の $1/r$ 倍が残り，
+$B$ には $I/d$ が残る．$C$ のみを残した部分トレースも $I/d$ だから，
+切断像は指定した $S$ であり，二位置について多安定である．
+最後に $S$ が右側安定なら定理\ref{sb-window}より $w\in K_d$ で全位置について
+多安定であり，右側安定でなければ定理\ref{sb-rigid}から $w\notin Q_d$ である．
+\end{proof}

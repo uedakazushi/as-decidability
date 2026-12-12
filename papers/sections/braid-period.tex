@@ -1,0 +1,97 @@
+% !TeX root = ../as-decidability.tex
+\subsection{巡回群の置換族の同型と非有界な最小周期}
+\label{sec:braid-period}
+
+定理\ref{bc-class}の $\Lambda=\ZZ/d\ZZ$ と $R(a)$ を用いる．
+二因子の基底変更には任意の複素可逆行列を許す．
+
+\begin{theorem}[置換族の一辺の同型判定]\label{bp-edge}
+$1-a^2,1-b^2\in\Lambda^\times$ とする．
+$R(a)$ と $R(b)$ が二因子の基底変更で一致するための必要十分条件は
+\[
+         \gcd(d,a)=\gcd(d,b),\qquad b(b-a)=0\quad\text{in }\Lambda
+\]
+である．一致するときは両因子に同じ基底の置換を施せばよい．
+\end{theorem}
+\begin{proof}
+両辺とも射影の両部分トレースがスカラーなので，
+系\ref{br-period}の極分解の議論により，辺の同型があれば
+ユニタリ行列 $g,h$ で
+\[
+                 F(b)=(g\otimes h)F(a)(g\otimes h)^*
+\]
+と書ける．ここで直交射影はその像だけで決まることを使った．
+
+$x=(r,s)\in\Lambda^2$ について $W_x e_j=\omega^{sj}e_{j+r}$ と置く．
+$\omega$ は原始 $d$ 乗根である．これらは行列環の基底で，
+$W_x W_y$ は $W_{x+y}$ の非零倍率である．
+$C_a=\operatorname{diag}(1-a^2,1)$ と書くと
+\[
+            F(a)(W_x\otimes I)F(a)=W_{ax}\otimes W_{C_a x}.
+\]
+実際，第一添字への $r$ の加算は両添字への $ar,(1-a^2)r$ の
+加算に移り，位相の指数は入力 $(i,j)$ に対し $s(ai+j)$ となる．
+
+$gW_xg^*=\sum_z c_z W_z$ と展開すると
+\[
+       \sum_z c_z W_{bz}\otimes W_{C_b z}
+              =gW_{ax}g^*\otimes hW_{C_a x}h^* .
+\]
+$C_b$ は可逆なので左辺の第二因子は全て独立である．
+従って $c_z\ne0$ となる全ての $z$ で $bz$ は同一で，
+$gW_{ax}g^*$ は $W_{bz}$ の非零倍率である．
+$x$ を動かすと全ての $z$ が一度は現れるので，
+$|a\Lambda|^2=|b\Lambda|^2$ が両側の第一因子の線型包の次元から従う．
+これで最大公約数の一致を得る．
+
+さらに $K=\ker(b:\Lambda^2\to\Lambda^2)$ とすれば，
+$c_z\ne0$ のとき $gW_xg^*$ の台は $z+K$ に含まれる．
+その $a$ 乗（非負の整数代表を使う）の台は $az+K$ に含まれ，
+この冪は $gW_{ax}g^*$ の非零倍率である．従って $bz\in az+K$ である．
+これが全ての $z$ で成立するから $b(b-a)=0$ となる．
+
+逆に $k=\gcd(d,a)=\gcd(d,b)$，$m=d/k$ とし，$b=ca$ を満たす
+$m$ と互いに素な整数 $c$ を取る．$b(b-a)=0$ は $m\mid k(c-1)$ を意味する．
+そこで添字の置換を
+\[
+      f(i+kt)=i+kct\pmod d\qquad(0\le i<k,\ t\in\ZZ/m\ZZ)
+\]
+とすれば，$f(x)\equiv x\bmod m$ であり，
+$f(y+ax)=f(y)+bx=f(y)+b f(x)$ となる．
+$A(a)$ の出力は $(y+ax,x-a(y+ax))$ だから，
+この式を二回使うと $(f,f)A(a)=A(b)(f,f)$ を得る．
+\end{proof}
+
+\begin{corollary}[同型類数と最小周期]\label{bp-count}
+$d\ge4$ とし，定理\ref{bc-class}の冪零係数から得る閉軌道を取る．
+$k=\gcd(d,a)$ を固定し，$m=d/k$ とする．
+存在条件は $k\mid d$ かつ $d$ の全ての素因子が $k$ を割ることである．
+このとき，この族のindexed同型類数と各点の最小周期はそれぞれ
+\[
+        \varphi\!\left(\frac{m}{\gcd(m,k)}\right),
+        \qquad p=\frac{d}{\gcd(d,k^3)}
+                =\frac{d}{\gcd(d,a^3)} .
+\]
+ここで $\varphi$ はEuler関数で $\varphi(1)=1$ とする．
+移動も同一視した個数は上の同型類数を $p$ で割った値である．
+\end{corollary}
+\begin{proof}
+最初の条件は冪零性による．系\ref{br-period}の証明と同じく，
+一辺の同型はこの族の窓のindexed同型に延びる．
+$a=k\alpha$ と書けば $\alpha$ は法 $m$ の単元であり，
+定理\ref{bp-edge}により，分類には $\alpha$ を法 $m/\gcd(m,k)$ で
+取ればよい．この法での全ての単元は中国剰余定理により法 $m$ の単元から来る．
+次に $j$ 移動の係数は $b=a/(1+ja)$ で，
+\[
+                b(b-a)=-ja^3/(1+ja)^2 .
+\]
+従って最初に辺の同型が生じる正整数は表示した $p$ であり，
+系\ref{br-period}から結論を得る．移動で $k$ は変わらず，
+移動軌道の大きさは全て $p$ なので最後の個数も従う．
+\end{proof}
+
+特に任意の $p\ge2$ に対し，その相異なる素因子の積を $k$ とすると，
+$d=pk^3$，$a=k$ が最小周期 $p$ の多安定なKoszul AS正則例を与える．
+$d=2^e$，$e\ge4$ なら $a=2$ によって周期 $d/8$ を得る．
+従って全ての多安定な正則点の最小周期を $o(d)$ で一様に抑えることはできない．
+これは $d$ 周期性による上界の増大の次数を確定する．
