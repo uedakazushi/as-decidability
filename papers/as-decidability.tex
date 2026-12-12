@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.39}
+\date{2026年12月12日\quad v0.40}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,6 +43,13 @@ Koszul locus $K_d$の可構成性，開性，一様有限内部次数による�
 有効に列挙できる可構成な十分条件が全Koszul点を覆えば，
 有限次数の反証明書と合わせて認識次数を探索できる．
 この全対象被覆と$d$に関する有効性を，個別の十分条件や固定次元のcutoffと区別する．
+
+一方，$K_d$の既約成分の閉包と連結分割は，開性を仮定せず有限段階で安定する．
+全成分の認証は提案した各閉包上の正例とその和の外の一つの有限次数検査に，
+連結分割は各ブロックの全域木とブロック間の有限次数検査に帰着する．
+量子多項式環の近傍では共鳴重みの支持に関する仮定の下で
+全indexed候補の完備局所環を決定する．任意の$d\ge5$で，
+量子多項式成分に交わる二つの異なる大域成分を得る．
 
 全次数の完全性を有限化する方法として，相対二次双対が基底上
 strongly right Noetherianなら，一般平坦性による有限層別化と
@@ -130,6 +137,23 @@ Kemperの構成的Rosenlicht定理\cite{Kemper07}により全軌道を
 有限個の幾何学的商で分類できる（定理\ref{thm:fd-orbits}）。
 ここで得られるのはindexed同型類の集合の分類であり、
 無標識$\ZZ$代数の全自己同型を記録するモジュライstackとの同値ではない。
+
+\paragraph{成分の完全性と連結性．}
+全対象の認識に先立って，成分をどこまで決定できるだろうか．
+$Q_d$の既約成分が$K_d$に残るのは，その生成点がKoszulである場合，
+同値にその上のただ一点でもKoszulである場合である．
+定理\ref{cr-irreducible}は既約成分の閉包のリストの完全性を，
+定理\ref{cr-connected}はその連結分割を有限に認証する．
+生成点が非Koszulなら，その反証は必ず有限次数で得られる．正の認証を一様に得る問題は，
+全点から有限個の生成点へ縮小する（系\ref{cr-effective}）．
+命題\ref{cr-specialization}では，交叉の閉包上の特殊化を使う十分条件を与える．
+
+定理\ref{qc-chart}では三次の重なりを始点ごとに比較し，
+有限個の文字の等式から，全点がKoszulである開近傍を構成する．
+定理\ref{qc-global}で得る量子多項式成分の次元を$D$とすると，
+$d\ge5$ではこれに交わる二成分はそれぞれ次元$D-d+4$，
+各交叉に得る成分は次元$D-d+3$である．
+これは全成分の個数や連結性を決定したものではない．
 
 \paragraph{相対有限性と共通開近傍．}
 全次数条件を有限化する一般原理は，定理\ref{thm:sno-koszul-open}と
@@ -929,6 +953,20 @@ Theorem~8.3.1は既知Koszul点から生成点への伝播を扱う．
 これらの通常graded代数のモジュライと、
 本稿のindexed $\ZZ$代数の同型類の集合は区別する。
 
+IngallsのCorollary~9.3は稠密性から部分空間の既約成分を得る．
+共同研究の四次元indexed候補にも生成点判定と可構成な被覆の有限検査がある
+\cite{NCP3Components26}．そこでは四面値の単一重複における二枝とその交叉も決定されており
+（同研究の\path{thm:quantum-simple-wall-full-germ}），
+本稿の四次元での次元数はこれと一致する．本稿では任意次元の全リストの完全性，
+交叉と連結分割の停止条件までを扱う．
+Matviichuk--Pym--Schedler\cite[Lemma~2.5, Theorem~A]{MPS24}は
+通常の$q$対称代数で，非負位置における文字の値が全て$1$という
+Hochschild重みを計算し，所定の一般性の下で非トーリック変形を同時に構成する．
+本稿では始点依存の係数を許すため，この値が互いに等しいという条件が現れる．
+さらに支持条件\eqref{qc-separated}の下で，トーリック母数との混合障害を含む
+局所方程式の十分性と必要性を示す．既知の変形族との重複および
+成分認識を含む各定式化の独立の新規性は未確定である．
+
 中心上有限な非可換代数の線型方程式を可換syzygy計算へ帰着する方針は，
 M\aa nsson\cite{Mansson99}の既存研究にも現れる．確認したのは著者所属機関の
 書誌と要旨であり，その本文との定理単位の重複は未確認である．
@@ -1029,6 +1067,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 
 \input{sections/finite-model}
 \input{sections/finite-detection}
+\input{sections/component-recognition}
+\input{sections/quantum-components}
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}
@@ -1279,6 +1319,16 @@ $K_d\subset Q_d$を有効可構成に記述することである．
 固定$d$でのcutoffの存在，$d$からcutoffを計算する一様な算法，
 代数的係数を持つ個別入力の判定は区別する．
 本稿の追加仮定付き認識定理と低次元の応用は，この全対象の主問題の解決ではない．
+
+\subsection{成分の生成点での残余判定}
+
+$Q_d$とその二重交叉の成分に限定しても，系\ref{cr-effective}の正の半判定法を
+一様に構成する問題が残る．既認証族との実交叉，水平閉包上の特殊点，
+量子多項式環での式\eqref{qc-separated}を順に利用できる．
+いずれにも入らない成分について，有限bar障害を探すのと並行して，
+境界でFrobenius性を失っても二項係数型とKoszul性を保つ模型があるかを問う．
+負位置と正位置が重なる共鳴では，三次の重なりに補正の積が現れ得るため，
+定理\ref{qc-chart}の積の方程式だけで十分とは限らない．
 
 \subsection{共通開近傍を与える一般原理}
 

@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.39
+2026-12-12 / v0.40
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -10,6 +10,8 @@
 | --- | --- | --- |
 | 有限候補とindexed同型 | [有限テンソル模型](sections/finite-model.tex)：`prop:quadratic-finite-test`、`thm:tensor-orbit-classification` | 候補の有限表示からKoszul性は従わない |
 | 可構成性・有限cutoff・有効分類の接続 | [有限認識](sections/finite-detection.tex)：`thm:fd-scheme`、`cor:fd-effective`、`prop:fd-certificates`、`thm:fd-orbits` | 各dの存在、一様算法、個別入力の判定を区別する。証明書の全対象被覆は未証明 |
+| 成分の閉包・連結分割と交叉 | [成分認識](sections/component-recognition.tex) の `cr-irreducible`、`cr-connected`、`cr-effective`、`cr-specialization` | 有限段階での安定化は無条件。正例探索の一様停止は未完 |
+| 量子多項式環の全indexed変形 | [量子成分](sections/quantum-components.tex) の `qc-chart`、`qc-branches`、`qc-global`。検算は `python3 code/verify_quantum_components.py` | 支持分離の仮定外、他成分の全被覆。形式枝だけから大域相異性を結論しない |
 | 全次数を共通の開部分で制御する十分条件 | [相対strongly Noetherian性](sections/strong-noetherian-openness.tex)と[相対ホモロジー・基底変換](sections/koszul-homology-openness.tex) | 相対ホモロジー有限生成と同時平坦性を一般候補で得る。fiber、stalk、単一開近傍を区別する |
 | 正規切断と独立な商の認証 | [正規拡大](sections/normal-extensions.tex)、[indexed版](sections/indexed-normal-extensions.tex)、[高次切断](sections/higher-normal-indexed.tex)、[逐次認識](sections/sequential-normal-recognition.tex)、[K₂証明書](sections/finite-k2-certificates.tex) | 最終商のKoszul性・K₂性・全Hilbert級数の独立認証。二次切断の周期制約を残す |
 | 中心模型と局所認識 | [中心加群](sections/central-module-certificates.tex)、[indexed模型](sections/indexed-central-certificates.tex)、[導分評価](sections/euler-central-recognition.tex)、[相対中心](sections/relative-centre-open.tex) | 固定次数型の認証を全対象被覆と区別し、中心上非有限な対象も扱う |
