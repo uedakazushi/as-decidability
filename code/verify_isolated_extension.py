@@ -103,3 +103,17 @@ x = s.Matrix([1-(1-i)*(1-l), 1])
 L = K(x, I)-K(I, x)*D
 check(L-u*L[0, :])
 print("The Y-relation can be replaced by a central letter times x.")
+
+# Both kinds of inhomogeneous corrections and the four possible multipliers.
+E = (1-l)*s.Matrix([[1+i, 1-i], [-1-i, 1-i]])/2
+check(K(F, I)*K(I, F)*K(u, I)-K(I, u)*E)
+for H, rel, roots in ((D, u, (1, l**2)), (E, v, (1, (1-l)**2))):
+    unit(H[1, 0])
+    unit(roots[1]-1)
+    for a in roots:
+        w = s.Matrix([a-H[1, 1], H[1, 0]])
+        check(H*w-a*w)
+        L = a*K(w, I)-K(I, w)*H
+        check(L-rel*L[0, :])
+assert reduce(l*(1-l)) == 1
+print("Both corrections work at q = 1, -1, l, -l.")

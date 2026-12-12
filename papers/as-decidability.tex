@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.46}
+\date{2026年12月12日\quad v0.47}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -57,7 +57,7 @@ $d$が$23$以上の素数なら，全量子点を含む開部分で一周期表�
 $\log N_d\ge 2d\log d-2d\log\log d-O(d)$を示す．
 さらに，四次元の孤立した二平面分解の例を用い，$d\ge5$では
 量子点を含まない成分を少なくとも$N_{d-4}$個構成する．
-これらも一つの点を共有する．さらに同じ因子を複数使い，$N_0=1$として
+これらも一つの点を共有する．同じ因子を複数使い，$N_0=1$として
 全成分数の下界$\sum_{s=0}^{\lfloor d/4\rfloor}N_{d-4s}$を得る．証明には多重次数による積分解，
 一般の捩りでの全始点の変形の消滅と，部分代数の特殊化を用いる．
 この積の近傍の全成分を残りの代数と可換な自己同型の組から認識する．
@@ -70,6 +70,9 @@ $d=4s$では，四次元因子だけを使う族は全ての交換倍率を合�
 交換倍率の族の上で判定でき，その神経は錐になる．これにより全ての$d\ge4$で$K_d$は非連結であり，
 特に$d=4s+3$，$s\ge1$で連結成分数は
 $1+\binom{s+15}{15}-\binom{s+3}{3}$以上である．
+$d=4s+1$の可約な連結成分では全点が一周期表示を持ち，同型類と既約成分を
+固定した一因子のPBW変形と整数行列によって決定できる．
+$s\ge2$ならこの中に少なくとも$\binom{s+8}{8}$個の既約成分がある．
 
 全次数の完全性を有限化する方法として，相対二次双対が基底上
 strongly right Noetherianなら，一般平坦性による有限層別化と
@@ -255,8 +258,18 @@ $d=4s+1$では対応する既約成分の全点を同様に決定できるが，
 連結性には一つの既約成分から全ての成分への辺だけで足りる．
 最適な旗とノルム最小化\cite{KempfFlag,AKRS20}を用いた積の判定と，
 純色の次元を制限しない付値比較を組み合わせる．
+量子窓に退化する部分の四次元での閉性は\cite{NCP3QuantumClosure}で既に証明されている．
 二文字と三文字の表示の分離では，ホモロジー行列式\cite{MS15hdet}と
 通常の行列式の比を用いる．これらは未認識の成分に対するKoszul判定を要しない．
+
+\paragraph{可約な連結成分の全点の同型分類．}
+$d=4s+1$では，正規な一次の直線列を一意に回復し，これを中心化する．
+これにより，成分内の全indexed同型類が通常のPBW変形の
+フィルター付き同型類になる（定理\ref{one-pbw}）．
+三次の判定自体は\cite{Bergman78,BG94pbw}の範囲である．
+補題\ref{pbw-split}では平行移動後の全ての補正が一因子ごとに分かれることを示す．
+定理\ref{one-space}はその表示による既約成分と交叉の計算を正当化し，
+定理\ref{one-many}は多数の成分をその交叉条件とともに構成する．
 
 \paragraph{相対有限性と共通開近傍．}
 全次数条件を有限化する一般原理は，定理\ref{thm:sno-koszul-open}と
@@ -1195,6 +1208,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/product-stability}
 \input{sections/filtered-limits}
 \input{sections/residual-components}
+\input{sections/one-letter-pbw}
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}

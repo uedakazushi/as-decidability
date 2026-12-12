@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.46。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.47。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 中心化とPBW変形の使い分け
+
+2026-12-12確認。Braverman–Gaitsgory, [Poincaré–Birkhoff–Witt theorem for quadratic algebras of Koszul type](https://arxiv.org/pdf/hep-th/9411113) §§0.4–0.5 の条件 (I),(J) と主定理は、Koszulな斉次二次代数に対する非斉次二次関係のPBW判定を与える。本稿の一因子では斉次代数が二次PBWなので Bergman の Diamond Lemma で直接検査する。一般のPBW判定やRees構成と、正規直線の復元・因子をまたぐ補正の消去・成分の閉性の降下を区別する。後者の一式と組合せ的下界の優先性は未確認。
+
+共同研究 nc-p3 [量子窓への流入の閉性](https://github.com/uedakazushi/nc-p3/blob/743daa9cb099e03c5804d41a2cd1decea1a7c106/sections/quantum_regular_closure.tex) の `thm:quantum-regular-closure` は四次元の量子窓について、正重みの補正のある場合も正則特殊化で閉じることを既に証明している。`good-order` は純色を任意の大きさの積とし、色ごとのKoszul複体を使って任意次元へ広げる。`filt-limit` と `filt-nerve` は一つの有限次数による判定と全交叉の縮約を導く。
 
 ## 閉軌道とホモロジー行列式
 

@@ -1,5 +1,5 @@
 """Independent small checks for the labels in the residual component theorem."""
-from itertools import combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import comb
 
 # Exponents for diag(1,-i,-1) in powers of -i.
@@ -25,3 +25,27 @@ for s in range(1, 7):
             for p in combinations_with_replacement(range(16), s))
     assert c == comb(s+15, 15) - comb(s+3, 3)
     print("s, b_s, c_s:", s, b, c)
+
+# For s=2, compare the incidence formula to literal simultaneous placements.
+labels = list(combinations_with_replacement(range(9), 2))
+assert len(labels) == 45
+
+
+def placements(pair):
+    # 0 is an empty slot, 1,...,8 carry a direction and one of four values.
+    values = tuple((t+1)//2 for t in pair)
+    return {p for p in product(range(1, 5), repeat=2)
+            if any(all(not a or a == b for a, b in zip(v, p))
+                   for v in permutations(values))}
+
+
+spaces = {p: placements(p) for p in labels}
+for size in (2, 3):
+    possible = 0
+    for family in combinations(labels, size):
+        counts = [max(sum((x+1)//2 == a for x in p) for p in family)
+                  for a in range(1, 5)]
+        meet = bool(set.intersection(*(spaces[p] for p in family)))
+        assert meet == (sum(counts) <= 2)
+        possible += meet
+    print("s=2, size, nonempty intersections:", size, possible)
