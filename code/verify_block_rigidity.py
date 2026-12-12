@@ -63,6 +63,31 @@ for j in (0, 1):
     assert len(pivots(rows)) == 8
     print('contraction 4, change of color 8', j)
 
+# Two independent replacements of a letter by a quadratic expression
+# in the four mixed relations, modulo the degree-three relations.
+b2, _ = quot(2)
+_, red = quot(3)
+for a in range(-1, 3):
+    rows = []
+    for side in (0, 1):
+        for x in range(4):
+            for y in b2:
+                # The added number of Y letters is a.
+                if y // 8 + (y % 4) // 2 - x // 2 != a:
+                    continue
+                o = {}
+                for i, r in enumerate(S):
+                    for k, b in r.items():
+                        if divmod(k, 4)[side] != x:
+                            continue
+                        word = (k // 4) * 16 + y if side else y * 4 + k % 4
+                        for v, h in red(word).items():
+                            o[i, v] = (o.get((i, v), 0) + b * h) % P
+                rows.append({k: v for k, v in o.items() if v})
+    rank = len(pivots(rows))
+    assert (len(rows), rank) == ((28, 20) if a in (0, 1) else (12, 12))
+    print("quadratic replacement", 1 - a, a, len(rows), rank)
+
 # Independently compare the six quadratic relations to the characteristic
 # zero presentation, reduced at e=17, i=33. See verify_isolated_extension.py.
 def compare_model():
@@ -72,6 +97,8 @@ def compare_model():
         a, b = reduce(x).subs({e: 17, i: 33}).as_numer_denom()
         return int(a)*pow(int(b), -1, P) % P
 
+    from verify_isolated_extension import b as bell_b, c as bell_c
+    assert [residue(t)**2 % P for t in (bell_b, bell_c, e)] == [80, 100, 71]
     assert modulus.subs(e, 17) % P == (33*33 + 1) % P == 0
     model = []
     for j, matrix in enumerate((RX, RY)):

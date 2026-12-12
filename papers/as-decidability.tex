@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.45}
+\date{2026年12月12日\quad v0.46}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -64,6 +64,12 @@ $\log N_d\ge 2d\log d-2d\log\log d-O(d)$を示す．
 $d=4s$では，四次元因子だけを使う族は全ての交換倍率を合わせて
 滑らかな一つの既約かつ連結な成分をなす．一方，$d=4s+1$で一文字を加えると，
 対応する既約成分に別の成分が接続する．
+交換倍率の族に退化する全点について，付値の比較により連結成分かどうかを
+有限判定する．四次元因子と残りの通常表示の混合積の近傍では，全ての有限bar検査を
+残りの因子に帰着する．認識した連結成分では，既約成分の多重交叉を
+交換倍率の族の上で判定でき，その神経は錐になる．これにより全ての$d\ge4$で$K_d$は非連結であり，
+特に$d=4s+3$，$s\ge1$で連結成分数は
+$1+\binom{s+15}{15}-\binom{s+3}{3}$以上である．
 
 全次数の完全性を有限化する方法として，相対二次双対が基底上
 strongly right Noetherianなら，一般平坦性による有限層別化と
@@ -237,7 +243,20 @@ $d=4s$では，一つの滑らかな連結成分の全点と全indexed同型類�
 （定理\ref{kun-clopen}，系\ref{kun-class}）．
 $d=4s+1$では対応する既約成分の全点を同様に決定できるが，
 中心変数を使う変形で別の成分に移れる（定理\ref{be-central}，\ref{kun-one}）．
-これらは未認識の成分に対するKoszul判定を要しない．
+この現象を含めて，$d\ge4$の全てで行列式点を含まない連結成分を有限認識する
+（定理\ref{res-components}）．特に$d=4s+1$で得る連結成分は可約である．
+積そのものから，積に退化する全候補に範囲を広げることが鍵になる．
+命題\ref{ht-filter}は残りの因子の次元，Koszul性，自己同型の半単純性を問わず，
+積の近傍の有限検査を全てこの因子に帰着する．
+
+定理\ref{filt-limit}は，閉軌道と極大トーラスについての仮定の下で，
+固定した色付き積の全交換倍率に退化する部分が一つの連結成分をなすかを有限判定する．
+系\ref{filt-nerve}から，この部分内の任意の多重交叉は元の積の族に戻して判定できる．
+連結性には一つの既約成分から全ての成分への辺だけで足りる．
+最適な旗とノルム最小化\cite{KempfFlag,AKRS20}を用いた積の判定と，
+純色の次元を制限しない付値比較を組み合わせる．
+二文字と三文字の表示の分離では，ホモロジー行列式\cite{MS15hdet}と
+通常の行列式の比を用いる．これらは未認識の成分に対するKoszul判定を要しない．
 
 \paragraph{相対有限性と共通開近傍．}
 全次数条件を有限化する一般原理は，定理\ref{thm:sno-koszul-open}と
@@ -1172,6 +1191,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/path-valuations}
 \input{sections/isolated-extension}
 \input{sections/isolated-connected}
+\input{sections/filtered-reduction}
+\input{sections/product-stability}
+\input{sections/filtered-limits}
+\input{sections/residual-components}
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}
@@ -1425,7 +1448,10 @@ $K_d\subset Q_d$を有効可構成に記述することである．
 
 \subsection{成分の生成点での残余判定}
 
-$Q_d$とその二重交叉の成分に限定しても，系\ref{cr-effective}の正の半判定法を
+定理\ref{res-components}の各連結成分は残りの判定から丸ごと除ける．
+一般の積については命題\ref{good-order}で必要となる純色の共通格子を
+どの範囲で得られるかが問題となる．
+$Q_d$の既約成分とその二重交叉の成分に限定しても，系\ref{cr-effective}の正の半判定法を
 一様に構成する問題が残る．既認証族との実交叉，水平閉包上の特殊点，
 定理\ref{qc-pointed}の有効な開部分を順に利用できる．
 いずれにも入らない成分について，有限bar障害を探すのと並行して，

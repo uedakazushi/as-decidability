@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.45
+**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.46
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -9,6 +9,22 @@
 **課題の採否。** 特定次元にしか成り立たず一般化につながらないことが確定した課題は追求しない。一般化可能性が未確定の低次元実験は、任意dで目指す候補命題、有限の検証範囲、継続・停止条件を先に明記して行う。個別層の分類や最適cutoffの決定を単独の次課題にしない。既存の有効な証明・反例・再現入力は、一般原理の検証と方法の限界を理解する資産として保持する。
 
 ## 一般次元の成分認識
+
+**全ての d≥4 で K_d は非連結である。** [定理24.4](papers/sections/residual-components.tex) は、行列式点を含む成分から分離した連結成分を全点まで有限認識する。d=4s+m、s≥1、0≤m≤3 とする。四次元因子には共同研究 nc-p3 の孤立例を用いる。以下は総数の下界で、他の連結成分の有無は残る。
+
+$$
+ b_s=\tfrac12\left(\binom{s+3}{3}+\mathbf1_{2\mid s}(s/2+1)\right),\qquad
+ c_s=\binom{s+15}{15}-\binom{s+3}{3}.
+$$
+
+| m | 連結成分数の下界 | s=1 の下界 | 行列式点から分離した成分を決めるデータ |
+|---|---:|---:|---|
+| 0 | 2 | 2 | 積自身の全倍率 |
+| 1 | 2 | 2 | 一文字を加えた積に退化する全候補。一つの可約な連結成分 |
+| 2 | 1+b_s | 3 | 符号の対の多重集合を同時反転で割る |
+| 3 | 1+c_s | 13 | 四乗根の対の多重集合で奇数の指数が少なくとも一つ |
+
+[混合積の近傍](papers/sections/filtered-reduction.tex)では残りの因子の次元と交換行列の半単純性を問わず、内部次数ごとの検査を残りの通常表示に帰着する。[積の安定性](papers/sections/product-stability.tex)で閉軌道を調べ、[交換倍率の族への退化](papers/sections/filtered-limits.tex)で開性と正則特殊化を結ぶ。`filt-limit` は純色のPBW性を仮定せず、閉軌道と極大トーラスを持つ指定した積について連結成分となる必要十分条件を有限判定する。認識した各連結成分内では多重交叉の神経は錐で、元の積の族で全ての交叉を判定できる。
 
 **既約成分の閉包と連結分割は、全点のKoszul認識に先立って有限段階で安定する。** [成分の有限認識](papers/sections/component-recognition.tex)では、Q_d内で相互に包含のない既約閉集合 Y₁,…,Yₛ が正しい一覧である必要十分条件を、各 Yᵢ 上の正例一つと、和の外側がある有限 bar 段階で空になることに分けた。全 Q_d の既約分解も省ける。連結分割には各ブロック内の全域木と、ブロック間の交叉の一括排除で足りる。証人が多重交叉にあれば一度に複数の辺を認証できる。成分をまたぐ交叉は必ず K_d 内で取る。閉包だけの交叉では足りない。
 
@@ -29,11 +45,11 @@ $$
 \#\operatorname{Irr}(K_d)\ \ge\ \sum_{s=0}^{\lfloor d/4\rfloor}N_{d-4s}.
 $$
 
-各一覧の内部の連結性は共通点一つで決まる。全一覧間の接続は未解決だが、次の二つの場合は区別できる。s を最大にすれば m≤3 なので、全ての d≥4 で量子点を含まない成分上にKoszul開近傍が得られる。`nt-cross` は近傍で残りの因子を取り出し、全ての有限bar検査とKoszul性を m 文字に帰着する。小さい成分の交叉は対応する大きい成分の和の交叉へ持ち上がる。
+この和への加算分は m=0 で s≥3 なら 1、それ以外の m=0 では 0、m=1,2,3 でそれぞれ 1, b_s−1, c_s が保証される。各一覧の内部の連結性は共通点一つで決まる。全一覧間の接続の決定はなお未解決である。s を最大にすれば m≤3 なので、全ての d≥4 で量子点を含まない成分上にKoszul開近傍が得られる。`nt-cross` は近傍で残りの因子を取り出し、全ての有限bar検査とKoszul性を m 文字に帰着する。小さい成分の交叉は対応する大きい成分の和の交叉へ持ち上がる。
 
-**一つの連結成分を全点まで決定。** d=4s のとき、四次元因子だけの積を全交換倍率・全基底変更にわたり動かした集合は、K_d で開かつ閉の滑らかな既約成分である。indexed同型類は次元 (s−1)(2s−1) のトーラスを因子の置換で割った集合となる。従って K_d は少なくとも二つの連結成分を持つ。d=4s+1 でも一文字を足した積の既約成分の全AS点を決定したが、捩らない積で[別の成分への変形](papers/sections/isolated-extension.tex)がある。[経路格子の付値](papers/sections/path-valuations.tex)と[全倍率での変形](papers/sections/isolated-connected.tex)を併用する。
+**四次元因子だけの積と一文字の拡大。** d=4s のとき、四次元因子だけの積を全交換倍率・全基底変更にわたり動かした集合は、K_d で開かつ閉の滑らかな既約成分である。indexed同型類は次元 (s−1)(2s−1) のトーラスを因子の置換で割った集合となる。従って K_d は少なくとも二つの連結成分を持つ。d=4s+1 でも一文字を足した積の既約成分の全AS点を決定したが、捩らない積で[別の成分への変形](papers/sections/isolated-extension.tex)がある。[経路格子の付値](papers/sections/path-valuations.tex)と[全倍率での変形](papers/sections/isolated-connected.tex)を併用する。
 
-**生成点が小さい交叉にとどまる場合。** [混合関係の決定](papers/sections/mixed-relations.tex)で、各一覧の全成分を m 文字の通常表示と可換な自己同型の組から求める。m≥4 では[Poisson構造と可換な対称性の錐](papers/sections/poisson-symmetries.tex)が形式枝を与える。m=4、s≥2 では六成分すべての交叉に残りの代数が入る追加成分を得た。上の全既約成分数の下界は 4 の倍数 d≥12 でさらに 1 増える。追加成分には明示的なKoszul族が稠密に入る。
+**生成点が小さい交叉にとどまる場合。** [混合関係の決定](papers/sections/mixed-relations.tex)で、各一覧の全成分を m 文字の通常表示と可換な自己同型の組から求める。m≥4 では[Poisson構造と可換な対称性の錐](papers/sections/poisson-symmetries.tex)が形式枝を与える。m=4、s≥2 では六成分すべての交叉に残りの代数が入る追加成分を得た。これが上記 m=0 の加算分である。追加成分には明示的なKoszul族が稠密に入る。
 
 **生成点・交叉の判定。** [安定化群](papers/sections/torus-projection.tex)は一つの位置に忠実に作用し、純テンソル関係がない最大階数の候補は量子点になる。[色別の積分解](papers/sections/color-product.tex)を持つ候補では全ての内部次数でbar検査が各色に帰着する。[変形複体](papers/sections/color-deformation.tex)は、色の分解を全候補の開近傍へ広げられることを有限行列で認証する。量子点への特殊化は[部分空間と最高次直線の閉条件](papers/sections/product-exclusion.tex)で排除する。
 
@@ -405,7 +421,7 @@ $$
 
 ### 孤立因子の積とその変形
 
-`python3 -B code/verify_block_rigidity.py` は [孤立例の関係式](code/verify_isolated_extension.py)をSymPyで検査し、[次数一・二の階数](code/verify_block_rigidity.py)を標数109で検査する。前者だけなら `python3 -B code/verify_isolated_extension.py`。孤立例の全体の出典と各計算の役割は [LITERATURE](research/LITERATURE.md) と [VALIDATION](research/VALIDATION.md) を参照。
+`python3 -B code/verify_block_rigidity.py` は [孤立例の関係式](code/verify_isolated_extension.py)をSymPyで検査し、[次数一・二の階数](code/verify_block_rigidity.py)を標数109で検査する。前者だけなら `python3 -B code/verify_isolated_extension.py`。二次式への置換の階数も `verify_block_rigidity.py` で調べる。`python3 -B code/verify_residual_components.py` は七語の巡回と s≤6 のラベル数を検算する。孤立例の全体の出典と各計算の役割は [LITERATURE](research/LITERATURE.md) と [VALIDATION](research/VALIDATION.md) を参照。
 
 ### 任意の一定差分の二重二次曲線への全通常graded持上げの判定
 

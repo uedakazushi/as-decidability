@@ -1,6 +1,14 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.45。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.46。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 閉軌道とホモロジー行列式
+
+2026-12-12確認。Mori–Smith, [m-Koszul Artin-Schelter regular algebras](https://arxiv.org/pdf/1502.06015) Theorem 3.3 は最高次直線の倍率を homological determinant と同定する。Theorem 7.2 の特別な三次元の例外も参照。ここでは通常表示かつKoszulな残りの因子についてこの解釈を用いる。`ht-character` の位数の上界は本稿の指標等式と整数小行列式から得る。三文字の具体的な七語の計算、開閉性、置換による同一視は本文で行う。
+
+Kempf, [Instability in invariant theory](https://arxiv.org/pdf/1807.02890) Theorem 6 は初期原稿の転記版の番号。Améndola–Kohn–Reichenbach–Seigal, [Invariant theory and scaling algorithms for maximum likelihood estimation](https://arxiv.org/pdf/2003.13662) Theorem 2.2 のノルムと閉軌道の判定も参照。`st-flag` と `st-block` では必要な形を複素数上で論証しており、一般の不変式論を本研究の新規結果としない。
+
+共同研究 nc-p3 の [全窓の半安定性](https://github.com/uedakazushi/nc-p3/blob/0e2d26cbf80f8ee4137cfb233964433d96347b04/sections/all_as_semistability.tex) の `lem:relation-fiber-semistability` と `thm:all-as-semistable` を照合。`st-rank` の全幅の切断条件と積に関する同値は本稿で証明し、サイズ四の全正則因子への適用だけは上流の辺の結果を仮定した。非連結性には全四次元窓の半安定性を使わない。以下の孤立例、正則模型の比較と本稿の付値比較の分担も参照。全次元の非連結性と下界の文献上の優先性は未確定。
 
 ## 色で分解した代数と量子点を含まない成分
 
