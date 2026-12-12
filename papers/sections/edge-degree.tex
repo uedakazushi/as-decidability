@@ -1,0 +1,132 @@
+% !TeX root = ../as-decidability.tex
+\subsection{点対応での次数の変化と余次元二の等号}
+\label{sec:edge-degree}
+
+ここでは $d\ge3$，$w\in Q_d$ とする．
+四次元での点グラフの偏極の式\cite[定理 \texttt{thm:point-graph-curve-degree}]{NCP3Degree}
+の議論を，全ての幅での乗法の階数を用いて一般化する．
+$0\ne y\in V_i=E_{i,i+1}$ について
+\begin{equation}\label{ed-lower}
+ r_k(y)=\rank(E_{i-k,i}\xrightarrow{\ \cdot y\ }E_{i-k,i+1})
+ \ \ge\ \binom{d-1}k\qquad(0\le k\le d-1)
+\end{equation}
+を全位置で課す．これは有効な開条件である．
+完全対合により $r_k(y)$ は $y$ を左から掛ける幅 $d-1-k$ の階数でもある．
+点対応を
+$\Gamma_i=\{([x],[y])\in\mathbb P(V_i)\times\mathbb P(V_{i+1}):xy=0\}$
+とし，本節では被約構造を取る．
+
+\begin{theorem}[点列の延長と曲線の次数]\label{ed-transport}
+式\eqref{ed-lower}の下で，点対応は各位置の閉部分 $X_i$ の間の同型のグラフであり，
+任意の一対は一意に両側無限列に延びる．
+一つの整射影曲線から $X_i$ への射を両方向に運び，第 $j$ 位置での
+超平面束の引戻しの次数を $a_j$ とする．このとき
+\[
+           \sum_{h=0}^{d-1}(-1)^h\binom{d-1}h a_{j+h}=0
+                   \qquad(j\in\ZZ).
+\]
+従って $a_j$ は次数 $d-2$ 以下の多項式であり，
+非定数なら偶数次で両方向に非有界である．特に曲線が
+$X_i$ の既約成分ならばその次数は位置によらない．
+\end{theorem}
+\begin{proof}
+$xy=0$ なら各 $0\le k\le d-2$ で
+\[
+ r_k(x)+r_{k+1}(y)\le\binom d{k+1}.
+\]
+式\eqref{ed-lower}から両項は下界に等しく，残る端の階数は常に一である．
+従って $x,y$ のそれぞれが全ての幅で下界を達成する．
+特に右または左から掛ける幅一の写像は階数 $d-1$ で，
+両者のいずれにも直前と直後に積が消える一意の射影点がある．
+これらの核直線は局所的に単元小行列式で与えられ，正則に動く．
+左右の射影像は同じ閉部分 $X_i$ を与え，互いに逆の射を得る．
+
+曲線上の第 $j$ 位置の超平面束を $L_j$ と書き，
+$B_k=\bigotimes_{h=0}^{k-1}L_{j+h}$ とする．普遍文字は
+$V_{j+k}\otimes L_{j+k}$ の切断だから，項が
+\[
+                 E_{j,j+k}\otimes B_k\qquad(0\le k\le d)
+\]
+となる右乗法の複体を得る．今の階数等式で各ファイバーは両端も含めて完全であり，
+従ってこれは局所分裂完全である．行列式の交代積を取ると
+$L_{j+h}$ の指数は
+$\sum_{k>h}(-1)^k\binom dk=(-1)^{h+1}\binom{d-1}h$ となる．
+次数を取って所要の式を得る．次数列は非負なので，有限差分の式から
+多項式についての主張が従う．曲線成分の場合は各射が同型で，
+$d$ 位置進むと周期表示により有限個の既約成分の置換となる．
+従って次数が有界で定数となる．
+\end{proof}
+
+\begin{proposition}[点の乗法像と次数の比]\label{ed-line}
+式\eqref{ed-lower}の下で，$[y]\in X_i$ と $1\le k\le d-2$ に対し
+\[
+          [y]\longmapsto E_{i-k,i}y\subset E_{i-k,i+1}
+\]
+はGrassmann多様体への閉埋込みである．
+特に定理\ref{ed-transport}の非定数射に沿って
+\[
+             a_j<(d-1)a_{j+1},\qquad a_{j+1}<(d-1)a_j
+\]
+が成り立つ．さらに二次元以上の部分空間 $H\subset V_i$ について
+\[
+                 \dim E_{i-k,i}H\ \ge\ \binom{d-1}k+1
+                     \qquad (1\le k\le d-2)
+\]
+が，$k=1$ または $\mathbb P(H)\cap X_i\ne\varnothing$ のときに成立する．
+\end{proposition}
+\begin{proof}
+点の乗法像は階数一定なので射を定める．像の部分空間 $L$ から
+$\{v\in V_i:E_{i-k,i}v\subset L\}$ を取ると $\kk y$ が復元できる．
+実際，次の位置で $yz=0$ となる非零文字を $z$ とする．
+$E_{i-k,i}vz=0$ なら左からさらに $d-k-2$ 文字を掛けて完全対合を使えば
+$vz=0$ である．従って $v\in\kk y$ となる．この逆写像は被約な閉像上で
+一定階数の核として正則である．
+
+二文字 $x,y$ が曲線上で第 $j,j+1$ 位置にあるとする．積像
+$V_j y$ の部分束は
+\[
+              ((V_j\otimes\mathcal O)/L_j^{-1})\otimes L_{j+1}^{-1}
+\]
+に同型である．従ってその行列式の次数は $a_j-(d-1)a_{j+1}$ である．
+閉埋込みにより積像は動くからPl\"ucker束の次数が正であり，第一の不等式を得る．
+左右を逆にして第二の不等式を得る．
+
+最後の主張では，仮に等号の一つ下の次元しかなければ，
+どの $0\ne y\in H$ に対しても $E_{i-k,i}y$ は同じ空間 $L$ になる．
+$k=1$ なら，その次元が $d-1$ であることから
+$xy=0$ となる $x\ne0$ があり，$[y]\in X_i$ である．
+従っていずれの場合も $H$ から一点 $[y]\in X_i$ を選べる．
+その乗法像からの復元によれば $H\subset\kk y$ となり矛盾する．
+\end{proof}
+
+\begin{corollary}[余次元二の等号の排除]\label{ed-strict}
+$d\ge3$ とする．式\eqref{ed-lower}を $k=1,d-2$ で課し，
+さらに $k=d-3$ で課す．各辺の右側の式\eqref{eq:edge-kappa}は
+余次元二の任意の $S$ に対し成立する．左側には左右逆の条件で十分である．
+\end{corollary}
+\begin{proof}
+$H=S^\perp\subset V_{i+1}$ とすれば，双対性により
+$r-l(S)=\dim V_i H$ である．これが $d-1$ 以下なら，
+$r_1(y)\ge d-1$ より $V_i y=V_i H$ が $0\ne y\in H$ によらず，
+$xy=0$ となる $x\ne0$ がある．
+$r_{d-3}(x)+r_{d-2}(y)\le\binom d{d-2}$ より $r_{d-2}(y)=d-1$ なので
+$yz=0$ となる $z\ne0$ がある．命題\ref{ed-line}の復元はここまでの
+階数だけで使える．実際，$V_i H z=0$ より $Hz=0$ となり
+$r_1(z)\ge d-1$ に反する．従って $r-l(S)\ge d$ であり主張を得る．
+\end{proof}
+
+\begin{corollary}[四次元と五次元での各辺の安定性]\label{ed-four}
+$d=4$ で全辺に純テンソル関係がなく，点対応の両射影のファイバーが
+空または一点なら，全辺が両側で安定である．
+特に\cite{NCP3Edges46}の全標準AS窓の辺の定理を入力すれば
+全ての $K_4$ に適用でき，Noether性を要しない．
+$d=5$ で式\eqref{ed-lower}を満たす両側Noetherな $K_5$ の点でも
+全辺が両側で安定である．
+\end{corollary}
+\begin{proof}
+四次元では幅一と幅二の式\eqref{ed-lower}は，対合により点対応の
+両射影の条件となる．命題\ref{es-bound}より残るのは $s=2$ の等号だけで，
+系\ref{ed-strict}が排除する．五次元では定理\ref{is-path}より
+非零経路の積が非零であり，$s=2$ は定理\ref{es-pencil}，
+$s=3$ は系\ref{ed-strict}で等号が排除される．
+\end{proof}

@@ -1,0 +1,65 @@
+% !TeX root = ../as-decidability.tex
+\subsection{周期的な階数と斉次経路の零積}
+\label{sec:indexed-domain}
+
+\begin{theorem}[両側Noetherな場合の経路の積]\label{is-path}
+$A\in\mathcal A_d$，$d\ge2$ とする．各 $e_i A$ と $A e_i$ が
+それぞれ右および左のindexed加群としてNoetherならば，
+任意の $i\le j\le k$ で
+\[
+       x\in A_{ij}\setminus\{0\},\quad y\in A_{jk}\setminus\{0\}
+       \quad\Longrightarrow\quad xy\ne0 .
+\]
+この主張は各頂点の間で合成できる経路についてのものである．
+折り畳み自体には直交する冪等元がある．
+\end{theorem}
+\begin{proof}
+標準の $d$ 周期表示で定理\ref{is-semiprime}の $R$ を作る．
+$e_{\bar i}R$ の斉次右部分加群は $e_i A$ の部分加群と同じである．
+実際，次数で終点が一意に決まり，含まれる各経路に対する右乗法が一致する．
+従って斉次右イデアルについては有限直和から昇鎖条件が成り立ち，
+通常の右イデアルも最高項の有限生成系を持ち上げれば有限生成となる．
+左側も同様で，仮定は $R$ の両側Noether性と同値である．
+従って $R$ は半素である．
+
+補題\ref{ct-length}で任意の非零右イデアル $L$ に付随する
+加法的な次元 $\lambda_L$ を取り，$a_i=\lambda_L(e_{\bar i}R)$ と置く．
+頂点単純加群の値は零である．実際，構成に用いた単射包の中に
+その単純加群があれば，本質性により $R$ にも入るが，
+次数成分を取れば式\eqref{eq:as-gorenstein-indexed}の
+$\Hom$ の消滅に反する．ゆえに式\eqref{eq:binomial-resolution}から
+\[
+             \sum_{b=0}^d(-1)^b\binom db a_{i+b}=0 .
+\]
+この周期列は定数である．周期シフトは複素数上対角化でき，
+その固有値のうち $(1-t)^d$ の零点は $1$ だけだからである．
+共通値 $a(L)$ は $\lambda_L(R)\ge\lambda_L(L)>0$ より正である．
+
+有限生成次数付き右加群 $M$ の有限最小射影分解で，
+各項の頂点射影加群のシフトの総個数の交代和を $\chi(M)$ とする．
+分解は $R$ の右Noether性と有限大域次元により存在する．従って
+\[
+                       \lambda_L(M)=a(L)\chi(M).
+\]
+特に $\chi$ は次数付き短完全列で加法的である．
+$M\subset e_{\bar i}R$ が非零の斉次右イデアルならば $L=M$ と選んで
+$0<\chi(M)\le1$ となり，整数だから $\chi(M)=1$ を得る．
+非零経路 $x$ の左乗法 $e_{\bar j}R\to xR$ の核は次数付きで
+$\chi=1-1=0$ だから零である．これが結論を与える．
+\end{proof}
+
+\begin{corollary}[超平面の等号での正則性]\label{is-hyperplane}
+$d\ge3$ とし，定理\ref{is-path}の仮定を満たす $w\in K_d$ を取る．
+系\ref{flag-kernel}の超平面の旗で最小重みが零なら，最小成分も $K_d$ に入る．
+さらに，任意の一次正規族は $d$ 周期の直線族となり，
+共通の中心正則元を持つ一周期表示に移る．そのような族の存在は
+候補テンソルから有限計算で判定できる．
+\end{corollary}
+\begin{proof}
+定理\ref{is-path}により純テンソル関係はなく，どの非零の文字の乗法も
+全ての幅で単射である．従って系\ref{flag-kernel}と
+定理\ref{nl-central}，\ref{nl-search}が適用できる．
+\end{proof}
+
+この系は両側Noether性の認識算法を与えない．また，超平面の等号の
+一段の極限に関する主張であり，任意の重みの閉軌道極限の正則性は残る．

@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.56。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.57。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 有限周期と素商の双対、点対応の偏極
+
+2026-12-12 に Chen–Liu v2 の Lemmas 3.3–3.5、Proposition 3.6、Lemma 3.7 と、Amnon Yekutieli–James J. Zhang, [Rings with Auslander dualizing complexes](https://arxiv.org/abs/math/9804005v3) §4 の冒頭と Theorem 4.16、[Homological transcendence degree](https://arxiv.org/abs/math/0412013v2) Lemma 6.3(c) とその証明を照合した。前者は連結次数付き、後者は連結な濾過を仮定する。有限周期の折り畳みに対しては、局所コホモロジーの左右比較、古典商環での両側局所化、二重Extからの集中を本文で証明した。Goldieの定理の必要部分も is-goldie に証明を置く。半素性への道筋は Chen–Liu による。連結な場合や標準の双対・局所化理論の新規性を主張しない。
+
+公開の [nc-p3 の固定版](https://github.com/uedakazushi/nc-p3/tree/d00a30f11ce7a63a7c34effec4998a489aaef5b4/sections) で point_graph_curves.tex の thm:point-graph-curve-degree の偏極と行列式の証明、all_as_semistability.tex の thm:all-as-semistable の仮定と結論、直接の証明を確認。前者の方法を ed-transport で一般化した。ed-four の全正則点への適用は後者を外部入力とし、同研究の分岐・曲面被覆などの全依存は再監査していない。一般の階数仮定下での乗法像による点の復元、余次元二の等号排除、片側の安定性の議論は本文にある。優先権と新規性は未確定。
 
 ## 二辺上の変形と中心商
 
