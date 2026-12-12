@@ -1,0 +1,216 @@
+% !TeX root = ../as-decidability.tex
+\section{共鳴の零和部分と小さい次元への帰着}
+\label{sec:resonance-reduction}
+
+本節では$d\ge4$とする．前節の記号で，負位置一つの共鳴も許し，
+\[
+ \Sigma(q)=\{\gamma\mid |N_\gamma|\in\{1,2\},\ q\in R_\gamma\},
+ \quad M=\mathbb N\Sigma(q),\quad L=M\cap(-M)
+\]
+と置く．一文字ずつを分離する順序がなくても，同じ重みの文字をまとめて
+幅の小さいFrobenius代数に問題を移せる．また，始点移動が軌道に横断する
+接空間に誘導する作用から，一つの開近傍に共通する周期を求められる．
+
+\subsection{順序付き分割によるbar複体の比較}
+
+$E=E(w)$，$w\in Q_d$とし，各位置で文字を同じ型の順序付きブロックに分ける．
+ブロックの番号を色と呼び，文字$i$の色を$b(i)$と書く．
+色の昇順に文字を並べ，同色内にも順序を取る．
+各始点で狭義増加二文字が幅二の基底をなすとき，$i\ge j$について
+\[
+ y_i y_j=\sum_{k<\ell}c_{ij}^{k\ell}(p)y_k y_\ell
+\]
+と書く．右辺で許す項を
+\begin{equation}\label{rr-order}
+ b(k)<b(i)\quad\text{または}\quad
+ b(i)=b(j)=b(k)=b(\ell)
+\end{equation}
+に限る．色$c$の文字数を$m_c$とし，同色の左辺の書換えで同色の右辺だけを
+残した二次$\ZZ$代数を$B_c$とする．これはまず$d$周期の表示である．
+他色への補正を消して作った$B_c$が$E$に埋め込まれるとは仮定しない．
+
+\begin{proposition}[色の語による退化]\label{rr-block}
+式\eqref{rr-order}を仮定する．全ての色と始点について
+\[
+ \dim (B_c)_{p,p+j}\le\binom{m_c}{j}\qquad(0\le j\le m_c+1)
+\]
+ならば全て等号である．各内部次数$N$に対し，全ての$B_c$で内部次数$N$まで
+非対角barホモロジーが消えれば，$E$でも同じ範囲で消える．
+特に，全ての$B_c$がKoszulなら$E$もKoszulである．
+
+ある色$c$について，各非零の書換え項で，左辺が純粋に色$c$であることと
+右辺の当該項が純粋に色$c$であることが同値なら，$B_c$のbar複体は$E$の
+bar複体の直和因子である．従って全ての色でこの条件を満たすときは，
+各有限段階でも全次数でも判定は同値になる．
+\end{proposition}
+
+\begin{proof}
+各幅で色の語を辞書式順序で濾過する．同色内の文字の順序はこの濾過に使わない．
+随伴次数代数への全射
+\[
+ D=T\Big(\bigoplus_c (B_c)_1\Big)/
+  \big(\text{各 }B_c\text{ の関係},\ y_i y_j\ (b(i)>b(j))\big)
+    \ \longrightarrow\ \operatorname{gr}E
+\]
+がある．ここで$(B_c)_1$は全始点の矢の族を表す．実際，真に降下する色対の
+右辺は先頭の色が下がり，等色対では同色の関係だけが最高部分に残る．
+$D$の非減少色語の成分は，その極大同色区間に対応する$B_c$の成分を
+始点をずらしながら順にテンソルしたものである．他の色語は零である．
+幅$m_c+1$の消滅はそれより先の消滅を含意する．従って
+\[
+ \binom dr=\dim E_{p,p+r}
+ \le\dim D_{p,p+r}\le [t^r]\prod_c(1+t)^{m_c}=\binom dr .
+\]
+純粋に一色の成分にも不足は許されず，全ての等号と$D\simeq\operatorname{gr}E$を得る．
+
+$D$の正規化bar複体を，切れ目を忘れた色の語で分ける．降下では切れ目が必須である．
+上昇では切れ目を入れても外しても対応する空間が標準的に同じになる．
+上昇が一つでもあれば，その一箇所に切れ目のないときだけ挿入し，
+左にある切れ目の個数に応じて符号を付けると縮約になる．
+上昇がなければ，各極大同色区間の正規化bar複体のテンソル積となる．
+体上のK\"unneth公式により消滅の主張が$D$で従う．
+$E$のbar複体にも連結した色の語で有限濾過を入れると，随伴次数は上の複体である．
+従って同じ消滅を得る．最後の条件下では，文字の包含と他色を零にする射は
+二次関係を保ち，合成は$B_c$の恒等写像となるのでよい．
+\end{proof}
+
+\begin{theorem}[共鳴の同じ文字をまとめる判定]\label{rr-quantum}
+文字を順序付き分割し，$i\ge j,\ k<\ell$に対して
+\[
+ e_i+e_j-e_k-e_\ell\in M\quad\Longrightarrow\quad
+ \text{式\eqref{rr-order}}
+\]
+を仮定する．$w(q)$の軌道に横断する切片の開近傍で命題\ref{rr-block}が適用でき，
+各$B_c$は二項係数型Frobenius代数で，$\gcd(d,m_c)$を周期に持つ．
+従って，制限した量子点が全ての小さい候補空間$Q_{m_c}$でKoszul開近傍を
+持てば，$w(q)$も$Q_d$でKoszul開近傍を持つ．小さい側では
+$\gcd(d,m_c)$周期を持つ部分の相対開近傍で足りる．
+
+特に，$H_\mathbf Q/\langle L\rangle_\mathbf Q$における$e_i-e_d$の像の
+各重複度が高々三なら，$w(q)$は$K_d$の内点である．この条件を満たす
+全ての量子点を含む一つの開集合を$d$から有効に構成できる．
+\end{theorem}
+
+\begin{proof}
+定理\ref{qc-chart}の証明(iii)で負位置が一つの場合にも，非共鳴ならその項は
+消え，共鳴なら重みを$\Sigma(q)$に含めた．よって定理\ref{qc-pointed}の
+係数グラフの議論がそのまま使え，式\eqref{rr-order}を得る．
+基点の$B_c$は制限した量子外積代数にindexed同型である．実際，
+全整数に展開した矢の基底と周期表示との差は文字ごとの対角変換なので
+色を保つ．従って各$B_c$について命題\ref{rr-block}の次元上界は
+基点で成立し，商の次元の上半連続性から同時開条件となる．
+全て等号となったので相補対合の完全性も開条件である．いずれも始点は$d$個でよい．
+
+各$B_c$は命題\ref{prop:apolar-reconstruction}で$Q_{m_c}$に移り，
+最高次の基底を局所的に選べばこの対応は正則である．
+定義からの$d$移動と命題\ref{prop:frobenius-periodicity}による$m_c$移動の
+同型と逆写像を合成すれば，B\'ezoutの等式から最大公約数の移動が得られる．
+二つの同型の可換性は不要である．小さい側の開部分を位置別基底変更で飽和し，それを引き戻して
+命題\ref{rr-block}を適用し，補題\ref{qc-cone-lemma}と同じ開写像で結論を得る．
+
+最後の主張では，$\mathbb R_{\ge0}\Sigma(q)$の最大線型部分で零，
+その外の錐で正となる線型形式$a$をそのような形式の中で一般に選ぶ．
+最大線型部分は$\langle L\rangle_{\mathbf R}$であるため，
+$a_i=a_j$となるのは$e_i-e_j\in\langle L\rangle_\mathbf Q$の場合に限る．
+ここで$a_i=a(e_i-e_d)$と書いた．$a_i$の昇順で等値類を色とすれば，
+$2a_i\ge a_i+a_j\ge a_k+a_\ell\ge 2a_k$であり，
+$a_i=a_k$なら四色が一致する．これで式\eqref{rr-order}を得る．
+
+$m_c\le2$では系\ref{cor:d-one-two}，$m_c=3$では
+定理\ref{thm:three-dimensional-recognition}と命題\ref{prop:three-dimensional-effective-open}
+が適用できる．後者で必要なのは，基点の量子外積代数がKoszulで，
+三次元でのKoszul条件が開であることである
+\cite[Theorem~7.4直後の系とTheorem~7.6]{BP94}．
+全ての大きさ三以下の順序付き分割について，式\eqref{rr-order}の係数条件，
+次元上界，完全対合，三文字での幾何学性を課した可構成集合を作る．
+その和の$G_d$飽和の内部を取れば所望の有効な開集合になる．
+\end{proof}
+
+\begin{example}[三角形の任意個の重ね合わせ]\label{rr-triples}
+$d=3s+m$，$s\ge1$，$m\ge0$，$s+m\ge4$とする．互いに素な三文字組
+$(a,b,c)$を$s$個取り，各組の中で$q_{ab}=q_{bc}=q_{ca}=t$，
+他は$1$とする．$t$は無限位数で，組ごとに変えてよい．
+$U\subset H_\mathbf Q$を各組内の差の張る空間の直和とし，
+$H/(H\cap U)$の一般の交代指標を上の指標に掛ける．
+共鳴は各組内の$2e_a-e_b-e_c$とその巡回置換に限る．
+実際，一般に共鳴する$\gamma$が$U$の外にあれば，
+定理\ref{qc-interference}の射影の議論で$d-2\le2s+1$になり矛盾する．
+$U$の中では一組内の差，二組にわたるその和，各組の平方補正しか候補がない．
+差$e_a-e_b$は，負位置の外の$a,c$における値が$t^{-1},t^2$と異なる．
+二組の和でもこの差は残る．平方補正では負位置の外の値が全て一致する．
+従って$\langle L\rangle_\mathbf Q=U$となる．各組の最小文字の平方への補正は
+どの順序でも式\eqref{qc-monoid}を破るが，定理\ref{rr-quantum}は適用できる．
+\end{example}
+
+\subsection{始点移動から得る共通周期}
+
+ここでは切断$q_{id}=1$を固定せず，$T$上の点の任意の代表を使う．
+$\gamma\in\Sigma(q)$について負位置の外に共通の値を
+$\lambda_\gamma=\mu_m(\gamma)$と書く．
+\[
+ \rho:\ZZ^{\Sigma(q)}\longrightarrow H,\quad [\gamma]\longmapsto\gamma,
+ \qquad
+ n(q)=\exp\left\{\prod_{\gamma}\lambda_\gamma^{a_\gamma}
+                         \ \middle|\ a\in\ker\rho\right\}.
+\]
+$\exp$は群の指数（全要素の位数の最小公倍数）で，自明群では$1$とする．
+
+\begin{theorem}[量子点の周囲の共通周期]\label{rr-period}
+$n(q)$は代表に依存せず，$d$を割り，整数核の基底から計算できる．
+$w(q)$のある$Q_d$内のZariski開近傍では，全ての候補がindexed基底変更により
+$n(q)$周期の表示を持つ．これは各点の最小周期の主張ではない．
+\end{theorem}
+
+\begin{proof}
+負位置が一つのときも二つのときも
+$\prod_i\mu_i(\gamma)^{\gamma_i}=1$から
+$\prod_i\mu_i(\gamma)=\lambda_\gamma^d$である．
+左辺は$\gamma$の指標なので整数関係上で右辺の積は$1$となる．
+代表を$q_{ij}a_i/a_j$に替えると$\lambda_\gamma$は
+$\lambda_\gamma/a^\gamma$となり，関係上の積は変わらない．
+$n=n(q)$とすれば$\gamma\mapsto\lambda_\gamma^n$は
+$\im\rho$に指標を定める．Smith標準形と複素数体での冪根により
+この指標を$\ZZ^d$に延長し，その$n$乗根も取れる．
+従って代表を替えて全ての$\lambda_\gamma^n=1$とできる．
+
+通常の量子外積の基底を$y_i$として
+\[
+ \nu(y_i)=\prod_{j\ne i}(-q_{ij}^{-1})y_i,\qquad
+ (h w)(v_0,\ldots,v_{d-1})=w(v_1,\ldots,v_{d-1},\nu v_0)
+\]
+と置く．外積の交換係数は$-q_{ij}^{-1}$であるから，$h$は$w(q)$を固定する．
+$h$は$G_d$を正規化し，$Q_d$を保ち，$h^d$が対角的であるから半単純である．
+周期表示での位置$p$の矢を通常の外積の基底へ移す同型を
+$\phi_p=\nu^{\lfloor p/d\rfloor}$とする．
+$h$による新しい位置$p$から元の位置$p-1$への写像は，
+$p\equiv0\pmod d$のとき$\nu$，他では恒等である．
+これを$\phi_{p-1}$と合成すると$\phi_p$である．
+従って，基点のこの標構を近傍でも固定して使えば，
+$h$は全整数上の関係の配列を一つずらす．
+
+軌道を法とする接空間でこの作用を調べる．定理\ref{qc-chart}の証明(ii),(iii)により，
+全始点の関係の一次変化を，始点ごとの矢の基底変更を法として取ればよい．
+重み零では定数列だけが残る．負位置二つでは共鳴時だけ
+$\lambda_\gamma^{-p}$の定数倍が残る．
+負位置が一つ$i$で共鳴するとき，全$j\ne i$の差分作用素は
+$D=1-\lambda_\gamma L_{\mathrm{sh}}$で共通である．ここで$L_{\mathrm{sh}}$は始点を一つ進める．
+$D$は両側無限列に全射だから一つの$f_{ij}$を消せる．
+式\eqref{qc-delta}から残りは$D$の核に入る．
+いずれの非零重みでも，残る列の$p\mapsto p-1$による固有値は
+$\lambda_\gamma$である．従って$h^n$は横断接空間に恒等的に作用する．
+
+$h$不変な軌道接の補空間で切片を取る．この切片上で$h^n$の固定部分以外の
+固有座標は，全て基点近傍で零である．実際，一次部が各々のその座標である
+消滅多項式を同じ固有値に射影すれば，各単項式が非固定座標を含む．
+補題\ref{qc-cone-lemma}の行列式の議論が使える．
+従って切片の点は$h^n$で固定され，上の$\phi_p$による表示で
+関係式が$n$周期となる．切片からの開写像で主張を得る．
+\end{proof}
+
+\begin{remark}\label{rr-period-minus}
+全$i\ne j$で$q_{ij}=-1$のとき$\nu=1$である．
+$d=4$では平方出力で$\lambda=1$，異文字の積で$\lambda=-1$であるため
+半回転固定の切片が使える．$d\ge5$では異文字の積の二つの正位置と，
+正負いずれにも属さない位置で値が異なるため，共鳴は平方出力のみである．
+従って後者では近傍全体が一周期表示を持つ．
+\end{remark}

@@ -1,0 +1,142 @@
+% !TeX root = ../as-decidability.tex
+\section{素数次元での量子点の共通周期}
+\label{sec:prime-period}
+
+\begin{theorem}\label{pp-prime}
+$d=p\ge23$が素数なら，全ての量子点で定理\ref{rr-period}の$n(q)$は$1$である．
+従って全ての量子点を含む$Q_d$の開集合があり，その各点は
+indexed基底変更により一周期の表示を持つ．
+\end{theorem}
+
+証明では，整数関係上の積に非自明な$p$成分があると仮定する．
+このとき負位置の対は全頂点を通る道か閉路をなす．
+連続する四辺の出力を調べると，辺に付く有限位数の指標の比を
+小さい有理数の比に持ち上げられる．最後に交代行列の階数の偶奇を使う．
+有限検査は\path{code/verify_prime_period.py}に収めた．
+
+\begin{proof}
+\emph{(i) 指標と負位置のグラフ．}
+定理\ref{rr-period}の$\Sigma(q),\lambda_\gamma,\rho$を使う．
+$\gamma$の負位置が二つなら，その対に向き$(i,j)$を付けて
+\[
+ d_\gamma=e_i-e_j,\qquad
+ \alpha_\gamma=\mu_i(\gamma)/\lambda_\gamma,\qquad
+ \mu_k(\gamma)=\lambda_\gamma\alpha_\gamma^{(d_\gamma)_k}
+\]
+と書ける．最後の式は$\prod_k\mu_k(\gamma)^{\gamma_k}=1$による．
+負位置が一つのときも同じ式が$d_\gamma=0,\ \alpha_\gamma=1$で成り立つ．
+任意の$a\in\ker\rho$について$P(a)=\prod_\gamma\lambda_\gamma^{a_\gamma}$と置けば，
+全ての頂点$k$で
+\begin{equation}\label{pp-vertex}
+ P(a)^{-1}=\prod_\gamma\alpha_\gamma^{a_\gamma(d_\gamma)_k}.
+\end{equation}
+
+$n(q)\ne1$と仮定すると，$n(q)\mid p$なので，ある$a$について$P(a)$は位数$p$を持つ．
+式\eqref{pp-vertex}により$P(a)$は全$\alpha_\gamma$の生成する群$F$に入る．
+$F\subset\kk^\times$は有限生成で，その捩れ部分の$p$成分は位数$p^t$の巡回群である
+（$t\ge1$）．この成分への射影$\pi:F\to\ZZ/p^t$を一つ選び，
+$u_\gamma=\pi(\alpha_\gamma)$とする．自由部分の分裂は任意でよい．
+$\pi(P(a))\ne0$であり，ここで$p$乗根の存在を理由に$p^t$を$p$に置き換えない．
+交代性から，任意の$\gamma,\delta\in\Sigma(q)$について
+\begin{equation}\label{pp-skew}
+ u_\gamma\,d_\gamma^{\mathsf T}\delta+
+ u_\delta\,d_\delta^{\mathsf T}\gamma=0\qquad\text{in }\ZZ/p^t .
+\end{equation}
+
+$u_\gamma\ne0$の負対を辺とし，平行辺をまとめた単純グラフを作る．
+連結成分の頂点上で式\eqref{pp-vertex}の射影を足すと，右辺の寄与は相殺する．
+従って各連結成分の頂点数は$p$の倍数であり，グラフは連結である．
+共通頂点$i$から異なる$j,k$へ向かう二辺の重みを$\gamma,\delta$とすれば，
+\[
+ (1+\delta_j)u_\gamma+(1+\gamma_k)u_\delta=0.
+\]
+三つの異なる隣接先があると，三対の式の係数行列の行列式は符号を除き
+$\prod_{s=1}^3 A_s+\prod_{s=1}^3 B_s$となる．ここで$A_s,B_s$は第$s$辺の
+他の二つの隣接先での出力個数にそれぞれ$1$を足したもので，
+$A_s,B_s\ge1,\ A_s+B_s\le4$である．各組の六通りを代入すると行列式の絶対値は
+$2,\ldots,14,16,19,20,28$のいずれかである．これは$p$と互いに素で矛盾する．
+
+従ってグラフは道または閉路である．係数$1,2,3$は単元なので，
+同じ二辺の式から$u_\gamma=0$の負対は既存の辺に平行なものも含めて存在しない．
+実際，任意の対は少なくとも一端で別の隣接先を持つ．
+また一負位置の共鳴$\delta=e_i-e_j$があれば，$i$に接する辺で
+$d_\gamma^{\mathsf T}\delta=\pm1$または$\pm2$となり，式\eqref{pp-skew}に反する．
+隣接二辺の式から全$u_\gamma$の位数は同じで，これらは$\ZZ/p^t$を生成するから，
+全て単元である．
+
+\emph{(ii) 連続四辺の検査．}
+道または閉路に沿って向きを揃え，各辺の共鳴重みを一つずつ選ぶ．
+連続する四辺を取り，この部分だけ頂点を順に$0,\ldots,4$と書く．
+辺$(i,i+1)$の重みの正部分を五頂点に制限したものを$Y_i$，対応する指数を$u_i$とする．
+$Y_i$は非負整数ベクトルで，両端の座標は零，座標和は高々二である．
+五頂点外への出力を許すため，和を二に限定しない．
+\[
+ A_i=1+Y_{i+1}(i),\quad B_i=1+Y_i(i+2)\quad(0\le i\le2),\qquad
+ v_i=\prod_{0\le j<i} A_j\prod_{i\le j\le2}B_j\quad(0\le i\le3)
+\]
+と置く．式\eqref{pp-skew}から$B_i u_{i+1}=A_i u_i$なので，
+$(u_0,\ldots,u_3)$は$(v_0,\ldots,v_3)$の単元倍である．従って
+$0\le i<j\le3,\ j-i\ge2$の三組についての整数
+\[
+ v_i\big(Y_j(i)-Y_j(i+1)\big)+v_j\big(Y_i(j)-Y_i(j+1)\big)
+\]
+の最大公約数$g$は$p$で割り切れる．三つとも零なら$g=0$とする．
+
+ここで次の整数計算を使う．各$Y_i$の残り三座標に和が二以下の
+非負整数を入れる全$10^4$通りで，$g$の値の集合は
+$\{0,\ldots,18,20,25\}$である．よって$g=0$である．該当する$59$通りで
+\[
+ m_i=1+\max\{0,\ B_{i-1}-A_{i-1},\ A_i-B_i\}\qquad(i=1,2)
+\]
+を計算すると，全てで
+\begin{equation}\label{pp-local}
+ m_1 B_1=m_2 A_1,\qquad
+ m_1 A_0/B_0,\ m_2 B_2/A_2\ \in\
+ \mathcal M=\{1,3/2,2,3,4,6\}.
+\end{equation}
+これらは上記コードの\texttt{check\_paths}で，三つの差の最大公約数と
+二つの有理数を直接計算して検査する．
+
+\emph{(iii) 有理数への持上げ．}
+両側に辺のある各辺に，直前と直後の辺を使って上の$m_i\in\{1,2,3\}$を付ける．
+道の最初と最後ではそれぞれ式\eqref{pp-local}の二つの端の値を使う．
+連続四辺全てに式\eqref{pp-local}を適用すれば，
+隣接辺で$m_i B_i=m_{i+1}A_i$が成り立つ．従って$m_i u_i$は全辺に共通の
+単元$u\in\ZZ/p^t$である．代表を一辺だけ平行な別の辺に替えても，
+離れた内側の辺の$m_i,u_i$は変わらず，$u$も同じである．
+一辺ずつ替えれば全ての選択で$u$は一致する．$\mathcal M$の元は
+法$p$で相異なるため，各重み$\gamma$に一意に$m_\gamma\in\mathcal M$が付き，
+$u_\gamma=u/m_\gamma$となる．
+
+$\Gamma,D$をそれぞれ$\gamma,\ d_\gamma/m_\gamma$を列とする有理行列とする．
+$\Gamma^{\mathsf T}D$は交代行列である．実際，同じ負対では対応する成分は零，
+隣接辺では上の有理数の等式が使える．互いに素な二辺では式\eqref{pp-skew}に
+$2m_\gamma m_\delta/u$を掛けると
+\[
+ 2m_\delta\,d_\gamma^{\mathsf T}\delta+
+ 2m_\gamma\,d_\delta^{\mathsf T}\gamma\equiv0\pmod {p^t}.
+\]
+左辺は$x a+y b$で$x,y\in\{2,3,4,6,8,12\}$，$a,b\in\{0,\pm1,\pm2\}$である．
+この有限集合の非零値の素因数は全て$19$以下なので，整数としても零である．
+
+\emph{(iv) 階数と整数関係．}
+グラフの連結性から$D$の列は$H_{\mathbf Q}$を張る．よって
+$D^{\mathsf T}$は$H_{\mathbf Q}$上単射で，
+$\rank\Gamma=\rank(D^{\mathsf T}\Gamma)$は偶数である．
+他方，格子$\im\rho$から$\Hom(H,\ZZ/p)$への準同型
+\[
+ \gamma\longmapsto\big(v\longmapsto u_\gamma\,d_\gamma^{\mathsf T}v\bmod p\big)
+\]
+が定まる．実際，$\chi_q(v,\gamma)$は$v\in H$で$F$に値を持ち，
+その$\pi$による像をさらに法$p$で取ったものである．
+体$\mathbf F_p$上で辺の差は座標和零の空間を張り，その$H$への評価の核は
+定数ベクトルの直線である（頂点数は$p$）．従ってこの準同型の像の次元は$p-2$で，
+$\rank\Gamma\ge p-2$となる．$p-2$は奇数だから$\rank\Gamma=p-1$である．
+
+以上により$\Gamma a=0$なら
+$\Gamma^{\mathsf T}Da=-D^{\mathsf T}\Gamma a=0$であり，
+$Da\in H_{\mathbf Q}$ゆえ$Da=0$を得る．これを法$p^t$で取り$u$を掛ければ，
+$\sum_\gamma a_\gamma u_\gamma d_\gamma=0$が全頂点上で成り立つ．
+式\eqref{pp-vertex}より$\pi(P(a))=0$となり矛盾する．
+最後の開集合は定理\ref{rr-period}による各量子点の開近傍の和でよい．
+\end{proof}

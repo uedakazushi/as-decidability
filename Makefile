@@ -6,6 +6,8 @@ paper:
 verify:
 	python3 code/verify_quantum_components.py
 	python3 code/verify_resonance_paths.py
+	python3 -B code/verify_cyclic_slice.py
+	python3 code/verify_prime_period.py
 	python3 code/verify_finite_model.py
 	python3 code/verify_sklyanin_identity.py
 	python3 code/verify_normal_extensions.py

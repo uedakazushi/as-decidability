@@ -1,6 +1,14 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.41。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.42。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 行列式点・共通周期・指標
+
+2026-12-12確認。[Pym, §2](https://arxiv.org/pdf/1403.6444) Definitions 2.2, 2.8、Proposition 2.9、Theorem 2.10 は通常gradedのCalabi–Yau変形とPoisson構造の解析的な芽を比較する。[nc-p3 の固定出典](https://github.com/uedakazushi/nc-p3/blob/5e5e964b29f71580a191f655f74327a8cdd9b87b/sections/polynomial_window_poisson_components.tex) `thm:polynomial-poisson-slice` に四次元の全indexed変形での巡回切片と六枝の記述がある。本稿では任意 d≥4 の位置別基底変更を扱い、階数スキームの完備化で直接比較し、接錐と飽和で大域的な同一視を計算する。解析的収束や既存の四次元分類には依存しない。
+
+[Kontsevich, §§4–6、特に §6.4](https://arxiv.org/pdf/q-alg/9709040) のアフィン空間でのグラフ公式の定理を実多項式から複素化し、各Artin商で適用する。量子化の存在は既知である。符号付き巡回は [Bocklandt–Schedler–Wemyss, §2](https://arxiv.org/pdf/0802.0162) と照合し、行列式を固定する符号 (−1)^{d−1} を使う。等次元性は Stacks Project の [07QW](https://stacks.math.columbia.edu/tag/07QW)、[0AW2](https://stacks.math.columbia.edu/tag/0AW2)、[0AW6](https://stacks.math.columbia.edu/tag/0AW6) による。
+
+三文字への帰着には下記 BP94 の開性の適用範囲を使う。[Reyes–Rogalski, Proposition 2.8(3)](https://arxiv.org/pdf/1808.10538) では通常の有理行列Hilbert級数に共通根がない仮定で成長と分母の根を比較している。`cho-factor` はトーラス指標を残し、自明指標での特殊化と大きい素数位数の特殊化を合わせて群環上の一次因子分解を示す。一般次元の共通周期、指標判定、Poisson成分数の漸近下界の優先権は未確認。
 
 ## 成分認識と量子多項式環の変形
 

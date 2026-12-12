@@ -31,7 +31,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.41}
+\date{2026年12月12日\quad v0.42}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,7 +49,11 @@ Koszul locus $K_d$の可構成性，開性，一様有限内部次数による�
 連結分割は各ブロックの全域木とブロック間の有限次数検査に帰着する．
 量子多項式環では，共鳴重みが生成する半群と文字順序からKoszul開近傍を認証する．
 支持分離の場合と，二つの平方補正が干渉する場合に完備局所環を決定する．
-さらに行列式点を共有する大域既約成分の個数$N_d$について
+順序が文字を分離しないときには，同じ重みの文字を小さい二次代数にまとめる．
+$d$が$23$以上の素数なら，全量子点を含む開部分で一周期表示の存在を示す．
+行列式点では全indexed変形の横断完備局所環を射影空間のPoisson構造の
+原点での完備局所環と同定し，形式枝の大域的な同一視を有限計算で決定する．
+行列式点を共有する大域既約成分の個数$N_d$について
 $\log N_d\ge 2d\log d-2d\log\log d-O(d)$を示す．
 
 全次数の完全性を有限化する方法として，相対二次双対が基底上
@@ -164,6 +168,27 @@ $d\ge5$ではこれに交わる二成分はそれぞれ次元$D-d+4$，
 開近傍の認証には全ての枝の方程式を求める必要はない．
 補題\ref{qc-cone-lemma}と定理\ref{qc-pointed}は，軌道に横断する接重みを用いて
 有効なPBW開部分を与える．全成分の個数や連結性の決定は残る．
+
+\paragraph{行列式点での完全な認識と一般の生成点．}
+定理\ref{dp-main}と定理\ref{dp-global}により，行列式点を通る全ての大域既約成分を
+射影空間のPoisson成分を分割して得る．特に同じ超指数的下界がPoisson側にも
+成り立つ（系\ref{dp-count}）．Pym\cite[Proposition~2.9, Theorem~2.10]{Pym14}は
+通常gradedのCalabi--Yau変形の芽とPoisson成分を比較した．
+四次元の位置別基底変更から巡回切片への帰着は\cite{NCP3Polynomial26}にある．
+本稿は任意次元の有限階数条件から巡回切片を得て，
+Kontsevichの形式量子化\cite[\S6.4]{Kontsevich97}を使い非被約構造を含めて比較する．
+大域的に同じ成分を与える枝の判定に形式級数の計算は必要ない．
+
+一般の量子点では，定理\ref{rr-quantum}が指標の各重複度三以下のときに
+共通開近傍を与え，定理\ref{rr-period}は整数関係から近傍全体に共通する周期を与える．
+他方，定理\ref{cho-factor}は任意の候補にトーラスが作用するとき，
+その指標から有限の必要条件を導く．通常の行列Hilbert級数の分母の根と
+増大についてはReyes--Rogalski\cite[Proposition~2.8(3)]{RR18}を参照されたい．
+ここではトーラスの各指標を残し，単位円上の根の条件と自明指標での特殊化から
+文字格子の群環上の一次因子分解を得る．置換語に台を持つ場合には
+全置換係数の非消滅が必要十分となる（定理\ref{cho-quantum}）．
+また$d$が$23$以上の素数なら，全量子点のある開近傍で一周期表示が存在する
+（定理\ref{pp-prime}）．この結論には長さ四の道についての有限整数検査を用いる．
 
 \paragraph{相対有限性と共通開近傍．}
 全次数条件を有限化する一般原理は，定理\ref{thm:sno-koszul-open}と
@@ -1084,6 +1109,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/finite-detection}
 \input{sections/component-recognition}
 \input{sections/quantum-components}
+\input{sections/resonance-reduction}
+\input{sections/prime-period}
+\input{sections/determinant-poisson}
+\input{sections/character-obstruction}
 \input{sections/low-and-certificates}
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}
