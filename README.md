@@ -1,6 +1,6 @@
 # as-decidability
 
-**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.43
+**AS正則Z代数の有限認識と有効分類** — 2026-12-12 / v0.44
 
 研究の入口は [research/PLAN.md](research/PLAN.md)。複素数体上で、多項式環と同じ二項係数型の線型最小分解を持つAS正則Z代数を、任意の大域次元について有限計算で分類できるかを研究する。正本は本repoのmainである。
 
@@ -14,14 +14,22 @@
 
 **生成点の正の認証。** 成分または交叉成分の関係空間への像の閉包で、双対の幅 d+1 までの二項係数型を保つ一点がKoszulなら、生成点がKoszulとなる。特殊点ではFrobenius性を失ってよく、数体上の水平閉包で正標数の点も使える。任意の生成点で成功する一様な正の半判定法は未解決であり、成分安定化次数の存在からその計算法は従わない。
 
-**量子点だけでは全成分を認証できない。** 任意の d≥5 で、Q_d 内の閉包がどの量子多項式環の点も含まない成分を構成した。[成分の移送](papers/sections/nonquantum-transfer.tex)の `nt-transfer`、`nt-common`、`nt-growth` により、このような成分のうち一つのKoszul点を共有するものの数 M_d は、行列式点を通る成分数 N_d に対して
+**量子点だけでは全成分を認証できない。** 任意の d≥5 で、Q_d 内の閉包がどの量子多項式環の点も含まない成分を構成した。[成分の移送](papers/sections/nonquantum-transfer.tex)の `nt-separate`、`nt-growth` により、このような成分のうち一つのKoszul点を共有するものの数 M_d は、行列式点を通る成分数 N_d に対して
 
 $$
-M_d\ge \left\lceil N_{d-4}/\binom d4\right\rceil,\qquad
+M_d\ge N_{d-4},\qquad
 \log M_d\ge 2d\log d-2d\log\log d-O(d).
 $$
 
 四次元の[孤立した二平面分解の例](https://github.com/uedakazushi/nc-p3/blob/5fb0b8a2039ad4fc2948aecd60165376eee8f4bd/sections/isolated_split_component.tex)と d−4 文字の多項式環を取り、二色と多項式環との交換倍率を一般に選ぶ。その点を通る**全成分**がこの性質を持ち、有限計算で認識できる。この点でのKoszul開性は d−4 文字の行列式点での開性と同値であり、特に d=5,6,7 では成立する。行列式点を通る成分群との間に別のKoszul点を介した接続があるかは未解決。
+
+**四次元因子の個数による区別。** 同じ孤立因子を s 個、残りを m=d−4s 文字の多項式環として、異なる因子の色の間の交換倍率を一般に取る。この点を通る全大域成分の一覧は s ごとに重ならず、それぞれ少なくとも N_m 個の成分がある。従って N₀=1 として
+
+$$
+\#\operatorname{Irr}(K_d)\ \ge\ \sum_{s=0}^{\lfloor d/4\rfloor}N_{d-4s}.
+$$
+
+各一覧の内部の連結性は共通点一つで決まる。各一覧を別の連結成分とはまだ結論できない。s を最大にすれば m≤3 なので、全ての d≥4 で量子点を含まない成分上にKoszul開近傍が得られる。`nt-cross` は近傍で残りの因子を取り出し、全ての有限bar検査とKoszul性を m 文字に帰着する。小さい成分の交叉は対応する大きい成分の和の交叉へ持ち上がる。
 
 **生成点・交叉の判定。** [安定化群](papers/sections/torus-projection.tex)は一つの位置に忠実に作用し、純テンソル関係がない最大階数の候補は量子点になる。[色別の積分解](papers/sections/color-product.tex)を持つ候補では全ての内部次数でbar検査が各色に帰着する。[変形複体](papers/sections/color-deformation.tex)は、色の分解を全候補の開近傍へ広げられることを有限行列で認証する。量子点への特殊化は[部分空間と最高次直線の閉条件](papers/sections/product-exclusion.tex)で排除する。
 
