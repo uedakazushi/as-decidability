@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.51
+2026-12-12 / v0.54
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -11,6 +11,9 @@
 | 有限候補とindexed同型 | [有限テンソル模型](sections/finite-model.tex)：`prop:quadratic-finite-test`、`thm:tensor-orbit-classification` | 候補の有限表示からKoszul性は従わない |
 | 可構成性・有限cutoff・有効分類の接続 | [有限認識](sections/finite-detection.tex)：`thm:fd-scheme`、`cor:fd-effective`、`prop:fd-certificates`、`thm:fd-orbits` | 各dの存在、一様算法、個別入力の判定を区別する。証明書の全対象被覆は未証明 |
 | 成分の閉包・連結分割と交叉 | [成分認識](sections/component-recognition.tex) の `cr-irreducible`、`cr-connected`、`cr-effective`、`cr-specialization` | 有限段階での安定化は無条件。正例探索の一様停止は未完 |
+| 一辺からの有限復元・成分数の上界 | [三次条件](sections/short-window.tex) の sw-window、sw-finite、sw-stabilizer、sw-count、sw-profile | 内部次数 d までの検査後に有限候補。最後のKoszul判定は別問題 |
+| 周期表示の同時極限・閉軌道 | [周期表示](sections/periodic-limits.tex) の pl-finite、pl-lattice、pl-torsion、pl-classical、pl-stable と [混合積](sections/mixed-limits.tex) の st-mixed-limit | 元の格子と別の共通格子、指定周期とindexed同型類を区別。混合積の閉軌道の正則性は残余因子次第 |
+| 二段の旗・濾過の境界 | [二段の旗](sections/two-step-flag.tex) の flag-equality、flag-kernel と [有限検査](sections/filtration-cutoff.tex) の fb-polynomial | 超平面の正規一次族の全次数単射性は未解決。多安定点での境界は有限barで排除 |
 | 量子多項式環の全indexed変形 | [量子成分](sections/quantum-components.tex) の `qc-chart`、`qc-global`、`qc-identification`、`qc-interference`。支持分離の局所環・大域成分・交叉と二平方の干渉 | 形式枝同士の大域的な一致を検査する。一般の非分離支持の局所環は未決定 |
 | Koszul開近傍と行列式点を通る成分数 | 同節の `qc-cone-lemma`、`qc-pointed`、`qc-bidirectional`、`qc-many`。検算は `python3 code/verify_quantum_components.py` と `python3 code/verify_resonance_paths.py` | 半群の判定は十分条件。個数は一つの連結成分内での下界 |
 | 重みの重複と共通周期 | [順序付き分割](sections/resonance-reduction.tex) の `rr-block`、`rr-quantum`、`rr-period`、[素数次元](sections/prime-period.tex) の `pp-prime`。証明の有限検査は `python3 code/verify_prime_period.py` | 開近傍の共通周期と各点の最小周期は別。周期からKoszul性は出ない |
@@ -21,7 +24,7 @@
 | 量子点を含まない成分の移送 | [部分空間の閉条件](sections/product-exclusion.tex) の `px-incidence`、[成分の移送](sections/nonquantum-transfer.tex) の `nt-transfer`、`nt-common`、`nt-separate`、`nt-growth`、`nt-cross` | 四次元で一つの孤立例を入力。複数因子の回復と交叉の持上げは指定開近傍で使う。量子点の不在から量子多項式成分との非交叉は出ない |
 | 積を通る全成分と交叉への射影 | [混合関係](sections/mixed-relations.tex) の `mix-chart`、`mix-global` と [Poisson構造と可換な対称性](sections/poisson-symmetries.tex) の `dec-chart`、`vert-six`、`vert-pbw`、`vert-family` | 残りの通常表示と可換な自己同型を使う。形式枝の数と大域成分数は一般には区別する |
 | 一つの連結成分の全点と一文字追加の効果 | [付値比較](sections/path-valuations.tex) の `val-product`、[中心変数を使う変形](sections/isolated-extension.tex) の `be-central`、[全倍率の積](sections/isolated-connected.tex) の `kun-clopen`、`kun-class`、`kun-one` | 四次元因子だけなら開閉。一文字追加では別成分と接続。固定入力は `python3 -B code/verify_block_rigidity.py` で検査 |
-| 色付き積のKoszul特殊化 | [付値比較](sections/path-valuations.tex) の col-specialization、col-product-closed、col-boundary-certificate | 任意次元・任意色数。一般点が積であることを仮定し、特殊点の純色Frobenius性は仮定しない。固定色のKoszul locusで積条件は開閉。境界の一括排除次数は停止保証付き探索で求まる |
+| 色付き積のKoszul特殊化 | [付値比較](sections/path-valuations.tex) の col-specialization、col-product-closed、col-boundary-certificate | 任意次元・任意色数。一般点が積であることを仮定し、特殊点の純色Frobenius性は仮定しない。固定色のKoszul locusで積条件は開閉。[一括排除次数](sections/color-cutoff.tex) は col-polynomial-cutoff の五次上界で足りる |
 | 全倍率の近傍での有限検査 | [混合積の濾過](sections/filtered-reduction.tex) の `ht-filter`、`ht-effective`、`ht-character` | 残りの通常表示と可換な自己同型に帰着。残りの次元は任意 |
 | 積の閉軌道と退化 | [安定性](sections/product-stability.tex) の `st-rank`、`st-closed`、`st-twist` と [付値と連結性](sections/filtered-limits.tex) の `good-order`、`filt-limit`、`filt-nerve` | 交換倍率以外を固定した色付き積を使う。純色の良い還元、極大トーラス等の仮定を確認 |
 | 動く色付き一般点の閉軌道極限 | [安定性](sections/product-stability.tex) の ccr-valuative、ccr-colored、ccr-product | 色別格子に加え、一般点が積なら純色の良い還元と可逆な交換を持つindexed模型を得る。通常表示・指定した自己同型の共通模型は別条件 |

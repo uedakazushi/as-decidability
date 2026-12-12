@@ -1,0 +1,40 @@
+% !TeX root = ../as-decidability.tex
+\begin{theorem}[有限bar検査による多安定な濾過境界の排除]\label{fb-polynomial}
+定理\ref{col-polynomial-cutoff}の $T_d$ に対して，
+$U_{d,T_d}$ の全ての多安定点は $U_s$ に入る．
+さらに $w\in Q_d$ の軌道閉包がこのような点 $w_0$ を含めば，
+$w\in U_s\cap U_{d,T_d}$ であり，$\nu_s(w)=\nu_s(w_0)$ となる．
+\end{theorem}
+\begin{proof}
+$(w,L)\in\overline I_s$ で $w\in U_{d,T_d}$ が多安定とする．
+補題\ref{fb-minimum}で $U,L$ に分け，命題\ref{fb-block-ranks}の証明冒頭と同じ曲線を取り，
+固定された分解上で $L$ の個数最小の成分だけを取った模型を $x$ と書く．
+特殊点は $w$ である．一般点は式\eqref{mix-rel}の積なので，
+$U$ を $X_a,Y_a$ の $2s$ 色に細分できる．
+この分解を特殊点へ移すとき，もとの $L$ を保つ必要がある．
+
+そこで $G$ を各位置の特殊線形群の中で $U,L$ を保つブロック対角群の積とする．
+$G$ は簡約であり，$w$ の $G$ 軌道は補題\ref{st-block}で閉じている．
+実際，二色分解を直交的に取り，色ごとのユニタリなスカラーの作用を使えばよい．
+$U$ 内にも固定した細分を取り，$H\subset G$ を
+$2s+1$ 色に対する系\ref{ccr-colored}のトーラスとする．
+一般点を細分に沿う代表に移す基底変更は $U,L$ ごとに取れるので，
+系\ref{ccr-colored}と同様にスカラーを調整すれば，
+$x_F$ と $G$ 同値な $H$ 固定点を取れる．
+定理\ref{ccr-valuative}により，有限拡大後に一般点の全ての色を保ち，
+特殊点が $G w$ に入る模型を得る．
+ここで正規化群による色の置換は $L$ を保つので，定数の置換で戻せる．
+
+新しい模型の両端は $Q_d$ に入り，特殊点はなお $U_{d,T_d}$ にある．
+定理\ref{col-polynomial-cutoff}により特殊点でも細分した全色の積条件が成立する．
+特に $U,L$ の純色対合は完全である．さらに $E_U$ は幅二の
+$2s$ 個のFrobenius代数の積であるから，系\ref{cor:d-one-two}と
+系\ref{col-koszul}によって全次数でKoszulである．
+この二つの性質は $G$ に関して不変なので，もとの $w,L$ にも成立する．
+
+これで命題\ref{fb-frobenius-test}の十分性の証明 (i)--(iv) を適用できる．
+実際，両純色の対合が完全で，(i) の定理\ref{kun-clopen}に必要な
+$E_U$ のKoszul性が得られた．(ii)--(iv) の基底変更，交換の特殊化，
+$J$ の条件には残りの $E_L$ のKoszul性は不要である．よって $(w,L)\in I_s$．
+後半は系\ref{fb-finite-etale}と同じく，不変開性と有限\'etale射の階数から従う．
+\end{proof}

@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.51}
+\date{2026年12月12日\quad v0.54}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,6 +50,9 @@ Koszul locus $K_d$の可構成性，開性，一様有限内部次数による�
 一方，$K_d$の既約成分の閉包と連結分割は，開性を仮定せず有限段階で安定する．
 全成分の認証は提案した各閉包上の正例とその和の外の一つの有限次数検査に，
 連結分割は各ブロックの全域木とブロック間の有限次数検査に帰着する．
+内部次数 $d$ まで通る開部分では，隣接する二位置の一つの二次関係空間から
+indexed同型類が有限個の候補に絞れる．三次の重なりを用いて
+全既約成分数の対数に $O(d^5\log d)$ の上界を得る．
 量子多項式環では，共鳴重みが生成する半群と文字順序からKoszul開近傍を認証する．
 支持分離の場合と，二つの平方補正が干渉する場合に完備局所環を決定する．
 順序が文字を分離しないときには，同じ重みの文字を小さい二次代数にまとめる．
@@ -86,6 +89,10 @@ $d=4s+1$の可約な連結成分では全点が一周期表示を持ち，同型
 色付きFrobenius候補の族では，一般点の積分解はKoszulな特殊点にも保たれる．
 この付値的な閉性により，多安定なKoszul点上では濾過の境界が空となり，
 その全てを含む有効な開集合上で濾過の射影は有限\'etaleとなる．
+境界の排除には内部次数 $O(d^5)$ までの検査で足りる．
+また周期表示に可換な自己同型を付加した商は，位置別のテンソルの商と
+行列の特性係数への射が有限である．これを用いて閉軌道での共通格子を構成し，
+混合積の濾過変形の閉軌道極限が正則となる条件を残余因子に帰着する．
 上記の二次完全交叉から作った連結成分では全点に一周期表示を与え，
 各成分内の全既約成分と多重交叉を決定する．
 
@@ -1272,6 +1279,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/determinant-poisson}
 \input{sections/character-obstruction}
 \input{sections/torus-projection}
+\input{sections/short-window}
 \input{sections/color-product}
 \input{sections/color-deformation}
 \input{sections/product-exclusion}
@@ -1279,16 +1287,21 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/mixed-relations}
 \input{sections/poisson-symmetries}
 \input{sections/path-valuations}
+\input{sections/color-cutoff}
 \input{sections/isolated-extension}
 \input{sections/isolated-connected}
 \input{sections/filtered-reduction}
 \input{sections/product-stability}
+\input{sections/two-step-flag}
+\input{sections/periodic-limits}
+\input{sections/mixed-limits}
 \input{sections/filtered-limits}
 \input{sections/residual-components}
 \input{sections/one-letter-pbw}
 \input{sections/single-components}
 \input{sections/binary-chain}
 \input{sections/intrinsic-filtration}
+\input{sections/filtration-cutoff}
 \input{sections/residue-gauge}
 \input{sections/binary-lifts}
 \input{sections/low-and-certificates}

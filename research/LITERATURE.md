@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.51。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.54。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 周期表示、一辺の延長と有限境界
+
+[周期表示の商](../papers/sections/periodic-limits.tex) では、以下で確認済みのノルム判定と同じ極分解の議論、ccr-valuative の後半の曲線選択を使う。特性係数を加えた有限性は、可換な行列の同時三角化・冪零対数の変分と次数付き不変式によって本文で証明した。巡回補正の有限位数化は bc-max の有向接続行列の小行列式評価を再利用する。固定点商や対角対称群の一般論の新規性は主張しない。
+
+[一辺からの復元](../papers/sections/short-window.tex) の三次からの開近傍はKoszul変形原理に属する。必要な有限区間の証明と次数評価を本文で与えた。四次元での既存の二窓からの復元や被約有限域での周期の特殊化と、一辺に固定した有限軌道性、安定域での移動入射の有限不分岐性を区別する。2026-12-12 に nc-p3 固定 [6bdbd874](https://github.com/uedakazushi/nc-p3/blob/6bdbd874cf0b879f55488399285f676ef0315692/sections/four_cycle_quantum_component_germs.tex) の cor:finite-as-graded-fiber-specialization と [有限位数の根についての注意](https://github.com/uedakazushi/nc-p3/blob/6bdbd874cf0b879f55488399285f676ef0315692/research/notes/graded_image_fibers.tex) を照合した。これらの分類結果を一般証明の入力にはしていない。一般定理と五次上界について網羅的な優先権調査は未実施。
 
 ## 色付き積の特殊化と既知のKoszul保存
 
