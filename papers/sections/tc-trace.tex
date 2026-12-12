@@ -1,0 +1,130 @@
+% !TeX root = ../as-decidability.tex
+\subsection{全ての幅のトレースと有限安定化群}
+\label{sec:tc-trace}
+
+定理\ref{tc-period}の仮定と記号を保つ．
+$[j]_q!=\prod_{r=1}^j[r]_q$，$\epsilon=(-1)^{d-1}$，
+$F_p=\epsilon g_p$ とし，$F_{p,j}$ は先頭位置 $p$ から $j$ 個の $F$ の
+テンソル積が $W_{p,j}$ に誘導する作用とする．空積は一とする．
+
+\begin{theorem}[最高次を通る作用の指標]\label{tc-trace}
+全ての $0\le j\le d$ に対して
+\begin{equation}\label{tc-gauss}
+  [j]_q!\,\operatorname{tr} F_{p,j}
+    =q^{j(j+1)/2}\prod_{r=0}^{j-1}[d-r]_q .
+\end{equation}
+特に，$[d]_q!\ne0$ なら $F_p$ は $d$ 周期で
+\begin{equation}\label{tc-char}
+ \sum_{j=0}^d(-t)^j\operatorname{tr} F_{p,j}
+                 =\prod_{i=1}^d(1-q^it).
+\end{equation}
+任意の $q\ne0$ について
+\begin{equation}\label{tc-both-traces}
+ \operatorname{tr}(g_p)\operatorname{tr}(g_p^{-1})
+                     =[d]_q[d]_{q^{-1}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$j$ 文字を順に挿入する作用
+\[
+ S_{p,j}:W_{p+j,d-j}\otimes W_{p+d,j}\longrightarrow W_{p+j,d}
+\]
+を式\eqref{tc-insertion}の $T_{p+j,d-j},\ldots,T_{p+j,d-1}$ を
+この順に用いて作る．先頭の $j$ 文字を残して
+\[
+ (1\otimes S_{p,j})(w_p\otimes v)
+     =q^{-j(j+1)/2}[j]_q!\, F_{p,j}(v)\otimes w_{p+j}
+            \qquad(v\in W_{p+d,j}=W_{p,j})
+\]
+が成り立つことを $j$ の帰納法で示す．$j=0$ は恒等式である．
+$B_{p,d}=C_p\cdots C_{p+d-1}$，
+$P_r=C_p\cdots C_{p+r-1}$ と置く．$T_{p,d}=0$ の再帰を展開し，
+先頭 $j$ 文字を残す項をまとめると，$W_{p,d}\otimes U_{p+d}$ 上で
+\[
+  1^{\otimes j}\otimes T_{p+j,d-j}
+      =\epsilon q^{-j}\left(\sum_{r=0}^{j-1}(-q)^r P_r^{-1}\right)B_{p,d}.
+\]
+実際，展開のうち長さ $d-r$ の積の項は
+$(-1)^{d-r}q^r C_{p+r}\cdots C_{p+d-1}$ で，
+$r\ge j$ の項の和が左辺の $q^j$ 倍である．
+$B_{p,d}$ は一文字を $g_p$ で先頭へ動かす．残りの $j-1$ 回の挿入は
+位置 $p+j$ 以降だけに作用するので，$P_r^{-1}$ の和とは可換である．
+そこで先に帰納法を使うと，先頭 $j$ 文字は $F_{p,j}$ の作用を受け，
+$W_{p,j}$ に入る．この上で $P_r^{-1}$ は $(-1)^r$ 倍なので，
+和は $[j]_q$ 倍となる．これで帰納式を得る．
+
+$W_{p,j}$ の基底 $e_a$ を使って $w_p=\sum_a e_a\otimes b_a$ と書けば，
+$w_{p+j}=\sum_a b_a\otimes e_a$ である．上の式で $v=e_a$ とし，
+出力の先頭を $e_a^*$ で縮約して和を取る．左辺は $S_{p,j}(w_{p+j})$ であり，
+式\eqref{tc-on-intersection}で係数は $\prod_{r=0}^{j-1}[d-r]_q$ となる．
+右辺の係数を比較すれば式\eqref{tc-gauss}を得る．
+
+$[d]_q\ne0$ なら $j=1$ のトレースが全位置で等しく非零だから，
+$g_{p+d}$ と $g_p$ の間のスカラーは一である．$[d]_q!\ne0$ なら
+式\eqref{tc-gauss}を $[j]_q!$ で割る．得られた数は
+$q,q^2,\ldots,q^d$ の第 $j$ 基本対称式に等しい．実際，$q^d$ を
+含む項と含まない項に分ける漸化式を，$[d]_q=[d-j]_q+q^{d-j}[j]_q$
+から直接確認できる．これで式\eqref{tc-char}を得る．
+また文字順を逆にして同じ $j=1$ の議論をすると，
+逆方向の移動も成り立つので $\operatorname{tr} h_p=\epsilon q[d]_q$ である．
+$h_p g_p=q^{d+1}I$ から式\eqref{tc-both-traces}が従う．
+\end{proof}
+
+\begin{theorem}[射影安定化群によるスカラーの制限]\label{tc-finite}
+$w\in Q_d$，$d\ge2$ とし，射影安定化群 $H$ の単位成分が
+ユニポテントであるとする．$s=|H/H^\circ|$ と置く．
+整数位置全体に三条件の非零スカラー解があれば，$q$ は必ず一の冪根で，
+その位数は $8(d-1)^2\varphi(s)^2$ 以下である．
+従って非零スカラーで全ての $[N]_q\ne0$ を満たす証明書の存在は
+$q=1$ の場合に帰着する．さらに $H$ が有限なら，このとき
+$g_p=\epsilon I$ であり，周期 $2d$ の三条件だけで判定できる．
+\end{theorem}
+\begin{proof}
+まず $q$ が一の冪根でないと仮定する．定理\ref{tc-main}から $w\in K_d$ で，
+式\eqref{tc-char}が成り立つ．$d$ 周期の $F_p$ に対して
+$P_F(t)$ を定理\ref{cho-factor}と同じ指標行列とする．すなわち
+幅 $j$ の項は行 $p$，列 $p+j\bmod d$ に $(-t)^j\operatorname{tr} F_{p,j}$
+を加える．巡回置換行列を $B$ とすれば
+\[
+ P_F(t)=\prod_{i=1}^d(I-q^itB),\qquad
+ \det P_F(t)=\prod_{i=1}^d(1-q^{id}t^d).
+\]
+$F_p^s$ は射影的にユニポテントなので，$J_p=c_p F_p$ の全ての固有値が
+$s$ 乗根となるよう $c_p$ を選べる．
+$c_p$ は $d$ 周期とし，各位置で異なってよい．$c=\prod_{p=0}^{d-1}c_p$ と置くと
+\[
+                 \det P_J(t)=\prod_{i=1}^d(1-cq^{id}t^d).
+\]
+実際，行列式の各項で始点と終点の多重集合が一致するので，
+幅の和が $kd$ のとき各位置をちょうど $k$ 回通る．
+
+$J$ による各経路空間のトレースの級数行列は，Koszul複体のEuler標数により
+$P_J(t)^{-1}$ に等しい．各テンソル積の不変部分空間や商でも
+固有値は $s$ 乗根なので，係数は円分体内の代数的整数で，
+任意の共役でもトレースの絶対値は経路空間の次元以下である．
+この次元は多項式増大だから，全ての共役で $|t|<1$ において逆行列が収束する．
+ゆえに $\det P_J(t)$ はどの共役でもこの円板に零点を持たない．
+定数項は一，最高係数は各位置の最高次直線の作用の積に符号を掛けた一の冪根である．
+従って逆数根は代数的整数で，全ての共役の絶対値は一となる．
+定理\ref{cho-factor}の証明と同じく逆数根は一の冪根である．
+従って $cq^{id}$ は全て一の冪根であり，$i=1,2$ の比から矛盾する．
+
+次に $y=\operatorname{tr}(g_p)\operatorname{tr}(g_p^{-1})$ は
+固有値の比の和なので $\mathbb Q(\zeta_s)$ に属する．式\eqref{tc-both-traces}より
+\[
+              (1+q+\cdots+q^{d-1})^2-yq^{d-1}=0
+\]
+だから，$q$ の次数は $2(d-1)\varphi(s)$ 以下である．
+系\ref{tc-point}の位数評価で所要の上界を得る．
+$q=1$ なら $y=d^2$ であり，絶対値一の $d^2$ 個の比が全て一となる．
+$H$ が有限なら $g_p$ はスカラー倍を除いて有限位数だから対角化可能で，
+トレースから $g_p=\epsilon I$ である．定理\ref{tc-period}で
+$C_{p+2d}=C_p$ を得る．逆にこの周期の解はそのまま全位置で使え，
+$[N]_1=N\ne0$ である．
+\end{proof}
+
+有限安定化群の部分は次元零の条件で認識できるので，その上で非零スカラーの
+認証範囲は有効可構成である．単位成分がユニポテントのときも
+系\ref{tc-unfold}を $q=1$ に用いればよい．
+$q\ne1$ の冪根に対しては，失敗次数がその位数で割り切れることから
+失敗次数の上界は従わない．

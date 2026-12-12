@@ -1,0 +1,95 @@
+% !TeX root = ../as-decidability.tex
+\subsection{一辺の二つの部分トレース}
+\label{sec:tc-partial}
+
+定理\ref{tc-period}の仮定を保つ．
+$E=U_p$，$F=U_{p+1}$，$R=R_p$，$r=\binom d2$，
+$G=g_p$，$J=h_{p-d+1}$，$\epsilon=(-1)^{d-1}$ と置く．
+
+\begin{proposition}[移動から得る一辺の線型条件]\label{tc-partial}
+$D=qI-C_p$ は次の条件を満たす．
+\begin{equation}\label{tc-partial-eq}
+ \operatorname{tr}_1\bigl(D(G\otimes I)\bigr)
+     =(\operatorname{tr}G-\epsilon q)I_F,\qquad
+ \operatorname{tr}_2\bigl(D(I\otimes J)\bigr)
+     =(\operatorname{tr}J-\epsilon q)I_E .
+\end{equation}
+$G,J$ を固定し，$(a,b)\in\End E\oplus\End F$ に対し
+\[
+ P(a,b)=a\otimes J+G\otimes b,\qquad
+ \pi(a,b):R\xrightarrow{\ P(a,b)\ } E\otimes F\longrightarrow (E\otimes F)/R
+\]
+とする．最初の二条件\eqref{tc-minus}，\eqref{tc-quotient}と
+式\eqref{tc-partial-eq}の解があるための必要十分条件は，
+全ての $(a,b)\in\ker\pi$ に対して
+\[
+ (1+q)\operatorname{tr}\bigl(P(a,b)|_R\bigr)=
+ (\operatorname{tr}J-\epsilon q)\operatorname{tr}a+
+ (\operatorname{tr}G-\epsilon q)\operatorname{tr}b
+\]
+となることである．非空なら解は次元 $r(d^2-r)-\rank\pi$ のアフィン空間である．
+\end{proposition}
+\begin{proof}
+$w_p=\sum_i e_i\otimes f_i$，
+$w_{p+1}=\sum_i f_i\otimes e_i=\sum_j b_j\otimes c_j$ と書く．
+ここで $e_i,b_j$ は $E,F$ の基底である．
+$B=C_{p+1}\cdots C_{p+d-1}$ とすると
+\[
+ (1\otimes B)(w_p\otimes e_k)=C_p^{-1}(G e_k\otimes w_{p+1}).
+\]
+先頭を $e_k^*$ で縮約して和を取ると，左辺は
+$B(w_{p+1})=\epsilon w_{p+1}$ であり，右辺は
+$\operatorname{tr}_1(C_p^{-1}(G\otimes I))$ を $w_{p+1}$ の先頭に
+施したものとなる．$c_j$ は独立で，$C_p^{-1}=q^{-1}(I-D)$ だから
+第一式を得る．始点 $p-d+1$ で逆向きの移動を使えば第二式も得る．
+
+最初の二条件は $\im D\subset R$，$D|_R=(1+q)I$ であり，
+自由な差は $(E\otimes F)/R\to R$ の全空間である．
+式\eqref{tc-partial-eq}を $a,b$ と対にすると左辺は
+$\operatorname{tr}(DP(a,b))$ で，差に対する線型写像は
+トレース対合による $\pi$ の転置である．従って整合条件は
+$\ker\pi$ での表示式に尽き，次元も従う．
+\end{proof}
+
+特に $q=1$ で $H$ が有限なら，定理\ref{tc-finite}から
+$G=J=\epsilon I$ である．このとき射影 $D/2$ の部分トレースは両方とも
+$(d-1)I/2$ である．$\pi$ は定数倍を除いてGrassmann多様体上の一辺の
+軌道写像の微分だから，$\operatorname{SL}(E)\times\operatorname{SL}(F)$ における $R$ の
+安定化群のLie環を $\mathfrak k$ とすれば，整合条件は
+\[
+   \operatorname{tr}\bigl((a\otimes I+I\otimes b)|_R\bigr)=0
+                    \qquad ((a,b)\in\mathfrak k)
+\]
+となる．非空なら次元は $r(d^2-r)-2(d^2-1)+\dim\mathfrak k$ である．
+
+\begin{example}[有理係数の三次形式での線型消去]\label{tc-partial-example}
+系\ref{thm:elliptic-filtration-gap}の証明の巡回形式 $w$ で
+$(a,b,c)=(1,2,3)$ とする．このとき $q=1$ の解はない．
+実際，$\GL_3^3$ の $w$ での軌道写像の微分は法五で階数二十五で，
+二次元のスカラー核があるから標数零でも同じ階数である．従って $H$ は有限である．
+$(D/2)^*=s m$ と書く．ここで $m$ は $w$ の二文字の積で，$s$ はその切断である．
+完全対合で $s$ を三重テンソル $S$ と見ると，$ms=I$ と両部分トレースの式は，
+$S$ と $w$ のどの二位置を縮約しても残る位置で恒等写像を得ることをいう．
+これは上の微分の転置に値を指定する条件なので解の次元は高々二である．
+$w$ の三係数を $A,B,C$ に替えた巡回テンソルで $A+2B+3C=1$ となるものが
+全て解であり，これで尽くす．
+
+次辺のテンソル $S'$ の三係数を $D',E',F'$ とし，
+$h=(A+2B+3C)(D'+2E'+3F')=1$ とする．添字を $0,1,2$ として
+\[
+ R^{ij}_{kl}=\sum_t S^{itk}w_{jtl},\qquad
+ L^{ij}_{kl}=\sum_t w_{kti}(S')^{ltj}
+\]
+と置く．これらは二辺の双対射影を一方の二文字の商から他方の商へ
+移す写像である．すなわち $R$ は第一の積の切断を施してから第二の積を取り，
+$L$ は逆の順である．両方ともトレースを保ち，部分トレースの条件から
+単位行列を固定する．三文字の最高次への積はトレースだから，
+命題\ref{tc-rank}(1)を双対化するとトレース零の部分で $4LR=I$ となる．
+よって全体で $4LR=h(I+\operatorname{tr}(-)I_3)$ を得る．
+行と列を辞書式に零から番号付けし，差の
+$(0,0),(0,4),(1,5),(1,6),(2,7)$ 成分を取る．
+各式に $A,B,C$ の二次単項式六個を掛けると，二次数 $(3,1)$ の
+三十単項式に関する係数行列の行列式の絶対値は
+$2^{60}3^{14}7^6 13^4 19^4$ となる．従って全単項式が消え，$h=1$ に反する．
+二つの整数計算は \path{code/verify_partial_trace.py} による．
+\end{example}

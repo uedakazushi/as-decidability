@@ -1,0 +1,338 @@
+% !TeX root = ../as-decidability.tex
+\subsection{無限位数の楕円並進による非零スカラー解の排除}
+\label{ss-section}
+
+三文字の条件には，最初の非対角ホモロジーからは見えない制約がある．
+これを調べるため，三次元のSklyanin代数の点列に沿って三文字の写像を
+評価する．こうして得られる階数二の束の上で，次数三の中心元の作用を
+調べ，二文字の係数の並べ替えが可逆であることとの矛盾を導く．
+
+\begin{theorem}[非零スカラーによる証明書の限界]\label{ss-obstruction}
+系\ref{thm:elliptic-filtration-gap}の証明の滑らかなHesse曲線上で，
+並進点が無限位数である三次元Sklyanin代数 $A$ を取る．
+その巡回的な最高次テンソルは $K_3$ に属するが，$L=\kk$，$Q=q\ne0$
+として式\eqref{tc-minus}--\eqref{tc-slide}を満たす $C_i$ は存在しない．
+ここで全ての整数位置に対して写像を求め，周期は指定しなくてよい．
+特に命題\ref{ea-centers}の有理係数の代数が明示例である．
+\end{theorem}
+
+\begin{proof}
+\emph{(i) 幾何学的な入力．}
+$U=A_1$，$R\subset U\otimes U$ を二次関係空間とし，
+曲線を $D\subset\mathbf P(U^*)$，$\mathcal L=\mathcal O_D(1)$，
+並進を $\sigma(x)=x+\eta$ とする．$\deg\mathcal L=3$ で，$\eta$ は
+無限位数である．系\ref{thm:elliptic-filtration-gap}の証明により
+巡回的三重形式 $w$ は $K_3$ に属し，$R$ は
+$w(-,-,z)$（$z\in U^*$）の空間である．
+$R$ の多重線型化した零点は $(x,\sigma x)$ のグラフであり，
+各 $x\in D$ で対応する行列の階数は二である．
+さらに式\eqref{ecc-universal-cubic}の次数三の中心元 $g$ による商は
+\[
+ B=A/(g)=B(D,\mathcal L,\sigma),\qquad
+ B_j=H^0(D,\mathcal L^{[j]}),\qquad
+ \mathcal L^{[j]}=\bigotimes_{a=0}^{j-1}(\sigma^a)^*\mathcal L .
+\]
+ここで幅 $j$ の元への右乗法には，後続因子を $\sigma^j$ で引き戻して
+切断の積を用いる．点対応には\cite[Definition--Lemma~2.13]{WWY17}，
+正則中心元には同文献のLemma~2.19を用いている．いずれも並進の有限位数を
+仮定していない．左右の規約に依存しないよう，この商を右の点列に即して確認する．
+多重線型化により $A$ から表示した切断環への写像がある．
+一次の二つの直線束 $\mathcal L,\sigma^*\mathcal L$ は非同型である．
+$\mathcal L$ の共通零点のない二切断の評価の核は
+$\mathcal L^{-1}$ だから，$\sigma^*\mathcal L$ を掛ければ
+核の第一コホモロジーが零になり，乗法は全射となる．
+同じ議論を先頭の $\mathcal L$ と残りの次数六以上の直線束に使えば，
+全次数で全射である．この切断環に正次数の非零中心元はない．
+実際，幅 $n>0$ のそのような元と一次切断との交換式を
+二つの一次切断について割ると，それらの比が $\sigma^n$ で不変となり，
+平面埋込みに反する．従って $g$ は零に移る．
+正則性から $A/(g)$ のHilbert級数は $(1-t^3)/(1-t)^3$ であり，
+切断環の正の幅 $n$ の次元 $3n$ と一致するので同型である．特に点列
+$y,\sigma y,\ldots$ で評価する加群では $g$ の作用が零である．
+明示例については命題\ref{ea-nontorsion}と\ref{ea-centers}でこれらの
+仮定を確認した．以下ではSklyanin代数上の加群の分類は用いない．
+
+解があると仮定する．定理\ref{tc-period}の $H$ は有限群である．
+実際，命題\ref{tp-inject}で一位置に忠実に射影でき，その作用は
+点対応の射影 $D$ を保つ．滑らかな平面三次の射影自己同型群は有限である．
+例えば原点を変曲点とするとその像は九つの変曲点に限られ，
+原点を保つ楕円曲線の自己同型群は有限である．曲線上の作用は一般位置の
+四点で射影変換を決める．従って定理\ref{tc-period}から $C_i$ は
+ある正整数 $P$ を周期に持つ．
+
+\emph{(ii) 点列に沿う二次元の加群．}
+以下 $x$ は $D$ の動点であり，$x_i=\sigma^i x$，
+$\mathcal L_i=(\sigma^i)^*\mathcal L$ とする．$x_i$ を線型形式として
+書くときは，値が $\mathcal L_i$ に入る評価写像
+$U\otimes\mathcal O_D\to\mathcal L_i$ と解する．
+階数二の部分束
+\[
+   \mathcal K_i=\ker(x_i:U\otimes\mathcal O_D\to\mathcal L_i),
+        \qquad \det\mathcal K_i\simeq\mathcal L_i^{-1}
+\]
+を考える．$U$ のコピーから次のコピーへの文字 $a\in U$ の右作用を
+\[
+             m_i(v,a)=(x_i\otimes 1)C_i(v\otimes a)
+\]
+で定める．これは各段で $\mathcal L_i$ をテンソルする作用である．
+式\eqref{tc-quotient}より
+$x_{i+1}(m_i(v,a))=q\,x_i(v)x_{i+1}(a)$ なので，
+\begin{equation}\label{ss-action}
+        m_i:\mathcal K_i\otimes U\longrightarrow
+                           \mathcal K_{i+1}\otimes\mathcal L_i
+\end{equation}
+が得られる．連続二段は $C_{i+1}C_i$ の最初の二文字を
+$x_i\otimes x_{i+1}$ で評価したものである．
+定理\ref{tc-period}の証明の逆方向の包含により，これは
+$U\otimes R$ を消す．従って $A$ の右作用である．
+一点上では各 $\mathcal L_i$ を自明化して考えてよい．
+また $P$ 段移動したデータは全て $\sigma^P$ による引戻しである．
+
+全ての点で，非零の $v$ を全ての $a$ が消すことはない．
+実際，そうなら式\eqref{tc-rearrange}の像は $v\otimes x_i$ により
+消されることになり，可逆性に反する．言い換えると，同式の双対は
+\begin{equation}\label{ss-reshuffle}
+ U\otimes U^*\xrightarrow{\ \sim\ }\Hom(U,U),\qquad
+      v\otimes z\longmapsto\bigl(a\mapsto(z\otimes1)C_i(v\otimes a)\bigr)
+\end{equation}
+である．
+
+次に式\eqref{ss-action}は一般点で全射である．$D_i=qI-C_i$ とすると
+$\im D_i=R$ である．実際，命題\ref{tc-rank}(1)の誘導同型の次元は
+$3\cdot3-1=8$ だから，$\dim\im D_i\le2$ なら像の次元は高々六である．
+全射でなければ一般の $x$ について $x_{i+1}$ に比例しない
+$y\in U^*$ で $C_i^*(x_i\otimes y)\in\kk x_i\otimes U^*$ となるものがある．
+従って $D_i^*(x_i\otimes y)\in\kk x_i\otimes U^*$ である．
+この元は非零である．実際，$\ker D_i^*=R^\perp$ であり，
+点対応で $x_i$ の相手は $x_{i+1}$ に限られる．
+三次元空間 $\im D_i^*$ が一般位置の四つの $x_i$ でこの形の非零元を
+含めば，$\im D_i^*=U^*\otimes\kk z$ となる．最初の三点を基底にして
+第四点の全座標が非零であることを使えば，四つの第二因子は比例する．
+従って $D_i$ は第二入力に $z$ を代入する写像を経由する．
+ところが $1\otimes D_i$ の $R\otimes U$ 上の階数はこれでは高々三であり，
+始点 $i-1$ における命題\ref{tc-rank}(1)の八次元の同型に反する．
+
+後で使う二文字の関係を記しておく．
+\[
+          r_i=w(-,-,x_{i-1})\in R\otimes\mathcal L_{i-1}
+\]
+は各点で階数二であり，巡回性と点対応から左核は $x_i$，
+右核は $x_{i-2}$ である．従って $r_i$ の第一因子は $\mathcal K_i$ に入り，
+式\eqref{tc-minus}より
+\begin{equation}\label{ss-relation}
+                           m_i(r_i)=0 .
+\end{equation}
+
+\emph{(iii) 直線の作用と次数．}
+式\eqref{ss-action}で，一般点における直線の列が次の直線へ送られ，
+$P$ 段後に $\sigma^P$ による引戻しとなる場合を考える．
+添字は十分大きなところからでよく，必要なら $P$ の正の倍数を使う．
+直線が $D$ の函数体上定義されていれば，滑らかな曲線上で飽和を取って
+直線部分束 $\mathcal T_i\subset\mathcal K_i$ が得られる．
+これは直線を与える射影空間への有理写像を全曲線へ延ばすことに等しい．
+次の部分束に入るという条件は閉条件だから全点で成り立つ．
+全ての文字が消す非零元はないので，制限した作用は各点で非零であり，
+射 $y_i:D\to\mathbf P(U^*)$ と同型
+\begin{equation}\label{ss-line}
+    \mathcal T_i\otimes y_i^*\mathcal L
+          \simeq \mathcal T_{i+1}\otimes\mathcal L_i
+\end{equation}
+を与える．実際，二次関係から $y_i$ の値は $D$ に入り，
+$y_{i+1}=\sigma y_i$ となる．
+$y_i\sigma^P=\sigma^P y_i$ なので，$y_i(x)-x$ は無限軌道上で一定であり，
+稠密性から一定である．従って $y_i(x)=x_i+c$ と書ける．
+
+式\eqref{ss-line}から $\deg\mathcal T_i=t$ は一定である．
+楕円曲線上の次数 $t$ の直線束を $b$ による並進で引き戻したとき，
+元の束との差は $\operatorname{Pic}^0 D=D$ で $-tb$ である．
+これは因子の各点から $b$ を引いて加えることで分かる．
+従って式\eqref{ss-line}を $P$ 回用いれば
+\begin{equation}\label{ss-pic}
+                       tP\eta=3Pc .
+\end{equation}
+商直線束 $\mathcal Q_i=\mathcal K_i/\mathcal T_i$ の作用が一般点で
+点列 $z_i(x)=x_i+c'$ を与えるときにも，同じ議論で
+\begin{equation}\label{ss-pic-quotient}
+                    (-3-t)P\eta=3Pc'
+\end{equation}
+を得る．実際，商の作用は一般点で $z_i$ の評価を経由するので，
+この評価の核を全曲線で消す．得られる
+$\mathcal Q_i\otimes z_i^*\mathcal L\to\mathcal Q_{i+1}\otimes\mathcal L_i$
+は次数の等しい直線束間の非零写像であるから同型である．
+
+\emph{(iv) 次数三の中心元が非零に作用する場合．}
+式\eqref{ss-action}による $g$ の作用を
+\[
+    G_i:\mathcal K_i\longrightarrow
+       \mathcal K_{i+3}\otimes\mathcal L_i\otimes\mathcal L_{i+1}
+                                  \otimes\mathcal L_{i+2}
+\]
+とする．行列式は次数十八の直線束の切断だから零点がある．
+ある点で核が非零なら，中心性と全ての文字が消す非零元がないことにより，
+その点で次の $G_{i+1}$ の核も非零となる．周期性から
+$\det G_i$ は同じ点の $\sigma^P$ による全ての前方移動で消える．
+従って恒等的に零である．また，像が非零であることも同様に次へ伝わる．
+従って全ての $G_i$ が零であるか，全てが一般点で階数一である．
+
+後者とする．一般点での核は直線の列をなし，(iii)を適用できる．
+像も中心性から直線の列をなし，その上の作用は点列によるから $g$ が消す．
+従って一般点で $\im G_i$ は，直線束のテンソル因子を除いて
+$\ker G_{i+3}$ に等しい．この同一視で商の点列は $z_i=y_{i+3}$ である．
+式\eqref{ss-pic}と\eqref{ss-pic-quotient}に $c'=c+3\eta$ を入れ，
+$\eta$ が無限位数であることを使えば
+\[
+                 t=-6,\qquad 3P(c+2\eta)=0
+\]
+となる．
+
+ここで $\mathcal Y_i=y_i^*\mathcal L$，$\mathcal Z_i=z_i^*\mathcal L$ とする．
+式\eqref{ss-relation}を商直線束で見ると，
+$(1\otimes z_i)r_i$ の値は $\mathcal T_i$ に入る．
+これは全点で非零である．実際，$r_i$ の右核は $x_{i-2}$ で，
+$z_i=x_i+\eta+(c+2\eta)$ とは異なる．従って
+\[
+               \mathcal T_{i+1}\simeq
+                         \mathcal L_i^{-1}\otimes\mathcal Z_{i+1}^{-1}.
+\]
+$\mathcal T_{i+1}$ の零化域
+$\mathcal F=\ker(U^*\otimes\mathcal O_D\to\mathcal T_{i+1}^*)$ は
+$\mathcal L_{i+1}^{-1}$ を部分束として含み，商は行列式から
+\[
+       \mathcal L_{i+1}\otimes\mathcal T_{i+1}
+                    \simeq\mathcal Z_i^{-1}
+\]
+である．最後に，$\mathcal L_{i+1}\otimes\mathcal L_i^{-1}$ と
+$\mathcal Z_{i+1}\otimes\mathcal Z_i^{-1}$ は同じ並進による差であることを使った．
+$y_i$ と $x_{i+1}$，$y_i$ と $z_i$ の差はどちらも非捩れ点である．
+よって $\mathcal Y_i\otimes\mathcal L_{i+1}^{-1}$ と
+$\mathcal Y_i\otimes\mathcal Z_i^{-1}$ は非自明な次数零の直線束であり，
+\begin{equation}\label{ss-no-section}
+                     H^0(D,\mathcal F\otimes\mathcal Y_i)=0 .
+\end{equation}
+
+一方，式\eqref{ss-reshuffle}の左辺で各点の
+$\mathcal T_i(x)\otimes\kk x_i$ は全てトレース零の超平面に入る．
+従って右辺で各点の $\mathcal T_{i+1}(x)\otimes\kk y_i(x)$ も，
+共通の非零線型形式で消える．この線型形式を $U^*\otimes U$ の元と見る．
+第二因子の $y_i$ での評価により
+$U^*\otimes H^0(D,\mathcal Y_i)$ の非零元となる．
+実際 $y_i$ は並進で，平面三次曲線は直線に含まれない．
+この切断は第一因子で $\mathcal T_{i+1}$ を消すから
+式\eqref{ss-no-section}に反する．
+
+\emph{(v) 次数三の中心元が零に作用する場合．}
+残る場合には式\eqref{ss-action}は $B$ の作用である．
+まず動点の函数体の代数閉包 $F=\overline{\kk(D)}$ 上で考え，
+各 $\mathcal L_i$ を自明化して次数 $i\ge0$ の二次元空間を $M_i$ と書く．
+(ii)の全射性から，この右加群は $M_0$ で生成される．
+この加群の十分高い次数での作用を，$D_F$ 上の長さ二の層で記述する．
+以下，$D_F$ への引戻しの記号を省略する．
+\[
+ N_j=\ker\bigl(M_0\otimes_F H^0(D_F,\mathcal L^{[j]})
+                                      \longrightarrow M_j\bigr)
+\]
+とし，$M_0\otimes_F\mathcal O_{D_F}$ 内で全ての
+$N_j\otimes_F(\mathcal L^{[j]})^{-1}$ の像の和を $\mathcal N$，
+その商を $\mathcal M$ とする．Noether性により有限個の $j$ の像で足りる．
+この有限和から $\mathcal N$ への全射の核に
+$\mathcal L^{[n]}$ を掛けると，$n$ が十分大きいとき第一コホモロジーは零である．
+ここでは曲線上で，固定した連接層に次数が無限に増す直線束を掛けたときの
+消滅を使う．実際，固定した豊富な直線束の負の冪の有限直和から連接層への
+全射を取り，直線束の第一コホモロジーの消滅と第二コホモロジーの消滅を使えばよい．
+従って $H^0(\mathcal N\otimes\mathcal L^{[n]})$ は，この有限個の
+$N_j$ に $H^0((\sigma^j)^*\mathcal L^{[n-j]})$ を掛けて得られる．
+これは右加群の関係により $N_n$ に含まれ，逆の包含は定義から従う．
+同じ消滅を $\mathcal N$ に使って
+\[
+                    M_n\simeq H^0(\mathcal M\otimes\mathcal L^{[n]})
+                         \qquad(n\gg0)
+\]
+を得る．この同型は，構成から次の一文字を $(\sigma^n)^*$ で引き戻して
+掛ける作用を保つ．右辺の次元が二で一定なので，曲線上のRiemann--Rochにより
+$\mathcal M$ は階数零，長さ二である．
+
+この長さ二の層には，相異なる二点に長さ一ずつある場合，一点で剰余体の
+二つの直和となる場合，一点で長さ二の局所環の商になる場合がある．
+実際，滑らかな曲線上の閉点の局所環は離散付値環である．
+十分大きい $i$ で，作用のうち一つの非零ベクトル $v\in M_i$ に対して
+$a\mapsto m_i(v,a)$ の階数が一となるものを考える．
+二点の場合は二つの直和因子の直線だけで，それぞれ相異なる点での評価となる．
+一点で二つの直和なら全ての直線で，同じ点の評価となる．
+長さ二の局所環の商なら極大イデアルの直線だけで，対応する商直線も同じ点の
+評価となる．これらは $\mathcal L$ の切断が相異なる二点も一点の接方向も
+分離することから従う．最後の場合，局所環の商で単元に掛ければ
+長さ二の全空間を張るのに対し，極大イデアルでは値だけが作用する．
+いずれの点も次の段では $\sigma$ で移る．
+
+この記述を動点 $x$ の曲線上に戻す．各 $i$ で得た一つまたは二つの
+評価点は函数体上の作用から復元されるので，その集合は
+$F/\kk(D)$ の共役で不変である．従って $D\times D$ 内で
+一般点上のこの有限集合の被約閉包 $Z_i$ を取れる．
+すなわち各共役類を第一射影の一般ファイバーの閉点と見てその閉包を取る．
+$Z_i$ は曲線の有限和であり，点の移動と周期性から
+\[
+  Z_{i+P}=(1,\sigma^P)Z_i=(\sigma^{-P},1)Z_i
+\]
+である．従って $Z_i$ は $(\sigma^P,\sigma^P)$ で保たれる．
+任意の閉点 $(x,y)$ のこの作用による軌道の閉包は
+$\{(x+b,y+b):b\in D\}$ である．従って $Z_i$ は一つまたは二つの
+並進のグラフであり，各評価点は既に $\kk(D)$ 上定義されている．
+ある評価点に対応する直線が一意なら，その点の評価の核を消す文字作用の
+共通核として，この直線も $\kk(D)$ 上定義される．
+次の段と $P$ 段後の対応は，上記の評価点の移動と引戻しで決まる．
+よって一意な各直線について (iii) が使える．
+
+相異なる二点の場合，二つの直線部分束はどの点でも相異なる．
+もし交われば，その点の一つの非零ベクトルへの文字の作用が，
+異なる二つの並進の値での評価を同時に経由し，零となるからである．
+従って $\mathcal K_i$ は二直線束の直和になる．しかし
+$\mathcal K_i\subset U\otimes\mathcal O_D$ は次数 $-3$ で，
+次数 $-1$ 以上の直線部分束を持たない．実際，そのような部分束の双対は
+大域切断で生成されて次数一以下だから，楕円曲線上では自明束に限られる．
+ところが $H^0(\mathcal K_i)=0$ である．
+
+一点で長さ二の局所環の商の場合は，直線と商の評価点が一致するので
+式\eqref{ss-pic}と\eqref{ss-pic-quotient}で $c'=c$ となる．
+従って $(2t+3)P\eta=0$ であり，$\eta$ の無限位数と $t$ の整数性に反する．
+
+最後に一点で二つの直和の場合，並進のグラフを $y_i$ とすると
+式\eqref{ss-action}は
+\[
+        \mathcal K_i\otimes y_i^*\mathcal L
+                       \longrightarrow \mathcal K_{i+1}\otimes\mathcal L_i
+\]
+を経由する．実際，評価の核を一般点で消すので全点で消す．
+全ての文字が消す非零元はないから，この写像は各点で単射であり同型である．
+式\eqref{ss-relation}から $(1\otimes y_i)r_i=0$ となり，
+$y_i=x_{i-2}$ である．行列式を取ると
+\[
+      \mathcal L_i^{-1}\otimes\mathcal L_{i-2}^{\otimes2}
+            \simeq \mathcal L_{i+1}^{-1}\otimes\mathcal L_i^{\otimes2}
+\]
+を得るが，$\mathcal L_j$ の $\mathcal L$ との差は $-3j\eta$ なので
+これは $9\eta=0$ を意味し，矛盾する．
+以上で全ての場合を排除した．
+\end{proof}
+
+\begin{corollary}[スカラーによる全被覆の否定と例外の有効な制限]\label{ss-uniform}
+滑らかなHesse曲線とその上の $abc\ne0$ なる点 $[a:b:c]$ を動かす．
+あるスカラーで整数位置全体に三条件の解があるパラメータの集合は
+有効可構成であり，ある計算可能な正整数 $M$ に対して全て $M$ 捩れ点である．
+従って固定した曲線上では高々有限個である．特に $S(1,2,3)$ は
+$K_3$ の点でありながら零を含むどのスカラーでも解を持たない．
+\end{corollary}
+\begin{proof}
+定理\ref{tc-zero-elliptic}で零を除き，系\ref{tc-unfold}で $q\ne0$ も
+未知として消去すればよい．定理\ref{ss-obstruction}からこの可構成集合の
+各点は捩れ点である．各 $n$ について $n$ 倍が原点となる条件は
+原点切断を持つ滑らかな三次曲線の族上で閉で，弦と接線による加法の
+有限個のチャートから有効に書ける．可構成集合を有限個の既約局所閉部分に分ける．
+複素数体上の既約多様体は可算個の真閉部分集合で覆えないから，各部分は
+ある一つの $n$ 捩れ条件に含まれる．有限個の $n$ の最小公倍数を取れるので，
+$M=1,2,\ldots$ の順に包含を検査する算法は停止する．
+具体例には命題\ref{ea-nontorsion}を使う．
+\end{proof}
+
+この反例では周期を指定しなくても一次元の補助空間は使えない．
+補助空間の次元を増やした場合の不成立や，一様な有限認識自体の不可能性は
+この反例からは従わない．

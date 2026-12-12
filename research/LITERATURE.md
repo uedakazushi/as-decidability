@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.68。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.69。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## スカラーの制限と楕円曲線上の反例
+
+[tc-trace、tc-finite](../papers/sections/tc-trace.tex) は挿入の再帰と cho-factor の算術的議論を使う。[tc-partial](../papers/sections/tc-partial.tex)、[tc-zero-elliptic](../papers/sections/tc-zero.tex) の制約は線型代数から導出した。三次元の正則性は既出の thm:three-dimensional-recognition を参照する。
+
+[ss-obstruction、ss-uniform](../papers/sections/sklyanin-slide.tex) について [Walton–Wang–Yakimov v3](https://arxiv.org/pdf/1704.04975v3) の §2.3、Definition 2.12、Definition–Lemma 2.13、式 (2.14)–(2.15)、Definition 2.16、Lemma 2.19、Proposition 2.21 と Hypothesis 3.1 の位置を再確認。左点加群と函数の引戻しの規約の混同を避けるため、右の点列の向きは多重線型化で決め、切断環への全射と核は正則中心元から本文で確認した。長さ二の層による記述は本文中で導く。スカラー解の不在や位数上界は引用元の主張ではない。
 
 ## 特殊ファイバーの増大と三文字の縮約
 

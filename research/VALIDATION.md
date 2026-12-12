@@ -1,6 +1,15 @@
 # 検証範囲
 
-2026-12-12 / v0.68
+2026-12-12 / v0.69
+
+## 全幅のトレースとスカラーの反例
+
+- [tc-interval](../papers/sections/tc-period.tex) の可算体の埋込みと消去による停止を点検。さらに NOTES で $2d+1$ 辺の指定解を用いる場合に、挿入の向き、二色の最高次の三つの始点、共有位置と最後の交換までの使用範囲を点検した。最短性は主張しない。[tc-trace、tc-finite](../papers/sections/tc-trace.tex) では再帰の切断位置、先頭の逆行列と残りの挿入の可換性、巡回した最高次の係数、逆向きのトレース、位置ごとのスカラー補正が行列式で揃うことを点検した。共通スカラーによる有限位数化は仮定しない。[verify_three_cert.py](../code/verify_three_cert.py) は従来の検査に加え16例と非組紐例で全幅の主小行列式の和を計算し、階乗を掛けたトレース式を整数で確認した。
+- [tc-partial、tc-partial-example](../papers/sections/tc-partial.tex) で二方向の部分トレース、軌道微分の転置、トレース零の商と射影の倍率を点検。[verify_partial_trace.py](../code/verify_partial_trace.py) は $S(1,2,3)$ の軌道微分の法五での階数25と、指定した五式から作った30次行列式 $-2^{60}3^{14}7^6 13^4 19^4$ を確認した。これは $q=1$ の独立な排除である。
+- [tc-zero-rank、tc-zero-growth、tc-zero-elliptic、tc-zero-simple](../papers/sections/tc-zero.tex) で双対の合成順、支持が二次元なら行列式が零となる縮約を選び階数一・二を分けること、最終の矛盾、部分と商への圧縮を点検した。
+- [ss-obstruction、ss-uniform](../papers/sections/sklyanin-slide.tex) で点列の右作用と切断環、共通零化ベクトルの排除、八次元の同型、中心元の核と像、Picard群での符号、長さ二の層の構成と並進のグラフへの降下を点検。中心元の一般階数一の場合は $t=-6$、階数零で一点に二つの直和の場合は $9\eta=0$ の計算を確認した。WWYの照合は [LITERATURE](LITERATURE.md) を参照。[verify_elliptic_reduction.py](../code/verify_elliptic_reduction.py) で有理例の変換と二つの還元を再検算。例外の捩れ位数の一様上界について停止証明までで、数値は未算出。全行列による認証の否定はしていない。
+
+- v0.69 はルートで latexmk が成功し685頁。最終ログに未解決参照、重複ラベル、欠字、overfull なし。延長と新規四節のラベル31個、参照先37個を照合し、317、319、322、324、327頁の表示を確認した。全依存の再監査、形式証明、人間の査読、網羅的な新規性確認は行っていない。
 
 ## 三文字の条件の整数位置への延長
 

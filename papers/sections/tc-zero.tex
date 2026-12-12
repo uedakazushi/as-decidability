@@ -1,0 +1,168 @@
+% !TeX root = ../as-decidability.tex
+\subsection{零スカラーの補空間と滑らかな三次曲線による障害}
+\label{sec:tc-zero}
+
+$Q=0$ では $D_i=-C_i$ は $L\otimes R_i$ への射影である．
+三文字の中で一方の射影を他方の像に制限した階数と，
+その双対で選ばれる補空間を調べる．この節では一つの三文字区間だけに
+式\eqref{tc-minus}--\eqref{tc-slide}を課し，周期も他の区間への延長も仮定しない．
+
+$w\in Q_d$ とし，$V_i=U_i^*$，$F_i=E_{i,i+2}=R_i^*$，
+$m_i:V_i\otimes V_{i+1}\to F_i$ を乗法とする．
+$M=L^*$，$l=\dim L$，$r=\binom d2$，$c=\binom d3$ と置く．
+双対射影の像
+\[
+       T_i=\im D_i^*\subset M\otimes V_i\otimes V_{i+1}
+\]
+は $M\otimes\ker m_i$ の補空間であり，$1_M\otimes m_i$ の
+$T_i$ への制限の逆写像を $s_i$ とすると $D_i^*=s_i(1_M\otimes m_i)$ である．
+逆にこのような補空間は最初の二条件を満たす射影を一意に定める．
+以下，$M$ の位置の入替えと恒等写像を省略する．
+
+\begin{proposition}[二つの補空間の間の階数]\label{tc-zero-rank}
+区間の始点を $i$ とし，
+\[
+ \begin{aligned}
+ b_i&=\dim(1\otimes m_{i+1})(T_i\otimes V_{i+2}),\\
+ a_{i+1}&=\dim(m_i\otimes1)(V_i\otimes T_{i+1})
+ \end{aligned}
+\]
+と置く．第三条件は，合成
+\begin{equation}\label{tc-zero-composition}
+ T_i\otimes V_{i+2}
+    \xrightarrow{\,1\otimes m_{i+1}\,} M\otimes V_i\otimes F_{i+1}
+    \xrightarrow{\,1\otimes s_{i+1}\,} V_i\otimes T_{i+1}
+    \xrightarrow{\,m_i\otimes1\,} M\otimes F_i\otimes V_{i+2}
+\end{equation}
+の階数が $lc$ であることと同値である．特に
+\[
+                        b_i+a_{i+1}\le l(dr+c).
+\]
+さらに $T_i\subset M\otimes H\otimes V_{i+1}$ となる
+$H\subset V_i$ を取ると，
+\begin{equation}\label{tc-zero-support}
+ b_i-lc\le lr\dim H-\dim(m_i\otimes1)(H\otimes T_{i+1}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+命題\ref{tc-rank}の $X,Y,Z$ を用いる．
+$D_iD_{i+1}$ の $L\otimes X$ への制限は $L\otimes X$ に値を取り，
+$L\otimes Z$ 上で恒等写像である．第三条件はその像が $L\otimes Z$ に
+入ることだから，階数が $lc$ であることに等しい．
+この制限の双対で，始域を $s_i\otimes1$ によって同一視すると
+式\eqref{tc-zero-composition}を得る．
+初めの二写像の合成の像は $H\otimes T_{i+1}$ に含まれ，次元は $b_i$ である．
+最後の写像の核とこの像との交わりは $b_i-lc$ 次元なので，
+式\eqref{tc-zero-support}を得る．$H=V_i$ とすれば最初の不等式となる．
+\end{proof}
+
+三次元でこの条件を適用するため，次の線型代数を用いる．
+$T\subset X\otimes Y$ の第二支持とは，$T\subset X\otimes Y'$ を満たす
+最小の $Y'\subset Y$ をいう．第一支持も同様とする．
+
+\begin{lemma}[三次元の部分空間の片側の積]\label{tc-zero-growth}
+$V,X,Y,F$ を三次元空間，$m:V\otimes X\to F$ を線型写像とする．
+$L_x:V\to F$ を $v\mapsto m(v\otimes x)$ とし，
+非零の $x$ に対して $\rank L_x\ge2$，
+また任意の二次元部分空間 $X'\subset X$ に $L_x$ が可逆な $x$ があるとする．
+$T\subset X\otimes Y$ について $VT=(m\otimes1)(V\otimes T)$ と書く．
+$\dim T=3$ で，第二支持の次元が $1,2,3$ なら，
+$\dim VT$ は順に $3,5,6$ 以上である．
+\end{lemma}
+\begin{proof}
+$0\ne t\in X\otimes Y$ に対して $\dim Vt\ge2$ であり，
+$t$ の階数が二以上なら $\dim Vt=3$ である．実際，$Y^*$ による
+$t$ の縮約像から，後者では $L_x$ が可逆な $x$ を選べる．
+
+まず $\dim B=2$ の $B\subset X\otimes Y$ の第二支持が二次元以上なら
+$\dim VB\ge4$ を示す．非零の純テンソル $x\otimes y\in B$ があれば，
+$Y$ を $\kk y$ で割った像と核の両方から二次元以上を得る．
+純テンソルがない場合，基底 $t,t'$ を取って $\dim VB=3$ と仮定すると，
+$Vt=Vt'$ だから，ある $S\in\GL(V)$ について $vt'=(Sv)t$ が全ての $v$ で成立する．
+ここで $vt=(m\otimes1)(v\otimes t)$ とした．同じ $\eta\in Y^*$ で
+$t,t'$ を縮約した元を $x,x'$ とすれば $L_{x'}=L_x S$ である．
+$S$ の固有値 $\lambda$ に対し
+\[
+                         L_{x'-\lambda x}=L_x(S-\lambda I)
+\]
+は常に特異だから，$x'-\lambda x$ の動く空間は高々一次元である．
+$x$ は二次元以上を動くので，$x\ne0$ で $x'-\lambda x=0$ となる
+$\eta$ がある．従って $\rank(S-\lambda I)\le1$ となり，
+表示式と最小階数の仮定から全ての $\eta$ で $x'-\lambda x=0$ となる．
+これは $t,t'$ の独立性に反する．
+
+次に $\dim T=3$ とする．第二支持が一次元なら $T=X\otimes\kk y$ で
+$\dim VT=3$ である．二次元なら，その支持の双対上で縮約 $T\to X$ の
+行列式は二変数の三次斉次式である．これが零となる非零の $\eta$ を選べば
+縮約の階数は一または二である．縮約の核は $X\otimes\ker\eta$ に入り，
+ここで $\ker\eta$ は支持内の直線である．核と像のうち二次元の方からは，
+$X$ の二次元部分空間に可逆な乗法を与える元を取れるので積の次元三を得る．
+一次元の方からは二以上を得るので，合わせて五以上である．
+
+第二支持が三次元で，非零の純テンソル $x\otimes y\in T$ があるとする．
+$Y$ を $\kk y$ で割った $T$ の像の第二支持は二次元である．
+この像が二次元なら，核と像の積から順に $2+4$ 以上，
+一次元なら $3+3$ を得る．最後に純テンソルがない場合，
+$\eta$ による縮約 $T\to X$ の行列式は三変数の三次斉次式だから，
+これが零となる非零の $\eta$ を選べる．第二支持が全体なので階数は一または二である．
+階数一なら縮約の核は二次元で純テンソルを含まず，その積から四次元以上を得る．
+縮約像の積と合わせて $4+2$ 以上となる．階数二なら核の生成元が純テンソルでないから，
+同様に $3+3$ を得る．
+\end{proof}
+
+\begin{theorem}[滑らかな三次曲線上での零スカラーの排除]\label{tc-zero-elliptic}
+$d=3$ とし，三つの各位置で $w$ の一文字の縮約の行列式が
+滑らかな平面三次曲線を定めるとする．このとき $w\in K_3$ であるが，
+$L=\kk$，$Q=0$ では一つの三文字区間でも三条件を満たす解がない．
+\end{theorem}
+\begin{proof}
+各非零文字での縮約の階数は二以上である．階数が一以下なら
+全ての二次小行列式が消え，行列式の全ての偏微分が消えるからである．
+従って $w$ は幾何学的であり，定理\ref{thm:three-dimensional-recognition}により
+$E(w)$ はKoszulである．特に二次で，$w\in K_3\subset Q_3$ である．
+最高次の完全対合で二文字の積を残る位置の双対に値を取るものと見ると，
+左右の一文字の乗法は対応する縮約行列またはその転置である．
+滑らかな平面三次曲線は直線を含まないので，補題\ref{tc-zero-growth}を
+両側で使える．
+
+式\eqref{tc-zero-composition}の階数は一でなければならない．
+$T_i$ の第一支持が一次元なら $T_i=\kk x\otimes V_{i+1}$ であり，
+$m_i$ の $T_i$ への制限が同型なので，最後の写像は
+$\kk x\otimes T_{i+1}$ 上で単射である．従って合成の階数は $b_i=3$ となり矛盾する．
+また $T_{i+1}$ の第二支持が一次元なら $T_{i+1}=V_{i+1}\otimes\kk z$ と書ける．
+このとき $T_i\otimes\kk z$ 上で初めの二写像の合成は恒等写像であり，
+最後の写像は単射なのでやはり矛盾する．
+
+従って補題\ref{tc-zero-growth}から $b_i,a_{i+1}$ はともに五以上である．
+命題\ref{tc-zero-rank}によれば和は十以下なので両方が五となり，
+同じ補題から $T_i$ の第一支持 $H$ は二次元である．
+$H$ の中に $x$ による左乗法が可逆な文字 $x$ があるから，
+$(m_i\otimes1)(H\otimes T_{i+1})$ の次元は三以上である．
+式\eqref{tc-zero-support}は $5-1\le6-3$ を要求し，矛盾する．
+\end{proof}
+
+具体的には系\ref{thm:elliptic-filtration-gap}の証明の巡回形式に
+$(a,b,c)=(1,2,3)$ を取ればよい．各位置の行列式は
+$-6(u^3+v^3+s^3-6uvs)$ であり，式\eqref{ea-hesse}の滑らかな曲線を定める．
+この障害には楕円曲線上の移動の位数を用いない．また補助空間が二次元以上の
+$Q=0$ や，非零スカラーによる解はこの定理では排除していない．
+
+\begin{corollary}[行列による零の場合の既約性条件]\label{tc-zero-simple}
+定理\ref{tc-zero-elliptic}の仮定の下，$Q=0$ で一つの三文字区間に解が
+存在すると仮定し，そのような解で補助次元が最小のものを取る．
+このとき各辺ごとに，$D_i$ の文字の入出力に関する行列成分は
+$L$ に非自明な共通不変部分空間を持たない．
+さらに全整数位置での任意の解では，各辺の成分は共通不変直線も
+共通不変超平面も持たない．
+\end{corollary}
+\begin{proof}
+始点を $p$ とし，$D_{p+1}$ の成分が $0\ne N\subsetneq L$ を保つとする．
+$D_{p+1}$ を $N$ に制限し，$D_p$ は入力を $N$ に制限して出力を
+任意の射影で $N$ に戻す．最初の二条件は保たれ，第三条件も
+$D_pD_{p+1}$ の作用を最後に射影するだけなので保たれる．
+一方，$D_p$ の成分が $N$ を保つ場合，$D_p$ は $L/N$ に降ろす．
+$D_{p+1}$ は入力を線型切断で持ち上げて出力の商を取れば，
+同じ理由で解になる．これが最小性に反する．全位置の解では
+一つの辺を区間の左右のどちらにも置けるので，直線または超平面が
+あれば一次元の局所解が得られる．
+\end{proof}

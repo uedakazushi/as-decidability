@@ -1,5 +1,6 @@
-"""Exact word checks of tc-main and tc-not-braid. Python 3, no dependencies."""
+"""Exact checks of the three-letter certificates and their trace identities. Python 3, no dependencies."""
 from collections import Counter
+from math import prod
 from itertools import combinations, combinations_with_replacement, permutations, product
 
 
@@ -178,6 +179,21 @@ def check_top(d, q, rule):
             moved = apply(moved, local(j, rule))
         assert moved == Counter({key: q ** (d + 1) * c for key, c in initial.items()})
 
+    # The matrix is stored by columns. Sum principal minors on exterior powers.
+    def qint(n):
+        return sum(q**r for r in range(n))
+
+    for j in range(d + 1):
+        trace = sum(sign * prod(cyclic * g[i][k] for i, k in zip(indices, perm))
+                    for indices in combinations(letters, j)
+                    for perm, sign in alternating(indices))
+        factorial = prod(qint(r + 1) for r in range(j))
+        assert trace * factorial == (q ** (j * (j + 1) // 2)
+                                     * prod(qint(d - r) for r in range(j)))
+        if factorial:
+            assert trace == sum(q ** sum(indices)
+                                for indices in combinations(range(1, d + 1), j))
+
     def simultaneous(s, i, j):
         for a, b in product(letters, repeat=2):
             yield s, a, b, g[i][a] * g[j][b]
@@ -203,7 +219,7 @@ def check_scalar_period():
         for q in (-2, -1, 1, 2):
             check_top(d, q, hecke(q))
     check_top(5, 1, modified_swap)
-    print("tc-period: 16 scalar examples and non-braid example OK")
+    print("tc-period, tc-trace: 16 scalar examples and non-braid example OK")
 
 
 
