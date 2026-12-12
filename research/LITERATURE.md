@@ -1,12 +1,14 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.40。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.41。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 成分認識と量子多項式環の変形
 
 2026-12-12に [Ingalls 2612.06596](https://arxiv.org/pdf/2612.06596) の Theorem 8.3.1、Remark 8.3.2、Corollaries 8.3.3 と 9.3、Remark 9.4 周辺を確認。通常graded四次元の関係空間で、双対のHilbert列を保つ閉包上のKoszul点から生成点へ移り、共通の開近傍を主張しない議論、稠密部分から成分を得る議論が既にある。共同研究 [nc-p3の大域被覆節](https://github.com/uedakazushi/nc-p3/blob/7a6a99b5d529f2376693e043f58a1d3904f04ae3/sections/global_component_coverage.tex)の `prop:as-components-generic-points`、`thm:constructible-cover-finite-certificate`、`cor:period-one-component-finite-certificate` にも四次元indexedでの生成点・有限排除がある。本稿は任意dのリストの必要十分条件、交叉成分の安定化、連結分割の認証量、混標数の特殊点の利用を一つの方法にまとめた。位相的原理の新規性は主張しない。
 
 Mykola Matviichuk, Brent Pym, Travis Schedler, [Creating quantum projective spaces by deforming q-symmetric algebras](https://arxiv.org/pdf/2411.10425), arXiv:2411.10425（MPS24）。§1の成分についての説明とTheorem A、§2 Lemma 2.5 と (2.1)、Lemmas 2.8–2.9 を確認。通常gradedで非負位置の文字が全て1という重み条件、対角twist、一般性を課した非トーリック方向の同時変形は既知。本稿は始点ごとの関係の差分で共通値を許し、支持分離の場合にトーリック母数との積の方程式を全indexed候補の完備局所環として与える。二次補正のない通常graded族を新作と主張せず、同論文の全変形計算を再検証したとも、一般性条件の包含を証明したとも扱わない。四次元の成分・交叉のアフィン次元61,63,60と積の方程式は、[nc-p3の量子点の局所環](https://github.com/uedakazushi/nc-p3/blob/7a6a99b5d529f2376693e043f58a1d3904f04ae3/sections/four_cycle_quantum_component_germs.tex) の既存定理 `thm:quantum-simple-wall-full-germ` と一致する。ここでは任意dに拡張し、d≥5で現れる二種類の大域成分を区別した。成分数下界の記録更新、定式化の優先権は未確認。
+
+Matviichuk–Pym–Schedler, [A local Torelli theorem for log symplectic manifolds](https://arxiv.org/pdf/2010.08692) Proposition 5.16 は偶数次元射影空間の smoothing diagram の辺が道と閉路に分解すること等を述べる。[MPS24](https://arxiv.org/pdf/2411.10425) §1.1、Definition 4.6、Theorems 5.4, 5.13, 6.2 の記述を確認した。既に量子射影空間の多数の成分の記述、量子 P⁴ での下界40、所定の一般性での道からの平坦な濾過変形とそのKoszul性がある。本稿の `qc-identification` と `qc-many` は任意の位置別基底変更に関する枝の同一視と交叉、任意長の道における指定の復元、行列式点を通る成分数の漸近下界を扱う。通常gradedの成分数からの移送はしていない。道の変形の構成自体の新規性を主張しない。二平方の干渉は通常graded側の一般性を仮定しない計算であり、同時変形定理への反例とは扱わない。漸近下界・半群判定の既出性は未確定。
 
 完備局所環同型からのétale性は [Stacks Lemma 41.11.3](https://stacks.math.columbia.edu/tag/0257)、開写像性は [Lemma 29.26.10](https://stacks.math.columbia.edu/tag/01UA) の一次本文を確認した。有限型複素スキームの閉点に用いる。
 
