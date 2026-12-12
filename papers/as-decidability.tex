@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.55}
+\date{2026年12月12日\quad v0.56}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,6 +53,10 @@ Koszul locus $K_d$の可構成性，開性，一様有限内部次数による�
 内部次数 $d$ まで通る開部分では，隣接する二位置の一つの二次関係空間から
 indexed同型類が有限個の候補に絞れる．三次の重なりを用いて
 全既約成分数の対数に $O(d^5\log d)$ の上界を得る．
+$d\ge4$ では隣接二辺への射影が滑らかであり，三位置に射影基底を指定すると
+二辺の空間上の準有限エタールな代数空間を得る．二辺での像の閉包の個数の
+対数は $O(d^4\log d)$ であり，正規化から選ぶ有限個の二辺における
+Koszul延長の個数が分かれば，全成分の閉包と連結分割を決定できる．
 量子多項式環では，共鳴重みが生成する半群と文字順序からKoszul開近傍を認証する．
 支持分離の場合と，二つの平方補正が干渉する場合に完備局所環を決定する．
 順序が文字を分離しないときには，同じ重みの文字を小さい二次代数にまとめる．
@@ -1283,6 +1287,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/character-obstruction}
 \input{sections/torus-projection}
 \input{sections/short-window}
+\input{sections/pair-smooth}
+\input{sections/pair-atlas}
+\input{sections/pair-normalization}
 \input{sections/color-product}
 \input{sections/color-deformation}
 \input{sections/product-exclusion}
@@ -1297,8 +1304,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/product-stability}
 \input{sections/two-step-flag}
 \input{sections/normal-lines}
+\input{sections/central-torsion}
 \input{sections/periodic-limits}
 \input{sections/flag-transport}
+\input{sections/local-rank}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}
 \input{sections/residual-components}

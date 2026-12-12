@@ -1,0 +1,101 @@
+% !TeX root = ../as-decidability.tex
+\subsection{二辺の正規化から連結分割に必要な生成点を選ぶ}
+\label{sec:pair-normalization}
+
+$d\ge4$ とし，$a=0$ を取る．$Z=\rho_0(Y_d)\subset Z_0$，
+$Y=\mathbb P(Q_d^{\circ})$ と書く．定理\ref{sw-window}の枠束を射影化し，
+定理\ref{sw-pair}と合成すると滑らかな全射
+$f:Y\to Z$ を得る．$Y$ における $U_{d,N}$ と $K_d$ の射影化を
+それぞれ $\mathcal U_N$（$N\ge d$）と $\mathcal U_\infty$ と書く．
+射影化を戻す写像は $\mathbb G_m$ 束なので，既約成分とその交叉の
+既約成分，連結分割はこの空間で調べてよい．
+
+$\nu:Z^\nu\to Z$ を正規化とし，
+\[
+ Z^{[k]}=\underbrace{Z^\nu\times_Z\cdots\times_Z Z^\nu}_{k\text{ 因子}}
+ \qquad(k\ge1)
+\]
+と置く．既約成分を取るときは被約台を使う．
+異なる大域成分の交叉が二辺の同じ既約成分の内部に射影される場合も含めるため，
+異なる正規化成分の対だけに制限しない．
+
+\begin{lemma}[交叉の射影先]\label{sw-branches}
+$Y$ の任意の $k$ 個の既約成分の交叉の各既約成分 $B$ について，
+$\overline{f(B)}^{\,Z}$ は $Z^{[k]}$ のある既約成分の $Z$ における像である．
+ここで $Y$ の成分の指定には反復を許す．
+\end{lemma}
+\begin{proof}
+$Y\times_Z Z^\nu$ は $Z^\nu$ 上滑らかなので正規である．
+$Y$ への射は有限で，$Z$ の稠密正規開部分の上では同型である．
+この開部分の逆像は $Y$ と $Y\times_Z Z^\nu$ の両方で稠密である．
+実際，$Z^\nu$ で稠密であり，二つの滑らかな射が開であることを使えばよい．
+従って $Y^\nu=Y\times_Z Z^\nu$ が $Y$ の正規化である（\cite[Tag 07TD]{StacksPairs}も参照）．
+
+指定された $Y$ の成分を $B_1,\ldots,B_k$ とすると
+\[
+ B_1^\nu\times_Y\cdots\times_Y B_k^\nu
+ \ \subset\ (Y^\nu)^{\times_Y k}=Y\times_Z Z^{[k]}
+\]
+は開閉部分である．実際，正規化では各成分が開閉である．
+左辺から $Y$ への射は有限で，像は集合として $\bigcap_j B_j$ に等しい．
+従って左辺のある既約成分が $B$ に全射する．
+一方，左辺から $Z^{[k]}$ への射は滑らかであり，
+この既約成分は $Z^{[k]}$ のある既約成分を支配する．
+他の既約成分を除いた非空開部分の像が既約かつ開だからである．
+$Z^{[k]}\to Z$ は有限であり，結論を得る．
+\end{proof}
+
+\begin{theorem}[有限個の二辺での延長数による成分認識]\label{sw-generic-count}
+各 $T\in\operatorname{Irr}(Z^{[2]})$ について，その幾何生成点が定める
+二辺を $z_T=(R_0,R_1)$ とする．$N\ge d$ または $N=\infty$ に対し
+\[
+ c_N(T)=\#\left((\mathcal U_N\cap f^{-1}(z_T))\big/
+              \prod_{j=3}^{d-1}\mathrm{PGL}(U_j)\right)
+\]
+をその代数閉体上の軌道の個数とする．$N=\infty$ の場合は
+全ての有限bar条件を満たす点を取る．最初の三位置の基底変更は行わない．
+\begin{enumerate}
+\item $c_N(T)\le D^{(d-4)M}$ であり，有限 $N$ では有効に計算できる．
+\item この有限個の整数 $c_\infty(T)$ が与えられれば，
+$K_d$ の全既約成分の閉包と連結分割を有効に求められる．
+より正確には，全ての $T$ で $c_N(T)=c_\infty(T)$ となる任意の
+$N\ge d$ で，成分と二重交叉の既約成分の閉包の一覧が既に安定している．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+定理\ref{sw-pair}で残る位置の射影基底変更に，
+枠の位置 $d-1$ の射影基底変更を加えたものが表示した群である．
+射影枠の選択は最後の群が推移的に変えるので，軌道数は
+$\rho_0$ の固定二辺ファイバーの既約成分数以下である．
+このファイバーは $d-4$ 個のGrassmann多様体での三次階数条件の開部分で，
+全成分が次元 $(d-4)(d^2-1)$ を持つ．
+定理\ref{sw-count}の次数計算から (1) の上界を得る．
+$d=4$ では残る関係空間はなく上界は $1$ である．
+正規化，ファイバー積と既約分解は有限型の可換代数の計算であり，
+各幾何生成点では関数体上で指定した個数の相異なる軌道が存在するかを
+消去すればよい．
+
+各 $T$ で有限な軌道集合は $N$ について減少し，その共通部分が
+$N=\infty$ の軌道集合である．従って所要の等号を満たす $N$ の探索は停止し，
+そのとき $z_T$ 上の $\mathcal U_N$ の全点はKoszulである．
+
+$B$ を $Y$ の一成分または二成分の交叉の一成分とし，
+$B\cap \mathcal U_N\ne\varnothing$ と仮定する．補題\ref{sw-branches}を $k=2$ で，
+一成分なら同じ成分を二度使って適用する．
+$B\cap \mathcal U_N$ は $B$ に稠密な開部分なので，ある $T$ について
+$T$ の $Z$ における像を支配する．従って $z_T$ 上で
+$B\cap \mathcal U_N$ に幾何点があり，これは上で示した通りKoszulである．
+よって $B$ は全ての有限bar開集合に会い，補題\ref{cr-generic}より
+$B\cap \mathcal U_\infty$ は稠密かつ既約である．逆に $\mathcal U_N$ に会わない成分は
+$\mathcal U_\infty$ に会わない．定理\ref{cr-irreducible}と定理\ref{cr-connected}により，
+$\mathcal U_N$ で既約分解と二重交叉の非空判定をすればよい．
+最後に射影化を戻し，$Q_d$ 内で閉包を取る．
+\end{proof}
+
+同様に $Z^{[k]}$ を用いれば，$k$ 重までの交叉を扱える．
+また系\ref{sw-profile}の $a_\infty(R_0)$ を上記の各 $z_T$ の第一辺に
+対してだけ知ることでも十分である．実際，そこで $a_N=a_\infty$ なら
+その一辺を持つ全ての $U_{d,N}$ の点がKoszulとなる．
+ここで得たのは必要な計数の入力の限定であり，
+これらの整数の一様な計算法も，全 $K_d$ に対するcutoffも導いていない．

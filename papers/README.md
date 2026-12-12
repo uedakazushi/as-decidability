@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.55
+2026-12-12 / v0.56
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -12,6 +12,8 @@
 | 可構成性・有限cutoff・有効分類の接続 | [有限認識](sections/finite-detection.tex)：`thm:fd-scheme`、`cor:fd-effective`、`prop:fd-certificates`、`thm:fd-orbits` | 各dの存在、一様算法、個別入力の判定を区別する。証明書の全対象被覆は未証明 |
 | 成分の閉包・連結分割と交叉 | [成分認識](sections/component-recognition.tex) の `cr-irreducible`、`cr-connected`、`cr-effective`、`cr-specialization` | 有限段階での安定化は無条件。正例探索の一様停止は未完 |
 | 一辺からの有限復元・成分数の上界 | [三次条件](sections/short-window.tex) の sw-window、sw-finite、sw-stabilizer、sw-count、sw-profile | 内部次数 d までの検査後に有限候補。最後のKoszul判定は別問題 |
+| 二辺からの変形・商・連結分割 | [滑らかな射影](sections/pair-smooth.tex) の sw-pair、[代数空間](sections/pair-atlas.tex) の sw-atlas、[正規化](sections/pair-normalization.tex) の sw-branches、sw-generic-count | 二辺からの延長数の計算、商全体の分離性。像の上界を全成分へ移すには多重度の制御が必要 |
+| 階数条件と中心元の核 | [局所反例](sections/local-rank.tex) の lr-local、[中心元](sections/central-torsion.tex) の ct-growth、ct-semiprime | 局所例は全幅には延長できない。中心商への仮定は自動とは限らない |
 | 基底を指定した商と正規直線 | [同型の延長](sections/flag-transport.tex) の ft-jumps、ft-rank、ft-extend、ft-quotient と [正規直線](sections/normal-lines.tex) の nl-search、nl-central、nl-obstruction | 切断階数の仮定または閉軌道が候補に残る条件が必要。正規直線の計算は非零純テンソル関係のない範囲 |
 | 周期表示の同時極限・閉軌道 | [周期表示](sections/periodic-limits.tex) の pl-finite、pl-lattice、pl-torsion、pl-classical、pl-stable と [混合積](sections/mixed-limits.tex) の st-mixed-limit | 元の格子と別の共通格子、指定周期とindexed同型類を区別。混合積の閉軌道の正則性は残余因子次第 |
 | 二段の旗・濾過の境界 | [二段の旗](sections/two-step-flag.tex) の flag-equality、flag-kernel と [有限検査](sections/filtration-cutoff.tex) の fb-polynomial | 超平面の正規一次族の全次数単射性は未解決。多安定点での境界は有限barで排除 |

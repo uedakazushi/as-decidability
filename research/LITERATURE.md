@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.55。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-12 / v0.56。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 二辺上の変形と中心商
+
+2026-12-12 に The Stacks Project の原文を確認。有限型複素スキームの閉点で [02HX](https://stacks.math.columbia.edu/tag/02HX) (4) の小拡大判定、[07TD](https://stacks.math.columbia.edu/tag/07TD) の滑らかな基底変換と正規化の可換性を使う。[02WW](https://stacks.math.columbia.edu/tag/02WW) はエタール同値関係からの代数空間、[03XX](https://stacks.math.columbia.edu/tag/03XX) はスキーム上の分離的局所準有限代数空間の表現可能性、[03BB](https://stacks.math.columbia.edu/tag/03BB) は有限な単射射の閉埋込み性を与える。二辺への障害の消滅、切片を取る手続、成分認識に十分な計数の選択は本文に置いた。
+
+Zeyu Chen–Silu Liu, [Noetherian Artin–Schelter regular algebras are domains](https://arxiv.org/abs/2612.03454v2), v2 (2026-12-09) の Theorem 1.2、p.2 の両側Noetherの約束、Proposition 3.6 と Lemma 3.7 を確認した。連結次数付きの場合のプレプリントの結果で、任意の有限周期の折り畳みにそのまま適用できない。Lemma 3.7 の加法的階数の方法は既知。本文の ct-semiprime は右大域次元の有限性と右Noether半素な中心商を仮定して、単射包と有限自由分解の跡を用いる。片側条件や増大による十分条件の新規性は未確定。
 
 ## 基底を指定した商の計算
 
