@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-14 / v0.82
+2026-12-14 / v0.83
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -11,6 +11,7 @@
 | 有限候補とindexed同型 | [有限テンソル模型](sections/finite-model.tex)：`prop:quadratic-finite-test`、`thm:tensor-orbit-classification` | 候補の有限表示からKoszul性は従わない |
 | 可構成性・有限cutoff・有効分類の接続 | [有限認識](sections/finite-detection.tex)：`thm:fd-scheme`、`cor:fd-effective`、`prop:fd-certificates`、`thm:fd-orbits` | 各dの存在、一様算法、個別入力の判定を区別する。証明書の全対象被覆は未証明 |
 | 重み零環への次元降下 | [一段低い大域次元への帰着](sections/weight-zero-reduction.tex)：wzr-main、wzr-reconstruct、wzr-first | 幅四の検査後、$(1,m,1)$ の認識と重み零環のAS正則性が同値。幅二の生成元や三次関係のため、通常の二項係数型への再帰は別問題 |
+| 平方根による再帰 | [二項係数型と二頂点版](sections/weight-square-root.tex) の wsr-main、wsr-unfold、wsr-two、wsr-obstruction | 平方根を一行列で判定し、あれば $Q_{d-1}$ へ移送。なければ各位置二頂点の認識を要する。奇置換が全 $d\ge5$ でこの方法の一頂点化を妨げる |
 | 端加群と商なしの中央降下 | [重みで分離される相対Tor](sections/weight-end-descent.tex)：wed-tor、wed-descent、wed-indexed、wed-band、wed-noether | $(1,m,1)$ で双対の端の一次の元の片側正則性と同値。全Tor欠損幅は高々一、双側indexed Noether条件下で降下。無条件の正則性と有限認証は残る |
 | 端の自己準同型環の障害 | [一次生成を妨げる中央補正](sections/weight-endomorphism-obstruction.tex)：weo-end、weo-obstruction | 中央補正が非零なら自己準同型環は非Koszul。この環を経由する降下は使わない |
 | 既存非Koszul因子の除外 | [切断階数と周期](sections/weight-factor-obstructions.tex)：wfo-multiplication-cut、wfo-klein-excluded、wfo-period | 既存四例は全総幅で因子にならない。階数・周期の両方に適合する別候補が必要 |

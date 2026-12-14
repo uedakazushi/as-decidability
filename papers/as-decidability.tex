@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.82}
+\date{2026年12月14日\quad v0.83}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -330,7 +330,12 @@ $E$ のKoszul性を重み零環の大域次元 $d-1$，AS指数 $d$ の正則性
 同じ判定には重み零環の劣指数増大とTorの内部次数 $i,i+1$ への集中だけでも足りる．
 この降下は中央因子のKoszul性や正規元の正則性を必要としない．
 系\ref{wzr-first}は最初の失敗次数も保存する．
-一方，命題\ref{weo-obstruction}は端の自己準同型環全体へのKoszul移送が
+さらに，定理\ref{wsr-main}は正規化自己同型の指定した平方根があれば，
+全有限段階で幅を一つ下げ，二項係数型のまま認識を移す．
+定理\ref{wsr-two}は各位置に二頂点を許してこの追加仮定を除く．
+一方，命題\ref{wsr-obstruction}では全 $d\ge5$ で正則例にすら
+どの周期でもこの平方根がない場合を与える．
+また，命題\ref{weo-obstruction}は端の自己準同型環全体へのKoszul移送が
 非零の中央補正の下では一次生成の段階で失敗することを示す．
 また，既存の四つの非Koszul境界は必要な因子切断階数に違反し，
 この設定の反例候補としては使えない（命題\ref{wfo-klein-excluded}）．
@@ -1566,6 +1571,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/weight-feedback}
 \input{sections/weight-end-descent}
 \input{sections/weight-zero-reduction}
+\input{sections/weight-square-root}
 \input{sections/weight-endomorphism-obstruction}
 \input{sections/color-uniqueness}
 \input{sections/mixed-limits}
