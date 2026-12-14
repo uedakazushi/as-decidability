@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.83}
+\date{2026年12月14日\quad v0.84}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -184,7 +184,16 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 有限表示加群の昇鎖条件を，一定の大きさの作用行列の列から導くことである．
 同じ有限性と片側相対完全性の下で，非Koszulな各閉点では最も対角から
 離れたTorの次元が，全始点で $n^2-O(n)$ 以上となる（定理\ref{vg-strip}）．
-さらに次元 $r$ の基底で，平坦性を仮定せずに
+さらに定理\ref{vn-fiber}は非Koszulな閉点の二次双対に
+両側有限表示の非零平方零両側イデアルが存在することを示す．
+一般の直線への導来制限とEuler標数により，対角からの差の大きさを問わず，
+局所冪零イデアルによる商で全幅の一般階数を回復する．
+従って両側の相対次数付きcoherent性の下では閉点の半素性でも
+開性の十分条件が得られる（系\ref{vn-open}）．
+最大増大次数の単純対象は内部シフトを除いて一種類となり，
+全ての非対角列の各幅の次元は $d\ge2$ で $O(n^{d-2})$ となる
+（定理\ref{vn-orbit}，\ref{vn-drop}）．
+また次元 $r$ の基底で，平坦性を仮定せずに
 初回の失敗を切り詰めた複体の $r+1$ 乗の正のホモロジーで検出する．
 Koszul点での全次数の局所自由性とNoether fiberから相対stalkへの持上げも示すが，
 一つの共通Zariski開近傍への一様化と，その有効な有限証明書は別の証明義務である．
@@ -1593,6 +1602,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/flat-one}
 \input{sections/vertical-growth}
 \input{sections/vg-faithful}
+\input{sections/vertical-nilpotence}
 \input{sections/three-cert}
 \input{sections/tc-period}
 \input{sections/tc-trace}
@@ -1897,6 +1907,8 @@ $Q_d$の既約成分とその二重交叉の成分に限定しても，系\ref{c
 これらの相対条件を満たしたとは扱わない．
 定理\ref{vf-open}では，両側の相対次数付きcoherent性の下で
 閉点の条件を長い閉路の線型部分空間の次元に緩めた．
+系\ref{vn-open}では閉点の二次双対における両側有限生成の
+非零平方零両側イデアルの不存在でも十分である．
 定理\ref{vg-chain}の証明では，各次数の次元が最終的に一定になる部分加群を
 全て合わせて有限生成性を得た．各次数の次元が一次で増大するときにも
 同様の結論が得られるか，また
