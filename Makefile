@@ -4,6 +4,8 @@ paper:
 	latexmk
 
 verify:
+	python3 -B code/verify_weight_feedback.py
+	python3 -B code/verify_weight_diagonal.py --max-degree 7 --prime 1009
 	python3 -B code/verify_weight_quotient_examples.py
 	python3 -B code/verify_four_block_resonances.py
 	python3 -B code/verify_orbit_closure_kernel.py

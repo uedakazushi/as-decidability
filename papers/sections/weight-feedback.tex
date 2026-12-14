@@ -1,0 +1,294 @@
+% !TeX root = ../as-decidability.tex
+\subsection{中央と混合の二方向の補正が共存する族}
+\label{sec:weight-feedback}
+
+中央の関係が外側二文字の積へ変形されることと，外側の降順積が中央へ戻ることは，
+二項係数型Frobenius性や全位置の縮約階数と両立する．
+この現象は，隣接位置の中央文字を移す線型写像が半単純，さらに有限位数でも残る．
+以下では四文字の計算を任意の中央重複度へ拡張し，この排除法の限界を示す．
+純色因子が非Koszulである例や，そのbar障害が実際に相殺される例を与えるものではない．
+
+\begin{lemma}[中央関係の移動に現れる欠陥]\label{wfb-defect}
+通常gradedな代数 $E$ が重み $(-1,0,1)$，重複度 $(1,m,1)$ に対して
+定理\ref{wb-ordered}の昇順基底を持つとする．外側の文字を $x,z$，
+中央の一次空間を $Y$，その因子を $D$ とし，
+\[
+ J=\ker(Y^{\otimes2}\longrightarrow D_2)
+\]
+と置く．$x^2=z^2=0$，および
+\begin{equation}\label{wfb-general-relations}
+ yx=x\sigma(y),\qquad zy=\tau(y)z,\qquad
+ r(Y)=\varphi(r)xz,\qquad zx=a xz+q(Y)
+\end{equation}
+が成立するとする．ここで $y\in Y$，$r\in J$，
+$\sigma,\tau\in\GL(Y)$，$\varphi\in J^*$，$q\in Y^{\otimes2}$ である．
+$D$ での像を上線で書くと，結合律から
+\begin{align}
+ \overline{\sigma^{\otimes2}(r)}
+   &=\overline{\tau^{\otimes2}(r)}
+     =\varphi(r)\overline q\qquad(r\in J),\label{wfb-defect-r}\\
+ \overline{\sigma^{\otimes2}(q)}
+   &=\overline{\tau^{\otimes2}(q)}=-a\overline q,\label{wfb-defect-q}\\
+ \overline{\tau(y)q-q\sigma(y)}&=0
+                  \qquad\text{in }D_3,\quad y\in Y
+                  \label{wfb-defect-cubic}
+\end{align}
+を得る．特に $\sigma^{\otimes2}(J)\subseteq J$ または
+$\tau^{\otimes2}(J)\subseteq J$ は，この設定では
+$\varphi\otimes\overline q=0$ と同値である．
+\end{lemma}
+\begin{proof}
+$r(Y)x=x\sigma^{\otimes2}(r)(Y)$ である一方，
+\[
+ r(Y)x=\varphi(r)xzx=\varphi(r)xq(Y).
+\]
+左から $x$ を掛ける写像の核が中央因子を定義する関係であることから，
+最初の式を得る．$zr(Y)$ の二通りの計算も同様である．
+このとき右から $z$ を掛ける写像についても同じ中央因子を使える．
+実際，中央関係の純色持上げは昇順基底で $xD z$ の部分に入るので
+右から $z$ を掛けると零になり，残る $D z$ の基底は独立である．
+
+$zxx=zzx=0$ の二通りの計算から式\eqref{wfb-defect-q}を得る．
+最後に $(zy)x=z(yx)$ を展開すると
+\[
+ \tau(y)q-q\sigma(y)
+      =a x(\tau\sigma-\sigma\tau)(y)z.
+\]
+左から $x$ を掛けると右辺は $x^2=0$ により消えるので，
+中央因子で式\eqref{wfb-defect-cubic}を得る．
+従って移動写像による $J$ の保存を用いて二方向の補正を排除する議論は，
+式\eqref{wfb-defect-r}における欠陥の消滅を別に証明しなければ循環する．
+ここでは通常gradedな表示に限定した．indexedな場合には各 $J$ と移動写像の
+始点を合わせる必要があり，周期性だけから隣接する $J$ を同一視してはならない．
+\end{proof}
+
+\begin{proposition}[二方向の補正を持つ四文字模型]\label{wfb-family}
+$u,v,b,c\in\kk$ は
+\begin{equation}\label{wfb-parameter}
+                 u^2-v^2=bc,\qquad uv\ne0
+\end{equation}
+を満たすとする．次数一生成元 $x,y,w,z$ に関係
+\begin{equation}\label{wfb-relations}
+\begin{gathered}
+ x^2=z^2=yw=wy=0,\qquad yx=u xy,\qquad wx=v xw,\\
+ zy=u yz,\qquad zw=v wz,\qquad
+ w^2=y^2-bxz,\qquad zx=-u^2xz+c y^2
+\end{gathered}
+\end{equation}
+を課した代数を $E(u,v,b,c)$ とする．
+\begin{enumerate}
+\item 次の語が全体の基底であり，次数五以上は零である：
+\begin{equation}\label{wfb-basis}
+\begin{array}{c|l}
+0&1\\
+1&x,y,w,z\\
+2&xy,xw,xz,y^2,yz,wz\\
+3&xy^2,xyz,xwz,y^2z\\
+4&xy^2z.
+\end{array}
+\end{equation}
+この代数はKoszul Frobeniusである．従ってその二次双対は
+二項係数型AS正則代数で，大域次元は四である．
+\item 重み $\operatorname{wt}(x)=-1$，
+$\operatorname{wt}(y)=\operatorname{wt}(w)=0$，
+$\operatorname{wt}(z)=1$ の各幅の指標は外積指標である．
+中央の語に左から $x$ を掛けて得る因子は
+\begin{equation}\label{wfb-middle}
+       D_2=\kk[y,w]/(yw,y^2-w^2)
+\end{equation}
+であり，その基底は $1,y,w,y^2$ である．
+\item 補題\ref{wfb-defect}の記号では
+\[
+ \sigma=\tau=\operatorname{diag}(u,v),\quad a=-u^2,
+ \quad q=c y^2,\quad
+ \varphi(yw)=\varphi(wy)=0,\quad
+ \varphi(y^2-w^2)=b.
+\]
+従って $bc\ne0$ なら両方向の補正が非零であり，中央因子への商条件も
+純色関係をそのまま包含する条件も成立しない．
+実際 $r=y^2-w^2$ に対し
+\[
+       \overline{\sigma^{\otimes2}(r)}
+        =(u^2-v^2)\overline{y^2}
+        =bc\overline{y^2}\ne0
+\]
+である．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\paragraph{有限書換えと基底．}
+文字を $x<y<w<z$ とし，式\eqref{wfb-relations}の左辺を右辺へ直す．
+さらに三次の帰結
+\begin{equation}\label{wfb-cubic-rule}
+                         y^3=bu xyz
+\end{equation}
+を加える．これは $w^2y=0$ と $yx=u xy$，$zy=u yz$ から従う．
+全ての非零項は次数辞書式順序を下げる．非自明な重なりが生じる語は二十七個である．
+両経路の共通正規形が非零のものは次の六個である：
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ wwx&v^2xy^2&www&-bv xwz\\
+ zyx&-u^2v^2xyz&zwx&-u^2v^2xwz\\
+ zww&v^2y^2z&yyyy&bu^2xy^2z.
+\end{array}
+\]
+残る語は
+\[
+\begin{gathered}
+ xxx,\ yxx,\ ywx,\ ywy,\ yww,\ wxx,\ wyx,\ wyw,\ wwy,\\
+ zxx,\ zyw,\ zwy,\ zzx,\ zzy,\ zzw,\ zzz,\\
+ yyyx,\ yyyw,\ wyyy,\ zyyy,\ yyyyy
+\end{gathered}
+\]
+であり，二経路はいずれも零になる．例えば $wwx$ の二経路の係数は
+$v^2$ と $u^2-bc$ であり，$zyx$ の二経路は
+$-u^2v^2xyz$ と $(-u^4+bcu^2)xyz$ になる．
+残りも式\eqref{wfb-parameter}を用いた表示通りの代入で解消する．
+包含の曖昧性はなく，Diamond Lemma
+\cite[Theorem~1.2]{Bergman78}により正規語が基底となる．
+正規語は $x^\epsilon h z^\delta$，
+$\epsilon,\delta\in\{0,1\}$，$h\in\{1,y,w,y^2\}$ に尽くされ，
+式\eqref{wfb-basis}を得る．
+この表示では三次規則を用いており，二次規則だけのPBW検査と混同しない．
+
+\paragraph{Frobenius対合．}
+$\Omega=xy^2z$ の係数を取る線型写像を $\lambda:E_4\to\kk$ とする．
+式\eqref{wfb-basis}の順に基底を取ると，次数一と三の対合行列は
+\[
+ \begin{pmatrix}
+ 0&0&0&1\\
+ 0&u&0&0\\
+ 0&0&v&0\\
+ -u^2v^2&0&0&0
+ \end{pmatrix}
+\]
+で，逆順の対合も行列式 $u^3v^3$ を持つ．
+次数二では，両側の基底を同時に
+$xy,yz,xw,wz,xz,y^2$ の順へ替えると，対合は三つのブロック
+\[
+ \begin{pmatrix}0&1\\-u^2v^2&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&1\\-u^2v^2&0\end{pmatrix},\qquad
+ \begin{pmatrix}c&u^2\\u^2&bu^2\end{pmatrix}
+\]
+に分かれる．最後の行列式は $u^2(bc-u^2)=-u^2v^2$ である．
+従って全次数の対合の行列式は
+\[
+                    1,\quad u^3v^3,\quad -u^6v^6,\quad u^3v^3,\quad1
+\]
+となり，$uv\ne0$ の下で全て完全である．
+
+\paragraph{中央因子とKoszul性．}
+関係は指定した重みで斉次であり，式\eqref{wfb-basis}から指標は
+$ (1+s\xi^{-1})(1+s)^2(1+s\xi)$ である．
+左から $x$ を掛けると，$yw,wy,y^2-w^2$ は全て零になる．
+$x,xy,xw,xy^2$ の独立性から，この核は式\eqref{wfb-middle}のイデアルと一致する．
+
+色を $x<\{y,w\}<z$ として語の辞書式濾過を取る．
+昇順基底は既に得られており，その随伴次数代数は
+両端の双対数代数と $D_2$ の関係，および狭義降下する異色隣接対の消滅で定義される．
+実際，中央の $w^2-y^2$ と $y^3$ の補正は低い色 $x$ で始まり，
+全ての降下対の書換えも先頭の色を下げる．この表示から随伴次数への全射があり，
+式\eqref{wfb-basis}との次元比較により同型である．
+
+$\alpha=y+\sqrt{-1}\,w$，$\beta=y-\sqrt{-1}\,w$ と置けば
+$D_2\cong\kk[\alpha,\beta]/(\alpha^2,\beta^2)$ であり，これはKoszulである．
+定理\ref{wb-ordered}の証明と同じbar複体の色語濾過を使う．
+上昇する隣接色を持つ語の部分は切れ目の挿入で可縮であり，
+残りは三つのKoszul因子のbar複体のテンソル積となる．
+従って随伴次数のbarホモロジーは対角に集中し，有限濾過により $E$ もKoszulである．
+この直接証明では縮約階数条件を先に仮定していない．
+二次双対のAS性は命題\ref{prop:frobenius-dual}から従う．
+最後の二方向の補正については，$xz$ と $y^2$ の独立性と
+$D_2$ での $y^2\ne0$ を使えばよい．
+\end{proof}
+
+\begin{corollary}[任意重複度と全位置縮約階数]\label{wfb-all-ranks}
+任意の $m\ge2$ に対し
+\[
+ E^{(m)}(u,v,b,c)
+     =E(u,v,b,c)\otimes_\kk\Lambda(\epsilon_1,\ldots,\epsilon_{m-2})
+\]
+を通常のテンソル積代数として定める．すなわち新しい文字は $x,y,w,z$ と可換である．
+全ての新しい文字の重みを零とする．これは幅 $m+2$ の二項係数型Koszul
+Frobenius代数であり，中央因子は
+\[
+       D_m=D_2\otimes_\kk\Lambda(\epsilon_1,\ldots,\epsilon_{m-2})
+\]
+である．$bc\ne0$ なら両方向の補正は引き続き非零である．
+
+特に
+\begin{equation}\label{wfb-quantum-path}
+            u=1+t^2,\qquad v=1-t^2,\qquad b=c=2t
+\end{equation}
+を代入する．各 $m$ に対し $0$ を含む非空Zariski開集合
+$\mathcal O_m\subset\{t\in\mathbb A^1\mid1-t^4\ne0\}$ があり，
+$t\in\mathcal O_m$ では，全ての幅 $1\le r\le m+2$ の任意の非零
+$v\in(E^{(m)}_r)^*$ が，任意の一位置において縮約階数 $r$ 以上を持つ．
+$t\in\mathcal O_m\setminus\{0\}$ ではこの全階数条件と二方向の非零補正が共存する．
+従って $m=4$，$d=6$ は中央重複度四の反例を与える．
+\end{corollary}
+\begin{proof}
+テンソル積の基底と完全対合を使えば，Hilbert級数は $(1+s)^{m+2}$ で，
+Frobenius性も従う．Koszul性は通常のテンソル積のbar比較，または
+系\ref{col-koszul}から従う．中央因子の同定は左から $x$ を掛ける写像の核を取ればよい．
+
+式\eqref{wfb-quantum-path}は $u^2-v^2=bc$ を満たす．$t=0$ では
+上の $\alpha,\beta$ への基底変更により，全ての文字が平方零で，
+異文字どうしは可逆スカラー倍で交換する量子外積代数となる．
+その任意の幅 $r$ の非零双対元に対し，非零に評価される平方自由語を一つ選ぶ．
+指定した位置をその $r$ 個の文字の各々で縮約し，残りの文字を代入すると，
+対角成分が非零，非対角成分が重複文字のため零となる $r\times r$ の行列を得る．
+従って全位置の縮約階数は $r$ 以上である．
+
+表示した基底はパラメータに依存せず，積はパラメータの多項式である．
+各幅の双対の射影束内で指定位置の階数が $r$ 未満となる部分は閉であり，
+パラメータ空間への像も射影性から閉である．幅と位置は有限個なので，
+それらの悪い部分の像を除く開集合 $\mathcal O_m$ は $0$ を含む．
+$uv\ne0$ の下ではFrobenius性を既に全域で証明しているので，
+命題\ref{prop:apolar-reconstruction}による $Q_{m+2}$ の候補表示も得られる．
+非零 $t$ では $bc=4t^2\ne0$ である．
+この議論は良い開集合の存在を証明しているが，その補集合や具体的な良い非零 $t$ の
+一覧を計算したものではない．
+\end{proof}
+
+\begin{corollary}[有限位数の移動写像も欠陥を許す]\label{wfb-finite-order}
+任意の $m\ge2$ について，系\ref{wfb-all-ranks}の全位置縮約階数を満たし，
+両方向の補正が非零で，かつ式\eqref{wfb-general-relations}の
+$\sigma,\tau$ がともに有限位数である例が存在する．
+\end{corollary}
+\begin{proof}
+別のパラメータ直線
+\[
+          u=1,\qquad v=h,\qquad b=1,\qquad c=1-h^2,\qquad h\ne0
+\]
+を考える．$h=1$ で全位置の階数条件が成立することを先に示す．
+そのため $u=v=1,c=0,b=s$ として $s$ を動かす．$s=0$ は量子外積代数であり，
+$s\ne0$ の全ての代数は $x$ の非零倍率変更で互いに同型である．
+階数条件の悪いパラメータの集合は前の証明により閉であるから，
+$s=0$ で良いことと同型性により全ての $s$ で良い．特に $s=1$，すなわち
+最初の直線の $h=1$ で良い．この議論は外積因子を加えた全ての $m$ で同じである．
+
+従って $h$ の直線上で全階数条件は $1$ を含む非空開集合で成立する．
+その補集合は有限なので，この開集合内に $h\ne\pm1$ となる冪根を選べる．
+そのとき
+\[
+           \sigma=\tau=\operatorname{diag}(1,h,1,\ldots,1)
+\]
+は有限位数であり，$b=1$，$c=1-h^2\ne0$ である．
+\end{proof}
+
+\paragraph{検証範囲と相殺問題に残る義務．}
+\texttt{code/verify\_weight\_feedback.py} は
+$\mathbb Q[u,v,b,c]/(v^2-u^2+bc)$ 上で，上の二十七個の重なり，
+正規語の次元列 $1,4,6,4,1,0$ と全次数の最高次対合の行列式を厳密に確認する．
+全位置階数は特殊点と開性から，Koszul性は色語濾過から上で証明したものであり，
+この有限計算だけから推測していない．
+構成そのものや既知のAS四次元族との同定に関する新規性は未確認である．
+
+この族の中央因子は常にKoszulであり，$m>2$ の中央因子は明示的な積に分解する．
+従って四文字の非Koszulな中央因子を埋め込んだ例ではなく，
+補題\ref{wqr-first}の初回 $\Tor_{n-1,n}$ が混合対角成分からの微分で
+消えるかという問題も解決していない．
+示したのは，二方向の係数の共存を排除する方法が，全階数条件や
+移動写像の有限位数を追加しても成立しないことである．

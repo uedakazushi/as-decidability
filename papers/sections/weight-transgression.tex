@@ -1,0 +1,356 @@
+% !TeX root = ../as-decidability.tex
+\subsection{初回障害への流入と二次関係の対角核}
+\label{sec:weight-transgression}
+
+補題\ref{wqr-first}で残る流入の総階数は，全bar複体を作らず，
+二次関係から再帰的に作る一つの核で求められる．
+さらに，初回次数の線型Koszul複体を用いれば，流入像を表す行列も
+同じ対角核の計算から得られる．以下は濾過スペクトル系列と
+通常のホモロジー摂動の，この重み付き設定への適用である．
+これらの一般原理自体を新規成果とは扱わない．
+
+定理\ref{wb-ordered}の設定を用い，$E\in Q_d$ とする．
+$n\ge3$ を固定し，全ての因子 $D_b$ が全始点で $U_{n-1}(D_b)$ を満たすと仮定する．
+少なくとも一因子が $U_n$ を満たさなければ，これは因子を通じた初回失敗次数である．
+以下の式は，その次数でも全因子が通る場合を含めて成立する．
+
+\subsubsection{対角核の再帰的な構成}
+
+一次生成の局所有限な周期的indexed代数 $F$ を，与えられた有限周期で
+折り畳み，その次数零環を $S$ とする．
+$V_{F,p}=F_{p,p+1}$ と
+$R_{F,p}=\ker(V_{F,p}\otimes V_{F,p+1}\to F_{p,p+2})$ を置く．
+$F$ 自体の二次性は，次の構成には要らない．
+$V_F[p,r]=V_{F,p}\otimes\cdots\otimes V_{F,p+r-1}$ として
+\begin{equation}\label{wtr-diagonal-kernel}
+\mathcal K_{p,r}(F)=
+\bigcap_{i=0}^{r-2}
+ V_F[p,i]\otimes R_{F,p+i}\otimes V_F[p+i+2,r-i-2]
+ \subset V_F[p,r]
+\end{equation}
+と定め，$\mathcal K_{p,0}(F)=\kk$，$\mathcal K_{p,1}(F)=V_{F,p}$ と約束する．
+
+\begin{lemma}[二つの前段だけを使う対角核]\label{wtr-recursion}
+全始点，$r\ge2$ について
+\begin{equation}\label{wtr-diagonal-tor}
+                 \mathcal K_{p,r}(F)=\Tor^F_{r,r}(S,S)_p
+\end{equation}
+である．前段の包含
+$\iota_{p,r-1}:\mathcal K_{p,r-1}(F)
+\hookrightarrow\mathcal K_{p,r-2}(F)\otimes V_{F,p+r-2}$
+を保存しておくと，
+\begin{equation}\label{wtr-recursive-map}
+\begin{split}
+\Phi_{p,r}(F):\
+\mathcal K_{p,r-1}(F)\otimes V_{F,p+r-1}
+&\xrightarrow{\ \iota_{p,r-1}\otimes1\ }
+\mathcal K_{p,r-2}(F)\otimes V_{F,p+r-2}\otimes V_{F,p+r-1}\\
+&\xrightarrow{\ 1\otimes\mu\ }
+\mathcal K_{p,r-2}(F)\otimes F_{p+r-2,p+r}
+\end{split}
+\end{equation}
+の核が $\mathcal K_{p,r}(F)$ である．
+その核の基底が次の包含 $\iota_{p,r}$ を与える．
+\end{lemma}
+\begin{proof}
+内部次数 $r$ のbar複体の最上項は $V_F[p,r]$ であり，その上には項がない．
+最上微分の各成分は隣接する二文字の積なので，
+核は式\eqref{wtr-diagonal-kernel}の交叉となる．
+前段の核を最後の一文字とテンソルすると，
+最後の隣接対以外の関係条件は全て満たされている．
+残る条件は式\eqref{wtr-recursive-map}による像が零になることそのものである．
+体上のテンソル積の完全性から，表示した核の等式を得る．
+\end{proof}
+
+この再帰では長さ $r$ の全テンソル空間を明示する必要がない．
+前段の基底，その一段前への包含行列，二次乗法だけを保存すればよい．
+$E$ と各因子について同じ計算ができ，重みごとに分けて行える．
+
+\subsubsection{流入の総階数の正確な式}
+
+色 $c$ と始点 $p$ を固定し，$\nu_c=n\lambda_c$ と置く．記号を
+\[
+\begin{gathered}
+\beta_{c,p,n}=\dim\mathcal K_{p,n}(D_c),\qquad
+\mathcal O_{c,p,n}=\Tor^{D_c}_{n-1,n}(S,S)_p,\qquad
+o_{c,p,n}=\dim\mathcal O_{c,p,n},\\
+\kappa_{c,p,n}=\dim\mathcal K_{p,n}(E)_{\nu_c}
+\end{gathered}
+\]
+とする．添字 $\nu_c$ は，$E$ の文字の重みを足した重みである．
+二次双対 $A=E^!$ の文字に通常の双対重み $-\lambda_b$ を与えるなら，
+$\kappa_{c,p,n}=\dim A_{p,p+n,-\nu_c}$ である．
+$D_c$ が二次でなくても，$\beta_{c,p,n}$ はその二次関係から作る
+二次双対の幅 $n$ の次元に等しい．
+
+注意\ref{wqr-capacity}の混合対角成分を空間として書けば
+\begin{equation}\label{wtr-mixed-source}
+\mathcal M_{c,p,n}=
+\bigoplus_{\substack{\alpha\in\mathbb N^s,\ |\alpha|=n\\
+       \sum_b\alpha_b\lambda_b=\nu_c,\ \alpha\ne ne_c}}
+\ \bigotimes_{b=s,\ldots,1}\mathcal K_{p_b,\alpha_b}(D_b),
+\qquad p_b=p+\sum_{e>b}\alpha_e .
+\end{equation}
+その次元は
+\[
+M_{c,n}=
+\sum_{\substack{\alpha\in\mathbb N^s,\ |\alpha|=n\\
+       \sum_b\alpha_b\lambda_b=\nu_c,\ \alpha\ne ne_c}}
+\prod_b\binom{\alpha_b+m_b-1}{m_b-1}
+\]
+である．全ての正の $\alpha_b$ が $n$ 未満なので，
+$U_{n-1}(D_b)$ から対角Torの二項係数型の次元が使える．
+
+\begin{proposition}[対角核による初回流入の測定]\label{wtr-loss}
+補題\ref{wqr-first}のスペクトル系列において，
+重み $\nu_c$ の純色成分 $\mathcal O_{c,p,n}$ に入る全微分の
+階数の総和を $\rho_{c,p,n}$ とする．このとき
+\begin{equation}\label{wtr-loss-formula}
+\begin{split}
+\rho_{c,p,n}&=\beta_{c,p,n}+M_{c,n}-\kappa_{c,p,n},\\
+\dim\Tor^E_{n-1,n}(S,S)_{p,\nu_c}
+ &=o_{c,p,n}-\rho_{c,p,n}.
+\end{split}
+\end{equation}
+特に $0\le\rho_{c,p,n}\le\min(M_{c,n},o_{c,p,n})$ である．
+流入が全て零であることは
+$\kappa_{c,p,n}=\beta_{c,p,n}+M_{c,n}$ と同値であり，
+純色障害 $\mathcal O_{c,p,n}$ が全て消えることは
+$\kappa_{c,p,n}=\beta_{c,p,n}+M_{c,n}-o_{c,p,n}$ と同値である．
+\end{proposition}
+\begin{proof}
+第一頁の重み $\nu_c$ の対角部分は
+$\mathcal K_{p,n}(D_c)\oplus\mathcal M_{c,p,n}$ であり，
+その次元は $\beta_{c,p,n}+M_{c,n}$ である．
+非対角部分は純色語 $c^n$ の位置にしかない．
+補題\ref{wqr-first}により非対角部分からの流出は零であり，
+対角からの流出はホモロジー次数 $n-1$ のこの純色部分へのものに限られる．
+対角部分には上からの流入がないので，全頁を通じて失う次元の総和は
+ちょうど $\rho_{c,p,n}$ である．極限頁の対角部分の総次元は，
+補題\ref{wtr-recursion}により $\kappa_{c,p,n}$ となり，第一式を得る．
+純色非対角部分も同じだけ次元を失うので第二式が従う．
+純色の対角成分自体からは，同じ重みの非対角成分へ濾過位置を真に下げられない．
+従ってこの成分は永久サイクルであり，流入元の総次元は $M_{c,n}$ 以下である．
+標的の次元による上界と合わせて残りの結論を得る．
+\end{proof}
+
+$j\le n-2$ の純色障害は補題\ref{wqr-first}によりそのまま残り，
+重みが全ての $\nu_c$ と異なる成分には非対角障害がない．
+従って，$E\in U_{d,n}$ であるための必要十分条件は，全始点・全色で
+\[
+\Tor^{D_c}_{j,n}(S,S)_p=0\quad(j\le n-2),\qquad
+\kappa_{c,p,n}=\beta_{c,p,n}+M_{c,n}-o_{c,p,n}
+\]
+が成立することである．これは内部次数 $n$ を固定した判定であり，
+一般次元の一様な打切り値を与えるものではない．
+
+\paragraph{行列の大きさと有効性．}
+仮定から $E$ も $U_{d,n-1}$ を満たすので，有限Koszul完全性と
+$H_E(s)=(1+s)^d$ から，
+$r<n$ では $\dim\mathcal K_{p,r}(E)=\binom{r+d-1}{d-1}$ である．
+従って最後の $\Phi_{p,n}(E)$ の行列は，重みで分ける前でも
+\[
+ \binom{n+d-3}{d-1}\binom d2\ \text{行},\qquad
+ d\binom{n+d-2}{d-1}\ \text{列}
+\]
+で構成できる．二次乗法の係数から有限回の核計算を行えばよく，
+各始点は与えられた周期の剰余類について調べれば十分である．
+因子を別の小さい周期表示に変更する際は補題\ref{wb-factor}の移動同型を用い，
+元の周期と同一視しない．
+係数族では階数と非零小行列式で層別して基底を選べるため，
+核次元の等式・不等式は有効可構成条件となる．
+主張している圧縮は，全bar計算を繰り返すことではなく，
+二次関係の対角核とその二段の再帰への帰着である．
+
+\subsubsection{線型Koszul複体による流入行列}
+
+総階数に加えて消える障害の部分空間を求めるには，次の複体を用いる．
+
+\begin{lemma}[初回次数での線型部分]\label{wtr-linear-part}
+$F$ が全始点で $U_{n-1}(F)$ を満たすとする．
+内部次数 $n$ の線型Koszul複体から最上項を除き，
+\[
+ L_i^{<n}(F;p,n)=
+ \mathcal K_{p,i}(F)\otimes F_{p+i,p+n}\quad(0\le i<n)
+\]
+とする．微分は $\iota_{p,i}$ と後続への乗法から定める．
+このとき
+\[
+ H_i(L^{<n}(F;p,n))\cong\Tor^F_{i+1,n}(S,S)_p
+                     \qquad(0\le i<n).
+\]
+\end{lemma}
+\begin{proof}
+単純加群の極小分解を内部次数 $n$ で見る．
+内部次数 $n-1$ までの線型性により，その線型部分は表示した複体であり，
+それ以外にこの次数で現れる生成元は $\Tor^F_{i,n}$ のものだけである．
+また除いた最上項は $\mathcal K_{p,n}(F)=\Tor^F_{n,n}$ である．
+極小性により，生成次数がともに $n$ の生成元間には微分がない．
+従って，極小分解の次数 $n$ 成分を $L^{<n}$ で割った複体は，
+第 $i$ 項が $\Tor^F_{i,n}$ で微分零となる．
+元の次数 $n>0$ の複体は完全だから，長完全列の連結写像が主張の同型を与える．
+線型部分の包含は $\mathcal K_{p,i}$ の標準の包含なので，
+重みや追加の自己同型作用とも両立する．
+\end{proof}
+
+$G=\operatorname{gr}E$ を定理\ref{wb-ordered}の色語濾過に関して取る．
+内部次数 $r<n$ のbarスペクトル系列は対角だけなので，
+\[
+             \operatorname{gr}\mathcal K_{p,r}(E)=\mathcal K_{p,r}(G)
+                         \qquad(r<n)
+\]
+であり，この同一視は標準の包含と両立する．
+従って $\operatorname{gr}L^{<n}(E;p,n)=L^{<n}(G;p,n)$ である．
+
+\begin{proposition}[一つのSchur補行列による流入の復元]\label{wtr-schur}
+以下の全ての空間と写像を重み $\nu_c$ に制限する．
+随伴次数側の最上の二項を
+\[
+ X=\mathcal K_{p,n-1}(G)\otimes G_{p+n-1,p+n},\qquad
+ Y=\mathcal K_{p,n-2}(G)\otimes G_{p+n-2,p+n}
+\]
+とし，$\Phi^0:X\to Y$ を最上微分，$\Psi^0$ をその次の微分とする．
+色語ごとに分裂を選び，
+\[
+ X=K\oplus L,\qquad
+ Y=B\oplus O\oplus C,\qquad
+ K=\ker\Phi^0,\ B=\operatorname{im}\Phi^0,\ 
+ \ker\Psi^0=B\oplus O
+\]
+と書く．ここで
+\[
+ K=\mathcal K_{p,n}(D_c)\oplus\mathcal M_{c,p,n},\qquad
+ O\cong\mathcal O_{c,p,n}.
+\]
+これらの基底を濾過に沿って持ち上げ，
+実際の最上微分 $\Phi=\Phi_{p,n}(E)$ のブロックを
+\[
+ \mathsf A=P_B\Phi|_L,\quad \mathsf B=P_B\Phi|_K,\quad
+ \mathsf C=P_O\Phi|_L,\quad \mathsf D=P_O\Phi|_K
+\]
+とする．$\mathsf A$ は可逆であり，
+\begin{equation}\label{wtr-schur-map}
+     \mathcal T_{c,p,n}
+      =(\mathsf D-\mathsf C\mathsf A^{-1}\mathsf B)
+                      |_{\mathcal M_{c,p,n}}
+       :\mathcal M_{c,p,n}\longrightarrow\mathcal O_{c,p,n}
+\end{equation}
+は初回障害を消す有効微分を与える．すなわち，選んだ同一視の下で
+\[
+ \Tor^E_{n-1,n}(S,S)_{p,\nu_c}
+       \cong\operatorname{coker}\mathcal T_{c,p,n},\qquad
+ \operatorname{rank}\mathcal T_{c,p,n}=\rho_{c,p,n}.
+\]
+行列と像の具体的な座標は分裂の選択に依存するが，
+階数と余核は上の不変量である．
+\end{proposition}
+\begin{proof}
+$L^{<n}(E)$ を，分裂を使って $L^{<n}(G)$ と同じ空間に移す．
+微分を $d=d_0+\delta$ と書くと，$\delta$ は色語の濾過を真に下げる．
+随伴次数複体からホモロジーへの縮約を色語ごとに選び，
+\[
+ \pi\iota=1,\qquad 1-\iota\pi=d_0h+hd_0,\qquad
+ h^2=h\iota=\pi h=0
+\]
+とする．有限濾過なので $h\delta$ は冪零である．
+通常の摂動補題により，有効微分は
+\begin{equation}\label{wtr-transfer-formula}
+                   \pi\delta(1+h\delta)^{-1}\iota
+\end{equation}
+となる．これは有限和であり，逐次の同型ブロックの消去からも得られる
+\cite[Main Perturbation Lemma 2.4, Corollary 3.2]{CrainicPerturbation04}．
+引用文献は $ip=1+dh+hd$ の符号規約なので，ここではその $h$ を反転している．
+
+補題\ref{wtr-linear-part}と補題\ref{wqr-first}により，
+随伴次数複体の最上以外のホモロジーは，重み $\nu_c$ では全て純色語 $c^n$ の
+位置にある．従って式\eqref{wtr-transfer-formula}で残る可能性があるのは，
+最上の混合成分から $O$ への微分だけである．
+純色の対角部分からの微分も，同じ濾過位置へは下げられないので零となる．
+
+最上からの式\eqref{wtr-transfer-formula}には，
+$\delta:X\to Y$ と $h:Y\to X$ しか現れない．
+後者を $B$ 上で $(\Phi^0|_L)^{-1}$，$O\oplus C$ 上で零と選ぶ．
+$K$ の元に $L$ の補正を加えて $B$ 成分を零にする方程式は
+$\mathsf A\ell+\mathsf Bk=0$ であり，
+$\mathsf A$ の随伴次数が同型 $\Phi^0|_L$ なので一意に解ける．
+残る $O$ 成分は
+$(\mathsf D-\mathsf C\mathsf A^{-1}\mathsf B)k$ である．
+これで式\eqref{wtr-schur-map}を得る．
+他の有効微分は零なので，補題\ref{wtr-linear-part}から余核の主張が従い，
+命題\ref{wtr-loss}から階数の主張も得られる．
+\end{proof}
+
+$O$ を選ぶために必要な $\Psi^0$ は
+$\mathcal K_{p,n-2}(G)\otimes G_2\to
+\mathcal K_{p,n-3}(G)\otimes G_3$ である．
+従って因子 $D_b$ を構成した後は，それらの幅三までの積と対角核の再帰で
+随伴次数側を用意でき，ambient側で新たに使う微分は
+式\eqref{wtr-recursive-map}の二次乗法だけである．
+商写像を仮定せず，式\eqref{wtr-schur-map}の消滅を有限な行列等式として検査できる．
+生の混合係数が非零でも，この補行列が零となる可能性は残されている．
+
+\subsubsection{追加対称性による流入零の十分条件}
+
+\begin{corollary}[有限群の型による分離]\label{wtr-symmetry}
+有限群 $\Gamma$ が，重み分解と可換なindexed自己同型として $E$ に作用するとする．
+各 $D_b$ にも誘導作用があり，式\eqref{wtr-mixed-source}をテンソル積作用で読む．
+ある $c,p,n$ について
+\[
+             \operatorname{Hom}_{\Gamma}
+                (\mathcal M_{c,p,n},\mathcal O_{c,p,n})=0
+\]
+ならば $\rho_{c,p,n}=0$ である．特に商条件なしで，
+この純色の初回障害は全て残る．
+\end{corollary}
+\begin{proof}
+最低重みの直線は $\Gamma$ で保たれるので，それを掛ける写像の核も保たれ，
+各因子に作用が降りる．標数零では群平均により前命題の分裂と縮約を
+$\Gamma$ と可換に選べる．従って $\mathcal T_{c,p,n}$ は
+$\Gamma$-準同型であり，仮定から零となる．
+\end{proof}
+
+この条件は，指定された有限群の生成元の作用行列について
+準同型の線型方程式を解けば検査できる．
+一般の群の指標を対称冪の指標と同一視してはいけない．
+必要な混合対角表現は，短い純色の $\mathcal K_{p_b,\alpha_b}(D_b)$ から構成する．
+この系は追加の十分条件であり，そのような対称性が全候補に存在するとは主張しない．
+
+\paragraph{重複度 $(1,4,1)$ の七次における検査目標．}
+重みを $(-1,0,1)$ とし，中央因子の初回障害が
+内部次数七の $\Tor_{6,7}$ の六次元だけであると仮定する．
+命題\ref{kbc-first-koszul-obstruction}はそのTor数値を持つ四周期の純色候補を与える．
+しかし補題\ref{wb-factor}によれば，ここで中央因子に必要な移動周期は
+$\gcd(6,4)=2$ であり，その固定候補が適合することは未確認である．
+以下は，同じTor数値を持ち必要な周期条件を満たす中央因子の拡大が
+存在する場合の条件付き計算である．
+ここでは添字 $0$ で中央の重みを表す．
+
+Euler等式と他の非対角群の消滅から
+$\beta_{0,p,7}=\binom{10}{3}+6=126$，
+$M_{0,7}=56+20+4=80$ となり，
+\[
+ \rho_{0,p,7}=206-\kappa_{0,p,7},\qquad
+ \dim\Tor^E_{6,7}(S,S)_{p,0}=\kappa_{0,p,7}-200,\qquad
+                         200\le\kappa_{0,p,7}\le206 .
+\]
+前段の対角指標は
+$[s^r](1-su^{-1})^{-1}(1-s)^{-4}(1-su)^{-1}$ である．
+従って $\mathcal K_{p,6}(E)$ の重み $0,\pm1$ の次元は $130,80,80$，
+$\mathcal K_{p,5}(E)$ では $80,46,46$ であり，
+$E_2$ では $7,4,4$ となる．
+最後の重み零の核は，式\eqref{wtr-recursive-map}の
+$928$ 行 $680$ 列の行列で求められる．
+核次元 $200$ は全相殺，$206$ は流入零を意味する．
+これは実在する非Koszul因子の拡大や相殺を計算した結果ではなく，
+その構成を試す際に判定すべき，有限で明示的な線型代数の目標である．
+
+
+\paragraph{再現用の通常graded計算．}
+\texttt{code/verify\_weight\_diagonal.py} は
+式\eqref{wtr-recursive-map}を通常gradedな二次乗法行列から実行する．
+命題\ref{wfb-family}の $(u,v,b,c)=(5,3,4,4)$ に二文字の外積因子を
+通常のテンソル積で加えた既知Koszul例について，
+$\mathbb F_{1009}$ 上で内部次数二から七までの全重みを厳密に計算し，
+七次重み零では $928$ 行 $680$ 列，核次元 $200$ を確認した．
+この例の中央因子はKoszulなので，上の六次元障害を実際に相殺する検算ではない．
+一般のindexed版の証明と，この通常gradedな計算例の実装範囲を区別する．

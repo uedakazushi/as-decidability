@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.78}
+\date{2026年12月14日\quad v0.79}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -48,7 +48,10 @@ $\mathbb Z$代数について，大域次元$d$を入力とする有限認識と
 その商の分裂を仮定せず全ての有限bar検査を因子へ移せることを示す．
 重複度四以下の部分では，同じ四次元cutoffが全次元で使える．
 商の非分裂と商条件自体の失敗を正則PBW族で区別し，
-商がない場合の初回障害の相殺を欠損幅一への流入に限定する．
+商がない場合の初回障害の相殺を欠損幅一への流入に限定し，
+その総階数を二次関係から再帰構成する対角核の次元で正確に計算する．
+純色と混合色の双方向補正が全切断階数の下でも共存する一般次元の正則族を示し，
+補正の一方を自動的に排除する方針の限界を明確にする．
 共鳴による文字の等値類が四以下の量子点にも，有効なKoszul開近傍を与える．
 認識済みの積のGIT商ファイバー，および一般の可構成な認証族へ退化する候補にも
 有限な十分条件を与える．前者では因子の軌道閉包に関する追加の既存結果を用い，
@@ -1507,8 +1510,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/square-limit}
 \input{sections/weight-blocks}
 \input{sections/weight-quotient-recognition}
+\input{sections/weight-transgression}
 \input{sections/weight-quotient-examples}
 \input{sections/weight-quotient-obstruction}
+\input{sections/weight-feedback}
 \input{sections/color-uniqueness}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}
