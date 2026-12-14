@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-14 / v0.87
+2026-12-14 / v0.88
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -89,6 +89,7 @@
 | 各始点での非対角Tor | [高次数からの写像](sections/vertical-growth.tex) の vg-sections、vg-chain、[共通パラメータと増大](sections/vg-faithful.tex) の vg-cut、vg-strip、vg-thin | 片側の仮定で低成長の昇鎖条件。両側での仮定から最も対角から遠いTorに二次下界。初回内部次数の上界は未解決 |
 | 低成長を除いた圏と閉路 | [忠実性と一元の両側イデアル](sections/vg-faithful.tex) の vf-ideal、vf-length、vf-faithful、vf-adjunction、vf-generator、vf-socle、vf-product、vf-width、vf-finite、vf-open | 非平坦性から商の平方零イデアルと、左右同時の有限生成性が崩れる閉路の線型部分空間を得る。開性の十分条件であり有効な次数上界は未証明 |
 | 左右の有限性の弱化 | [片側Noether性](sections/flat-one.tex) の fo-flat、fo-open、fo-path、[閉点のイデアル](sections/vertical-growth.tex) の vg-sections、vg-chain、vg-one、vg-ann、vg-lower、vg-end | 両側次数付きcoherentの場合に高次双対に残る増大を除くこと、相対有限性自体の証明 |
+| 初回幅・非線型段・随伴素点 | [余核による認識](sections/cokernel-recognition.tex) の cor-width、cor-ass、cor-torsion、cor-source、cor-sharp | 二つのHilbert上界のいずれかを全幅で有効に証明する。族では基底の随伴素点と新しい随伴素点を分ける |
 | 初回障害と生成次数 | [テンソル冪](sections/tensor-test.tex) の tt-first、tt-component、tt-segre、tt-central、tt-unbounded | 全次数にわたる生成次数上界または根基の交わりの安定化を有効に保証する |
 | 両側Noether性からのKoszul開性 | [基底変換の公式](sections/relative-cobar.tex) の rc-base、[相対平坦性](sections/relative-flatness.tex) の rf-flat、rf-open | 一般の正則点から共通の開部分での有限性を導けるか。通常のNoether性も追加仮定 |
 | 最低重みの積による認識 | [昇順の積](sections/weight-blocks.tex) の wb-edge、wb-factor、wb-ordered、wb-three、wb-retract | 射影で関係を保たない大きな重複度での逆向き、非自明な重みがない点 |

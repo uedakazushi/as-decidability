@@ -1,0 +1,286 @@
+% !TeX root = ../as-decidability.tex
+\subsection{相対微分の余核による認識}
+\label{sec:cokernel-recognition}
+
+第\ref{tt-section}節の $R,S,E,A,P$ に戻る．$R$ はKrull次元有限の可換Noether環，
+$S=R^v$，$E$ は頂点ごと各幅で有限生成射影，幅 $d\ge1$ までの
+一次生成二次代数，$A=E^!$ とする．Frobenius性は要らない．
+$W_a=E_a^\vee$ とし，右相対複体から
+\[
+ P_i=W_{i+1}\otimes_S A(-i-1),\qquad
+ L_i=\operatorname{coker}(P_{i+1}\longrightarrow P_i)
+                  \quad(0\le i\le d-1)
+\]
+を作る．$P_d=0$ とし，$L_0=A_+$ である．これらの有限表示は
+基底変換できる．一つの有限表示右加群
+\[
+                 L=A\oplus\bigoplus_{i=1}^{d-1} L_i^{\oplus 2}
+\]
+を使う．重複度二は次の次元公式のためであり，随伴素点の計算には一つずつでよい．
+
+\subsubsection{内部次数を保つHilbert級数の判定}
+
+体上で $H_E(t)$ を始点と終点によるHilbert行列とし，$\mathbf1$ を
+全成分一の列ベクトルとする．右加群 $L$ の全頂点を合計したHilbert級数の
+予測値を
+\[
+ \lambda(t)=v+\mathbf1^{\mathsf T}(H_E(t)-I)H_E(-t)^{-1}\mathbf1
+\]
+と置く．二項係数型ならば
+$\lambda(t)=v+v((1+t)^d-1)/(1-t)^d$ である．
+
+\begin{theorem}[初回幅と超過次元]\label{cor-width}
+任意の $b\ge0$ について，幅 $b$ までのbar消滅は
+$\dim L_n\le [t^n]\lambda(t)$ が全ての $0\le n\le b$ で成立することと同値である．
+通過する間は等号となり，最初に失敗する幅 $n$ では
+\[
+       \dim L_n-[t^n]\lambda(t)
+                  =\sum_{i<n}\dim\Tor_i^E(S,S)_n>0 .
+\]
+\end{theorem}
+\begin{proof}
+左Koszul複体 $K_i=E\otimes_S A_i^\vee$ の正の幅 $n$ を固定し，
+項，サイクル，ホモロジーの次元を $q_i,z_i,h_i$ とする．
+$z_{-1}=h_{-1}=0$ とする．幅 $n$ で余核 $(L_u)_n$ を双対化すると
+$K_{n-u-1}$ でのサイクルになる．実際，文字を分けて右因子に掛ける写像は
+双対では左因子への乗法であり，$u\ge d$ なら対応する項は零である．
+$z_{n-1}=\dim A_n$ だから，$q_i=z_i+z_{i-1}-h_{i-1}$ を足して
+\[
+        \dim L_n=z_{n-1}+2\sum_{i=0}^{n-2} z_i
+                    =\sum_{i=0}^{n-1}q_i+\sum_{i=0}^{n-2}h_i
+\]
+を得る．第一の和は $A$ の幅 $n-1$ 以下しか使わない．
+それまでbar消滅が成立すれば，Koszul複体のEuler標数により
+$H_A(t)\equiv H_E(-t)^{-1}\pmod{t^n}$ なので，この和は $[t^n]\lambda(t)$ である．
+第二の和は同じ仮定の下で補題\ref{kbc-truncated-koszul}の左版により
+求める非対角Torの合計となる．幅零は定義から従う．
+\end{proof}
+
+従って各幅で予測値以下の本数の元による生成を一様に示せば十分で，
+独立性の証明は不要である．初回幅を過ぎた後の超過の符号や
+$A$ 単独のHilbert級数による判定は主張していない．
+
+\subsubsection{基底の深さに合わせた切断}
+
+$r=\dim R$，$a=\max(1,r)$ とする．$B=A^{\otimes_R a}$ と置き，
+有限表示右 $B$ 加群
+\[
+                 Y=A^{\otimes_R(a-1)}\otimes_R L
+\]
+を使う．空のテンソル積は $R$ とする．多重幅 $\alpha$ の最大成分を
+$|\alpha|_\infty$ と書き，$Y_{\le b}$ は $|\alpha|_\infty\le b$ の
+成分の直和とする．$\operatorname{Ass}_R$ は可換係数環上で取る．
+
+\begin{theorem}[初回失敗を検出する随伴素点]\label{cor-ass}
+$U_b$ を幅 $b$ までのbar開集合とする．全ての $b\ge0$ について
+\[
+ \Spec R\setminus U_b
+  =
+ \bigcup_{\mathfrak p\in\operatorname{Ass}_R R\setminus U_b} V(\mathfrak p)
+ \ \cup\
+ \bigcup_{\mathfrak p\in\operatorname{Ass}_R Y_{\le b}
+                     \setminus\operatorname{Ass}_R R} V(\mathfrak p).
+\]
+最後の和では多重幅が正の一つの値 $n\le b$ と零だけを使い，
+最後の成分が $n$ であるものに限ってもよい．
+\end{theorem}
+\begin{proof}
+$\mathfrak p\in U_b$ では $n\le b$ の各 $A_n$ と各 $(L_i)_n$ の茎は
+有限自由である．実際，定理\ref{tt-first}の証明で $n>0$ の
+$P(n)$ はこの茎で次数零の自由加群と可縮対の直和になる．
+よって $(Y_{\le b})_{\mathfrak p}$ も自由であり，
+$\mathfrak p\in\operatorname{Ass}_R Y_{\le b}$ ならば
+$\mathfrak p\in\operatorname{Ass}_R R$ である．
+$U_b$ は一般化で保たれるから，右辺は左辺に含まれる．
+
+逆に点の初回失敗幅を $n\le b$ とし，その点を含む
+$U_{n-1}\setminus U_n$ の既約成分の生成点 $\mathfrak p$ を取る．
+$T=R_{\mathfrak p}$，$s=\operatorname{depth}T$ とする．
+$s=0$ ならば $\mathfrak p\in\operatorname{Ass}_R R$ なので第一の和でよい．
+$s>0$ とする．$P(n)_{\mathfrak p}$ から可縮対を除いた最小有限自由複体を $F$，
+その長さを $\ell$ とすると，式\eqref{tt-ell}により $1\le\ell\le d-1$ である．
+ここで
+\[
+ j=\lceil s/\ell\rceil,\qquad u=j\ell-s,\qquad
+ 1\le j\le s\le r,\qquad 0\le u\le\ell-1\le d-2
+\]
+と置く．$F$ の第 $u$ 項未満を捨て，第 $u$ 項を零段に移した複体を
+$F^{(u)}$ として，
+\[
+             G=F^{\otimes_T(j-1)}\otimes_T F^{(u)}
+\]
+を作る．これは最小で，最後の非零項はちょうど第 $s$ 項である．
+
+$\Spec T$ の閉点を除けば幅 $n$ まで合格している．そこで $F$ は
+零段の射影加群と可縮対に局所的に分かれ，切断したものも同様である．
+従って $G$ の正のホモロジーは全て有限長である．補題\ref{tt-depth}の
+等号からそれらは全て零であり，$H_0(G)$ は閉点の非零socleを持つ．
+実際，同補題の証明で $c=\dim T$，$K$ をパラメータ系のKoszul複体とすれば，
+$G\otimes_T K$ の最高非零次数は $s+(c-s)=c$ である．
+よって $H_c(H_0(G)\otimes_T K)\ne0$，すなわちパラメータ系に消される
+非零元があり，その生成する有限長部分加群のsocleを取ればよい．
+
+零段の余核を取ると $H_0(G)$ は
+\[
+             (A_n^{\otimes_R(j-1)}\otimes_R (L_u)_n)_{\mathfrak p}
+\]
+の直和因子となる．実際，零段のホモロジーにはテンソル積の右完全性が使え，
+$P(n)$ の可縮対を切断が横切るときにも，余分な自由直和因子が
+零段に出るだけである．$u=0$ なら $n>0$ により $(L_0)_n=A_n$ である．
+残りの $a-j$ 個の位置には $A_0=R^v$ を置ける．従って
+$\mathfrak p\in\operatorname{Ass}_R Y_{\le n}$ であり，$s>0$ なので
+$\mathfrak p\notin\operatorname{Ass}_R R$ である．初めの点はその特殊化である．
+\end{proof}
+
+この証明では相対完全性も，局所環の正則性も使っていない．
+$u>0$ を使う場合には
+$j-1=\lfloor(s-1)/\ell\rfloor\le\lfloor(r-1)/(u+1)\rfloor$
+だから，$L_u$ の前の正幅の因子数はさらに小さくてよい．
+$L_{d-1}$ は随伴素点の検査からは除ける．
+
+\begin{corollary}[一様打切りと係数の捩れ]\label{cor-torsion}
+$K$ をKoszul locusとする．$K=U_b$ の必要十分条件は，
+$\operatorname{Ass}_R R$ の点では $U_b$ に入ればKoszulであり，かつ
+\[
+       (\operatorname{Ass}_R Y\setminus\operatorname{Ass}_R R)
+                         \cap U_b=\varnothing
+\]
+となることである．特に $\operatorname{Ass}_R Y$ が有限なら
+一様有限打切りが存在する．
+
+$R$ が被約で全ての既約成分の一般点がKoszulなら，
+$Z$ を $Y$ のうち $R$ のある非零因子で消える元の全体として
+\[
+ \nu(\mathfrak p)
+  =\min\{|\alpha|_\infty:(Z_\alpha)_{\mathfrak p}\ne0\}
+\]
+である．空集合の最小値は $+\infty$ とする．特に $Z$ の右 $B$ 加群としての
+生成幅の上界が分かれば，それをそのまま一様bar検査幅に使える．
+\end{corollary}
+\begin{proof}
+元の斉次成分は有限個なので，$Y$ の随伴素イデアルは
+$Y_{\le n}$ の随伴素イデアルの和集合である．定理\ref{cor-ass}を
+全ての幅で用いれば前半が従う．有限の場合には失敗する有限個の点の
+初回幅の最大値を取ればよい．
+
+被約なら $R$ の随伴素イデアルは極小素イデアルである．
+他の素イデアルは素イデアル回避により非零因子を含む．
+従って $Z_{\le n}$ の随伴素イデアルは $Y_{\le n}$ のそれから
+$R$ の随伴素イデアルを除いた集合である．有限加群の台は
+その随伴素点の閉包の和集合だから，定理の第二の和が
+$\operatorname{Supp}_R Z_{\le n}$ となる．これで公式が従う．
+\end{proof}
+
+有限な随伴素点のリストを知ることと，そのうち基底の随伴素点での
+Koszul性を決めることは区別する．新しい随伴素点では有限幅で必ず失敗するので，
+その全リストが有効に得られれば各点で反証が出るまで探索してよい．
+基底に埋め込まれた随伴素点がある場合，その下にある素イデアルが
+非零因子を含むとは限らず，随伴素点の差を一律に捩れに替えてはいない．
+
+\subsubsection{一つの頂点を追加した二次代数}
+
+$L_u(u)_m=(L_u)_{m+u}$ として，各余核の生成元を幅一に移す．
+次の代数では余核を一つずつ取る．
+\[
+ D=\begin{pmatrix}
+ R&\displaystyle\bigoplus_{u=1}^{d-1}L_u(u)\\
+ 0&A
+ \end{pmatrix}.
+\]
+これは $A$ に一つの始点を加え，そこから出る矢に $W_{u+1}$，
+その後に旧文字が続く関係に $W_{u+2}$ の分割像を使った二次代数である．
+関係を課した新しい行の正の部分が，定義通り余核の直和となる．
+以下の級数は体上で全頂点を合計する．
+
+\begin{theorem}[最初の非線型段を検出するHilbert級数]\label{cor-source}
+$E$ のKoszul性，$D$ のKoszul性，および
+$D$ のHilbert級数が係数ごとに
+\[
+ \delta(t)=v+1+\frac{t}{1+t}
+      \left(\mathbf1^{\mathsf T}H_E(1)H_E(-t)^{-1}\mathbf1-v\right)
+\]
+以下であることは同値である．Koszulなら全て等号である．
+二項係数型では
+\[
+           \delta(t)=1+v\,\frac{(1-t)^d+2^d t}{(1+t)(1-t)^d}.
+\]
+最初に非線型な生成元の出る $E$ の最小分解の段を $p$ とすれば，
+最初の超過は $m=p+1$ であり，初回失敗幅 $n$ は
+$m\le n\le m+d-2$ を満たす．
+\end{theorem}
+\begin{proof}
+旧頂点の右射影加群は変わらないので，$D$ がKoszulなら $A$ もKoszulであり，
+二次双対性により $E$ もそうである．逆に $E$ がKoszulなら $A$ もKoszulで，
+各 $L_u(u)$ は $P$ の第 $u$ 項以上の切断を移すことで線型分解を持つ．
+これらの直和が新頂点の射影加群の根基であるから $D$ もKoszulとなる．
+
+定理\ref{cor-width}の左複体 $K_i$ に増大を付け，今度は全ての内部次数を
+合計して $q_i,z_i,h_i$ を取る．$z_0=\dim E-v$ で，
+\[
+ \dim D_{i+1}=z_i,\qquad z_i=q_i-z_{i-1}+h_{i-1}\quad(i\ge1).
+\]
+第一式は $i=0$ でも成り立つ．実際，内部次数 $i+1+u$ のサイクルは
+$(L_u)_{i+1+u}$ の双対で，$u=0$ では $A_{i+1}$ を使える．
+内部次数 $i$ では分割の単射性と増大によりサイクルがない．
+
+非線型段が $p$ で初めて現れるとする．最小分解の対角部分は $K$ なので，
+$h_i=0$ ($i<p-1$)，$h_{p-1}>0$ となる．最後の非零性は，
+新しい最小生成元の像が線型部分からの境界だけでは生成されないことによる．
+また $K_{p-1}$ は内部次数 $p-1+d$ までなので，新しい生成元の幅も
+それ以下である．対角外の幅は少なくとも $p+1$ だから $n$ の評価を得る．
+幅 $p$ までのEuler標数から
+\[
+ q_i=[t^i]\,\mathbf1^{\mathsf T} H_E(1) H_E(-t)^{-1}\mathbf1
+                              \qquad (0\le i\le p)
+\]
+である．よって上の漸化式で $h_{i-1}$ を零として得る予測級数が
+$\delta(t)$ であり，最初の超過は $p+1$ で量は $h_{p-1}$ である．
+非線型段がなければ同じ計算が全段で成立する．
+\end{proof}
+
+例えば二項係数型で各始点のHilbert級数を $(1-t)^{-d}$ と予測できるのは
+$A$ の方である．$D$ には別の予測値を使う．また $D$ の上界を調べる
+ときには $E$ の初回失敗幅と同じ次数まで行く必要がない場合がある．
+いずれの級数についても，全係数の上界を有限に認証する一般算法はまだ得ていない．
+
+\subsubsection{因子数の限界}
+
+\begin{example}[任意の基底次元で必要になる因子数]\label{cor-sharp}
+各 $r\ge1$ で，第\ref{tt-section}節の仮定を満たし，
+系\ref{cor-torsion}の捩れを $r$ 個未満の因子では検出できない族がある．
+\end{example}
+\begin{proof}
+$R=k[x_1,\ldots,x_r]$，$k$ を体とする．五頂点の鎖
+$0\to1\to2\to3\to4$ に順に
+$a$，$u_0,u_1$，$v_0,\ldots,v_r$，$b$ の矢を置く．
+$A$ の二次関係は
+\[
+ a u_0,\qquad
+ \rho=u_1v_0-u_0v_1-\sum_{i=1}^r x_i u_1v_i,\qquad v_0 b
+\]
+とする．中央の関係の $u_1v_0$ と $u_0v_1$ の係数が単元なので，
+左右のどちらの三文字でも隣接する関係の交叉は全ファイバーで零である．
+従って $E=A^!$ は三次以降零で幅二まで自由であり，$A_3$ も自由である．
+実際，三文字の関係を左の区間では $u_1v_0$，右の区間では $u_0v_1$ を
+使って消去できる．幅四では $u_0,v_0$ を含む道が消え，
+\[
+       A_4=M=\operatorname{coker}
+               \bigl(R\xrightarrow{(x_1,\ldots,x_r)^{\mathsf T}}R^r\bigr)
+\]
+となる．
+
+$P(4)$ の微分は $a u_0$ の後に $v_i b$ ($i\ge1$) を置いた
+$r$ 個の元を，$u_0v_i b$ の類に送る．値域では
+$u_0v_1 b+\sum_i x_i u_1v_i b=0$ だけを課しているので，
+可縮対を除けば表示した列行列に符号を付けたものになる．
+幅三までは交叉の計算で分裂し，幅五以上は道がない．
+従って原点だけで失敗し初回幅は四である．$L_1=P_1$ は全幅で自由である．
+
+$M$ の表示を $j$ 個テンソルした複体は原点外で分裂し，
+原点で長さ $j$ の最小複体だから，$j\le r$ で補題\ref{tt-depth}により
+$M^{\otimes_R j}$ を分解する．原点でパラメータ系のKoszul複体との
+テンソル積の最高非零次数は $j$ である．従って原点のsocleは
+$j=r$ で初めて現れる．原点外は自由なので係数の捩れがあれば
+原点に台を持ち，そのsocleは非零となる．これで主張を得た．
+この五頂点の例はFrobenius族でも二項係数型でもない．
+\end{proof}

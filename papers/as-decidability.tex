@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.87}
+\date{2026年12月14日\quad v0.88}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -72,6 +72,11 @@ Koszul locus $K_d$の可構成性，開性，一様有限内部次数による�
 有効に列挙できる可構成な十分条件が全Koszul点を覆えば，
 有限次数の反証明書と合わせて認識次数を探索できる．
 この全対象被覆と$d$に関する有効性を，個別の十分条件や固定次元のcutoffと区別する．
+
+相対Koszul複体の微分の余核をまとめた有限表示加群について，
+初回失敗幅でのHilbert関数の超過を全非対角Torの次元と同定し，
+基底の次元に応じた通常のテンソル積の随伴素点で失敗集合を記述する．
+これにより各点での級数の上界と，族での係数の捩れの制御を区別する．
 
 一方，$K_d$の既約成分の閉包と連結分割は，開性を仮定せず有限段階で安定する．
 全成分の認証は提案した各閉包上の正例とその和の外の一つの有限次数検査に，
@@ -210,6 +215,12 @@ $E$ がKoszulなら各色 $c$ の因子の欠損は，その色より低い文�
 
 また次元 $r$ の基底で，平坦性を仮定せずに
 初回の失敗を切り詰めた複体の $r+1$ 乗の正のホモロジーで検出する．
+さらに微分の余核をまとめた加群のHilbert関数で，
+初回幅における全障害の次元を計算する（定理\ref{cor-width}）．
+一頂点を追加した二次代数なら最初の非線型段も検出できる（定理\ref{cor-source}）．
+定理\ref{cor-ass}では，最後の因子の切断を深さに合わせることで
+$\max(1,r)$ 個の通常のテンソル積で各幅の失敗集合を求める．
+被約な基底で各一般点がKoszulなら，一つの加群の係数の捩れだけで足りる．
 Koszul点での全次数の局所自由性とNoether fiberから相対stalkへの持上げも示すが，
 一つの共通Zariski開近傍への一様化と，その有効な有限証明書は別の証明義務である．
 これらの相対有限性を全対象で導いたとは主張しない．
@@ -1612,6 +1623,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/strong-noetherian-openness}
 \input{sections/koszul-homology-openness}
 \input{sections/tensor-test}
+\input{sections/cokernel-recognition}
 \input{sections/relative-cobar}
 \input{sections/relative-flatness}
 \input{sections/flat-one}
@@ -1947,6 +1959,9 @@ generic fiberのKoszul性を事前に判定できると仮定する算法は用�
 通常の複体なら同時平坦性またはそれに代わる基底変換の保証が必要である．
 テンソル冪の複体なら，定理\ref{tt-segre}の生成次数を有効に抑えられるか，
 または命題\ref{tt-central}の根基の交わりを有限個で決められるかが問題となる．
+系\ref{cor-torsion}では，基底の随伴素点での認識と，有限表示加群に
+新たに現れる随伴素点の検出に分けられる．特に一般点の認識には
+定理\ref{cor-width}の生成元数の上界を全幅で与えればよい．
 
 \subsection{有効可構成な証明書の完全性}
 
