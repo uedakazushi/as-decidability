@@ -6,7 +6,7 @@
 
 - `weight-end-descent.tex` の `wed-ann-free`、`wed-prime`、`wed-separated-ideals`、`wed-induced` を通常graded版・有限周期版で直接証明し、別のAIが独立に点検した。全頂点和Hilbert級数の周期係数、反対代数の中央因子、正負の零化イデアル、$(AN)(KA)=0$、折り畳んだ単位的環についての素性を確認した。prime帰結はFrobenius対合の追加なしで成立し、両側イデアル自身の正負分離と逆積の零性にはFrobenius対合を使う。
 - $T_X\subset A$ の分裂、$C=A/(ZA)$ の左 $D^!$ 作用、$N=B\otimes_S T_X=B\otimes_{D^!}C$ の左右・頂点・重みを照合した。$D^!\subset A$ や $B$ の自由性は仮定していない。非零 $\lambda_p$ の選択と語の書換えの停止は、PBW基底の独立性を要求せず確認した。
-- `wed-defect-persistence` は最小分解の最大シフトの最高次元から直接証明した。`wed-end-finite` は一変数道代数上の有限生成から $B$ の有限次元性を得て持続性と矛盾させる。これは右 $A$ 上有限生成という条件ではない。無限に続く多項式増大の障害の不存在は未証明。
+- `wed-defect-persistence` は最小分解で最大シフトを持つ項の最高次数成分から直接証明した。`wed-end-finite` は一変数道代数上の有限生成から $B$ の有限次元性を得て持続性と矛盾させる。これは右 $A$ 上有限生成という条件ではない。無限に続く多項式増大の障害の不存在は未証明。
 - 文献はKWZのDefinition 0.9 / Question 5.15、Avramov–Peeva Corollary 3、Jørgensen・Dong–Wu・Wu–Yiの正確な仮定、Reyes–Rogalski §5末、Chen–LiuのNoether仮定を比較した。APは検索索引に収録された一次本文の読解でありPDF画像照合ではない。詳細は [LITERATURE](LITERATURE.md)。
 - 追加二次作用条件が既存の $J^\perp$ へ戻ることを、`wfb-defect-r`、`wfb-defect-q` の二つの合同式から帰納的に照合し、NOTESに停止理由を整理した。今回の新結果は証明の読解・独立点検によるもので、新しい反例の計算や形式証明は行っていない。新規性の確定、無条件のKoszul降下、一般次元の全候補認識も未解決である。
 
@@ -21,7 +21,7 @@
 
 ## 現行主稿の組版・参照
 
-v0.80の主稿全体をLuaLaTeX・latexmkで770頁に組版し、PDFとSyncTeXを確認した。最終ログに未解決参照・引用、重複ラベル、欠字、overfull、LaTeXエラー、フォント代替警告はない。既存の旧式フォント命令 `\rm` の警告は残る。253・267・270・271頁を画像で確認した。全196 TeXファイル・1645ラベルについて欠落参照・重複ラベル・欠落引用・input切れ・不正制御文字がないことを静的に照合し、現行Markdownのローカル参照先も確認した。検証環境に不足するLuaTeX資源は一時領域で補い、既存カーネルに適合するLuaTeX-ja 2025-02-08を用いた。repoのソースと組版設定を環境対応のためには変更していない。完備したLuaLaTeX環境での再現コマンドは `latexmk papers/as-decidability.tex`。
+v0.81の主稿全体をLuaLaTeX・latexmkで774頁に組版し、PDFとSyncTeXを確認した。最終ログに未解決参照・引用、重複ラベル、欠字、overfull、LaTeXエラー、フォント代替警告はない。既存の旧式フォント命令 `\rm` の警告は残る。今回追加した主張を含む271〜274頁を画像で確認した。全196 TeXファイル・1654ラベルについて欠落参照・重複ラベル・欠落引用・input切れ・不正制御文字がないことを静的に照合し、現行Markdownのローカル参照先も確認した。検証環境に不足するLuaTeX資源は一時領域で補い、既存カーネルに適合するLuaTeX-ja 2025-02-08を用いた。repoのソースと組版設定を環境対応のためには変更していない。完備したLuaLaTeX環境での再現コマンドは `latexmk papers/as-decidability.tex`。
 
 ## 初回相殺の圧縮と二方向補正
 
