@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.77}
+\date{2026年12月14日\quad v0.78}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,6 +44,12 @@ $\mathbb Z$代数について，大域次元$d$を入力とする有限認識と
 四次元については，\texttt{nc-p3} の全四窓認識定理を固定版の外部入力として採用する．
 これと色付き積の判定を合わせ，任意の$d$において大きさ四以下の因子からなる積の
 候補部分を，$d$に依存しない計算可能な有限内部次数で認識する．
+さらに，一つの共通重みの下で最低重みから作る純色因子への商が存在すれば，
+その商の分裂を仮定せず全ての有限bar検査を因子へ移せることを示す．
+重複度四以下の部分では，同じ四次元cutoffが全次元で使える．
+商の非分裂と商条件自体の失敗を正則PBW族で区別し，
+商がない場合の初回障害の相殺を欠損幅一への流入に限定する．
+共鳴による文字の等値類が四以下の量子点にも，有効なKoszul開近傍を与える．
 認識済みの積のGIT商ファイバー，および一般の可構成な認証族へ退化する候補にも
 有限な十分条件を与える．前者では因子の軌道閉包に関する追加の既存結果を用い，
 後者では一般のKoszul軌跡の開性や全軌道閉包の正則性を仮定しない．
@@ -262,6 +268,20 @@ $N_*$ は $d$ に依存しない．その数値は今回計算していない．
 定理\ref{sbr-saturation}は正則な小さい積のGIT商ファイバー全体へ認証を広げる．
 後者には四次元の半安定性と積の軌道閉包の既存結果も必要である．
 
+一つの共通重みだけを持つ場合には，重み和の衝突により独立した色多重次数を
+仮定できない．定理\ref{wqr-finite}は，最低重みの積から作る因子 $D_c$ に対し，
+他色を零にする商 $E\to D_c$ が存在すれば，分裂を仮定せず各有限段階のbar消滅が
+同値となることを示す．最初の失敗次数で純色の非対角群を重みで分離し，
+商が誘導する濾過bar写像の自然性で混合色からの流入を除く．
+重複度四の因子にだけこの商条件を課せば，全重複度が四以下の部分で
+$K_d=U_{d,N_4}$ という相対的な認識を得る（系\ref{wqr-four}）．
+命題\ref{wqe-family}は商が非分裂でも適用できることを示し，
+命題\ref{wqo-family}は商条件の自動性と端を商で除く再帰を否定する．
+両例は既存の認証域内にあるため，全有限認識への反例ではない．
+また定理\ref{q4n-open}は，共鳴で同一視される文字の数が四以下なら
+量子点に $Q_d$ 内のKoszul開近傍を与える．
+系\ref{q4n-period-one}の有理数上の族は全 $d\ge7$ で適用できる．
+
 一方，定理\ref{oc-uniform}では全 $Q_d$ の射影軌道閉包を
 $D_d=d^{d^3-1}$ 次の式の核から有限に記述する．
 これを使い，任意の有効可構成な認証族へ退化する候補を
@@ -272,7 +292,17 @@ $D_d$ とKoszul性のbar打切り次数は異なる．
 さらに定理\ref{fob-order}と系\ref{fob-graded}は，有限射影安定化群の下で
 全通常graded表示の同型類数にも明示的上界を与える．
 一般次元の全候補を認証するには，小さい因子の積を持たない閉軌道，
-重み和の衝突で射影が関係を保たない部分，五以上の因子を残す部分の制御が必要である．
+重み和の衝突で純色商が存在しない部分，五以上の因子を残す部分の制御が必要である．
+商がない場合に初回障害を相殺し得るのは，混合色の対角barホモロジーから
+純色の $\Tor_{n-1,n}$ への流入だけである（補題\ref{wqr-first}）．
+
+商へのKoszul降下については，相対Torが $j\le i+1$ に限られる場合の
+既知定理\cite[Theorem~1.2]{PolishchukKoszul05}がある．
+また片側のtwisted tensor productに対するKoszul性の移送は
+\cite[Theorem~5.3]{CG17}で扱われる．本稿の重み商の結果は，
+相対Torの次数上界や純色因子の部分代数としての埋込みを仮定せず，
+初回障害と商の自然性から直接証明する．既知定理との厳密な包含関係と
+この移送自体の新規性は未確定である．
 
 \subsection{一般次元の有限化と証明書の完全性}
 
@@ -1408,6 +1438,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/component-recognition}
 \input{sections/quantum-components}
 \input{sections/resonance-reduction}
+\input{sections/four-block-neighborhoods}
 \input{sections/prime-period}
 \input{sections/determinant-poisson}
 \input{sections/character-obstruction}
@@ -1475,6 +1506,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/positive-jump}
 \input{sections/square-limit}
 \input{sections/weight-blocks}
+\input{sections/weight-quotient-recognition}
+\input{sections/weight-quotient-examples}
+\input{sections/weight-quotient-obstruction}
 \input{sections/color-uniqueness}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}
@@ -1762,8 +1796,12 @@ $K_d\subset Q_d$を有効可構成に記述することである．
 
 仮定\ref{sbr-input}の四次元認識を採用すると，定理\ref{sbr-block}の小さい因子の積と
 定理\ref{sbr-saturation}のGIT飽和を，既に認証された部分として除ける．
-その外側では，重み和の衝突により純色への射影が二次関係を保たない場合，
+系\ref{wqr-four}はさらに，非分裂でも純色商を持つ重複度四までの部分を認識する．
+その外側では，重み和の衝突により純色商が存在しない場合，
 五以上の因子，および小さい因子の積を持たない閉軌道を優先する．
+商条件の自動性は命題\ref{wqo-family}で否定されているため再び仮定しない．
+まず補題\ref{wqr-first}で残る混合対角から $\Tor_{n-1,n}$ への流入を，
+必要な関係係数と有限階数条件として特定する．
 定理\ref{oc-certificate}で認証族への退化の存在は有限判定できるので，
 残る義務はその退化先を全対象に対して与える構造である．
 否定方向で，固定次元の初回bar失敗次数が無限に遅れる族を探すなら，

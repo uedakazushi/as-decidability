@@ -1,0 +1,228 @@
+% !TeX root = ../as-decidability.tex
+\subsection{重み因子への商と有限bar検査の逆向きの移送}
+\label{sec:weight-quotient-recognition}
+
+定理\ref{wb-ordered}の因子 $D_c$ は，一般には $E$ の部分代数ではない．
+しかし，逆向きの有限検査には代数としてのレトラクトまでは要らない．
+他色の文字を零にする商写像が存在すれば，最初の非対角障害の重みと
+bar複体の濾過を使って十分である．本節の移送は濾過bar複体の直接の帰結として
+証明する．商へのKoszul降下には，$A\to B$ に対し
+$\Tor^A_{i,j}(\kk,B)=0$，$j>i+1$ を仮定する既知の十分条件がある
+\cite[Theorem~1.2]{PolishchukKoszul05}．ここではその相対Tor上界を仮定しない．
+またtwisted tensor productの標準的な定義は両因子の代数としての埋込みを要求し，
+片側の場合のKoszul性の移送\cite[\S2.1, Theorem~5.3]{CG17}とも仮定が異なる．
+本節の条件から相対Tor上界を導けるかを含め，既知結果との厳密な包含関係と
+新規性の確定は未実施である．
+四次元の外部入力を使うのは最後の有限認識への適用だけである．
+
+以下では標数零の代数閉体上で，定理\ref{wb-ordered}の設定を用いる．
+従って $\lambda_1<\cdots<\lambda_s$ は全位置で共通する文字の重み，
+$m_c$ はその重複度であり，$E$ の全幅の指標は外積指標である．
+式\eqref{st-rank-cond}を先頭で仮定する．
+各条件と結論は全ての幾何学的点および全始点について読む．
+$U_N(D)$ は，一次生成代数 $D$ の全始点で内部次数 $N$ 以下の
+非対角barホモロジーが消えることを表す．この記法自体には二次性を要しない．
+
+\subsubsection{商の存在を判定する二次条件}
+
+$w\in Q_d$ とし，二次関係と純色商の二次関係をそれぞれ
+\[
+ R_p=\ker(V_p\otimes V_{p+1}\longrightarrow E_{p,p+2}),\qquad
+ J_{c,p}=\ker(V_{p,c}\otimes V_{p+1,c}
+                    \longrightarrow (D_c)_{p,p+2})
+\]
+と書く．$\operatorname{pr}_{cc}$ は両文字を色 $c$ へ射影する写像とする．
+
+\begin{lemma}[純色因子が商となるための有限条件]\label{wqr-quotient}
+ある色 $c$ に対して
+\begin{equation}\label{wqr-quotient-condition}
+                 \operatorname{pr}_{cc}(R_p)\subseteq J_{c,p}
+                         \qquad\text{（全始点 $p$）}
+\end{equation}
+が成立するとする．他色の文字を零にする写像は全射準同型
+\[
+                         q_c:E\longrightarrow D_c
+\]
+を定め，その核は他色の文字が生成する両側イデアルである．
+特に $D_c$ は二次代数であり，補題\ref{wb-factor}のFrobenius構造と合わせて
+$Q_{m_c}$ の候補として表される．
+
+式\eqref{wqr-quotient-condition}は有限個の行列の包含条件である．
+系\ref{wb-retract}の条件
+$\operatorname{pr}_{cc}(R_p)\subseteq R_p$ より弱く，
+純色の関係が $E$ では他色を含む項へ変形されることを許す．
+\end{lemma}
+\begin{proof}
+文字上の射影からテンソル代数の準同型を作る．
+式\eqref{wqr-quotient-condition}は $E$ の各二次関係が $D_c$ で零になること
+そのものである．$E$ は二次なので，これは $q_c$ を定める．
+$D_c$ は色 $c$ の文字により生成されるから全射である．
+
+他色の文字の生成する両側イデアルを $I_c$ とする．
+定理\ref{wb-ordered}(1)の昇順基底のうち，他色を含む積は全て $I_c$ に入る．
+残るのは $D_c$ の各幅の基底を純色の語へ持ち上げたものだけである．
+従って $E/I_c$ の各幅の次元は $D_c$ の同じ幅の次元以下であり，
+全射 $E/I_c\to D_c$ から逆の不等式も得る．これが同型である．
+二次代数を一次生成元で割った商は二次なので，$D_c$ の二次性も従う．
+候補表示には補題\ref{wb-factor}と
+命題\ref{prop:apolar-reconstruction}を用いる．
+
+最後に，$R_p$ の純色部分は $J_{c,p}$ に含まれる．
+従って系\ref{wb-retract}の条件は式\eqref{wqr-quotient-condition}を含意する．
+後者は純色関係が $E$ でも零であることを要求しない．
+\end{proof}
+
+この条件は積の係数でも読める．昇順基底のうち純色 $c$ の幅二の部分への
+射影を取ると，純色二文字の積は $D_c$ の積へ写る．
+従って式\eqref{wqr-quotient-condition}は，異色二文字の積に
+その純色成分が現れないことと同値である．昇順の異色対では自動であり，
+調べるべきものは降順の対である．重みから，影響し得る対は
+$b<c<e$ かつ $\lambda_b+\lambda_e=2\lambda_c$ を満たすものに限られる．
+純色関係が低い色語へ変形される係数には，この検査は条件を課さない．
+
+\subsubsection{最初の障害と相殺の可能性}
+
+先に，商写像を仮定しない場合にも得られる制約を記す．
+
+\begin{lemma}[最初の純色障害の濾過位置]\label{wqr-first}
+全ての $D_b$ が $U_{n-1}(D_b)$ を満たし，ある $D_c$ が
+$U_n(D_c)$ を満たさないとする．内部次数 $n$ の濾過barスペクトル系列では，
+非対角の第一頁は各純色語 $b^n$ の位置にだけ現れ，その成分は
+$H_j(D_b;p,n)$ である．異なる純色の位置は重み $n\lambda_b$ により区別される．
+
+特に，$j\le n-2$ の成分は全て永久サイクルであり，
+\[
+ \dim H_j(E;p,n)_{n\lambda_c}=\dim H_j(D_c;p,n)
+                         \qquad(j\le n-2).
+\]
+$H_{n-1}(D_c;p,n)$ が消えるとすれば，混合色語にある対角成分からの
+微分による場合に限られる．
+\end{lemma}
+\begin{proof}
+定理\ref{wb-ordered}(2)の有限濾過を内部次数 $n$ で用いる．
+第一頁で残る色語は非増加語であり，色ごとの幅を
+$\alpha=(\alpha_1,\ldots,\alpha_s)$ とすると，そのホモロジーは
+\begin{equation}\label{wqr-first-page}
+ \bigoplus_{\sum_b j_b=j}
+       \bigotimes_{b=s,\ldots,1}H_{j_b}(D_b;p_b,\alpha_b),
+ \qquad \sum_b\alpha_b=n,
+ \qquad p_b=p+\sum_{e>b}\alpha_e
+\end{equation}
+である．幅零の因子は第零ホモロジーだけを持つと約束する．
+上昇のある語の可縮性とこの表示は，
+定理\ref{wb-ordered}の証明で使った切れ目の挿入と体上のK\"unneth公式による．
+
+混合語では，全ての正の $\alpha_b$ が $n$ より小さい．
+$U_{n-1}(D_b)$ により式\eqref{wqr-first-page}は $j=n$ にしか残らない．
+従って非対角成分は純色語だけにある．その重みは $n\lambda_c$ であり，
+別の純色の重みとは一致しない．
+
+全ての高次微分は内部次数と重みを保ち，ホモロジー次数を一つ下げ，
+色語の濾過位置を真に下げる．純色の非対角成分からの流出先は非対角であるが，
+同じ重みの非対角成分は同じ純色語の位置にしかないので流出は不可能である．
+流入元も非対角なら同じ理由で不可能である．
+残る流入元は $j=n$ の対角成分だけで，これは $j=n-1$ にしか到達しない．
+有限濾過の収束から結論を得る．
+\end{proof}
+
+この補題の最後の可能性は，二項係数型Frobenius性だけからは除けない．
+例えば命題\ref{kbc-first-koszul-obstruction}の四次元候補では，
+最初の障害が $\Tor_{6,7}$ だけに現れる．
+これは重みを持つ拡大で実際に相殺される例を与えるという意味ではなく，
+最初の障害が必ず欠損幅二以上も持つ，という排除法が使えないことを意味する．
+
+\begin{remark}[流入元の有限な次元上界]\label{wqr-capacity}
+補題\ref{wqr-first}の仮定の下で，重み $n\lambda_c$ の混合対角成分の総次元は
+\[
+ M_{c,n}=\sum_{\substack{\alpha\in\mathbb N^s,\ |\alpha|=n\\
+            \sum_b\alpha_b\lambda_b=n\lambda_c,\ \alpha\ne n e_c}}
+        \prod_{b=1}^s\binom{\alpha_b+m_b-1}{m_b-1}
+\]
+である．実際，混合語の各因子の内部次数は $n$ 未満であり，
+有限Koszul完全性と $H_{D_b}(t)=(1+t)^{m_b}$ から，
+その対角Torの次元は表示した二項係数となる．
+従って商条件を仮定しなくても
+\[
+ \dim H_{n-1}(E;p,n)_{n\lambda_c}
+ \ge \dim H_{n-1}(D_c;p,n)-M_{c,n}
+\]
+を得る．右辺が正なら $E$ の同じ内部次数での失敗を認証する．
+この上界は流入微分の階数を決定するものではない．
+\end{remark}
+
+\subsubsection{商の自然性による有限検査の同値}
+
+\begin{theorem}[分裂を要しない有限bar検査の移送]\label{wqr-finite}
+$w\in Q_d$ とし，色の部分集合 $I$ について次を仮定する．
+\begin{enumerate}
+\item $c\in I$ では式\eqref{wqr-quotient-condition}が成立する．
+\item $c\notin I$ では $D_c$ がKoszulである．
+\end{enumerate}
+このとき全ての $N$ について
+\begin{equation}\label{wqr-finite-equivalence}
+                E\in U_{d,N}
+       \quad\Longleftrightarrow\quad
+                U_N(D_c)\ \text{が全ての $c\in I$ で成立する}
+\end{equation}
+である．従って $E$ のKoszul性と，$c\in I$ の全因子のKoszul性も同値である．
+\end{theorem}
+\begin{proof}
+右辺から左辺は定理\ref{wb-ordered}(2)である．
+逆を示すため，$E\in U_{d,N}$ であるが右辺が失敗すると仮定し，
+全因子を通じて最小の失敗内部次数 $n\le N$ を取る．
+失敗する色 $c$ は $I$ に入り，補題\ref{wqr-first}を適用できる．
+
+補題\ref{wqr-quotient}の商 $q_c:E\to D_c$ は，正規化bar複体の写像を誘導する．
+標的の内部次数 $n$ の複体には，純色語 $c^n$ の位置にだけ一段を持つ濾過を入れる．
+始域の昇順基底を使うと，$q_c$ は他色を含む基底積を全て零にし，
+純色の持上げを対応する $D_c$ の元へ送る．
+従ってこのbar写像は濾過を保ち，第一頁では純色語 $c^n$ 上で恒等，
+他の濾過位置では零となる．標的のスペクトル系列は第一頁で退化する．
+
+補題\ref{wqr-first}により，純色の非対角成分からの流出は全て零である．
+流入も零であることを頁について帰納する．それまでの流入が零なら，
+その純色成分から標的への写像は依然として恒等である．
+次の流入微分の像は，自然性により標的の微分の像へ写るが，後者は零である．
+純色成分上の恒等写像の核は零なので，この流入も零となる．
+従って $H_j(D_c;p,n)$ の非零非対角成分は永久サイクルであり，
+有限濾過の収束により $H_j(E;p,n)$ も非零となる．
+これは $E\in U_{d,N}$ に反する．
+\end{proof}
+
+この証明は，任意の二次代数の一次生成元による商がKoszul性を継承するという
+主張ではない．必要なのは定理\ref{wb-ordered}の特定の随伴次数代数と，
+最初の非対角成分を区別する共通重みである．
+商写像が分裂することも，$D_c$ を純色部分代数と同一視することも使っていない．
+
+\begin{corollary}[重複度四の商因子からの全次元認識]\label{wqr-four}
+仮定\ref{sbr-input}を用いる．上の重み付き設定で $w\in Q_d$，
+全ての $m_c\le4$ とし，$m_c=4$ の各色で
+式\eqref{wqr-quotient-condition}が成立するとする．このとき
+\[
+                        w\in K_d
+                 \quad\Longleftrightarrow\quad w\in U_{d,N_4}.
+\]
+$N_4$ は全次元に共通であり，仮定\ref{sbr-input}の停止探索で選べる．
+その数値をここで計算したとはしない．
+\end{corollary}
+\begin{proof}
+$m_c\le3$ の因子は系\ref{wb-three}の証明によりKoszulである．
+$m_c=4$ の因子は補題\ref{wqr-quotient}により $Q_4$ の点で表されるので，
+仮定\ref{sbr-input}を適用できる．
+定理\ref{wqr-finite}に $I=\{c\mid m_c=4\}$ と $N=N_4$ を用いればよい．
+添字の周期の違いは補題\ref{wb-factor}の移動同型で扱い，
+全始点でのbar消滅条件を保つ．
+\end{proof}
+
+固定した色の大きさと共通重みについて，この系の候補領域は有効可構成である．
+縮約階数，指標，最低重み部分からの $D_c$ の構成，
+式\eqref{wqr-quotient-condition}は全て有限個の階数条件で検査できる．
+色分解を指定しない場合も，固定 $d$ でその存在を有効可構成に判定できる．
+実際，大きさの分割は有限通りである．幅 $d$ 以下の語の重みの比較・一致には
+有限個の整数係数線型形式しか現れないので，その符号のパターンを有限個調べる．
+$\lambda_1<\cdots<\lambda_s$ と
+$\sum_c m_c\lambda_c=0$ を満たすパターンの実現可能性は有理線型不等式で判定でき，
+実現するものには分母を払って整数重みを選べる．
+各パターンで位置別基底を補助変数として入れ，残る代数的条件を量化消去すればよい．
+これによって得るのは，この重み付き表示と商条件を持つ候補部分の認識である．
+一般の候補がその部分へ入るという全被覆は結論に含まれない．

@@ -1,0 +1,254 @@
+% !TeX root = ../as-decidability.tex
+\subsection{重み商は存在しても分裂しない正則PBW族}
+\label{sec:weight-quotient-examples}
+
+系\ref{wb-retract}の射影保存は，重み因子への商写像があることより強い．
+この差は二次性，PBW性，全位置の縮約階数を同時に課しても残る．
+以下の例では，重複する重みを安定化群のトーラスでさらに分けることもできない．
+用いるOre拡大と二次PBW代数の一般原理自体について新規性は主張しない．
+本節の寄与はこれらを重み商と射影保存の差を示すために組み合わせる点にあり，
+この組合せの文献上の新規性は未確認である．
+
+\begin{proposition}[非分裂な重み商を持つPBW族]\label{wqe-family}
+$m\ge1$，$d=m+2$，$t\in\kk$ とする．次数一生成元
+$A,B,C_1,\ldots,C_m$ に関係
+\begin{equation}\label{wqe-relations}
+\begin{gathered}
+ A^2=B^2=0,\qquad AB+BA=0,\\
+ AC_i+C_iA=BC_i+C_iB=0,\\
+ C_iC_j-C_jC_i=0\quad(i<j),\qquad C_i^2+tAB=0
+ \quad(1\le i\le m)
+\end{gathered}
+\end{equation}
+を課した通常の次数付き代数を $E_t$ とする．次が成立する．
+\begin{enumerate}
+\item $E_t$ は平方自由な昇順語
+\[
+ A^{\epsilon}B^{\delta}C_1^{\epsilon_1}\cdots C_m^{\epsilon_m},
+ \qquad \epsilon,\delta,\epsilon_i\in\{0,1\},
+\]
+を二次PBW基底に持ち，Hilbert級数 $(1+z)^d$ のKoszul Frobenius代数である．
+その二次双対は
+\begin{equation}\label{wqe-dual}
+\begin{gathered}
+ \mathcal A_t=\kk\langle a,b,c_1,\ldots,c_m\rangle/\bigl(
+ ac_i-c_ia,\ bc_i-c_ib,\ c_ic_j+c_jc_i\ (i<j),\\
+ ab-ba-t\textstyle\sum_i c_i^2\bigr)
+\end{gathered}
+\end{equation}
+であり，二次PBW，Koszul，二項係数型AS正則で，大域次元は $d$ である．
+\item $1\le r\le d$，$1\le j\le r$ とする．乗法の双対で
+$E_{t,r}^*\subset(E_{t,1}^*)^{\otimes r}$ と見た任意の非零元は，
+第 $j$ 位置の縮約階数が $r$ 以上である．従って先頭，末尾，第二位置に
+ついての本稿の全ての階数条件を満たす．
+\item 全位置で文字の重みを
+\[
+       \operatorname{wt}(A)=-1,\qquad
+       \operatorname{wt}(C_i)=0,\qquad
+       \operatorname{wt}(B)=1
+\]
+とする一径数部分群があり，各幅の指標は外積指標である．
+補題\ref{wb-factor}の中間重みの因子は
+\begin{equation}\label{wqe-middle}
+       D_m=\kk[C_1,\ldots,C_m]/(C_1^2,\ldots,C_m^2)
+\end{equation}
+である．自然な射 $\rho_t:E_t\twoheadrightarrow D_m$ は $A,B$ を零にする商写像である．
+$t\ne0$ なら，中間重みへの線型射影は $E_t$ の二次関係空間を保たない．
+\item $t\ne0$ なら，$\rho_t$ は通常gradedな切断もindexedな切断も持たない．
+さらに $m\ge3$ なら，$D_m$ は $E_t$ の通常graded部分代数として埋め込めない．
+特に通常gradedな代数レトラクトではない．
+\end{enumerate}
+ここで最後の埋込み不可能性を，任意のindexedな埋込みの不可能性へ
+読み替えることはしない．indexedについて主張しているのは，指定した自然商の非分裂である．
+\end{proposition}
+
+\begin{proof}
+\paragraph{PBW基底と完全対合．}
+文字の順を $A<B<C_1<\cdots<C_m$ とする．降下対を昇順にし，
+$C_i^2$ を $-tAB$ に，$A^2,B^2$ を零に書き換える．
+全ての非零の書換えは固定した語長での辞書式順序を下げる．
+相異なる三文字の重なりでは，交換の係数がスカラーなので二つの道が一致する．
+平方を含む重なりでは $Z=AB$ が全生成元と可換で，
+$ZA=ZB=Z^2=0$ であることを用いる．例えば
+$(C_i^2)x=-tZx$ と $C_i(C_ix)$ の正規形は $-txZ$ に一致し，
+$x=A,B$ なら両方とも零である．$C_i^3$ の二つの書換えも
+$-tZC_i=-tC_iZ$ に一致する．$A^2,B^2$ を含む残りの重なりは零である．
+従って全ての三文字の重なりが解消し，Diamond Lemma
+\cite[Theorem~1.2]{Bergman78}により，表示した平方自由語が基底となる．
+二次PBW性からKoszul性を得る．これは，正規化bar複体を固定語長の語順で
+濾過し，二次単項式代数のbar複体に帰着する通常の証明による．
+
+$\tau=ABC_1\cdots C_m$ の係数を取る線型写像を
+$\lambda_t:E_{t,d}\to\kk$ とする．幅 $r$ と幅 $d-r$ の基底語の積を
+$\lambda_t$ で評価すると，文字集合が互いに補集合のときだけ非零となり，
+その値は交換による符号 $\pm1$ である．実際，ある $C_i$ が重複したら
+平方の書換えはその $C_i$ を取り除き，以後それを作り直せないので
+$\tau$ は現れない．$A$ または $B$ が重複した積は零である．
+従って対合行列は符号付きの補集合置換行列であり，完全である．
+これは全ての $t$ に共通である．
+
+\paragraph{二次双対と正則性．}
+同じ順でテンソルを評価すると，式\eqref{wqe-relations}の直交空間は
+式\eqref{wqe-dual}の関係空間である．例えば
+$C_i^2+tAB$ と $ab-ba-t\sum_i c_i^2$ の評価は $-t+t=0$ となる．
+従って $\mathcal A_t=E_t^!$ であり，命題\ref{prop:frobenius-dual}により
+$\mathcal A_t$ は二項係数型AS正則である．
+そのPBW性も直接確認できる．
+\[
+ S=\kk\langle c_1,\ldots,c_m\rangle/
+       (c_ic_j+c_jc_i\mid i<j),\qquad q=\sum_i c_i^2
+\]
+と置くと，各 $c_i^2$ は $S$ の中心にある．$b$ を中心変数として加え，
+$\delta(c_i)=0$，$\delta(b)=tq$ と定めると，$q$ の中心性により
+$\delta$ は $S[b]$ の導分である．式\eqref{wqe-dual}はOre拡大
+$S[b][a;\delta]$ の表示であり，
+$c_1^{n_1}\cdots c_m^{n_m}b^{n_b}a^{n_a}$ が基底となる．
+関係が全て二次であることとこの正規形により二次PBW性を得る．
+Hilbert級数は $(1-z)^{-d}$ である．
+
+\paragraph{全位置の階数条件．}
+まず $t=0$ とする．非零な $v\in E_{0,r}^*$ に対し，
+$v(x_I)\ne0$ となる $r$ 文字の平方自由基底語 $x_I$ を選ぶ．
+第 $j$ 位置を $x_i$，$i\in I$，で縮約して得た $r$ 個のテンソルを考える．
+各 $i\in I$ について，残りの位置へ $I\setminus\{i\}$ の文字を一度ずつ代入する．
+これを第 $j$ 位置が $x_k$ の縮約に評価すると，$k=i$ では
+$\pm v(x_I)\ne0$，$k\ne i$ では文字が重複して零となる．
+従ってこの $r$ 個の縮約像は線型独立である．
+
+固定した平方自由基底の下で，$E_{t,r}$ は $t$ の直線上の自明ベクトル束であり，
+全ての積の係数は $t$ の多項式である．$E_{t,r}^*$ の射影束内で
+第 $j$ 縮約の階数が $r$ 未満である条件は閉じており，その基底への像も
+射影性から閉じている．従って要求する全ての階数条件は $t$ に関する開条件である．
+$t\ne0$ の全ての $E_t$ は，$A$ を非零定数倍することにより互いに同型である．
+$t=0$ を含む開集合は $t\ne0$ の点にも会うので，群不変性により
+全ての $t\ne0$ で条件が成立する．ここでは有限個の幅と位置だけを扱っている．
+
+\paragraph{重み因子と商．}
+関係は指定した重みについて斉次であり，平方自由基底の重みは
+外積基底の重みと一致する．中間重みでは $h=1$ で，最低重みの直線は
+$\kk A$ である．$AC_i^2=-tA^2B=0$ だから，左から $A$ を掛ける写像は
+$D_m$ を経由する．その平方自由語の像 $AC_{i_1}\cdots C_{i_r}$ は
+$E_t$ の異なるPBW基底語なので独立であり，$D_m$ がちょうど
+補題\ref{wb-factor}の商である．また $E_t/(A,B)=D_m$ である．
+
+$t\ne0$ では，二次関係 $C_i\otimes C_i+tA\otimes B$ の
+中間重みへの射影は $C_i\otimes C_i$ である．これは $E_t$ で
+$-tAB\ne0$ を表すので関係ではない．一方，$D_m$ では関係であるから，
+中間重みへ射影した全ての二次関係が $D_m$ で零になるという商条件は成立する．
+
+\paragraph{自然商のindexed非分裂．}
+非零の $t$ は同型で $1$ にできる．$\rho_1$ のindexedな切断があると仮定すると，
+位置 $p$ の $C_i$ は
+\[
+ C_i+\alpha_{p,i}A+\beta_{p,i}B
+\]
+へ送られる．$D_m$ の隣接する二つの $C_i$ の積は零だから，$E_1$ で
+\[
+\begin{split}
+0={}&(\alpha_{p,i}-\alpha_{p+1,i})AC_i
+ +(\beta_{p,i}-\beta_{p+1,i})BC_i\\
+ &+(-1+\alpha_{p,i}\beta_{p+1,i}
+             -\beta_{p,i}\alpha_{p+1,i})AB
+\end{split}
+\]
+となる．$AC_i,BC_i,AB$ の独立性により，最初の二係数から
+$\alpha_{p,i}=\alpha_{p+1,i}$，$\beta_{p,i}=\beta_{p+1,i}$ を得るが，
+そのとき最後の係数は $-1$ となり矛盾する．
+
+\paragraph{通常gradedな埋込みの不可能性．}
+$x=\alpha A+\beta B+\sum_i u_iC_i\in E_{1,1}$ について
+\[
+       x^2=-\Bigl(\sum_i u_i^2\Bigr)AB
+                  +2\sum_{i<j}u_iu_jC_iC_j.
+\]
+PBW基底の独立性から，$x^2=0$ なら $u_iu_j=0$，$i<j$，かつ
+$\sum_i u_i^2=0$ である．高々一つだけが非零になり得るので，
+結局全ての $u_i$ が零である．従って一次の平方零元の集合は
+二次元空間 $\kk A\oplus\kk B$ に等しい．$D_m$ の $m$ 個の一次生成元は
+それぞれ平方零なので，$m\ge3$ ならgradedな埋込みでそれらを
+線型独立に送ることはできない．
+\end{proof}
+
+\begin{proposition}[トーラスを拡大しても残る重複度]\label{wqe-torus}
+命題\ref{wqe-family}で $m\ge3$，$t\ne0$ とする．
+$E_t$ またはその二次双対のindexed自己同型群の任意のトーラスは，
+各位置の $\langle C_1,\ldots,C_m\rangle$ 上でスカラーとして作用する．
+特に $m=4$，$d=6$ では，重複度四の中間重みを，安定化群内で
+トーラスを拡大することによって異なる重みに分けることはできない．
+\end{proposition}
+\begin{proof}
+$t=1$ としてよい．$\mathcal A_1$ の二次関係の点対応の第一射影を計算する．
+第一点を $x=[a:b:c_1:\cdots:c_m]$，第二点を
+$y=[a':b':c'_1:\cdots:c'_m]$ と書く．関係は
+\[
+\begin{gathered}
+ ac_i'-c_i a'=bc_i'-c_i b'=0,\qquad
+ c_ic_j'+c_jc_i'=0\quad(i<j),\\
+ ab'-ba'-\sum_i c_ic_i'=0
+\end{gathered}
+\]
+である．$(a,b)\ne(0,0)$ かつ一つの $c_i$ が非零なら，最初の式から
+$y$ は $x$ の定数倍になる．その定数は零ではない．
+次の式から非零の $c_i$ は高々一つであり，最後の式からその平方が零となって矛盾する．
+従って $(a,b)\ne(0,0)$ の点では全ての $c_i$ が零であり，$y=x$ である．
+
+$(a,b)=(0,0)$ なら $(a',b')=(0,0)$ である．$c$ の台にない添字で
+$c_i'$ は零となる．台に三添字以上があると，
+$c_i'/c_i+c_j'/c_j=0$ を三組に適用して $y=0$ となる．
+台が一添字の場合も最後の式に反する．台が二添字 $i,j$ の場合は
+$c_i'/c_i=-c_j'/c_j\ne0$ であり，最後の式から $c_i^2=c_j^2$ を得る．
+よって第一射影の被約集合は正確に
+\begin{equation}\label{wqe-point-support}
+ L\ \sqcup\ Z_m,
+ \qquad L=\mathbb P(\langle e_a,e_b\rangle),\qquad
+ Z_m=\{[e_i+e_j],[e_i-e_j]\mid i<j\}
+\end{equation}
+である．有限点での第二射影は二つの符号を交換する．
+ここで $e_a,e_b,e_i$ は文字の双対基底であり，この計算では
+点対応の非被約構造について主張していない．
+
+indexed自己同型は各位置でこの第一射影を保つ．トーラスは連結なので
+有限個の孤立点 $Z_m$ を一つずつ固定する．従ってその線型包
+$\langle e_1,\ldots,e_m\rangle$ を保つ．また唯一の正次元既約成分 $L$ も保つので，
+二つの直和因子が保たれる．各平面 $\langle e_i,e_j\rangle$ は
+$e_i+e_j,e_i-e_j$ の張る空間として保たれる．$m\ge3$ だから平面どうしの交わりを取り，
+各直線 $\kk e_i$ も保たれる．さらに直線 $\kk(e_i+e_j)$ が保たれるため，
+$e_i,e_j$ の指標は等しい．よって全ての指標が等しく，この $m$ 次元空間上の
+作用はスカラーである．この成分とその双対のいずれでも指標が一致するので，
+$E_t$ と $\mathcal A_t$ の両方について主張を得る．
+射影トーラスから出発する場合は有限被覆で線型トーラスへ持ち上げて
+同じ議論を行えばよく，指標が異なるかどうかという結論は変わらない．
+\end{proof}
+
+\begin{remark}[既存の認証域との関係]\label{wqe-degeneration}
+この族は非Koszul性や未認証領域の例ではない．全ての $D_m$ はKoszulであり，
+量子外積点への明示的な退化もある．実際，最高次係数形式を
+\[
+       w(t)(x_1,\ldots,x_d)=\lambda_t(x_1\cdots x_d)
+\]
+とする．完全対合と命題\ref{prop:apolar-reconstruction}により，
+これは $E_t$ のindexed同型類を表す $Q_d$ の点である．
+Nakayama自己同型は $A,B$ 上で $(-1)^{m+1}$ 倍，$C_i$ 上で恒等であり，
+$t$ に依存しないので，族全体で同じ周期同一視を使える．
+平方の書換えが最高次へ寄与する語は，$A,B$ を含まず，一つの $C_i$ が
+三回，残りが一回現れる語だけである．従って
+\[
+       w(t)=w(0)+t\eta,
+       \qquad \eta\in\langle C_1^*,\ldots,C_m^*\rangle^{\otimes d}.
+\]
+$w(0)$ は各文字が一回ずつ現れる量子外積形式であり，
+$\eta(C_1,C_1,C_1,C_2,\ldots,C_m)=-1$ である．
+各位置で
+\[
+       g(s)=\operatorname{diag}(s^m,s^m,s^{-2},\ldots,s^{-2})
+          \in\operatorname{SL}_{m+2}
+\]
+を作用させる．形式への作用を引数の逆変換とすると
+\[
+       (g(s),\ldots,g(s))\cdot w(1)=w(0)+s^{2d}\eta.
+\]
+従って量子外積点 $w(0)$ がアフィン軌道閉包に属する．これは一次元因子の
+積への退化による既存の正証明書で認証でき，四次元の数値cutoffの計算を必要としない．
+示した障害は，このような正則点においてさえ射影保存と分裂が自動ではないことにある．
+一般の重み因子の非対角barホモロジーが濾過で消えるかという問題は，この例では判定していない．
+\end{remark}

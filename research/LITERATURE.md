@@ -1,6 +1,14 @@
 # 一次資料と適用箇所
 
-2026-12-14 / v0.77。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-14 / v0.78。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 重み商とPBW例
+
+- `wqr-finite` は `wb-ordered` の随伴次数代数のbar分解、最初の非対角次数、濾過bar写像の自然性から本文で直接証明した。一般の二次商へのKoszul降下は主張しない。既知結果との厳密な包含関係と、この移送自体の新規性は未確定。
+- `PolishchukKoszul05`: [arXiv:math/0412441v4](https://arxiv.org/pdf/math/0412441v4) Theorem 1.2（pp.3–4、資料確認日2026-12-14）は、$A\to B$ と $\operatorname{Tor}^{A}_{i,j}(k,B)=0$（$j>i+1$）、$A$ Koszulから $B$ Koszulを得る。本文に変環スペクトル系列による証明があり、Positselskiの博士論文Theorem 5へ帰属されている。本稿の仮定からこの相対Tor上界を導いたわけではない。全次数の帰結がこの既知定理の系となるかは比較の次の対象である。
+- `CG17`: [arXiv:1708.02514v2](https://arxiv.org/pdf/1708.02514v2) §2.1、Theorem 5.3、Example 7.3を確認（同日）。internal twisted tensor productは両因子の埋込みを仮定し、片側twistingでは因子のKoszul性から全体へ移せる。Example 7.3は全体がKoszulでも因子が有限表示でない例。`wqe-family` では指定した純色商を部分代数に埋め込めないので、その因子をそのまま使う標準的定理の仮定を満たさない。別表示を通じた包含まで否定していない。
+- `Bergman78`: [原論文PDF](https://jthartwig.net/F20-699/papers/Bergman-1978.pdf) Theorem 1.2の、降鎖条件を持つ語順と全曖昧性解消から正規形を得る方向を確認した（同日）。`wqe-family` と `wqo-family` の二次PBW計算に使う。二次PBWからKoszulへのbar濾過、Ore拡大、Frobenius対合は本文の一般原理と直接計算による。これらの一般原理や具体的代数自体を新規と主張しない。
+- `q4n-open` は既存 `rr-quantum` の小次元開性の移送と `sbr-input` の帰結、`q4n-period-one` は既存 `rr-period` の適用である。素数で分離する共鳴族の計算は `q4n-prime` に完全証明した。通常gradedの量子変形に関する `MPS24` と、全indexed候補の開近傍という本稿の結論の範囲を区別する。
 
 ## 全四窓認識と一般次元への移送
 

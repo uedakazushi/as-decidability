@@ -1,6 +1,16 @@
 # 検証範囲
 
-2026-12-14 / v0.77
+2026-12-14 / v0.78
+
+## 重み商、初回障害、四文字共鳴
+
+- [weight-quotient-recognition.tex](../papers/sections/weight-quotient-recognition.tex) の全証明を読解し、独立したAIによる論理点検も行った。純色商の二次性、初回の混合成分の対角集中、重みによる純色位置の分離、商への濾過bar写像の自然性、全有限次数の同値、四の因子だけで同じ $N_4$ を使える点を確認した。混合流入の次元上界は実際の微分階数ではない。
+- [weight-quotient-examples.tex](../papers/sections/weight-quotient-examples.tex) と [weight-quotient-obstruction.tex](../papers/sections/weight-quotient-obstruction.tex) の一般 $m$ の証明を読解した。PBW、Frobenius、全位置切断階数の開性による移送、indexed非分裂、点対応からのトーラスの制約、端除去商のsocle、SL退化を確認した。トーラスの主張は別のAIが独立に点検した。通常gradedな埋込みの不存在を任意のindexed埋込みへ外挿していない。
+- `python3 -B code/verify_weight_quotient_examples.py` を実行し、$m=4,d=6$ の非分裂商族について形式パラメータ $t$ のまま56個の三文字critical overlapと最高次対合の64行を確認した。縮約階数、非分裂、トーラスの全主張を計算で確認したという意味ではない。
+- [four-block-neighborhoods.tex](../papers/sections/four-block-neighborhoods.tex) の一般共鳴計算と小次元開性の移送を独立にも点検した。`python3 -B code/verify_four_block_resonances.py` で $(s,m)=(1,3),(1,4),(2,2),(4,0)$ の候補重み357、644、1710、12840個を全列挙し、共鳴12、12、24、48個、格子階数3、3、6、12、全共通倍率1を確認。最小例は独立の有理数演算でも一致した。一般次元の定理は本文の証明による。
+- $N_4$ の数値探索、全既存証明の再監査、全旧計算の再実行、形式証明、人間による査読、新規性の確定は未実施。四次元外部入力と上流幾何学的被覆の確認範囲は下記の通り。
+
+- 現行v0.78の主稿全体をLuaLaTeX・latexmkで751頁に組版し、PDFとSyncTeXを確認した。最終ログに未解決参照・引用、重複ラベル、欠字、overfull、LaTeXエラー、フォント代替警告はない。既存の旧式フォント命令 `\rm` の警告は残る。62・247・251・253頁を画像で確認した。全1584ラベルについて欠落参照・重複ラベル・欠落引用・input切れ・不正制御文字がないことを静的にも照合した。検証環境に不足するLuaTeX資源は一時領域で補い、既存カーネルに適合するLuaTeX-ja 2025-02-08を用いた。repoソースと組版設定を環境対応のためには変更していない。完備したLuaLaTeX環境での再現コマンドは `latexmk papers/as-decidability.tex`。
 
 ## 四次元入力、軌道閉包、有限安定化群
 
@@ -9,7 +19,6 @@
 - [finite-orbit-bounds.tex](../papers/sections/finite-orbit-bounds.tex) は森ごとの微分の階数、独立な方程式の選択、多重斉次Bézoutの係数、無限位置別スカラーの除去を点検した。一般の全族における同型入射の固有性は主張しない。
 - `python3 code/verify_orbit_closure_kernel.py` を実行し、2×2行列の160個の非零対象について次数二の軌道閉包の核による判定と行列階数を照合した。次数一では不十分な例も検出した。巡回交叉数を独立な整数展開で照合し、$B_3=739162$、$B_4=4854133484555664$ を得た。これは一般定理の計算的証明でも、AS認識次数の計算でもない。
 - $N_4$ と $N_*$ の数値探索、全旧計算の再実行、全既存証明の再監査、形式証明、新規性の確定は行っていない。NOTESの有限欠損幅の観察は演算の入力数を制限する標準次数計算であり、相対有限生成を証明していない。
-- v0.77の主稿全体をLuaLaTeX・latexmkで738頁に組版し、PDFとSyncTeXの生成を確認した。最終ログに未解決参照・引用、重複ラベル、欠字、overfull、LaTeXエラー、フォント代替警告はない。既存の旧式フォント命令 `\rm` の警告は残る。41・71・230・232頁を画像で確認した。全1558ラベルについて欠落参照・重複ラベル・欠落引用・input切れがないことも静的に照合した。検証環境に欠けていたLuaTeX資源を一時領域で補い、既存カーネルに適合するLuaTeX-ja 2025-02-08を用いた。repoソース・組版設定を環境対応のために変更していない。完備したLuaLaTeX環境での再現コマンドは `latexmk papers/as-decidability.tex`。
 
 ## 全候補での高い段の微分と移動する直線の例
 

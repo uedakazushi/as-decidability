@@ -1,0 +1,149 @@
+% !TeX root = ../as-decidability.tex
+\subsection{四文字の共鳴部分を持つ量子点の開近傍}
+\label{sec:four-block-neighborhoods}
+
+定理\ref{rr-quantum}は，小さい因子でのKoszul開性を周囲の候補空間へ移す．
+仮定\ref{sbr-input}の全四窓認識を用いると，その重複度三の制限を四まで広げられる．
+この応用では，近傍の各候補が純色因子への商写像を持つことは要求しない．
+必要なのは命題\ref{rr-block}の順方向のbar比較である．
+以下の帰結は四次元の入力と既存の共鳴還元に依存し，
+全ての量子点での開性や一般の $Q_d$ の認識を結論するものではない．
+
+\begin{theorem}[重複度四までの共鳴による有効な開部分]\label{q4n-open}
+仮定\ref{sbr-input}を用い，$d\ge4$ とする．
+量子点 $q$ について定理\ref{rr-quantum}の記号 $M,L\subset H$ を使う．
+$H_{\mathbf Q}/\langle L\rangle_{\mathbf Q}$ における
+$e_i-e_d$ の像の各重複度が四以下なら，$w(q)$ は $K_d$ の内点である．
+さらに，この条件を満たす全ての量子点を含む開集合
+\[
+             O_d^{(4)}\subset Q_d,\qquad O_d^{(4)}\subset K_d
+\]
+を $d$ と四次元入力から有効に構成できる．
+\end{theorem}
+\begin{proof}
+定理\ref{rr-quantum}の最後の証明と同じく，
+$\langle L\rangle_{\mathbf R}$ 上で零，その外の共鳴錐で正となる
+一般の線型形式で色を順序付ける．等重みの文字群は仮定の等値類であり，
+その大きさは四以下である．同定理の第一の主張から，軌道に横断する切片の
+基点近傍で式\eqref{rr-order}と命題\ref{rr-block}の次元条件を得る．
+各純色因子 $B_c$ は二項係数型Frobenius二次代数であり，
+基点では制限した量子外積代数となる．
+
+$m_c\le3$ では定理\ref{rr-quantum}で使用した小次元のKoszul開性を使う．
+$m_c=4$ では仮定\ref{sbr-input}の
+$K_4=U_{4,N_4}$ を使う．基点の $B_c$ はKoszulなので，
+小さい候補空間でこの開部分に入る．再構成に必要な最高次の基底を局所的に選び，
+これらの開部分を引き戻せば，近傍の全ての $B_c$ がKoszulとなる．
+命題\ref{rr-block}から切片の全点もKoszulであり，
+定理\ref{rr-quantum}の開写像の議論により $Q_d$ 内の開近傍を得る．
+周期は同定理の $\gcd(d,m_c)$ 周期表示で扱えばよい．
+
+有効性も明示できる．$d$ の全ての順序付き分割 $d=\sum_c m_c$，$m_c\le4$ に対し，
+式\eqref{rr-order}，幅 $m_c+1$ までの次元上界，完全対合，および
+各 $B_c$ の内部次数 $N_*=\max_{1\le m\le4}N_m$ までのbar消滅を課す．
+これらは有限個の多項式・階数条件であり，位置別基底を補助変数として消去すれば
+有効可構成集合 $C_d^{(4)}$ を得る．命題\ref{rr-block}と
+仮定\ref{sbr-input}により $C_d^{(4)}\subset K_d$ である．
+その $G_d$ 飽和の相対内部を
+\[
+       O_d^{(4)}=\operatorname{int}_{Q_d}(G_d C_d^{(4)})
+\]
+とすれば，補集合の閉包と有限消去から有効に構成できる．
+上で作った局所近傍はこの飽和の中に入るため，要求した全ての量子点を含む．
+ここでは $N_4$ の数値を計算したとはしていない．
+\end{proof}
+
+\subsubsection{有理数で定義される四文字ブロックの族}
+
+共鳴の等値類が実際に四文字となる族を与える．同じ量子点自体のKoszul性は
+従来の量子PBW表示から既知であり，ここで得るのは周囲の全indexed候補を
+含む開近傍である．
+
+\begin{proposition}[四文字共鳴の素数による分離]\label{q4n-prime}
+$s\ge1$，$m\ge0$，$r=s+m\ge4$，$d=4s+m$ とする．
+文字集合を四文字の組 $I_1,\ldots,I_s$ と，一文字の組
+$I_{s+1},\ldots,I_r$ に分ける．各 $a<b$ に対して相異なる正の素数
+$p_{ab}$ を選び，
+\[
+ q_{ij}=
+ \begin{cases}
+  -1 & i\ne j,\ i,j\in I_a,\ a\le s,\\
+  p_{ab} & i\in I_a,\ j\in I_b,\ a<b,
+ \end{cases}
+ \qquad q_{ji}=q_{ij}^{-1},\qquad q_{ii}=1
+\]
+と置く．このとき共鳴は正確に
+\begin{equation}\label{q4n-resonances}
+ \Sigma(q)=\{2e_i-e_j-e_k\mid i,j,k\text{ は相異なる同一の四文字組の元}\}
+\end{equation}
+であり，その個数は $12s$ である．さらに
+\[
+ \lambda_\gamma=1\quad(\gamma\in\Sigma(q)),\qquad
+ M=L=\bigoplus_{a=1}^{s}
+   \{u\in\ZZ^{I_a}\mid\textstyle\sum_{i\in I_a}u_i=0\}
+\]
+である．従って $\operatorname{rank}L=3s$ であり，共鳴による等値類は
+指定した四文字組と一文字組そのものとなる．
+\end{proposition}
+\begin{proof}
+候補重み $\gamma$ の負位置集合を $N$ とし，
+$\beta_a=\sum_{i\in I_a}\gamma_i$ と置く．$|N|\le2$ である．
+$I_a\setminus N\ne\varnothing$ となる組を検査に現れる組と呼ぶ．
+このような組は少なくとも二つある．
+
+異なる二つの検査に現れる組 $b,c$ から $i\notin N$，$j\notin N$ を選ぶ．
+$\mu_i(\gamma)=\mu_j(\gamma)$ において，異なる素数の指数を比較する．
+$a\notin\{b,c\}$ なら，素数 $p_{\min(a,b),\max(a,b)}$ は一方にしか現れず，
+その指数は符号を除いて $\beta_a$ であるから $\beta_a=0$ となる．
+素数 $p_{\min(b,c),\max(b,c)}$ からは $\beta_b+\beta_c=0$ を得る．
+検査に現れる組が三つ以上なら，これを三対に適用して全ての $\beta_a=0$ を得る．
+ちょうど二つなら，$r\ge4$ により検査に現れない組が存在するが，
+その組は全て負位置からなるので $\beta_a<0$ である．
+これは先の $\beta_a=0$ に反する．従って全ての $\beta_a$ は零である．
+
+このとき素数からの因子は全て消え，$i\notin N$ に対して
+\[
+                        \mu_i(\gamma)=(-1)^{\gamma_i}
+\]
+となる（一文字組では $\gamma_i=0$）．$\gamma$ が非零となる組は，
+$\beta_a=0$ により少なくとも一つの負位置を含むため，高々二つしかない．
+従って $r\ge4$ により $\gamma$ が零の組があり，共通値は $1$ である．
+正の成分は全て偶数となる．正の成分の和は $|N|\le2$ なので，
+正成分は一つの $2$，負成分は二つの $-1$ に限る．
+各組の和が零であることから，これら三位置は同じ四文字組に属する．
+逆にこの形の重みでは，全ての $i\notin N$ で $\mu_i(\gamma)=1$ となる．
+これで式\eqref{q4n-resonances}と $\lambda_\gamma=1$ を得る．
+
+同じ三文字 $i,j,k$ について，正成分の位置を変えた三つの共鳴の和は零である．
+従って各生成元の負も他の二生成元の和であり，$M$ は群となる．
+各四文字組で相異なる $i,j,k,\ell$ を取ると
+\[
+ (2e_i-e_j-e_k)-(2e_i-e_j-e_\ell)=e_\ell-e_k
+\]
+であるから，全ての組内の差が $M$ に入る．逆の包含は各共鳴の組ごとの和が零で
+あることから明らかである．これで整数格子としての等号を得る．
+異なる組の文字の差はこの格子の有理包に入らないため，最後の主張も従う．
+\end{proof}
+
+\begin{corollary}[任意に高い次元での一周期のKoszul近傍]\label{q4n-period-one}
+命題\ref{q4n-prime}の各量子点は，仮定\ref{sbr-input}の下で
+$Q_d$ 内にKoszulな開近傍を持ち，さらに近傍を縮めれば全ての点が
+indexed同型を除き一周期表示を持つ．特に $s=1$，$m=d-4$ とすれば
+全ての $d\ge7$ でこのような点を有理数上で明示できる．
+\end{corollary}
+\begin{proof}
+Koszul開性は定理\ref{q4n-open}による．全ての $\lambda_\gamma$ が $1$ なので，
+定理\ref{rr-period}の $n(q)$ は $1$ である．同定理の開近傍との交わりを取る．
+\end{proof}
+
+この族では四文字の等値類があるので，従来の重複度三以下という十分条件は
+そのままでは適用できない．これは他の全ての既存認証法からの分離を主張するものではない．
+組の個数の仮定にも意味がある．$s=1,m=2$ として四文字を $1,\ldots,4$，
+一文字組を $5,6$ とすると，$2e_i-e_5-e_6$，$1\le i\le4$ も共鳴し，
+その共通値は $p_{12}^{-1}p_{13}^{-1}$ である．
+負位置の外に外部の組の文字が残らないため，命題\ref{q4n-prime}の一覧を使えない．
+
+再現コード \texttt{code/verify\_four\_block\_resonances.py} は
+$(s,m)=(1,3),(1,4),(2,2),(4,0)$ で許される全候補重みを列挙し，
+共鳴集合，整数格子の生成，各 $\lambda_\gamma=1$ を検算する．
+最小例では独立に有理数演算でも共鳴を確認する．一般次元の結論は上の証明による．
