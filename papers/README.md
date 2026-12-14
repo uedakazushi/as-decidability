@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-12 / v0.76
+2026-12-14 / v0.77
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -10,6 +10,9 @@
 | --- | --- | --- |
 | 有限候補とindexed同型 | [有限テンソル模型](sections/finite-model.tex)：`prop:quadratic-finite-test`、`thm:tensor-orbit-classification` | 候補の有限表示からKoszul性は従わない |
 | 可構成性・有限cutoff・有効分類の接続 | [有限認識](sections/finite-detection.tex)：`thm:fd-scheme`、`cor:fd-effective`、`prop:fd-certificates`、`thm:fd-orbits` | 各dの存在、一様算法、個別入力の判定を区別する。証明書の全対象被覆は未証明 |
+| 四以下の因子と商ファイバーの認識 | [小さい因子](sections/small-block-recognition.tex)：sbr-input、sbr-block、sbr-open、sbr-saturation | nc-p3固定版の全四窓認識を入力。数値 $N_4$ は未算出。積を持たない閉軌道は残る |
+| 認証族への退化と全候補の軌道の有限記述 | [軌道閉包の核](sections/orbit-closure-certificates.tex)：oc-uniform、oc-as-parameters、oc-certificate | 明示的次数 $D_d$ はbar打切りではない。認証族の全対象被覆は未証明 |
+| 有限安定化群と全通常gradedファイバー | [巡回交叉数](sections/finite-orbit-bounds.tex)：fob-forest、fob-order、fob-one-slot、fob-graded | 有限射影安定化群を仮定。全族の同型入射の固有性は含まない |
 | 成分の閉包・連結分割と交叉 | [成分認識](sections/component-recognition.tex) の `cr-irreducible`、`cr-connected`、`cr-effective`、`cr-specialization` | 有限段階での安定化は無条件。正例探索の一様停止は未完 |
 | 量子点の一辺と階数別の延長数 | [一辺の捩り](sections/quantum-edge.tex) の qe-twist、qe-single、qe-rank、[階数別上界](sections/rank-multiplicity.tex) の qe-count | 一辺での一意性の一般化、階数の低い部分での上界が残る |
 | 一辺からの有限復元・成分数の上界 | [三次条件](sections/short-window.tex) の sw-window、sw-finite、sw-stabilizer、sw-count、sw-profile | 内部次数 d までの検査後に有限候補。最後のKoszul判定は別問題 |

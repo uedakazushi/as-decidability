@@ -34,13 +34,20 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月12日\quad v0.76}
+\date{2026年12月14日\quad v0.77}
 \begin{document}
 \maketitle
 \begin{abstract}
 多項式環と同じ二項係数型の線型最小分解を持つAS正則
 $\mathbb Z$代数について，大域次元$d$を入力とする有限認識と有効分類を研究する．
 一般次元の全対象を扱うことが主目標であり，その達成は未解決である．
+四次元については，\texttt{nc-p3} の全四窓認識定理を固定版の外部入力として採用する．
+これと色付き積の判定を合わせ，任意の$d$において大きさ四以下の因子からなる積の
+候補部分を，$d$に依存しない計算可能な有限内部次数で認識する．
+認識済みの積のGIT商ファイバー，および一般の可構成な認証族へ退化する候補にも
+有限な十分条件を与える．前者では因子の軌道閉包に関する追加の既存結果を用い，
+後者では一般のKoszul軌跡の開性や全軌道閉包の正則性を仮定しない．
+上流の全依存の再監査と具体的な四次元bar打切り値の計算は行っていない．
 Frobenius双対と量子行列式による有限候補空間$Q_d$上で，
 Koszul locus $K_d$の可構成性，開性，一様有限内部次数による認識の同値を示す．
 有効に列挙できる可構成な十分条件が全Koszul点を覆えば，
@@ -237,6 +244,35 @@ $\mathcal K_2$商と有限高次ホモトピー，中心上の有限加群模型
 特に，任意$d$で使える十分条件の存在は，全ての対象がその条件を満たすことを意味しない．
 残る核心は，全次数の完全性を一つの開近傍で有限に保証すること，
 または全Koszul点を覆う有効可構成な証明書族の完全性を示すことである．
+
+\subsection{四次元の全認識を使う一般次元の帰結}
+
+四次元については，\cite[\texttt{thm:global-as-recognition},
+\texttt{cor:effective-global-bar-search}]{NCP3Global2224}の全標準四窓の認識を
+仮定\ref{sbr-input}として固定する．本稿の四次元入力に依存する結果と，
+上流の長い幾何学的被覆そのものの検証を区別する．
+系\ref{cy-bound}にこの入力を適用すると，大きさ四以下の因子からなる
+全順序の積を持つ候補部分 $S_d$ 上で
+\[
+ S_d\cap K_d=S_d\cap U_{d,N_*},\qquad N_*=\max_{1\le m\le4}N_m
+\]
+を得る（定理\ref{sbr-block}）．色の数，基底，分解は存在量化してよく，
+$N_*$ は $d$ に依存しない．その数値は今回計算していない．
+系\ref{sbr-open}は全候補内の開近傍に同じ検査を与え，
+定理\ref{sbr-saturation}は正則な小さい積のGIT商ファイバー全体へ認証を広げる．
+後者には四次元の半安定性と積の軌道閉包の既存結果も必要である．
+
+一方，定理\ref{oc-uniform}では全 $Q_d$ の射影軌道閉包を
+$D_d=d^{d^3-1}$ 次の式の核から有限に記述する．
+これを使い，任意の有効可構成な認証族へ退化する候補を
+新たな有効可構成な十分条件として認証できる（定理\ref{oc-certificate}）．
+この部分は全Koszul軌跡の開性や全軌道閉包の正則性を仮定せず，
+既知の構成的軌道分類\cite{Kemper07}と本稿の有限bar開条件を接続する．
+$D_d$ とKoszul性のbar打切り次数は異なる．
+さらに定理\ref{fob-order}と系\ref{fob-graded}は，有限射影安定化群の下で
+全通常graded表示の同型類数にも明示的上界を与える．
+一般次元の全候補を認証するには，小さい因子の積を持たない閉軌道，
+重み和の衝突で射影が関係を保たない部分，五以上の因子を残す部分の制御が必要である．
 
 \subsection{一般次元の有限化と証明書の完全性}
 
@@ -1368,6 +1404,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 
 \input{sections/finite-model}
 \input{sections/finite-detection}
+\input{sections/orbit-closure-certificates}
 \input{sections/component-recognition}
 \input{sections/quantum-components}
 \input{sections/resonance-reduction}
@@ -1375,6 +1412,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/determinant-poisson}
 \input{sections/character-obstruction}
 \input{sections/torus-projection}
+\input{sections/finite-orbit-bounds}
 \input{sections/short-window}
 \input{sections/pair-smooth}
 \input{sections/pair-atlas}
@@ -1433,6 +1471,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/color-forcing}
 \input{sections/color-perfect}
 \input{sections/cyclic-rigidity}
+\input{sections/small-block-recognition}
 \input{sections/positive-jump}
 \input{sections/square-limit}
 \input{sections/weight-blocks}

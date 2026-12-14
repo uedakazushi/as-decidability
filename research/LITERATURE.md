@@ -1,6 +1,19 @@
 # 一次資料と適用箇所
 
-2026-12-12 / v0.76。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-14 / v0.77。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 全四窓認識と一般次元への移送
+
+- `NCP3Global2224`: [固定版の全認識](https://github.com/uedakazushi/nc-p3/blob/3cdd84b55b6ff4b3fbc1d2a0a610c77cf3c8a7dc/sections/global_as_orbits.tex)、数学版2224、資料確認日2026-12-14。`thm:global-as-recognition` と `cor:effective-global-bar-search` を `sbr-input` に使う。候補の対応は `frobenius_tensor.tex` の `thm:frobenius-tensor-reconstruction`。有限辺の直接依存 `finite_two_mark_overlap.tex` の `cor:all-components-period-one`、`bisymmetric_finite_path_test.tex` の `thm:bisymmetric-two-length-test`、`constructible_as_recognition.tex` の認識からbar打切りへの接続を点検した。正次元辺の幾何学的アトラスの全依存監査は未実施。固定as4分類を入力する定理とは区別する。
+- `sbr-saturation` の閉包保存には既存の `NCP3Edges46`（`ed-four`）、本稿 `fc-four`、`pc-product` が別に必要。一般の可構成認証族への射影退化 `oc-certificate` はこの入力を必要としない。
+- 三次元認識は既存の `prop:three-dimensional-effective-open`、`rem:three-dimensional-cutoff` と `BP94` の適用を再利用した。今回BP94本文の再取得・再監査はしていない。
+- `Kemper07`: [著者の原稿](https://www.math.cit.tum.de/fileadmin/w00ccg/algebra/people/kemper/kemper.rosenlicht.pdf)のIntroduction、Theorem 2.2とAlgorithm 3.1を参照。構成的Rosenlichtによる全軌道の層別化は既知。`oc-uniform` はテンソル軌道写像に明示的次数 $r^{\sum n_i^2-1}$ を与える形で直接証明する。射影像の次数評価、外点を避ける線型射影、多重斉次Bézoutは既知の一般原理であり、今回の具体的上界・帰結の新規性は未確認。
+
+## 有限欠損幅の比較
+
+`LPWZ08` の [正式PDF](https://nyjm.albany.edu/j/2008/14-16v.pdf) Definition 1.1（p.330）、Theorem 1.5（p.332）、Corollary 2.7の証明（p.341）で、内部次数を保つ最小構造と次数計算を確認した。NOTESの $\delta(m_r)=\sum\delta+r-2$ はその直接の帰結であり、有限表示やKoszul性の定理ではない。
+
+`Cassidy09` [arXiv:0903.0344v1](https://arxiv.org/abs/0903.0344) Theorem 2.7と証明（pp.3, 9–10）で、二次・非Koszul・有限Tor正則性1の例の分解次数を確認した。有限次元Frobenius・二項係数型ではない。`DongWu08` [arXiv:0808.0407v1](https://arxiv.org/abs/0808.0407) Introduction p.2は有限正則性からKoszul性を得る可換版と一般非可換の場合を区別する。Avramov–Peeva原論文の本文取得は成功しておらず、原証明を確認済みとはしない。
 
 ## 全候補での隣接条件と高い段の微分
 

@@ -1,0 +1,143 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-14 / v0.1
+\section{軌道閉包の一様な次数表示と正証明書の拡張}
+\label{sec:orbit-closure-certificates}
+
+既に認証した族への退化を有限認識に利用するには，
+\emph{各点の軌道閉包}を係数に関して一様に扱う必要がある．
+全軌道関係の閉包を先に取り，そのファイバーを使う操作では代用できない．
+本節では任意の有効可構成な正証明書を，その族へ退化する点全体へ拡張する．
+閉軌道，半安定性，一径数による退化の存在は仮定しない．
+
+軌道の消去と全軌道の有効な分離は既知の構成的不変式論の一部であり，
+\cite[Theorem~2.2, Algorithm~3.1]{Kemper07}を参照されたい．
+以下の次数表示はnc-p3の四位置の構成
+\cite[\texttt{lem:bounded-orbit-equations},
+\texttt{thm:global-indexed-parameters}]{NCP3Global2224}を
+任意のテンソル形式に書き直したものである．
+証明はここに与え，同研究の全AS認識・成分分類には依存しない．
+一般の不変式論や次数上界自体の新規性は主張しない．
+
+\subsection{全ての点に使える閉包の式}
+
+標数零の代数閉体上，$T=U_1\otimes\cdots\otimes U_r$，
+$n_i=\dim U_i\ge1$，$G=\prod_i\mathrm{GL}(U_i)$と置く．
+行列変数$A_i$の全成分数を$s=\sum_i n_i^2$とし，$D=r^{s-1}$とする．
+$r=1$では$D=1$である．$0\ne w\in T$に対して
+\begin{equation}\label{oc-map}
+ L_D(w):\operatorname{Sym}^D(T^*)\longrightarrow k[(A_i)_{ab}]_{rD},
+ \qquad F\longmapsto F\bigl((A_1\otimes\cdots\otimes A_r)w\bigr)
+\end{equation}
+と$J_D(w)=\ker L_D(w)$を定める．各行列成分は$w$の座標について次数$D$である．
+
+\begin{lemma}[像の次数と分離式]\label{oc-degree}
+次数$b\ge1$の斉次式による有理写像
+$\mathbf P^a\dashrightarrow\mathbf P^N$の像閉包$Y$は$\deg Y\le b^a$を満たす．
+また，次数$\delta$の射影既約多様体$Y$と$p\notin Y$に対し，
+$Y$上で消え$p$で消えない次数$\delta$以下の斉次式がある．
+従って$D\ge\deg Y$なら$Y$は$I(Y)_D$の共通零点集合である．
+\end{lemma}
+\begin{proof}
+$e=\dim Y$とする．標数零なので定義域の稠密開部分で微分の階数は$e$である．
+一般の$e$次元線型部分空間へ制限すると，同じ像へ優勢かつ生成的有限になる．
+$Y$の一般の余次元$e$の線型切断は，写像が有限である開部分にある．
+その逆像は$\mathbf P^e$上の次数$b$の$e$式の孤立解であり，
+B\'ezoutの上界から$\deg Y\le b^e\le b^a$となる．基点成分は数えない．
+
+$p\notin Y$を通る$e+1$枚の一般超平面の共通部分$M$は$Y$と交わらない．
+その一次式と$p$で消えない一次式により$\mathbf P^{e+1}$へ射影する．
+中心は$M$内にあるので制限は射で，$p$の像は$Y$の像にない．
+超平面束の引戻しが$\mathcal O_Y(1)$なので制限は有限である．
+像は次数$\delta$以下の超曲面であり，その式を引き戻せばよい．
+$e=0$も同様である．$p$で消えない一次式の冪を掛けて次数を$D$へ上げる．
+$Y=\mathbf P^N$では最後の主張は自明である．
+\end{proof}
+
+\begin{theorem}[軌道閉包の線型代数表示]\label{oc-uniform}
+$0\ne w,v\in T$について次は同値である．
+\begin{enumerate}
+\item $[v]\in\overline{G[w]}^{\,\mathbf P(T)}$．
+\item 全ての$F\in J_D(w)$で$F(v)=0$．
+\item $e_D(v)$を次数$D$の全単項式の評価行とすると
+\begin{equation}\label{oc-rank}
+ \operatorname{rank}\begin{pmatrix}L_D(w)\\e_D(v)\end{pmatrix}
+             =\operatorname{rank}L_D(w).
+\end{equation}
+\end{enumerate}
+この所属関係は有効可構成である．また$J_D(w)=J_D(v)$と$G[w]=G[v]$は同値である．
+\end{theorem}
+\begin{proof}
+可逆行列の組は全行列の空間に稠密なので，$J_D(w)$は
+$\overline{G[w]}$上で消える次数$D$の式そのものである．
+この閉包は$\mathbf P^{s-1}$からの次数$r$の有理写像の像閉包だから，
+補題\ref{oc-degree}により次数は$D$以下である．同補題で(1)と(2)を得る．
+$\ker L\subset\ker e$は$e$が$L$の行空間に属することと同値なので(3)も従う．
+階数一定の層では式\eqref{oc-rank}は有限個の小行列式で書ける．
+同じ$J_D$は同じ閉包を与える．軌道はその既約閉包で稠密な局所閉集合，
+従って開集合だから，同じ閉包に互いに素な二つの稠密軌道は存在しない．
+\end{proof}
+
+\begin{corollary}[一般次元の候補の完全不変量]\label{oc-as-parameters}
+$W_d=(V_0\otimes\cdots\otimes V_{d-1})^*$には$D_d=d^{d^3-1}$を使える．
+$J_{D_d}(w)$は$Q_d$上でindexed同型を分離し，
+$J_{D_d}(w)\subset J_{D_d}(v)$は射影軌道の特殊化と同値である．
+任意の有効可構成な不変部分$C\subset Q_d$の全同型類は，集合として有限個の
+Grassmann多様体内の有効可構成集合として表示できる．
+\end{corollary}
+\begin{proof}
+双対表示でも逆行列を独立な行列変数に取り替えれば同じ作用の像を得る．
+定理\ref{thm:tensor-orbit-classification}で軌道とindexed同型が対応する．
+特殊化から消滅式の包含を得て，逆は定理\ref{oc-uniform}による．
+階数層ごとに$w\mapsto\ker L_{D_d}(w)$はGrassmann多様体への正則写像なので，
+可構成像の消去を使えばよい．
+\end{proof}
+
+この完全不変量は$K_d$の認識を先取りしない．$C=K_d$とするには
+正則locusを有効可構成に記述する必要がある．
+$D_d$は軌道閉包の\emph{式の次数}であり，bar打切り次数ではない．
+実用上は固定入力の消去や小さい同型検査を用い，共通の巨大行列を展開しなくてよい．
+
+\subsection{認証された族への退化の有限探索}
+
+\begin{theorem}[正証明書の拡張]\label{oc-certificate}
+$C\subset Q_d$を有効可構成集合とし，$C\subset K_d$が認証済みとする．
+\[
+ \mathcal D(C)=\{w\in Q_d\mid
+       \overline{G_d[w]}\cap\mathbf P(C)\ne\varnothing\}
+\]
+と置く．$\mathbf P(C)$は非零テンソルの射影化の像を意味する．
+このとき$\mathcal D(C)$は有効可構成な不変集合で，
+\[
+ C\subset\mathcal D(C)\subset K_d,
+ \qquad\mathcal D(\mathcal D(C))=\mathcal D(C)
+\]
+となる．同じ族への退化を何段も繰り返すことは，一回の判定にまとめられる．
+\end{theorem}
+\begin{proof}
+$v\in C$と式\eqref{oc-rank}を補助変数の存在条件として書き，$v$を消去する．
+$v\in C$と$[v]\in\overline{G_d[w]}$があれば，全ての$N$について
+$v\in U_{d,N}$である．これは$Q_d$内の不変開条件なので，
+軌道閉包内の$v$の相対開近傍は稠密な軌道$G_d[w]$に会い，
+不変性から$w\in U_{d,N}$となる．全ての$N$について使えば$w\in K_d$である．
+$[v]\in\overline{G_d[w]}$なら不変性から
+$\overline{G_d[v]}\subset\overline{G_d[w]}$であり，冪等性も従う．
+\end{proof}
+
+\begin{remark}[全被覆とは区別する]\label{oc-residual}
+定理\ref{oc-certificate}は十分条件の拡張であり，$\mathcal D(C)$の開性，
+その閉包内の全Koszul点の被覆，または$\mathcal D(C)=K_d$を主張しない．
+正則点の軌道閉包の全点が正則であるという逆向きの特殊化も使わない．
+その結論には\S\ref{sec:closed-recognition}などの別の仮定が要る．
+$G_d[w]$が$Q_d$内で閉なら，$w\in\mathcal D(C)$は軌道が$C$に会うことと同値である．
+小ブロック分解を持たない閉軌道の認識は，小ブロックへの退化だけでは解けない．
+認証済み部分を$\mathcal D(C)$へ拡張した後は，
+可構成な残余$Q_d\setminus\mathcal D(C)$で新しい機構を探す必要がある．
+\end{remark}
+
+\begin{example}[全関係の閉包と各ファイバーの閉包]\label{oc-fiber-warning}
+$\mathbb G_m$を$\mathbb A^2$に$t\cdot(x,y)=(tx,y)$で作用させる．
+$x\ne0$の点の軌道閉包は$y$一定の直線だが，$(0,y)$の軌道閉包はその一点である．
+前者の関係を全パラメーターで閉じると$y'=y$しか残らず，
+$x=0$でも誤って直線全体を与える．定理\ref{oc-uniform}では
+各$w$の核を取って階数を層別するので，この拡大は起こらない．
+\end{example}
