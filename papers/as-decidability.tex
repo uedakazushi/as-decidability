@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.91}
+\date{2026年12月14日\quad v0.92}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -218,7 +218,17 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 正のホモロジーの生成次数上界を，そのまま一様bar検査次数に使える
 （定理\ref{cfp-cutoff}）．
 
-この判定を任意個の重みの各因子に適用する．昇順基底の下で，
+さらに巡回頂点で欠損が有界なら，片側の候補複体の
+第三段から第 $d-1$ 段までのホモロジーの合計有限次元性だけで
+十分である（$d\ge4$，系\ref{lv-high}）．
+各幅でコバールの正の欠損の類から持ち上がらない部分を取り出す．
+片側でこの部分が全て零なら，欠損が無界の場合にも
+単純の通常のBetti数でKoszul性を特徴付けられる．
+特に $Q_d$ 内の正則点の閉包に属する非Koszul点では，
+この持上げ条件の下でBetti数が少なくとも段の $d$ 乗の速さで増える
+（定理\ref{lv-betti}）．
+
+有限欠損と片側の有限表示による判定を任意個の重みの各因子に適用する．昇順基底の下で，
 $E$ がKoszulなら各色 $c$ の因子の欠損は，その色より低い文字数と
 高い文字数の小さい方以下である．さらに $E^!$ が片側で次数付きcoherentなら，
 純色への代数商がなくても全因子へKoszul性が降りる
@@ -1660,6 +1670,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/cobar-rigidity}
 \input{sections/one-gap}
 \input{sections/central-fp-test}
+\input{sections/lifted-classes}
 \input{sections/weight-face-descent}
 \input{sections/three-cert}
 \input{sections/tc-period}
