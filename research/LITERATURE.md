@@ -1,8 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-14 / v0.89。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-14 / v0.90。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 三次の巡回テンソルと整数入力
+
+[cyd-history、cyd-smooth](../papers/sections/cyclic-decision.tex) では、決定性機械の計算履歴を二つの準同型の一致に移す標準的な対応問題の考え方を使う。有限個の解を持つDiophantine表現の存在、行列の零判定の判定不能性、有限集合の添字集合の完全性を外部入力としていない。語の一意性、行列表現、算術的階層での還元は本文で直接示す。これらの個々の手法や結論の先取性は未確認。
 
 [cyd-main](../papers/sections/cyclic-decision.tex) の外部入力はDavis–Putnam–Robinson–Matiyasevich定理。2026-12-14に [Larchey-Wendling–Forster, Hilbert's Tenth Problem in Coq, arXiv:2003.04604v5](https://arxiv.org/pdf/2003.04604v5) の Theorems 8.3, 10.5 を確認した。自然数上の固定した一変数の半決定手続を機械に移し、パラメータ一つと有限個の存在変数を持つ単一の多項式等式を得る。両辺の差を整数係数多項式とする。同論文 Theorem 7.4 の問題全体の決定不能性だけでは、固定族を選ぶことの根拠にならない。[Coq資料のDPRM_1](https://github.com/uds-psl/coq-library-undecidability/blob/11c41e0637f0c5219ad1c4c92d11609b7e072c31/theories/H10/DPRM.v) も照合した。Coqの再実行や今回の代数的構成の形式化はしていない。
 
