@@ -1,6 +1,14 @@
 # 一次資料と適用箇所
 
-2026-12-14 / v0.88。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-14 / v0.89。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 三次の巡回テンソルと整数入力
+
+[cyd-main](../papers/sections/cyclic-decision.tex) の外部入力はDavis–Putnam–Robinson–Matiyasevich定理。2026-12-14に [Larchey-Wendling–Forster, Hilbert's Tenth Problem in Coq, arXiv:2003.04604v5](https://arxiv.org/pdf/2003.04604v5) の Theorems 8.3, 10.5 を確認した。自然数上の固定した一変数の半決定手続を機械に移し、パラメータ一つと有限個の存在変数を持つ単一の多項式等式を得る。両辺の差を整数係数多項式とする。同論文 Theorem 7.4 の問題全体の決定不能性だけでは、固定族を選ぶことの根拠にならない。[Coq資料のDPRM_1](https://github.com/uds-psl/coq-library-undecidability/blob/11c41e0637f0c5219ad1c4c92d11609b7e072c31/theories/H10/DPRM.v) も照合した。Coqの再実行や今回の代数的構成の形式化はしていない。
+
+[Piontkovski, arXiv:1706.06470v1](https://arxiv.org/pdf/1706.06470v1) §4 Theorem 4.1、§5 Corollary 5.1 は、一つの作用素による部分空間の移動で幅 $n+3$ の次元を変え、線型漸化式の零を記録する。使用する単項式関係と次元式を原文で照合した。本稿では複数の移動文字を許し、線型増大のための単項式関係を使わず、逆Hilbert級数の誤差と関係の三文字での交叉を計算してから対称Frobenius族に移す。
+
+[Anick, Diophantine equations, Hilbert series, and undecidable spaces](https://annals.math.princeton.edu/1985/122-1/p04) は出版社の書誌とDOIを確認した。本文の定理との逐条比較は未実施で、証明には使用していない。Diophantine符号化、Hilbert級数の判定不能性、Koszul locusの非可構成性一般の新規性は主張しない。固定Hilbert級数の二次対称Frobenius族、一次の構造定数、自由な関係行列の核への同時移送も独立の新規性調査を要する。
 
 ## 余核のHilbert関数と随伴素点
 

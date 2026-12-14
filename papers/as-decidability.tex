@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.88}
+\date{2026年12月14日\quad v0.89}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -77,6 +77,11 @@ Koszul locus $K_d$の可構成性，開性，一様有限内部次数による�
 初回失敗幅でのHilbert関数の超過を全非対角Torの次元と同定し，
 基底の次元に応じた通常のテンソル積の随伴素点で失敗集合を記述する．
 これにより各点での級数の上界と，族での係数の捩れの制御を区別する．
+
+二項係数型を外すと，固定したHilbert級数 $1+Nt+Nt^2+t^3$ の二次対称
+Frobenius代数の一つの直線族でさえ，整数パラメータでのKoszul性は
+決定不能となり得る．構造定数はパラメータに関して一次以下でよい．
+この族のKoszul点の二次双対は指数増大であり，主問題への反例ではない．
 
 一方，$K_d$の既約成分の閉包と連結分割は，開性を仮定せず有限段階で安定する．
 全成分の認証は提案した各閉包上の正例とその和の外の一つの有限次数検査に，
@@ -224,6 +229,13 @@ $\max(1,r)$ 個の通常のテンソル積で各幅の失敗集合を求める�
 Koszul点での全次数の局所自由性とNoether fiberから相対stalkへの持上げも示すが，
 一つの共通Zariski開近傍への一様化と，その有効な有限証明書は別の証明義務である．
 これらの相対有限性を全対象で導いたとは主張しない．
+
+否定方向では，任意の帰納的可算集合を整数パラメータにおける
+非Koszul性として実現する（定理\ref{cyd-main}）．
+逆Hilbert級数の誤差を保つ巡回テンソルへの移送を用い，
+関係行列の核が自由でもその有限生成性の判定ができない例も得る
+（命題\ref{cyd-lift}，\ref{cyd-kernel}）．
+二項係数型では，同じ指数増大を保つ移送は使えない．
 
 補助空間を共有する行列の三文字の条件から，組紐関係を仮定せずに
 全Koszul複体の縮約を作る．非正則点でこの条件が成立すると，
@@ -1624,6 +1636,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/koszul-homology-openness}
 \input{sections/tensor-test}
 \input{sections/cokernel-recognition}
+\input{sections/cyclic-decision}
 \input{sections/relative-cobar}
 \input{sections/relative-flatness}
 \input{sections/flat-one}
