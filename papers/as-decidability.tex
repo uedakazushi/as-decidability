@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.81}
+\date{2026年12月14日\quad v0.82}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -325,6 +325,11 @@ $(AN)(KA)=0$ となり，降下の失敗は双対の非素性を強制する．
 命題\ref{wed-ann-free}，\ref{wed-induced}は $N$ を中央双対上の加群からの誘導加群として記述し，
 補題\ref{wed-defect-persistence}と系\ref{wed-end-finite}は障害の無限持続と
 端の一変数道代数上の有限生成による消滅を与える．
+これに対し定理\ref{wzr-main}は，幅四の指標の検査を経て，
+$E$ のKoszul性を重み零環の大域次元 $d-1$，AS指数 $d$ の正則性と同値にする．
+同じ判定には重み零環の劣指数増大とTorの内部次数 $i,i+1$ への集中だけでも足りる．
+この降下は中央因子のKoszul性や正規元の正則性を必要としない．
+系\ref{wzr-first}は最初の失敗次数も保存する．
 一方，命題\ref{weo-obstruction}は端の自己準同型環全体へのKoszul移送が
 非零の中央補正の下では一次生成の段階で失敗することを示す．
 また，既存の四つの非Koszul境界は必要な因子切断階数に違反し，
@@ -1560,6 +1565,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/weight-quotient-obstruction}
 \input{sections/weight-feedback}
 \input{sections/weight-end-descent}
+\input{sections/weight-zero-reduction}
 \input{sections/weight-endomorphism-obstruction}
 \input{sections/color-uniqueness}
 \input{sections/mixed-limits}
