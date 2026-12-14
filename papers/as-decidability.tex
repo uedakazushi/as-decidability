@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.84}
+\date{2026年12月14日\quad v0.85}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -193,6 +193,17 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 最大増大次数の単純対象は内部シフトを除いて一種類となり，
 全ての非対角列の各幅の次元は $d\ge2$ で $O(n^{d-2})$ となる
 （定理\ref{vn-orbit}，\ref{vn-drop}）．
+
+単独の有限次元Frobenius代数でも，自己拡大の対角からの差が有界で，
+対角代数が片側で次数付きNoetherかつ反対側で次数付きcoherent，
+各列が両側有限表示ならば，Koszul性が従う（定理\ref{bc-main}）．
+この定理を重みの各因子に適用する．昇順基底の下で，$E$ がKoszulならば
+各色 $c$ の因子の欠損は，その色より低い文字数と高い文字数の小さい方以下である．
+さらに $E^!$ が片側で次数付きNoetherかつ反対側で次数付きcoherentなら，
+純色への代数商がなくても全因子へKoszul性が降りる
+（定理\ref{wfd-main}，系\ref{wfd-recognize}）．
+この有限性の全正則点での成立は未証明である．
+
 また次元 $r$ の基底で，平坦性を仮定せずに
 初回の失敗を切り詰めた複体の $r+1$ 乗の正のホモロジーで検出する．
 Koszul点での全次数の局所自由性とNoether fiberから相対stalkへの持上げも示すが，
@@ -1603,6 +1614,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/vertical-growth}
 \input{sections/vg-faithful}
 \input{sections/vertical-nilpotence}
+\input{sections/bounded-cobar}
+\input{sections/weight-face-descent}
 \input{sections/three-cert}
 \input{sections/tc-period}
 \input{sections/tc-trace}

@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-14 / v0.84
+2026-12-14 / v0.85
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -81,6 +81,8 @@
 | 位置ごとの認証 | [np-path、np-rank](sections/nonperiodic-projection.tex) | 周期を課さず各切断位置の階数を指定した存在判定。被覆は未証明 |
 | 一次元の補助空間の限界 | [零スカラー](sections/tc-zero.tex) の tc-zero-rank、tc-zero-elliptic、tc-zero-simple、[楕円並進](sections/sklyanin-slide.tex) の ss-obstruction、ss-uniform | 無限位数の楕円例を全スカラーで排除。[aux-local](sections/aux-local.tex) は一つの区間でのみ成功 |
 | 導来切断と最大増大次数の商 | [特殊ファイバーの冪零イデアル](sections/vertical-nilpotence.tex) の vn-euler、vn-main、vn-fiber、vn-open、vn-orbit、vn-drop、vn-path | 相対両側coherent・片側完全の下で非Koszulなら非零平方零イデアルがある。全非対角列の増大次数は $d$ 未満。低い増大の消滅・仮定の自動性・有効化が未解決 |
+| 単独の有限欠損 | [コバール双対](sections/bounded-cobar.tex) の bc-main、bc-balance、bc-prime、bc-growth | 欠損の有界性と各列の両側有限表示から、対角代数の片側Noether性と反対側coherent性の下でKoszul性を導く |
+| 全因子への降下 | [重みごとの端加群](sections/weight-face-descent.tex) の wfd-edge、wfd-main、wfd-recognize | 欠損幅の上界、片側ずつの有限性の継承、純色商を要しない条件付き有限認識 |
 | 各始点での非対角Tor | [高次数からの写像](sections/vertical-growth.tex) の vg-sections、vg-chain、[共通パラメータと増大](sections/vg-faithful.tex) の vg-cut、vg-strip、vg-thin | 片側の仮定で低成長の昇鎖条件。両側での仮定から最も対角から遠いTorに二次下界。初回内部次数の上界は未解決 |
 | 低成長を除いた圏と閉路 | [忠実性と一元の両側イデアル](sections/vg-faithful.tex) の vf-ideal、vf-length、vf-faithful、vf-adjunction、vf-generator、vf-socle、vf-product、vf-width、vf-finite、vf-open | 非平坦性から商の平方零イデアルと、左右同時の有限生成性が崩れる閉路の線型部分空間を得る。開性の十分条件であり有効な次数上界は未証明 |
 | 左右の有限性の弱化 | [片側Noether性](sections/flat-one.tex) の fo-flat、fo-open、fo-path、[閉点のイデアル](sections/vertical-growth.tex) の vg-sections、vg-chain、vg-one、vg-ann、vg-lower、vg-end | 両側次数付きcoherentの場合に高次双対に残る増大を除くこと、相対有限性自体の証明 |
