@@ -1,0 +1,131 @@
+% !TeX root = ../as-decidability.tex
+% 2026-12-14 / v0.80
+\subsection{因子候補の切断階数と周期による除外}
+\label{wfo-section}
+
+補題\ref{wb-factor}の因子として有限Frobenius代数を使うには，
+その幅とHilbert函数だけでなく，継承される切断階数と周期を確認する必要がある．
+既存の四つの非Koszul境界については，前者が全ての総幅で障害となる．
+
+\begin{lemma}[一次乗法と余幅一の切断]\label{wfo-multiplication-cut}
+$D$を幅$m\ge2$のFrobenius $\ZZ$代数とし，
+$\lambda_i:D_{i,i+m}\to\kk$を最高次の非零汎関数とする．
+$0\ne x\in D_{i,i+1}$に対して
+\[
+ v_x\in D_{i+1,i+m}^{\vee},\qquad v_x(u)=\lambda_i(xu)
+\]
+と置くと，$v_x\ne0$であり，その第一切断の階数は
+\[
+ L_x:D_{i+1,i+2}\longrightarrow D_{i,i+2},\qquad y\longmapsto xy
+\]
+の階数に等しい．従って幅$m-1$での式\eqref{st-rank-cond}は，
+全ての非零$x$に対する$\rank L_x\ge m-1$と同値である．
+さらに$D=A^!$が二次双対であるとき，$L_x$は$A$の辺$i$の
+二次関係を第一引数$x$で評価する写像である．
+\end{lemma}
+
+\begin{proof}
+幅$1$と幅$m-1$の完全対合により$x\mapsto v_x$は同型である．
+$v_x$の第一切断は
+\[
+ D_{i+1,i+2}\longrightarrow D_{i+2,i+m}^{\vee},\qquad
+ y\longmapsto\bigl(z\longmapsto\lambda_i(xyz)\bigr)
+\]
+であり，$L_x$と，幅$2$と幅$m-2$の完全対合による同型
+$D_{i,i+2}\xrightarrow{\sim}D_{i+2,i+m}^{\vee}$の合成である．
+これで階数の等式と同値を得る．最後に$A$の二次関係空間を$R_i$とすると，
+$D_{i,i+2}=R_i^{\vee}$であり，$xy$は
+$r\mapsto(x\otimes y)(r)$で与えられる．
+\end{proof}
+
+\begin{proposition}[四つの境界因子の除外]\label{wfo-klein-excluded}
+命題\ref{kbc-nonkoszul-boundary}の
+\[
+ D(t)=A(t)^!,\qquad
+ t\in\{1/2,14/25,4/3,25/21\}
+\]
+はいずれも，幅$3$で式\eqref{st-rank-cond}に違反する．
+従って，補題\ref{wb-factor}の仮定を満たす重み分解の因子には，
+ambientの総幅$d$によらず現れない．
+\end{proposition}
+
+\begin{proof}
+式\eqref{kro-evaluation-matrix}の評価行列には，
+式\eqref{kro-two-point-fibres}により次の階数$2$の点がある．
+\[
+\begin{array}{c|c|c}
+ t&i&x\\\hline
+ 1/2&1&(1,0,1/\sqrt3,0)\\
+ 14/25&1&(1,0,0,1/\sqrt{10})\\
+ 4/3&3&(1,0,1/\sqrt2,0)\\
+ 25/21&3&(1,0,0,\sqrt{5/3})
+\end{array}
+\]
+表示した行列に直接代入しても，全ての三次小行列式が零となり，
+行を上から第二・第三行，列を左から第一・第二列とした二次小行列式は
+順に$1,1,25,25$となることを確認できる．
+命題\ref{kbc-nonkoszul-boundary}の完全対合と
+補題\ref{wfo-multiplication-cut}から，始点$i+1$，幅$3$の
+非零双対元で第一切断階数が$2$のものを得る．
+補題\ref{wb-factor}は式\eqref{st-rank-cond}を因子へ継承するので，
+これらはその因子にならない．
+\end{proof}
+
+\begin{lemma}[始点別Torによる最小周期]\label{wfo-period}
+命題\ref{wfo-klein-excluded}の四つの$D(t)$について，
+\[
+ \{r\in\ZZ:D(t)\cong D(t)(r)\}=4\ZZ.
+\]
+従って通常の連結次数付き代数に付随する一周期表示は存在しない．
+また，切断階数の障害とは独立に，総幅$6$，色の大きさ$(1,4,1)$の
+補題\ref{wb-factor}の因子としては周期が適合しない．
+\end{lemma}
+
+\begin{proof}
+命題\ref{kbc-first-koszul-obstruction}により，
+$\Tor^{D(t)}_{6,7}$は四つの始点のうち$b(t)$でのみ非零である．
+移動同型は始点別Torの次元を保つので，その移動は$4$の倍数でなければならない．
+他方，表示は四周期である．通常次数付き代数に付随する$\ZZ$代数は
+一移動と同型なので，第二の主張も従う．
+
+最後に，補題\ref{wb-factor}の周期の根拠を明示する．
+因子を定める核はambientの$d$周期を持ち，Frobenius性により
+幅$m$の移動とも同型である．一般に$D\cong D(a)$と$D\cong D(b)$なら，
+後者の同型を$a-b$だけ移動して逆に取り，前者と合成すれば
+$D\cong D(a-b)$となる．よって移動同型を持つ整数は部分群をなし，
+$\gcd(d,m)$も周期となる．ここで選んだ同型同士の可換性は不要である．
+$d=6,m=4$なら二周期が必要なので，上で求めた最小周期と矛盾する．
+\end{proof}
+
+\begin{remark}[周期を満たす別候補の流入寸法]\label{wfo-conditional-eight}
+別の，式\eqref{st-rank-cond}に適合する幅$4$の因子が，
+最小周期$4$と命題\ref{kbc-first-koszul-obstruction}と同じ
+最初の障害の分布を持つと仮定する．左右の色が非空なら，
+周期の必要条件を満たす最小総幅は$8$である．
+色の大きさを$(L,4,R)$，$L+R=4$とし，重みを算術級数に取る．
+中央因子を$D_0$，左右を$D_-,D_+$と書く．
+左右の因子がKoszulなら，中央障害と同じ重みの混合対角源は
+\[
+ \bigoplus_{a=1}^3
+ \mathcal K_{p,a}(D_+)\otimes
+ \mathcal K_{p+a,7-2a}(D_0)\otimes
+ \mathcal K_{p+7-a,a}(D_-)
+\]
+であり，その次元は
+\[
+ M=\sum_{a=1}^3
+ \binom{a+L-1}{L-1}\binom{10-2a}{3}\binom{a+R-1}{R-1}
+\]
+となる．$(1,4,3),(2,4,2),(3,4,1)$では順に$328,468,328$である．
+命題\ref{wtr-loss}により障害のある始点での完全相殺は
+$\kappa_{0,p,7}=120+M$と同値であり，命題\ref{wtr-schur}の
+実効行列は$6\times M$となる．
+
+これは候補の存在や相殺を証明するものではない．
+特に独立な色多重次数を保つ積構成では，命題\ref{col-period}により
+中央の周期は順に$1,2,1$を持つ必要があり，最小周期$4$と両立しない．
+一般の重み分解の最低重み直線の交換式からも，左右の零化イデアルを
+同一視せずに追加の移動周期を結論してはならない．
+命題\ref{wfo-klein-excluded}の四例には，総幅を増しても
+既に切断階数の障害が残る．
+\end{remark}

@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.79}
+\date{2026年12月14日\quad v0.80}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -52,6 +52,13 @@ $\mathbb Z$代数について，大域次元$d$を入力とする有限認識と
 その総階数を二次関係から再帰構成する対角核の次元で正確に計算する．
 純色と混合色の双方向補正が全切断階数の下でも共存する一般次元の正則族を示し，
 補正の一方を自動的に排除する方針の限界を明確にする．
+両端が一文字の三重み分解では，端の線型周期加群に対する二重barを用い，
+中央因子へのKoszul降下を双対代数の指定された一次の元の片側正則性へ帰着する．
+有限周期のindexed版も成立し，双側indexed Noether条件の下では降下を得る．
+全体がKoszulなら中央因子の全Tor欠損幅は高々一となる．
+自己準同型環全体へのKoszul降下は，非零の混合補正があれば一次生成の段階で失敗する．
+既存の四つの七次障害例は因子に必要な切断階数に違反することも示し，
+これらを相殺例の探索入力から除外する．
 共鳴による文字の等値類が四以下の量子点にも，有効なKoszul開近傍を与える．
 認識済みの積のGIT商ファイバー，および一般の可構成な認証族へ退化する候補にも
 有限な十分条件を与える．前者では因子の軌道閉包に関する追加の既存結果を用い，
@@ -298,6 +305,26 @@ $D_d$ とKoszul性のbar打切り次数は異なる．
 重み和の衝突で純色商が存在しない部分，五以上の因子を残す部分の制御が必要である．
 商がない場合に初回障害を相殺し得るのは，混合色の対角barホモロジーから
 純色の $\Tor_{n-1,n}$ への流入だけである（補題\ref{wqr-first}）．
+
+重み $(-1,0,1)$，重複度 $(1,m,1)$ の昇順基底を持つ場合には，
+代数商の代わりに端加群 $M=E/xE$ を用いる．この加群は左の中央因子 $D$ 上自由であり，
+右 $E$ 上では線型一周期分解を持つ．$L=\kk\otimes_D M$ への相対Torの
+スペクトル系列は重みで退化し，定理\ref{wed-tor}は $D$ のTorを全次数で回復する．
+線型加群のKoszul双対性\cite[\S2.14]{BGS96}と合わせると，$E$ がKoszulである下で，
+$D$ のKoszul性は $A=E^!$ の指定した一次の元 $Z$ による左乗法の単射性と同値となる．
+定理\ref{wed-indexed}は同じ主張を共通有限周期の全始点へ拡張し，
+系\ref{wed-noether}は既存の経路の非消滅定理から双側indexed Noether条件下の降下を得る．
+その条件を外しても，命題\ref{wed-band}は中央因子の全Tor欠損幅を高々一に抑える．
+一方，命題\ref{weo-obstruction}は端の自己準同型環全体へのKoszul移送が
+非零の中央補正の下では一次生成の段階で失敗することを示す．
+また，既存の四つの非Koszul境界は必要な因子切断階数に違反し，
+この設定の反例候補としては使えない（命題\ref{wfo-klein-excluded}）．
+
+零因子とKoszul双対上の線型syzygyとの一般的な関係は
+Reyes--Rogalski\cite[Theorems~1.3, 3.10]{ReyesRogalskiDomain24}に既にある．
+ここで追加する直接の論証は，端の両側加群と重みで分離された相対Torによって
+特定の線型性条件から中央因子を抽出する部分である．この組合せの新規性は未確定であり，
+一般のdomain性，Noether性の自動性，または全対象の有限cutoffを結論するものではない．
 
 商へのKoszul降下については，相対Torが $j\le i+1$ に限られる場合の
 既知定理\cite[Theorem~1.2]{PolishchukKoszul05}がある．
@@ -1511,9 +1538,12 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/weight-blocks}
 \input{sections/weight-quotient-recognition}
 \input{sections/weight-transgression}
+\input{sections/weight-factor-obstructions}
 \input{sections/weight-quotient-examples}
 \input{sections/weight-quotient-obstruction}
 \input{sections/weight-feedback}
+\input{sections/weight-end-descent}
+\input{sections/weight-endomorphism-obstruction}
 \input{sections/color-uniqueness}
 \input{sections/mixed-limits}
 \input{sections/filtered-limits}

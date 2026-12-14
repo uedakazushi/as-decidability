@@ -1,0 +1,94 @@
+% !TeX root = ../as-decidability.tex
+\subsection{端の自己準同型環を経由する降下の限界}
+\label{sec:weight-endomorphism-obstruction}
+
+式\eqref{wed-setup}の通常gradedな端設定を用い，右 $E$ 加群
+$M=E/xE$ を考える．本節の自己準同型環は
+\[
+ B=\underline{\operatorname{End}}_E(M)
+   =\bigoplus_{j\in\mathbb Z}\operatorname{Hom}_{\mathrm{GrMod}\,E}(M,M(j))
+\]
+であり，$E$ から誘導される内部次数と，通常の写像合成による積を使う．
+補題\ref{wed-end-module}は，$M$ の線型一周期分解と
+$B$ の重み零部分が $D$ であることを与える．
+しかし，$E$ のKoszul性をまず $B$ へ移し，そのレトラクト $D$ へ移す方針は，
+純色商を持たない場合には成立しない．以下では，その障害を一次生成の段階で特定する．
+
+$zx=axz+q(Y)$ に現れる $q(Y)$ の $D_2$ での像を $\bar q$ と書き，
+\[
+ J=\ker(R_{\bar q}:D\longrightarrow D(2)),\qquad
+                       R_{\bar q}(e)=e\bar q
+\]
+と置く．$Jz$ には $z$ の内部次数一と重み一を含める．
+
+\begin{lemma}[全次数の端自己準同型環]\label{weo-end}
+次数と重みを持つ線型空間として
+\begin{equation}\label{weo-end-decomposition}
+                         B\cong D\oplus Jz
+\end{equation}
+である．右辺の二項の重みはそれぞれ零と一である．
+$D$ は通常の積を持つ部分代数であり，$Jz$ は平方零の両側イデアルとなる．
+従って $D$ は $B$ の次数付き代数レトラクトである．
+\end{lemma}
+\begin{proof}
+補題\ref{wed-end-module}により $M=D\oplus Dz$ と読める．
+各 $y\in Y$ について $yx=x\sigma(y)$ なので，中央の任意の語の右側の $x$ は
+左側へ移せる．この計算は自由テンソル代数で $\sigma$ を文字ごとに適用すればよく，
+$\sigma$ が $D$ の自己同型へ降りることは要しない．
+従って $M$ の右作用は
+\[
+                         (d+ez)x=e\bar q
+\]
+を満たす．実際，中央語の右側の $x$ と，$s(e)zx$ に現れる
+$a s(e)xz$ は $xE$ で消え，残る $s(e)q(Y)$ の像が $e\bar q$ である．
+
+右加群写像 $f:M\to M$ は $f(1)$ で一意に決まり，その存在条件は
+$f(1)x=0$ である．これが式\eqref{weo-end-decomposition}を与える．
+$d,e\in D$ に対応する写像を $f_d,f_e$ とすると，
+\[
+                    (f_d\circ f_e)(1)=f_d(e)=de
+\]
+なので重み零の積は $D$ の積である．負の重みも重み二も存在しないため，
+重み一の成分は平方零イデアルとなる．その成分を捨てる射影が代数レトラクトを与える．
+\end{proof}
+
+\begin{proposition}[自己準同型環の一次生成を妨げる混合項]\label{weo-obstruction}
+$\bar q\ne0$ なら $B$ は内部次数一の部分から生成されず，従ってKoszulではない．
+この結論には $E$ のKoszul性を要しない．
+
+$E$ がKoszulである場合には
+\begin{equation}\label{weo-koszul-equivalence}
+                         B\text{ がKoszul}\quad\Longleftrightarrow\quad\bar q=0
+\end{equation}
+であり，$\bar q=0$ なら $D$ もKoszulである．
+\end{proposition}
+\begin{proof}
+$D_0=\kk$ なので，$\bar q\ne0$ なら $J_0=0$ である．
+式\eqref{weo-end-decomposition}から $B_1=D_1$ となり，これは全て重み零である．
+一方，$D_m\ne0$，$D_{m+2}=0$ より $D_m\subset J$ であるから，
+$Jz\ne0$ である．重み零の元の積から重み一の元は生成されない．
+従って $B_1$ は $B$ を生成しない．$B_0=\kk$ であり，Koszul代数は一次生成なので，
+前半が従う．
+
+次に $\bar q=0$ とする．前補題の右作用の式から $Mx=0$，すなわち
+$Ex\subset xE$ である．従って右イデアル $xE$ は両側イデアルとなり，
+$C=E/xE$ は次数付き代数である．$M=C$ はその右正則加群なので，左乗法により
+$B\cong C$ となる．補題\ref{wed-end-module}の最小分解は
+\[
+ \cdots\longrightarrow E(-2)\xrightarrow{L_x}E(-1)
+              \xrightarrow{L_x}E\longrightarrow C\longrightarrow0
+\]
+であり，$C$ は右 $E$ 加群として線型である．
+従って $E^{\mathrm{op}}\to C^{\mathrm{op}}$ に
+商へのKoszul降下\cite[Theorem~1.2]{PolishchukKoszul05}を適用できる．
+具体的には，必要な相対Torは内部次数 $i$ に集中し，
+$\Tor^{E^{\mathrm{op}}}_{i,j}(\kk,C^{\mathrm{op}})=0$，$j>i+1$ を満たす．
+$E$ がKoszulなら $C^{\mathrm{op}}$，従って $B\cong C$ もKoszulとなる．
+最後に前補題の代数レトラクト $D\to B\to D$ はbar複体のレトラクトを与えるので，
+$B$ のKoszul性から $D$ のKoszul性が従う．
+\end{proof}
+
+この命題は，$\bar q\ne0$ のとき $D$ が非Koszulだと述べるものではない．
+その場合に自己準同型環全体へKoszul性を移す方法が使えないことを述べている．
+端加群の線型一周期性と $D$ のレトラクト表示だけでは，
+$D$ へのKoszul降下の証明を完成できない．

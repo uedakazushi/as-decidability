@@ -1,0 +1,377 @@
+% !TeX root = ../as-decidability.tex
+\subsection{端加群を介した中央因子への降下と双対の片側正則性}
+\label{sec:weight-end-descent}
+
+中央因子への代数商がなくても，端で割った加群は中央因子上で自由になる．
+この両側加群を介したTorのスペクトル系列では，各段が異なる重みを持つため
+全ての高次微分が消える．これにより中央因子へのKoszul降下を，二次双対の
+端の一次の元の片側正則性と同値にできる．正則性の自動性は主張しない．
+スペクトル系列と線型加群のKoszul双対性自体は標準的な手法であり，
+この重み設定における結合した主張の新規性は未確定である．
+
+まず通常gradedな $E$ と重み $(-1,0,1)$，重複度 $(1,m,1)$，$m\ge1$ に対し，
+定理\ref{wb-ordered}の昇順基底を仮定する．中央因子を $D$，
+中央一次空間を $Y$ とし，純色語による線型持上げ $s:D\to E$ を取る．
+式\eqref{wfb-general-relations}のうち
+\begin{equation}\label{wed-setup}
+ \begin{gathered}
+ E=s(D)\oplus xs(D)\oplus s(D)z\oplus xs(D)z,\qquad H_D(t)=(1+t)^m,\\
+ x^2=z^2=0,\qquad yx=x\sigma(y),\qquad zy=\tau(y)z,\qquad zx=axz+q(Y)
+ \end{gathered}
+\end{equation}
+を用いる．ここで $\sigma,\tau\in\GL(Y)$，$a\in\kk$，$q\in Y^{\otimes2}$ である．
+$s$ が代数写像であること，$\sigma,\tau$ が $D$ へ降りること，
+$D$ の二次性は仮定しない．$\Tor_i(-,-)_{j,w}$ の下添字 $j,w$ はそれぞれ
+内部次数と重みを表す．加群は，左右を明記しない限り右加群とする．
+
+\begin{lemma}[端の周期分解と中央因子上の自由性]\label{wed-end-module}
+$M=E/xE$ と置くと
+\begin{equation}\label{wed-periodic}
+ \cdots\xrightarrow{L_x}E(-2)\xrightarrow{L_x}E(-1)
+ \xrightarrow{L_x}E\longrightarrow M\longrightarrow0
+\end{equation}
+は最小線型右 $E$ 分解である．第 $i$ 項の自由生成元の重みは $-i$ である．
+評価 $f\mapsto f(1)$ により $\underline{\operatorname{End}}_E(M)_{\mathrm{wt}=0}\cong D$ である．
+この重み零の自己準同型を通じて $M$ は $(D,E)$ 両側加群となり，
+左 $D$ 加群として $M\cong D\oplus Dz$ は自由である．また
+\[
+ L=\kk\otimes_D M\cong\kk[z]/(z^2)
+\]
+は $x,Y$ を零へ送る自然な右 $E$ 商加群であり，
+$L\cong E/((\kk x\oplus Y)E)$ と一次表示される．
+\end{lemma}
+\begin{proof}
+式\eqref{wed-setup}の基底で $L_x$ の核と像はいずれも
+$xs(D)\oplus xs(D)z=xE$ である．これが式\eqref{wed-periodic}の完全性を与える．
+微分の係数は次数一の元 $x$ なので最小性と次数・重みの主張も従う．
+
+純色語 $u(Y)$ に対して $u(Y)x=x\sigma^{\otimes\deg u}(u)(Y)$ だから，
+$s(d)x\in xE$ である．従って $1\mapsto s(d)\bmod xE$ は右 $E$ 準同型
+$f_d:M\to M$ を定める．純色持上げの積と $D$ の積との差は $xs(D)z$ に入るので，
+$f_d\circ f_e=f_{de}$ であり，
+\[
+             f_d(e+fz)=de+dfz\qquad(d,e,f\in D).
+\]
+逆に重み零の準同型は $f(1)\in D$ で決まるので，全てこの形である．
+これにより自己準同型環の同定と左 $D$ 自由性を得る．$\sigma$ の $D$ への降下は使っていない．
+
+$\kk\otimes_D M$ は $1,z$ を基底とする．右からの $x,Y$ の作用は零であり，
+$z$ は $1$ を $z$ へ，$z$ を零へ送る．実際 $zx$ の残り $\bar q$ と
+$zy=\tau(y)z$ はともに $D_+M$ で消える．また
+$zy\in YE$，$zx\in xE+YE$，$z^2=0$ だから，右イデアル
+$(\kk x\oplus Y)E$ で割った商も $1,z$ で張られる．この二文字は $L$ で独立なので，
+最後の一次表示を得る．
+\end{proof}
+
+\begin{theorem}[重みで分離される相対Tor]\label{wed-tor}
+式\eqref{wed-setup}の下で，$i,q,j\ge0$ に対し
+\begin{equation}\label{wed-tor-formula}
+ \Tor^E_{i+q}(L,\kk)_{j+q,-q}\cong\Tor^D_i(\kk,\kk)_j
+\end{equation}
+が成り立つ．左辺に現れる重みは $0,-1,-2,\ldots$ に尽くされ，
+各固定ホモロジー次数・内部次数・重みの成分はこの式で尽くされる．従って
+\begin{equation}\label{wed-relative-linear}
+ L\text{ が右 }E\text{ 加群として線型}\quad\Longleftrightarrow\quad D\text{ がKoszul}
+\end{equation}
+である．この定理には $E$ のKoszul性も二次性も要らない．
+同型は次数付き線型空間についての主張であり，Tor上の追加の積構造までは同定しない．
+\end{theorem}
+\begin{proof}
+$F_\bullet\to\kk$ を最小右 $D$ 分解とし，各自由生成元の重みを零とする．
+右bar分解 $B_q(M)=M\otimes E_+^{\otimes q}\otimes E$ は左 $D$ 線型で，
+各項は左 $D$ 自由かつ右 $E$ 自由である．第一象限の二重複体
+\[
+               F_i\otimes_D B_q(M)\otimes_E\kk
+\]
+を考える．$B_q(M)\otimes_E\kk$ が左 $D$ 自由であるため，先に $i$ 方向の
+ホモロジーを取ると $L$ のbar複体を得る．他方，先に $q$ 方向を取ると
+\begin{equation}\label{wed-spectral-sequence}
+ E^2_{i,q}=\Tor^D_i\bigl(\kk,\Tor^E_q(M,\kk)\bigr)
+       \ \Longrightarrow\ \Tor^E_{i+q}(L,\kk)
+\end{equation}
+を得る．
+
+式\eqref{wed-periodic}により $\Tor^E_q(M,\kk)$ は内部次数 $q$，
+重み $-q$ の一次元空間である．誘導された左 $D_+$ 作用は内部次数を真に上げるので零である．
+従って $E^2_{i,q}$ は $\Tor^D_i(\kk,\kk)$ の内部次数を $q$，重みを $-q$ だけ
+ずらした空間となる．$r\ge2$ の微分
+\[
+              d_r:E^r_{i,q}\longrightarrow E^r_{i-r,q+r-1}
+\]
+は重みを保つが，始域と終域の重みは異なる．よって全て零である．
+固定した全ホモロジー次数と重みには一つの項しかないため，濾過の拡張も残らない．
+これが式\eqref{wed-tor-formula}を与える．非対角条件
+$(j+q)\ne(i+q)$ は $j\ne i$ と同値なので式\eqref{wed-relative-linear}が従う．
+
+周期分解\eqref{wed-periodic}自体に左 $D$ 作用を持ち上げてはいない．
+左 $D$ 線型性にはbar分解を使い，周期分解はそのホモロジーの次数を計算するためだけに使った．
+従って，中央関係が $\sigma$ により保たれることを暗黙に仮定する循環はない．
+\end{proof}
+
+\paragraph{二次双対と左右の規約．}
+以下 $E=T(V)/(R)$ は二次とする．$V=\kk x\oplus Y\oplus\kk z$，
+$X=x^*$，$Z=z^*$ とし，テンソルの順序を変えない対合で
+\[
+ A=E^!=T(V^*)/(R^\perp),\qquad
+ D^!=T(Y^*)/(J^\perp),\qquad J=\ker(Y^{\otimes2}\to D_2)
+\]
+と定める．$D$ が二次とは限らない場合も，ここで $D^!$ はこの二次表示を意味する．
+右加群 $L=E/((\kk x\oplus Y)E)$ の二次双対は右 $A$ 加群
+\begin{equation}\label{wed-dual-module}
+                            C=L^!=A/(ZA)
+\end{equation}
+である．$ZA$ は右イデアルであり，$C$ を代数商とは呼ばない．
+この規約で $C_n=\Tor^E_n(L,\kk)_n^*$ である．
+実際，右加群の対角Koszul核は最初の文字に $\kk x\oplus Y$ を課し，
+残る隣接対に $R$ を課した交叉であり，その双対の和は
+$ZA$ と $R^\perp$ の生成する関係である．
+
+\begin{proposition}[端の零化イデアルと中央双対のHilbert級数]\label{wed-hilbert}
+$\mathcal A_Z=\operatorname{ann}_{\mathrm r}^A(Z)=\{b\in A:Zb=0\}$ と置く．
+$E$ が二次なら，Koszul性を仮定せず
+\begin{align}
+ H_C(t)&=\frac{H_{D^!}(t)}{1-t},\label{wed-hilbert-quotient}\\
+ H_{D^!}(t)&=(1-t)^2H_A(t)+t(1-t)H_{\mathcal A_Z}(t)
+                         \label{wed-hilbert-ann}
+\end{align}
+が成り立つ．特に $E$ がKoszulなら
+\begin{equation}\label{wed-hilbert-koszul}
+ H_{D^!}(t)=(1-t)^{-m}+t(1-t)H_{\mathcal A_Z}(t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+一次生成代数では，二次性によらず対角Torの双対が二次双対の各成分となる．
+式\eqref{wed-tor-formula}の対角部分を全重みについて足すと
+\[
+ \dim C_n=\sum_{q=0}^n\dim\Tor^D_{n-q}(\kk,\kk)_{n-q}
+         =\sum_{q=0}^n\dim D^!_{n-q}
+\]
+を得る．これが式\eqref{wed-hilbert-quotient}である．右 $A$ 加群の完全列
+\[
+ 0\longrightarrow\mathcal A_Z(-1)\longrightarrow A(-1)
+       \xrightarrow{L_Z}A\longrightarrow C\longrightarrow0
+\]
+のHilbert級数から式\eqref{wed-hilbert-ann}を得る．
+$E$ がKoszulなら $H_A(t)=H_E(-t)^{-1}=(1-t)^{-m-2}$ なので，最後の式も従う．
+\end{proof}
+
+重みも記録すると，$E$ がKoszulの場合にはさらに
+\begin{equation}\label{wed-ann-weight}
+ H_{\mathcal A_Z}(t,s)=\frac{s}{t}\,
+             \frac{H_{D^!}(t)-(1-t)^{-m}}{1-ts}
+\end{equation}
+となる．ここで $\operatorname{wt}(X)=1$，$\operatorname{wt}(Z)=-1$ である．
+実際，式\eqref{wed-tor-formula}を双対化すると
+$H_C(t,s)=H_{D^!}(t)/(1-ts)$ を得る．また $L_Z$ は次数一・重み $-1$ の写像なので
+\[
+ H_C(t,s)=(1-t/s)H_A(t,s)+(t/s)H_{\mathcal A_Z}(t,s),\qquad
+ H_A(t,s)=\frac{1}{(1-ts)(1-t)^m(1-t/s)}.
+\]
+これらから式\eqref{wed-ann-weight}が従う．特に $\mathcal A_Z$ の重みは正であり，
+$H_{D^!}(t)-(1-t)^{-m}$ の各係数は非負である．最後の主張は
+式\eqref{wed-ann-weight}の重み一の成分を取れば分かる．
+
+\begin{theorem}[中央へのKoszul降下と片側正則性]\label{wed-descent}
+式\eqref{wed-setup}を満たす $E$ がKoszulであるとする．次の条件は同値である：
+\begin{enumerate}
+\item 中央因子 $D$ がKoszulである．
+\item $L=\kk[z]/(z^2)$ が右 $E$ 加群として線型である．
+\item $L_Z:A(-1)\to A$ が単射である，すなわち $\mathcal A_Z=0$ である．
+\item $R_X:A(-1)\to A$ が単射である．
+\end{enumerate}
+従って $A$ がdomainであることはこの設定での降下の十分条件となる．
+必要なのは (3) または (4) の片側正則性だけであり，domain性は追加仮定である．
+\end{theorem}
+\begin{proof}
+(1) と (2) の同値は定理\ref{wed-tor}である．(3) が成り立てば
+\[
+              0\longrightarrow A(-1)\xrightarrow{L_Z}A
+                      \longrightarrow C\longrightarrow0
+\]
+は線型分解である．$A,E$ はKoszul双対なので，線型加群の二次双対も線型である
+\cite[\S2.14, pp.~495--496]{BGS96}．$C^!=L$ にこれを適用して (2) を得る．
+ここでは有限生成線型加群の双対性だけを用い，双対代数のnoetherian性は要求しない．
+
+逆に (2) が成り立てば $C=L^!$ はKoszul加群である．その最小線型分解の
+第 $i$ 項の係数空間は $L_i^*$ であり，$L$ は次数零・一にしか成分を持たない．
+従ってこの分解は上の一段分解そのものであり，$L_Z$ は単射となる．
+通常gradedの場合は，(1) から $H_{D^!}(t)=(1-t)^{-m}$ を用いて
+式\eqref{wed-hilbert-koszul}を比較しても同じ結論を得る．
+
+最後に反対代数 $E^{\mathrm{op}}$ で重みを反転する．昇順基底は
+$z\,s(D)^{\mathrm{op}}\,x$ の形となり，中央因子は $D^{\mathrm{op}}$ である．
+実際，中央語に左から $x$ を掛ける写像と右から $z$ を掛ける写像は同じ核を持つ：
+中央語の重み零成分は $s(D)\oplus xs(D)z$ に入り，後者は両写像で消え，
+前者の像はともに独立だからである．反対代数では移動写像 $\tau,\sigma$ が役割を交換し，
+式\eqref{wed-setup}が同様に成立する．また
+$(E^{\mathrm{op}})^!=A^{\mathrm{op}}$ であり，その上で最高重み文字 $x$ の双対を
+左から掛ける写像は，$A$ では $R_X$ である．従って既に証明した同値を
+反対代数へ適用し，(1) と (4) の同値を得る．
+\end{proof}
+
+\begin{corollary}[最初の中央障害が強制する一次の零因子]\label{wed-first-ann}
+$E$ はKoszulとし，$D$ は内部次数 $n-1$ までKoszulであるとする．
+内部次数 $n$ の非対角Torが $\Tor^D_{n-1}(\kk,\kk)_n$ だけで，
+その次元を $o>0$ とする．このとき
+\[
+  (\mathcal A_Z)_r=0\quad(r<n-1),\qquad
+                \dim(\mathcal A_Z)_{n-1}=o.
+\]
+反対代数で同じ主張を用いれば，$R_X$ の核も次数 $n-1$ で初めて非零となり，
+その次元は $o$ である．最初の $\mathcal A_Z$ の成分は重み $1$ に集中し，
+最初の $R_X$ の核は重み $-1$ に集中する．
+\end{corollary}
+\begin{proof}
+最小分解のEuler等式と $H_D(t)=(1+t)^m$ から，内部次数 $n$ では
+\[
+       \dim D^!_n=\binom{m+n-1}{m-1}+o
+\]
+となり，$r<n$ では $\dim D^!_r=\binom{m+r-1}{m-1}$ である．
+式\eqref{wed-hilbert-koszul}の係数を低次数から比較すれば結論を得る．
+反対代数についても中央因子のTor次元は同じである．重みの主張は
+式\eqref{wed-ann-weight}とその反対代数版から従う．
+\end{proof}
+
+従って，必要な周期条件を満たす中央因子が初回次数七で六次元の
+$\Tor^D_{6}(\kk,\kk)_7$ だけを持ち，それを含むKoszulな拡大が存在するならば，
+その二次双対には $Zb=0$ を満たす次数六の元が六次元存在し，それ以前には存在しない．
+これはそのような拡大の構成を意味せず，既存の四周期indexed例が通常gradedな
+本節の設定に入ることも仮定していない．
+
+\paragraph{有限周期のindexed版．}
+共通の厳密な $\ell$ 周期表示で，重み空間と端の文字
+$x_p,z_p\in E_{p,p+1}$ を選ぶ．添字は必要に応じて整数へ持ち上げる．
+中央因子 $D$ にも同じ $\ell$ 周期表示を用い，短い周期への移行は要求しない．
+各始点で式\eqref{wed-setup}に対応する昇順基底を仮定し，関係は
+\begin{equation}\label{wed-indexed-setup}
+ \begin{gathered}
+ x_px_{p+1}=z_pz_{p+1}=0,\qquad y_px_{p+1}=x_p\sigma_p(y_p),\qquad
+ z_py_{p+1}=\tau_p(y_{p+1})z_{p+1},\\
+ z_px_{p+1}=a_px_pz_{p+1}+q_p,\qquad q_p\in Y_p\otimes Y_{p+1}.
+ \end{gathered}
+\end{equation}
+ここで $\sigma_p:Y_p\to Y_{p+1}$，$\tau_p:Y_{p+1}\to Y_p$ は線型同型である．
+折り畳んだ次数零環を $S=\bigoplus_{p\in\ZZ/\ell\ZZ}\kk e_p$ とし，
+折り畳み後も $E,D,A$ と書く．二次双対は各位置の因子を同じ順に評価する
+本稿の規約を用い，$Z_p=z_p^*\in A_{p,p+1}$ とする．
+
+\begin{theorem}[全始点での相対Torと端の片側正則性]\label{wed-indexed}
+式\eqref{wed-indexed-setup}の下で
+\[
+ M_{p,r}=E_{p,r}/x_pE_{p+1,r},\qquad L=S\otimes_D M
+\]
+と置く．$M$ は $(D,E)$ 両側加群であり，$L_{p,p}=\kk$，
+$L_{p,p+1}=\kk z_p$，他の成分は零である．
+$U_q$ を，基底 $u_{p,q}$ が左頂点 $p$，右頂点 $p+q$ を持つ
+$S$ 両側加群とする．内部次数と重みを零に置いた $U_q$ に対して
+\begin{equation}\label{wed-indexed-tor}
+ \Tor^E_{i+q}(L,S)_{j+q,-q}
+      \cong\Tor^D_i(S,S)_j\otimes_S U_q
+\end{equation}
+が成り立ち，これらの成分が全Torを尽くす．特に $L$ が全始点で線型であることと
+$D$ のKoszul性は同値である．さらに $E$ がKoszulなら，これらは全ての $p$ について
+\begin{equation}\label{wed-indexed-regular}
+       L_{Z_p}:e_{p+1}A(-1)\longrightarrow e_pA\quad\text{が単射であること}
+\end{equation}
+と同値である．整数添字では，任意の $r\ge p+1$ に対する
+$A_{p+1,r}\to A_{p,r}$，$b\mapsto Z_pb$ の単射性を意味する．
+\end{theorem}
+\begin{proof}
+各始点で，中央語の $D$ における関係は $x_pE$ に入る．添字のずれを確認するため，
+$D_{p,r}$ の関係を中央語 $v\in E_{p,r}$ で表す．これは $x_{p-1}v=0$ を満たし，
+その重み零の展開は $s(d)+x_ps(e)z_{r-1}$ である．左から $x_{p-1}$ を掛けると
+第二項は消え，昇順基底の独立性から $d=0$ となる．従って $v\in x_pE$ である．また
+$Y_px_{p+1}\subset x_pY_{p+1}$ により右イデアル $x_pE$ は左からの中央作用で保たれる．
+従って左 $D$ 作用はwell-definedであり，昇順基底から
+\[
+                M_{p,r}\cong D_{p,r}\oplus D_{p,r-1}z_{r-1}
+\]
+を得る．特に各 $Me_r$ は左 $D$ 射影加群の直和である．
+第 $p$ 行の最小分解は
+\[
+ \cdots\longrightarrow e_{p+2}E(-2)\xrightarrow{L_{x_{p+1}}}
+ e_{p+1}E(-1)\xrightarrow{L_{x_p}}e_pE\longrightarrow e_pM\longrightarrow0
+\]
+となる．従って $\Tor^E_q(M,S)$ は，$U_q$ の内部次数を $q$，重みを $-q$ へ
+移したものであり，$D_+$ は零作用する．この頂点移動を対角な $S$ と同一視しない．
+
+定理\ref{wed-tor}の二重複体で $\kk$ 上のテンソル積を $S$ 上へ置き換える．
+$S$ は半単純であり，bar項は必要な側で射影的なので同じスペクトル系列が成立する．
+その第二頁は $\Tor^D_i(S,S)\otimes_S U_q$ を次数・重みだけ移したものである．
+微分は $q$ 行間の重み差により消え，式\eqref{wed-indexed-tor}を得る．
+右辺の始点 $p$，内部次数 $j$ の成分の終点 $p+j$ は，左辺では $p+j+q$ へ移る．
+線型性の同値も同様である．
+
+各行の $L$ の一次関係空間は $\kk x_p\oplus Y_p$ であるから，その二次双対は
+\[
+                    C_p=e_pA/(Z_pe_{p+1}A)
+\]
+である．$E$ がKoszulなら，$e_pL$ が線型であることと $C_p$ が線型であることは同値である．
+$e_pL$ は次数零と一に各一次元しか持たないため，後者の最小線型分解は
+\[
+ 0\longrightarrow e_{p+1}A(-1)\xrightarrow{L_{Z_p}}e_pA
+                \longrightarrow C_p\longrightarrow0
+\]
+に限られる．逆にこの写像が単射なら表示された複体が線型分解となる．
+全ての始点でこれを用い，式\eqref{wed-indexed-regular}との同値を得る．
+\end{proof}
+
+\begin{proposition}[中央因子のTor欠損幅は高々一]\label{wed-band}
+定理\ref{wed-indexed}の設定で $E$ がKoszulなら，全ての始点で
+\[
+                   \Tor_i^D(S,S)_j=0\qquad(j\ne i,i+1)
+\]
+である．通常gradedな場合も $S=\kk$ として同じ主張が成り立ち，さらに
+\begin{equation}\label{wed-band-ann}
+ \dim\Tor_i^D(\kk,\kk)_{i+1}
+   =\dim(\mathcal A_Z)_{i,1}
+   =\dim D^!_{i+1}-\binom{m+i}{m-1}
+                  \qquad(i\ge0)
+\end{equation}
+となる．真ん中の下添字は内部次数と重みである．
+\end{proposition}
+\begin{proof}
+第 $p$ 行の加群 $L$ は短完全列
+\[
+        0\longrightarrow S_{p+1}(-1)\longrightarrow e_pL
+                  \longrightarrow S_p\longrightarrow0
+\]
+を持ち，左端の生成元の重みは $1$ である．$E$ がKoszulなので，
+$\Tor_i^E(S_p,S)$ は内部次数 $i$，
+$\Tor_i^E(S_{p+1}(-1),S)$ は内部次数 $i+1$ に集中する．
+Torの長完全列から $\Tor_i^E(e_pL,S)$ はこの二つの内部次数にしか現れない．
+式\eqref{wed-indexed-tor}の $q=0$ の重み零成分を取れば，最初の主張を得る．
+
+通常gradedでは，全次数で欠損幅が高々一になったので，最小分解のEuler等式は
+\[
+ \dim D^!_n-\dim\Tor^D_{n-1}(\kk,\kk)_n
+                     =\binom{m+n-1}{m-1}\qquad(n\ge1)
+\]
+となる．これと式\eqref{wed-ann-weight}の重み一の成分を比較して
+式\eqref{wed-band-ann}を得る．ここで主張したのは次元等式であり，Yoneda積の同定ではない．
+\end{proof}
+
+従って，Koszulな周囲の中で中央因子が非Koszulとなる場合，その全Tor欠損幅は
+正確に一でなければならない．二項係数型Frobenius代数でこの幅が一となることを
+排除できるかは別の未解決義務であり，有限欠損幅だけからKoszul性を結論していない．
+
+\begin{corollary}[両側Noetherな双対からの中央への降下]\label{wed-noether}
+定理\ref{wed-indexed}の設定にある二項係数型Frobenius候補 $E$ を取り，$A=E^!$ とする．
+各 $e_pA$ と $Ae_p$ がそれぞれ右および左のindexed加群としてNoetherならば，
+\[
+                         E\text{ がKoszul}\quad\Longleftrightarrow\quad D\text{ がKoszul}
+\]
+である．中央因子への代数商も，移動写像による中央関係の保存も要求しない．
+\end{corollary}
+\begin{proof}
+$E$ がKoszulなら命題\ref{prop:frobenius-dual}により $A\in\mathcal A_{m+2}$ である．
+定理\ref{is-path}を適用すれば，非零の $Z_p$ による全ての合成可能な左乗法は単射となる．
+従って定理\ref{wed-indexed}から $D$ はKoszulである．逆に $D$ がKoszulなら，
+両端の重複度一の因子もKoszulなので定理\ref{wb-ordered}から $E$ もKoszulである．
+\end{proof}
+
+この系は両側indexed Noether性を追加した降下であり，その条件の全候補での自動性や
+有限認証を与えない．条件を除いた全対象では，端の一次の元の片側正則性が残る義務である．
+$X$ の冪の注入的なOre局所化が構成できれば定理\ref{wed-descent}(4)が従うが，
+局所化の存在と注入性を先取りしてはならない．また式\eqref{wed-hilbert-koszul}は
+全次数の等式であり，有限個の係数の一致だけを $\mathcal A_Z=0$ の証明とはできない．

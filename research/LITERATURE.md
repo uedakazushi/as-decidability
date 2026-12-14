@@ -1,16 +1,18 @@
 # 一次資料と適用箇所
 
-2026-12-14 / v0.79。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-14 / v0.80。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 初回流入と有限な摂動式
 
 - `CrainicPerturbation04`: [arXiv:math/0403266v1](https://arxiv.org/pdf/math/0403266v1)、§2.1–2.4 と §3.6（pp.1–5、資料確認日2026-12-14）。縮約、有限濾過を下げる摂動、可縮部分の除去を原文で確認した。原文の $ip=1+dh+hd$ と本稿の $1-ip=dh+hd$ では $h$ の符号が逆となる。`weight-transgression.tex` はこの既知手法を初回の色付きTorへ適用し、二次乗法の最上微分へ圧縮する。摂動補題自体の新規性は主張しない。
 - 双方向補正族はBergman78の既知原理と本文の対合・色濾過の直接計算で扱う。代数そのものの既存分類との厳密な照合は未完了であり、目的は一般的な補正排除案への反例を確定することにある。
 
-## 重み商とPBW例
+## 重み商・端加群からの降下とPBW例
 
 - `wqr-finite` は `wb-ordered` の随伴次数代数のbar分解、最初の非対角次数、濾過bar写像の自然性から本文で直接証明した。一般の二次商へのKoszul降下は主張しない。既知結果との厳密な包含関係と、この移送自体の新規性は未確定。
-- `PolishchukKoszul05`: [arXiv:math/0412441v4](https://arxiv.org/pdf/math/0412441v4) Theorem 1.2（pp.3–4、資料確認日2026-12-14）は、$A\to B$ と $\operatorname{Tor}^{A}_{i,j}(k,B)=0$（$j>i+1$）、$A$ Koszulから $B$ Koszulを得る。本文に変環スペクトル系列による証明があり、Positselskiの博士論文Theorem 5へ帰属されている。本稿の仮定からこの相対Tor上界を導いたわけではない。全次数の帰結がこの既知定理の系となるかは比較の次の対象である。
+- `BGS96`: [原論文PDF](https://pages.uoregon.edu/njp/bgs.pdf) §2.14（pp.495–496、資料確認日2026-12-14）の二次加群のKoszul複体、Proposition 2.14.5、同節末尾の線型加群の双対性を確認した。次数零環が半単純で各次数が有限なKoszul環上では、有限生成Koszul加群の二次双対もKoszulとなる。`wed-descent` と `wed-indexed` は、本稿の左右・添字規約に直してこの既知の双対性を用い、$L$ の線型性を $L_Z$、または全始点の $L_{Z_p}$ の単射性へ移す。Theorem 2.12.6 が有限生成加群の有界導来圏全体の同値に課す双対代数のleft Noether性は、この適用には使わない。
+- `ReyesRogalskiDomain24`: [arXiv:2407.13119v1](https://arxiv.org/pdf/2407.13119v1) Definition 1.1、Theorems 1.3, 3.10（pp.2, 13–14、資料確認日2026-12-14）を確認した。有限生成connected graded Koszul代数がdomainであることは、双対がKoszul syzygy conditionを満たすことと同値である。一般の半単純次数零環では、一次成分の左右の有限生成性の下で、piecewise domain性と同条件が同値となる。同条件は全単純加群の全段の正規化syzygyから単純加群への次数付き写像の核がKoszulであることを要求する。従ってKoszul双対上の零因子と線型加群のsyzygyを結ぶ一般原理は既知である。本稿で追加して直接証明する部分は、端の $(D,E)$ 両側加群と重みで退化する相対Torのスペクトル系列により、特定の $L$ の線型性から中央因子 $D$ のTorを取り出す `wed-tor` / `wed-indexed` である。一般のsyzygy基準やdomain性の自動性を本研究の成果とはしない。
+- `PolishchukKoszul05`: [arXiv:math/0412441](https://arxiv.org/pdf/math/0412441)（取得したPDFはv4、2005-06-27）Theorem 1.2（pp.3–4、資料確認日2026-12-14）は、connected nonnegative graded代数の射 $A\to B$ と $\operatorname{Tor}^{A}_{i,j}(k,B)=0$（$j>i+1$）、$A$ Koszulから $B$ Koszulを得る。ここで $B$ は左 $A$ 加群であり、§1冒頭は非可換の場合にも左加群・左イデアルを使って成立すると明記する。本文に変環スペクトル系列による証明があり、Positselskiの博士論文Theorem 5へ帰属されている。`weo-obstruction` の $\bar q=0$ の場合には $C=E/xE$ が右 $E$ 線型商なので、$E^{\mathrm{op}}\to C^{\mathrm{op}}$ に適用する。相対Torは内部次数 $i$ に集中するため仮定を満たす。一方、一般の `wqr-finite` の重み商仮定からこの相対Tor上界を導いたわけではなく、同定理全体との包含関係は未確定である。
 - `CG17`: [arXiv:1708.02514v2](https://arxiv.org/pdf/1708.02514v2) §2.1、Theorem 5.3、Example 7.3を確認（同日）。internal twisted tensor productは両因子の埋込みを仮定し、片側twistingでは因子のKoszul性から全体へ移せる。Example 7.3は全体がKoszulでも因子が有限表示でない例。`wqe-family` では指定した純色商を部分代数に埋め込めないので、その因子をそのまま使う標準的定理の仮定を満たさない。別表示を通じた包含まで否定していない。
 - `Bergman78`: [原論文PDF](https://jthartwig.net/F20-699/papers/Bergman-1978.pdf) Theorem 1.2の、降鎖条件を持つ語順と全曖昧性解消から正規形を得る方向を確認した（同日）。`wqe-family` と `wqo-family` の二次PBW計算に使う。二次PBWからKoszulへのbar濾過、Ore拡大、Frobenius対合は本文の一般原理と直接計算による。これらの一般原理や具体的代数自体を新規と主張しない。
 - `q4n-open` は既存 `rr-quantum` の小次元開性の移送と `sbr-input` の帰結、`q4n-period-one` は既存 `rr-period` の適用である。素数で分離する共鳴族の計算は `q4n-prime` に完全証明した。通常gradedの量子変形に関する `MPS24` と、全indexed候補の開近傍という本稿の結論の範囲を区別する。

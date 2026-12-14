@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-14 / v0.79
+2026-12-14 / v0.80
 
 本文の証明を繰り返さず、一般次元の証明に使う原理、方法の限界、再取得しにくい計算入力をまとめる。最初に[PLAN.md](PLAN.md)を読む。
 
@@ -18,9 +18,9 @@
 
 証明の核心は、因子を通じて最初の失敗次数 $n$ を選ぶと、濾過barの第一頁の非対角群が純色語 $c^n$ の位置にしか現れないことにある。混合語は全ての因子の幅が $n$ 未満なので対角に集中する。重み $n\lambda_c$ が純色位置を区別し、商へのbar写像がその位置で恒等となるため、自然性により全ての流入が零となる。分裂や一般の商へのKoszul降下は使わない。
 
-商を欠く場合も `wqr-first` により、初回障害の欠損幅が二以上なら永久サイクルである。残る可能性は混合対角から $\operatorname{Tor}_{n-1,n}^{D_c}$ への流入だけ。`wqr-capacity` の組合せ和は流入元の次元上界を与えるが、微分の実際の階数を決めない。既存 `kbc-first-koszul-obstruction` の四次元例は初回 $\operatorname{Tor}_{6,7}$ のみなので、Frobenius性が欠損幅一だけの障害を排除すると仮定してはならない。
+商を欠く場合も `wqr-first` により、初回障害の欠損幅が二以上なら永久サイクルである。残る可能性は混合対角から $\operatorname{Tor}_{n-1,n}^{D_c}$ への流入だけ。`wqr-capacity` の組合せ和は流入元の次元上界を与えるが、微分の実際の階数を決めない。既存 `kbc-first-koszul-obstruction` の四次元例は初回 $\operatorname{Tor}_{6,7}$ のみなので、Frobenius性だけから欠損幅一の障害を排除してはならない。ただし [wfo-klein-excluded](../papers/sections/weight-factor-obstructions.tex) により、この四例は因子に必要な第一切断階数に違反し、ここでの実例候補には使えない。
 
-重み $(-1,0,1)$、重複度 $(1,4,1)$ では、中央の流入元の上界は $M_{0,n}=\sum_{a=1}^{\lfloor n/2\rfloor}\binom{n-2a+3}{3}$ となる。$n=7$ では $56+20+4=80$ であり、上の既存障害の次元6より大きい。したがってこの例を中央因子に使う検討では、次元比較だけで相殺を排除できず、実際の微分またはその構造的な零化が必要になる。これは当該拡大の存在を主張するものではない。
+重み $(-1,0,1)$、重複度 $(1,4,1)$ では、中央の流入元の上界は $M_{0,n}=\sum_{a=1}^{\lfloor n/2\rfloor}\binom{n-2a+3}{3}$ となる。$n=7$ では $56+20+4=80$ であり、仮に同じ六次元障害を持つ別の適合因子があれば、次元比較だけで相殺を排除できない。この数値は既存四例の拡大を意味しない。候補因子の切断階数と周期を先に確認してから、実際の微分またはその構造的な零化を調べる。
 
 | 族 | 中央因子と商 | 残すべき障害・証明先 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ $K_{p,r-1}\hookrightarrow K_{p,r-2}\otimes V_{p+r-2}$ を保存しておけば�
 
 $$200\le\kappa\le206,\qquad \rho=206-\kappa,\qquad \dim\operatorname{Tor}^{E}_{6,7}[0]=\kappa-200.$$
 
-これは同じTor数値と必要な周期を持つ因子の拡大が実在するときの検査目標である。既存 `kbc-first-koszul-obstruction` の四周期表示を、そのまま $\gcd(6,4)=2$ 周期の中央因子として使用できるとは確認していない。
+これは同じTor数値と必要な階数・周期を持つ別の因子の拡大が実在するときの検査目標である。既存四例の最小周期は [wfo-period](../papers/sections/weight-factor-obstructions.tex) により正確に四であり、$\gcd(6,4)=2$ 周期の中央因子として使用できない。さらに切断階数の障害があるため、総幅を増してもこの四例は使えない。
 
 流入像を追うときは、最上項を除いた線型Koszul複体をその随伴次数のホモロジーへ縮約し、有限な摂動式を使う。色濾過を真に下げるため逆行列は有限和になる。像の座標は縮約選択に依存し、階数は上の $\rho$ に等しい。有限群が色分解と可換に作用して混合対角と純色障害に共通の既約表現がなければ、流入は零となる。一般の対角Torの群表現を対称冪と同一視しない。
 
@@ -60,33 +60,62 @@ $$w^2=y^2-bxz,\qquad zx=-u^2xz+c y^2$$
 
 $u=1+t^2,v=1-t^2,b=c=2t$ とすれば、$t=0$ が量子外積点となる。平坦なFrobenius族と射影退化条件の閉性により、零を含む非空開集合で全幅・全位置の切断階数条件が成立する。$m-2$ 文字の外積代数との通常のtensor積で、中央重複度 $m$、全幅 $m+2$ の同様の族を得る。$bc\ne0$ では純色から混合、混合から純色への補正がともに非零で、中央の自然な埋込みも自然商も失敗する。中央作用を有限位数にしても共存するため、半単純性や有限位数を理由に中央関係の保存を仮定しない。ここでも $D_m$ はKoszulであり、一般有限認識への反例ではない。
 
-## 端の線型周期分解と中央因子の自己準同型環
+## 端加群による降下と双対の片側正則性
 
-通常gradedで、重み $(-1,0,1)$、重複度 $(1,m,1)$ の昇順基底を持つ場合に限る。中央語の線型持上げ $s:D\to E$ によって
+証明の正本は [weight-end-descent.tex](../papers/sections/weight-end-descent.tex) の `wed-end-module`、`wed-tor`、`wed-descent`、`wed-indexed`、`wed-noether`。重み $(-1,0,1)$、重複度 $(1,m,1)$ の昇順基底により、$M=E/xE$ は右 $E$ 上で線型一周期分解を持ち、左 $D$ 上で $D\oplus Dz$ となる。$L=\mathbb k\otimes_D M=\mathbb k[z]/(z^2)$ への相対Torは
 
-$$E=s(D)\oplus xs(D)\oplus s(D)z\oplus xs(D)z$$
+$$\operatorname{Tor}^E_{i+q}(L,\mathbb k)_{j+q,-q}\cong\operatorname{Tor}^D_i(\mathbb k,\mathbb k)_j$$
 
-と書き、$x^2=z^2=0$、$yx=x\sigma(y)$、$zx=axz+q(Y)$ を仮定する。$s$ が代数写像であることも、$\sigma$ が中央関係を保つことも要求しない。中央持上げの差は $xs(D)z$ に入る。以下は昇順基底からの直接の補題であり、Koszul降下はまだ得られていない。
+となる。周期分解へ左 $D$ 作用を持ち上げず、左 $D$ 自由なbar分解を使う点が重要である。各行の重みが異なるため全高次微分が消える。共通有限周期版では $\mathbb k$ を $S=\bigoplus_p\mathbb k e_p$ とし、右辺に終点を $q$ だけ移す $S$ 両側加群 $U_q$ を右からテンソルする。短周期表示を新たに要求しない。
 
-右イデアル $xE$ を使い、$\operatorname{ann}_{\mathrm r}(x)=\{e:xe=0\}$ と定める。左乗法 $L_x$ は $s(D)$ と $s(D)z$ をそれぞれ独立な $xs(D)$ と $xs(D)z$ へ送り、後二者を零にする。従って $\operatorname{ann}_{\mathrm r}(x)=xE$ であり、右加群 $M=E/xE$ は最小線型分解
+$E$ がKoszulなら、$D$ がKoszulであることは、$A=E^!$ の端一次元 $Z=z^*$ による $L_Z$ の単射性と同値である。通常gradedでは $X=x^*$ による $R_X$ の単射性とも同値となる。$L$ の右二次双対は $C=A/(ZA)$ であり、これは右加群商である。双側indexed Noether条件の下では `is-path` が全ての端乗法の単射性を与え、$E$ と $D$ のKoszul性が同値になる。Noether条件の自動性・有限認証は未解決。
 
-$$\cdots\xrightarrow{L_x}E(-2)\xrightarrow{L_x}E(-1)\xrightarrow{L_x}E\longrightarrow M\longrightarrow0$$
+さらに `wed-band` は $E$ がKoszulなら $\operatorname{Tor}_i^D(S,S)_j=0$、$j\ne i,i+1$ を全始点・全次数で与える。$L$ が次数零と一の単純加群の拡大であることと、上の相対Torを使う。通常gradedでは $\dim\operatorname{Tor}_i^D(\mathbb k,\mathbb k)_{i+1}=\dim\operatorname{ann}_{\mathrm r}(Z)_{i,1}$。従って無条件降下の反例は、二項係数型Frobenius代数で全Tor欠損幅が正確に一となる例を強制する。下記の有限欠損幅の問題へ直接接続するが、そのような因子の不存在は未証明である。
 
-を持つ。$xE$ と左イデアル $Ex$ は同一視しない。重み付き分解では第 $i$ 項の自由生成元の重みを $-i$ とする。
+`wed-hilbert` は、$E$ がKoszulの場合に
 
-$M\cong D\oplus Dz$ の下で、右乗法は $R_x(d+ez)=e\bar q$ となる。実際、中央語に右から $x$ を掛けた項は、自由テンソル代数の文字上で $\sigma$ を移すことで $xE$ に入る。この議論は $\sigma$ の $D$ 上への降下を使わない。$ezx$ に残る項は $e\bar q$ だけである。
+$$H_{D^!}(t)=(1-t)^{-m}+t(1-t)H_{\operatorname{ann}_{\mathrm r}(Z)}(t)$$
 
-右加群準同型は $f(1)$ で決まり、その条件は $f(1)x=0$ なので
+を与える。内部次数 $n$ の最初の障害が $\operatorname{Tor}_{n-1,n}^D$ の $o$ 次元だけなら、端の零化元は次数 $n-1$ で初めて $o$ 次元現れる（`wed-first-ann`）。これは中央の障害を双対の零因子へ変換するものであり、零因子の不存在を無条件に証明したものではない。重み付き公式 `wed-ann-weight` によれば最初の零化元の重みは $1$。既存の四つのKlein境界は、切断階数・周期の理由でここへ代入できない。さらに零化イデアルは正の重みしか持たないため、その重み一の元 $b$ は $bZ$ も零化イデアルに属し重み零となるので $Zb=bZ=0$ を満たす。これは零因子の不存在の証明ではないが、次の排除で使える必要条件である。
 
-$$\underline{\operatorname{End}}_E(M)\cong D\oplus\ker(R_{\bar q}:D\to D(2))z$$
+## 自己準同型環・安定圏を使う際の障害
 
-を次数付き線型空間として得る。重み零の部分の積は $(f_d\circ f_e)(1)=de$ であり、$D^{\mathrm{op}}$ ではなく $D$ である。重み一の部分は平方零イデアルとなり、重み零への射影によって $D$ は自己準同型環の代数レトラクトになる。これは $E\to D$ の代数射を与えない。
+通常gradedの端設定で $zx=axz+q(Y)$ とし、$\bar q\in D_2$ と置く。主稿 [weo-end、weo-obstruction](../papers/sections/weight-endomorphism-obstruction.tex) により
 
-規約 $M(i)_j=M_{i+j}$ の下で、分解へ $\underline{\operatorname{Hom}}_E(-,M)$ を適用した微分は $R_x$ である。従って、重みを忘れた内部次数付き線型空間として
+$$B=\underline{\operatorname{End}}_E(M)=D\oplus Jz,\qquad J=\ker(R_{\bar q}:D\to D(2)).$$
 
-$$\underline{\operatorname{Ext}}^i_E(M,M)\cong\bigl(D/(D\bar q)\oplus\ker R_{\bar q}\,z\bigr)(i)\qquad(i\ge1).$$
+重み零部分は $D$ であり $D^{\mathrm{op}}$ ではない。重み一部分は平方零イデアルである。$\bar q\ne0$ なら $B_1=D_1$ である一方 $D_mz\ne0$ なので、$B$ は一次生成されず非Koszulとなる。$E$ がKoszulのとき $B$ がKoszulであることと $\bar q=0$ は同値である。従って全自己準同型環にまずKoszul性を移す方針は使えない。以下は本文に重複させない安定圏・導来圏での補足である。
 
-$D/(D\bar q)$ は右乗法の像による線型空間商として読む。重みも記録すると、右辺の重み $0,1$ は $i,i+1$ へ移る。Yoneda積は同定していない。上記は $E$ のKoszul性を使わず、$E$ がKoszulでも自己準同型環がKoszulであるとは示していないため、中央因子への降下や初回障害の非消滅は結論しない。$E$ がKoszulなら $\operatorname{Ext}_E^i(M,\mathbb k)$ は各対角次数で一次元となるので、$E^!$ のpoint moduleを介した解釈が次の候補である。左右規約・作用・降下機構の同定と一般indexedへの拡張は未確認である。
+**正規性と安定自己準同型。** 既存 `wfb-defect-cubic` の $\tau(y)\bar q=\bar q\sigma(y)$ と両線型写像の可逆性から $Y\bar q=\bar qY$、従って $D\bar q=\bar qD=(\bar q)$ である。正規性は得られるが正則性ではなく、$\sigma,\tau$ の $D$ への降下も使わない。
+
+射影加群の次数移動を経由する自己準同型のイデアルは、値 $f(1)$ で同定すると $D\bar q$ となる。Frobenius対合により $L_x,R_x$ の階数は等しく、$x^2=0$ と半次元の階数から $\ker R_x=Ex$。従って $M\to E\to M$ の像は $R_x(M)=D\bar q$ に入る。逆に $b\bar q=(bz)x$ は $M\to E$ の $1\mapsto x$ と $E\to M$ の $1\mapsto bz$ を合成して得られる。これで
+
+$$\bigl(\underline{\operatorname{End}}_{\mathrm{st},E}(M)\bigr)_{\mathrm{wt}=0}\cong D/(\bar q)$$
+
+を代数として得る。全安定自己準同型は線型空間として $D/(\bar q)\oplus Jz$ である。通常の重み零自己準同型 $D$ と取り違えない。安定圏へ移ると中央因子の一部の情報を失う。
+
+**正Extと高次積。** 規約 $M(i)_j=M_{i+j}$ の下で、周期分解へ $\underline{\operatorname{Hom}}_E(-,M)$ を適用すると微分は $R_x$ となり、$i\ge1$ について
+
+$$\underline{\operatorname{Ext}}^i_E(M,M)\cong\bigl(D/(D\bar q)\oplus Jz\bigr)(i).$$
+
+これは内部次数付き線型空間の同定であり、Yoneda積は同定していない。二成分の重みは $i,i+1$。従って $C=R\operatorname{Hom}_E(M,M)$ の重み零部分 $C_0$ は $H^0(C_0)=D$ 以外のコホモロジーを持たず、dg代数の切断 $C_0\leftarrow\tau_{\le0}C_0\to D$ により形式的である。この形式性は $D$ の内部次数に関するKoszul性を意味しない。負Extを含むTate版へ無条件に移してはならない。
+
+重みを保つ極小 $A_\infty$ 模型では $\delta=\mathrm{wt}-\mathrm{cohomological\ degree}\in\{0,1\}$ であり、$\delta_{\mathrm{out}}=\sum\delta_{\mathrm{in}}+r-2$。従って $m_r=0$、$r\ge4$ で、$m_3$ は全入力が $\delta=0$、出力が $\delta=1$ の場合だけ残る。$\delta=1$ の成分同士の通常積も零である。非零の $m_3$ を構成したものではなく、全derived Endの形式性は未決である。
+
+**端の点加群。** $E$ が二次なら $x^2=0$ により $A\to\mathbb k[t]$、$\alpha\mapsto\alpha(x)t$ が存在する。$M$ の右二次双対は $A/(x^\perp A)\cong\mathbb k[t]$ で、定点 $[x]$ のpoint moduleとなる。これは上の二次元加群 $L$ の双対 $A/(ZA)$ とは異なる。co-pointと線型pointの対応自体は既知のKoszul加群双対性であり、任意の自己準同型環へのKoszul移送や安定圏での $D$ の保持は含まない。
+
+$E$ がKoszulなら $P=M^!$ は $A$ 上線型で、最小分解の第 $i$ 項は $M_i^*\otimes A(-i)$、Betti数は $\binom{m+1}{i}$ となる。内部写像次数 $a$ の $\underline{\operatorname{Hom}}_A(-,P)$ は第 $i$ 項で $M_i\otimes P_{i+a}$、微分は符号を除いて $m\otimes X^{i+a}\mapsto(mx)\otimes X^{i+a+1}$。$a=-i$ では直前の項が零なので、線型空間として
+
+$$\underline{\operatorname{Ext}}_A^i(P,P)_{-i,w}\cong\bigl(\ker(R_x:M_i\to M_{i+1})\bigr)_w,\qquad \underline{\operatorname{Ext}}_A^i(P,P)_{-i,0}\cong D_i.$$
+
+中央因子は点加群の自己Extの対角に現れ、通常の $\operatorname{End}_A(P)$ に現れるわけではない。次数零の自己準同型は $\mathbb k$、全内部次数の自己準同型は $\mathbb k[X]$ である。Yoneda積を時間順に書くか関数合成順に書くかで反対環が現れるので、上の線型空間の式から積の向きを省略しない。有限周期の点列は $([x_p],[x_{p+1}],\ldots)$ であり、各始点を一つの固定点と同一視しない。
+
+
+**線型一周期分解だけでは不十分。** 完全な端重み仮定を外すと、三文字の量子外積代数
+
+$$E=\mathbb k\langle a,b,c\rangle/(a^2,b^2,c^2,ba+ab,ca-ac,cb+bc),\qquad x=a+b$$
+
+でも同じ失敗が見える。$xE=\langle x,ab,ac+bc,abc\rangle=\operatorname{ann}_{\mathrm r}(x)$、$M$ は $1,b,c,bc$ を基底とし、$cx=-2bc$、他の基底元の右 $x$ 作用は零。自己準同型環は $1,f_b,f_{bc}$ を基底とし、正次数同士の積は零なのでHilbert級数 $1+t+t^2$、非Koszulである。この例は中央が非Koszulな完全端模型ではなく、線型周期性だけからの移送を否定するための補助反例である。
 
 ## 四文字共鳴からの開近傍
 
