@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-14 / v0.80。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-14 / v0.81。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 初回流入と有限な摂動式
 
@@ -28,7 +28,18 @@
 
 `LPWZ08` の [正式PDF](https://nyjm.albany.edu/j/2008/14-16v.pdf) Definition 1.1（p.330）、Theorem 1.5（p.332）、Corollary 2.7の証明（p.341）で、内部次数を保つ最小構造と次数計算を確認した。NOTESの $\delta(m_r)=\sum\delta+r-2$ はその直接の帰結であり、有限表示やKoszul性の定理ではない。
 
-`Cassidy09` [arXiv:0903.0344v1](https://arxiv.org/abs/0903.0344) Theorem 2.7と証明（pp.3, 9–10）で、二次・非Koszul・有限Tor正則性1の例の分解次数を確認した。有限次元Frobenius・二項係数型ではない。`DongWu08` [arXiv:0808.0407v1](https://arxiv.org/abs/0808.0407) Introduction p.2は有限正則性からKoszul性を得る可換版と一般非可換の場合を区別する。Avramov–Peeva原論文の本文取得は成功しておらず、原証明を確認済みとはしない。
+- `KWZConcavity26`: Kirkman–Won–Zhang, [arXiv:2107.07474v3](https://arxiv.org/pdf/2107.07474v3), Definition 0.9（p.4）、非負性（p.5）、Question 5.15（p.32）を確認した（資料確認日2026-12-14）。有限次元 $D$ には有限写像 $\mathbb k\to D$ があるので $c(D)=0$ となる、という適用は定義からの推論。従って有限Frobenius・二項係数型・Tor欠損一は同設問の特殊例であるが、この特殊例の未解決性を設問だけから断定しない。出版社著者索引で *Algebra & Number Theory* 20 (2026), 1559–1595を確認した。定義・設問番号は内容を確認したarXiv第3版によるもので、正式版PDFの番号との照合は未実施。
+- `JorgensenLinear04`: [arXiv:math/0307304v1](https://arxiv.org/pdf/math/0307304), Setup 0.1、Theorems 2.5–2.6、Corollary 2.9、Theorem 3.1（原稿pp.1, 5–8）を確認。Noether性とbalanced dualizing complexの下のCM/Tor正則性の不等式は有限次元 $D$ に使えるが、$\operatorname{CMreg}D=m$、$\operatorname{CMreg}\mathbb k=0$ なので欠損一を排除しない。切断が線型となるTheorem 3.1はKoszul性を仮定しており、ここで結論を先取りする用途には使えない。
+- `DongWu08`: [arXiv:0808.0407v1](https://arxiv.org/pdf/0808.0407), Definition 4.8、Theorem 4.11（pp.11–13）、Theorem 5.4（p.15）を確認。有限Frobeniusでsocle次数 $m>0$ の型は $(0,-m)$ であり、standard AS-Gorensteinの条件 $d=\ell$ と異なる。Koszul性を仮定した定理や有限射影次元を仮定した等式から、自明加群のKoszul性を導かない。
+- `Cassidy09`: [arXiv:0903.0344v1](https://arxiv.org/pdf/0903.0344), Theorem 2.7と証明（pp.9–10）は、二次・非Koszul・有限Tor正則性一の例を与える。有限大域次元の無限次元代数であり、有限次元Frobenius・二項係数型の反例ではない。
+- `AvramovPeeva01`: *Finite regularity and Koszul algebras*, Theorem 2 / Corollary 3（p.277）と証明（pp.278–281）を、[一次PDFの検索索引本文](https://citeseerx.ist.psu.edu/document?doi=3cc30b569767514cbbbd4c1b2d5c9cbbf5380d7b&repid=rep1&type=pdf) で確認した。直接のPDF取得は404であり画像照合はしていない。次数一生成の可換代数では有限Tor正則性とKoszul性が同値なので、可換 $D$ には `wed-band` と合わせて適用できる。証明のDG可換・divided-power最小分解を一般の非可換Frobeniusへ移す根拠はない。
+- `WuYiRegularities26`: [arXiv:2503.08288v3](https://arxiv.org/pdf/2503.08288), Definition 1.1（p.3）、Corollary 5.16（pp.39–40）を確認した。小文字の $\mathrm{cmreg},\mathrm{asreg}$ による有限次元性の特徴付けは、大文字 $\operatorname{Torreg}_D\mathbb k=\sup(j-i)$ の消滅とは別である。有限次元性から今回のKoszul結論を与えない。
+
+## 素性を降下の仮定とする際の境界
+
+`ReyesRogalskiDomain24` §5末（arXiv第1版p.21）では、Guo05 Theorems 4.1–4.2の一般的なprime性証明について、安定圏のsyzygy自己同値を通常の加群圏の全射保存へ移す議論の不備を指摘する。同頁のindecomposable twisted Calabi–Yau代数のprime性は予想として述べられる。Theorem 3.10はKoszul syzygy conditionからpiecewise domainを得た上でquiverのstrong connectednessを使い、Theorem 5.4の直接のprime性結果は次元二である。本稿の任意 $m$ の折り畳み双対へFrobenius性だけで適用しない。
+
+`ChenLiu26` [arXiv:2612.03454v2](https://arxiv.org/pdf/2612.03454)（2026-12-09）、Theorem 1.2（p.1）とLemma 3.7（p.5）の仮定を再確認した。domain結論とprime/semiprimeとの比較は両側Noether条件付きであり、今回の無Noetherの場合を解決しない。引用先を含む全証明の再監査ではない。`wed-prime` の新しい直接論証は、端の零化イデアルの反対重みから零積の両側イデアルを作る部分である。新規性の確定、一般の素性・Noether性の自動性、primeかつ非domainの新例の構成は行っていない。
 
 ## 全候補での隣接条件と高い段の微分
 

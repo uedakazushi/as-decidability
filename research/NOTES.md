@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-14 / v0.80
+2026-12-14 / v0.81
 
 本文の証明を繰り返さず、一般次元の証明に使う原理、方法の限界、再取得しにくい計算入力をまとめる。最初に[PLAN.md](PLAN.md)を読む。
 
@@ -78,6 +78,30 @@ $$H_{D^!}(t)=(1-t)^{-m}+t(1-t)H_{\operatorname{ann}_{\mathrm r}(Z)}(t)$$
 
 を与える。内部次数 $n$ の最初の障害が $\operatorname{Tor}_{n-1,n}^D$ の $o$ 次元だけなら、端の零化元は次数 $n-1$ で初めて $o$ 次元現れる（`wed-first-ann`）。これは中央の障害を双対の零因子へ変換するものであり、零因子の不存在を無条件に証明したものではない。重み付き公式 `wed-ann-weight` によれば最初の零化元の重みは $1$。既存の四つのKlein境界は、切断階数・周期の理由でここへ代入できない。さらに零化イデアルは正の重みしか持たないため、その重み一の元 $b$ は $bZ$ も零化イデアルに属し重み零となるので $Zb=bZ=0$ を満たす。これは零因子の不存在の証明ではないが、次の排除で使える必要条件である。
 
+## 素性からの降下と残る零積配置
+
+[wed-ann-free、wed-prime](../papers/sections/weight-end-descent.tex) により、有限周期を折り畳んだ双対 $A$ について、$N=\ker L_Z$ は正重み、$K=\ker R_X$ は負重みだけを持ち、同時に零になる。$N$ は右、$K$ は左イデアルなので $NK=0$、従って $(AN)(KA)=0$。これで **$A$ が素なら中央因子 $D$ はKoszul** と分かる。主たる素性の帰結にはFrobenius対合を追加で使わない。Frobeniusの場合の `wed-separated-ideals` は $AN$ 自身の正重み支持、$KA$ 自身の負重み支持、逆積の零性も与える。素性は有限の単位的折り畳み環についての条件であり、上三角的な無限Z代数そのものに移してはいけない。
+
+`wed-induced` は $Q=D^!$、$C=A/(ZA)$、$B=N_{\mathrm{wt}=1}$ に対し
+
+$$C\cong Q\otimes_S T_X,\qquad N\cong B\otimes_Q C\cong B\otimes_S T_X$$
+
+を与える。左 $Q$ 作用は $ZA$ を保つ中央文字から定めるため、$Q\subset A$ は仮定していない。$B$ の $Q$ 上の自由性や有限表示性は未証明。$B$ が非零自由加群なら、$N$ が $C$ のシフトの直和となり、$N(-1)$ が $C$ の第二syzygyであることと $A$ の有限大域次元が矛盾する。しかし一般の $B$ へこの議論は移っていない。
+
+`wed-defect-persistence` は有限次元代数の各行の最高次数が共通なら $t_{i+1}\ge t_i+1$ を示す。従って $b_i=\dim\operatorname{Tor}_i^D(S,S)_{i+1}$ が一度正なら以後全て正である。$N$ が右 $T_X$ 上有限生成なら $B=N/NT_{X,+}$ が有限次元となるので、この持続性から $N=0$ を得る（`wed-end-finite`）。右 $A$ 上有限生成との混同は不可。多項式増大する無限尾は、この持続性とFrobenius対合の評価 $b_i\le m b_{i+1}$ だけでは排除されない。
+
+**追加の二次作用条件が新しい制約にならない理由。** 通常gradedで $U=Y^*$、$J=\ker(Y^{\otimes2}\to D_2)$、中央関係 $j=\varphi(j)xz$ とする。$F|_J=\varphi$、$\lambda=a+F(q)$、$\alpha=-\sigma^*$ と選ぶと双対関係は
+
+$$XZ+\lambda ZX+F=0,\quad u+u(q)ZX=0\ (u\in J^\perp),\quad Xv=\alpha(v)X.$$
+
+$\alpha$ はまずテンソル代数上だけで用いる。$F_0=0$、$F_n=\sum_{j=0}^{n-1}(-\lambda)^{n-1-j}\alpha^j(F)$ とすると、$b\in B$ には
+
+$$(bX^n)v=b\alpha^n(v)X^n,\qquad(bX^n)Z=-bF_nX^{n-1}\quad(n\ge1)$$
+
+が成立する。右作用の適合から $b(\alpha^n(u)-u(q)F_n)=0$ が出るが、既存 `wfb-defect-r`、`wfb-defect-q` は $T(u)=\alpha(u)-u(q)F\in J^\perp$、$T(u)(q)=-\lambda u(q)$ を与える。従って $T^n(u)=\alpha^n(u)-u(q)F_n\in J^\perp$ であり、これらは既存の中央二次関係に尽くされる。高い $n$ の二次作用条件を列挙するだけの排除はここで停止する。
+
+**文献上の境界。** Reyes–Rogalski arXiv:2407.13119v1 §5末 p.21は、従来のKoszul AS正則代数のprime性証明について、安定圏のsyzygy自己同値から通常の加群圏の全射保存へ移る点の不備を指摘する。従って素性を自動的な既知事実として置かない。Chen–Liu v2のdomain定理は両側Noether仮定付きである。今回、primeかつ非domainの新しい実例を得たわけではない。証明済みの強化は降下の失敗が非素性を強制することであり、既存例での適用域拡大とは区別する。
+
 ## 自己準同型環・安定圏を使う際の障害
 
 通常gradedの端設定で $zx=axz+q(Y)$ とし、$\bar q\in D_2$ と置く。主稿 [weo-end、weo-obstruction](../papers/sections/weight-endomorphism-obstruction.tex) により
@@ -139,7 +163,7 @@ $$\delta\bigl(m_r(x_1,\ldots,x_r)\bigr)=\sum_j\delta(x_j)+r-2.$$
 
 これは [LPWZ08](https://nyjm.albany.edu/j/2008/14-16v.pdf) Definition 1.1、Theorem 1.5の二重次数からの標準的な計算であり、独立の主要成果とはしない。`rc-base` の有限欠損帯には使えるが、$H_h$ の有限生成・有限表示、内部次数上界、Koszul性、`fo-flat`・`vg-strip` のcoherence除去はいずれも出ない。有限幅の帯の内部次数方向の増大は既存の垂直増大下界と両立する。
 
-一般非可換で有限Tor正則性からKoszul性は従わない。[Cassidy09](https://arxiv.org/abs/0903.0344) Theorem 2.7は、任意の $m\ge3$ について最小分解の生成次数が $i<m$ で $i$、最後の $i=m$ で $m+1$ となる二次非Koszul代数を与える。ただし有限次元Frobeniusの二項係数型候補ではなく、本研究の問いを否定しない。可換版のAvramov–Peeva定理の原証明は今回確認しておらず、[Dong–Wu08](https://arxiv.org/abs/0808.0407) Introductionで可換性の限定を確認した。
+一般非可換で有限Tor正則性からKoszul性は従わない。[Cassidy09](https://arxiv.org/abs/0903.0344) Theorem 2.7の二次反例は有限次元Frobeniusではない。有限次元 $D$ は $\mathbb k\to D$ が有限写像なので、[Kirkman–Won–Zhang](https://arxiv.org/abs/2107.07474v3) のconcavityが零となる。同第3版Question 5.15はconcavity零と有限Tor正則性からKoszul性が従うかを問う。本研究のFrobenius・二項係数型・欠損一はその特殊例だが、この引用だけで特殊例も文献上未解決と断定しない。可換な次数一生成 $D$ ではAvramov–Peeva Corollary 3が適用できる。一次資料の定理・仮定・確認方法は [LITERATURE](LITERATURE.md) にまとめる。
 
 ## 隣接条件を残して調べる理由
 

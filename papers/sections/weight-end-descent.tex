@@ -5,7 +5,9 @@
 中央因子への代数商がなくても，端で割った加群は中央因子上で自由になる．
 この両側加群を介したTorのスペクトル系列では，各段が異なる重みを持つため
 全ての高次微分が消える．これにより中央因子へのKoszul降下を，二次双対の
-端の一次の元の片側正則性と同値にできる．正則性の自動性は主張しない．
+端の一次の元の片側正則性と同値にできる．さらに，降下が失敗すると双対に
+積が零となる二つの非零両側イデアルが生じるため，双対の素性が降下の十分条件となる．
+素性や片側正則性の自動性は主張しない．
 スペクトル系列と線型加群のKoszul双対性自体は標準的な手法であり，
 この重み設定における結合した主張の新規性は未確定である．
 
@@ -355,6 +357,190 @@ Torの長完全列から $\Tor_i^E(e_pL,S)$ はこの二つの内部次数にし
 正確に一でなければならない．二項係数型Frobenius代数でこの幅が一となることを
 排除できるかは別の未解決義務であり，有限欠損幅だけからKoszul性を結論していない．
 
+\paragraph{素性による降下と零化イデアルの構造．}
+以下の素性は，単位元 $1=\sum_p e_p$ を持つ有限周期の折り畳み環についていう．
+すなわち，二つの両側イデアルの積が零なら少なくとも一方が零であるという条件である．
+周期が一でない折り畳み環にdomain性を要求するわけではない．
+
+\begin{proposition}[端零化イデアルの全重みと自由性]\label{wed-ann-free}
+定理\ref{wed-indexed}の設定で $E$ は二次かつKoszulとする．折り畳み後に
+\[
+ X=\sum_p x_p^*,\quad Z=\sum_p z_p^*,\quad
+ N=\{b\in A:Zb=0\},\quad K=\{b\in A:bX=0\},\quad B=N_{\mathrm{wt}=1}
+\]
+と置く．$T_X$ を各頂点 $p$ から $p+1$ へ一つの矢 $X_p$ を持つ周期道代数とし，
+$b_i=\dim_\kk\Tor_i^D(S,S)_{i+1}$ と置く．全始点・全終点の次元を足したHilbert級数は
+\begin{equation}\label{wed-two-ann-series}
+ H_N^{\mathrm{tot}}(t,s)=\frac{s}{1-ts}\sum_{i\ge0}b_it^i,
+ \qquad H_K^{\mathrm{tot}}(t,s)=\frac{s^{-1}}{1-t/s}\sum_{i\ge0}b_it^i
+\end{equation}
+である．従って $N\cap K=0$，$NK=0$，$N=0\Longleftrightarrow K=0$ となる．
+乗法は次数・重み・両端の頂点を保つ右 $T_X$ 加群同型
+\begin{equation}\label{wed-ann-free-formula}
+                         B\otimes_S T_X\xrightarrow{\ \sim\ }N
+\end{equation}
+を与える．通常gradedの場合は $T_X=\kk[X]$ である．
+\end{proposition}
+\begin{proof}
+頂点を一つ進める巡回行列を $P$ とする．昇順基底により $E$ の重み付きHilbert行列の
+次数 $n$ の係数は，始点に依存しないスカラーの $P^n$ 倍である．Koszul双対の逆行列公式を
+$P$ の生成する可換部分代数内で計算し，全頂点の次元を足すと
+\[
+ H_A^{\mathrm{tot}}(t,s)=\frac{\ell}{(1-ts)(1-t)^m(1-t/s)}
+\]
+となる．一般の行列Hilbert級数の因子を可換とはみなしていない．
+$Q=D^!$，$C=A/(ZA)$ と置くと，式\eqref{wed-indexed-tor}の対角部分は
+$H_C^{\mathrm{tot}}(t,s)=H_Q^{\mathrm{tot}}(t)/(1-ts)$ を与える．
+$L_Z$ の核・余核の完全列で左頂点の移動は全頂点和を変えないので，
+式\eqref{wed-ann-weight}と同じ計算により
+\[
+ H_N^{\mathrm{tot}}(t,s)=\frac{s}{t}\,
+        \frac{H_Q^{\mathrm{tot}}(t)-\ell(1-t)^{-m}}{1-ts}.
+\]
+各 $e_pD$ の行Hilbert級数は $(1+t)^m$ である．命題\ref{wed-band}と各始点の最小分解の
+Euler等式を全始点で足せば，$H_Q^{\mathrm{tot}}(t)-\ell(1-t)^{-m}=\sum_i b_it^{i+1}$ を得る．
+反対代数で添字の向きと重みを反転した中央因子は $D^{\mathrm{op}}$ である．
+実際，中央語の重み零の展開 $s(d)+x_ps(e)z_{r-1}$ に左から $x_{p-1}$，または右から
+$z_r$ を掛ける写像は後項を消し，前項では単射なので同じ核を持つ．
+bar複体の順序反転は全頂点和のTor次元を保つため，同じ $b_i$ により $K$ の公式も得る．
+
+$N$ は正重み，$K$ は負重みだけを持つので交叉は零である．$N$ は右イデアル，
+$K$ は左イデアルだから $NK\subset N\cap K=0$ となる．両者が同時に零になることも級数から分かる．
+$R_X$ の核は $K$ なので，$R_X$ は $N$ 上で単射である．$w\ge1$ では
+$\dim N_{r,w}=b_{r-w+1}=\dim N_{r+1,w+1}$ だから，この写像は同型である．
+左頂点を保ち右頂点を一つ進める写像なので，各合成可能な位置でも同型となる．
+これを反復して式\eqref{wed-ann-free-formula}を得る．
+$T_X\subset A$ は，中央文字と $Z_p$ を零にする代数商 $A\to T_X$ が包含を分裂させることで確認できる．
+$x_px_{p+1}=0$ により，双対関係には純粋な二文字 $X_pX_{p+1}$ の成分がない．
+\end{proof}
+
+\begin{theorem}[素な双対からの中央へのKoszul降下]\label{wed-prime}
+命題\ref{wed-ann-free}の設定で，折り畳んだ $A=E^!$ が素ならば $D$ はKoszulである．
+Noether性，domain性，中央因子への代数商は仮定しない．より正確には，$D$ が非Koszulなら
+\[
+                       I_+=AN\ne0,\qquad I_-=KA\ne0,\qquad I_+I_-=0
+\]
+となる二つの両側イデアルが存在する．
+\end{theorem}
+\begin{proof}
+定理\ref{wed-indexed}と命題\ref{wed-ann-free}から，$D$ が非Koszulなら $N,K$ はともに非零である．
+右イデアル $N$ と左イデアル $K$ が生成する両側イデアルはそれぞれ $AN,KA$ であり，
+\[
+                              (AN)(KA)=A(NK)A=0
+\]
+となる．これは素性に反する．この短い証明にはFrobenius対合も要らない．
+\end{proof}
+
+二項係数型Frobenius候補では，零積のイデアル自身の重みも制御できる．
+以下は素性による降下の証明には不要だが，無条件の降下を調べる際の追加制約となる．
+
+\begin{proposition}[Frobenius候補での正負の両側イデアル]\label{wed-separated-ideals}
+命題\ref{wed-ann-free}の設定で，さらに $E$ が最高次数 $m+2$ のFrobenius完全対合を持つとする．
+このとき $I_+$ は正重みだけ，$I_-$ は負重みだけを持ち，
+$I_+\cap I_-=0$，$I_-I_+=0$ も成立する．
+\end{proposition}
+\begin{proof}
+$U_p=Y_p^*$，$J_p=\ker(Y_p\otimes Y_{p+1}\to D_{p,p+2})$ とする．
+昇順基底により中央関係を $j=\varphi_p(j)x_pz_{p+1}$ と書ける．
+$F_p\in U_p\otimes U_{p+1}$ を $F_p|_{J_p}=\varphi_p$ となる延長とし，
+$\lambda_p=a_p+F_p(q_p)$ と置く．同じ順序のテンソル対合から，双対関係に
+\begin{equation}\label{wed-dual-relations}
+ \begin{gathered}
+ X_pZ_{p+1}+\lambda_pZ_pX_{p+1}+F_p=0,\\
+ u+u(q_p)Z_pX_{p+1}=0\quad(u\in J_p^\perp),\\
+ X_pv=-(\sigma_p^*v)X_{p+1},\qquad
+ u'Z_{p+1}=-Z_p(\tau_p^*u')
+       \quad(v\in U_{p+1},\ u'\in U_p)
+ \end{gathered}
+\end{equation}
+が入る．最初の式を $z_px_{p+1}-a_px_pz_{p+1}-q_p$ と対合すると
+$\lambda_p-a_p-F_p(q_p)=0$，中央関係と対合すると $F_p(j)-\varphi_p(j)=0$ である．
+
+全ての $\lambda_p$ を非零に選べる．$q_p\notin J_p$ なら，$F_p|_{J_p}$ を保って
+$F_p(q_p)$ を任意指定すればよい．$q_p\in J_p$ なら $E$ 内で
+$z_px_{p+1}=\lambda_px_pz_{p+1}$ となる．$\lambda_p=0$ と仮定すると，
+$z_p$ と最高次数で対合し得る重み $-1$ の成分
+\[
+                  E_{p+1,p+m+2;-1}=x_{p+1}s(D_{p+2,p+m+2})
+\]
+を左から $z_p$ が零にする．最高次の重みは零なので他の重みも寄与せず，Frobenius対合に反する．
+各周期位置で選べば，厳密な共通周期も保たれる．
+
+$\lambda_p\ne0$ と可逆な隣接移動により，$A$ は合成可能な
+$X$ 道・中央語・$Z$ 道の順の積で張られる．書換えは外側文字 $X,Z$ の個数を第一，
+順序 $X<U<Z$ の逆転数を第二とする辞書式順序で停止する．$ZX$ の書換えの $F_p$ 項では
+外側文字数が減る．正規語の独立性や二次PBW性は主張しない．
+隣接移動から $UN\subset N$，$KU\subset K$ であり，$ZN=0$，$KX=0$ なので
+$AN=\sum_{i\ge0}X^iN$ は正重みだけ，$KA=\sum_{j\ge0}KZ^j$ は負重みだけを持つ．
+両側イデアルの積は交叉に入るので結論を得る．
+\end{proof}
+
+\begin{proposition}[中央双対からの誘導加群]\label{wed-induced}
+命題\ref{wed-ann-free}の記法で $Q=D^!$ とする．$C=A/(ZA)$ は自然な
+$(Q,A)$ 両側加群，$B$ は自然な右 $Q$ 加群となり，乗法は
+\[
+                         C\cong Q\otimes_S T_X,\qquad N\cong B\otimes_Q C
+\]
+を与える．最初は左 $Q$ 加群かつ右 $S$ 加群，最後は右 $A$ 加群の同型であり，
+次数・重み・頂点も保つ．$Q$ が $A$ の部分代数であることは要求しない．
+\end{proposition}
+\begin{proof}
+式\eqref{wed-dual-relations}自体にはFrobenius性も $\lambda_p\ne0$ も不要である．
+$UZ\subset ZU$ により $ZA$ は左からの中央文字で保たれ，
+$u=-u(q_p)Z_pX_{p+1}$（$u\in J_p^\perp$）は $C$ に左から零作用する．これで左 $Q$ 作用が定まる．
+順序 $Z<U<X$ に書き換えると，$XZ=-\lambda ZX-F$ に逆係数は要らず，
+$C$ は中央語・$X$ 道の積で張られる．前証明と同じ停止順序をこの順に用いる．
+従って $Q\otimes_S T_X\to C$ は全射であり，Hilbert級数と各位置での
+式\eqref{wed-indexed-tor}を比較すれば同型である．
+$b\in B$ に対し $bZ\in N$ の重みは零なので $bZ=0$ である．
+従って上の中央双対関係は $B$ に右から零作用し，右 $Q$ 作用が定まる．
+乗法 $b\otimes(a+ZA)\mapsto ba$ は剰余類の選択によらず，$Q$ 上で釣り合う．
+始域を $B\otimes_S T_X$ と同定すれば式\eqref{wed-ann-free-formula}そのものなので，同型である．
+\end{proof}
+
+\paragraph{欠損の持続と有限正則性の位置づけ．}
+\begin{lemma}[有限次元代数上の最大生成次数]\label{wed-defect-persistence}
+$D_0=S$ が有限頂点の分裂半単純環で，有限次元 $D$ の各行の最高非零次数が
+同じ $m>0$ であるとする．単純加群の最小右分解で
+$t_i=\max\{j:\Tor_i^D(S_p,S)_j\ne0\}$ と置けば，全ての $i$ について
+$t_{i+1}\ge t_i+1$ である．特に欠損幅が高々一なら，
+一度生じた欠損一のTorは全ての後続ホモロジー次数に残る．
+\end{lemma}
+\begin{proof}
+第 $i$ 項の最大シフト $t_i$ を持つ直和因子 $e_qD(-t_i)$ の最高次数成分を取る．
+これは非零で，最小微分の係数は正次数だから核に入る．$i=0$ では増大写像の核に入る．
+完全性から次の項の像に含まれる．一方，次数 $s\le t_i$ の生成元からこの直和因子への
+微分成分は，係数の次数 $s-t_i\le0$ と最小性により零である．
+従って次の項に少なくとも一つ $s\ge t_i+1$ の生成元がある．
+これで分解が終了しないことと不等式を同時に得る．
+\end{proof}
+
+\begin{corollary}[零化イデアルの有限生成が強制する消滅]\label{wed-end-finite}
+命題\ref{wed-ann-free}の設定で，$N$ が右 $T_X$ 加群として有限生成ならば
+$N=0$，従って $D$ はKoszulである．通常gradedでは右 $\kk[X]$ 上の有限生成性で足りる．
+\end{corollary}
+\begin{proof}
+式\eqref{wed-ann-free-formula}から $B\cong N/NT_{X,+}$ なので，有限生成性は $B$ の有限次元性を与える．
+一方 $\dim B_i=b_i$ であり，前補題により $b_i$ は一度非零になると以後全て非零となる．
+従って全て零でなければならない．
+\end{proof}
+
+$N$ の右 $A$ 上の有限生成性と，この系の右 $T_X$ 上の有限生成性は異なる．
+有限個の $b_i=0$ を検査しても，それより先での初失敗は排除できない．
+Frobeniusの場合，欠損一の生成空間を $V_i$ とすると最小分解の最高次部分から
+$V_{i+1}\otimes_S D_{m-1}\twoheadrightarrow V_i\otimes_S D_m$ を得るので，
+全頂点和で $b_i\le m b_{i+1}$ も成り立つ．しかしこれらは多項式増大の無限尾と両立する．
+
+通常gradedの有限次元 $D$ に関し，Kirkman--Won--Zhangのconcavity $c(D)$ は，
+有限写像 $T\to D$ を持つAS正則代数 $T$ にわたる $-\operatorname{CMreg}(T)$ の下限である
+\cite[Definition~0.9]{KWZConcavity26}．$\kk\to D$ が有限写像なので $c(D)=0$ となる．
+同論文arXiv第3版Question~5.15は，$c(D)=0$ と有限 $\operatorname{Torreg}_D\kk$ から
+Koszul性が従うかを問う．本節のFrobenius・二項係数型・欠損一の問題はこの広い問いの特殊例に
+位置づくが，その特殊例の既知・未知をこの引用だけで確定するものではない．
+可換な $D$ ではAvramov--Peeva\cite[Corollary~3]{AvramovPeeva01}により有限Tor正則性から
+Koszul性が従うため，命題\ref{wed-band}だけで降下が完結する．
+一般非可換で有限正則性を持つCassidyの例\cite[Theorem~2.7]{Cassidy09}は有限次元Frobeniusではない．
+
 \begin{corollary}[両側Noetherな双対からの中央への降下]\label{wed-noether}
 定理\ref{wed-indexed}の設定にある二項係数型Frobenius候補 $E$ を取り，$A=E^!$ とする．
 各 $e_pA$ と $Ae_p$ がそれぞれ右および左のindexed加群としてNoetherならば，
@@ -371,7 +557,9 @@ $E$ がKoszulなら命題\ref{prop:frobenius-dual}により $A\in\mathcal A_{m+2
 \end{proof}
 
 この系は両側indexed Noether性を追加した降下であり，その条件の全候補での自動性や
-有限認証を与えない．条件を除いた全対象では，端の一次の元の片側正則性が残る義務である．
+有限認証を与えない．定理\ref{wed-prime}はNoether性を使わず素性で降下を得るが，
+素性の自動性・有限認証も未解決である．条件を除いた全対象では，
+正負の端零化イデアルの同時存在を排除することが残る義務である．
 $X$ の冪の注入的なOre局所化が構成できれば定理\ref{wed-descent}(4)が従うが，
 局所化の存在と注入性を先取りしてはならない．また式\eqref{wed-hilbert-koszul}は
 全次数の等式であり，有限個の係数の一致だけを $\mathcal A_Z=0$ の証明とはできない．

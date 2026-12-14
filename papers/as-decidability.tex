@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.80}
+\date{2026年12月14日\quad v0.81}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,7 +55,10 @@ $\mathbb Z$代数について，大域次元$d$を入力とする有限認識と
 両端が一文字の三重み分解では，端の線型周期加群に対する二重barを用い，
 中央因子へのKoszul降下を双対代数の指定された一次の元の片側正則性へ帰着する．
 有限周期のindexed版も成立し，双側indexed Noether条件の下では降下を得る．
-全体がKoszulなら中央因子の全Tor欠損幅は高々一となる．
+さらに降下の失敗が双対の非素性を強制することを示し，Noether性を使わず，
+有限周期の折り畳み双対が素であるという条件下で降下を得る．
+全体がKoszulなら中央因子の全Tor欠損幅は高々一であり，
+対角外の障害は一度現れると全ての後続次数に残る．
 自己準同型環全体へのKoszul降下は，非零の混合補正があれば一次生成の段階で失敗する．
 既存の四つの七次障害例は因子に必要な切断階数に違反することも示し，
 これらを相殺例の探索入力から除外する．
@@ -315,6 +318,13 @@ $D$ のKoszul性は $A=E^!$ の指定した一次の元 $Z$ による左乗法�
 定理\ref{wed-indexed}は同じ主張を共通有限周期の全始点へ拡張し，
 系\ref{wed-noether}は既存の経路の非消滅定理から双側indexed Noether条件下の降下を得る．
 その条件を外しても，命題\ref{wed-band}は中央因子の全Tor欠損幅を高々一に抑える．
+定理\ref{wed-prime}は，さらに折り畳んだ $A$ の素性だけで降下を得る．
+端の右零化イデアル $N=\ker L_Z$ と左零化イデアル $K=\ker R_X$ は
+正負の重みに分かれ，同時に非零になる．従って $NK=0$ から
+$(AN)(KA)=0$ となり，降下の失敗は双対の非素性を強制する．
+命題\ref{wed-ann-free}，\ref{wed-induced}は $N$ を中央双対上の加群からの誘導加群として記述し，
+補題\ref{wed-defect-persistence}と系\ref{wed-end-finite}は障害の無限持続と
+端の一変数道代数上の有限生成による消滅を与える．
 一方，命題\ref{weo-obstruction}は端の自己準同型環全体へのKoszul移送が
 非零の中央補正の下では一次生成の段階で失敗することを示す．
 また，既存の四つの非Koszul境界は必要な因子切断階数に違反し，
@@ -325,6 +335,13 @@ Reyes--Rogalski\cite[Theorems~1.3, 3.10]{ReyesRogalskiDomain24}に既にある�
 ここで追加する直接の論証は，端の両側加群と重みで分離された相対Torによって
 特定の線型性条件から中央因子を抽出する部分である．この組合せの新規性は未確定であり，
 一般のdomain性，Noether性の自動性，または全対象の有限cutoffを結論するものではない．
+同論文\cite[\S5末，p.~21]{ReyesRogalskiDomain24}は，Koszul AS正則代数の素性に関する
+従来の一般的証明の不備を指摘している．従って本稿で素性を無条件の既知結果として使わない．
+通常gradedの有限次元中央因子ではconcavityが零になるため，有限Tor正則性からの降下は
+Kirkman--Won--Zhang\cite[arXiv第3版，Question~5.15]{KWZConcavity26}の問いの特殊例にもなる．
+J{\o}rgensenの正則性の不等式\cite[Theorems~2.5--2.6]{JorgensenLinear04}は欠損一を排除せず，
+Wu--Yiの小文字正則性による有限次元特徴付け\cite[Corollary~5.16]{WuYiRegularities26}も，
+ここでの大文字 $\operatorname{Torreg}$ の消滅を与えるものではない．
 
 商へのKoszul降下については，相対Torが $j\le i+1$ に限られる場合の
 既知定理\cite[Theorem~1.2]{PolishchukKoszul05}がある．
