@@ -4,6 +4,7 @@ paper:
 	latexmk
 
 verify:
+	python3 -B code/verify_orbit_closure_kernel.py
 	python3 -B code/verify_closed_boundary_examples.py
 	python3 -B code/verify_periodic_bounds.py
 	python3 -B code/verify_local_rank.py
