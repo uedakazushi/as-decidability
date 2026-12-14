@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.86}
+\date{2026年12月14日\quad v0.87}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -191,6 +191,14 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 両側有限表示ならば十分である．
 これに先立ち，増大次数を使う方法と両端の微分による評価
 （定理\ref{vn-drop}，補題\ref{te-edge}，定理\ref{te-dual}）も与える．
+
+さらに特異点を含むNoether基底でも，局所環上で片側相対完全性に加え，
+係数を剰余体に移した二次双対が相対二次双対の左右の加群として
+第 $d-1$ 段まで有限生成射影加群による分解を持てば十分である．
+両条件はKoszul点では必要でもある（定理\ref{cfp-local}）．
+相対二次双対が両側で次数付きcoherentなら，一つの右相対Koszul候補複体の
+正のホモロジーの生成次数上界を，そのまま一様bar検査次数に使える
+（定理\ref{cfp-cutoff}）．
 
 この判定を任意個の重みの各因子に適用する．昇順基底の下で，
 $E$ がKoszulなら各色 $c$ の因子の欠損は，その色より低い文字数と
@@ -1613,6 +1621,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/bounded-cobar}
 \input{sections/tor-endpoints}
 \input{sections/cobar-rigidity}
+\input{sections/central-fp-test}
 \input{sections/weight-face-descent}
 \input{sections/three-cert}
 \input{sections/tc-period}

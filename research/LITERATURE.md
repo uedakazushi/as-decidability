@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-14 / v0.86。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-14 / v0.87。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 中央の係数による打切り
+
+[cfp-local、cfp-persistence、cfp-curve、cfp-cutoff](../papers/sections/central-fp-test.tex) は rc-base、tt-depth、cr-rigidity と、一次Extからsocleの大きさを抑える議論による。有限射影次元と深さの比較は tt-depth の局所自由複体についての証明を使う。tt-segre のテンソル冪や四次元の分類・認識への依存はない。有限表示の次の段を要求する型の条件と相対coherent性を区別する。新規性の独立調査は未実施。
+
+[cfp-ms](../papers/sections/central-fp-test.tex) について [McCullough–Seceleanu の一次PDF](https://arxiv.org/pdf/2004.10237v2) p.10 の Theorem 5.1 で、標数、関係式、idealization、線型な段数と非Koszul性を再照合した。可換な剰余体上の代数については下記の Avramov–Peeva, Corollary 3 の確認結果を使った。出版社のPDFは今回も検証画面で直接閲覧できず、再照合したとはしていない。開部分ごとの相対関係加群の非有限生成と高次元への移送は本稿の議論である。
 
 ## 有限欠損の剛性
 

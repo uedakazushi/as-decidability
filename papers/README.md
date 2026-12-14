@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-14 / v0.86
+2026-12-14 / v0.87
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -84,6 +84,7 @@
 | 単独の有限欠損 | [コバール双対](sections/bounded-cobar.tex) の bc-main、bc-balance、bc-prime、bc-growth | 欠損の有界性と各列の両側有限表示から、対角代数の片側Noether性と反対側coherent性の下でKoszul性を導く |
 | 欠損の位置 | [両端の微分](sections/tor-endpoints.tex) の te-edge、te-euler、te-main、te-dual、te-flat | 最高二段の増大、正の偶奇の相殺、最初に最大増大に達する位置、六以下の相対平坦性 |
 | 任意次元の平坦性 | [有限欠損の剛性](sections/cobar-rigidity.tex) の cr-rigidity、cr-open | 左右の候補複体の有限性、正の切断の双対、両側相対coherent性による開性の十分条件 |
+| 係数による判定 | [中央の係数と打切り](sections/central-fp-test.tex) の cfp-local、cfp-persistence、cfp-curve、cfp-cutoff、cfp-ms | 特異基底での左右の有限分解の段数、曲線の零化イデアル、一つの相対複体の生成次数からの打切り |
 | 全因子への降下 | [重みごとの端加群](sections/weight-face-descent.tex) の wfd-edge、wfd-main、wfd-recognize | 欠損幅の上界、片側ずつの有限性の継承、純色商を要しない条件付き有限認識 |
 | 各始点での非対角Tor | [高次数からの写像](sections/vertical-growth.tex) の vg-sections、vg-chain、[共通パラメータと増大](sections/vg-faithful.tex) の vg-cut、vg-strip、vg-thin | 片側の仮定で低成長の昇鎖条件。両側での仮定から最も対角から遠いTorに二次下界。初回内部次数の上界は未解決 |
 | 低成長を除いた圏と閉路 | [忠実性と一元の両側イデアル](sections/vg-faithful.tex) の vf-ideal、vf-length、vf-faithful、vf-adjunction、vf-generator、vf-socle、vf-product、vf-width、vf-finite、vf-open | 非平坦性から商の平方零イデアルと、左右同時の有限生成性が崩れる閉路の線型部分空間を得る。開性の十分条件であり有効な次数上界は未証明 |
