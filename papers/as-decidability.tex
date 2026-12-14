@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.85}
+\date{2026年12月14日\quad v0.86}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -176,32 +176,28 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 基底の次元を問わず，相対二次双対の通常の両側Noether性でも十分である．
 実際，正則局所基底での片側の相対完全性と閉ファイバーの両側Noether性から
 全次数の平坦性を導く．片側は相対代数の次数付きcoherent性でもよい．
-両側の相対次数付きcoherent性の下では，特殊ファイバーで一つの閉路が
-生成する両側イデアルの片側有限生成性からも開性の十分条件を得る．
-平坦性が崩れれば，ある始点からの長い閉路の中に，どの非零元も
-左右少なくとも一方で有限生成でない両側イデアルを生成する線型部分空間が，
-幅 $n$ について次元 $n^2/2-O(n)$ 以上で現れる．鍵は，増大次数二以下の
-有限表示加群の昇鎖条件を，一定の大きさの作用行列の列から導くことである．
-同じ有限性と片側相対完全性の下で，非Koszulな各閉点では最も対角から
-離れたTorの次元が，全始点で $n^2-O(n)$ 以上となる（定理\ref{vg-strip}）．
-さらに定理\ref{vn-fiber}は非Koszulな閉点の二次双対に
-両側有限表示の非零平方零両側イデアルが存在することを示す．
-一般の直線への導来制限とEuler標数により，対角からの差の大きさを問わず，
-局所冪零イデアルによる商で全幅の一般階数を回復する．
-従って両側の相対次数付きcoherent性の下では閉点の半素性でも
-開性の十分条件が得られる（系\ref{vn-open}）．
-最大増大次数の単純対象は内部シフトを除いて一種類となり，
-全ての非対角列の各幅の次元は $d\ge2$ で $O(n^{d-2})$ となる
-（定理\ref{vn-orbit}，\ref{vn-drop}）．
+さらに，相対二次双対の両側の次数付きcoherent性と片側の相対完全性で
+任意次元の平坦性が従う（系\ref{cr-open}）．
+一般点がKoszulな各既約閉部分族のある滑らかな非空開部分で
+このcoherent性を確保できれば，Koszul locusの開性と一様有限次数の
+存在を得る．閉点でのNoether性や半素性は不要である．
 
-単独の有限次元Frobenius代数でも，自己拡大の対角からの差が有界で，
-対角代数が片側で次数付きNoetherかつ反対側で次数付きcoherent，
-各列が両側有限表示ならば，Koszul性が従う（定理\ref{bc-main}）．
-この定理を重みの各因子に適用する．昇順基底の下で，$E$ がKoszulならば
-各色 $c$ の因子の欠損は，その色より低い文字数と高い文字数の小さい方以下である．
-さらに $E^!$ が片側で次数付きNoetherかつ反対側で次数付きcoherentなら，
+鍵は単独の一次生成有限次元Frobenius代数の判定である．
+自己拡大の対角からの差が有界で，左右のKoszul候補複体のホモロジーが
+全幅の合計で有限次元ならばKoszul性が従う（定理\ref{cr-rigidity}）．
+コバール代数の正の切断について両側の双対を比較し，双対の最高段への
+切断とテンソルの随伴を使う．この結果は二項係数型を必要としない．
+特に欠損が有界で，対角代数が両側次数付きcoherent，欠損列が
+両側有限表示ならば十分である．
+これに先立ち，増大次数を使う方法と両端の微分による評価
+（定理\ref{vn-drop}，補題\ref{te-edge}，定理\ref{te-dual}）も与える．
+
+この判定を任意個の重みの各因子に適用する．昇順基底の下で，
+$E$ がKoszulなら各色 $c$ の因子の欠損は，その色より低い文字数と
+高い文字数の小さい方以下である．さらに $E^!$ が両側で次数付きcoherentなら，
 純色への代数商がなくても全因子へKoszul性が降りる
 （定理\ref{wfd-main}，系\ref{wfd-recognize}）．
+各重複度が四以下なら外部入力の下で各因子の有限検査に帰着する．
 この有限性の全正則点での成立は未証明である．
 
 また次元 $r$ の基底で，平坦性を仮定せずに
@@ -1615,6 +1611,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/vg-faithful}
 \input{sections/vertical-nilpotence}
 \input{sections/bounded-cobar}
+\input{sections/tor-endpoints}
+\input{sections/cobar-rigidity}
 \input{sections/weight-face-descent}
 \input{sections/three-cert}
 \input{sections/tc-period}

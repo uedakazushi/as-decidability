@@ -20,8 +20,8 @@ $E$ がKoszulであるとし，$A=E^!$ と置く．各色 $c$ で
 $A$ が片側で次数付きcoherentならば $Q$ も同じ側で次数付きcoherentで，
 $D_c$ の全ての欠損列 $H_j$ はその側で $Q$ 上有限表示である．
 $A$ が片側で次数付きNoetherならば $Q$ も同じ側で次数付きNoetherである．
-特に $A$ が片側で次数付きNoether，反対側で次数付きcoherentならば，
-\emph{全ての} $D_c$ がKoszulである．
+特に $A$ が両側で次数付きcoherentならば，
+重複度にかかわらず\emph{全ての} $D_c$ がKoszulである．
 \end{theorem}
 
 \subsubsection{各色を一方の端にする商加群}
@@ -140,11 +140,12 @@ $(JA)[0]=J$ となる．実際，重み零から重み零へは先の非増加�
 
 以上を $M_j$ と反対側の同様の加群に使えば，定理\ref{wfd-main}の
 有限性の主張が得られる．各 $D_c$ は補題\ref{wb-factor}でFrobeniusだから，
-定理\ref{bc-main}で最後の主張も従う．
+定理\ref{cr-rigidity}で最後の主張も従う．
+ここで $D_c$ が二次と分かる前から，Frobenius性を用いることができる．
 
 \begin{corollary}[純色商を仮定しない有限認識への帰着]\label{wfd-recognize}
 定理\ref{wb-ordered}の候補部分族で，そのうちのKoszul点についてのみ
-$E^!$ が片側で次数付きNoether，反対側で次数付きcoherentと仮定する．
+$E^!$ が両側で次数付きcoherentと仮定する．
 この部分族では $E$ がKoszulであることと全ての $D_c$ がKoszulであることは
 同値である．各 $m_c\le4$ なら，外部入力\ref{sbr-input}の下で
 各因子の二次性と各因子での $N_*=\max_{1\le m\le4}N_m$ までの
@@ -160,5 +161,5 @@ Frobenius性により $Q_{m_c}$ での検査が使える．
 ここでの検査は因子上で行う．定理\ref{wqr-finite}の純色商がある場合と違い，
 同じ次数での全体の有限bar検査から因子の検査が従うとはしていない．
 ただし因子が非Koszulで全体がKoszulの例を作れば，二次双対が
-左右とも次数付きNoetherなAS正則代数ではあり得ない．
+両側で次数付きcoherentなAS正則代数ではあり得ない．
 この制限は重みの個数にも，各重複度の上限にも依存しない．
