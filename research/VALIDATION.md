@@ -1,6 +1,14 @@
 # 検証範囲
 
-2026-12-14 / v0.90
+2026-12-14 / v0.91
+
+## 片側の消滅区間と相対開性
+
+- [og-main、og-split、og-finite、og-linear、og-one](../papers/sections/one-gap.tex) では、単純の分解の内部次数上界、右加群の切断と直和因子、評価の自然性、局所コホモロジーへの持上げ、二つの次数に関する部分商と射の向きを点検。独立したAIの検討も用いた。最大の欠損を実現する幅の上界は得ていない。
+- [cfp-local、cfp-persistence、cfp-curve、cfp-cutoff、og-open](../papers/sections/central-fp-test.tex) と [wfd-main](../papers/sections/weight-face-descent.tex) で片側への変更を点検した。$C$ の左の分解で $\operatorname{Tor}^A(S,C)$ すなわち右候補複体を扱い、右の分解なら左候補複体を扱う。相対完全性を仮定する側との一致は不要。相対coherent性の全対象での証明、生成次数の有効化は未完。
+- ルートで `python3 -B code/verify_one_gap.py` を実行し、[三次切断多項式環のbar](../code/verify_one_gap.py) の幅零〜十五を全列挙して単元を支点に消去した。幅 $3j,3j+1$ のホモロジーはそれぞれ段 $2j,2j+1$ に一次元、幅 $3j+2$ にはなく、最大欠損は下界に等しい。二次の場合の例ではない。[重みの検算](../code/verify_weight_face.py) と [四窓の余核の有理数計算](../code/verify_cokernel_recognition.py) も同じ方法で再実行し従前の値を確認。形式証明、全依存監査、先行研究との新規性の確定は未実施。
+
+v0.91をルートの `latexmk papers/as-decidability.tex` で823頁に組版。PDF、SyncTeX、403〜408、410、412頁の表示を確認。最終ログに未解決参照・引用、重複ラベル、欠字、overfull、LaTeXエラーなし。既存の旧式フォント命令の警告は残る。207 TeXファイル・1736ラベルの参照と重複、変更Markdownのローカルリンク先を検査した。
 
 ## 分解の有限性、計算履歴、逆Hilbert行列の符号
 
