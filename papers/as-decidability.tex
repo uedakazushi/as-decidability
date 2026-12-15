@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.124}
+\date{2026年12月15日\quad v0.125}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -1959,6 +1959,10 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 （定理\ref{focy-main}）．独立稿「Feigin--Odesskii楕円代数の全パラメータでの
 正則性とCalabi--Yau性」にはテータ恒等式と楕円行列の証明を含めた．
 定理\ref{fom-moduli}は曲線も動かしてindexed同型類を有効に記述する．
+\item $k<n-1$ で，定理\ref{mft-component}は楕円族の閉包が既約成分であることを示す．
+定理\ref{mft-torelli}は一般の一辺から $(C,n\tau)$ と $k$ の逆数を含む対を復元する．
+古典極限に対する成分移送は定理\ref{folc-transfer}，第二Poissonコホモロジーの計算は
+定理\ref{fopw-main}，全ての正則な境界を含む有限認識は系\ref{mft-global}を参照．
 \item 第\ref{sec:fo-flags}節以下は対称積における幾何学的な別証明である．
 ここでは非捩れ点でのHilbert級数を外部入力とし，関係束の半安定性と，
 幾何学的商の核の三次から始まる左右の線型分解も得る．
@@ -1984,6 +1988,15 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/fo-determinant}
 \input{sections/fo-semistan}
 \input{sections/fo-geometric}
+
+\input{sections/fo-local-cone}
+\input{sections/fo-node}
+\input{sections/fo-poisson}
+\input{sections/fo-component}
+\input{sections/fo-torelli}
+\input{sections/fo-poisson-torelli}
+\input{sections/fo-main-components}
+
 \section{行列の旗を要する成分と有界巡回商の下界}
 \input{sections/flag-twist}
 \input{sections/flag-component}

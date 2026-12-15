@@ -1,0 +1,283 @@
+% !TeX root = ../fo-components.tex
+\subsection{節点の寄与重みと楕円方向の微分}
+\label{sec:fo-poisson-weights}
+
+$n\ge3,\ 1\le k<n-1,\ \gcd(n,k)=1$ とする．
+$\epsilon,\pi(\epsilon),\pi_0,\Gamma,h,s,\theta_i,P_i$ は
+節点での展開
+\[
+ \pi(\epsilon)=\pi_0+n\epsilon\sum_{i\in\ZZ/n}P_i+O(\epsilon^2)
+\]
+の記号を用いる．特に $\Gamma_{ij}=\gamma_{[j-i]_n}$，
+$h=k^{-1}\bmod n,\ s=1+h\bmod n$ である．
+$m=\operatorname{ord}(s)=n/\gcd(n,k+1)$ と置く．
+$m\ge2$ であり，$m=2$ は $n=4b,\ k=2b-1$ に限る．
+実際，このとき $h=n/2-1$ は可逆なので $n/2$ は偶数であり，$h^2=1\bmod n$ である．
+
+$X=\mathbb P^{n-1}$，$C^p=H^0(X,\bigwedge^p T_X)$ とし，
+$[\pi,-]$ に関するこの複体のコホモロジーを $H^p_\pi$ と書く．
+Euler列の外冪から $H^q(X,\bigwedge^p T_X)=0$（$q>0$）なので，
+これは射影Poisson複体の超コホモロジーも計算する．
+
+\begin{theorem}[楕円括弧の第二コホモロジー]\label{fopw-main}
+十分小さい $\epsilon\ne0$ で
+\[
+             H^1_{\pi(\epsilon)}=0,\qquad
+             H^2_{\pi(\epsilon)}
+               =\kk[\pi(\epsilon)]\oplus\kk[\partial_\epsilon\pi(\epsilon)] .
+\]
+特に一般の楕円括弧で第一，第二コホモロジーの次元はそれぞれ零，二である．
+\end{theorem}
+
+\subsubsection{射影空間での寄与重み}
+
+$\mathbf1=(1,\ldots,1)$，$\mathfrak t=\kk^n/\kk\mathbf1$ と置く．
+標準基底 $e_i$ と $\mathfrak t$ での像を同じ文字で表し，
+トーラス上では $D_i=x_i\partial_{x_i}$ と同一視する．
+重み $w\in\ZZ^n$ は $\sum_i w_i=0$ を満たし，
+$x^w=\prod_i x_i^{w_i}$ の重みを $w$ とする．
+$N=N(w)=\{i:w_i<0\}$ とし，$e_N$ は $N$ の元の外積とする．
+$w_i\ge-1$（全ての $i$）なら
+\begin{equation}\label{fopw-complex}
+ C^p_w=x^w e_N\wedge\bigwedge^{p-|N|}\mathfrak t,
+ \qquad [\pi_0,-]\big|_{C^p_w}
+               =\pm(\Gamma w)\wedge - .
+\end{equation}
+$|N|>p$ またはいずれかの $w_i<-1$ なら $C^p_w=0$ である．
+実際，トーラスでの固有ベクトル場 $x^w A$，$A\in\bigwedge^p\mathfrak t$ が
+境界 $x_i=0$ の一般点に延びる条件は，
+$w_i<0$ なら $w_i=-1$ で $A$ が $e_i$ を因子に持つことである．
+他の座標を一つ固定したチャートで $D_i$ の零が一位であり，
+残りの対数微分は接方向の基底を与えるからである．
+$N$ は全添字ではないから $e_i$（$i\in N$）は一次独立で，
+余次元一での正則性で十分である．微分の式は対数微分の可換性から従う．
+
+これは \cite[Lemma~3.2]{MPS24} の対数型括弧の計算の射影版である．
+$e_i$（$i\in N$）で割った空間での外積複体は，
+掛けるベクトルが非零なら縮約できる．従ってコホモロジーが残る条件は
+$\Gamma w\in\sum_{i\in N}\kk e_i+\kk\mathbf1$（$\kk^n$ の中で）である．
+$\Gamma w=\sum_{i\in N}c_i e_i+c\mathbf1$ と書けば，
+$w$ との内積から $\sum c_i=0$，さらに行和と交代性から $c=0$ である．
+よってこの条件は
+\begin{equation}\label{fopw-contributing}
+                   \operatorname{supp}(\Gamma w)\subseteq N
+\end{equation}
+に等しく，このとき微分はその重み全体で零となる．
+
+\begin{lemma}[次数二までの全ての重み]\label{fopw-list}
+$H^1_{\pi_0}=\mathfrak t$ である．$H^2_{\pi_0}$ の重み零の部分は
+$\bigwedge^2\mathfrak t$ で，非零重みでは各空間が一次元である．
+後者の基底は $m\ge3$ なら
+\[
+      P_i=x^{\theta_i} D_i\wedge D_{i+s}
+                \qquad(i\in\ZZ/n)
+\]
+で尽くされる．$m=2$ ではこれらに次の全てを加える．
+$E_i=e_i+e_{i+s}\in\ZZ^n$ とし，$0\le i,j<s=n/2,\ i\ne j$ に対して
+\[
+ \phi_{ij}=E_j-E_i,\qquad
+ Q_{ij}=x^{\phi_{ij}}D_i\wedge D_{i+s}
+        =x_jx_{j+s}\partial_{x_i}\wedge\partial_{x_{i+s}} .
+\]
+\end{lemma}
+\begin{proof}
+$\Gamma\theta_i=n(e_i-e_{i+s})$ と $\theta_i$ の張る空間から，
+$\Gamma w=0$ は $T^s w=w$ と同値である．ここで $Te_i=e_{i+1}$ である．
+実際，$\Gamma w$ と全ての $\theta_i$ との内積の消滅を使うと，
+$\Gamma w$ が定数で，従って零となる．
+$|N|=1$ で式\eqref{fopw-contributing}が成り立てば
+$\Gamma w=0$ だが，負位置は長さ $m\ge2$ の軌道を含めない．
+$|N|=2$ で $\Gamma w=0$ が成り立つのは
+$m=2$ で $w=\phi_{ij}$ の場合に限る．
+
+残る場合は負位置を平行移動と順序の選択で $0,a$ とし，
+$\Gamma w=nr(e_0-e_a)$，$r>0$ と書ける．
+ここで $r$ は整数である．実際，各行で
+\[
+             (\Gamma w)_i\equiv -(1+k)\sum_j j w_j\pmod n
+\]
+であり，負位置の外では左辺は零である．
+$\theta_0=-(1-T)(1-T^h)e_0$ と巡回行列の可換性から
+\[
+                     (1-T^s)w=r(1-T^a)\theta_0 .
+\]
+$a\ne s$ なら第 $a$ 成分で左辺は $-1-w_{a-s}<0$，
+右辺は $r((\theta_0)_a+1)>0$ となる．
+従って $a=s$ であり，$p=w-r\theta_0$ は $T^s$ で不変である．
+$p_0=p_s=r-1\ge0$ だから，$p$ の負位置の候補は $1,h$ のみである．
+$m\ge3$ ならこの二点で軌道を含めない．$m=2$ でも $h=s-1$ なので
+$1,h$ が異なる二点で同一軌道をなすことはない．
+従って $p\ge0$，総和零から $p=0$ で，$r=1$ を得る．
+逆に表示した全ての重みは式\eqref{fopw-contributing}を満たす．
+\end{proof}
+
+\subsubsection{楕円方向の一次微分}
+
+$P=\sum_i P_i$ と置く．複体 $C^\bullet$ の微分の変形
+$[\pi(\epsilon),-]$ を $\epsilon$ の次数で見ると，
+$H^\bullet_{\pi_0}$ 上の一次微分は
+\[
+                         \delta=n[P,-]
+\]
+である．これは $[\pi(\epsilon),\pi(\epsilon)]=0$ を展開すれば分かる．
+以下では
+\begin{equation}\label{fopw-bound}
+ \dim H^p_{\pi(\epsilon)}
+       \le\dim H^p(H^\bullet_{\pi_0},\delta)
+                  \qquad(0<|\epsilon|\ll1)
+\end{equation}
+を使う．実際，零次で階数を与える小行列式を使って可逆な二項複体を
+原点の近傍で順に消去すれば，残る項は $H^p_{\pi_0}$ を繊維に持ち，
+微分は $\epsilon\delta+O(\epsilon^2)$ である．
+この最後の主張は零次のサイクルを持ち上げて微分し，
+$\epsilon$ で割ったものの零次の類を取ることで分かる．
+$\epsilon$ で割った両側の微分の階数は十分小さい $\epsilon\ne0$ で
+それぞれ零次の階数以上になる．
+同じ議論は複体を保つ有限巡回群の各指標空間でも使える．
+
+$\delta:\mathfrak t\to H^2_{\pi_0}$ は，全体の非零定数倍を除き
+$v\mapsto\sum_i\langle\theta_i,v\rangle P_i$ である．従って単射で，
+像は $P_i$ の係数和零の部分である．
+次に $\bigwedge^2\mathfrak t$ の元を行和零の交代行列 $A$ で表す．
+$\delta(A)$ の重み $\theta_i$ の部分は定数倍を除いて
+\[
+           x^{\theta_i} (A\theta_i)\wedge e_i\wedge e_{i+s}
+\]
+であり，式\eqref{fopw-contributing}により，この元の消滅を
+コホモロジーでなく多重ベクトルそのもので調べてよい．
+従って $\delta(A)=0$ ならば
+\[
+                 A\theta_i=c_i(e_i-e_{i+s}) .
+\]
+ここでも $\theta_i$ との内積と行和から，$\mathbf1$ の項はなくなる．
+$\Gamma$ でも同じ等式が定数 $n$ で成り立ち，
+\[
+  \langle\theta_{i-1},e_i-e_{i+s}\rangle
+                   =1+\delta_{h,1}+\delta_{s,-1}\ne0
+\]
+だから，二つの交代性を比べると $c_i=c_{i-1}$ が従う．
+従ってこの核はちょうど $\kk\Gamma$ である．
+
+$\delta$ は自分自身の像で零であり，$\delta(P)=0$ も
+Poisson方程式の二次項から従うので，
+$P_i$ の張る空間上で $\delta$ は零である．
+これで $m\ge3$ なら第二コホモロジーの上界は二となる．
+
+\proofstep{$m=2,\ n\ge8$ の追加重み．}
+$s=n/2\ge4$ である．$i\ne j\bmod s$ に対し，
+$l\equiv i\pm1\bmod s,\ l\not\equiv j\bmod s$ となる $l$ を取る．
+$P_l$ の係数の二つの文字の添字 $l+1,l+s-1$ のうちちょうど一方が
+$i,i+s$ のいずれかであり，
+$Q_{ij}$ の係数には $l,l+s$ が現れない．
+従って $[P_l,Q_{ij}]$ は一項だけで，負位置は $l,l+s$ と，
+$i,i+s$ のうち $P_l$ の係数に現れなかった方である．
+この三つの対数微分は $\mathfrak t$ でも一次独立である．
+しかも $\Gamma(\theta_l+\phi_{ij})=n(e_l-e_{l+s})$ なので，
+この三重ベクトルはコホモロジーでも非零である．
+重みに $\Gamma$ を掛けた値から向きを含めて $l$ が決まり，
+残りの $\phi_{ij}$ から $i,j$ が決まる．従って他の $Q_{i'j'}$ の像との
+相殺はない．またこの重みは $\phi_{ij}\ne0$ によりどの $\theta_t$ とも
+一致しない．従って第二コホモロジーの上界はやはり二である．
+
+\subsubsection{四変数の場合と第二コホモロジーの決定}
+
+$n=4$ では $k=h=1,\ s=2$ である．
+このとき $Q_{01},Q_{10}$ の像は一次微分では検出できない．
+実際，$[P_l,Q_{ij}]$ で $l\equiv i\bmod 2$ なら同じ二方向の外積に
+なるから零である．$l\equiv j\bmod2$ ならばその重みは
+$l,l+2$ で負でなく，$\Gamma$ を掛けた値は $4(e_l-e_{l+2})$ で，
+式\eqref{fopw-contributing}に反する．
+
+そこで指標
+\[
+                       \chi(w)=\sum_j j w_j\bmod4
+\]
+を使う．テータ関係の各語は二つの添字の和を保つから，
+$\pi(\epsilon)$ の各重みは $\chi=0$ である．
+従って各指標で複体を分けられる．$Q_{01},Q_{10}$ はともに
+$\chi=2$ にあり，他の指標では既に式\eqref{fopw-bound}から
+第二コホモロジーの次元の合計が二以下である．
+
+\begin{lemma}[四変数の残る指標]\label{fopw-four}
+$n=4$ で十分小さい $\epsilon\ne0$ に対し，
+$H^2_{\pi(\epsilon)}$ の $\chi=2$ 部分は零である．
+\end{lemma}
+\begin{proof}
+$\partial_i=\partial_{x_i}$ とし，多項式の二重ベクトルを
+係数の交代行列で記す．$F=\pi(\epsilon)/2$ の斉次な持上げを
+$\chi=0$ で取り，その最初の二項を上記の節点での展開の通りに取る．
+\[
+ F_{i,i+1}=x_ix_{i+1}+O(\epsilon^2),\qquad
+ F_{i,i+2}=2\epsilon(x_{i+1}^2-x_{i+3}^2)+O(\epsilon^2).
+\]
+$\chi=2$ の二重ベクトル $Q$ の持上げでは，添字の和から
+$(i,i+1)$ に $x_{i+2}x_{i+1}, x_ix_{i+3}$，
+$(i,i+2)$ に $x_i^2,x_{i+2}^2,x_{i+1}x_{i+3}$ が許される．
+$E=\sum D_i$ とし，$E\wedge(x_{i+2}\partial_i)$ の四本で
+対向する位置の平方項四つを消す．さらに
+$x_{i+2}\partial_i$ による $F$ のLie微分で
+$(i-1,i)$ の $x_{i-1}x_{i+2}$ の係数を消す．
+実際，$\epsilon=0$ で後者は重み $e_{i+2}-e_i$ であり，
+$\Gamma(e_{i+2}-e_i)/2$ は $i-1,i+1$ の二位置だけで
+それぞれ $-2,2$ である．従って上の八つの消去を同時に行う行列は
+原点で可逆で，近傍で可逆である．
+これで射影したコホモロジー類を変えず，次の代表を得る．
+\[
+ \begin{aligned}
+ Q_{i,i+1}&=v_i x_{i+2}x_{i+1} &&(i\in\ZZ/4),\\
+ Q_{i,i+2}&=w_i x_{i+1}x_{i+3} &&(i=0,1).
+ \end{aligned}
+\]
+ここでは $Q_{ij}$ は行列の成分を意味する．
+
+射影後の $[F,Q]=0$ は，持上げの括弧に $E$ を外積したときの係数
+\[
+ J=\frac12\sum_{(a,i,j,k)}
+  \operatorname{sgn}(a,i,j,k)\,x_a
+   \sum_{b=0}^3
+      \big(F_{ib}\partial_b Q_{jk}+Q_{ib}\partial_b F_{jk}\big)
+\]
+の消滅に等しい．和は $(0,1,2,3)$ の全置換を動く．
+$x_a^4$ の係数は
+\[
+          (-1)^a\big(-2\epsilon+O(\epsilon^2)\big)v_{a+2}
+\]
+である．実際，$Q_{ib}$ は異なる二文字の積だから後半は寄与しない．
+前半で $j,k$ が対向するときは $Q_{jk}$ の二文字は $a,i$ なので，
+$x_a$ を残すためには $b=i$ となって $F_{ii}=0$ である．
+隣接するときは $k=j+1$ に揃えると $a=j+2,\ b=k$ しか寄与せず，
+$F_{a+1,a+3}$ の $x_a^2$ の項を取る．よって全ての $v_i$ が零である．
+残りは
+\[
+ \begin{pmatrix}{[x_0^2x_1x_3]J}\\ {[x_1^2x_0x_2]J}\end{pmatrix}
+   =\left\{
+      \epsilon\begin{pmatrix}-8&0\\0&8\end{pmatrix}
+      +O(\epsilon^2)
+     \right\}
+       \begin{pmatrix}w_0\\w_1\end{pmatrix}.
+\]
+ここで $[x^\alpha]J$ は係数を表す．
+実際，定数項は二つの追加重みが寄与するので零である．
+一次では，$w_0$ の項について
+$F_{13}=2\epsilon(x_2^2-x_0^2)+O(\epsilon^2)$ と
+$Q_{02}=w_0 x_1x_3$ による前半と後半の寄与が
+$x_0^2 x_1x_3$ にそれぞれ $-4\epsilon w_0$ で，
+$x_1^2 x_0x_2$ には寄与しない．$w_1$ では添字を巡回させればよい．
+従って $w_0=w_1=0$ である．
+\end{proof}
+
+\begin{proof}[定理\ref{fopw-main}の証明]
+上の計算から第一コホモロジーは零であり，
+第二コホモロジーの次元は二以下である．
+下界も確認する．$C^1$ の非対角な基底からの境界を原点で見ると，
+各重みの第一コホモロジーが零で関数は定数だけなので，
+これらの境界は一次独立である．対角部分からの境界を $\epsilon$ で割ると，
+原点で $P_i$ の係数和零の部分の基底を得る．
+これらに $\pi(\epsilon),\partial_\epsilon\pi(\epsilon)$ を加えると，
+原点で非零の重み零の元 $\pi_0$ と
+$n\sum_i P_i$ が加わり，なお一次独立である．
+従って近傍の $\epsilon\ne0$ でも二つのサイクルの類が一次独立で，
+等号を得る．コホモロジーの次元は代数的な族で上半連続であり，
+この計算を行った円板の楕円曲線の $j$ 不変量は無限個の値を取るから，
+一般の楕円括弧でも同じ次元を得る．ここで用いた代数性は補題\ref{mft-cusp}の後で確認した．
+\end{proof}

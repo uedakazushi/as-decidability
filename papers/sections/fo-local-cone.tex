@@ -1,0 +1,218 @@
+% !TeX root = ../fo-components.tex
+\section{隣接二位置の階数とPoisson成分の移送}
+\label{sec:fo-local-cone}
+
+$n\ge3$ とし，$U$ を $n$ 次元複素ベクトル空間，
+$W_n=U^{\otimes n}$，$G_n=\GL(U)^n$ とする．各位置の基底変更で
+$G_n$ を $W_n$ に作用させる．位置は $0,\ldots,n-1$ と番号付けし，
+行列式点 $0\ne w_0\in\bigwedge^n U\subset W_n$ を固定する．
+次の閉集合には被約構造を入れる．
+\[
+ \mathcal D_n=\left\{w\in W_n\ \middle|\
+ \rank\big((U^*)^{\otimes(n-2)}\xrightarrow{\ w\ }U^{\otimes2}
+       \big)_{i,i+1}\le\binom n2
+ \quad(0\le i\le n-2)\right\}.
+\]
+添字は縮約後に残す位置を表す．両端を一組にした条件を課さない．
+$\mathcal D_n$ は $G_n$ 不変であり，$\mathcal D_3=W_3$ である．
+本節ではこの大きな空間で成分性を判定する．
+必要なのは行列式点の接錐に対する上からの評価だけである．
+
+\subsection{長さ三の商と一次交換子}
+
+\begin{lemma}\label{folc-rank}
+$\mathcal D_n$ の $w_0$ の開近傍で，隣接二位置への縮約像 $R_i$ は
+階数 $\binom n2$ の部分束である．$0\le i\le n-3$ に対し
+\[
+  U^{\otimes3}/(R_i\otimes U+U\otimes R_{i+1})
+\]
+は対称化を通じて $\operatorname{Sym}^3 U$ と同型なベクトル束である．
+\end{lemma}
+\begin{proof}
+$w_0$ における連続 $j$ 位置への縮約像は $\bigwedge^j U$ である．
+$j=2$ での階数の下半連続性と $\mathcal D_n$ の定義から第一の主張を得る．
+三位置への縮約像は
+$(R_i\otimes U)\cap(U\otimes R_{i+1})$ に含まれる．
+この縮約像の次元は近傍で $\binom n3$ 以上である．
+一方，交わりは $w_0$ で隣接互換に関して交代するテンソルの空間
+$\bigwedge^3 U$ なので，近傍で次元は $\binom n3$ 以下となる．
+よって和も一定階数となり，商への対称化写像は $w_0$ で同型だから
+開近傍で同型である．$n=3$ では三位置への縮約像とは $w$ の張る直線である．
+\end{proof}
+
+$\mathcal V^j=\Hom(\bigwedge^j U,\operatorname{Sym}^j U)$ を次数を保つ
+多重ベクトル場，$\mathcal E\in\mathcal V^1$ をEuler場とする．
+$\mathbb P=\mathbb P(U^*)$ に対し
+\[
+  H^0(\mathbb P,\bigwedge^j T_{\mathbb P})
+    =\mathcal V^j/(\mathcal E\wedge\mathcal V^{j-1}).
+\]
+実際，Euler列の外冪から得る解消の各項
+$\bigwedge^a U^*\otimes\mathcal O(a)$（$0\le a\le j$）には
+高次コホモロジーがなく，微分は大域切断上で $\mathcal E\wedge-$ である．
+特に $j=3$ の解消の完全性から
+\[
+ \ker(\mathcal E\wedge-:\mathcal V^2\to\mathcal V^3)
+    =\mathcal E\wedge\mathcal V^1 .
+\]
+これらの場はEuler場と可換なのでSchouten括弧が商に降りる．
+$H^0(\mathbb P,\bigwedge^2 T_{\mathbb P})$ の中で
+$[\pi,\pi]=0$ を満たす射影空間上のPoisson構造の錐を（方程式で定義されるスキームとして）
+$\mathcal P_n$ と書く．$n=3$ ではこの条件は空である．
+
+$R=\mathcal O_{\mathcal D_n,w_0}$，$\mathfrak m$ をその極大イデアルとする．
+二位置の商でも対称化が同型なので，各関係空間 $R_i$ をグラフとして
+\[
+ yx-xy=\operatorname{sym} F_i(x,y),\qquad
+ F_i\in\mathfrak m\otimes\mathcal V^2,\qquad
+ \operatorname{sym}(uv)=\tfrac12(u\otimes v+v\otimes u)
+\]
+と表す．左辺の積は位置 $i,i+1$ への順序付き挿入である．
+古典括弧の符号を $(x,y)$ に対し $[y,x]$ で統一する．
+第一辺の一次交換子を射影空間に降ろす線型写像を
+\[
+ c:T_{w_0}\mathcal D_n\longrightarrow H^0(\mathbb P,\bigwedge^2T_{\mathbb P}),
+ \qquad v\longmapsto \overline{dF_0(v)}
+\]
+とする．ここで上線はEuler場による商を表す．
+
+\begin{proposition}[接錐の上界]\label{folc-cone}
+$O=T_{w_0}(G_n w_0)$ とする．$c$ はどの辺を用いても同じであり，
+\[
+ \ker c=O,\qquad o_n:=\dim O=n^3-n^2-n+2.
+\]
+任意の線型射影 $p:T_{w_0}\mathcal D_n\to O$（$p|_O=1$）に対し，
+$(p,c)$ は接錐を閉部分スキームとして埋め込む．
+\[
+             C_{w_0}\mathcal D_n
+                \ \lhook\joinrel\longrightarrow\ O\times\mathcal P_n .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{一次の比較．}
+三位置の自由テンソルで
+$\sum_{\mathrm{cyc}}(x(zy-yz)-(zy-yz)x)=0$ である．
+従って補題\ref{folc-rank}の商で
+\begin{equation}\label{folc-cyclic}
+ \sum_{\mathrm{cyc}}\bigl(
+ x\operatorname{sym}F_{i+1}(y,z)
+     -\operatorname{sym}F_i(y,z)x\bigr)=0.
+\end{equation}
+係数を $\mathfrak m^2$ を法として見ると，残りの積を可換にできるので
+$\mathcal E\wedge(F_{i+1}-F_i)=0\bmod\mathfrak m^2$ となる．
+よって全ての $dF_i$ は射影空間上で一致する．
+
+各位置で $1+h_i$，$h_i\in\mathfrak m\otimes\End(U)$ を作用させると，
+グラフは
+\begin{equation}\label{folc-gauge}
+ F_i\longmapsto F_i+\mathcal E\wedge(h_{i+1}-h_i)
+                   \pmod{\mathfrak m^2}
+\end{equation}
+と変わる．実際，$yx-xy$ に作用させた一次項の可換な積への像は
+$-(\mathcal E\wedge(h_{i+1}-h_i))(x,y)$ である．
+これより $O\subset\ker c$ となる．逆に $\ker c$ の元を
+双対数環上で考えると，全ての $F_i$ を零にできる．
+実際，$h_0=0$ とし，式\eqref{folc-gauge}で必要な差を順に選べばよい．
+このときテンソルの一次項は全ての隣接二位置で交代し，従って
+$w_0$ の倍数であり，これも軌道接に入る．ゆえに $\ker c=O$ である．
+
+$w_0$ の安定化群では隣接二位置の行列が比例する．
+実際，両者が $\bigwedge^2 U$ を保つので，共通の変換を除いて $(1,g)$
+とすると，任意の $x,y$ に対し $xg(y)=yg(x)$ が対称代数で成立する．
+独立な $x,y$ を取れば $g(x)$ は $x$ の倍数となる．従って安定化群は
+$(a_i g)_i$，$\det(g)\prod_i a_i=1$ からなり，表示の重複が
+一次元なので次元は $n^2+n-2$ である．これで $o_n$ の式を得る．
+
+\emph{二次の障害．}
+局所環 $R$ に戻り，$h_0=h_1=0$ として，式\eqref{folc-gauge}により
+$F_i\equiv F_0\bmod\mathfrak m^2$ とできる．
+これは変換後も三位置の商が自由で式\eqref{folc-cyclic}が成立する
+ことを使うだけであり，軌道に横断する族の存在を仮定しない．
+$F=F_0$，$\Delta=F_1-F_0$ と置き，最初の三位置での
+式\eqref{folc-cyclic}を $\mathfrak m^3$ を法として計算する．
+$\Delta$ の項は可換な積で計算できる．残りには
+\[
+  xuv-uvx=(xu-ux)v+u(xv-vx)
+\]
+を用いる．左の二位置では $xu-ux=-\operatorname{sym} F(x,u)$，
+右の二位置では $xv-vx=-\operatorname{sym} F_1(x,v)$ である．
+これらには既に $F(y,z)$ の係数が掛かるため，$F_1$ を $F$ に替え，
+残る積を可換にしてよい．従って，$F$ を両変数について導分として
+対称代数に延長した括弧を $\{-,-\}_F$ と書くと，
+\[
+ (\mathcal E\wedge\Delta)(x,y,z)
+     -\sum_{\mathrm{cyc}}\{x,F(y,z)\}_F=0
+ \quad\text{in }\;
+ (\mathfrak m^2/\mathfrak m^3)\otimes\operatorname{Sym}^3 U.
+\]
+射影空間では第一項が消え，第二項がJacobi条件を与える．
+つまり $c$ によるPoisson方程式の引き戻しは随伴次数環の
+次数二で零となる．これは個々の曲線の速度だけでなく接錐全体に対する
+制約である．$(p,c)$ は接空間上で単射だから主張を得る．
+\end{proof}
+
+\subsection{成分の移送}
+
+\begin{theorem}\label{folc-transfer}
+$X\subset \mathcal D_n$ を $w_0$ を通る $G_n$ 不変な既約閉集合とする．
+$c((C_{w_0}X)_{\mathrm{red}})$ のZariski閉包が
+$\mathcal P_n$ の既約成分 $Y$ を一つ含めば，$X$ は
+$\mathcal D_n$ の既約成分であり，
+\[
+                        \dim X=o_n+\dim Y .
+\]
+さらに $K\subset \mathcal D_n$ を任意の部分集合とし，$K\cap X$ が $X$ で
+稠密ならば，$K\cap X$ は誘導位相で $K$ の既約成分である．
+\end{theorem}
+\begin{proof}
+命題\ref{folc-cone}の埋め込みを固定する．
+$C=(C_{w_0}X)_{\mathrm{red}}$ は $\ker c=O$ による平行移動で不変である．
+実際，群作用 $G_n\times X\to X$ に対し $(1,w_0)$ で被約接錐を取ると
+\[
+ T_1G_n\times C\longrightarrow C,\qquad
+ (a,v)\longmapsto a\cdot w_0+v
+\]
+が得られる．始域が積になるのは，$G_n$ が行列空間の開集合で，
+局所環の随伴次数環に群方向の多項式変数が加わるからである．
+従って $(p,c)(C)=O\times c(C)$ であり，
+$\{0\}\times c(C)$ はこの閉集合と第一成分が零の線型空間との
+交わりだから $c(C)$ 自身が閉じている．
+
+$X$ を含む $\mathcal D_n$ の既約成分 $Z$ を取れば，閉埋め込みにより
+\[
+ O\times Y\ \subset\ C\ \subset\ (C_{w_0}Z)_{\mathrm{red}}
+                         \ \subset\ O\times\mathcal P_n .
+\]
+両端の間で $O\times Y$ は極大な既約閉集合なので，中間の二つの錐の
+いずれにおいても既約成分となる．既約アフィン多様体の閉点での
+被約接錐は元の次元に純である．実際，座標環を $A$，点の極大イデアルを
+$I$ とすると，$A[t,I/t]\subset A[t,t^{-1}]$ は次元 $\dim A+1$ の
+有限生成整域で，$t=0$ の主因子の座標環が
+$\operatorname{gr}_I A$ である．ゆえに
+$\dim X=\dim Z=o_n+\dim Y$ となり，$Z=X$ を得る．
+最後に $K\cap X$ は稠密性から既約であり，これを含む $K$ の
+既約部分集合の $\mathcal D_n$ での閉包は $X$ に一致する．
+\end{proof}
+
+
+\begin{corollary}[一般に滑らかな方向の一意性]\label{folc-unique}
+$X,Y$ が定理\ref{folc-transfer}の仮定を満たすとする．
+$Y$ の一般点でPoisson方程式の定める
+スキームが滑らかなら，この $Y$ を接錐の射影に含む
+$\mathcal D_n$ の既約成分は一つだけである．
+\end{corollary}
+\begin{proof}
+$\mathcal D_n$ の各成分は $G_n$ の連結性により不変である．
+$O\times Y$ の生成点で，命題\ref{folc-cone}の閉埋め込みの
+目標の局所環は体である．接錐もこの点を含むのでその局所環も体である．
+$\mathcal D_n$ の座標環 $A$ と $w_0$ の極大イデアル $I$ に対して
+$A[t,I/t]$ をこの生成点に対応する素イデアルで局所化する．
+剰余環を $t$ で取ると上の体になるから，極大イデアルは $t$ で生成される．
+$t$ は非零因子なのでこれは一次元正則局所環であり，特に整域である．
+一方，もとの各成分に対する同じ構成は，$t\ne0$ 上のその成分と
+乗法群との積の閉包である．これは座標環を成分で割ったとき
+拡大Rees環からの全射を得ることからも分かる．
+従って二つの異なる成分の接錐がともに上の生成点を含めば，
+この正則局所環に二つの異なる極小素イデアルがあり，矛盾する．
+\end{proof}

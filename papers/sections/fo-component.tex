@@ -1,0 +1,50 @@
+% !TeX root = ../fo-components.tex
+\subsection{二つの成分と軌道の次元}
+
+\begin{proposition}[二つの独立なパラメータ]\label{mft-dim}
+全曲線の古典括弧に $\operatorname{PGL}_n$ と非零スカラー倍を作用させた像の
+閉包 $Y_{n,k}$ は $\mathcal P_n$ の次元 $n^2+1$ の既約成分である．
+一般点ではPoisson方程式の定めるスキームは滑らかである．
+\end{proposition}
+\begin{proof}
+定理\ref{fopw-main}により，十分小さい $\epsilon\ne0$ で
+$\operatorname{PGL}_n$ の無限小作用は単射で，その像は第二境界である．
+スカラー倍と曲線の変化による接ベクトル
+$\pi(\epsilon),\partial_\epsilon\pi(\epsilon)$ はこの像を法として独立である．
+よって解析的な像のZariski閉包は次元が少なくとも $(n^2-1)+2=n^2+1$ である．
+閉包は上半平面，基底変更とスカラーのパラメータの連結性と
+正則関数の恒等定理により既約である．
+一方，Poisson方程式の微分の核は第二サイクル空間であり，
+同じ定理により次元はちょうど $n^2+1$ となる．従ってこの点は滑らかで，
+閉包はこれを通る既約成分である．
+\end{proof}
+
+\begin{theorem}[楕円代数の成分]\label{mft-component}
+$X_{n,k}=\overline{\mathcal F_{n,k}^{\mathrm{ell}}}^{\,W_n}$ は
+$\mathcal D_n$ の既約成分である．
+$X_{n,k}\cap K_n$ は $K_n$ の既約成分で，
+\[
+ \dim X_{n,k}=n^3-n+3,\qquad
+ \dim(\text{一般の軌道})=n^3-n+1 .
+\]
+全曲線を動かしたindexed同型類の像の次元は二である．
+\end{theorem}
+\begin{proof}
+系\ref{fom-component}により $X_{n,k}$ は既約で行列式点を通る．
+$\tau$ を零から動かし，最高直線の生成元を出発点で $w_0$ に規格化する．
+第一辺の関係は最高テンソルの縮約像だから，その速度に
+命題\ref{folc-cone}の $c$ を施すと，局所変数の定数倍を除いて
+上の古典括弧が得られる．共通の基底変更とパラメータの定数倍ができる．
+ここで行列式点の変化は一位置のスカラーで補正する．
+従って接錐の射影は $Y_{n,k}$ を含み，
+定理\ref{folc-transfer}と命題\ref{mft-dim}から成分性と次元が従う．
+実際 $o_n+n^2+1=n^3-n+3$ で，$K_n\cap X_{n,k}$ は
+$\mathcal F_{n,k}^{\mathrm{ell}}$ を含むから稠密である．
+
+位置別のスカラーのうち総積一の部分群が自明に作用するので，
+軌道次元は高々 $n^3-n+1$ である．他方，定理\ref{fom-moduli}の通り
+曲線と標点は同型を除き二変数で与えられる．
+従って両方の上界が達成される．ここで同型類の像の次元は
+一般軌道の次元を引いて計算している．一般の同型類の具体的な座標は
+系\ref{mft-rational}で与える．
+\end{proof}

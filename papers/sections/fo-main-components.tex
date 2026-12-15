@@ -1,0 +1,43 @@
+% !TeX root = ../as-decidability.tex
+\subsection{候補空間，形式枝および境界との照合}
+
+\begin{corollary}\label{mft-global}
+$X_{n,k}\cap Q_n$ は $Q_n$ の既約成分である．$n\ge4$ なら
+定理\ref{dp-global}の全射は $Y_{n,k}$ を $X_{n,k}\cap K_n$ に送る．
+$X_{n,k}\cap K_n$ は全ての境界を含めて有効可構成であり，
+同型類も有効に記述できる．
+\end{corollary}
+\begin{proof}
+式\eqref{eq:binomial-flattening-ranks}により $Q_n\subset\mathcal D_n$ であり，
+$Q_n\cap X_{n,k}$ は楕円族を含むので定理\ref{folc-transfer}を適用できる．
+$n\ge4$ では定理\ref{dp-main}での横断接錐の射影は
+符号を除き命題\ref{folc-cone}の $c$ である．
+定理\ref{dp-global}の構成で $Y_{n,k}$ が与える大域成分は
+その接錐の射影に $Y_{n,k}$ を含む．
+この大域成分の $W_n$ での閉包も $G_n$ 不変であり，
+定理\ref{folc-transfer}で $\mathcal D_n$ の既約成分となる．
+系\ref{folc-unique}でそれは $X_{n,k}$ に等しい．
+
+境界については，定理\ref{fore-main}の $Y$ は $X_{n,k}\cap Q_n$ を含む．
+従って同定理の $S$ と $X_{n,k}$ の交わりがちょうど正則部分である．
+特に楕円族外の正則点は同定理の $\mathcal D(\mathcal T)$ に入る．
+逆にその退化元を全て成分内とみなす必要はなく，
+有効可構成な楕円族の閉包 $X_{n,k}$ への所属も課す．
+これらは消去と定理\ref{fore-main}で計算でき，系\ref{oc-as-parameters}が使える．
+\end{proof}
+
+\begin{corollary}\label{mft-degree}
+一般の $C$ で，系\ref{fodeg-quotient}における
+$C/(C[n]\rtimes\{\pm1\})$ からの一般次数は一であり，
+同系での曲線の次数は $e I(n,k)/6$ である．
+\end{corollary}
+\begin{proof}
+定理\ref{mft-torelli}の一般性を満たす標点は，一般の曲線の稠密開集合をなす．
+この曲線の群自己同型は符号だけで，射影商での一致は多安定性により
+indexed同型と同値である．従って表示した商からは一般に一対一となる．
+\end{proof}
+
+以上は一般の始点に関する復元，異なる成分の識別，
+境界での有限認識をそれぞれ与える．境界上の個々の退化軌道の分類，
+または他のPoisson成分も同じ大域成分に写るかどうかの判定を，
+一般点の復元だけから結論してはいない．

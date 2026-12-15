@@ -1,0 +1,88 @@
+% !TeX root = ../fo-components.tex
+\section{楕円代数と射影Poisson構造の成分}
+\subsection{節点の二つの方向}
+\label{sec:fo-cusp-transfer}
+
+$n\ge3,\ 1\le k<n-1,\ (n,k)=1$ とし，$h=k^{-1}\bmod n$，
+$s=1+h\bmod n$ とする．
+添字は $\ZZ/n$ で読み，$\Gamma_{ij}=\gamma_{[j-i]_n}$，
+$\gamma_0=0,\ \gamma_a=n-a-[ka]_n$（$0<a<n$）とする．
+$\Gamma$ は交代行列で各行の和は零である．
+$\theta_i=e_{i+1}+e_{i+h}-e_i-e_{i+s}$ に対し
+\[
+                    \Gamma\theta_i=n(e_i-e_{i+s}).
+\]
+実際 $\gamma_a=F(a)+F(ka)$，$F(0)=0,\ F(a)=n/2-[a]_n$（$a\ne0$）
+と書くと，$F(a+1)-F(a)=-1+(n/2)(\delta_{a,0}+\delta_{a,-1})$
+から従う．$\theta_i$ は相異なり，唯一の線型関係は定数倍を除き
+$\sum_i\theta_i=0$ である．実際，$\theta_i$ の列からなる巡回行列は，
+巡回移動 $T$ を用いて $(T-1)(1-T^h)$ となり，定数ベクトルを除く
+全ての固有線で可逆である．
+
+$q=e(\eta)=\epsilon^n,\ \epsilon=e(\eta/n),\ z=e(\tau)$ とする．
+以下では重み $\theta_i$ とテータ関数 $\theta_i(\tau)$ を区別する．
+次の計算はMatviichuk--Pym--Schedler
+\cite[(5.11)--(5.16), Proposition~5.10, Remark~5.11]{MPS24}の退化を用いる．
+同論文の式(5.11)をそのまま延長した行列は $-\Gamma$ である．
+同論文の命題5.7は余階数一を仮定する．以下では余階数に制限を設けず，
+$s$ が位数二のときの同じ辺への二項の寄与と，
+$z=1$ での微分を明示する．
+
+\begin{lemma}[節点での一次項]\label{mft-cusp}
+$0\le i<j<n,\ a=j-i$ とする．節点での量子多項式環からの展開は次の通りである．
+\begin{align*}
+ z^{-a}\theta_0(\tau) r_{ij}
+ &=
+ x_j x_i-z^{\gamma_a}x_i x_j\\
+ &\quad+\epsilon(1-z^n)z^{-a}
+  \bigl(\delta_{a,s} x_{i+1}x_{i+h}
+                 -\delta_{a,-s} x_{i-1}x_{i-h}\bigr)+O(\epsilon^2).
+\end{align*}
+添字の等号は法 $n$ で取る．
+ここで $r_{ij}$ の規約は式\eqref{fom-relations}とし，
+切断は解析的テータ基底で評価する．この展開は各 $z\ne0$ の近傍で正則である．
+\end{lemma}
+\begin{proof}
+\cite[Prop.~2.6, (2-6)]{CKS18}により，$0\le b<n$ のテータ関数は
+\[
+ \theta_b(\tau)=e(b/(2n))z^b\epsilon^{-b(n-b)/2}
+                  \prod_{m=0}^{n-1}\vartheta(\zeta_n^m z\epsilon^b,q),\qquad
+ \vartheta(t,q)=\sum_{r\in\ZZ}(-t)^r q^{r(r-1)/2}.
+\]
+積は $\epsilon\mapsto\zeta_n\epsilon$ で因子を置換するから，
+$b>0$ で $1+O(q)$，$b=0$ で $(1-z^n)(1+O(q))$ となる．
+最後の因数は $\vartheta(1,q)=0$ による．
+$\epsilon$ の半整数冪は関係の係数比を取ると消える．
+$r=0,a$ の項には $\theta_0(-\tau)=-z^{-n}\theta_0(\tau)$ を使う．第 $r$ 項で
+$b=[a-r]_n,\ c=[kr]_n$ とすると，$b,c>0$ のとき指数差は
+$\epsilon$ では $bc$ または $(n-b)(n-c)$ であり，
+一次項は $b=c=1$ と $b=c=n-1$ だけである．
+位相因子は前者で $1$，後者で $-1$ となる．
+$s=-s$ のとき両方が同じ辺に現れるが，出力の多重集合は異なる．
+これは二項の重みが $\theta_i,\theta_{i+s}$ と相異なることによる．
+以上の $\binom n2$ ベクトルは極限で独立なので，これらで関係空間の
+Grassmann多様体への局所的な写像を与える．
+\end{proof}
+
+$z=1$ で $\log z$ について $[x_j,x_i]$ を微分して得た，
+順序 $(i,j)$ の古典括弧を $\pi(\epsilon)$ とする．
+命題\ref{folc-cone}と同じ符号を使う．$D_i=x_i\partial_{x_i}$ とおけば
+\[
+ \pi(\epsilon)=\pi_0+n\epsilon\sum_i P_i+O(\epsilon^2),
+ \quad\pi_0=\sum_{i<j}\Gamma_{ij} D_i\wedge D_j,\quad
+ P_i=x_{i+1}x_{i+h}\partial_{x_i}\wedge\partial_{x_{i+s}} .
+\]
+これを射影空間へ降ろす．この展開では $z=1$ で可換なので，
+一次の補正の積は可換な積で計算してよい．$O(\epsilon^2)$ は
+$z$ に正則で微分後も同じ位数以上である．
+この括弧がPoisson構造になるのは，一次の交換子と三次部分の平坦性により，
+交換子のJacobi恒等式の二次の係数がPoissonのJacobi式になるためである．
+
+この古典括弧は曲線の代数的な族としても扱える．
+補題\ref{fom-theta}で $O$ のまわりに $H$ の同じ自明化を取り，
+$\tau$ での $f_0$ を $r_{ij}$ に掛ける．$f_b$（$b\ne0$）は
+$O$ で消えず，$f_0$ は単純零点を持つから，$i<j$ では極が消え，
+値は $x_jx_i-x_i x_j$ となる．従って
+式\eqref{fom-relations}で関係空間のグラフの一次微分も代数的に計算できる．
+$O$ での局所座標の変更は非零スカラー倍となり，周期の表示の変更は
+\cite[Thm.~4.5]{CKSMod}の標点に依らない基底変更で吸収できる．

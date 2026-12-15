@@ -1,0 +1,490 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+% Proof-internal headings are text, not sectioning commands inside amsthm's list.
+\newcommand{\proofstep}[1]{\par\noindent\emph{#1}\quad}
+\AddToHook{env/proof/begin}{\let\paragraph\proofstep}
+\newcommand{\kk}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\title{Feigin--Odesskii楕円代数の既約成分と\\一般の同型類からの復元}
+\author{}
+\date{2026年12月15日}
+\begin{document}
+\maketitle
+\begin{abstract}
+複素楕円曲線と標点を動かすとき，$1\le k<n-1,\ \gcd(n,k)=1$ に対して
+$Q_{n,k}$ の族が二項係数型AS正則 $\ZZ$ 代数の既約成分を与えることを示す．
+その一般のindexed同型類は楕円曲線，標点の $n$ 倍，および $k$ と
+その逆数の対を決定する．通常の次数付き同型では倍率が $\gcd(n,k+1)$ になる．
+証明では節点退化での二次の寄与重みとその間の微分を求め，
+一般の古典括弧の第二Poissonコホモロジーが二次元であることを示す．
+局所的な階数条件から，この成分を量子行列式の成分に移す．
+\end{abstract}
+
+\section{問題と結果}
+
+$\kk=\mathbb C$ とする．$C$ を原点 $O$ をもつ楕円曲線，
+$\tau\in C$ を標点とする．Feigin--Odesskii代数
+$Q_{n,k}(C,\tau)$ の正則性は全パラメータで成り立つ\cite{FOReg}．
+本稿の問題は，この族を含む変形空間がどれだけ大きいか，
+また代数から楕円曲線上のデータをどこまで復元できるかである．
+$n\ge3$ とし，$1\le k<n-1,\ \gcd(n,k)=1$ とする．
+$k=n-1$ では常に多項式環になるので除く\cite[Prop.~5.5]{CKS18}．
+$h$ は $kh\equiv1\bmod n$ を満たす $1\le h<n$ とする．
+
+\begin{theorem}\label{focm-main}
+\begin{enumerate}
+\item 一般の楕円曲線において，原点の一次交換子を
+$\mathbb P^{n-1}$ に降ろしたPoisson構造の第一コホモロジーは零，
+第二は二次元である．曲線，基底，スカラーを動かした像の閉包は
+Poisson構造の錐の次元 $n^2+1$ の既約成分となる．
+\item $Q_{n,k}$ の族の閉包は，後述の軌道空間における既約成分である．
+基底を含む量子行列式の空間では次元は $n^3-n+3$，
+一般軌道の余次元は二である．
+\item 一般の始点から他の任意の楕円代数へのindexed同型の必要十分条件は
+$\{k,h\}$ と $(C,n\tau)$ の同型類の一致である．
+一辺の関係空間だけでこの判定ができ，通常の次数付き同型では
+$n\tau$ を $\gcd(n,k+1)\tau$ に替える．
+従って二つの成分のリストのいずれでも重複はちょうど $k\leftrightarrow h$ で，
+各楕円代数成分の一般の同型類は二つの有理パラメータで分類される．
+\end{enumerate}
+\end{theorem}
+
+第一項は定理\ref{fopw-main}と命題\ref{mft-dim}，第二項は定理\ref{mft-component}，
+第三項は定理\ref{mft-torelli}とその諸系で証明する．
+「一般」は適切な稠密Zariski開集合上の意味である．
+最後に定理\ref{fopt-finite}で第一コホモロジーの消滅を全ての滑らかな曲線に広げ，
+定理\ref{fopt-torelli}と系\ref{fopt-git}で古典括弧そのものからの
+曲線の復元と射影商の境界を扱う．
+全ての特殊同型の分類や，成分内で楕円族の外にある点の列挙は主張しない．
+
+\paragraph{先行研究と方法}
+Chirvasitu，Kanda，Smithによる関係空間，標点や周期の変更の公式
+\cite{CKS18,CKSMod}は同型の十分条件を与える．本稿では
+一辺の安定化群の有限性を示してから，逆向きの問題を節点で比較する．
+古典極限ではMatviichuk，Pym，Schedler\cite{MPS24}による節点変形の
+先頭項を使う．特に同論文のRemark~5.11に関連し，
+余階数が一を超える場合の寄与重みも決定する．
+多項式環のCalabi--Yau変形とPoisson構造の関係についてはPym\cite{Pym14}を参照．
+ここでは各位置で異なる基底変更を許し，隣接二位置の階数の上界だけで
+Poisson成分を移送する．形式量子化の存在や収束は使わない．
+
+\input{sections/fo-local-cone}
+
+\section{標識付き代数と楕円族}
+\subsection{量子行列式による表示}
+
+正向き連結局所有限な $\ZZ$ 代数 $A$ を考える．すなわち
+有限次元空間 $A_{ij}$ と結合的な積 $A_{ij}\otimes A_{jl}\to A_{il}$ があり，
+$i>j$ なら $A_{ij}=0$，$A_{ii}=\kk$ でその単位元が局所単位である．
+indexed同型は添字を固定する．分類対象は大域次元 $n$ の多項式増大の
+AS正則代数で，各右単純加群 $S_i$ に対する極小分解の第 $r$ 項が
+$P_{i+r}^{\binom nr}$（$P_j=e_j A$）であるものとする．
+AS--Gorenstein条件とは $\Ext_A^r(S_i,P_j)$ が $r=n,j=i+n$ で
+$\kk$，他で零で，左側でも同様となることをいう．
+Noether性は要求しない．
+
+線型分解により $A$ は二次代数で，文字の順を保って取る二次双対
+$E=A^!$ は $\dim E_{i,i+r}=\binom nr$ を満たす．
+これはbar複体の長さ $r$，内部次数 $r$ で，隣接関係の交叉が
+$\operatorname{Tor}_r$ の係数空間であることから従う．
+AS--Gorenstein性より，$E_{i,j}\otimes E_{j,i+n}\to E_{i,i+n}$
+は完全対合である\cite[Prop.~4.1]{BP94}．各 $i$ で最高成分の同型
+$\lambda_i:E_{i,i+n}\to\kk$ を選ぶ．
+\[
+       \lambda_i(xy)=\lambda_j(y\nu(x))\qquad(x\in E_{i,j},\ y\in E_{j,i+n})
+\]
+で定まる $\nu:E_{i,j}\to E_{i+n,j+n}$ は結合則と完全性から
+積を保つ同型である．実際，二つの因子を順に右へ移せばよい．
+
+$E_{i,i+1}$ を最初の $n$ 位置で $U^*$ と同一視し，
+残りでは $\nu$ で延長する．$n$ 文字の積を $\lambda_0$ で評価した
+テンソルを $w\in W_n$ とする．どの始点でもその巡回移動で同じ表示を得る．
+任意の幅 $r\le n$ の積の核は，残りの $n-r$ 文字を全て代入して
+零となる部分空間である．実際，残りの積が対合の相手を張る．
+特に隣接二位置への縮約像は $A$ の二次関係そのものである．
+従って $w\in\mathcal D_n$ であり，$w$ は $A$ を復元する．
+基底や $\lambda_i$ の変更による自由度は $G_n$ の軌道に吸収される．
+逆に同じ軌道なら上記の核を保つ変換を周期的に延長して同型を得る．
+
+以上で得られるテンソル全体を $K_n$ とし，誘導Zariski位相を入れる．
+モジュライは集合としての $K_n/G_n$ に商位相を入れたものをいう．
+商写像は開で，各ファイバーは既約である．従って既約部分集合の逆像は
+既約である．実際，逆像の二つの非空相対開集合の像は交わり，
+共通のファイバー上でも両者は交わる．不変な既約成分は商でも成分となる．
+この記述はスタック同値や $K_n$ 自体の可構成性を仮定しない．
+
+\subsection{楕円族の有限表示}
+$d=n$ と置き，通常の次数付き代数 $A$ から
+$(\check A)_{ij}=A_{j-i}$ を作る．$\mathcal F_{d,k}^{\mathrm{ell}}$ は
+$Q_{d,k}(C,\tau)$ のこの表示に対応するテンソルの全曲線と全標点での軌道の和である．
+ここで $Q_{d,k}$ は下の式\eqref{fom-relations}の関係で定義し，
+$d\tau=O$ では関係空間の延長を使う\cite{CKS18,FOReg}．
+\subsubsection{テータ基底と関係の有限式}
+
+短いWeierstrass方程式
+\[
+       C:\ y^2=x^3+ax+b,\qquad 4a^3+27b^2\ne0
+\]
+の滑らかな射影モデルを取り，無限遠点を $O$ とする．
+$P,Q\in C[d]$ を順序付きの基底とし，
+$D=\sum_{i=0}^{d-1}(iP)$，$H=\mathcal O_C(D)$ と置く．
+$t_U$ は $U$ による平行移動を表す．切断を有理関数として表示し，
+$f_0=1$，すなわち零因子が $D$ の切断とする．
+次の作用を $H^0(C,H)$ 上に作る．
+\[
+ S f=t_P^*f,\qquad T f=g\,t_Q^*f,\qquad
+ \operatorname{div}(g)=t_Q^*D-D,\qquad T^d=1 .
+\]
+$t_Q^*D-D$ は次数零で群和が $-dQ=O$ なので主因子である．
+$T^d$ は零点も極もない関数による乗法だから，$g$ の定数倍で正規化できる．
+$\zeta_d=\exp(2\pi\sqrt{-1}/d)$ として，基底には条件
+\begin{equation}\label{fom-orientation}
+                         ST=\zeta_d TS
+\end{equation}
+を課す．$f_i=T^if_0$ と置くと，添字は $\ZZ/d$ を動き，
+$Sf_i=\zeta_d^i f_i$ よりこれらは基底をなす．
+切断としての零因子は $t_{iQ}^*D$ である．
+
+\begin{lemma}[解析的基底との対応]\label{fom-theta}
+$\tau\in C$，$d\tau\ne O$ とする．$U=\kk^d$ の基底を $x_i$ と書く．
+各点 $O,-\tau,\tau$ で $H$ のファイバーを自明化し，
+そこでの切断の値で
+\begin{equation}\label{fom-relations}
+    r_{ij}=\sum_{s\in\ZZ/d}
+       \frac{f_{j-i+(k-1)s}(O)}
+            {f_{j-i-s}(-\tau)f_{ks}(\tau)}
+                      x_{j-s}\otimes x_{i+s}
+       \qquad(i,j\in\ZZ/d)
+\end{equation}
+と置く．この式で得られる関係空間 $R=\sum_{i,j}\kk r_{ij}$ は，
+格子とパラメータを動かした $Q_{d,k}(C,\tau)$ の二次関係空間を
+$d\tau\ne O$ の範囲で過不足なく与える．
+\end{lemma}
+\begin{proof}
+複素一様化 $C=\kk/(\ZZ+\ZZ\eta)$，$\operatorname{Im}\eta>0$ に対し，
+$P_0=1/d$，$Q_0=\eta/d$ とする．
+\cite[Prop.~2.6, Lem.~2.8]{CKS18}の $\theta_0$ の零因子は
+$\sum_i(iP_0)$ であり，切断を $\theta_0$ で割って関数で表すと，
+同文献の作用は上記の $S,T$ となり \eqref{fom-orientation} を満たす．
+実際，$P_0$ による移動では $\theta_0$ が不変であり，
+$Q_0$ による移動を補正する関数は $\theta_1/\theta_0$ となる．
+
+逆に，任意の基底 $P,Q$ を $P_0,Q_0$ に関する列で書いた行列を
+$M\in\GL_2(\ZZ/d)$ とする．次数 $d$ の直線束上での二つの平行移動の
+持上げの交換子は，持上げのスカラー倍で変わらない．また次数 $d$ の
+任意の二つの直線束は平行移動で移り合い，平行移動同士は可換なので，
+束の選択でも変わらない．従って $P_0,Q_0$ の作用の冪の積を用いて
+計算でき，交換子は $\zeta_d^{\det M}$ である．
+条件 \eqref{fom-orientation} は $\det M=1$ と同値である．
+$\operatorname{SL}_2(\ZZ)\to\operatorname{SL}_2(\ZZ/d)$ は全射である．
+実際，各素数冪を法とする局所環では一列目に単元があり，行基本変形で
+行列式一の行列は初等行列の積になる．中国剰余定理でまとめて各初等行列を
+持ち上げればよい．従って向きを保つ格子基底を取り直し，第一周期で
+割って正規化すれば，$P,Q$ はその基底に対応する組になる．
+
+この表示で $T$ の自由度は $d$ 乗根 $\xi$ によるスカラー倍だけであり，
+$f_i$ は標準切断の表示に $\xi^i$ を掛けたものとなる．
+\eqref{fom-relations} で分母は零にならず，分子の添字は分母の二つの
+添字の和に等しいので，$\xi$ の冪は消える．三点での自明化の変更は
+全係数に共通の非零スカラーを掛ける．以上から
+\cite[Def.~3.1]{CKS18}の式を得る．これは \cite[\S5.4.1]{CKSR}の
+二次関係行列の像と一致する．
+\end{proof}
+
+この補題に現れる全てのデータを代数的な有限式で作れる．
+まず $P,Q$ の条件は $d^2$ 個の $iP+jQ$ が相異なることと
+$dP=dQ=O$ で書ける．群演算はWeierstrass方程式の加法公式を
+接線や無限遠点の場合も含めて有限個のチャートで使う．
+さらに
+\[
+       \Psi=\prod_{i=1}^{d-1}\bigl(x-x(iP)\bigr),\qquad
+       \operatorname{div}(\Psi)=2\sum_{i=1}^{d-1}(iP)-2(d-1)(O)
+\]
+と置く．位数二の点では一因子が二重零点を持つため，この式は偶数の
+$d$ でも正しい．従って切断はちょうど
+\[
+ f=u/\Psi,\qquad
+ u\in\langle 1,x,\ldots,x^{d-1}\rangle
+           \oplus y\langle 1,x,\ldots,x^{d-2}\rangle,
+ \qquad u(iP)=0\quad(1\le i<d)
+\]
+である．表示した単項式は $O$ だけに
+位数 $2d-1$ 以下の極を許した関数の基底である．
+$O$ での自明化として局所変数 $-x/y$ を掛けてから評価すれば，
+値は $u$ の $x^{d-2}y$ の係数の負である．$\pm\tau$ では通常の
+関数値を使える．
+
+$g$ は上の切断で $-Q+iP$ の全てで消える非零なものと取ればよい．
+二つの点集合が交わらず，零因子の次数が $d$ なので，所定の因子を得る．
+$g\circ t_P=\zeta_d g$，$f_{i+1}=g(f_i\circ t_Q)$，$f_d=f_0=1$
+は関数体での等式であり，最後の条件が $T^d=1$ を与える．
+これらは加法公式の分母を払い，$y^2=x^3+ax+b$ で簡約して
+$1,y$ の係数を $x$ の多項式として比較すればよい．
+従ってテータ関数の数値評価なしに，代数的数を係数とする有効可構成な式で
+\eqref{fom-relations} が得られる．
+
+\subsubsection{最高次の直線と商集合}
+
+標点を保つ楕円曲線の群同型は代数の同型を与える
+\cite[Cor.~4.8]{CKSMod}．以下ではこの十分条件の逆は用いず，
+異なる表示から生じ得るindexed同型も判定する．
+
+\begin{theorem}[楕円代数のindexed分類]\label{fom-moduli}
+$\mathcal F_d^{\mathrm{ell}}=\bigcup_k\mathcal F_{d,k}^{\mathrm{ell}}$ は
+$K_d$ に含まれる $G_d$ 不変な有効可構成集合である．
+$d$ を入力としてこの集合，そのindexed同型の必要十分条件，
+および同型類の集合を表す次元二以下の有効可構成集合を出力できる．
+\end{theorem}
+\begin{proof}
+$d\tau=O$ の場合，\cite[Cor.~5.2]{CKS18}により多項式環 $B$ の
+次数付き自己同型 $\phi$ による捩りである．同文献の規約は
+$a*b=\phi^{\deg b}(a)b$ なので，$(i,j)$ 成分で
+$a\mapsto\phi^{-j}(a)$ とすれば $\check B$ へのindexed同型になる．
+従ってこの場合は $R=\bigwedge^2 U$ 一つで足りる．
+これは通常の次数付き同型に関する主張ではない．
+
+この $R$ と補題\ref{fom-theta}で得た全ての $R$ に対して
+\begin{equation}\label{fom-line}
+    \ell(R)=\bigcap_{s=0}^{d-2}
+        U^{\otimes s}\otimes R\otimes U^{\otimes(d-2-s)}
+          \ \subset U^{\otimes d}
+\end{equation}
+を計算する．$A=T(U)/(R)$ とすると，これは $(A^!_d)^*$ である．
+\cite[定理1.1]{FOReg}より一次元で，$A^!$ は最高次数 $d$ のKoszul
+Frobenius代数である．$V_i=U^*$ と取り，各 $0\ne v\in\ell(R)$ を
+$W_d$ の元と見る．$v$ は最初の $d$ 個の次数一成分の積を最高次の
+非零なtraceで評価した形式である．従って $v$ はちょうど所要のテンソルである．
+その $G_d$ 軌道の和は有限個の多項式条件から量化消去で計算できる．
+
+軌道を重複なく表すには，$v$ の射影軌道閉包上で消える
+次数 $D=d^{d^3-1}$ の斉次多項式の空間を取る．
+これは変数行列の組を $v$ に作用させ代入する線型写像の核なので，
+階数で層別すればGrassmann多様体の点として計算できる．
+軌道閉包は $\mathbb P^{d^3-1}$ からの次数 $d$ の有理写像の像閉包であり，
+次数は $D$ 以下である．実際，像の次元を $b$ とすると，一般の $b$ 次元
+線型部分空間に制限して生成的に有限となり，一般の余次元 $b$ の切断の
+逆像の孤立点にB\'ezoutの上界が使える．
+次数 $D$ 以下の既約射影多様体はその上で消える次数 $D$ の式の
+共通零点集合である．外の一点を通る一般の余次元 $b+1$ の線型空間は
+多様体を避ける．その中の，この点を避ける超平面を中心に
+$\mathbb P^{b+1}$ に射影すると，多様体は有限に写って次数 $D$ 以下の
+超曲面になり，外の点の像を含まない．その式を引き戻し，必要なら
+一次式の冪を掛ければよい．軌道はその閉包内の稠密開集合なので，
+同じ閉包なら同じ軌道である．
+最後にWeierstrass座標のスケーリングで $a=1$ または $a=0,\ b=1$ と
+正規化できる．曲線の同型で平行移動と切断を移せば関係空間は変わらない．
+各曲線で $P,Q$ と正規化された $g$ の選択は有限であり，
+$v$ のスカラー倍もこの核に影響しない．従って曲線の一変数と
+$\tau$ の一変数から次元の上界を得る．
+\end{proof}
+
+\begin{corollary}[行列式点を通る族]\label{fom-component}
+固定した $k$ に対し $\mathcal F_{d,k}^{\mathrm{ell}}$ は既約であり，
+多項式環の行列式点を含む．
+\end{corollary}
+\begin{proof}
+$\operatorname{Im}\eta>0$，$d\tau\notin\ZZ+\ZZ\eta$ を満たす
+$(\eta,\tau)$ の複素領域は連結である．実際，固定した $\eta$ で
+離散集合を避けて $\tau=1/(2d)$ に移せ，そこで $\eta$ を自由に動かせる．
+この領域で標準テータ基底による \eqref{fom-relations} の係数は
+正則である．関係の階数と \eqref{fom-line} の次元が一定なので，
+この直線は正則に動く．その零切断を除いた全空間と $G_d(\kk)$ の積は
+連結複素多様体であり，$W_d$ への作用による正則像は
+恒等定理によりZariski位相で既約である．
+固定した $\eta$ で $\tau\to0$ とすれば，\cite[\S5.4.1]{CKSR}の
+正則に延長された関係行列の階数も一定で，極限の関係は
+$\bigwedge^2 U$ である．従って直線も行列式の直線に延び，
+残りの一軌道は今の像の閉包内にある．
+\end{proof}
+
+\subsection{一辺の有限性}
+$C=\kk/\Lambda$，$\Lambda=\ZZ+\ZZ\eta$，$\operatorname{Im}\eta>0$ とし，
+$n>k\ge1$ は互いに素とする．この節では $\tau\in\kk$ を取り，
+$T=n\tau\notin\Lambda$ と仮定する．$Q_{n,k}(C,\tau)$ の生成空間を $V$，
+二次関係の空間を $R\subset V^{\otimes2}$ とする．以下の議論では
+$R$ の次元を仮定しない．
+
+\subsubsection{二次関係を与える恒等式}
+
+$\frac nk=[n_1,\ldots,n_g]$ を全ての $n_i$ が二以上の負の連分数とする．
+対角に $n_i$，その両隣に $-1$，他に零を並べた行列を $M$ とし，
+標準基底を $e_i$ と書く．次の列ベクトルを用いる．
+\[
+ K=nM^{-1}e_1,\qquad L=nM^{-1}e_g .
+\]
+$\det M=n$，$K_1=k$，$L_1=1$ であり，$K_i$ は $i$ より後の区間，
+$L_i$ は $i$ より前の区間の主小行列式である．空区間では一とする
+\cite[Lem.~2.4, \S2.5]{CKSChar}．
+
+$e(u)=\exp(2\pi\sqrt{-1}\,u)$ とする．$\Theta(M,c)$ は
+$\kk^g$ 上の正則関数で各変数について周期一を持ち，
+\[
+             f(x+\eta e_i)=e(-(Mx)_i+c_i)f(x)
+\]
+を満たすものの空間とする．$\theta$ には
+\cite[(2-15)]{CKSChar}の一次のテータ関数を使う．その零点は
+$\Lambda$ の各点で単純であり，
+\[
+ \theta(u+\eta)=e(-u+1/2)\theta(u),\qquad
+ \theta(-u)=-e(-u)\theta(u)
+\]
+である．$\Theta(M,c)$ の次元は $n$ で，$c$ を任意に固定して
+\cite[Prop.~2.13, \S5.1.1]{CKSChar}の基底 $w_\alpha$ により
+$V$ をこの空間と同一視する．
+
+$y,z\in\kk^g$ に対し $d_i=y_i-z_i$ と置き，
+$y^{(j)}$ は初めの $j$ 座標を $z$ から，残りを $y$ から取った点，
+$z^{(j)}$ はその逆とする．係数を
+\[
+ A_T(u)=\frac{\theta(u-T)}{\theta(-T)\theta(u)},\qquad
+ B(u,v)=\frac{\theta(v-u)}{\theta(-u)\theta(v)}
+\]
+と書く．$f,h\in\Theta(M,c)$ に対し
+\begin{equation}\label{fot-operator}
+ \begin{aligned}
+  \mathcal D_{M,\tau}(f,h)(y,z+(K+L)\tau)
+      &=\sum_{j=0}^g b_j f(y^{(j)}+K\tau)h(z^{(j)}+L\tau),\\
+ b_0&=A_T(d_1),\qquad b_g=-A_T(d_g),\\
+ b_j&=B(d_j,d_{j+1})\qquad(1\le j<g)
+ \end{aligned}
+\end{equation}
+と定める．第二変数を $(K+L)\tau$ だけ動かして評価していることに注意する．
+
+\cite[Thm.~5.8]{CKSChar}のOdesskiiの恒等式で $u=v=\tau$ とすると，
+$f=w_\alpha,h=w_\beta$ に対する $\mathcal D_{M,\tau}(f,h)$ は
+\cite[Def.~3.1]{CKS18}の関係 $r_{\alpha\beta}(\tau)$ に
+$n^{-1}\prod_{j=1}^{n-1}\theta(j/n)$ を掛けたものである．
+最後の項には $\theta(-u)$ の公式を使った．従って上式は正則に延び，
+$f,h$ を動かしたときの線型包はちょうど $R$ である．
+以下では極を避けた開集合で式を比較し，正則性によって等号を延ばす．
+
+
+以下では $c=0$ とする．$M_-=M-e_1 e_1^{\mathsf T}$ と置く．
+$\det M_-=n-k$ であり，
+$b_-(a)=M_-^{-1}(1/2+a)e_1$ とすれば
+\[
+ I_a:\Theta(M_-,0)\to V,\qquad
+ (I_a f)(y)=\theta(y_1-a)f(y+b_-(a))
+\]
+は変換則により定義できる．$M_-$ の先頭の対角成分が一の場合，
+対応する変数が与える次数一のテータ因子を除いて残りの切断で表せる
+\cite[補題3.2]{FOReg}．この操作を繰り返すときは，各段階で
+$\Theta(A,c)$ の切断を $x\mapsto x+A^{-1}c$ で平行移動し，
+同補題の仮定通り定数ベクトルを零に戻す．比較する二つの評価点を
+同時に移すので，残る座標での差は変わらない．
+
+\begin{theorem}[多項式環の軌道以外での安定性]\label{fost-edge}
+$k<n-1,\ n\tau\ne O$ とする．$Q_{n,k}(C,\tau)$ の二次関係空間 $R$ の
+$\operatorname{PGL}(V)^2$ における安定化群は有限で，
+$m=n^2-1$ として位数は $\binom{2m}m$ 以下である．
+
+\end{theorem}
+\begin{proof}
+\proofstep{無限小変換の分解．}
+式\eqref{fot-operator}の記号を使う．
+\cite[Def.~5.3, Prop.~5.4, \S5.1.1]{CKSChar}により
+$V=\Theta(M,0)$ に作用する二つの変換は
+\[
+       S f(y)= f(y+K/n),\qquad
+       H f(y)=e(y_1+c_0)f(y+\eta K/n)
+\]
+と書ける（$c_0$ は定数）．$S w_i=e(ki/n)w_i,\ H w_i=w_{i+1}$
+だから両位置への同時作用は $R$ を保つ．共役作用で
+$X=S^rH^s$，$0\le r,s<n$ は互いに異なる指標の固有行列で
+$\operatorname{End}(V)$ の基底をなす．
+従って一辺の射影安定化群のLie代数が非零なら，その中に
+$(a_1X,a_2X)$，$(a_1,a_2)\ne(0,0)$，$(r,s)\ne(0,0)$ がある．
+$X$ は至る所非零の因子を掛けた平行移動で，移動量は
+\[
+        \delta=(r+s\eta)K/n .
+\]
+特に $\delta_1,\delta_g$ はともに $\Lambda$ に入らない．
+
+\proofstep{二つの評価の分離．}
+$T=n\tau$，$\mathbf1=(1,\ldots,1)$，$z=y-T\mathbf1$ とする．
+式\eqref{fot-operator}より全ての関係が
+$(y,z+(K+L)\tau)$ で消える．従ってその式の右辺で
+$y$ を $y+\delta$ に替えたものと，$z$ を $z+\delta$ に替えたものは，
+$a_1,a_2$ に各々非零の因子を掛けた係数で線型結合すると
+全ての入力 $f,h$ で零となる．ここで $y,z$ を決めた後に
+\[
+     a=y_1-T+K_1\tau,\qquad b=y_1+L_1\tau,\qquad
+     f=I_a f_-,\quad h=I_b h_-
+\]
+と選ぶ．第一の式の $j\ge1$ の項は $f$ の第一引数が $a$，
+第二の式では $h$ の第一引数が $b$ なので消える．
+残った $j=0$ の項で $I$ の二つのテータ因子と $A_T$ を掛けると順に
+\[
+  A_T(T+\delta_1)\theta(T+\delta_1)\theta(-T)=\theta(\delta_1),
+  \qquad
+  A_T(T-\delta_1)\theta(T)\theta(-T+\delta_1)=-\theta(\delta_1)
+\]
+である．途中の分母を避けて計算した等式は $\tau$ に関する正則性で
+$T\notin\Lambda$ の全域へ延びる．特に捩れ点を追加で除く必要はない．
+
+
+$u=y+K\tau+b_-(a),\ v=z+L\tau+b_-(b)$ とする．残る二形式は
+\[
+             f_-(u+\delta)h_-(v),\qquad f_-(u)h_-(v+\delta).
+\]
+$u,v$ はいずれも $y$ の可逆なアフィン変換である．線型部分の行列式は
+$1+(M_-^{-1})_{11}=n/(n-k)$ である．
+上記の方法で先頭の一を順次除いた後，$f_-$ の二つの評価は
+一般の $y$ で比例しない．実際，除く因子は一般点で非零で，
+$n-k>1$ だから最後の座標は残る．残った座標を平行移動して定数ベクトルを
+\cite[(5-7)]{CKSChar}に合わせる．この座標での射影評価は
+\cite[Cor.~4.19, \S5.3]{CKSChar}により有限な群自己同型の群による
+商と閉埋込みの合成である．
+最後の成分が $\delta_g$ である平行移動が一般点の像を保つなら，
+既約性から群のある一元と恒等的に一致し，原点で矛盾する．
+また $h_-$ の各評価も一般点で非零である．よって二形式は独立で
+$a_1=a_2=0$ となり，矛盾を得る．
+
+標数零だから安定化群は有限である．
+二つの射影行列空間 $\mathbb P^m\times\mathbb P^m$ で
+$(g_1\otimes g_2)R\subset R$ は双一次方程式である．
+Segre埋め込みの次数が $\binom{2m}{m}$ なので，
+線型切断の孤立点数もこれ以下である．可逆な解は全て孤立点である．
+\end{proof}
+
+\input{sections/fo-node}
+\input{sections/fo-poisson}
+\input{sections/fo-component}
+\input{sections/fo-torelli}
+\input{sections/fo-poisson-torelli}
+
+\paragraph{執筆について}
+本稿の研究，先行文献の調査，執筆および証明の点検には
+OpenAIのCodexによる支援を用いた．
+
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
