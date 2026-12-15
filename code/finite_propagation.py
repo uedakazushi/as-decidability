@@ -8,12 +8,16 @@ from argparse import ArgumentParser
 from math import comb
 
 
-def comparison(d, w, m, delta):
+def comparison(d, w, m, delta, *, five=False):
     if d < 3 or w < 1 or m < 0 or delta < 1:
         raise ValueError("d >= 3, w >= 1, m >= 0, delta >= 1")
     n = (d + 1) // 2
     length = 1 << (2 * n - 2)
     width = w + d - 1 + max(w, d - 1) + m
+    if five:
+        if d != 5:
+            raise ValueError("tpw-five requires d=5")
+        width = (2*d+1) * (2*w + d + m)
     c = [comb(i + d - 1, d - 1) for i in range(width + 1)]
     heights = [0, 0]
     for i in range(2, width + 1):
@@ -60,17 +64,24 @@ def verify():
                     shift = 2 * d * (b + 1)
                     assert 2 * comb(shift + d - 1, d - 1) > comb(shift + b + d, d - 1)
                     total += 1
-    print(f"integer checks: {total} cases")
+                    if d == 5:
+                        tpw = comparison(d, w, m, delta, five=True)
+                        assert tpw["W"] == 11 * (2*w + 4 + m + 1)
+                        assert tpw["a"] >= steps and tpw["F"] >= data["F"]
+                        assert tpw["columns"] == [3, 4]
+    print(f"integer checks: {total} cases, including 24 tpw-five comparisons")
     print("model d=5 w=4 m=0 delta=1", comparison(5, 4, 0, 1))
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--five", action="store_true",
+                        help="use tpw-five without the high homology hypothesis")
     parser.add_argument("values", type=int, nargs="*", help="d w m delta")
     args = parser.parse_args()
     if not args.values:
         verify()
     elif len(args.values) == 4:
-        print(comparison(*args.values))
+        print(comparison(*args.values, five=args.five))
     else:
         parser.error("supply d w m delta or no arguments for verification")

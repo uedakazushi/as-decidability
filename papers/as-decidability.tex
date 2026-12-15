@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.120}
+\date{2026年12月15日\quad v0.121}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -280,7 +280,19 @@ $d\ge8$ が必要である
 （補題\ref{fp-drop}，\ref{fp-height}，定理\ref{fp-test}）．
 正則点の閉包で接続可能な非零斉次経路の積が消えなければ，
 経路次元の増加はある高い欠損の列の各幅で $\Omega(n^d)$ の増大を伴う
-（定理\ref{fp-growth}）．初回幅自体の上界は未解決である．
+（定理\ref{fp-growth}）．
+
+標準次元の場合は，初回幅の上端の欠損 $d-3$ にある類を
+非零経路でつないだ積が何個でも消えないことを示した．
+所定の長さの積には有限幅の仮定でよい（定理\ref{tpw-product}）．
+五次元では初回にこの欠損が必ずあり，標準次元と積の非消滅の下で，
+指定した一つの正の偶数の欠損が全幅で消えることと正則性は同値である
+（系\ref{tpw-growth}，\ref{tpw-five}）．さらに一つの頂点の分数斜体に
+$d$ 変数量子多項式環が入り，各変数の式の長さが $L$ 以下なら，
+初回に欠損 $d-3$ が現れる場合の初回幅を $d,L$ から計算した上界で抑える．
+分数環での対角複体から得た独立な積の個数と，初回未満の複体を
+両側から入れて得る上界を比較する（定理\ref{fct-main}）．
+分数環の条件の自動成立や全候補での初回幅の上界は未解決である．
 
 別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
 持つとする．片側相対完全性の下では，正の欠損を持つ列が同じ片側で
@@ -1877,6 +1889,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/derived-specialization}
 \input{sections/rank-intersection}
 \input{sections/finite-propagation}
+\input{sections/top-products}
+\input{sections/fraction-cutoff}
 \input{sections/bar-retract}
 \input{sections/first-extension}
 \input{sections/retained-cuts}
