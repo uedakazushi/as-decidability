@@ -1,6 +1,15 @@
 # 検証範囲
 
-2026-12-15 / v0.110
+2026-12-15 / v0.111
+
+## 相対完全性を経ない特殊化
+
+- [ds-flat、ds-reduced、ds-cube](../papers/sections/derived-specialization.tex) で、相対コバールからの基底変更、収縮と微分、条件付きの配置の和、補正の次数、最高段での射影を点検した。三文字では三つの隣接積と内部微分が相殺し、第三の文字の右に任意の零段のサイクルを付けても相殺する。$t_*=36107/31164$ で kst-first-obstruction、kst-simple-torsion、tp-klein の仮定と始点零への適用を照合した。
+- [ds-outer、ds-goldie、ds-top、ds-pair](../papers/sections/derived-specialization.tex) で入力幅と出力二因子、単純Artin環での共通分母、左作用の捩り、内的導分の符号、係数の完全列と自己Torの最低幅を確認。ds-flat、ds-reduced、ds-outer、ds-top、ds-pair の初稿には他のAIによる独立点検を含む。ds-goldie はその拡張案から別に証明した。
+- ds-dimension、ds-intersection、ds-indexed では導来係数変更、左と右での切断の範囲、最高段の次数、各幅での対応付け、固定した始点と終点を結ぶ剰余類を確認した。捩れ指数の混在を排除する証明はない。専門家査読・形式検証・先取性の確定は未実施。
+- [整数検算](../code/verify_normal_annihilator.py) を再実行。削除は長さ六、二ブロックの合併と三角形は三ブロック、barの符号は十二ブロックまで。[数体での検算](../code/verify_klein_cube.py) は跡 $-272317384912/141499521$ と三乗の検出値 $222353719286442357743072/473856708489763437$ を再現した。全ての幅での非消滅は論証による。
+
+v0.111はルートの `latexmk papers/as-decidability.tex` で1026頁に組版。PDFの4、452–460頁の表示、SyncTeXの圧縮整合性、267 TeXファイル・2090ラベルと参照、変更Markdownのローカルリンクを確認した。最終ログの警告は既存の旧字体コマンドのみ。
 
 ## 中間の正則点を経ない移送
 
@@ -8,7 +17,7 @@
 - ts-eval、ts-four では Smith–Staniszkis p.57 の表示と符号、二対二の対合、曲線外の点、逆向きの並進、核の飽和、二つのPicard多様体と基底の選択を照合した。二段の証明とその任意段数への拡張、楕円四次の計算には他のAIによる独立点検を含む。ts-flags、ts-square、ts-exception はさらに、第一の後続での逆像の次元、分母、正方行列の上界、固定した束からの鉛筆の選択、前進と後退で使える範囲、例外での二次の核を確認した。既存の外部入力の全面監査・専門家査読・形式証明・新規性確定は未了。
 - [検算](../code/verify_two_step_action.py) を `python3 -B code/verify_two_step_action.py` で実行。$\mathbb Q(a,b)$ 上で六関係、四次テンソルの隣接64切片、空間座標の左右の核、三つの小行列式と評価式、四つの縮約を確認。恒等式の特殊化は本文の非退化条件の範囲で行う。抽象的な移送や幾何学的議論の機械証明は含まない。
 
-v0.110はルートの `latexmk papers/as-decidability.tex` で1020頁に組版。PDFの4、18、618–627頁の表示、SyncTeXの圧縮整合性、266 TeXファイル・2079ラベルと参照、変更Markdownのローカルリンクを確認した。最終ログの警告は既存の旧字体コマンドのみ。
+v0.111はルートの `latexmk papers/as-decidability.tex` で1020頁に組版。PDFの4、18、618–627頁の表示、SyncTeXの圧縮整合性、266 TeXファイル・2079ラベルと参照、変更Markdownのローカルリンクを確認した。最終ログの警告は既存の旧字体コマンドのみ。
 
 ## 全比較先の排除と臨界尾部
 

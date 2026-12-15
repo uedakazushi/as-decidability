@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.110}
+\date{2026年12月15日\quad v0.111}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -244,6 +244,18 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 （系\ref{ps-torsionfree}）．また，最高対合を用いると偶数次元では
 特殊像の冪零指数を改善でき，四窓の具体的な族で片側相対完全性を
 有限幅で反証できる（系\ref{tp-bound}，命題\ref{tp-klein}）．
+
+一方，閉点での欠損が高々二なら，片側相対完全性を使わずに
+被約基底の茎で二次双対の自由性を半素性から導ける
+（定理\ref{ds-flat}，系\ref{ds-reduced}）．
+一般点でKoszulなら，残る非Koszul性は隣接する二列の相殺だけである．
+これを係数環上の捩れ加群の自己Torで調べる．
+初回幅の二つの障害が頂点でつながれば $d\ge7$ が必要であり，
+さらに接続可能な非零経路の積が常に非零か，左古典商環が単純Artinなら
+$d\ge8$ が必要である
+（定理\ref{ds-pair}）．後者では全幅の二重導分を使う．
+通常表示では接続条件が自動であり，周期表示での自己導来積の
+消滅からは有限大域次元が従う（命題\ref{ds-dimension}）．
 
 別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
 持つとする．片側相対完全性の下では，正の欠損を持つ列が同じ片側で
@@ -1817,6 +1829,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/common-lift}
 \input{sections/first-derivation}
 \input{sections/thin-ideal}
+\input{sections/derived-specialization}
 \input{sections/first-extension}
 \input{sections/retained-cuts}
 \input{sections/balanced-endpoints}
