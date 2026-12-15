@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.108}
+\date{2026年12月15日\quad v0.109}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -322,6 +322,11 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 少なくとも $\binom{d-2}2$ 個の独立なパラメータを要する．
 可換多項式環への比較では可能な全サイズを決定できる
 （系\ref{mv-parameters}，定理\ref{mv-sizes}）．
+右次数付きNoetherな正則点では，GK次元二の斉次両側商があれば，
+ある重複度上界で非可算個の臨界尾部を持つ（定理\ref{bt-quotient}）．
+さらに無限位数の四次元Sklyanin代数は，どの三次元正則点へも
+この方法で降りない．中心商に沿う曲線の次数の整除性から従う
+（定理\ref{ed-main}，\ref{ed-curve}）．
 有界巡回商の存在は上界ごとに有効な閉条件である（命題\ref{bp-closed}）．
 全正則点を覆う有界巡回商の上界には
 $2^{d/2-O(\sqrt d)}$ が必要となる（系\ref{mb-uniform}）．
@@ -422,6 +427,11 @@ $\mathcal K_2$商と有限高次ホモトピー，中心上の有限加群模型
 これらの全証明と再現資産を保持しつつ，特定次元に固有な分類結果から
 一般次元の有限認識を結論しない．
 \end{abstract}
+% 四桁の頁番号が収まる幅を確保する．
+\makeatletter
+\renewcommand{\@pnumwidth}{2.35em}
+\renewcommand{\@tocrmarg}{3.35em}
+\makeatother
 \tableofcontents
 
 \section{Introduction}
@@ -1888,6 +1898,8 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/compact-comparisons}
 \input{sections/one-step-action}
 \input{sections/moving-targets}
+\input{sections/critical-tails}
+\input{sections/elliptic-no-descent}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}

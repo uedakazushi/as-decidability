@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.108。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.109。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 楕円中心商からの降下と臨界尾部
+
+[ed-main、ed-target](../papers/sections/elliptic-no-descent.tex) は下記 Smith–Staniszkis の有限次元単純と中心商、Bondal–Polishchuk の三次元の階数条件（Theorem 7.4 直後の系と Theorem 7.6、本稿 thm:three-dimensional-recognition）を使う。三次の正規元の構成は本稿内でも両側の第一Torで確認した。新規性を問う対象は二つの濾過と全ファイバーでの分離から曲線の射を得る ed-curve、及び動く比較の全サイズでの排除である。既知の線型加群や楕円曲線間の対応に関する先行研究との網羅照合は未了。
+
+[bt-quotient](../papers/sections/critical-tails.tex) では [is-goldie](../papers/sections/indexed-semiprime.tex) の証明の右側を使用。二次増大の整域の分類を使わず、右次数付きNoetherな折り畳みの素商を直接扱う。曲線の分類や点加群の存在定理との重複範囲、二分法の先行形は未確定。
 
 ## 比較先の最大次元と有限次元単純
 
