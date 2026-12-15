@@ -1,0 +1,170 @@
+% !TeX root = ../as-decidability.tex
+\subsection{両側イデアルの昇鎖条件と検出に必要な係数の厚み}
+\label{sec:ideal-detection}
+
+定理\ref{cfp-local}と同じく $D$ を可換Noether局所環，
+$\mathfrak m$ を極大イデアル，$k$ を剰余体とし，
+$A=E^!$，$C=A/\mathfrak m A$ とする．
+各 $j>0$ に対し，係数を有限の厚みに制限する射
+\[
+ \rho_{j,b}\colon \Tor_j^D(A,k)\longrightarrow
+                         \Tor_j^D(A/\mathfrak m^b A,k)
+ \qquad (b\ge1)
+\]
+が幅 $n$ 以下で単射となる最小の $b$ を $b_j(n)$ と書く．
+これらは $C$ 双加群の射である．実際，$A$ の左右の作用は
+$D$ 線型であり，$\mathfrak m$ の作用は第二変数を通じても計算できる．
+
+まず $b_j(n)$ は必ず存在する．$D$ 上の $k$ の各段有限自由な分解を
+$F_\bullet$，$T_\bullet=A\otimes_D F_\bullet$ とし，
+$Z_j,B_j\subset T_j$ をサイクルと境界の双加群とすると
+\[
+             \ker\rho_{j,b}
+       =\bigl(B_j+(Z_j\cap\mathfrak m^b T_j)\bigr)/B_j
+       \ \subseteq\ T_j/B_j
+\]
+である．実際，商での境界を与える元を $T_{j+1}$ に持ち上げればよい．
+幅 $n$ 以下では $T_j/B_j$ は有限生成 $D$ 加群であり，
+Krullの交叉定理からこれらの核の交わりは零である．
+核は有限次元 $k$ 空間の降鎖をなすので，有限の段で零になる．
+特に $b_j(n)$ は $n$ に関して非減少である．
+
+\begin{proposition}[全幅での検出]\label{id-acc}
+$C$ の斉次両側イデアルの昇鎖が全て停止すれば，各 $j>0$ で
+$b_j(n)$ は有界である．さらに $\Tor_j^D(A,k)$ は，
+有限個の $C$ の直和の次数付き双部分商を各層とする有限濾過を持つ．
+ここでは相対完全性を仮定しない．
+\end{proposition}
+\begin{proof}
+まず幅零の中心変数 $t$ を一つ加えても，幅について斉次な両側イデアルの
+昇鎖条件は保たれる．実際，$C[t]$ のそのようなイデアル $I$ に対し，
+$t$ 次数が $a$ 以下の元の $t^a$ の係数全体を $I_a$ とする．
+これは $C$ の斉次両側イデアルで，$I_a\subseteq I_{a+1}$ である．
+安定する段までの各 $I_a$ の有限個の斉次両側生成元を，
+幅を保って $I$ に持ち上げる．任意の斉次元の最高係数をこれらの
+$t$ 冪倍の両側結合で消し，$t$ 次数を下げれば，
+持ち上げた有限個の元が $I$ を両側から生成することが分かる．
+これで昇鎖条件を得る．
+
+$\mathfrak m$ の生成元の個数を $e$ とすると，随伴次数環
+$\operatorname{gr}_{\mathfrak m}A$ は $C[t_1,\ldots,t_e]$ の商である．
+実際，各 $t_i$ を対応する生成元の一次の類に送れば，
+$\mathfrak m^a A/\mathfrak m^{a+1}A$ は次数 $a$ の単項式と $C$ の積で張られる．
+従ってこの環も幅について斉次な両側イデアルの昇鎖条件を満たす．
+正則双加群の有限直和についても幅について斉次な双部分加群の昇鎖は停止する．
+これは一つの成分への射影の像と核に帰納法を用いればよい．
+
+$Z_j$ には $T_j$ から誘導される濾過 $Z_j\cap\mathfrak m^a T_j$ を入れる．
+その随伴次数加群は $\operatorname{gr}_{\mathfrak m}T_j$ の双部分加群である．
+後者は上の正則双加群の有限直和だから，前者は双加群として有限生成であり，
+生成元を幅と濾過次数の両方について斉次に取れる．
+それらの濾過次数の上界を $a_0\ge0$ とする．
+$a>a_0$ のとき，$Z_j\cap\mathfrak m^a T_j$ の元の次数 $a$ の類を
+これらの生成元で表すと，各項の左右の係数の少なくとも一方は
+正の濾過次数を持つ．係数と生成元を持ち上げて引けば
+\[
+ Z_j\cap\mathfrak m^a T_j
+   \subseteq \mathfrak m Z_j+(Z_j\cap\mathfrak m^{a+1}T_j)
+\]
+を得る．反復して幅ごとに $T_j/\mathfrak m Z_j$ にKrullの交叉定理を使うと
+$Z_j\cap\mathfrak m^{a_0+1}T_j\subseteq\mathfrak m Z_j\subseteq B_j$
+となる．従って $b_j(n)\le a_0+1$ である．
+
+最後に任意の $b$ で $A/\mathfrak m^b A$ を極大イデアルの冪で濾過する．
+第 $i$ 層は $C^{u_i}$ の双加群商である．ただし
+$u_i=\dim_k(\mathfrak m^i/\mathfrak m^{i+1})$ とする．
+この層の $k$ との第 $j$ Torは，層自身の
+$\beta_j=\dim_k\Tor_j^D(k,k)$ 個の直和である．
+Torの長完全列から $\rho_{j,b}$ の標的は，
+$0\le i<b$ に対する $C^{\beta_j u_i}$ の双部分商を層とする有限濾過を持つ．
+実際，短完全列の中央の第 $j$ Torは両端の第 $j$ Torの
+商と部分加群の拡大である．$b=a_0+1$ で，この濾過を単射の始域に引き戻す．
+\end{proof}
+
+各幅での分離性だけから系\ref{frg-thick}の局所化を行う際には注意が要る．
+例えば $C=k[x]$，$\deg x=1$ とし，$M=C$ に左正則作用と
+右から $x$ が零で作用する双加群構造を与える．
+$F^b M=x^b M$ は各幅で零に達する降下濾過であり，
+第 $b$ 層は通常の正則双加群の部分商 $x^b C/x^{b+1}C$ に同型である．
+ところが $Q=k(x)$ に対し
+\[
+ Q\otimes_C(M/F^bM)=0\quad(b\ge1),\qquad
+ Q\otimes_C M\simeq Q\quad\text{（左加群として）}
+\]
+で，後者の右 $x$ 作用は零のままである．
+この例は分離性と局所化に関するもので，係数のTorとしての実現や
+$Q_d$ の反例を与えるものではない．
+
+\begin{theorem}[非平坦性と検出に必要な厚み]\label{id-growth}
+片側の相対Koszul候補複体が全幅で増大先を分解し，
+$C$ が劣指数増大で，両側の古典商環が単純Artinであるとする．
+閉点が非Koszulなら，ある $j>0$ と定数 $a\ge1,B>0$ に対して，
+定理\ref{frg-main}の $g,G$ を用いて，十分大きい全ての $n$ で
+\[
+           G(n-a)\le B\,\ell_D(D/\mathfrak m^{b_j(n)})\,g(n)
+\]
+となる．ここで $\ell_D$ は $D$ 加群としての長さである．
+特に $h=\dim D$ は正であり，この $b_j$ は非有界である．
+$g$ が多項式で上から抑えられれば，$b_j(n)^h=o(n)$ は不可能であり，
+十分大きい全ての $n$ で $b_j(n)\ge c(n/\log(n+1))^{1/h}$ となる．
+$g(n)$ が二つの正定数倍の $n^\delta$ の間にあれば，
+$b_j(n)\ge c n^{1/h}$ となる．$c$ は適当な正定数である．
+\end{theorem}
+\begin{proof}
+命題\ref{rc-base}と定理\ref{cfp-local}の証明により，
+ある $A_w$ は非自由で，閉点の欠損は有界であり，
+$H_j=\Tor_j^D(A,k)$ と同一視できる．
+従って定理\ref{frg-main}の証明で得た $j>0$，
+$M=H_j$ と正則元 $s\in C_{\le l}$，$l\ge1$ を取れる．
+$M$ 上の右乗法 $R_s$ の核または余核 $U$ の一方について，
+誘導濾過または商濾過で
+\[
+                      g(m-a_0)\le B_0\dim_k U_{\le m}
+\]
+が固定した $a_0\ge0,B_0>0$ で成り立つ．
+負の添字での累積次元は零とする．
+
+$n$ を固定し，$b=b_j(n)$，
+$r=\beta_j\,\ell_D(D/\mathfrak m^b)=\sum_{i=0}^{b-1}\beta_j u_i$ と置く．
+命題\ref{id-acc}の証明末尾の標的の濾過は，昇鎖条件を使わずに得られる．
+$C^p$ の任意の次数付き双部分商は $C^p/K$ の双部分加群と書ける．
+この商で幅 $m$ 以下の $R_s$ の核は，$C^p_{\le m}$ の元で
+$s$ 倍が $K_{\le m+l}$ に入るものを $K_{\le m}$ で割って得られる．
+$C^p$ 上の $R_s$ は単射なので，核の次元は
+\[
+ \dim_k K_{\le m+l}-\dim_k K_{\le m}
+                      \le p\bigl(g(m+l)-g(m)\bigr)
+\]
+以下である．双部分加群への制限でも同じ上界が使える．
+濾過に沿って核の次元を上から抑え，幅 $n$ 以下の単射を使うと，
+$m\le n$ に対して
+\[
+ \kappa(m):=\dim_k\bigl(M_{\le m}\cap\ker R_s\bigr)
+                \le r\bigl(g(m+l)-g(m)\bigr),\qquad
+ f(m):=\dim_k M_{\le m}\le r g(m)
+\]
+を得る．余核の場合も $M_{\le m-l}s\subseteq M_{\le m}$ により
+\[
+            \dim_k U_{\le m}\le f(m)-f(m-l)+\kappa(m-l)
+\]
+である．従ってどちらの場合も $0\le m\le n-l$ で和を取ると
+\[
+               G(n-l-a_0)\le 2 l B_0\,r g(n)
+\]
+となる．
+
+長さは $n$ について非減少だから定理\ref{frg-main}の証明と同じ反復により，
+この長さは非有界である．従って $h>0$ となる．
+$D$ のパラメータ系の生成するイデアルを $\mathfrak q$ とすれば，
+その $h$ 個の生成元の単項式を数えて
+\[
+ \ell_D(D/\mathfrak m^b)\le\ell_D(D/\mathfrak q^b)
+      \le \binom{b+h-1}{h}\ell_D(D/\mathfrak q)
+\]
+を得る．ゆえに同じ反復で $r_j(n)$ の代わりに $b_j(n)^h$ を使え，
+増大に関する残りの主張も従う．
+\end{proof}
+
+この下界は，幅を増やしたときに全ての類を残すための係数の厚みに関するものである．
+最初に失敗する幅の上界や，命題\ref{id-acc}の昇鎖条件を有限判定する算法は
+ここからは得られない．

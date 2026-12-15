@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.94}
+\date{2026年12月15日\quad v0.95}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -252,6 +252,16 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 有限表示やcoherent性を仮定しない．この方法は特異な局所基底にも使え，
 欠損の有界性の下では相対完全性を外しても各幅の平坦性を与える
 （定理\ref{frg-main}）．
+
+閉点の二次双対が半素なら，分数環も増大の制限も使わずに，
+片側相対完全性の下で，閉点のKoszul性を係数の有限の厚みでの検出と
+同値にできる．特に斉次両側イデアルの昇鎖条件で十分である
+（定理\ref{if-main}，命題\ref{id-acc}）．この場合，左右の持上げの共通商の生成幅を
+一様打切りに使える（定理\ref{cl-cutoff}）．
+相対完全性を仮定しない場合にも，標準の経路次元，接続可能な非零斉次経路の
+積の非消滅，有界な欠損，片側の累積生成元数の劣線型性を仮定すれば，
+非Koszul候補の初回幅の正の欠損は $d-4$ 以下で偶奇の両方が必要となる
+（定理\ref{sd-five}）．これらの仮定を全対象で有限に検査する方法は未解決である．
 
 有限欠損と片側の有限表示による判定を任意個の重みの各因子に適用する．昇順基底の下で，
 $E$ がKoszulなら各色 $c$ の因子の欠損は，その色より低い文字数と
@@ -1704,6 +1714,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/top-projection}
 \input{sections/higher-cuts}
 \input{sections/fraction-growth}
+\input{sections/ideal-detection}
+\input{sections/ideal-filter}
+\input{sections/saturation-depth}
+\input{sections/common-lift}
 \input{sections/weight-face-descent}
 \input{sections/three-cert}
 \input{sections/tc-period}

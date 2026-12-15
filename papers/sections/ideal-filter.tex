@@ -1,0 +1,140 @@
+% !TeX root = ../as-decidability.tex
+\subsection{半素な閉点での両側イデアルによる判定}
+\label{sec:ideal-filter}
+
+分数環を使わず，非零な両側イデアルを一つずつ検出する．
+この方法には増大の仮定も基底の正則性も要らない．
+定理\ref{cfp-local}と同じ $D,E,A,C$ を用いる．
+特に $D$ は可換Noether局所環とする．
+
+\begin{theorem}[半素性と全幅での検出]\label{if-main}
+片側の相対Koszul候補複体が全幅で増大先を分解し，
+閉点の二次双対 $C$ が半素であるとする．より一般に，
+ある半素な商 $C\twoheadrightarrow B$ に対し，$C$ が双加群として
+$B$ のイデアルを層とする有限濾過を持つとしてよい．次は同値である．
+\begin{enumerate}
+\item 閉点はKoszulである．
+\item 各 $j>0$ について，前節の $b_j(n)$ は $n$ によらず有界である．
+\item 各 $j>0$ について，$\Tor_j^D(A,k)$ は
+      正則双加群 $C$ の双部分商を層とする有限濾過を持つ．
+\end{enumerate}
+特に $C$ の斉次両側イデアルの昇鎖が全て停止すれば閉点はKoszulである．
+\end{theorem}
+
+第三条件では内部次数を忘れてよい．以下は全て単位的な双加群についての議論で，
+両側イデアルを単にイデアルと呼ぶ．
+半素性とは，二乗が零のイデアルは零であるという条件である．
+
+
+\begin{proposition}[正の列の左零化イデアル]\label{if-corner}
+体上の閉点のコバールを $P$，$H_j=H_j(P)$，$C=H_0$ とし，
+$C\twoheadrightarrow B$ を半素な商とする．
+欠損は有界とし，全ての $H_j$（$j=0$ も含む）が
+$B$ の双部分商を層とする有限濾過を持つとする．
+このとき，全ての $H_j$（$j>0$）の共通の左零化イデアルの
+$B$ への像は，$B$ のどの非零イデアルとも非零の交わりを持つ．
+右でも同様である．
+\end{proposition}
+\begin{proof}
+$B$ の非零イデアル $I$ を任意に取る．
+$I$ を一員とするイデアルの族で，有限交叉が常に非零という性質について
+極大なものを $\mathcal U$ とする．鎖の和集合でこの性質は保たれるので
+極大なものが存在する．上方に閉じ，有限交叉で閉じる．
+さらに $J,K\in\mathcal U$ なら $JK\in\mathcal U$ である．
+実際，任意の $L\in\mathcal U$ に対し
+$(J\cap K\cap L)^2\subseteq JK\cap L$ であり，左辺は半素性で非零である．
+逆に $J\notin\mathcal U$ なら，ある $L\in\mathcal U$ と交わりが零であり，
+$LJ=0$ となる．
+
+$C$ のイデアルのうち $B$ への像が $\mathcal U$ に入るものを取り，
+それらの一つで左から消される左 $C$ 加群のクラスを $\mathcal T$ とする．
+このクラスは部分加群，商，拡大について閉じる．最後の性質には積を使う．
+$B$ のイデアル $J$ が $\mathcal T$ に入ることは
+$J\notin\mathcal U$ と同値である．特に $B\notin\mathcal T$ である．
+
+$C$ 双加群 $M$ に対し，$F_i(M)=\Tor_i^P(M,B)$ を
+$M$ からの左作用で左 $C$ 加群とみなす．$P$ の作用には $P\to C$ を使う．
+$M\in\mathcal T$ なら全ての $F_i(M)$ は $\mathcal T$ に入る．
+実際，左乗法は第一変数の右 $P$ 加群としての射であり，零作用は零作用を誘導する．
+補題\ref{te-edge}の証明での対角分解から $F_i(M)=0$ が $i>d$ で成立する．
+$F_0(B)=B$ なので
+\[
+              b=\max\{i:F_i(B)\notin\mathcal T\}
+\]
+が存在する．
+
+$B$ の双部分商を層とする有限濾過を持つ $M$ について
+\[
+ \begin{aligned}
+  i>b &\quad\Longrightarrow\quad F_i(M)\in\mathcal T,\\
+  M\notin\mathcal T &\quad\Longrightarrow\quad F_b(M)\notin\mathcal T
+ \end{aligned}
+\]
+を示す．まず一つの層 $J/K$ が $\mathcal T$ に入らないなら
+$J\in\mathcal U$，$K\notin\mathcal U$ である．実際，前者が偽なら
+$J$ が，後者が偽なら $K$ の逆像で左から消される $J/K$ が
+$\mathcal T$ に入る．従って $K,B/J\in\mathcal T$ である．
+二つの短完全列の長完全列で
+\[
+              F_i(B)\longleftarrow F_i(J)\longrightarrow F_i(J/K)
+\]
+の両方の射の核と余核は $\mathcal T$ に入る．これで一層の場合を得る．
+$i>b$ の主張は長完全列で拡大に移る．次に濾過の中で初めて
+$\mathcal T$ に入らない層を取る．それ以前の部分は全ての $F_i$ で
+$\mathcal T$ に入るので，この層を加えた段の $F_b$ は $\mathcal T$ に入らない．
+以降も，部分加群から次の段への $F_b$ の核は，新たな層の $F_{b+1}$ の
+商である．従って最後まで $F_b$ は $\mathcal T$ に入らない．
+
+補題\ref{frg-corner}と同じ標準切断を使い，局所化せずに左 $C$ 線型な
+スペクトル系列
+\[
+           E^2_{i,j}=F_i(H_j)\quad\Longrightarrow\quad
+                      H_{i+j}(P\otimes_P^{\mathbf L}B)
+\]
+を考える．$a=\max\{j:H_j\notin\mathcal T\}$ は
+$H_0=C\twoheadrightarrow B$ と欠損の有界性から存在する．
+第二頁で $(b,a)$ の項は $\mathcal T$ に入らないが，
+$i>b$ または $j>a$ の項は全て $\mathcal T$ に入る．
+従ってこの隅の項への流入と流出の像は以後の全ての頁で $\mathcal T$ に入り，
+隅の項は極限まで $\mathcal T$ に入らない．収束先は次数零の $B$ なので
+$a=b=0$ となる．
+
+正の非零な列は有限個だから，各列を左から消すイデアルの積を取れば，
+その像は $\mathcal U$ に属し，$I$ と非零の交わりを持つ．
+左右を入れ替えた主張は反対側の標準切断による．
+\end{proof}
+
+\begin{corollary}[任意の族での平坦性]\label{if-flat}
+命題\ref{if-corner}の仮定の下で，さらに $C$ 自身は
+$B$ のイデアルを層とする有限濾過を持つとする．
+$j>0$ なら $H_j$ から $C$ への双加群射は零である．
+従ってこの閉点を持つ定理\ref{cfp-local}の任意の族で，
+相対完全性を仮定せずに各 $A_n$ の自由性が従う．
+\end{corollary}
+\begin{proof}
+非零像があれば，$C$ の濾過と交わらせて初めて非零になる段を取ると，
+その交わりは $B$ の非零イデアル $I$ に同型である．
+これを左から消す共通の零化イデアルの像を $L$ とすれば，
+$LI=0$ である．従って $(L\cap I)^2=0$ であり，
+半素性から $L\cap I=0$ を得て，命題\ref{if-corner}に反する．
+後半は補題\ref{frg-initial}を使えばよい．
+\end{proof}
+
+\begin{proof}[定理\ref{if-main}の証明]
+閉点がKoszulなら各幅が自由で，第二条件は $b_j(n)=1$ で成立する．
+第二条件から第三条件へは命題\ref{id-acc}の証明末尾の濾過を使う．
+有限直和の双部分商は，一成分ずつの濾過でさらに細分すればよい．
+第三条件を仮定すると，片側相対完全性により
+$H_j=\Tor_j^D(A,k)$ が双加群として成り立ち，欠損は
+$\operatorname{depth}D$ 以下である（命題\ref{rc-base}と
+定理\ref{cfp-local}の証明）．$C$ の双部分商にも $C$ の濾過から
+$B$ の双部分商を層とする有限濾過が入る．
+従って系\ref{if-flat}で各幅は自由であり，命題\ref{rc-base}に戻って
+閉点のKoszul性を得る．最後の主張は命題\ref{id-acc}による．
+\end{proof}
+
+例えば $C=B[t]/(t^m)$ で $t$ が中心なら，$t$ の冪による濾過の各層は
+正則双加群 $B$ である．一般の冪零拡大では，層の左右の作用がこのように
+一致するとは限らず，$B$ のイデアルによる濾過は別の条件である．
+また，系\ref{if-flat}だけから閉点のKoszul性は導いていない．
+定理\ref{if-main}は全幅を含む仮定を有限個の幅で検査できるとは述べていない．

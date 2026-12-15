@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.94。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.95。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 両側イデアルによる検出と左右の持上げ
+
+[id-acc、id-growth](../papers/sections/ideal-detection.tex) は中心変数を加える際の最高係数の議論とKrullの交叉定理を用いる。非可換環の一般的なArtin–Rees性は仮定しない。[if-corner](../papers/sections/ideal-filter.tex) は極大なイデアルの族と標準切断のスペクトル系列で証明し、Goldie性や商圏の構造定理は使用していない。[sd-depth、sd-five](../papers/sections/saturation-depth.tex) の対角分解と [cl-first](../papers/sections/common-lift.tex) の相対コバールの比較は本文内の構成に基づく。外部の分類の利用や新たな文献の先取性調査は行っていない。
 
 ## 片側の生成元と分数環
 

@@ -1,6 +1,13 @@
 # 検証範囲
 
-2026-12-15 / v0.94
+2026-12-15 / v0.95
+
+## 両側イデアルによる検出と左右の持上げ
+
+- [id-acc、id-growth](../papers/sections/ideal-detection.tex) の中心変数の次数と幅、誘導濾過からの持上げ、Krullの交叉、核と余核の次元の和を点検した。[if-corner、if-flat、if-main](../papers/sections/ideal-filter.tex) は非零交叉の極大な族の積、双部分商とその両端、正の列への左作用、流入と流出の方向、非零像を検出する層を照合した。半素性を課す環と相対完全性の使用箇所を区別した。
+- [sd-top、sd-depth、sd-five](../papers/sections/saturation-depth.tex) で最高幅の原始元の掃き出し、共通左零化イデアルの冪、分数環の各角の作用、飽和の負幅の排除と一次のExt、Euler標数を点検した。両側イデアルの検出と最高幅の議論は独立のAIによる点検も使った。[cl-first、cl-cutoff](../papers/sections/common-lift.tex) は左右のテンソル、第一失敗幅での同型、共通商の核の和、局所化、開部分の閉点での仮定を検討した。一般の生成幅上界、全対象の有限認識、形式証明、新規性の確認は未達。
+
+v0.95をルートの `latexmk papers/as-decidability.tex` で854頁に組版。PDFの4、431〜441頁の表示、SyncTeXの生成と圧縮整合性、217 TeXファイル・1789ラベルの重複と参照、変更Markdownのローカルリンク先を確認した。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。既存の旧式フォント命令の警告は残る。
 
 ## 片側の生成元と正則列による切断
 
