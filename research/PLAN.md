@@ -1,6 +1,6 @@
 # 一般次元のAS正則Z代数の有限認識と有効分類：現行研究方針
 
-2026-12-15 / v0.127（Feigin–Odesskii 楕円代数の構造とモジュライ）
+2026-12-15 / v0.128（Feigin–Odesskii 楕円代数の構造とモジュライ）
 
 ## 当面の主軸と到達基準
 
@@ -11,7 +11,9 @@
 3. **Noether 性と整域性。** 動く旗の第一段の元の正則性と任意の一次斉次元の正則性を区別する。線型加群の criticality、部分加群の有限生成性、二つの子への帰納を検討し、Chen–Liu の指定版を原典で検証する。
 4. **全候補。** 全正則点で有界巡回商が自動的に存在するか、固定次元の二項係数型で初回 bar 障害を任意に遅らせられるかを優先する。個別の比較先に限った障害は全被覆の証明か反証に直接寄与する場合にのみ追究する。
 
-**到達点と着手。** [独立稿 fo-main](../papers/fo-regularity.tex) は全点での正則性と通常の Calabi–Yau 性の証明を収録した。主稿にも [focy-constant、focy-main](../papers/sections/fo-calabi-yau.tex) を統合した。[監査範囲](VALIDATION.md) を参照。[第二稿](../papers/fo-components.tex) は例外族も含む Poisson 成分、局所階数条件からの成分移送、一般の一辺からの復元を証明する。主稿の [mft-global](../papers/sections/fo-main-components.tex) はこの成分の正則な境界まで有効分類する。全ての境界軌道の幾何学的な同定は別に残る。[第三稿](../papers/fo-domains.tex) は一般の連分数で周期積を構成し、全点での両側 Noether 性と整域性、動く旗の線型商の臨界性を証明した。次は捩れ点での PI 次数を決定する。節点での指数行列の初等因子から滑らかな全曲線に移すには、節点での十分な中心元の持ち上げと中心次元の比較を要する。有限性だけから PI 次数の特殊化不変性を仮定しない。
+**到達点と着手。** [独立稿 fo-main](../papers/fo-regularity.tex) は全点での正則性と通常の Calabi–Yau 性の証明を収録した。主稿にも [focy-constant、focy-main](../papers/sections/fo-calabi-yau.tex) を統合した。[監査範囲](VALIDATION.md) を参照。[第二稿](../papers/fo-components.tex) は例外族も含む Poisson 成分、局所階数条件からの成分移送、一般の一辺からの復元を証明する。主稿の [mft-global](../papers/sections/fo-main-components.tex) はこの成分の正則な境界まで有効分類する。全ての境界軌道の幾何学的な同定は別に残る。[第三稿](../papers/fo-domains.tex) は一般の連分数で周期積を構成し、全点での両側 Noether 性と整域性、動く旗の線型商の臨界性を証明した。全捩れ点で [PI 次数](../papers/sections/fo-pi.tex) と [中心の Hilbert 級数](../papers/sections/fo-center-series.tex) を決定した。[mft-pi](../papers/sections/fo-main-components.tex) は同じ indexed 同型類における通常の表示ごとの差を与える。
+
+**一時停止と再開点。** 依頼により三稿をそろえたこの段階で一時停止する。再開時には第一稿の全パラメータ定理を公表準備の第一候補とし、三稿の外部入力と新規性を再確認する。特に Odesskii–Feigin の中心に関する原典との重複は未確定。数学的には、節点での単項式環の表示まで一般の中心に移せるか、例外で生成次数が変わるかを見分ける。級数の一致だけで積の一致を結論しない。幾何学的な境界分類と一般次元の全候補の有限認識・有効分類も未解決。
 
 ## 長期目標と課題の選び方
 

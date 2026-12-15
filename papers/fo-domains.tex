@@ -32,7 +32,7 @@
 \DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\im}{im}
-\title{Feigin--Odesskii楕円代数の\\Noether性，整域性と周期積}
+\title{Feigin--Odesskii楕円代数の\\Noether性，整域性と中心}
 \author{}
 \date{2026年12月15日}
 \begin{document}
@@ -45,7 +45,8 @@ $k<n-1$ ならば，中心上有限となることは $\tau$ の捩れ性と同�
 それを生成元と交換するための連分数に関する帰納法である．
 有限体への特殊化により非捩れ点を扱い，
 動く旗から得られる線型加群が全て臨界であることも示す．
-周期積をパラメータ付ける完全線型系を決定し，
+周期積の完全線型系を求め，節点への特殊化により全捩れ点のPI次数と中心のHilbert級数を決定する．
+
 対称積の場合には積の非消滅を直接示す別証明を与える．
 \end{abstract}
 \section{問題と結果}
@@ -71,11 +72,23 @@ $\tau$ が捩れ点であることは同値である．
 位置を $d$ 周期で同一視した積で，これらは多項式環を生成する．
 この環の上で始点を固定した全ての長さの語の商の直和は階数
 $d^n$ の自由加群である．
+\item $D=\operatorname{ord}(\tau)<\infty$，$d=D/\gcd(n,D)$，
+$a=\gcd(n,k+1)$ とすると
+\[
+       \operatorname{PIdeg} A=
+         \frac{\gcd(n,D)}{\gcd(a,D)}\,d^{(n-a)/2}.
+\]
+また中心は正規なGorenstein整域で，標準加群は $Z(A)(-n)$ となり，
+中心のHilbert級数は定理\ref{fogn-center}の式で与えられる．
 \end{enumerate}
 \end{theorem}
 
 第一，第二項は定理\ref{fogn-all}，第三項は定理\ref{fogn-critical}，
-第四項は定理\ref{fogn-free}で示す．
+第四項は定理\ref{fogn-free}，第五項は定理\ref{fogn-pi}と\ref{fogn-center}で示す．
+最後の計算では，節点の各座標の冪を中心元に持ち上げる．
+中心上有限な両ファイバーのPI次数を比較するには，正則表現のトレースを使う．
+さらに通常のCalabi--Yau性から相対導分が内部導分であることを導き，
+各次数の中心元を形式的に持ち上げる．
 $k=n-1$ なら常に多項式環である\cite[Prop.~5.5]{CKS18}．
 $k=1$ のSklyanin代数の先行結果については\cite{TVdB96Ell}と
 \cite[\S1.2]{CKSGeom}を参照されたい．
@@ -246,6 +259,8 @@ $A/ZA$ は線型分解を持ち，その級数は $(1-z)^{r-n}$，
 \input{sections/fo-short-period}
 \input{sections/fo-all-critical}
 \input{sections/fo-period-free}
+\input{sections/fo-pi}
+\input{sections/fo-center-series}
 
 
 \section{対称積に付随する代数}

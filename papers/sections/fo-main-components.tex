@@ -41,3 +41,40 @@ indexed同型と同値である．従って表示した商からは一般に一�
 境界での有限認識をそれぞれ与える．境界上の個々の退化軌道の分類，
 または他のPoisson成分も同じ大域成分に写るかどうかの判定を，
 一般点の復元だけから結論してはいない．
+
+\subsection{一つのindexed同型類におけるPI次数}
+\label{sec:fo-indexed-pi}
+
+\begin{corollary}\label{mft-pi}
+$k<n-1$，$a=\gcd(n,k+1)$，$m=n/a$ とし，
+定理\ref{mft-torelli}と系\ref{mft-graded}を全ての持ち上げに使える
+一般の $(C,T)$ を取る．$T$ が捩れ点のとき，$d=\operatorname{ord}(T)$ とする．
+このindexed同型類を与えるFeigin--Odesskii代数の通常の次数付き同型類は
+$m^2$ 個である．そのうちPI次数が $l d^{(n-a)/2}$ となるものの個数は，
+$l\mid m$ に対して
+\[
+                \sum_{\substack{c\mid l\\ \gcd(m/c,d)=1}}
+                        \mu(l/c)c^2
+\]
+である．ここで $\mu$ はM\"obius関数である．これら以外の値は生じない．
+中心のHilbert級数はこの $l$ と $n,k,d$ で決まる．
+\end{corollary}
+\begin{proof}
+$[n]$ は有限射なので，例外集合の像を除いて全ての持ち上げを同時に扱える．
+$(C,T)$ の自己同型も恒等だけとしてよい．
+逆数側を同一視すると，通常の同型類は $u=a\tau$，$mu=T$ で指定される．
+$\operatorname{ord}(u)=dl$ と書けば $l\mid m$ で，
+定理\ref{fogn-pi}と定理\ref{fogn-center}の
+$\gcd(n,D)/\gcd(a,D)$ はこの $l$ に等しい．
+$c\mid m$ に対し $C[dc]$ 上の $[m]$ の核の位数は
+$g^2$，像は $C[dc/g]$ である．ここで $g=\gcd(m,dc)$ と置いた．
+$T$ がこの像に入る条件は $g\mid c$，すなわち
+$\gcd(m/c,d)=1$ であり，このとき $g=c$ である．
+従って位数が $dc$ を割る解を数えてM\"obius反転すればよい．
+\end{proof}
+
+特に一般の $C$ を固定し，$m$ と互いに素な十分大きい位数の $T$ を取れば，
+$l=1$ と $m$ の任意の素因数 $l$ がともに現れる．
+定理\ref{fogn-center}の第二因子では後者の合同条件で
+$u=e_0$ が除かれるので，二つの中心の級数も異なる．
+従ってPI次数と中心の級数はいずれもindexed同型だけでは決まらない．

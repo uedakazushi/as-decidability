@@ -1,0 +1,230 @@
+% !TeX root = ../fo-domains.tex
+\section{捩れ点での中心のHilbert級数}
+\label{sec:fo-center-all}
+
+\begin{theorem}\label{fogn-center}
+定理\ref{fogn-pi}と同じ仮定と記号の下で
+$m=n/a,\ e=\gcd(n,D),\ l=e/\gcd(a,D)$ とする．
+中心は正規なGorenstein整域で，標準加群は $Z(A)(-n)$ である．
+そのHilbert級数は
+\[
+ H_{Z(A)}(t)=
+ \left(\sum_{j=0}^{d-1}t^{mj}\right)^a
+ \sum_{\substack{u\in\mathbb N^n\\ \sum u_i\equiv\sum i u_i\equiv0\bmod l}}
+              t^{d\sum u_i}.
+\]
+ここで添字は $0$ から $n-1$ まで，$\mathbb N$ は零を含む．
+第二因子は原始 $l$ 乗根 $\zeta$ を一つ取って
+\[
+       \frac1{l^2}\sum_{\alpha,\beta\bmod l}
+                \prod_{i=0}^{n-1}(1-\zeta^{\alpha+i\beta}t^d)^{-1}
+\]
+とも書ける．
+\end{theorem}
+
+補題\ref{fogn-rigid}で用いた跡の議論だけでは中心の各次数の次元は分からない．
+ここでは全ての中心元を次数ごとに形式的に持ち上げる．
+滑らかなファイバーでは，通常のCalabi--Yau性が与える対称性を使う．
+
+\subsection{対称性と相対導分}
+
+\begin{proposition}\label{fogn-inner}
+$A$ を複素数上の一次生成の二項係数型AS正則整域とし，
+大域次元を $n$ とする．通常の $n$ 次元Calabi--Yau性を仮定し，
+$A$ が斉次中心多項式環 $S$ 上で有限であるとする．
+このとき $Z=Z(A)$ は正規なCohen--Macaulay整域で，
+$S$ を殺すすべての導分 $A\to A$ は内部導分である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{対称性．}
+$S$ は増大次元から $n$ 変数であり，変数の冪を取って
+全ての次数を二以上にしてよい．
+補題\ref{fogn-cm}の証明から $A$ は $S$ 上有限自由である．
+$B=A/S_+ A$ と置く．次数を一旦忘れると，双加群として
+\[
+            B\simeq \Ext_A^n(B,A)\simeq B^*
+\]
+となる．初めの同型は中心元のKoszul分解で，第二の同型は
+Calabi--Yau性による．具体的に，有限生成射影双加群による $A$ の
+有限分解 $P_\bullet$ に対し，右加群の複体
+$B\otimes_A P_\bullet$ を $A$ に双対化すると
+\[
+        \Hom_{A^e}(P_\bullet,A^e)\otimes_A B^*
+\]
+となる．ここでは双対側の左右を交換する通常の規約を使った．
+実際，これは自由双加群 $A\otimes A$ の場合に
+$\Hom_{\kk}(B,A)=A\otimes B^*$ を使う自然同型である．
+従って最高次の余核で第二の同型を得る．
+
+特に $B$ は対称代数で，対称Frobenius汎関数の最高次成分だけを
+取っても対称Frobenius汎関数である．実際，局所Frobenius代数 $B$ の
+socleは一次元で，最高次成分に等しく，各非零右イデアルと交わる．
+この斉次汎関数を斉次基底を使って $S$ 線型な斉次写像
+$\lambda:A\to S$ に持ち上げる．積と $\lambda$ の合成は
+剰余で完全なので，次数付き中山の補題と同階数性から完全である．
+従って $\lambda(xy)=\lambda(y\nu(x))$ で次数を保つ中山自己同型が定まり，
+$\nu$ は $B$ 上で恒等である．$A_1$ は $B_1$ に同型に移るので
+$\nu=1$ となる．すなわち次数移動を除き
+$\Hom_S(A,S)\simeq A$ が双加群として成り立つ．
+
+\proofstep{高さ一での整閉性．}
+$K=\operatorname{Frac}S$，$Q=A\otimes_S K$ とすると，
+$Q$ は有限次元斜体で，中心は $F=\operatorname{Frac}Z$ である．
+$S$ の高さ一の素イデアルで局所化して $R$ とし，
+$O=A\otimes_S R$ とする．$R$ は離散付値環である．
+$R$ 上有限自由な右 $O$ 加群 $L$ は射影的である．
+実際，$O$ は有限大域次元で，対称性と随伴により
+\[
+              \Ext_O^i(L,O)\simeq\Ext_R^i(L,R)=0\qquad(i>0).
+\]
+各有限生成加群に対するこの最初の同型は，
+射影分解が $R$ 上でも射影分解になることから従う．
+最短の有限生成射影分解の長さが正なら，最後の双対微分が全射となり，
+分裂させて戻すと分解を短縮できて矛盾する．
+
+$z\in F$ が $R$ 上整なら $L=O[z]$ はこのような加群である．
+両側イデアル $I=\sum_{f\in\Hom_O(L,O)}f(L)$ は $Q$ を張り，$I^2=I$ である．
+実際，分母を払えば $L$ は $O$ に入り，射影加群の双対基底を使えば
+各 $u\in L$ は $\sum u_j f_j(u)$ と書けるので，$f(u)\in I^2$ となる．
+各 $f$ は $Q$ では左乗法であるから $zf(u)=f(zu)$，従って $zI\subseteq I$ である．
+
+$M=O/I\ne0$ と仮定する．$I$ も射影的だから $M$ は長さ一の射影分解を持つ．
+最後の余核を取って
+\[
+ \Ext_O^1(M,M)\simeq M\otimes_O\Ext_O^1(M,O)
+     \simeq M\otimes_O\Ext_R^1(M,R)
+     \simeq \Ext_R^1(M,R)\ne0
+\]
+となる．実際，$MI=0$ より反変性で $I$ は最後の左加群を零化し，
+$M$ は $R$ 上非零有限長である．一方 $I^2=I$ より
+$\Hom_O(I,M)=0$ であって矛盾する．従って $I=O$，$z\in O$ である．
+これで $Z(O)$ は $F$ での $R$ の整閉包と分かった．
+$A$ は $S$ 上自由なので，このような $O$ 全ての交叉は $A$ である．
+従って $Z$ は $F$ における $S$ の整閉包である．
+
+\proofstep{局所的な内部導分の貼り合わせ．}
+$Q$ の $F$ 上の左正則表現のトレースを次元で割って $\rho$ とする．
+$A$ の元は $S$ 上整であり，その固有値も整だから $\rho(A)\subseteq Z$．
+$\rho$ は $Z$ 上恒等なので $Z$ は $S$ 上有限射影的であり，
+特にCohen--Macaulayである．
+
+上記の局所化で $U=Z(O)$ と置く．有限拡大体 $F$ での整閉包なので，
+$U$ は半局所Dedekind整域である．従って有限無捩れ加群は自由で，
+$\Hom_R(U,R)$ は $U$ 上階数一である．ゆえに
+\[
+ \Hom_U(O,U)\simeq\Hom_U(O,\Hom_R(U,R))
+              \simeq\Hom_R(O,R)\simeq O
+\]
+が双加群として成り立つ．従って
+$O^\vee=\{x\in Q:\rho(xO)\subseteq U\}$ は $cO$ の形である．
+実際，$\rho$ の積対合は $F$ 上非退化で，双加群同型での一の像 $c$ は
+$O$ と可換だから $F^\times$ に入る．
+$c=\rho(c)\in U$，また $1\in O^\vee$ より $c^{-1}\in U$ である．
+よって $O^\vee=O$ であり，正規化前の正則表現のトレースでも完全対合を得る．
+
+$S$ を殺す導分 $\partial$ は $K$ 線型に $Q$ に延び，$F$ を保ち，
+$F/K$ の分離性により $F$ を殺す．また $\partial O\subseteq O$ である．
+正規化前のトレースに関する $O$ の双対基底 $u_i,v_i$ について
+\[
+              \sum_i u_i v_i=1,\qquad
+              \sum_i x u_i\otimes v_i=\sum_i u_i\otimes v_i x
+                      \quad(x\in O)
+\]
+である．これは分裂体に移して行列単位で直ちに確認できる．
+第二式の第二因子に $\partial$ を掛けて積を取ると，
+$w=\sum_i u_i\partial(v_i)\in O$ に対して $\partial x=xw-wx$ となる．
+$w$ を $w-\rho(w)$ に替えれば，これは $Q$ において跡零という条件で
+一意となる．従って全ての高さ一で同じ元を取ることができ，
+その元は $A$ に属する．
+\end{proof}
+
+\subsection{中心元の持ち上げと格子点の計数}
+
+\begin{lemma}\label{fogn-lift-center}
+補題\ref{fogn-rigid}の状況で，斉次中心元の持ち上げられる集合があり，
+その集合を零に送る $A_0$ の導分が全て内部導分であるとする．
+このとき $A_0$ と $\mathcal A\otimes_R K$ の中心のHilbert級数は等しい．
+\end{lemma}
+\begin{proof}
+次数 $b$ の中心元の代表 $y\in\mathcal A_b$ が $t^j$ を法として
+中心元になっているとする．$j\ge1$ のとき
+\[
+                 \bar x\longmapsto t^{-j}[y,x]\bmod t
+\]
+は代表 $x$ によらない $A_0$ の次数 $b$ の導分で，
+持ち上がる中心元を全て零に送る．従ってこれはある次数 $b$ の元
+$\bar w$ による $[\bar w,-]$ に等しい．実際，内部導分を与える元の
+次数 $b$ の成分だけ取ればよい．$y$ を $y-t^jw$ に替えれば一段進む．
+よって特殊ファイバーのこの次数の中心の基底が完備化上で中心に持ち上がる．
+各生成元との交換を並べた行列の核を考えれば，その基底は完備化の商体上で
+独立であり，逆向きの次元不等式は行列の階数の特殊化から従う．
+体の拡大で階数は変わらないから主張を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{fogn-center}の証明]
+まず滑らかなファイバーで，定理\ref{fogn-all}と
+\cite[定理7.2]{FOReg}により命題\ref{fogn-inner}が適用できる．
+特に $Z$ は正規かつCohen--Macaulayである．$d>1$ の場合には
+補題\ref{fogn-rigid}の適用時に持ち上げた多項式環を $S$ として，
+補題\ref{fogn-lift-center}の仮定も満たされる．
+
+\proofstep{節点の導分．}
+$d>1$ とし，節点で $x_i^{D^2}$ を殺す導分を取る．
+補題\ref{fogn-cusp-center}により，これらは持ち上がる中心元である．
+これらを逆にして量子トーラスに移り，導分を $\ZZ^n$ 次数に分解する．
+有限個の生成元の像から，非零成分は有限個である．
+次数 $v$ の成分を $\partial$ とし，順序付き単項式を $X^u$ と書く．
+$\partial(X^u)=c(u) X^v X^u$，
+$X^u X^v=\chi(u)X^v X^u$ と置けば，
+\[
+               c(u+w)=c(u)+\chi(u)c(w).
+\]
+$\chi=1$ なら $c$ は加法的で $D^2e_i$ の全てで零だから零である．
+それ以外では，$u,w$ を入れ替えて比較すれば
+$c(u)=c_0(1-\chi(u))$，すなわち $\partial=[c_0 X^v,-]$ となる．
+非零成分で $v_j<0$ なら，$i\ne j$ に対し $\partial(x_i)$ が
+負の指数を持たないことから $\chi(e_i)=1$ が必要である．
+$\Gamma\boldsymbol{1}=0$ より $\chi(\boldsymbol{1})=1$ なので，
+$\chi(e_j)=1$ も従い矛盾する．よって $X^v$ はもとの環の元である．
+
+これで節点でも補題\ref{fogn-lift-center}を適用できる．
+各次数で交換を並べた行列は上半平面上の束の正則写像であるから，
+各階数条件の小行列式に恒等定理を用いれば，
+補題\ref{fogn-pi-transfer}と同様に，各点の芽の商体上の核次元は
+節点の芽の商体上のものと一致する．従って滑らかな全てのファイバーと
+節点の中心の級数が一致する．$d=1$ の場合には式\eqref{fogn-skew}を
+そのまま使える．
+
+\proofstep{中心の級数．}
+節点では $\Gamma v\equiv0\bmod D$ となる $v\in\mathbb N^n$ を数えればよい．
+定理\ref{fogn-pi}の証明の $\vartheta_i$ を掛ければ
+$v_i\equiv v_{i+s}\bmod d$ である．
+従って $0\le b_j<d$，$u_i\ge0$ によって
+\[
+                      v_i=b_{[i]_a}+d u_i
+\]
+と一意に書ける．軌道ごとに定数のベクトルは $\Gamma$ の核に入るので，
+残る条件は $\Gamma u\equiv0\bmod e$ である．
+$e\mid n$ だから $\Gamma_{ij}\equiv-(k+1)(j-i)\bmod e$ より，
+これは $\sum u_i$ と $\sum i u_i$ がともに $l$ の倍数という条件である．
+$k=n-1$ の場合も $a=n$，$l=1$ とすれば全ての指数が許される．
+各軌道が $m$ 個の点を持つことから主張の級数が得られ，
+第二の表示は二つの合同条件に指標の直交性を使えば従う．
+
+\proofstep{標準加群．}
+各指数を $D$ で割った余りで整理すると
+\[
+ H_Z(t)=\frac{\displaystyle
+    \sum_{0\le v_i<D,\ \Gamma v\equiv0\bmod D} t^{\sum v_i}}
+                    {(1-t^D)^n}.
+\]
+$v\mapsto(D-1)\boldsymbol{1}-v$ で分子は回文となるので
+$H_Z(t^{-1})=(-1)^n t^n H_Z(t)$ である．
+斉次多項式部分環 $S$ の変数の次数の和を $b$ とする．
+$Z$ は $S$ 上次数付き自由であり，標準加群
+$\omega_Z=\Hom_S(Z,S(-b))$ の級数は自由基底を双対化すると
+$(-1)^n H_Z(t^{-1})=t^nH_Z(t)$ となる．
+$\omega_Z$ は分数体上の双対に埋め込まれるから $Z$ 上無捩れで，
+次数 $n$ の非零元で $Z(-n)$ が単射で入る．級数比較により同型である．
+\end{proof}

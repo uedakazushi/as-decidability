@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.127}
+\date{2026年12月15日\quad v0.128}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -1971,7 +1971,9 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 $k<n-1$ なら中心上有限性と標点の捩れ性が同値である
 （定理\ref{fogn-all}）．動く旗の線型商は臨界である
 （定理\ref{fogn-critical}）．周期積の完全線型系と自由性を
-定理\ref{fogn-free}に示す．
+定理\ref{fogn-free}に示す．定理\ref{fogn-pi}は節点の交換行列から
+全ての捩れ点でのPI次数を決定する．定理\ref{fogn-center}は
+これらの点で中心のHilbert級数を求め，その正規性とGorenstein性を示す．
 $n=2k+1,\ k\ge2$ では，対称積上の直接の別証明も与える
 （定理\ref{fosd-main}，\ref{foss-main}，\ref{fosn-critical}）．
 \end{enumerate}
@@ -2002,6 +2004,8 @@ $n=2k+1,\ k\ge2$ では，対称積上の直接の別証明も与える
 \input{sections/fo-short-period}
 \input{sections/fo-all-critical}
 \input{sections/fo-period-free}
+\input{sections/fo-pi}
+\input{sections/fo-center-series}
 
 \section{対称積の場合の積と中心}
 \input{sections/fo-symmetric-domain}

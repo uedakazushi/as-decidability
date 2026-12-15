@@ -1,12 +1,12 @@
 # 原稿と組版
 
-2026-12-15 / v0.127
+2026-12-15 / v0.128
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
-## 零因子と片側イデアル
+## Noether 性、整域性と中心
 
-[fo-domains.tex](fo-domains.tex) は第三稿。`latexmk papers/fo-domains.tex` で組版する。全点正則性と旗の分割は第一稿の固定版 FOReg を引用する。第二稿への依存はない。主定理 fodom-main に対して、fogn-all で全点の両側 Noether 性・整域性、fogn-critical で旗の臨界性、fogn-free で周期積の完全線型系と自由性を示す。第三稿と主稿は証明を共有する。対称積のグラフによる直接の別証明も残した。
+[fo-domains.tex](fo-domains.tex) は第三稿。`latexmk papers/fo-domains.tex` で組版する。全点正則性と旗の分割は第一稿の固定版 FOReg を引用する。第二稿への依存はない。主定理 fodom-main に対して、fogn-all で全点の両側 Noether 性・整域性、fogn-critical で旗の臨界性、fogn-free で周期積の完全線型系と自由性を示す。fogn-pi、fogn-center は全捩れ点の PI 次数と中心の Hilbert 級数を決める。第三稿と主稿は証明を共有する。主稿ではさらに第二稿の復元定理と合わせ、mft-pi で同じ indexed 同型類の上での値の分布を求める。対称積のグラフによる直接の別証明も残した。
 
 ## 楕円族の既約成分と復元
 
