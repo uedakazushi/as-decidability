@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.112。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.113。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## barの切断と係数の捩れの交叉
+
+[br-split、br-variation、br-klein](../papers/sections/bar-retract.tex) は標準のbarの積を使い、内部で指定幅をまたぐ隣接積の核に制限して、特殊化の一例に全欠損の非消滅を与える。比較すべき点はこの制限と有界欠損による相対完全性の排除。入力は本稿の kst-first-obstruction、kod-free-corner、kas-exact-as-locus。[ds-window](../papers/sections/derived-specialization.tex) は離散付値環上の長さの計算で、係数が平坦でない加群同士の通常のテンソル積を扱う。一般の交叉多重度定理を引用していない。いずれも先行結果との網羅照合は未実施。
 
 ## 最小双加群分解と固定族での級数
 

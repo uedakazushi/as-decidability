@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.112
+2026-12-15 / v0.113
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -89,6 +89,8 @@
 | 固定族の自己拡大代数と級数 | [fir-product、fir-witness、fir-series](sections/first-relations.tex) | 片側の自由性から積を決定。非二項係数型の同一の族で有限生成性と二つの級数の有理性・代数性・D有限性がそれぞれ $\Sigma^0_2$ 完全 |
 | 候補複体の持上げ | [最小分解とBetti数](sections/lifted-classes.tex) の lv-compute、lv-free、lv-gap、lv-high、lv-betti、lv-test | 巡回頂点で第三段からの有限性に帰着。持上げの下で各段のBetti数を制御。全幅の持上げと増大条件の有効化は未完 |
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
+| 係数の捩れと短い区間 | [ds-window、ds-distance](sections/derived-specialization.tex) | 標準経路次元と頂点環とのTorの条件から、片側の有限区間だけで通常のテンソル積の非消滅。相殺を許す五次元の初回剰余類の制約 |
+| barサイクルの連結 | [br-split、br-variation、br-klein](sections/bar-retract.tex) | 指定幅で切れないサイクルと自由代数への分裂全射。第五点で正則点の閉包上の欠損の有界性を反証 |
 | 相対完全性なしの特殊化 | [ds-flat、ds-cube、ds-reduced、ds-outer、ds-goldie、ds-top、ds-pair、ds-dimension、ds-intersection、ds-indexed](sections/derived-specialization.tex) | 導来商による経路次元の保持、二重導分の内性、最短の二つの障害と係数の捩れ。通常表示と周期表示の接続条件を区別。 |
 | 動く旗による認識 | [fr-cubic、fr-binomial、fr-effective、fr-scalar](sections/flag-recognition.tex) | 射影した二次関係を旗の間で動かすときの三次判定と行列の段差の限界 |
 | スカラーの旗の特殊化 | [fl-main、fl-grade、fl-recognize](sections/flag-limits.tex)、[fl-product、fl-gap](sections/flag-products.tex) | 閉条件の反復、巡回加群のgrade、因子を加える操作、全増大次元の線型商があっても旗の極限に入らない例 |
