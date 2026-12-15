@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.113}
+\date{2026年12月15日\quad v0.114}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -399,6 +399,9 @@ $\Sigma^0_2$ 完全になる（定理\ref{cyd-smooth}）．
 初回直前で切ると，増大の仮定なしで，非対角Torに隣接する二段を許さない範囲の
 有限認識を得る（系\ref{cyd-cutoff}，\ref{fir-gap}）．初回が十分遅ければ
 次段の生成元が短い区間内に必要である（定理\ref{fir-successor}）．
+初回未満の積が零因子を持たない場合などには，次段で本数が真に増える．
+隣接する二段を許した有界階数の範囲まで有限認識が及ぶ
+（定理\ref{pk-moments}，系\ref{pk-cutoff}）．
 二項係数型の外では，固定族で自己拡大代数の有限生成性と級数のD有限性も
 同じ $\Sigma^0_2$ 完全集合を与える（定理\ref{fir-series}）．
 
@@ -1826,6 +1829,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/central-fp-test}
 \input{sections/lifted-classes}
 \input{sections/first-relations}
+\input{sections/packed-cuts}
 \input{sections/normal-annihilator}
 \input{sections/parameter-socle}
 \input{sections/top-projection}
