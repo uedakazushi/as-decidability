@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.116}
+\date{2026年12月15日\quad v0.117}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -259,6 +259,8 @@ $d\ge8$ が必要である
 片側ごとに頂点環とのTorが第二段以上で消えるなら，
 最初の幅同士を結ぶ距離 $l$ が $3l\le d-2$ を満たすだけで
 捩れ指数を問わず通常の積が非零になる（定理\ref{ds-tail}）．
+両側の生成元を組み合わせると，五次元の半素かつ欠損二以下の場合に
+残る初回幅は五を法として一である（系\ref{ds-five}，\ref{ds-two-residues}）．
 
 別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
 持つとする．片側相対完全性の下では，正の欠損を持つ列が同じ片側で
@@ -408,6 +410,9 @@ $\Sigma^0_2$ 完全になる（定理\ref{cyd-smooth}）．
 周期表示で六本の最短の配置が正則点の閉包にあれば，短い積の仮定の下，
 初回で生じる経路を同じ側の二文字が消す（系\ref{pk-neighbour}，
 命題\ref{pk-side}）．
+各頂点に一本まで許す場合にも，初回の近くでの生成幅と短い積に仮定を置き，
+二文字ずつの空間の間の三次関係を導く．さらに次の段までの本数と幅差を制限すると，
+二次関係に階数二以下の非零元がない場合に全周期で四次の交わりが現れる（定理\ref{sj-short}，\ref{sj-period}）．
 二項係数型の外では，固定族で自己拡大代数の有限生成性と級数のD有限性も
 同じ $\Sigma^0_2$ 完全集合を与える（定理\ref{fir-series}）．
 
@@ -1836,6 +1841,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/lifted-classes}
 \input{sections/first-relations}
 \input{sections/packed-cuts}
+\input{sections/simultaneous-jumps}
 \input{sections/normal-annihilator}
 \input{sections/parameter-socle}
 \input{sections/top-projection}

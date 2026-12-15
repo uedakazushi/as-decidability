@@ -667,16 +667,47 @@ $5|G_1-G_0|\le G_2$ と $3G_2\le G_0+G_1$ になり，比の範囲が従う．
 \end{proof}
 
 
+\begin{proposition}[両側の生成元の間の経路]\label{ds-both}
+定理\ref{ds-tail}と同じ通常の積の消滅を仮定し，
+$V$ の本数を $G'_j,R'_j$ とする．$i+j+h=l$，$i,j,h\ge0$ について
+\[
+ G_i G'_j c_h\ \le\
+ \sum_{b=1}^h c_{h-b}\big((G_{i+b}+R_{i+b})G'_j+
+                           G_i(G'_{j+b}+R'_{j+b})\big).
+\]
+特に $G_iG'_{l-i}=0$ である．
+\end{proposition}
+\begin{proof}
+$U/tU$ と $V/tV$ には最小分解の最初の二項を $t$ で割った自由表示を使える．
+二つの第零項の $C$ 上のテンソル積から，両側の関係の像を割れば
+$(U/tU)\otimes_C(V/tV)$ になる．生成幅 $i,j$ の対の直和因子に
+射影すると，その間に入る経路の幅は $h$ である．
+一方からの関係のうち，寄与するのはその側の生成幅より正の幅差 $b$ を持ち，
+他方の生成幅は固定した項だけである．従って関係の像の次元の和を
+上から抑えれば主張を得る．
+\end{proof}
+
+\begin{corollary}[五次元での距離三の排除]\label{ds-five}
+$d\ge5$，$l\le3$ なら $(U\otimes_A V)_{a+b+l}\ne0$ である．
+\end{corollary}
+\begin{proof}
+定理\ref{ds-tail}と系\ref{ds-ratios}から残るのは $d=5,l=3$ だけである．
+消滅を仮定すれば両側で $G_1,G'_1>0$ だから，命題\ref{ds-both}の
+$h=0$ から $G_2=G'_2=0$ となる．系\ref{ds-ratios}に戻ると
+$G_1=G_0$，$G'_1=G'_0$ である．すると $R_2\le 2G_1$，
+$R'_2\le 2G'_1$ となるが，同じ命題で $i=j=h=1$ を取ると
+$5G_1G'_1\le4G_1G'_1$ となり矛盾する．
+\end{proof}
+
 \subsubsection{基本因子の指数を指定しない交叉}
 
 \begin{theorem}[短い距離での導来交叉]\label{ds-three}
 定理\ref{ds-window}の加群と経路次元の仮定の下で $l\le2$ とする．
-または $l=3$，$d\ge5$ で，$U,V$ の少なくとも一方がその最小幅の
-一つ上で新しい生成元を持たないとする．基本因子の指数に条件を置かず
+または $l=3$，$d\ge5$ とする．基本因子の指数に条件を置かず
 $U\otimes_A^{\mathbf L} V\ne0$ である．
 \end{theorem}
 \begin{proof}
-$l=3$ は系\ref{ds-ratios}から従う．$l\le2$ の場合は $d=3$ も含めて示す．
+$l=3$ は系\ref{ds-five}から従う．$l\le2$ の場合は $d=3$ も含めて示す．
 $M_U=U/tU$，$N_U=U[t]$，$Z_U=U\otimes_D^{\mathbf L}k$ とし，
 幅をそれぞれ最小幅から数える．
 
@@ -709,14 +740,16 @@ $[z^l](1-z)^d h_U h_V\le0$ となり，定理\ref{ds-window}の証明に反す�
 
 \end{proof}
 
-\begin{corollary}[五次元の初回の二通り]\label{ds-two-residues}
-系\ref{ds-distance}の五次元で閉点が非Koszulなら，どの行と列の組でも
-最小幅同士の距離は三以上である．初回幅 $w$ は五を法として一か二となる．
-二なら初回成分に対応する行と列の両方で，幅 $w$ と $w+1$ の生成元数の比は
-$7/8$ 以上 $8/7$ 以下であり，幅 $w+3$ に新しい生成元はない．
+\begin{corollary}[五次元に残る初回と最小幅の頂点]\label{ds-two-residues}
+系\ref{ds-distance}の五次元で周期五とする．閉点が非Koszulなら
+初回幅 $w$ は五を法として一である．全ての非零な行の最小幅での終点は
+同じ一頂点，非零な列の最小幅での始点も同じ一頂点である．
+特に初回に寄与する始点も一つしかない．
 \end{corollary}
 \begin{proof}
 系\ref{ds-distance}の証明のTor消滅と自己導来積の消滅を使う．
-初回成分の始点の行と終点の列では距離は $-w$ の五を法とする剰余である．
-定理\ref{ds-three}と系\ref{ds-ratios}を適用すればよい．
+どの非零な行と非零な列の組でも最小幅の間の距離は
+系\ref{ds-five}により四なので，一方を固定して他方を動かせば
+頂点の主張が従う．初回成分の始点の行と終点の列では距離は
+$-w$ の五を法とする剰余である．
 \end{proof}

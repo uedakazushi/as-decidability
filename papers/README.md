@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.116
+2026-12-15 / v0.117
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -88,11 +88,12 @@
 | 初回の非対角類と次段 | [cyd-window、cyd-cutoff](sections/cyclic-decision.tex)、[fir-cut、fir-successor、fir-gap](sections/first-relations.tex) | 初回幅未満の両側で切断し、符号の相殺を許して隣接段に必要な生成元数を下から評価。隣接段を許さない範囲の有限認識 |
 | 初回より短い積からの制限 | [pk-paths、pk-bound、pk-moments、pk-cutoff](sections/packed-cuts.tex) | 両側から完全な部分複体を入れ、第一ホモロジーに戻る核も制限する。短い積の仮定の下で隣接二段の有界階数まで認識。[整数検算](../code/verify_packed_cuts.py)。 |
 | 初回で変わる経路次元 | [pk-jump、pk-neighbour、pk-side、pk-family](sections/packed-cuts.tex) | 正則点の閉包で標準次元の商への核を延長。六本の最短の配置で二本の関係の向きを揃える。 |
+| 複数頂点の同時の初回 | [sj-short、sj-period、sj-test](sections/simultaneous-jumps.tex) | 最小捩れ指数を取る頂点に制限し、両側に共通な三次関係と四次の交わりを得る。[検算](../code/verify_simultaneous_jumps.py)。 |
 | 固定族の自己拡大代数と級数 | [fir-product、fir-witness、fir-series](sections/first-relations.tex) | 片側の自由性から積を決定。非二項係数型の同一の族で有限生成性と二つの級数の有理性・代数性・D有限性がそれぞれ $\Sigma^0_2$ 完全 |
 | 候補複体の持上げ | [最小分解とBetti数](sections/lifted-classes.tex) の lv-compute、lv-free、lv-gap、lv-high、lv-betti、lv-test | 巡回頂点で第三段からの有限性に帰着。持上げの下で各段のBetti数を制御。全幅の持上げと増大条件の有効化は未完 |
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
 | 終端への射影と通常の積 | [ds-tail、ds-ratios](sections/derived-specialization.tex) | 生成幅の大きい項を残し、距離と最小生成元数に関する有理線型不等式を得る。[整数検算](../code/verify_tor_tails.py)。 |
-| 導来積と基本因子の混在 | [ds-three、ds-two-residues](sections/derived-specialization.tex) | 距離二までは指数の仮定なし。距離三では次の生成幅に条件を置く。 |
+| 導来積と基本因子の混在 | [ds-three、ds-both、ds-five、ds-two-residues](sections/derived-specialization.tex) | 距離二までは指数の仮定なし。五次元以上では距離三も通常の積が非零。 |
 | 係数の捩れと短い区間 | [ds-window、ds-distance](sections/derived-specialization.tex) | 標準経路次元と頂点環とのTorの条件から、片側の有限区間だけで通常のテンソル積の非消滅。相殺を許す五次元の初回剰余類の制約 |
 | barサイクルの連結 | [br-split、br-variation、br-klein](sections/bar-retract.tex) | 指定幅で切れないサイクルと自由代数への分裂全射。第五点で正則点の閉包上の欠損の有界性を反証 |
 | 相対完全性なしの特殊化 | [ds-flat、ds-cube、ds-reduced、ds-outer、ds-goldie、ds-top、ds-pair、ds-dimension、ds-intersection、ds-indexed](sections/derived-specialization.tex) | 導来商による経路次元の保持、二重導分の内性、最短の二つの障害と係数の捩れ。通常表示と周期表示の接続条件を区別。 |
