@@ -1,6 +1,12 @@
 # 検証範囲
 
-2026-12-15 / v0.106
+2026-12-15 / v0.107
+
+## 二次関係からの一段の比較と周期を課さない列
+
+- [oa-detect、oa-main](../papers/sections/one-step-action.tex) で左Koszul複体の第一段、最小表示の正シフトと初回障害、幅を制限した場合の核の生成、左右の射影性と最終Torの生存、零段を除いた複体の有限検査を照合した。[oa-top、oa-transfer、oa-moving](../papers/sections/one-step-action.tex) では先頭からの部分積の単射、シフトした直和への写像と微分、np-path への入力の有限性を点検。oa-bounds の巡回部分、oa-clifford でのスカラーの排除、oa-neighbors の二方向の核と必要な幅の差も確認。
+- [oa-elliptic](../papers/sections/one-step-action.tex) で直線束の次数、評価の核の行列式、両方向の可算除外、分数体での次数の保持と pme-bounded の適用、$g$ の冪による各層の増大、標準交代式と斉次イデアルの余次元を点検した。既存の三次元Sklyaninの構造定理を用いる。oa-detect、oa-main、oa-top、oa-moving、oa-elliptic の検討には他のAIによる独立点検を含む。改訂後の全依存の独立査読、専門家査読・形式証明・新規性確認は未了。
+- [検算](../code/verify_one_step_action.py) を `python3 -B code/verify_one_step_action.py` で実行。$\mathbb F_{1009}$ 上の24組で $m=16$、一文字の階数32、部分積48、二文字の積16、核成分との組48、最高次の核成分16、前後それぞれの係数行列の階数80を確認した。この検算は楕円例の無限列の存在や一般の全被覆を検査するものではない。
 
 ## 片側有限作用と比較先を動かす族
 

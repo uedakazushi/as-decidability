@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.106}
+\date{2026年12月15日\quad v0.107}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -314,6 +314,10 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 また非可換な有限群を含む反復した捩りについて，楕円代数への退化と
 量子多項式環の軌道和の閉包で有限認識が得られる
 （定理\ref{cc-compact}，\ref{cc-torus}）．
+一つ低い大域次元に一文字の全射で比較できれば，二文字の条件で
+各幅の検査を上の次元に移せる．周期を課さない比較の存在も有効に判定でき，
+全ての周期を外れる楕円例にも届く
+（定理\ref{oa-main}，\ref{oa-top}，\ref{oa-moving}，\ref{oa-elliptic}）．
 さらに全正則点を覆う有界巡回商の上界には
 $2^{d/2-O(\sqrt d)}$ が必要となる（系\ref{mb-uniform}）．
 また全候補の軌道関係の閉包で両端の有限bar条件から
@@ -1877,6 +1881,7 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/clifford-bounds}
 \input{sections/finite-action}
 \input{sections/compact-comparisons}
+\input{sections/one-step-action}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}

@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.106
+2026-12-15 / v0.107
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -89,6 +89,7 @@
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
 | 動く旗による認識 | [fr-cubic、fr-binomial、fr-effective、fr-scalar](sections/flag-recognition.tex) | 射影した二次関係を旗の間で動かすときの三次判定と行列の段差の限界 |
 | スカラーの旗の特殊化 | [fl-main、fl-grade、fl-recognize](sections/flag-limits.tex)、[fl-product、fl-gap](sections/flag-products.tex) | 閉条件の反復、巡回加群のgrade、因子を加える操作、全増大次元の線型商があっても旗の極限に入らない例 |
+| 一つ低い大域次元への比較 | [oa-detect、oa-main、oa-top、oa-moving、oa-bounds、oa-neighbors](sections/one-step-action.tex) | 二文字での移送、周期なしの有効判定と両隣の復元。oa-clifford、oa-elliptic はスカラーや全有限周期との差を与える。[厳密検算](../code/verify_one_step_action.py) |
 | 片側有限な作用 | [fa-main、fa-quantum、fa-points、fa-weyl、fa-outside、fa-size、fa-twist](sections/finite-action.tex) | 商の級数と有限幅の検査。量子多項式環の全重みでの限界と基礎環の変更。[厳密検算](../code/verify_finite_action.py) |
 | 反復した捩りと閉包 | [cc-step、cc-compact、cc-order、cc-torus](sections/compact-comparisons.tex) | 有限群のリストを入力。曲線ごとの退化の閉包と非固有な族での軌道和の閉包を区別。 |
 | 行列係数と有限判定 | [mt-main、mt-ci、mt-size、mt-pi](sections/matrix-transfer.tex)、[mb-main、mb-uniform](sections/clifford-bounds.tex) | 最高次での比較と全幅の移送、Clifford代数の適用、行列サイズと有界巡回商の下界。[検算](../code/verify_matrix_transfer.py) |
