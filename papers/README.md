@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.98
+2026-12-15 / v0.99
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -87,6 +87,8 @@
 | 片側の消滅区間 | [局所コホモロジーの有限切断](sections/one-gap.tex) の og-main、og-split、og-finite、og-linear、og-one | 両側有限性を除いた剛性。片側の消滅区間が強制する欠損の増加と出現幅。最初の幅の上界は残る |
 | 候補複体の持上げ | [最小分解とBetti数](sections/lifted-classes.tex) の lv-compute、lv-free、lv-gap、lv-high、lv-betti、lv-test | 巡回頂点で第三段からの有限性に帰着。持上げの下で各段のBetti数を制御。全幅の持上げと増大条件の有効化は未完 |
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
+| 再帰の幾何学的必要条件 | [有界な巡回商](sections/bounded-points.tex) の bp-closed、bp-uniform、[最終定数](sections/constant-tails.tex) の ctai-linear、ctai-window、ctai-family、ctai-recursion | 閉包全体の一様上界、一定次元の加群の有限延長と再帰 |
+| 表示の有界性と障害 | [純加群](sections/pure-bound.tex) の pb-pure、pb-eval、pb-acc、pb-rank、pb-small、[非有界な枝](sections/unbounded-branches.tex) の ub-tree、ub-root | 二重Extによる制御、最高位の多重度の条件、有限個の級数だけでは不足する例 |
 | 右正則加群からの認識 | [正移動による補正](sections/projective-recursion.tex) の psr-main、psr-short | 右Noetherな正則点では右正則加群の再帰だけでよい。一般には型の有限段のTorの上界を使う |
 | 再帰が必要とする降鎖と移送 | [降鎖](sections/recursive-chains.tex) の rc-equal、rc-descent、rc-chains、rc-regular、[片側の余核](sections/recursive-transfer.tex) の rt-count、rt-tail、rt-transfer、rt-syz、rt-stable | 各極位数の部分商と降鎖、三頂点への移送と正移動の追加 |
 | 三頂点と生成本数 | [両端の余核](sections/balanced-endpoints.tex) の bep-delta、bep-algebra、[加群の族](sections/module-recursion.tex) の mr-exact、mr-search、mr-critical | 可構成な族による再帰を列挙する。全対象の被覆は未証明 |

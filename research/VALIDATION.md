@@ -1,6 +1,13 @@
 # 検証範囲
 
-2026-12-15 / v0.98
+2026-12-15 / v0.99
+
+## 巡回商と有界性
+
+- [bp-closed、bp-uniform](../papers/sections/bounded-points.tex) は二次関係の族、切断の延長、相対閉性、正則点に会う成分での非可算性、最大の無限次元商の取り方を点検した。[ctai-linear〜ctai-recursion](../papers/sections/constant-tails.tex) の左加群の有限生成性、最高対合での転置、右端より一つ先の検査を使う段、切断商の一意延長は独立のAI点検も行った。
+- [pb-pure〜pb-small](../papers/sections/pure-bound.tex) は二重Extの辺写像、層別化、超積の体と係数、最高位と次位の係数、有限段の部分加群と極限の比較を確認。[ub-tree、ub-root](../papers/sections/unbounded-branches.tex) の二つの移動、分母、四変数環での部分商、周期への移送を点検した。全正則点での有界巡回商、形式証明、新規性は未確定。
+
+v0.99をルートの `latexmk papers/as-decidability.tex` で901頁に組版。PDFの4、469〜479頁の表示、SyncTeX、組版対象の232 TeXファイル・1869ラベルと参照、変更Markdownのローカルリンク先を確認した。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。既存の旧式フォント命令の警告は残る。
 
 ## 右正則加群の再帰と初回幅での補正
 
