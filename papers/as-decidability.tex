@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.101}
+\date{2026年12月15日\quad v0.102}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -293,13 +293,21 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 動く旗に沿う右完全列の単射性は三次で認識できる（定理\ref{fr-cubic}）．
 奇数 $m\ge3$，$d=m^2$ で行列の旗がスカラーの旗より真に広い範囲を認識し，
 その最小の段差と有界巡回商の最小上界はともに $m$ となる例がある．
-この族の与える既約成分では，多安定点を全て認識し分類できる
-（定理\ref{ft-minimal}，\ref{ft-component}，\ref{ft-boundary}）．
+この族の与える既約成分では，多安定点を決定し，境界を含む全候補を
+有限認識できる（定理\ref{ft-minimal}，\ref{ft-component}，
+\ref{ft-boundary}，\ref{fts-main}）．一般の量子多項式環の全ての
+アーベル群による捩りの軌道和の閉包でも有限認識ができる．
+任意の認識域には一回の捩りを同じ判定次数で加えられる
+（定理\ref{fta-all}，\ref{tu-all}）．
+また全候補の軌道関係の閉包で両端の有限bar条件から
+不変式を比較する一様な幅を与える（定理\ref{psep-main}）．
 また三次判定を使い，任意の互いに素な $n>k\ge1$，複素楕円曲線 $C$，
 全ての $\tau\in C$ でFeigin--Odesskii代数 $Q_{n,k}(C,\tau)$ の
 二項係数型AS正則性を示す．曲線を動かした全族のindexed同型類を
 次元二以下の有効可構成集合で表示し，$n=2k+1$ では対称積への商の
 核の最小分解を求める（定理\ref{fop-main}，\ref{fom-moduli}，\ref{fog-linear}）．
+固定曲線上のこの族に退化する候補の閉包でも，曲線によらない
+有限幅で正則性を認識できる（定理\ref{fose-main}）．
 同じ正則点で，認識用の加群にはこの証明書があっても，一般の斉次元で
 割った巡回加群にはない例を与える（定理\ref{orc-main}，命題\ref{orc-positive}）．
 また，半素商の分数環の単純成分が自己同型で置換される場合に，
@@ -1663,6 +1671,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/mixed-relations}
 \input{sections/poisson-symmetries}
 \input{sections/path-valuations}
+\input{sections/path-separation}
 \input{sections/color-cutoff}
 \input{sections/isolated-extension}
 \input{sections/isolated-connected}
@@ -1823,6 +1832,7 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/fo-general}
 \input{sections/fo-pairing}
 \input{sections/fo-moduli}
+\input{sections/fo-separation}
 \input{sections/fo-flags}
 \input{sections/fo-socle}
 \input{sections/fo-determinant}
@@ -1832,6 +1842,9 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/flag-twist}
 \input{sections/flag-component}
 \input{sections/flag-boundary}
+\input{sections/flag-specialization}
+\input{sections/flag-abelian}
+\input{sections/twist-universal}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}

@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.101
+2026-12-15 / v0.102
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -88,7 +88,9 @@
 | 候補複体の持上げ | [最小分解とBetti数](sections/lifted-classes.tex) の lv-compute、lv-free、lv-gap、lv-high、lv-betti、lv-test | 巡回頂点で第三段からの有限性に帰着。持上げの下で各段のBetti数を制御。全幅の持上げと増大条件の有効化は未完 |
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
 | 動く旗による認識 | [fr-cubic、fr-binomial、fr-effective、fr-scalar](sections/flag-recognition.tex) | 射影した二次関係を旗の間で動かすときの三次判定と行列の段差の限界 |
-| 行列の旗と有界巡回商 | [捩りと下界](sections/flag-twist.tex)、[既約成分](sections/flag-component.tex)、[多安定点](sections/flag-boundary.tex) | 奇数平方次元での最小段差、横断変形、成分の多安定部分の全認識。全境界の判定を残す |
+| 行列の旗と有界巡回商 | [捩りと下界](sections/flag-twist.tex)、[既約成分](sections/flag-component.tex)、[多安定点](sections/flag-boundary.tex)、[特殊化](sections/flag-specialization.tex) | 奇数平方次元での最小段差、横断変形、成分と退化する全候補の閉包での判定 |
+| 捩りと有限認識 | [量子多項式環](sections/flag-abelian.tex)、[一般の候補](sections/twist-universal.tex) | 前者は全捩りの軌道和の閉包。後者は位置別の次数も許した一回の捩り |
+| 同時特殊化 | [軌道関係の閉包](sections/path-separation.tex)、[楕円代数](sections/fo-separation.tex) | 全次元で二つの模型の比較に必要な幅を有効化。各滑らかな曲線上での閉包へ適用 |
 | 楕円代数の全点正則性 | [fot-split](sections/fo-theta.tex)、[foge-rank、foge-koszul、foge-certificate](sections/fo-general.tex)、[fop-main](sections/fo-pairing.tex)、[fom-moduli](sections/fo-moduli.tex) | 任意の互いに素な二添字で全曲線・全標点を認証し、indexed 同型類を有効に記述 |
 | 対称積の幾何 | [旗](sections/fo-flags.tex)、[最高対合](sections/fo-socle.tex)、[転置](sections/fo-determinant.tex)、[関係束](sections/fo-semistan.tex)、[商と核](sections/fo-geometric.tex) | 幾何学的別証明、関係束の半安定性、三次からの両側の線型分解と再帰 |
 | 再帰の幾何学的必要条件 | [有界な巡回商](sections/bounded-points.tex) の bp-closed、bp-uniform、[最終定数](sections/constant-tails.tex) の ctai-linear、ctai-window、ctai-family、ctai-recursion | 閉包全体の一様上界、一定次元の加群の有限延長と再帰 |

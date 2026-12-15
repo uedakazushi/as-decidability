@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.101。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.102。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 捩りと閉包の比較
+
+[軌道関係の閉包](../papers/sections/path-separation.tex) は本稿の val-compare と有限幅のKoszul複体を使う。経路格子の四次元での先行は同節の引用 NCP3Val を参照。[群次数による移送](../papers/sections/flag-specialization.tex) の入力は val-pbw の行列式比較と good-order の整列法。アーベル群の二重コサイクルと交代双指標の対応は標準的であり、[量子多項式環の有限化](../papers/sections/flag-abelian.tex) に必要な議論を記した。[楕円代数の特殊化](../papers/sections/fo-separation.tex) では下記 CKSR の Lemma 5.1、§5.4.1 を再照合した。これらの境界定理の先取性の調査は未完。
 
 ## 楕円代数と動く旗
 

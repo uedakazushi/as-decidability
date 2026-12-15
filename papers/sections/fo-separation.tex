@@ -1,0 +1,85 @@
+% !TeX root = ../as-decidability.tex
+\subsection{滑らかな楕円曲線上での全ての退化の判定}
+\label{sec:fo-separation}
+
+ここでは曲線の標点と位置別基底を同時に特殊化する．
+さらに，特殊化の前に楕円代数へ射影退化できる点まで許す．
+
+\begin{corollary}[射影的な代表の族への退化]\label{psep-proper}
+$T\subset Q_d$ の射影像が周囲の射影空間内で閉じ，
+各点のアフィン $L=\mathrm{SL}_d^d$ 軌道が閉じていて $T\subset K_d$ とする．
+$S=\mathcal D(T)$ は定理\ref{oc-certificate}の射影退化による集合とし，
+$Y=\overline S^{\,Q_d}$ とする．このとき
+\[
+          Y\cap K_d=Y\cap U_{d,N_d^{\rm sep}}=S .
+\]
+ここで $N_d^{\rm sep}$ は定理\ref{psep-main}の幅で，$T$ に依存しない．
+\end{corollary}
+\begin{proof}
+系\ref{psep-certificate}の $R(T)$ は相対閉である．
+$x\in S$ ならばある $y\in T$ で $(x,y)\in R$ となる．
+実際，第一点を固定して第二点だけをその軌道の中で動かし，
+必要なスカラー倍も許して極限を取ればよい．
+従って $Y\subseteq R(T)$ である．
+$x\in Y\cap U_{d,N_d^{\rm sep}}$ に対し，$R$ で結ばれた $y\in T$ を取ると，
+定理\ref{psep-main}により $x$ のアフィン軌道閉包は $y$ の
+非零スカラー倍を含む．よって $x\in S$ である．
+逆向きは全ての有限bar条件の開性による．
+\end{proof}
+
+$d,k$ を定理\ref{fom-moduli}のように取り，滑らかな複素楕円曲線
+$C$ を固定する．$\mathcal E(C,k)$ を
+$\tau\in C$ の全てにわたる $Q_{d,k}(C,\tau)$ のindexed軌道の和とし，
+\[
+    S(C,k)=\mathcal D(\mathcal E(C,k)),\qquad
+    Y(C,k)=\overline{S(C,k)}^{\,Q_d}
+\]
+と置く．
+
+\begin{theorem}[楕円代数へ退化する候補の閉包]\label{fose-main}
+$\mathcal E(C,k)$ の全点は多安定であり，
+\[
+         Y(C,k)\cap K_d
+          =Y(C,k)\cap U_{d,N_d^{\rm sep}}=S(C,k).
+\]
+さらに $Y_d^{\rm ell}=\bigcup_{C,k}Y(C,k)$ 上でも同じ次数で認識でき，
+この集合とその正則部分，正則な対象のindexed同型類を
+$d$ から有効可構成に記述できる．
+\end{theorem}
+\begin{proof}
+$C$ に補題\ref{fom-theta}の基底を固定し，
+$d\tau\ne O$ で定まる関係空間のGrassmann多様体への写像を取る．
+これは代数的で，曲線が滑らかで値域が射影的だから全曲線に一意に延びる．
+延長は実際の楕円代数の関係を与える．
+一様化により \cite[Lem.~5.1, \S5.4.1]{CKSR}の正則に延びる行列の像と
+局所的に比較でき，行列の階数が定理\ref{foge-rank}で一定だからである．
+式\eqref{fom-line}の交叉も定理\ref{fop-main}により一次元であり，
+最高次直線の与える射影像は閉じている．
+この像の全非零代表を $T$ とする．$G_d T=\mathcal E(C,k)$ である．
+
+ここで文字の正規直交基底 $x_i$ に
+\[
+                   s x_i=\zeta_d^i x_i,\qquad t x_i=x_{i+1}
+\]
+を作用させる．式\eqref{fom-relations}の各項の添字和は $i+j$ で，
+両添字の同時移動も関係を保つ．よって $s,t$ の対角作用は関係空間を
+保ち，閉性から延長先でも保つ．従って最高次直線も保つ．
+いずれもユニタリなので，最高次テンソルの一位置を残して内積を取った
+Gram行列は $s,t$ と可換である．前者から対角，後者からスカラーとなる．
+全位置でこれが成立するので，定理\ref{ft-component}の証明と同じく
+ノルム最小であり多安定である．系\ref{psep-proper}を適用して等式を得る．
+
+最後に定理\ref{fom-moduli}の式では曲線の係数を残して
+$\mathcal E(C,k)$ を計算でき，定理\ref{oc-certificate}もパラメータを
+残したまま使える．ファイバーごとの閉包も代数閉体上で有効に計算できる．実際，有限個の基本局所閉条件に分け，
+各条件の非消滅部分に逆元変数を加え，その変数を消去したイデアルの
+零点集合を取る．パラメータ付きのGröbner基底計算は係数の零，非零で
+有限に層別できる．既約基底の関数体での計算が分母と先頭係数を
+除いた開部分で使え，補集合でNoether帰納すればよい．
+各閉包の和を $Q_d$ と交わらせ，その後で曲線の係数を消去して
+$Y_d^{\rm ell}$ を得る．正則部分は一様な有限条件で切り取れ，
+系\ref{oc-as-parameters}で同型類を分離できる．
+\end{proof}
+
+この結果で閉包を取る順序は重要である．曲線自身が特異化する場合を含めて
+$\bigcup_{C,k}S(C,k)$ の閉包全体が $Y_d^{\rm ell}$ に一致することは示しておらず，その差を判定するには別の議論が必要である．

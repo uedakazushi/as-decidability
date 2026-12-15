@@ -1,6 +1,14 @@
 # 検証範囲
 
-2026-12-15 / v0.101
+2026-12-15 / v0.102
+
+## 軌道の同時特殊化と捩った族の全境界
+
+- [psep-main](../papers/sections/path-separation.tex) の射影グラフの次数、分枝での極、有限幅での完全性、整数差分と不変式のスカラーを点検した。[psep-proper、fose-main](../papers/sections/fo-separation.tex) は CKSR Lemma 5.1、§5.4.1 の行列の正則延長と一定階数、位相と平行移動が与える均衡、曲線ごとの閉包の順序を確認した。特異曲線への延長は残る。
+- [fts-order、fts-fixed、fts-main](../papers/sections/flag-specialization.tex) では各位置の射影の極、最高次の二因子の交差項、非自明な指標成分の消去、捩りを外した後の共役と群作用の移送を点検。[fta-reduce、fta-seam、fta-all](../papers/sections/flag-abelian.tex)、[tu-all](../papers/sections/twist-universal.tex) では位数に依存しない吸収、斉次性、最高次の継ぎ目、台の群と有限軌道性を確認した。別のAIによる点検を含む。巡回後を巡回前で割る係数比を明記して向きを訂正した。
+- `python3 -B code/verify_specialization.py` で [整数検算](../code/verify_specialization.py) を実行。$d=1,\ldots,33$ の行列式の漸化式・共通根・整数差分、$d=2,\ldots,8$ の各一例の全置換語の巡回比、$m=2,\ldots,6$ の $(\mathbb Z/m)^2$ の全三文字の次数調整を確認。下記の旗と楕円代数の検算も再実行した。各定理で与えた停止探索の数値実行や全候補の認識とは区別する。
+
+v0.102はルートの `latexmk papers/as-decidability.tex` で959頁に組版。PDFの4、121–124、531–532、559–567頁の表示、SyncTeX、250 TeXファイル・1974ラベルと参照、変更Markdownのローカルリンクを確認した。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。旧式フォント命令の警告は残る。
 
 ## 行列の旗を要する成分と有界巡回商
 
