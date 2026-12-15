@@ -1,0 +1,642 @@
+% !TeX root = ../as-decidability.tex
+\section{中間の正則点を経由しない二段降下}
+\label{sec:two-step-action}
+
+定理\ref{ed-main}で一段ずつの比較に限界があることが分かった．
+二段を一度に降りるときは，比較先に沿って列を進める操作と，
+二次の関係を次の位置の一次の部分空間に送る操作を分ける．
+この二つの行先を同じにする必要はない．後者の操作により，
+第一段での完全性しか分かっていない右の表示から最後の単射性を引き出す．
+
+\subsection{二つの移動と有限幅の移送}
+
+$d\ge3$，$m\ge1$ とし，$A,B$ を $Q_d,Q_{d-2}$ の点の二次双対とする．
+文字を $V_p,U_q$ と書き，$A$ の位置は $d$，$B$ の位置は $d-2$ を
+法として読む．補助空間 $H$ は次元 $m$ とする．
+位置 $(p,q)$ での全射
+\[
+          L:H\otimes V_p\longrightarrow U_q\otimes H
+\]
+に対し
+\[
+ D=\ker L,\qquad E=(D\otimes V_{p+1})\cap(H\otimes R_p^A)
+\]
+と置く．$\dim D=2m$ である．次の二条件を課す．
+\begin{equation}\label{ts-local}
+   \dim E=m,\qquad
+   (D\otimes V_{p+1}\otimes V_{p+2})\cap(H\otimes W^A_{p,3})=0 .
+\end{equation}
+さらに全射 $P:D\to H$ を与え，$T=\ker P$ とする．
+このデータ $(p,q,L,P)$ の非空な集合において，各元が次の二種類の
+後続を少なくとも一つずつ持つことを要求する．
+\begin{enumerate}
+\item 第一の後続は位置 $(p+1,q+1)$ の元で，その全射 $L'$ が
+\begin{equation}\label{ts-horizontal}
+        (1\otimes L')(L\otimes1)(H\otimes R_p^A)
+                        \subseteq R_q^B\otimes H
+\end{equation}
+を満たす．
+\item 第二の後続は第一位置が $p+1$ の元で，その $T'$ に対し
+\begin{equation}\label{ts-vertical}
+                (P\otimes1)|_E:E\xrightarrow{\ \sim\ }T'
+                        \subset H\otimes V_{p+1}
+\end{equation}
+が成り立つ．第二位置は任意である．
+\end{enumerate}
+
+\begin{theorem}[二段の移送]\label{ts-main}
+このような集合があれば，任意の $n$ について
+\[
+           B\in U_{d-2,n}\quad\Longrightarrow\quad A\in U_{d,n}.
+\]
+特に $B$ が正則なら $A$ は正則である．このとき任意に第一の後続を
+取り続けて作る右 $A$ 加群
+$M_i=B_{q,q+i}\otimes H$（始点 $p$，$i\ge0$）は
+\begin{equation}\label{ts-resolution}
+ 0\longrightarrow E\otimes e_{p+2}A(-2)
+ \longrightarrow D\otimes e_{p+1}A(-1)
+ \longrightarrow H\otimes e_p A\longrightarrow M\longrightarrow0
+\end{equation}
+を最小分解に持つ．各 $T\otimes e_{p+1}A(-1)\to H\otimes e_p A$ も単射である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{三項への分解．}
+第一の後続を取り続け，始点から $i$ 番目のデータには下添字 $i$ を
+付ける．式\eqref{ts-horizontal}により，文字は $L_i$ を使って
+$M_i$ に右から作用し，$M$ は次数零生成となる．
+$F_i^0=H,\ F_i^1=D_i,\ F_i^2=E_i$ と置き，各 $a=0,1,2$ について
+$H\otimes W^A_{p+i,a}$ から $F_i^a$ への射影を固定する．
+次の同型がある．
+\begin{equation}\label{ts-split}
+ H\otimes W^A_{p+i,j}\ \longrightarrow\
+ \bigoplus_{0\le a\le\min(2,j)}
+        W^B_{q+i,j-a}\otimes F_{i+j-a}^{a}.
+\end{equation}
+第 $a$ 成分では先頭 $j-a$ 文字に順次 $L$ を施してから，
+残った $a$ 文字に上の射影を施す．行先の交叉は二次関係の保存による．
+
+実際，$j\ge2$ で先頭 $j-2$ 文字を移すまでは単射である．
+各回に未処理の先頭三文字がまだ $W^A_{*,3}$ に入るので，
+式\eqref{ts-local}の第二条件を使える．全成分が零であれば，
+最後の一文字を残す段階で末尾は $D_{i+j-1}$ に入り，
+第一射影（$a=1$）も零だからその段階で零である．
+従って二文字を残す段階では末尾が $E_{i+j-2}$ に入り，
+$a=2$ の射影からやはり零である．これで単射性が従う．
+$j=0,1$ は直接分かり，各段で両辺は二項係数の畳込みにより同次元である．
+
+$K^A$ を左Koszul複体とする．$M\otimes_A K^A$ の幅 $l$ の
+第 $j$ 段では $i=l-j$ とし，式\eqref{ts-split}に左から
+$B_{q,q+i}$ を掛ける．これは各 $a$ に対し $B$ の始点 $q$，
+幅 $l-a$ の左Koszul複体に $F_{l-a}^a$ を付け，段を $a$ だけ上げた
+複体の直和への同型である（$l<a$ は省く）．
+$j>a$ で最初に同じ $L_i$ を使うため微分と可換であり，
+$j=a$ ではその成分の微分は零である．従って $l\le n$ での
+ホモロジーは $l=j\le2$ のときの $F_0^j$ だけである．
+
+\proofstep{第一関係の核．}
+$A$ だけを周期 $d$ で折り畳む．式\eqref{ts-resolution}の
+$M$ 以外の三項を右から $G_0,G_1,G_2$ とする．微分は各包含と
+乗法による．$J=\ker(G_0\to M)$ とすると，幅 $n$ までで $J$ は
+$D$ により生成される．実際，第一Torは上の第一ホモロジーである．
+補題\ref{oa-detect}の証明と同じく
+\[
+      H_2(M\otimes_A K^A)\twoheadrightarrow\Tor_1^A(J,A_0)
+\]
+だから，$J$ の最小関係はこの範囲で次数二にしか現れない．
+次数二で $G_1\to G_0$ の核は定義により $E$ である．
+従って幅 $n$ までで $G_2\to G_1\to G_0\to M\to0$ は完全である．
+この段階ではまだ $G_2$ での単射性は含まれない．
+
+\proofstep{第二の後続による単射性．}
+全ての元について同時に，$T$ からの乗法の単射性を幅に関して
+帰納する．幅一は包含である．幅 $2\le l\le n$ でこの乗法の核に入る元は，
+前段によって $E\otimes A_{p+2,p+l}$ のある元 $c$ の像である．
+$D$ に $P$ を施すと零になるから，式\eqref{ts-vertical}で
+$c$ を移した元は第二の後続の $T'$ からの乗法の核に入る．
+これは幅 $l-1$ の問題なので帰納法で $c=0$ である．
+元が初めから零の場合にも同じ議論ができるので，
+$G_2\to G_1$ 自身の単射性も幅 $n$ まで従う．
+
+\proofstep{初回障害．}
+幅 $l\le n$ で初めて $K^A$ が失敗するとする．
+最初の二段の完全性と対角での交叉の包含から，ある
+$2\le j<l$ に非零なホモロジーがある．その始点を $p$ とする．
+第一の後続をたどれば全ての位置が現れるから，この始点から $M$ を作れる．
+$J\otimes_A K^A$ は幅 $l$ で
+$G_2\otimes_A K^A\to G_1\otimes_A K^A$ の余核であり，
+この射はその幅の各段で単射である．
+両複体の正の段のホモロジーは生成次数が正であることから零である．
+従って幅 $l$ で
+\[
+  H_j(J\otimes_A K^A)\longrightarrow H_j(G_0\otimes_A K^A)
+                         \longrightarrow H_j(M\otimes_A K^A)
+\]
+の両端が零となる．中央の非消滅と矛盾する．
+幅ごとのKoszul双対性で結論を得る．
+\end{proof}
+
+\subsection{スカラーでの自動性と有限証明書}
+
+\begin{corollary}[二文字少ないスカラー商]\label{ts-scalar}
+$m=1$ とする．各整数位置に一文字の全射 $L_i:V_i\to U_i$ があり，
+式\eqref{ts-local}と式\eqref{ts-horizontal}を満たせば，
+定理\ref{ts-main}の移送が成り立つ．この条件を満たす対全体は
+$d$ から有効可構成である．
+\end{corollary}
+\begin{proof}
+位置 $i$ のデータを $D_i,E_i$ と書く．直線 $E_i$ は
+\[
+                        D_i\otimes D_{i+1-d}
+\]
+の中で階数二である．実際，位置 $i+2-d$ からの最高テンソルの
+先頭 $d-2$ 文字に全射列を施すと，
+式\eqref{ts-split}の最高段で $W^B_{*,d-2}\otimes E_i$ の生成元を得る．
+この操作の前に最後の一文字で任意に縮約すれば
+$W^A_{i+2-d,d-1}$ を張る．式\eqref{ts-split}の幅 $d-1$，
+$a=1$ の成分が全射なので，$E_i$ の先頭の台は $D_i$ 全体である．
+さらに最高テンソルの最後の一文字を先頭に巡回し，
+位置 $i+1-d$ からの $d-1$ 個の全射を施すと
+$W^B_{*,d-1}=0$ に入る．従って末尾の台は $D_{i+1-d}$ に入る．
+ここで $A$ 側は $d$ 周期の表示で最高直線が巡回することを使った．
+
+各位置で $P$ を任意の非零な線型形式に動かした集合を使う．
+$(P\otimes1)E_i$ は $D_{i+1-d}$ の直線なので，
+その位置でこれを核に持つ全射を選べば第二の後続になる．
+第一の後続は元の列を進めればよい．
+全射列の存在は位置を $d(d-2)$ を法として記録した上で，
+補題\ref{np-path}により有効に判定できる．
+\end{proof}
+
+\begin{proposition}[二種類の移動の有限表示]\label{ts-effective}
+定理\ref{ts-main}で次の各条件は正の証明書として使える．
+\begin{enumerate}
+\item 整数 $k$ を固定し，全整数位置で第一の後続が次位置，
+第二の後続が同じ列の $1-kd$ 個先となる列がある．
+\item 有限個の非空既約多様体からデータへの有理写像があり，
+各多様体と各種類の後続について，ある行先の多様体への
+両射影支配的な既約対応が一般点で後続の条件を満たす．
+\end{enumerate}
+第一条件の成立域は $d,m,k$ から有効可構成である．第二条件の成立域は
+$d,m$ から有効に列挙できる可構成集合の和である．いずれも
+$B$ に有効可構成な正則部分を指定すれば，各有限表示の範囲で到達する
+$A$ とその添字保持同型の条件を出力できる．
+\end{proposition}
+\begin{proof}
+第一条件は一定個の連続する位置における可構成条件だから，
+その窓の重なる部分の一致で補題\ref{np-path}を適用できる．
+第二条件では全ての係数を含む可算な代数閉部分体を取り，
+各多様体のこの体上の一般点となる複素点を全て使う．
+各点はどちらの種類でも，対応の一般点に持ち上げることで，
+行先の一般点を後続に持つ．実際，函数体の埋込みは有限生成拡大へ
+延長できる．各多様体と対応の函数体を超曲面で表示し，
+両射影を支配的有理写像で与えれば，補題\ref{np-path}の証明末尾と
+同じく，表示の大きさごとに有限の体の式で書ける．
+最後は系\ref{oc-as-parameters}による．
+\end{proof}
+
+二種類の後続の一方だけを先に無限に取り，その始点を固定して
+補題\ref{np-path}を適用することはできない．自由に分岐する全ての
+集合の存在域自体が有効可構成であるとは主張しない．
+
+\subsection{任意の段数をまとめる二文字の判定}
+
+上の議論は，第二の後続を部分旗の移動に替えると任意の段数に延びる．
+しかも式\eqref{ts-local}の三文字の条件に当たる検査は不要となる．
+$1\le c<d$ として比較先を $B\in Q_{d-c}$ と書く（正確には
+その点の二次双対）．位置 $q$ は $d-c$ を法として読む．
+各データで同じ一文字の全射 $L$ を使い，$P$ の代わりに
+\[
+       0=Z_0\subset Z_1\subset\cdots\subset Z_c=D=\ker L,
+                         \qquad\dim Z_i=mi
+\]
+を取る．$Z_c$ より上の段は指定しない．
+$C_i=Z_i/Z_{i-1}$ とし，
+\[
+   F_j(Z_i)=(Z_i\otimes V_{p+1}\otimes\cdots\otimes V_{p+j-1})
+                     \cap(H\otimes W^A_{p,j})\quad(j\ge1),\qquad
+   F_0(Z_i)=H
+\]
+と置く．従って $F_1(Z_i)=Z_i$ である．
+
+\begin{theorem}[任意の余次元の部分旗による移送]\label{ts-jump}
+空でないデータの集合において，各元で
+\begin{equation}\label{ts-rank}
+                         \dim F_2(D)=m\binom c2
+\end{equation}
+とし，以下の後続が取れるとする．
+\begin{enumerate}
+\item 第一の後続は式\eqref{ts-horizontal}と同じ条件を満たす．
+\item 各 $1\le i\le c$ で，第一位置が $p+1$ のあるデータへの
+移動と同型 $C_i\simeq H$ があり，自然な射影で
+\[
+          \im(F_2(Z_i)\to C_i\otimes V_{p+1})\supseteq Z'_{i-1}
+\]
+となる．ここで右辺は移動先の部分旗を使う．
+\end{enumerate}
+このとき全ての $n$ について
+\[
+                       B\in U_{d-c,n}\quad\Longrightarrow\quad
+                       A\in U_{d,n}
+\]
+となる．$B$ が正則なら，各 $M_i=(H\otimes e_p A)/Z_i A$ は
+長さ $i$ の線型最小分解を持ち，第 $j$ 項の生成元数は
+$m\binom ij$ となる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{全ての高い交叉の次元．}
+各射影の核は $F_2(Z_{i-1})$ なので，式\eqref{ts-rank}と
+$\sum_{i=1}^c m(i-1)=m\binom c2$ により全ての包含は等号である．
+さらに $j\ge2$ で
+\[
+       F_j(Z_i)/F_j(Z_{i-1})\ \hookrightarrow\ F_{j-1}(Z'_{i-1}).
+\]
+実際，先頭二文字の条件を射影すれば次の一文字が $Z'_{i-1}$ に入り，
+残りの隣接関係も保たれる．
+$j$ に関する帰納と $i$ に関する和により
+$\dim F_j(Z_i)\le m\binom ij$ となる．
+
+逆向きには第一の後続に沿って式\eqref{ts-split}を拡張する．
+先頭 $j-a$ 文字を移し，残りをその位置の $F_a(D)$ に射影する．
+今度は $0\le a\le j$ の全てを使う．直和への写像は単射である．
+実際，全成分が零なら全ての文字を移した結果は零である．
+先頭 $j-a+1$ 文字までを移した結果が零なら，一つ戻したとき
+未処理の先頭は $D$ に入るから，未処理部分は $F_a(D)$ に入る．
+従って第 $a$ 成分の消滅から一つ戻した結果も零である．
+こうして元のテンソルが零となる．行先の次元の上界は
+\[
+                 \sum_a\binom{d-c}{j-a}m\binom ca=m\binom dj
+\]
+だから直和への同型を得る．特に先頭を移さない項から
+$\dim F_j(D)=m\binom cj$ となる．
+幅三では
+\[
+     \dim F_3(D)=\sum_{i=1}^c \dim F_2(Z'_{i-1})
+\]
+である．位置の異なる後続を使っていても各項の次元は決まっている．
+
+\proofstep{部分旗の最終段での完全性．}
+$B$ は幅 $n$ まで合格するとする．上の同型は定理\ref{ts-main}と
+同じ理由で微分と可換である．第一の後続を反復して作る右加群を
+$N$ とすれば，幅 $n$ までで $N\otimes_A K^A$ のホモロジーは対角だけにあり，
+第 $j$ 段では $F_j(D)$ である．従って同定理の第一関係の議論により，
+幅 $n$ までで $M_c=N$ かつ
+\[
+       F_2(D)\otimes e_{p+2}A(-2)\longrightarrow
+              D\otimes e_{p+1}A(-1)\longrightarrow H\otimes e_p A
+\]
+は中央で完全である．
+
+\proofstep{部分旗の内部．}
+定理\ref{fr-cubic}の証明の $T_i(l)$ を
+$F_2(Z_i)\otimes A_{p+2,p+l}$ の $Z_i\otimes A_{p+1,p+l}$ への像とする．
+上で得た中央の完全性が，$T_c(l)$ が最終段での乗法の核全体であることを
+保証する．従ってその証明の式\eqref{fr-projection}と
+式\eqref{fr-strict}の同値が $l\le n$ で使える．
+具体的には $l=2$ は定義で，$l=3$ での射影の核の次元の総和は
+$\sum_i\dim F_2(Z'_{i-1})-\dim F_3(D)=0$ である．
+$l\ge4$ では，$T_i(l)/T_{i-1}(l)$ からの射影の核を表す元は，
+後続の $Z'_{i-1}$ の幅 $l-1$ での乗法の核から持ち上がる．
+帰納法により，後者は $F_2(Z'_{i-1})$ の右倍で生成される．
+その生成元の持上げは幅三の単射性により $T_{i-1}(3)$ に写るから，
+元の像も $T_{i-1}(l)$ に入る．よって全段で
+\[
+                 0\longrightarrow M'_{i-1}(-1)
+                    \longrightarrow M_{i-1}\longrightarrow M_i
+                    \longrightarrow0
+\]
+が幅 $n$ まで完全である．
+
+\proofstep{初回障害の排除．}
+幅 $n$ より上を切って長完全列を使える．非負次数の加群のTorは
+この幅まで切断で変わらないからである．従って式\eqref{fr-recurrence}の
+第二式の証明により，幅 $n$ までで $M_i$ の第 $j$ Torは
+次数 $j$ に集中し，$j\le n$ なら次元は $m\binom ij$ となる．
+初回障害の幅を $l\le n$，その段を $j$ とすると $2\le j\le l-2$ である．
+実際，幅 $l$ の第 $l-1$ 段の核は交叉の定義から
+$W^A_{*,l}$ そのものである．
+始点を合わせ，$J=\ker(H\otimes e_p A\to N)$ と置く．
+最小左分解と $K^A$ は幅 $l-1$ まで一致し，$J$ は正次数なので
+\[
+ H_j(J\otimes_A K^A)_l=\Tor_j^A(J,A_0)_l
+                =\Tor_{j+1}^A(N,A_0)_l=0
+\]
+を得る．最後は $j+1<l$ を使った．
+定理\ref{ts-main}の最後の完全列で再び矛盾する．
+\end{proof}
+
+この定理には命題\ref{ts-effective}の第二の証明書を，
+第一の後続と各段の後続に一つずつ対応を指定して適用できる．
+また各段の移動量を $1-k_i d$ と指定した一列なら，第一の証明書が使える．
+$c=2$ では $Z_1=T$ と取ればよく，式\eqref{ts-vertical}と
+$\dim E=m$ から三文字の交叉の消滅まで従う．
+一般の $c$ でも比較先に旗を要求せず，その有限幅の合格だけでよい．
+
+\begin{proposition}[比較先にも旗がある場合の範囲]\label{ts-flags}
+定理\ref{ts-jump}の仮定の下で，$B$ が段差 $h$ の
+式\eqref{fr-move}の旗の族を持てば，$A$ は段差 $mh$ の同じ条件の
+旗の族を持つ．逆に $A$ が段差 $m$ のそのような旗の族を持てば，
+$c=d-1$，$B$ を一変数多項式環として定理\ref{ts-jump}の仮定を満たす．
+いずれも族に可構成性を要求しない．
+\end{proposition}
+\begin{proof}
+関係の保存と式\eqref{ts-rank}から，第一の後続に対して
+\[
+ (L\otimes1)(H\otimes R_p^A)
+             =(1\otimes L')^{-1}(R_q^B\otimes H)
+\]
+である．実際，右辺の次元は
+$m\binom{d-c}2+(d-c)mc=m\binom d2-m\binom c2$ である．
+$B$ の旗を $Y_i\subset K\otimes U_q$，$\dim K=h$ と書く．
+$K\otimes H\otimes V_p$ の最初の $c$ 段を $K\otimes Z_i$，
+続く第 $c+i$ 段を $(1\otimes L)^{-1}(Y_i\otimes H)$ とする．
+最初の $c$ 段には与えられた移動を使えばよい．
+その先では第一の後続と $B$ の第 $i$ 段の移動を使う．
+実際，関係を第 $c+i$ 段の商へ射影した像は，
+$B$ の関係を第 $i$ 段の商へ射影した像に $H$ を付けて
+$1\otimes L'$ で引き戻した空間となる．
+これは上の等号で第一文字を $Y_i$ に制限してから
+$Y_{i-1}$ を法として取れば分かる．従って次の第 $c+i-1$ 段を得る．
+
+逆に完全な旗の最後の商を $H$ と同一視し，その射影を $L$ とする．
+最終段での移動先の旗を第一の後続に使う．実際，最終段の
+同一視をその移動に合わせて選ぶと，$(L\otimes1)(H\otimes R_p^A)$ は
+次の第 $d-1$ 段に等しいので，$L'$ で消える．各旗について，
+最終段の移動を実現する同一視を全て許せばよい．
+他の移動は与えられており，式\eqref{ts-rank}は
+系\ref{fr-binomial}の証明の次元計算である．
+\end{proof}
+
+従って，旗がある比較先だけから出発してこの移送を反復しても，
+行列係数の旗の存在範囲を越えることはない．一方，
+有限幅の移送には比較先で全次数の正則性すら仮定していない．
+また，任意の族の存在とその有限証明書の存在も区別する必要がある．
+
+\subsection{一段では降りられない点での適用}
+
+\begin{theorem}[楕円四次と座標点による二段降下]\label{ts-four}
+定理\ref{ed-main}の無限位数の四次元Sklyanin代数について，
+二変数多項式環への比較に，補助次元四で
+命題\ref{ts-effective}の第二条件を満たすものがある．
+従って二段降下の有限証明書は，全補助次元を許す一段降下の反復で
+認証できない正則点にも適用できる．
+\end{theorem}
+
+ここでは四次元側が $Q_4$ に属することと，楕円曲線上での
+関係の消滅を入力とし，その先の完全性を比較の仮定には用いない．
+$V=\langle x_0,x_1,x_2,x_3\rangle$，関係空間を $R$ とし，
+座標点を $o=(1:0:0:0)$ と書く．楕円曲線を $C$，
+超平面束を $\mathcal L$，並進を $\sigma$ とする．
+$V=H^0(\mathcal L)$ で $R$ は $(q,\sigma q)$ で消える．
+$p$ で第一文字を評価した核を $R_p\subset R$ と書く
+（以下の添字 $p,q$ はこの小節に限り点を表す）．
+
+\begin{lemma}[座標点における第二の評価]\label{ts-eval}
+一般の $q\in C$ に対し $\dim R_q=3$ である．$y=\sigma^{-1}q$ とすれば
+\[
+        R_q(o,-)\subset\ker o\cap\ker y\subset V .
+\]
+$R_q\cap R_o$ は一次元で，$C$ 上で飽和したこの直線の束は
+$\mathcal L^{-1}$ である．
+\end{lemma}
+\begin{proof}
+\proofstep{係数の確認．}
+\cite[p.~57]{SmithStaniszkis93}の係数を $a_i$ とする．
+$i,j,k$ は $1,2,3$ を巡回する．$a_i\ne0,\pm1$ で
+$a_1+a_2+a_3+a_1a_2a_3=0$ である．六関係の基底を
+\[
+ \begin{aligned}
+ r_i&=-2x_i x_0+(1-a_i)x_jx_k-(1+a_i)x_kx_j,\\
+ s_i&= 2x_0 x_i-(1+a_i)x_jx_k+(1-a_i)x_kx_j
+ \end{aligned}
+\]
+と取れる．ここでは積をテンソルと読む．
+$R_o$ の基底は $r_i$ である．非零な定数 $b_i,c_i$ を
+\[
+      (1+a_i)b_i=(1-a_k)b_k,\qquad
+      (1-a_i)c_k=(1+a_i)c_j
+\]
+で選ぶ．積の両側が一致するので可能である．
+$r_i(q,-)$ の空間座標 $1,2,3$ の行列は右から $(c_iq_i)$，
+左から $(b_iq_i)$ で消え，空間座標のどれかが非零なら
+二次小行列式から階数二である．一般の $q$ で $(\sigma q)_0\ne0$ なので，
+$\sum b_iq_i r_i(q,-)$ は $x_0$ の倍数でかつ $\sigma q$ を消し，
+従って零である．特に
+\[
+                         \sum b_i q_i^2=0
+\]
+が曲線全体で成り立つ．
+
+$R(o,-)$ の共通零点は $o$ だけで，並進は固定点を持たないから
+$o\notin C$ である．従って $(b_iq_i)$ で与えた直線は至る所定義され，
+$R_q\cap R_o$ を与える．これは一次の切断で共通零点がないため
+束として $\mathcal L^{-1}$ である．
+さらに $s_i(q,-)$ を $(0,c_1q_1,c_2q_2,c_3q_3)$ で評価すると
+$2c_iq_0 q_i$ と定数倍の $q_jq_k$ の和となる．
+全てが恒等的に零なら，各座標は一般点で非零なので，
+異なる二式の比から $q_i^2/q_j^2$ が定数になり，
+曲線の非退化性に反する．従って $R(q,-)$ の階数は一般に三である．
+以上の階数の下界の議論は，空間座標の比が定数にならない任意の
+非退化な整曲線で使える．左右交換と $x_0$ の符号変更の合成で
+$R$ は保たれるので，$R(-,y)$ も一般に階数三である．
+
+\proofstep{逆向きの並進．}
+次の係数を持つ最高テンソル $w$ を使う．
+\[
+ w_{0i0i}=b_i,\quad w_{0ijk}=-(1+a_i)b_i/2,\quad
+ w_{0ikj}=(1-a_i)b_i/2,\quad w_{jkjk}=a_i b_i .
+\]
+一回の巡回ごとに符号を変え，残りは零とする．
+実際，残り二文字を固定したときの $0i,i0,jk,kj$ の係数を
+$u,v,s,t$ とすると，表示と $b_i$ の式から
+$s+t=-a_i(u-v),\ s-t=-(u+v)$ であり，これが $R$ への所属である．
+巡回性から $w\in W_4^A$ となる．
+
+二対二の完全対合より，一般の $q$ で $w(t,y,-,-)$ は
+$t\in V^*$ を動かすと三次元を張る．中央二文字での関係から
+これは $R_q$ に等しい．二回の巡回で
+\[
+                   w(t,y,o,y)=w(o,y,t,y)=0
+\]
+となる．実際，$t$ の空間座標については $b_i$ の式により
+$w_{0ijk}=-w_{0kji}$ で打ち消し，零番座標については
+$\sum b_i y_i^2=0$ を使う．また $R$ は $(o,o)$ で消えるので
+所要の二つの核への包含を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{ts-four}の証明]
+\proofstep{第一の後続．}
+系\ref{mv-four}の構成を使う．次数四の直線束 $\mathcal F,\mathcal P$ と
+基点なしの鉛筆 $Z\subset H^0(\mathcal P)$ を一般に取り，
+$H=H^0(\mathcal F)$ とする．基礎環の二文字の空間を $Z$ と同一視する．
+全射 $L$ は
+\[
+   H\otimes V\longrightarrow H^0(\mathcal F\mathcal L)
+    \ \xleftarrow{\ \sim\ }\ Z\otimes H^0(\mathcal F\mathcal L\mathcal P^{-1})
+\]
+から得る．第一の後続は
+\[
+ (\mathcal F,\mathcal P,Z)\longmapsto
+        (\sigma^{-1})^*(\mathcal F\mathcal L\mathcal P^{-1},\mathcal P,Z)
+\]
+である．引戻しは次位置でも同じ $V$ を使うためのもので，
+後続の積を元の曲線で読むと第二文字には $\sigma^*$ を施す．
+式\eqref{ts-horizontal}は系\ref{mv-four}の証明の通りである．
+
+\proofstep{第二の後続と二つの階数．}
+$D$ は左辺の乗法の核である．第一文字を $o$ で評価して
+$P:D\to H$ を作る．これは全射である．実際，$\ker o$ の切断は
+$C$ 上に基点を持たず，その中の基点なしの鉛筆と
+$\mathcal F\not\simeq\mathcal L$ から，$H\otimes\ker o$ の積だけで
+$H^0(\mathcal F\mathcal L)$ を張る．
+
+$E$ は $\mathcal F$ の切断を係数とする関係で，
+一般の $q$ で $R_q$ に値を取るものからなる．従って
+$(P\otimes1)|_E$ の核は，補題\ref{ts-eval}により
+$H^0(\mathcal F\mathcal L^{-1})=0$ である．像は
+第二文字が $o$ と $\sigma^{-1}q$ で消える．
+従って第二の後続を
+\[
+              (\mathcal F,\mathcal P,Z)
+                    \longmapsto(\sigma^*\mathcal F,\mathcal P,Z)
+\]
+とすれば，像はその $T'$ に入る．ここで $q=\sigma y$ と置き，
+$H$ を $H^0(\sigma^*\mathcal F)$ に引戻しで同一視した．
+$\dim T'=4$ である．一方，式\eqref{ts-horizontal}より
+$(L\otimes1)(H\otimes R)$ は $(1\otimes L')$ による
+$R^B\otimes H$ の逆像に入り，その次元は高々 $2\cdot8+4=20$ である．
+従って $\dim E\ge24-20=4$ であり，等号と式\eqref{ts-vertical}を得る．
+
+三文字では $W_3^A$ を $t\mapsto w(t,-,-,-)$ により $V^*$ と
+同一視する．$w(t,q,-,-)=0$ となる $t$ は一般の $q$ で
+$\sigma^{-1}q$ の直線をなす．これは二対二の完全対合と
+$R(-,q)$ の階数による．従って式\eqref{ts-local}の三文字の交叉は
+\[
+             H^0\big(\mathcal F\otimes
+                       ((\sigma^{-1})^*\mathcal L)^{-1}\big)=0
+\]
+となる．一般点での直線を使ってよいのは，曲線上の射の与える
+部分直線束が飽和しているからである．
+
+\proofstep{二つの後続の両立．}
+二つの次数四のPicard多様体と基点なしの鉛筆の族は既約である．
+二つの移動はこの空間で可逆であり，いずれも一般点を一般点に移す．
+さらに $H,Z$ と $L$ の出力の補助空間に基底を付けておく．
+第一の後続では $Z$ と出力の補助空間の基底をそれぞれ次の
+鉛筆と入力に移し，新しい出力の基底は自由に取る．
+第二の後続では入力の基底を引き戻し，他は自由に取る．
+いずれも基底を含めて両射影が支配的な既約対応である．
+実際，一般点上で必要な自由度は一般線型群の積であり，
+逆に行先の基底を先に取っても対応する基底を選べる．
+これらは切断空間が一定階数の束になる開集合で代数的である．
+位置の剰余ごとにこの族を使えば命題\ref{ts-effective}の第二条件を得る．
+最後の主張は定理\ref{ed-main}による．
+\end{proof}
+
+ここでの適用は既知の四次元正則性の別証明だけに留まらない．
+式\eqref{ts-resolution}と $T$ の自由な乗法が同時に得られ，
+一段降下の全ての比較先を排除した点でなお証明書を構成できる．
+ただし一般の正則点で二種類の後続の存在は分かっていない．
+
+\subsection{最後の単射性の有限検査と例外点}
+
+ここでは正則性が既に分かった後に，第二の後続を無限回
+取り続けるという条件を外す．
+
+\begin{lemma}[正方行列の核を検出する次数]\label{ts-square}
+$A$ を通常次数付きの整域で $H_A(t)=(1-t)^{-d}$ とする．
+一次の元を成分とする右加群の写像
+$A(-1)^m\to A^m$ が単射でなければ，
+内部次数 $(m-1)(d-1)+1$ で既に非零な核を持つ．
+\end{lemma}
+\begin{proof}
+累積次元の多項式増大から補題\ref{mv-division}の証明と同じく
+非零元の生成する二つの右イデアルは非零に交わり，右分数斜体がある．
+この斜体上で像の階数は高々 $m-1$ だから，ある $m-1$ 個の出力座標への
+射影が像上単射になる．内部次数 $l=(m-1)(d-1)+1$ で
+\[
+             m\dim A_{l-1}>(m-1)\dim A_l
+\]
+なので，その幅の核は非零である．
+\end{proof}
+
+定理\ref{ts-four}の通常表示に戻り，
+$\mathcal L_i=(\sigma^i)^*\mathcal L$ とする．次数四の
+$\mathcal F$ に対して，鉛筆によらない部分空間
+\[
+ T(\mathcal F)=\ker\big(
+    H^0(\mathcal F)\otimes\ker o\longrightarrow
+                           H^0(\mathcal F\mathcal L)\big)
+\]
+を使い，その右倍で $H^0(\mathcal F)\otimes A$ を割ったものを
+$N(\mathcal F)$ とする．また $M(\mathcal F)$ は次数 $n$ が
+$H^0(\mathcal F\mathcal L_0\cdots\mathcal L_{n-1})$ であり，
+次の文字を $(\sigma^n)^*$ で引き戻して掛ける加群とする．
+
+\begin{theorem}[楕円四次における正確な例外]\label{ts-exception}
+無限位数の場合，乗法
+\[
+        T(\mathcal F)\otimes A(-1)\longrightarrow H^0(\mathcal F)\otimes A
+\]
+が単射でないのは $\mathcal F\simeq\mathcal L$ の一点だけである．
+それ以外では $H_{N(\mathcal F)}=4/(1-t)^3$ となる．
+さらに $\mathcal F\not\simeq\mathcal L,\mathcal L_{-1}$ なら完全列
+\[
+ 0\longrightarrow N(\sigma^*\mathcal F)(-1)\longrightarrow
+             N(\mathcal F)\longrightarrow M(\mathcal F)\longrightarrow0
+\]
+があり，$M(\mathcal F)$ の最小分解は式\eqref{ts-resolution}である．
+\end{theorem}
+
+\begin{proof}
+$A$ は整域である．実際，定理\ref{mv-sklyanin}の二つの中心二次元は
+正則列である．これは切断環の級数
+$1+\sum_{n\ge1}4nt^n=(1-t^2)^2 H_A(t)$ からも分かる．
+一つずつ割ると零化イデアルの級数が補正に現れ，実数 $0<t<1$ で
+各補正の係数は正なので両方消える．切断環は整域であり，
+正次数の中心正則元で割った商が整域なら元の環も整域である．
+実際，各非零元を割り切るその元の最大冪を取り除いて商へ移せばよい．
+
+$\mathcal F\not\simeq\mathcal L,\mathcal L_{-1}$ とする．
+第一の後続だけを取り続けることは，この $\mathcal F$ を固定してもできる．
+元の曲線上で
+$\mathcal F_i=\mathcal F\mathcal L_0\cdots\mathcal L_{i-1}\mathcal P^{-i}$
+とすれば，$i>0$ における
+$\mathcal F_i\not\simeq\mathcal P,\mathcal L_i,\mathcal L_{i-1}$
+と $i=0$ における $\mathcal F\not\simeq\mathcal P$ は，
+各回 $\mathcal P$ の有限個の値を除けば成り立つ．
+得られる加群は $M(\mathcal F)$ である．実際，
+$\operatorname{Sym}^i Z\otimes H^0(\mathcal F_i)\to
+H^0(\mathcal P^i\mathcal F_i)$ は同型である．鉛筆の定める
+次数四の射による $\mathcal F_i$ の順像は，
+各ファイバーへの評価が $\mathcal F_i\not\simeq\mathcal P$ により
+同型なので自明束である．
+
+式\eqref{ts-split}による複体の分解と $A$ の正則性から，
+$M(\mathcal F)$ のTorは零，一，二段の対角だけにあり，
+式\eqref{ts-resolution}を得る．この分解で $D$ から
+$T(\mathcal F)$ を除いて $D/T(\mathcal F)=H$ と同一視すれば，
+$E$ からの写像は第二の後続の $T(\sigma^*\mathcal F)$ の包含に
+対応する．これで主張の短完全列を得る．さらに，問題の乗法の
+内部次数 $l$ の核を $C_l(\mathcal F)$ とすると，$l\ge2$ で
+\[
+                    C_l(\mathcal F)\simeq C_{l-1}(\sigma^*\mathcal F)
+\]
+である．実際，$D$ からの乗法の核が自由加群 $E\otimes A(-2)$
+そのものなので，その中で $D/T(\mathcal F)$ への射影が消える部分を
+取ればよい．
+
+最小の核の次数があるとすれば，前進で一ずつ減るので，
+必ず $\mathcal L$ または $\mathcal L_{-1}$ に達する．
+ここで $C_1=0$ である．従って $\mathcal L$ 以外の例外候補は
+$\mathcal L_{-i}$（$i\ge1$）だけである．
+しかしそこに核があれば，無限位数なので逆向きにはどこまでも
+同型を使え，最小次数が際限なく増える．これらの点で
+$\dim T=4$ だから補題\ref{ts-square}の上界十に反する．
+最後に $\mathcal F=\mathcal L$ では
+$C_2(\mathcal L)$ は $\mathcal L$ の切断を係数として
+一般の $q$ で $R_q\cap R_o$ に入る関係全体である．
+補題\ref{ts-eval}によりこれは $H^0(\mathcal O_C)$ で一次元である．
+他の点の級数は単射性から従う．
+\end{proof}

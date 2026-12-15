@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.109。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.110。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 部分旗の移動と楕円四次の二段降下
+
+[ts-eval、ts-four](../papers/sections/two-step-action.tex) の四生成表示は Smith–Staniszkis（下記）p.57 で交換子と反交換子の符号を再確認。楕円曲線上での関係の消滅は mv-sklyanin と同じ入力。符号付き巡回テンソルの表示と点対応は [nc-p3 数学版2347](https://github.com/uedakazushi/nc-p3/blob/32161814421b6fb561f09a24292d47abc8d413a9/sections/sklyanin_four_inputs.tex) の lem:sk-four-frobenius、lem:sk-four-pencil と照合した。ここでも縮約と空間座標の小行列式で必要部分を証明し、四窓の全分類は使わない。
+
+独立の公表単位とするなら、一段の全比較先の排除と同じ点での補助次元四の二段降下を一組にする。既知の正則性や最高テンソルの表示の新規性は主張しない。任意の段数をまとめる ts-jump では本稿の fr-cubic の最上段を比較先の検査に置き換える。Koszul filtration や線型加群の理論との先行関係にはなお照合が必要である。
 
 ## 楕円中心商からの降下と臨界尾部
 

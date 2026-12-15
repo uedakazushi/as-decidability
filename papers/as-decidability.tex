@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.109}
+\date{2026年12月15日\quad v0.110}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -327,6 +327,12 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 さらに無限位数の四次元Sklyanin代数は，どの三次元正則点へも
 この方法で降りない．中心商に沿う曲線の次数の整除性から従う
 （定理\ref{ed-main}，\ref{ed-curve}）．
+この反例でも，二つの移動を使えば中間の正則点を経ずに二段を降りられる．
+任意次元での検査幅の移送，スカラーの場合の三文字の判定，
+楕円四次の上での行列の構成を与える
+（定理\ref{ts-main}，系\ref{ts-scalar}，定理\ref{ts-four}）．
+さらに任意の段数をまとめて降りるには，部分旗の移動と二文字の階数条件で
+十分である（定理\ref{ts-jump}）．
 有界巡回商の存在は上界ごとに有効な閉条件である（命題\ref{bp-closed}）．
 全正則点を覆う有界巡回商の上界には
 $2^{d/2-O(\sqrt d)}$ が必要となる（系\ref{mb-uniform}）．
@@ -1900,6 +1906,7 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/moving-targets}
 \input{sections/critical-tails}
 \input{sections/elliptic-no-descent}
+\input{sections/two-step-action}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}

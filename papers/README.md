@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.109
+2026-12-15 / v0.110
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -91,6 +91,7 @@
 | スカラーの旗の特殊化 | [fl-main、fl-grade、fl-recognize](sections/flag-limits.tex)、[fl-product、fl-gap](sections/flag-products.tex) | 閉条件の反復、巡回加群のgrade、因子を加える操作、全増大次元の線型商があっても旗の極限に入らない例 |
 | 比較先の自由度と限界 | [mv-tails、mv-support、mv-parameters、mv-sizes、mv-sklyanin、mv-four](sections/moving-targets.tex) | 点加群の族、量子多項式環からの比較の最良下界と[検算](../code/verify_moving_targets.py)、楕円因子の積からの最大次元 |
 | 有界な臨界加群の尾部 | [bt-dichotomy、bt-pencil、bt-quotient](sections/critical-tails.tex) | 右次数付きNoetherの下での二分法と単射の鉛筆、GK次元二の両側商からの非可算性 |
+| 中間の正則点を経ない移送 | [ts-main、ts-scalar、ts-effective、ts-jump、ts-flags、ts-eval、ts-four、ts-square、ts-exception](sections/two-step-action.tex) | 任意段数での部分旗の判定。楕円四次での[検算](../code/verify_two_step_action.py)。行列の全後続の有限表示は未証明 |
 | 全比較先を許す一段降下の反例 | [ed-curve、ed-move、ed-degree、ed-target、ed-main](sections/elliptic-no-descent.tex) | 中心商の楕円曲線への一価の射を導き、四次元の正則点で全三次元正則点を排除。多段をまとめた比較は別 |
 | 一つ低い大域次元への比較 | [oa-detect、oa-main、oa-top、oa-moving、oa-bounds、oa-neighbors](sections/one-step-action.tex) | 二文字での移送、周期なしの有効判定と両隣の復元。oa-clifford、oa-elliptic はスカラーや全有限周期との差を与える。[厳密検算](../code/verify_one_step_action.py) |
 | 片側有限な作用 | [fa-main、fa-quantum、fa-points、fa-weyl、fa-outside、fa-size、fa-twist](sections/finite-action.tex) | 商の級数と有限幅の検査。量子多項式環の全重みでの限界と基礎環の変更。[厳密検算](../code/verify_finite_action.py) |
