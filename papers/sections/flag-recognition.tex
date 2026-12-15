@@ -1,0 +1,358 @@
+% !TeX root = ../as-decidability.tex
+\subsection{旗の移動と三次の関係による有限認識}
+\label{sec:flag-recognition}
+
+線型生成イデアルの旗でKoszul性を示す際には，隣り合う項から
+作るcolonが再び線型生成になることを全次数で示す必要がある
+（\cite[Prop.~1.2, Def.~4, Prop.~2.1]{Piontkovski03}）．
+一つの旗がそれだけでKoszul filtrationをなす場合には，特定の
+先頭語を持つPBW表示との同値がある（同論文の定理4.1）．
+ここでは段ごとに異なる旗へ移ることを許し，さらに次数零の生成元が
+複数ある加群も扱う．全ての旗で二次関係の射影が次の旗の項となれば，
+全次数の核の等式は三次の次元条件に帰着する．特に二項係数型では，
+移る先の段を指定すると三次の条件も自動になる．
+
+\subsubsection{任意の段差を持つ旗}
+
+体 $\kk$ 上で $S=\kk^a$，$V$ を有限次元 $S$ 双加群，
+$R\subseteq V\otimes_S V$ を部分双加群，$A=T_S(V)/(R)$ とする．
+テンソル積は添字がなければ $S$ 上とし，
+経路は左から右に掛ける．有限次元右 $S$ 加群 $U$ と
+右 $S$ 部分加群の旗
+\[
+           0=Z_0\subsetneq Z_1\subsetneq\cdots
+             \subsetneq Z_l=U\otimes V
+\]
+の組を取る．$U\otimes A$ は頂点射影の次数零での直和である．
+各段で
+\[
+\begin{aligned}
+ D_i&=Z_i/Z_{i-1},&
+ \mathcal R_i&=(U\otimes R)\cap(Z_i\otimes V),\\
+ W_i&=\im\bigl(\mathcal R_i\longrightarrow D_i\otimes V\bigr),&
+ M_i&=(U\otimes A)/Z_i A,\\
+ N_i&=(D_i\otimes A)/W_i A
+\end{aligned}
+\]
+と書く．$\mathcal R_0=0$，$M_0=U\otimes A$，$M_l=U$ である．
+一次の元を掛ける写像
+\begin{equation}\label{fr-sequence}
+       N_i(-1)\xrightarrow{\ \mu_i\ } M_{i-1}
+                       \longrightarrow M_i\longrightarrow0
+\end{equation}
+は常に右完全である．実際，$D_i$ の元を $Z_i$ に持ち上げて
+$M_{i-1}$ に写せば持ち上げによらず，$W_i$ はこの写像の関係を与える．
+
+このような組の族を取り，全ての旗の各段 $i$ について，
+族のある組 $(U',Z'_\bullet)$ と右 $S$ 加群の同型 $D_i\simeq U'$ があり，
+$W_i$ が $Z'_j$ のいずれかに写ると仮定する．
+従って $N_i$ はその旗の $M'_j$ である．この段階では
+族に有限性も可構成性も仮定しない．
+
+\begin{theorem}[旗の移動に対する三次判定]\label{fr-cubic}
+以上の仮定の下で，次の三条件は同値である．
+\begin{enumerate}
+\item 全ての旗で
+ \begin{equation}\label{fr-overlap}
+ \dim\bigl(U\otimes((R\otimes V)\cap(V\otimes R))\bigr)
+   =\sum_{i=1}^l
+      \dim\bigl((W_i\otimes V)\cap(D_i\otimes R)\bigr).
+ \end{equation}
+\item 全ての旗の各段で $\mu_i$ が次数三で単射である．
+\item 全ての旗の各段で \eqref{fr-sequence} が短完全列になる．
+\end{enumerate}
+成立すれば，全ての $M_i$ は線型射影分解を持つ．
+特に族の $U$ の直和因子として各頂点単純が現れれば $A$ はKoszulである．
+\end{theorem}
+\begin{proof}
+\paragraph{左端の文字による濾過}
+$n\ge2$ について
+\[
+ T_i(n)=\im\bigl(\mathcal R_i\otimes A_{n-2}
+                       \longrightarrow U\otimes V\otimes A_{n-1}\bigr)
+                  \subseteq Z_i\otimes A_{n-1}
+\]
+と置く．$T_l(n)$ は $U\otimes V\otimes A_{n-1}\to U\otimes A_n$ の核である．
+実際，語の第二文字以後に入る関係は既に $A_{n-1}$ で割ってある．
+各段で自然な全射
+\begin{equation}\label{fr-projection}
+       T_i(n)/T_{i-1}(n)\ \twoheadrightarrow\
+                    W_i A_{n-2}\subseteq D_i\otimes A_{n-1}
+\end{equation}
+がある．固定した旗と $n$ に対し，全ての段でこの射が同型であることは，
+全ての段で
+\begin{equation}\label{fr-strict}
+       T_l(n)\cap(Z_i\otimes A_{n-1})=T_i(n)
+\end{equation}
+となることと同値である．実際，同型ならば
+$T_i(n)\cap(Z_{i-1}\otimes A_{n-1})=T_{i-1}(n)$ なので，
+$i=l$ から順に下げればよい．逆も同じ交叉を取れば従う．
+
+また $T_l(n)\cap(Z_i\otimes A_{n-1})$ の $D_i\otimes A_{n-1}$ への像は，
+合成 $D_i\otimes A_{n-1}\twoheadrightarrow (N_i)_{n-1}
+\xrightarrow{(\mu_i)_n}(M_{i-1})_n$ の核である．実際，
+$Z_i\otimes A_{n-1}$ の元の積が $Z_{i-1}A_{n-1}$ に入れば，
+$Z_{i-1}\otimes A_{n-1}$ の元を引いて積を零にできる．
+従って \eqref{fr-strict} が全段で成立すれば
+$(\mu_i)_n$ は全段で単射である．逆に単射ならば上の交叉の像は
+$W_iA_{n-2}$ と一致し，$T_i(n)$ の像と等しい．
+この交叉からの射影の核は一段前の交叉だから，$i=0$ から上げて
+\eqref{fr-strict} を得る．次数一の $\mu_i$ は定義から単射であり，
+$n=2$ での \eqref{fr-strict} も定義そのものである．
+
+\paragraph{三次での等号}
+$n=3$ のとき \eqref{fr-projection} の左辺の次元の総和は
+\[
+ \dim(U\otimes R\otimes V)-
+ \dim\bigl(U\otimes((R\otimes V)\cap(V\otimes R))\bigr)
+\]
+であり，右辺の次元の総和は
+\[
+ \sum_i \left(\dim(W_i\otimes V)
+             -\dim\bigl((W_i\otimes V)\cap(D_i\otimes R)\bigr)\right)
+\]
+である．$W_i\simeq \mathcal R_i/\mathcal R_{i-1}$ であり，$S$ 上のテンソル積は完全だから，
+差が零となる条件が \eqref{fr-overlap} である．全て全射なので
+各段での同型と同値となり，第一条件と第二条件の同値が従う．
+
+\paragraph{三次からの帰納}
+第二条件を仮定し，$n\ge4$ とする．全ての旗で $n-1$ における
+\eqref{fr-strict} が成立すると仮定する．右 $S$ 線型な切断
+$s_i:W_i\to \mathcal R_i$ を選ぶ．\eqref{fr-projection} の核の元は
+$s_i\otimes 1$ を使って
+\[
+ b\in\ker(W_i\otimes A_{n-2}\to D_i\otimes A_{n-1})
+\]
+から持ち上げられる．実際，切断の像以外の $\mathcal R_{i-1}$ の部分は
+$T_{i-1}(n)$ に入る．ここで $D_i$ を次数零とし $W_i$ を項に持つ
+次の旗で $n-1$ における \eqref{fr-strict} を使うと，この核は
+\[
+ \im\left(\bigl((W_i\otimes V)\cap(D_i\otimes R)\bigr)\otimes A_{n-3}
+                          \longrightarrow W_i\otimes A_{n-2}\right)
+\]
+に等しい．つまり先頭の段 $i$ での相殺は，全て二文字での相殺の右倍である．
+この交叉の元を $s_i\otimes 1$ で $\mathcal R_i\otimes V$ に持ち上げた像は
+$T_i(3)$ に入り，$D_i\otimes A_2$ への射影は零である．
+三次での \eqref{fr-projection} の単射性から像は $T_{i-1}(3)$ に入る．
+従って $b$ の持ち上げの像も
+$T_{i-1}(3)A_{n-3}\subseteq T_{i-1}(n)$ に入る．
+これで \eqref{fr-projection} は次数 $n$ でも全段で同型になり，
+帰納法により第三条件を得る．第三条件から第二条件は明らかである．
+
+\paragraph{線型性}
+$p$ の昇順，同じ $p$ では $i$ の昇順に，全ての旗で同時に
+$\Tor^A_p(M_i,S)$ が内部次数 $p$ に集中することを示す．
+$p=0$ は生成次数から従い，$i=0$ は射影加群である．
+$p,i>0$ では \eqref{fr-sequence} の長完全列で
+$\Tor^A_p(M_{i-1},S)$ と $\Tor^A_{p-1}(N_i,S)(-1)$ に
+帰納法を適用する．最後に $M_l=U$ を使えばよい．
+\end{proof}
+
+一般の段差でも，$H$ をHilbert級数，
+$\beta_p(M)=\dim\Tor^A_p(M,S)$ とすると，成立時には
+\begin{equation}\label{fr-recurrence}
+ \begin{aligned}
+ H_{M_{i-1}}&=H_{M_i}+tH_{N_i},&
+ H_{M_l}&=\dim U,\\
+ \beta_p(M_i)&=\beta_p(M_{i-1})+\beta_{p-1}(N_i),&
+ \beta_p(M_0)&=\begin{cases}\dim U&p=0,\\0&p>0.\end{cases}
+ \end{aligned}
+\end{equation}
+ここで $\beta_{-1}=0$ とする．第二式の加法性は線型性により
+長完全列の前後の写像が内部次数から零になることによる．
+この式は，族が無限でも項ごとに成立する．次の場合には次の段番号が固定され，
+両式を陽に解くことができる．
+
+\subsubsection{二項係数型と一定の段差}
+
+頂点を $\ZZ/a\ZZ$ とし，$V_v=e_vVe_{v+1}$，$R_v=e_vRe_{v+2}$
+だけが現れるとする．$a=1$ も許す．
+各 $V_v$ の次元を $d\ge1$ とし，全ての頂点で
+\[
+       \dim e_v A_2=\binom{d+1}2,\qquad
+       \dim e_v A_3=\binom{d+2}3
+\]
+とする．以下，頂点を固定した表示でのテンソル積は体上で取る．
+$m\ge1$ を固定し，各頂点に少なくとも一つの旗
+\[
+  0=Z_0\subset Z_1\subset\cdots\subset Z_d=\kk^m\otimes V_v,\qquad
+                                  \dim Z_i=mi
+\]
+を持つ族を考える．各旗の段 $i$ で，ある次頂点の旗 $Z'_\bullet$ と
+同型 $x_i:\kk^m\to D_i=Z_i/Z_{i-1}$ が存在し，
+その持ち上げ $\widetilde x_i:\kk^m\to Z_i$ を使って
+\begin{equation}\label{fr-move}
+          (\widetilde x_i\otimes 1)(Z'_{i-1})
+                \ \subseteq\ Z_{i-1}\otimes V_{v+1}+\kk^m\otimes R_v
+\end{equation}
+が成り立つとする．条件は持ち上げに依存しない．$m=1$ では
+各段で $x_i\in Z_i\setminus Z_{i-1}$ を選び，次の旗の項
+$W=Z'_{i-1}$ に対して $x_iW\subseteq Z_{i-1}A_1$ を要求している．
+
+\begin{corollary}[二項係数型での三次条件の自動性]\label{fr-binomial}
+上の仮定の下で $A$ はKoszulである．全ての旗で
+\[
+     0\longrightarrow M'_{i-1}(-1)\longrightarrow M_{i-1}
+                           \longrightarrow M_i\longrightarrow0
+\]
+が完全であり，$M_i=(\kk^m\otimes e_v A)/Z_i A$ について
+\[
+ H_{M_i}(t)=\frac{m}{(1-t)^{d-i}},\qquad
+ \dim\Tor^A_p(M_i,S)_n=
+      \begin{cases}m\binom ip& n=p,\\0&n\ne p.\end{cases}
+\]
+特に $H_{e_v A}(t)=(1-t)^{-d}$ である．
+\end{corollary}
+\begin{proof}
+\eqref{fr-move} は $(x_i\otimes1)(Z'_{i-1})\subseteq W_i$ と同値である．
+一方，各旗について
+\[
+             \sum_i\dim W_i=m\dim R_v
+                 =m\binom d2=\sum_i m(i-1)
+\]
+なので，全ての包含が等号である．従って $\dim \mathcal R_i=m\binom i2$
+となる．次の旗の段 $i-1$ にもこれを使えば，
+\eqref{fr-overlap} の右辺は $\sum_{i=1}^d m\binom{i-1}2=m\binom d3$
+である．左辺も
+\[
+   m\left(\dim e_v A_3-d^3+2d\binom d2\right)=m\binom d3
+\]
+だから，定理\ref{fr-cubic}が適用できる．
+\eqref{fr-recurrence} の級数は各次数の昇順，同じ次数では $i$ の降順に
+一意に決まり，表示した有理関数がこれを満たす．
+Betti数は $p$ の昇順，同じ $p$ では $i$ の昇順にPascalの式で決まる．
+\end{proof}
+
+\subsubsection{可構成な旗の探索と閉集合の反復}
+
+\begin{proposition}[旗の存在の有効判定域]\label{fr-effective}
+$\kk=\mathbb C$ とし，系\ref{fr-binomial}の次数三までの次元条件を満たす
+二次関係を有限個の頂点で動かす．関係空間は有効な有限型の被約基底上の
+部分束として与える．このとき次が成り立つ．
+\begin{enumerate}
+\item ある $m\ge1$ で \eqref{fr-move} を満たす可構成な旗の族が
+存在する点全体は，有効に列挙できる可構成集合の可算和である．
+\item $m$ を固定する．各頂点で，$\kk^m$ の基底変換で不変な
+有効な相対閉の旗の集合 $X_v^{(0)}$ が与えられ，その上で全ての段で
+$\dim\mathcal R_i=m\binom i2$ とする．この中に
+\eqref{fr-move} を満たす族が存在する領域は，族に可構成性を課さなくても
+有効な相対閉集合である．存在すれば基底変換で不変な閉集合からなる族を取れる．
+\item 特に $m=1$ のとき，全頂点 $v$ と全ての $0\le r\le d$ で
+\begin{equation}\label{fr-bound}
+ \dim (Y V_{v+1})\ \ge\ rd-\binom r2
+ \quad
+ \left(Y\subseteq V_v,\quad\dim Y=r\right)
+\end{equation}
+を満たす部分は有効な開集合である．ここで積は
+$e_v A_2$ の中で取る．この開集合上では，初期の旗の集合を指定せずに
+第二の結論が成立する．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一の主張は命題\ref{prop:symbolic-filtration-constructible}と
+同様に，旗多様体の各アフィンチャート上で有限個の多項式の個数，
+次数上限，Boolean式を指定し，係数を変数にする．各頂点で非空であり，
+全ての旗の各段に次の旗と同型と持ち上げが存在する条件は，
+\eqref{fr-move} の行列の包含を使う有限な一階論理式である．
+量化消去の後に係数も射影し，式の型と $m$ を列挙すればよい．
+
+第二の主張では，$X_v^{(0)}$ 上で $\mathcal R_i$ は一定階数の核束であり，
+$W_i$ は
+$D_i\otimes V_{v+1}$ の階数 $m(i-1)$ の部分束となる．
+
+全頂点で同時に，$X_v^{(h)}$ のうち各段で
+$X_{v+1}^{(h)}$ の旗へ \eqref{fr-move} により移れるものだけを残し，
+$X_v^{(h+1)}$ とする．次の二つの性質が帰納的に保たれる．
+各集合は相対閉であり，$\kk^m$ の基底変換で不変である．
+実際，初期集合は両方を満たす．基底変換は $D_i$ と $W_i$ にも
+対応する同型を誘導し，移る条件を保つ．閉性を見るには，
+$X_v^{(h)}$ 上で $D_i$ を局所自明化し，その自明化によって
+$W_i$ が次の旗の第 $i-1$ 項と等しくなる条件を課す．
+次の集合が $\GL_m$ 不変だから，自明化を一つ固定しても
+任意の同型の存在を要求した場合と同値である．
+この等号は次の旗とのファイバー積の中で閉条件であり，
+次の旗を忘れる射影は固有である．各自明化の上での像は
+重なりで一致するので大域的に閉じている．全ての段について交叉すればよい．
+
+命題\ref{bp-closed}の点の場合と同様に，旗を残したままの閉集合列は
+Noether性で停止し，全頂点での連続二段の等号を量化消去で判定できる．
+操作が一定なので等号の後は変わらない．解となる任意の族は全段で残り，
+逆に停止時の集合がある基底点で全頂点とも非空なら，
+そのファイバー自身が求める族になる．各頂点での基底への射影の像の
+交叉は相対閉であり，有効に計算できる．
+
+第三の主張では \eqref{fr-bound} の違反は相対Grassmann多様体上の
+行列の階数の上限で記述できる．次数二の次元が一定なので，この条件は
+閉じており，固有射による像も閉じている．得られた開集合を基底として
+全ての段で $\dim\mathcal R_i=\binom i2$ を満たす旗を $X_v^{(0)}$ とする．
+\eqref{fr-bound} により左辺は常に右辺以下だから，これは相対閉集合である．
+系\ref{fr-binomial}の証明から解になる旗は全てここに属する．
+\end{proof}
+
+$Q_d$ 上では $A=E^!$ に適用する．二次双対の次数三の交叉が
+$E$ の次数三の双対なので，二項係数型の次元条件が成立する．
+従って命題\ref{fr-effective}は $K_d$ に入る有効な十分条件を与える．
+ここでは二次双対のKoszul性の同値を使う．
+関係空間の束は幅二の切断行列の行空間であり，階数一定の部分なら
+小行列式のチャートで定義できる．正則点全体で
+可構成な旗の族の存在を示せれば，命題\ref{prop:fd-certificates}により
+有限認識次数を探索できる．一方，この旗を持つ点は
+$M_{d-1}$ の各次数が $m$ 次元なので，その $m$ 個の生成元の
+少なくとも一つが生成する無限次元巡回加群を使い，
+命題\ref{bp-closed}の $P_m$ に入る．全正則点がこの条件を満たすことも，
+全点で \eqref{fr-bound} が成立することも仮定していない．
+
+\subsubsection{閉じた旗の族での行列の段差の限界}
+
+式\eqref{fr-bound}を行列に直接拡張し，$\kk^m\otimes V_v$ の全ての
+$mr$ 次元部分空間 $Y$ に対して $\dim(YV_{v+1})\ge m(rd-\binom r2)$ と
+要求すると，$m,d\ge2$ では該当する代数はない．実際，
+$r=\lceil d/m\rceil$ とし，$Y$ に $V_v$ 一コピーを含ませる．
+すると $Y\otimes V_{v+1}$ 上の積の核は次元 $\binom d2$ 以上であるが，
+要求した上界は
+\[
+             m\binom r2\le\frac{(d+m-1)(d-1)}{2m}<\binom d2
+\]
+となる．閉集合の反復における制約には，次の構造的な理由もある．
+
+\begin{proposition}[基底変換で不変な閉じた解の族]\label{fr-scalar}
+系\ref{fr-binomial}の仮定を満たす各頂点の旗の族が閉で，
+$\GL_m$ 不変ならば，全ての旗が
+$Z_i=\kk^m\otimes Y_i$ という形を持つ．
+これらの $Y_\bullet$ は $m=1$ で \eqref{fr-move} を満たす閉じた族をなす．
+逆に $m=1$ での閉じた解の族は各 $m$ でこの形の解を与える．
+\end{proposition}
+\begin{proof}
+$m>1$ とする．任意の非零線型形式 $\lambda:\kk^m\to\kk$ に対し，
+$\lambda$ を第一座標とする基底を取る．第一座標を固定して他の座標を
+$z\ne0$ 倍し，$z=0$ に特殊化する．極限の旗の第 $i$ 項は
+\[
+        (\lambda\otimes1)(Z_i)\ \oplus\
+           \bigl(Z_i\cap(\ker\lambda\otimes V_v)\bigr)
+\]
+である．実際，第一座標への像の基底の持ち上げと，交叉の基底を取れば，
+後者の基底だけ $z$ で割って極限を取れる．不変性と閉性からこの旗も族に入る．
+
+$Y=(\lambda\otimes1)(Z_i)$ と置く．極限の旗の $M_i$ は
+$P=e_v A/YA$ を直和因子として持つ．系\ref{fr-binomial}より
+$P$ は線型分解を持ち，その長さは高々 $i$ である．よって
+全ての頂点射影の級数が同じであることから
+\[
+          H_P(t)=\frac{f(t)}{(1-t)^d},
+             \qquad \deg f\le i,\quad f(0)=1 .
+\]
+一方，各係数は $m/(1-t)^{d-i}$ の対応する係数以下である．
+$0<t<1$ で比較して $t\to1$ とすれば $f$ は $(1-t)^i$ で割り切れる．
+従って $f=(1-t)^i$ であり，一次の次元を比べて $\dim Y=i$ を得る．
+
+全ての座標射影で像の次元が $i$ なので，$\dim Z_i=mi$ より
+$Z_i$ はこれらの像の直和そのものである．二つの座標射影の和でも
+像の次元は $i$ だから，各座標への像は全て同じ $Y_i$ である．
+この形の旗では $\mathcal R_i$ も $W_i$ もスカラーの場合の $m$ コピーとなり，
+増分の同型をどう取っても \eqref{fr-move} はスカラーの場合に一致する．
+旗を $m$ コピーにする射の逆像を取ればスカラーの族は閉じている．
+逆方向では同じ射の像を取り，固有性を使えばよい．
+\end{proof}
+
+従って，行列を用いてスカラーの旗の範囲を超えるには，
+基底変換で飽和した族が閉じていない場合も扱う必要がある．

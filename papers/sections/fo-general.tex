@@ -1,0 +1,161 @@
+% !TeX root = ../as-decidability.tex
+\subsection{全ての楕円代数における動く旗}
+\label{sec:fo-general}
+
+$A=Q_{n,k}(C,\tau)$，$C=\kk/\Lambda$ とし，$V$，$R$ はその文字と
+二次関係の空間とする．$n\tau\notin\Lambda$ では
+定理\ref{fot-split}の添字 $-,+$ と写像を用いる．
+$R$ は $R_{n,k,\tau}(\tau)$ の像であり，行列そのものと区別する．
+一文字の端では多項式環とし，二次関係は零である．
+
+\begin{theorem}[両側からの交叉と全点での階数]\label{foge-rank}
+全ての $n,k,C,\tau$ で $\dim R=\binom n2$ である．
+$n\tau\notin\Lambda$ のとき，任意の $a\in\kk$ について
+\begin{align*}
+ R\cap(H_a\otimes V)&=R\cap(V\otimes H_{s(a)})
+                       =(I_a\otimes I_{s(a)})R_-,\\
+ (P_a\otimes P_{t(a)})R&=R_+,\\
+ (P_a\otimes1)R&=(1\otimes P_{t(a)})^{-1}R_+ .
+\end{align*}
+\end{theorem}
+\begin{proof}
+$n\tau\in\Lambda$ では \cite[Cor.~5.2--5.3]{CKS18}による．それ以外では
+\cite[Lem.~5.5]{CKSR}から $\dim R\le\binom n2$ である．
+これは $R_{n,k,\tau}(-\tau)$ との積の消滅と原点での極限からの上界で，
+$2n\tau\in\Lambda$ でも有効である．
+$n$ に関する帰納法を用いる．二つの子でも $n_\pm\tau_\pm=n\tau$
+なので同じ場合分けが使える．定理\ref{fot-split}から，
+第一因子を射影した像の次元と核の次元について
+\[
+ \dim(P_a\otimes 1)R=\binom{k}{2}+k(n-k),\qquad
+ \dim\big(R\cap(H_a\otimes V)\big)\ge\binom{n-k}{2}
+\]
+を得る．和がちょうど上界なので全て等号であり，核は既知の部分空間に等しい．
+第二因子を $P_{s(a)}$ で射影しても，$t(a+n\tau)=s(a)$ であり，
+同じ定理の逆側の式で同じ次元を得る．従って両交叉は一致する．
+\end{proof}
+
+\begin{lemma}[完全旗の構成]\label{foge-flags}
+各 $A$ に対して $V$ の完全旗の空でない集合があり，
+任意の旗の隣接項 $Z\subset Z'=Z+\kk x$ に対して，
+同じ集合のある旗に $\dim Z$ 次元の項 $Z^+$ があって
+\[
+                x\otimes Z^+\subset R+Z\otimes V
+\]
+となる．
+\end{lemma}
+\begin{proof}
+多項式環なら全ての旗を使える．その自己同型による捩りでも
+二次関係を一方の因子の基底変更で移せばよいので，
+\cite[Cor.~5.2]{CKS18}から $n\tau\in\Lambda$ でも従う．
+
+他の場合には $n$ に関する帰納法で，二つの子の旗の集合を取る．
+$a$ を任意とし，$V_-$ の旗の $I_a$ による像と
+$V_+$ の旗の $P_a$ による逆像を $H_a$ でつないだ旗全体を使う．
+$Z'\subseteq H_a$ なら，子の旗の移動先の項 $U^+\subset V_-$ を
+$I_{s(a)}$ で移したものを $Z^+$ とする．
+$(I_a\otimes I_{s(a)})R_-\subset R$ から所要の包含を得る．
+$H_a\subseteq Z$ なら，$P_a Z\subset P_a Z'$ について
+子の移動先の項 $U^+\subset V_+$ を取り，
+$Z^+=P_{t(a)}^{-1}U^+$ とする．実際，$y\in Z^+$ なら
+\[
+ P_a x\otimes P_{t(a)}y\in R_++(P_a Z)\otimes V_+ .
+\]
+第二項を $(P_a Z)\otimes V$ に持ち上げて引けば，残りは
+定理\ref{foge-rank}の最後の式で $(P_a\otimes1)R$ に入る．
+第一因子で $H_a\subseteq Z$ だから結論を得る．
+移動先の旗はそれぞれ $s(a),t(a)$ で残る側の任意の旗とつなげばよい．
+\end{proof}
+
+
+\begin{theorem}[全パラメータでのHilbert級数と線型性]\label{foge-koszul}
+全ての $n,k,C,\tau$ について $A$ はKoszulで，
+$H_A(z)=(1-z)^{-n}$，$H_{A^!}(z)=(1+z)^n$ である．
+補題\ref{foge-flags}の旗の各 $r$ 次元項 $Z$ に対し
+$A/ZA$ は線型分解を持ち，その級数は $(1-z)^{r-n}$，
+第 $i$ 段の階数は $\binom ri$ である．
+\end{theorem}
+\begin{proof}
+$\mathcal R(z)=R_{n,k,\tau}(z)$ と書く．
+$n\tau\notin\Lambda$ でYang--Baxter方程式
+\cite[Thm.~3.7]{CKSR}から
+\[
+ \mathcal R_{12}(\tau)\mathcal R_{23}(2\tau)\mathcal R_{12}(\tau)
+ =
+ \mathcal R_{23}(\tau)\mathcal R_{12}(2\tau)\mathcal R_{23}(\tau)
+\]
+なので，この像は $D=(R\otimes V)\cap(V\otimes R)$ に入る．
+\cite[Lem.~5.1, Prop.~5.2]{CKSR}より $\tau\to0$ の極限は，
+$(12),(23)$ を因子置換として
+\[
+ (1-(12))(1-2(23))(1-(12))
+             =2\sum_{\rho\in\mathfrak S_3}\operatorname{sgn}(\rho)\rho
+\]
+である．従って原点の近傍で $\dim D\ge\binom n3$ となる．
+定理\ref{foge-rank}により $R$ は一定階数の正則な部分束だから，
+この不等式は小行列式の消滅であり，解析接続によって全点に及ぶ．
+ここで延ばしたのは交叉次元の下界である．
+
+他方，補題\ref{foge-flags}の旗を用い，系\ref{fr-binomial}の
+証明で $m=1$ とする．二次の包含と関係の本数から
+$\dim W_i=i-1$，$\dim\mathcal R_i=\binom i2$ が既に従う．
+式\eqref{fr-projection}の三次での全射性から
+\[
+ \dim D\le \sum_{i=1}^n\dim\big((W_i\otimes V)\cap R\big)
+           =\sum_{i=1}^n\binom{i-1}2=\binom n3 .
+\]
+従って $\dim A_3=n^3-2n\binom n2+\dim D=\binom{n+2}3$ で，
+今度は系\ref{fr-binomial}そのものが使える．最後の項 $Z=V$ の
+Torが二次双対の次元を与える．
+\end{proof}
+
+
+\begin{remark}[捩れ点の除外が生じる箇所]\label{foge-torsion}
+\cite[Thm.~6.5, Lem.~6.11]{CKSR}では幅 $j$ の融合行列の階数を
+行列式の零点の総数から決定する．そこで
+$-\tau,0,\ldots,(j-1)\tau$ の $C[n]$ による剰余類が互いに異なることを使う．
+同論文の系5.9では $n\tau\notin\Lambda$ のとき $\mathcal R(z)$ の非可逆点が
+$\pm\tau+C[n]$ となる．$n\tau$ の位数が小さいと，別々に数えたい
+核が同じ点に現れ，個々の次元下界を加えることができない．
+ここでの証明では幅三で積の像の包含だけを使う．
+$2n\tau\in\Lambda$ かつ $n\tau\notin\Lambda$ での
+二つの剰余類の衝突も，二分割と交叉次元の議論を妨げない．
+\end{remark}
+
+\begin{proposition}[射影的な旗の族と有限認証]\label{foge-certificate}
+補題\ref{foge-flags}の旗は射影的な族に取れる．
+$n\ge3$ とする．定理\ref{fop-main}の代数をindexedに展開した点は，
+命題\ref{fr-effective}の第一の認証域と定理\ref{psr-main}の
+認証域に入る．後者の上界は $b=n-2$ でよい．
+\end{proposition}
+\begin{proof}
+$n\tau\notin\Lambda$ の場合を考える．
+定理\ref{fot-split}の $[I_a],[P_a]$ は，それぞれ
+$(n-k)\Lambda,k\Lambda$ に関して周期的である．
+実際，$a$ を $(n-k)\eta$ だけ動かすと $b(a)$ は $K\eta$ だけ動き，
+準周期性による $x$ 依存部分は $M_-K=(n-k)e_1$ より
+$e(-(n-k)x_1)$ である．これは $\theta(x_1-a)$ からの因子と相殺する．
+$a$ を $k\eta$ だけ動かすと $P_a$ の評価点全体が $K\eta$ だけ移り，
+$MK=ne_1$ により乗数は固定した第一座標だけに依存する．
+整数方向は周期一から明らかである．これらの写像は階数が落ちないから，
+共通の楕円曲線 $\kk/k(n-k)\Lambda$ から射影空間への正則写像となり，
+従って代数的である．子の旗の像と逆像をつなぐ操作は部分束で記述できるので，
+帰納的に射影多様体からの像を得る．$n\tau\in\Lambda$ なら旗多様体全体を使う．
+
+周期表示について一つ注意する．通常の次数付き代数の反復を
+命題\ref{prop:apolar-reconstruction}でテンソルの周期表示に替えると，
+周期の継ぎ目には最高対合の中山自己同型に由来する基底変更が入る．
+文字の旗を一斉に動かす次数付き自己同型群によって，まず上記の
+旗の族を飽和させる．これは二次関係を保つ代数群による像なので可構成で，
+旗の移動は保たれる．各頂点でこの同じ族を使えば，
+継ぎ目で次の旗だけを自己同型で移しても族内に残る．
+実際，双対側での中山自己同型は二次関係を保つので，
+その逆転置はもとの代数の次数付き自己同型である．
+従って \eqref{fr-move} を満たす可構成な族が得られる．
+
+各頂点で旗の $r$ 次元項による商を型とし，予算を $(1-z)^{r-n}$ とする．
+部分空間の基底は有限個のチャートで取れる．系\ref{fr-binomial}の
+短完全列を使えば移動零では $r$ が増え，$r=n$ は終端になる．
+根は各頂点の射影の直和に分ければよい．これは定義\ref{mr-data}の
+正確な再帰で，線型性から所要のTor上界が得られる．
+\end{proof}

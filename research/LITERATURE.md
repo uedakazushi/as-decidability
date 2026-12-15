@@ -1,6 +1,25 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.99。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.100。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 楕円代数と動く旗
+
+番号は各 arXiv 版（Tate–Van den Bergh は刊行版）。未公表の結果や先取性は未確定。
+
+- [Odesskii](https://arxiv.org/pdf/math/0303021v1) pp.3–4 の定義と式(2)直後、p.22 の式(18)直後で全曲線・全点の PBW 条件を予想する。ここでの PBW は Hilbert 関数の一致であり、固定順序での二次 Gröbner 基底を含まない。[Tate–Van den Bergh](https://doi.org/10.1007/s002220050065) p.620, Thm.1.1, Cor.1.3 は $k=1$, $n\ge3$ で任意の並進における正則性等を与える。Staniszkis は [著者自身の抄録](https://zbmath.org/0854.16026) と下記の 1903.11798 §1.1 で線型加群と短完全列の扱いを確認した。原論文全文の個別仮定は未確認で、外部入力にしていない。
+- Chirvasitu–Kanda–Smith [1812.09550v3](https://arxiv.org/pdf/1812.09550v3) Prop.2.6, Lem.2.8, Def.3.1, Prop.3.21, Cor.5.2–5.3 のテータ基底、添字逆元、$n$ 捩れでの捩りを照合。[1903.11798v4](https://arxiv.org/pdf/1903.11798v4) Lem.2.4, Prop.2.13, (2-15), (2-17), §§5.1.1,5.3, Thm.5.8 が [fot-operator](../papers/sections/fo-theta.tex) の入力。任意の定数ベクトルで $u=v=\tau$ と置く。片側評価からの混合部の全射、両端の交叉、先頭の1を除く恒等式は本文で論証した。
+- [2006.12283v1](https://arxiv.org/pdf/2006.12283v1) §5.4.1 の像による定義を採用。一般証明が使う R 行列の入力は Thm.3.7、Lem.5.1、Prop.5.2、Lem.5.5 まで。Thm.5.10 の階数の範囲は $(C\setminus C[2n])\cup C[n]$。Thm.6.5、Lem.6.11 で零点の剰余類を分離する理由、Thms.6.12,7.7,9.17,10.1–10.4 の範囲も確認。非捩れと $C[n]$ で Hilbert、Koszul、大域次元、有限個を除き双対 Frobenius、高々可算個を除き AS。[刊行版](https://doi.org/10.1007/s00029-023-00827-0) 冒頭と[神田の報告](https://doi.org/10.14989/287001) Thms.2.1–2.2 を確認した。定理番号は版間で異なる。
+- [1908.06525v3](https://arxiv.org/pdf/1908.06525v3) §§3,5,7 および [刊行版](https://doi.org/10.1017/fms.2020.60) pp.36–39。Prop.7.2, Lem.7.4, Thm.7.5, Cor.7.6 から対称積上の並進、束、商と関係次数を使う。Lem.7.7 と Prop.7.8 の記載範囲は $(C\setminus C[2])\cup\{0\}$ だが、引用される上記 Thm.5.10 の v1 より広い。そこに頼らず [fod-main](../papers/sections/fo-determinant.tex) でも全点を検証した。次数三の次元は [fog-linear](../papers/sections/fo-geometric.tex) で片側生成とともに導出。
+- 後続の [2108.09143v2](https://arxiv.org/pdf/2108.09143v2) Thm.4.5, Cor.4.8 は標点を保つ群同型が代数同型を与える。[Hua–Polishchuk](https://arxiv.org/pdf/2306.14719v1) Thm.1.3, Prop.4.4 は束の鎖と半古典 Poisson 射を扱う。[Matviichuk–Pym–Schedler](https://arxiv.org/pdf/2411.10425v1) §6 の FO 因子の可算例外、[Rogalski](https://arxiv.org/pdf/2307.03174v2) §4.2 の Noether 性・整域性の問いも区別する。単一旗と PBW 表示は [Piontkovski](https://arxiv.org/pdf/math/0301233v1) Prop.1.2, Def.4, Prop.2.1, Thm.4.1 を参照。調査範囲で今回の全点定理と同じ結論は未発見。
+
+## 判定不能性の独立監査
+
+- [Fröberg–Gulliksen–Löfwall](https://doi.org/10.1007/BFb0075457) は[出版社公開の序論](https://page-one.springer.com/pdf/preview/10.1007/BFb0075457) pp.170–171 を直接確認。一変数で無限個の Poincaré 級数、別の族での超越性、二次代数の Hilbert 級数からの移送に先行例がある。pp.172–191 は未確認。
+- [Matoušek](https://arxiv.org/pdf/1304.7705v1) pp.2–3 と [Skotnica](https://arxiv.org/pdf/2209.09788v1) p.2 は消滅語数から Tor 列への帰着を Anick 1989 Thm.3.4 に帰し、1985 Thm.1.3、1987 Thm.7.6 も挙げる。[Piontkovski](https://arxiv.org/pdf/math/0404419v2) §2.1 は関係行列の核と第三 Tor、有限生成性の判定不能性に言及。これら原文を確認した。Anick 本人の [1985](https://doi.org/10.2307/1971370)、[Generic algebras and CW complexes](https://doi.org/10.1515/9781400882113-012)、1989 の本文との次数・表示の逐条比較は未実施で、定理番号は後続資料による。
+- Polishchuk–Positselski, [Quadratic Algebras, Chapter 6](https://doi.org/10.1090/ulect/037/06), pp.119–131 はCrossrefで章別書誌まで確認。両著者サイトからはAMSへの案内だけで、§6の公開原文は未取得。[Positselski, 2301.09561v4](https://arxiv.org/pdf/2301.09561v4) p.5 は、連結局所有限な二次代数でも Ext³ が無限次元となる例について [1, Theorem 7.6], [7], [17, Section 6 of Chapter 6] を併記する。同節に別の主張を帰属しない。
+- [Keller, 0908.3499v5](https://arxiv.org/pdf/0908.3499v5) §6.7, Prop.6.8 p.28 の二段の生成空間を持つテンソルDG圏で、次数零に X,c,p,u、−1次に v_j、d(v_j)=r_j と置くと巡回類 ∑v_j* d(v_j) が第一項になる。追加項も変形ポテンシャル W' として同じ形式に入る。§6.9–Thm.6.10 は大域次元≤2の代数の最小関係からの構成。[Erratum, 1809.01126v1](https://arxiv.org/pdf/1809.01126v1) §3 p.4 は刊行版Thm.6.1にイデアルの実際の生成を補う。本稿の旧代数一般が上記DG圏と擬同型であるとは限らない。
+- [Iyudu–Shkarin, 1806.06829v1](https://arxiv.org/pdf/1806.06829v1) Lemma 1.4 p.3、(2.2) p.9、Lemmas 3.2,3.4 と Examples 3.5–3.6 pp.16–18 は三次ポテンシャルの proper の次元条件、proper の場合のKoszul性と完全性の同値、右零化元なしと標準Hilbert級数による判定、唯一の重複の解消を与える。cyd-lift の比較対象は特定の補助項と語順で任意の旧関係の重複から新重複を分け、逆級数の誤差全体、初回非対角Torの次元を保存する点である。
+- [Rote, 2405.03035v2](https://arxiv.org/pdf/2405.03035v2) Theorem 4(a) pp.5–6、(10),(11) pp.30–31、§§7.3–7.4 pp.31–33 は固定行列と初期分布、可変出力ベクトルの空性を扱う。構成で得る入力では閾値以上となるのは一致時であり、行列数と分母の条件を緩めれば構成した各入力で高々一語にできる。全出力ベクトルには主張しない。[2412.05198v1](https://arxiv.org/pdf/2412.05198v1) §5.2 p.17 は小さい別構成のTheorems 1(b),2(b)での一意性を主張しない。固定行列での一語性自体を新規と扱わず、cyd-history の一つの一次パラメータによる証人数の保持、自然数外の全複素点で高々一語、cyd-smooth の同時移送、滑らかさの算術的階層を追加調査の対象とする。
 
 ## 有界巡回商と純加群
 

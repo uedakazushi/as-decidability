@@ -1,6 +1,16 @@
 # 検証範囲
 
-2026-12-15 / v0.99
+2026-12-15 / v0.100
+
+## 動く旗と楕円代数の全点認識
+
+- [fr-cubic、fr-binomial、fr-effective、fr-scalar](../papers/sections/flag-recognition.tex) の交叉による帰納、次数三での両辺の和、頂点付きの切断、閉集合の反復、座標射影による特殊化を点検した。全候補での旗の存在は仮定していない。
+- [fot-one、fot-split](../papers/sections/fo-theta.tex) と [foge-rank～foge-certificate](../papers/sections/fo-general.tex) は CKS の原典で定数ベクトル、第一変数と末尾の準周期、恒等式の添字と係数、片側評価の零点、位数2の衝突を含む範囲を確認。三次交叉の下界は正則行列の階数が全点で落ちないと仮定せずに延長した。先頭1の繰返しと一文字の端、[fop-layers、fop-main](../papers/sections/fo-pairing.tex) の可換な移動と最高層への積、[fom-moduli](../papers/sections/fo-moduli.tex) の向き・偶数の二重零点・最高次直線も点検した。別のAIによる独立の点検を含む。先取性、専門家による独立査読、形式証明は未確認。
+- [fof-quadratic](../papers/sections/fo-flags.tex)、[fos-layers](../papers/sections/fo-socle.tex)、[fod-main](../papers/sections/fo-determinant.tex)、[fos-semistable](../papers/sections/fo-semistan.tex)、[fog-linear、fog-ideal](../papers/sections/fo-geometric.tex) は二つの平行移動、関係束の次数と半安定性、有限被覆の不変部分、点加群を使う束複体と商の核の濾過を照合した。
+- ルートで `python3 -B code/verify_elliptic_flags.py` を実行。[整数検算](../code/verify_elliptic_flags.py) は $2\le n\le150$ の互いに素な 6857 組の主小行列式、先頭の1の除去、二つの子の添字、三文字の交代化、$2\le k\le41$ の商の分解と有限差分に合格した。テータ恒等式自体の検証や同型類の消去の実行とは区別する。
+- [cyd-lift、cyd-history、cyd-smooth](../papers/sections/cyclic-decision.tex) の重複語、最短語の移送、受理計算の一意性、自然数外での単射、自由核の階数を再点検した。`python3 -B code/verify_cyclic_decision.py`、`python3 -B code/verify_cyclic_bounds.py` を再実行し、有理数上の幅四までの次元、3072個の相異なる符号、9800組の不等式を確認した。原典未取得の範囲は [文献](LITERATURE.md) に記載。関連研究での既存の利用を照合し、共有範囲は変更していない。
+
+v0.100 はルートの `latexmk papers/as-decidability.tex` で939頁に組版。PDFの4、357–358、511–512、514、517–528、531、534、538、541–542、545–546頁の表示、SyncTeXの圧縮整合性、242 TeXファイル・1942ラベルと参照、変更Markdownのローカルリンクを確認。最終ログに欠字、参照・引用の未解決、重複ラベル、overfull、LaTeXエラーなし。既存の旧式フォント命令の警告は残る。
 
 ## 巡回商と有界性
 

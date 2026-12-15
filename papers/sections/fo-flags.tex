@@ -1,0 +1,356 @@
+% !TeX root = ../as-decidability.tex
+\subsection{対称積のファイバーを通る旗による正則加群の再帰}
+\label{sec:fo-flags}
+
+楕円曲線 $C/\kk$，$k\ge2$，$d=2k+1$ とする．
+ここでは $Q_{d,k}(C,\tau)$ の幾何学的商を使って，
+商を取る前の二次代数の右正則加群を直接分解する．
+特に，非捩れ点でのHilbert級数から，捩れ次数に依存しない
+Koszul性の証明と定理\ref{psr-main}のための有限データを得る．
+
+\subsubsection{二次関係と二つの平行移動}
+
+$X=S^kC$，$\pi:X\to C$ を和写像，$F_p=\pi^{-1}(p)$，
+$D_a\subset X$ を $a$ を含む有効因子のなす因子とする．
+$F,D$ はそれぞれ $F_0,D_0$ の数値類である．
+$\sigma=\sigma_\tau$ を各点に $\tau\in C$ を加える自己同型とし，
+\cite[Prop.~7.2, Lem.~7.4]{CKSGeom}の非常に豊富な直線束
+$L=L'_{d/k}$，$[L]=D+2F$ を固定する．
+\[
+ \begin{split}
+ V&=H^0(X,L),\qquad
+ R_\tau=\ker\bigl(V^{\otimes2}\longrightarrow
+                   H^0(X,L\otimes\sigma^*L),\
+                   x\otimes y\longmapsto x\,\sigma^*y\bigr),\\
+ A_\tau&=T(V)/(R_\tau).
+ \end{split}
+\]
+この定義は全 $\tau$ で使う．
+\cite[Thm.~7.5, Cor.~7.6]{CKSGeom}より，次数一を同一視して
+\[
+ Q_{d,k}(C,\tau)\ \twoheadrightarrow\ A_\tau\
+                   \twoheadrightarrow\ B(X,\sigma,L)
+\]
+を得る．実際，右端の代数は次数一で生成され，$Q_{d,k}$ は二次代数である．
+同論文の補題7.7の証明中の切断次元公式より
+$\dim V=d$，$h^0(L\otimes\sigma^*L)=d(k+1)$ である．従って
+\begin{equation}\label{fof-rank}
+ \dim R_\tau=dk=\binom d2,\qquad
+ Q_{d,k}(C,\tau)=A_\tau
+ \ \Longleftrightarrow\
+ \dim Q_{d,k}(C,\tau)_2=\binom{d+1}2 .
+\end{equation}
+特に $\tau=0$ では $R_0=\bigwedge^2 V$ である．
+\cite[Prop.~7.8]{CKSGeom}は二次関係の一致を
+$\tau\in(C\setminus C[2])\cup\{0\}$ と述べる．
+その証明で使われる \cite[Thm.~5.10]{CKSR} の
+プレプリント第1版の次元定理の範囲は
+$(C\setminus C[2d])\cup C[d]$ である．以下の議論には
+非捩れ点での一致と，全点での \eqref{fof-rank} だけを使う．
+
+$G=\pi_*L$ と置く．射影束の記述
+\cite[\S5.1, \S5.3]{CKSGeom}により $F_p\simeq\mathbb P^{k-1}$，
+$L|_{F_p}\simeq\mathcal O(1)$，$\pi_*L^2=\operatorname{Sym}^2G$ であり，
+$G$ は階数 $k$，次数 $d$ の半安定束である．
+実際 $\pi_*\mathcal O_X(D_0)$ は階数 $k$，次数一の半安定束で，
+$L=\mathcal O_X(D_0)\otimes\pi^*N$，$\deg N=2$ と書ける．
+$\pi$ は射影束であるから，次数零の直線束 $P_\tau$ があって
+\[
+ \sigma^*L\simeq L\otimes\pi^*P_\tau,\qquad
+ P_\tau\ \longleftrightarrow\ -d\tau
+ \quad\text{in }\operatorname{Pic}^0(C)\simeq C .
+\]
+ここで $a\in C$ に $\mathcal O_C((a)-(0))$ を対応させる．
+実際，$\mathcal O_X(D_a-D_0)$ は基底からの引き戻しで，
+固定した一般の $k-1$ 点に動点を加える曲線への制限から
+対応する点は $a$ である（この曲線と $\pi$ の合成は平行移動）．
+$\sigma^*D_0=D_{-\tau}$ であり，$N$ を $k\tau$ だけの平行移動で
+引き戻したときの差は $-2k\tau$ なので表示を得る．
+
+以下の二つの平行移動を区別する．
+\[
+             s(p)=p-(k+1)\tau,\qquad t(p)=p+k\tau .
+\]
+$p\in C$ に対し $U=G(-p)$，
+$H_p=H^0(C,U)\subset V$ と置く．
+$U$ と全ての $U(-r)$，$r\in C$ は正の傾きの半安定束なので
+$H^1$ が消える．よって
+\[
+ \dim H_p=k+1,\qquad V/H_p\simeq G_p,\qquad
+ H_p\otimes\mathcal O_C\twoheadrightarrow U
+\]
+であり，最後の核は直線束である．ここで $G_p$ はファイバーを表す．
+$\sigma$ は $F_p$ を $F_{t(p)}$ へ移すので，
+切断の引き戻しによりスカラーを除き同型
+\[
+       \theta_p: V/H_{t(p)}\xrightarrow{\sim} V/H_p
+\]
+が定まる（$P_\tau|_p$ を自明化する）．
+他方，$T=P_\tau\otimes\mathcal O_C(p)$ は次数一であり，
+$0\ne f\in H^0(C,T)$ の零点は $q=p-d\tau$ である．
+\[
+ \sigma^*:V\xrightarrow{\sim}
+ H^0(C,G\otimes P_\tau)=H^0(C,U\otimes T)
+\]
+の下で $\sigma^*\phi_p(u)=u f$ と定めると，
+右辺は $q$ で消える切断全体を動く．従って $t(q)=s(p)$ より
+\[
+              \phi_p:H_p\xrightarrow{\sim} H_{s(p)}
+\]
+を得る．$\phi_p$ もスカラーの選び方は問わない．
+
+\begin{lemma}[二次関係の交叉と射影]\label{fof-quadratic}
+全ての $\tau,p\in C$ について
+\[
+ \begin{aligned}
+ R_\tau\cap(H_p\otimes V)
+ &= R_\tau\cap(V\otimes H_{s(p)})\\
+ &=\big\langle u\otimes\phi_p(v)-v\otimes\phi_p(u)
+                          \mid u,v\in H_p\big\rangle
+   \simeq\bigwedge^2 H_p .
+ \end{aligned}
+\]
+また $R_\tau$ の $(V/H_p)\otimes V$ への像は，次の写像の核全体である．
+\begin{equation}\label{fof-bottom}
+ (V/H_p)\otimes V\longrightarrow\operatorname{Sym}^2(V/H_p),
+ \qquad \bar x\otimes y\longmapsto
+               \bar x\,\theta_p(y\bmod H_{t(p)}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+評価を使うと，$C$ 上に完全列
+\[
+ 0\longrightarrow \bigwedge^2 H_p\otimes\mathcal O_C
+ \xrightarrow{\,u\wedge v\mapsto u\otimes v(-)-v\otimes u(-)\,}
+ H_p\otimes U\longrightarrow\operatorname{Sym}^2 U
+ \longrightarrow0
+\]
+を得る．実際，各点 $r$ で評価の核 $J_r\subset H_p$ は一次元なので
+$\bigwedge^2H_p\cap(H_p\otimes J_r)=0$ である．右の全射の核は
+次元 $k(k+1)/2$ だから，左の像に等しい．
+
+$H_p\otimes V$ 上の関係を計算するには，第二因子を $\sigma^*$ で移し，
+上の列に $T$ を掛けて大域切断を取ればよい．実際，得られる積の値域
+$H^0(C,\operatorname{Sym}^2 U\otimes T)$ は
+$H^0(C,\operatorname{Sym}^2 G\otimes P_\tau)$ に自然に単射し，
+この合成が元の積である．切断関手の左完全性と
+$H^0(C,T)=\kk f$ より第一の交叉の式を得る．
+$V\otimes H_{s(p)}$ の場合は第二因子を $f H_p$ に移し，
+共通因子 $f$ の乗法が単射であることを使う．残る積は
+$H^0(C,U(p))\otimes H_p\to H^0(C,(\operatorname{Sym}^2 U)\otimes\mathcal O_C(p))$
+であり，上の列に $\mathcal O_C(p)$ を掛けて因子を交換したものから
+計算できる．$\mathcal O_C(p)$ の非零切断による $H_p\to V$ は
+スカラーを除き元の包含である．従って第二の交叉も同じ空間である．
+
+最後に，グラフ上での積を $F_p$ に制限すれば，射影像は
+\eqref{fof-bottom} の核に含まれる．交叉の次元と \eqref{fof-rank} より
+射影像の次元は $dk-\binom{k+1}2$ である．
+\eqref{fof-bottom} は全射であり，核の次元もこれに等しい．
+\end{proof}
+
+\begin{remark}[余有限の範囲での射影の別証]\label{fof-open}
+\eqref{fof-bottom} の核への全射性だけなら，原点からの開性でも
+全 $p$ に一様な結論が得られる．実際，$R_\tau$ は束である．
+積の値域は正の傾きの半安定束
+$\operatorname{Sym}^2 G\otimes P_\tau$ の切断で，
+基底変換が成立し，積は全射だからである．
+$C_\tau\times C_p$ 上で $R_\tau\to(V/H_p)\otimes V$ の階数が
+$dk-\binom{k+1}2$ 未満となる閉集合を考える．
+$\tau=0$ では交代テンソルの射影なのでこの階数に達する．
+$p$ の曲線は固有であり，閉集合の $\tau$ への射影は原点を含まない
+有限集合となる．補題\ref{fof-quadratic}はこの例外を全て除いた．
+\end{remark}
+
+\subsubsection{旗に沿う完全列と全次数の等号}
+
+$A=A_\tau$ と略記し，右加群
+\[
+ M(Z)=A/ZA,\qquad
+ Z\subseteq H_p\ \text{または}\ H_p\subseteq Z\subseteq V
+ \quad(p\in C)
+\]
+を考える．すなわち，ある $H_p$ を通る完全旗に現れる部分空間を
+全て許す．旗の隣り合う項を $Z\subset Z'=Z+\kk x$，$x\notin Z$
+とし，次の規則で $\dim Z^+=\dim Z$ の部分空間 $Z^+$ を定める．
+\begin{equation}\label{fof-successor}
+ \begin{array}{ll}
+ Z'\subseteq H_p:
+   & Z^+=\phi_p(Z)\subseteq H_{s(p)},\\[2pt]
+ H_p\subseteq Z:
+   & Z^+=\{y\in V\mid \theta_p(y\bmod H_{t(p)})\in Z/H_p\}
+                 \supseteq H_{t(p)} .
+ \end{array}
+\end{equation}
+特に $Z'=H_p$ では第一の規則を，$Z=H_p$ では第二の規則を使う．
+
+\begin{theorem}[旗の完全列と線型分解]\label{fof-flags}
+全 $\tau\in C$ に対し，上記の全ての旗について短完全列
+\begin{equation}\label{fof-ses}
+ 0\longrightarrow M(Z^+)(-1)
+       \xrightarrow{\ 1\mapsto x\ } M(Z)
+       \longrightarrow M(Z')\longrightarrow0
+\end{equation}
+がある．$r=\dim Z$ とすると
+\[
+ H_{M(Z)}(t)=(1-t)^{-(d-r)},\qquad
+ \dim_\kk\Tor_i^A(M(Z),\kk)_j=
+ \begin{cases}
+ \binom ri& j=i,\\
+ 0&j\ne i .
+ \end{cases}
+\]
+特に $A_\tau$ はHilbert級数 $(1-t)^{-d}$ のKoszul代数である．
+\end{theorem}
+\begin{proof}
+まず $xZ^+\subset ZA$ を示す．第一の規則では
+$x\phi_p(z)=z\phi_p(x)$ が補題\ref{fof-quadratic}から従う．
+第二の規則では，$y\in Z^+$ に対し
+$\bar z=\theta_p(y\bmod H_{t(p)})$ となる $z\in Z$ と，
+$\theta_p(v\bmod H_{t(p)})=\bar x$ となる $v\in V$ を選ぶ．
+$\bar x\otimes y-\bar z\otimes v$ は \eqref{fof-bottom} の核に入るから
+\[
+ x\otimes y-z\otimes v\ \in\ R_\tau+H_p\otimes V .
+\]
+ゆえに $xy\in ZA$ となる．従って \eqref{fof-ses} の左端の単射性を
+除く完全性が成立する．
+
+$b_r(t)=(1-t)^{-(d-r)}$ と置けば $b_d=1$，
+$b_r=b_{r+1}+t b_r$ である．$M(V)=\kk$ から出発し，
+次数 $j$ の昇順，同じ $j$ では $r$ の降順で帰納すると，
+右完全性より全ての $Z$ で
+\[
+                 \dim M(Z)_j\le [t^j]b_r(t)
+\]
+を得る．ここでは異なる $p$ に移る項が必ず次数を一つ下げる．
+
+次に根 $Z=0$ で等号を示す．$\tau$ が非捩れなら
+\cite[Thms.~1.1, 5.10]{CKSR}と \eqref{fof-rank} により
+$\dim(A_\tau)_j=[t^j]b_0(t)$ である．
+$R_\tau$ が束なので，各 $j\ge2$ で $(A_\tau)_j$ は
+\[
+ \bigoplus_{a+b=j-2} V^{\otimes a}\otimes R_\tau\otimes V^{\otimes b}
+          \longrightarrow V^{\otimes j}
+\]
+の余核であり，その次元は上半連続である．
+従って稠密な非捩れ点での値が全点での下界となり，先の上界と一致する．
+ここでは次数ごとの下界を全点に延長したので，
+無限個の開集合の交叉を開と仮定していない．
+
+任意の旗を $0$ からたどる．$M(Z)$ で全次数の等号を知れば
+\[
+ b_r(t)=H_{M(Z)}(t)\le H_{M(Z')}(t)+tH_{M(Z^+)}(t)
+                         \le b_{r+1}(t)+t b_r(t)=b_r(t)
+\]
+より両方の子で等号であり，最初の矢も単射となる．
+指定した隣接対は必ずそのような旗に延長できるので，
+全ての対について \eqref{fof-ses} が完全となる．
+
+最後に $i$ の昇順，同じ $i$ では今度は $r$ の昇順に帰納する．
+$i=0$ は生成次数から明らかであり，$r=0$ では $M(0)=A$ である．
+\eqref{fof-ses} の長完全列で $\Tor_i^A(M(Z'),\kk)$ の両側にある
+$\Tor_i^A(M(Z),\kk)$ と $\Tor_{i-1}^A(M(Z^+),\kk)(-1)$ は
+$i>0$ のとき帰納法により内部次数 $i$ に集中する．よって中央も同じである．
+最小分解のEuler標数を次数ごとに取れば
+$H_{M(Z)}(t)/H_A(t)=(1-t)^r$ から本数を得る．
+$Z=V$ が自明加群を与える．
+\end{proof}
+
+\begin{corollary}[大域次元と有限検査]\label{fof-regular}
+全ての $\tau$ で $\operatorname{gldim} A_\tau=d$，
+$H_{A_\tau^!}(t)=(1+t)^d$ である．
+$Q_{d,k}(C,\tau)$ の二項係数型AS正則性は，
+\eqref{fof-rank} の次数二の次元条件と，
+$E=A_\tau^!$ における
+\begin{equation}\label{fof-Frob}
+              E_i\otimes E_{d-i}\longrightarrow E_d
+                \qquad (0\le i\le d)
+\end{equation}
+の全ての完全対条件からなる有限検査と同値である．
+これらは固定した $C$ について有限個を除く全ての $\tau$ で成立する．
+\end{corollary}
+\begin{proof}
+定理\ref{fof-flags}と \cite[Thm.~10.1の証明, Thm.~10.2]{CKSR}による．
+すなわち自明加群のTorの最高次数から大域次元が得られ，
+Koszul双対のFrobenius性がAS-Gorenstein性と同値となる．
+増大度は既にHilbert級数から分かる．次数二の次元が違えば
+二項係数型の最小分解は不可能である．
+$E_i$ は全点で一定階数の束をなすので，\eqref{fof-Frob} は
+有限個の行列式の非消滅である．$\tau=0$ では外積代数だから全て非零で，
+これらが一斉に成立する開集合の補集合は有限である．
+次数二の次元条件には \cite[Thm.~5.10]{CKSR}を使う．
+この開性の議論だけが与えるAS-Gorenstein性は余有限の範囲であり，
+全点で示したKoszul性と大域次元とは区別される．
+\end{proof}
+
+\subsubsection{有限データへの変換とSklyanin代数との比較}
+
+\begin{proposition}[正則加群の認証]\label{fof-certificate}
+$A_\tau$ の一次空間と二次関係を各頂点で反復し，$d$ 頂点に折り畳む．
+その右正則加群は定義\ref{mr-data}の正確な再帰を持ち，
+定理\ref{psr-main}の第二条件で $b=d-2$ とできる．
+特に \eqref{fof-Frob} が成立する全ての点で，折り畳んだ双対は
+$Q_d$ に属し，定理\ref{psr-main}の認証域に入る．
+\end{proposition}
+\begin{proof}
+$0<r<d$ に対し，$C\times\operatorname{Gr}(r,V)$ の中で
+$Z\subseteq H_p$ または $H_p\subseteq Z$ を課した入射多様体を取る．
+$H_p$ は評価の核束なのでこれは閉条件である．
+$M(Z)$ の表示は $Z$ の基底を成分とする一次の行列であり，
+有限個のアフィン座標近傍に分けて係数を多項式で与えられる．
+$r=0$ の型は一点，$r=d$ は終端とする．
+\eqref{fof-ses} の像と商を二層とし，
+子は順に $(Z^+,1)$ と $(Z',0)$，予算は $b_r$ とする．
+移動量零の辺で $r$ は増加する．各点からの選択に必要なデータは
+隣接する部分空間，$x$，および \eqref{fof-successor} の移動である．
+$\phi_p$ の構成に使う次数一の切断空間は基底変換で直線束をなし，
+$\theta_p$ も直線束の局所自明化で書ける．よってこれらは有限型の
+代数的データである．同じことは，子の部分空間を変数とし
+必要な積の条件をテンソルの包含
+$x\otimes Z^+\subset R_\tau+Z\otimes V$ として検査しても分かる．
+この検査には二次関係だけを使う．
+
+まず恒等写像を周期として折り畳む．各表示に始点 $v\in\ZZ/d$ を付け，
+次数 $j$ の成分を終点 $v+j$ に置く．
+移動量一の子の始点は $v+1$ とする．
+各次数のベクトル空間と完全性は変わらず，最小分解も各生成元の
+次数に応じて頂点を付ければそのまま最小分解である．
+根の右正則加群は各始点の型 $r=0$ の直和とし，
+最初にこの直和で分ける．従って定理\ref{fof-flags}により
+全ての型で予算が正確であり，必要なTorの内部次数上界は $d-2$ である．
+テンソルの周期は中山自己同型によるので，その折り畳みには
+命題\ref{foge-certificate}の証明と同じく，表示の族に次数付き自己同型で
+移した全ての旗を加える．これで周期の継ぎ目の補正も扱える．
+同じ頂点付けを双対の積に行えば
+\eqref{fof-Frob} から折り畳みの完全対を得る．
+Koszul性は二次双対にも移るので第一条件も満たす．
+\end{proof}
+
+ここでの構成は無限軌道の列挙を要しない．例えば $Q_{5,2}$ では
+$\dim H_p=3$，$\mathbb P((V/H_p)^*)$ が $F_p$ の像の直線であり，
+$M(H_p)$ の級数は $(1-t)^{-2}$ となる．
+$x\notin H_p$ に対しては
+\[
+ 0\longrightarrow M(H_{p+2\tau})(-1)\longrightarrow M(H_p)
+   \longrightarrow M(H_p+\kk x)\longrightarrow0
+\]
+が直線加群と点加群を結ぶ．一方，$H_p$ までの旗では
+$p-3\tau$ への移動を使う．二種類の移動を合わせることで，
+自明加群までの全ての段と右正則加群自体が同一の再帰に入る．
+
+通常のSklyanin代数 $Q_{n,1}$ については，Staniszkisが線型加群を
+楕円正規曲線の割線空間や特定の二次超曲面の特異空間と結び付け，
+線型加群の間の短完全列も研究している\footnote{%
+J.~M.~Staniszkis, \emph{Linear modules over Sklyanin algebras},
+J.~London Math.~Soc.~(2) \textbf{53} (1996), 464--478．
+ここでの比較は著者自身による
+\href{https://zbmath.org/0854.16026}{Zbl 0854.16026}の記述と
+A.~Chirvasitu, R.~Kanda, S.~P.~Smith,
+\emph{The characteristic variety for Feigin and Odesskii's elliptic algebras},
+\href{https://arxiv.org/abs/1903.11798}{arXiv:1903.11798},
+\S1.1, p.~3 での同論文\S5への言及による．
+個別のパラメータ仮定を含め同論文の分類定理をここで使ってはいない．}．
+$k\ge2$ の本系列では，楕円曲線の対称積の中の
+$\mathbb P^{k-1}$ を一つ選び，それを含む線型空間と
+その中の線型空間だけを使った．線型加群の全分類を前提とせず，
+有限型の族が短完全列の二つの子について閉じることと，
+全ての旗に対する等号を証明した点が認証に必要な部分である．

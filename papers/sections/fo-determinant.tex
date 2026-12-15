@@ -1,0 +1,277 @@
+% !TeX root = ../as-decidability.tex
+\subsection{転置側の三点評価と二次関係の全点での階数}
+\label{sec:fo-determinant}
+
+引き続き $C/\kk$ を楕円曲線，$k\ge2$，$d=2k+1$ とする．
+\eqref{fof-rank} に残った次数二の条件を，パラメータ曲線上で
+二つの異なる対称積を使って確かめる．
+
+\begin{theorem}[二次関係の一致]\label{fod-main}
+任意の $\tau\in C$ について $Q_{d,k}(C,\tau)=A_\tau$ である．
+従って全ての $\tau$ で $Q_{d,k}(C,\tau)$ は二項係数型の
+AS正則代数であり，命題\ref{fof-certificate}の正確な再帰を持つ．
+同じ結論は生成元の固定した置換を通じて $Q_{d,d-2}(C,\tau)$ にも
+成立する．特に $Q_{5,2}$ と $Q_{5,3}$ を含む．
+\end{theorem}
+
+証明では二次関係を与える行列とその転置の像を同時に調べる．
+前者には $S^kC$ のグラフ，後者には $S^2C$ のグラフを使う．
+後者では二次関係がグラフの全ての二次式を尽くすとは限らない．
+そのため，後者のグラフの関係束については次数に加え半安定性を証明する．
+
+\subsubsection{二つの関係束}
+
+$C_\tau$ をパラメータ曲線とし，$S^kC$ での $R_\tau$ が作る
+$V^{\otimes2}\otimes\mathcal O_{C_\tau}$ の部分束を $\mathcal R$ とする．
+
+\begin{lemma}\label{fod-first}
+$\mathcal R$ の階数は $dk$，次数は $-d^2 k(k+1)/2$ である．
+\end{lemma}
+\begin{proof}
+階数は \eqref{fof-rank} による．$X=S^kC$ 上で
+$a:X\times C_\tau\to X$ を各点に $\tau$ を加える作用とする．
+$C_u\times C_\tau$ 上の正規化したPoincaré束を $\mathcal P$ とし，
+$\tau$ 上で $\mathcal O_C((\tau)-(0))$ に制限されるものを使う．
+第\ref{sec:fo-flags}節での $P_\tau$ の計算と
+seesaw原理により
+\[
+ a^*L\simeq
+ \operatorname{pr}_X^*L\otimes(\pi\times1)^*\mathcal P^{-d}
+                \otimes\operatorname{pr}_{\tau}^*J ,
+ \qquad \deg J=kd .
+\]
+実際，固定した一般の有効因子の軌道上で $D_0$ の逆像の次数は $k$，
+$N$ の引き戻しの次数は $2k^2$ である．
+$\mathcal P$ の各軸に平行な曲線への制限の次数は零である．
+
+従ってグラフ上への積の値域の束は，$C_u\times C_\tau$ から
+第二射影で
+\[
+       \operatorname{pr}_u^*(\operatorname{Sym}^2 G)
+        \otimes\mathcal P^{-d}\otimes\operatorname{pr}_{\tau}^*J
+\]
+を順像に取ったものである．高次順像は正の傾きによって消える．
+$\operatorname{Sym}^2 G$ は階数 $k(k+1)/2$，次数 $(k+1)d$ である．
+$\mathcal P$ の第一Chern類は対角線の類から両軸の類を引いたもので，
+自乗は $-2$，両軸との交点数は零である．
+曲面のRiemann--Rochで上の束のEuler標数，従って順像の次数は
+\[
+       (k+1)d\cdot kd-\frac{k(k+1)}2 d^2
+                    =\frac{k(k+1)}2 d^2 .
+\]
+積は全射なので，核の次数はこの符号を変えたものである．
+\end{proof}
+
+今度は $X'=S^2 C$，$\pi':X'\to C$ を和写像とする．
+$D,F$ は $X'$ 上の対応する類を表すとする．
+$[L']=D+kF$ の直線束を取り，$V'=H^0(X',L')$ と置く．
+$\sigma'_z$ を各点に $z$ を加える平行移動とし，
+\[
+ K_z=\ker\bigl((V')^{\otimes2}\longrightarrow
+      H^0(X',L'\otimes(\sigma'_z)^*L'),\
+                   v\otimes w\longmapsto v\,(\sigma'_z)^*w\bigr)
+\]
+とする．以下で $[m]$ は曲線の $m$ 倍写像を表す．
+
+\begin{lemma}[三点で消える切断]\label{fod-three}
+$C$ 上に階数 $d$，次数 $d^2$ の束 $U$ があり，
+$[2]^*U$ は同一の次数 $4d$ の直線束の直和である．
+ある固定した同型 $(V')^{\otimes2}\simeq H^0(C,U)$ の下で
+\begin{equation}\label{fod-eval}
+         K_z=H^0\left(C,U\left(-\sum_{0\ne e\in C[2]}(z+e)\right)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$B=C[2]$ と書く．写像
+\[
+ h:C_x\times (C/\{\pm1\})\longrightarrow X',
+ \qquad (x,\bar u)\longmapsto (x+u)+(x-u)
+\]
+の右辺は有効因子の和である．これは $\pi'$ を $[2]$ で
+基底変換した被覆であり，$C/\{\pm1\}\simeq\mathbb P^1$，
+被覆変換は $e\in B$ による $(x,\bar u)\mapsto(x+e,\overline{u+e})$
+である．$h^*L'=M\boxtimes\mathcal O_{\mathbb P^1}(1)$，
+$\deg M=2+4k=2d$ となる．実際，固定した一般の $\bar u$ で
+原点を含む条件は $x=\pm u$，和写像は $[2]$ である．
+$W=H^0(\mathbb P^1,\mathcal O(1))$ と置く．
+
+二つの被覆の曲線座標を $x,y$ とし，差写像
+$\delta:C_x\times C_y\to C_w$，$w=y-x$ に沿って
+\[
+              \mathcal D=\delta_*(M\boxtimes M)
+\]
+を作る．ファイバーは $H^0(C_x,M\otimes T_w^*M)$，
+$T_w(x)=x+w$ であり，高次順像は零である．
+$B\times B$ は $\mathcal D\otimes W^{\otimes2}$ に
+被覆からの線型化により作用し，基底の $w$ を $w+e_2-e_1$ に送る．
+とくに
+\[
+ (V')^{\otimes2}
+ =H^0(C_w,\mathcal D\otimes W^{\otimes2})^{B\times B}.
+\]
+ここで $W$ 上の各射影変換を線型に持ち上げる際のスカラーは
+$M$ 側で相殺される．実際，外積束上の被覆変換の線型化は
+両因子の同型を選んだものと定数倍しか違わない．
+
+対角部分群 $\Delta B$ は $w$ を固定する．
+$W^{\otimes2}$ は対角作用の持ち上げに対して四つの直線に分かれ，
+その一つが $\bigwedge^2W$，他の三つの直和が対称テンソルである．
+さらに $\{0\}\times B$ はこの四直線を単純推移的に置換する．
+これを確認するには，$B$ が $\mathbb P^1$ に忠実に作用することに注意する．
+実際，非零の $e$ について一般の $u$ で $u+e\ne\pm u$ である．
+従って独立な二つの元を，基底とスカラーの選択で
+\[
+                  D_1=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+ \qquad           D_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+と持ち上げられる．第一の射影変換を対角化すると，
+それと可換な別の射影的対合は二つの固有直線を交換するからである．
+$D_i\otimes D_i$ の同時固有直線が上記の四直線であり，
+$1\otimes D_i$ は他方の固有値の符号だけを変える．
+
+そこで $U=(\mathcal D\otimes\bigwedge^2 W)^{\Delta B}$ とする．
+各直線に対応する対角不変部分は平均射影の像で束をなす．
+四成分は残りの群 $\{0\}\times B$ によって基底の平行移動を伴って
+単純推移的に対応するから，全不変切断はその交代成分 $H^0(C,U)$
+への射影で同型に移る．逆写像は四つの移動の和を取る．
+一方，グラフへの制限を被覆上で取ると
+$(x,\bar u)\mapsto ((x,\bar u),(x+z,\bar u))$ である．
+従って $w=z$ で評価して $W\otimes W\to H^0(\mathbb P^1,\mathcal O(2))$
+を施すので，消える条件は対称な三成分が全て $z$ で零となることである．
+これは交代成分の三点 $z+e$，$0\ne e\in B$ での消滅に等しい．
+被覆の引き戻しは切断上単射なので \eqref{fod-eval} を得た．
+
+最後に $w=2v$ とし，$x=b-v,\ y=b+v$ と取る．
+$M(b-v)\otimes M(b+v)$（ここでは各引数の写像による引き戻し）
+はseesaw原理により，$b$ 上の $M^{\otimes2}$ と $v$ 上の
+次数 $4d$ の直線束 $J_0$ の外積である．実際，$b$ 方向では
+二つの平行移動の差が相殺し，$b=0$ での次数は $4d$ である．
+従って $[2]^*\mathcal D$ は $J_0$ の直和であり，
+その直和因子 $[2]^*U$ も同様である
+（同一の直線束の直和の冪等自己準同型は定数行列である）．
+よって $U$ は傾き $d$ の半安定束であり，
+$h^0(U)=\deg U=(\dim V')^2=d^2$ から階数は $d$ となる．
+\end{proof}
+
+\begin{lemma}[転置側の半安定性]\label{fod-second}
+$K_z$ は $C_z$ 上の階数 $d(d-3)$，傾き $-3d/(d-3)$ の
+半安定束 $\mathcal K$ をなす．特に
+$\mathcal T=[-(k-1)]^*\mathcal K$ は半安定で
+\[
+             \mu(\mathcal T)=-\frac{3d(k-1)}2 .
+\]
+\end{lemma}
+\begin{proof}
+$D_*=\sum_{0\ne e\in C[2]}(e)$ とし，$J_*=\mathcal O_C(-D_*)$ と置く．
+補題\ref{fod-three}により，$\mathcal K$ は $C_w\times C_z$ 上の
+$U(w)\otimes J_*(w-z)$ を $C_z$ へ順像に取ったものである．
+ここでも引数は引き戻しを表す．各ファイバーでは傾き $d-3>0$ の
+半安定束なので，高次順像は消え，基底変換が成り立ち，階数は表示の通りである．
+$z=2(d-3)b$ で基底変換し，さらに繊維方向の変数を $w=2v$ で引き戻す．
+後者は有限エタールで，トレースを次数で割れば引き戻しが分裂する．
+従って $[2(d-3)]^*\mathcal K$ は
+\[
+         J_0(v)\otimes J_*(2v-2(d-3)b)
+\]
+の $C_b$ への順像の $d$ 個の直和の直和因子になる．
+$v'=v+3b$ と変数を取り直すと，この直線束は
+\[
+         J_0(v'-3b)\otimes J_*(2v'-2db)
+\]
+となり，二曲線からの外積に分かれる．実際，$v'$ 方向の制限の
+$b=0$ からの差を $\operatorname{Pic}^0(C)$ で計算すると，
+第一因子は $12db$，第二因子は $-12db$ である．
+後者では次数 $-3$ の束を $-2db$ 平行移動した後の
+$[2]^*$ が次数零の束に二倍で作用することを使う．
+よってseesaw原理が適用できる．
+$v'$ 方向の次数は $4d-12$，$b$ 方向の次数は
+$36d-12d^2=-12d(d-3)$ である．
+従って順像は同一の次数 $-12d(d-3)$ の直線束の直和であり，
+その直和因子もそうなる．これで $\mathcal K$ の半安定性と
+$\mu(\mathcal K)=-12d(d-3)/(2(d-3))^2$ が従う．
+さらに $[-(k-1)]$ による引き戻しにも同じ分裂を使え，
+傾きは $(k-1)^2$ 倍される．
+\end{proof}
+
+\subsubsection{二次関係行列の行列式}
+
+\begin{proof}[定理\ref{fod-main}の証明]
+$C=\kk/\Lambda$ とし，\cite[\S5.4.1]{CKSR}の二次関係行列を
+$\Phi(\tau)=R_{d,k,\tau}(\tau)$ と書く．この記号は
+グラフ関係空間 $R_\tau$ と区別する．
+\cite[(5-1), Lem.~5.1]{CKSR}で $m=1,\ \zeta=0$ とすると，
+$x_i\otimes x_j$ の像の $x_{j-r}\otimes x_{i+r}$ 成分は
+\[
+ \frac{\prod_{\ell\in\ZZ/d}\theta_\ell(-\tau)}
+      {\prod_{\ell=1}^{d-1}\theta_\ell(0)}
+ \cdot
+ \frac{\theta_{j-i+(k-1)r}(0)}
+      {\theta_{j-i-r}(-\tau)\theta_{kr}(\tau)} .
+\]
+各 $\theta_\ell$ は同じ次数 $d$ の直線束 $H$ の切断である
+\cite[Prop.~2.6]{CKS18}．従って全成分は共通の直線束
+\[
+        J_1=([-1]^*H)^{\otimes(d-1)}\otimes H^{-1},
+                 \qquad \deg J_1=d(d-2)
+\]
+の切断である．上記補題5.1により分母の零点でも正則に延長される．
+$\Phi$ は従って定数束 $V^{\otimes2}$ から
+$V^{\otimes2}\otimes J_1$ への射である．
+
+一般点でその像は $\mathcal R\otimes J_1$ である．
+実際，\cite[\S3.1.2, Prop.~3.5, Cor.~3.6]{CKSGeom}では
+次数一の同一視 $x_\alpha\mapsto w_\alpha$ は $\tau$ に依存せず，
+この同一視で関係はグラフ上で消える．さらに
+\cite[Thm.~5.10]{CKSR}と \eqref{fof-rank} により一般階数は $dk$ である．
+他方，\cite[Lem.~7.3]{CKSR}により，基底による転置は
+固定した因子の反転と非零スカラーを除き
+$R_{d,d-k,-\tau}(-\tau)$ である．
+$d-k=k+1$ の $d$ を法とする逆元は $2$ だから，
+\cite[Prop.~3.21]{CKS18}の固定した生成元の置換により，
+転置の像は一般点で $Q_{d,2}(C,-\tau)$ の関係空間に移る．
+ここで $d/2=[k+1,2]$ なので，
+\cite[Prop.~7.2, Lem.~7.4, Cor.~7.6]{CKSGeom}により
+これは $S^2 C$ 上の $[L']=D+kF$ によるグラフの核
+$K_{-(k-1)\tau}$ に含まれる．従って以上の固定した同一視の下で，
+$\Phi$ の転置の像は $\mathcal T\otimes J_1$ に含まれる．
+両側の包含は部分束への包含であるから，一般点で分かれば全点で成立する．
+
+転置の像の包含により，$\Phi$ は $\mathcal T$ の零化部分束を殺す．
+ゆえに一般点で全射の束写像
+\[
+                   \mathcal T^\vee\longrightarrow
+                               \mathcal R\otimes J_1
+\]
+が得られる．補題\ref{fod-first}と補題\ref{fod-second}より
+\[
+ \mu(\mathcal R\otimes J_1)
+       =d(d-2)-\frac{d(k+1)}2
+       =\frac{3d(k-1)}2=\mu(\mathcal T^\vee).
+\]
+始域 $\mathcal T^\vee$ が半安定なので，その商である像層は
+傾きがこの値以上である．一方，像層は標的と同じ階数で，
+次数の差は余核の長さだから，余核は零となる．
+すなわち像層から標的への行列式に零点はない．
+$k=2$ の場合は既に始域と標的がともに階数十，次数七十五であり，
+その間の行列式が直接この結論を与える．
+
+従って $\Phi(\tau)$ は全点で階数 $dk$ である．
+\cite[\S5.4.1]{CKSR}の定義で二次関係はこの像であるから，
+\eqref{fof-rank} の次数二の条件が全点で成立する．
+定理\ref{fof-flags}，定理\ref{fos-main}および
+命題\ref{fof-certificate}を適用すれば主張を得る．
+最後に $k(d-2)\equiv1\pmod d$ なので
+\cite[Prop.~3.21]{CKS18}が $Q_{d,d-2}$ への移行を与える．
+\end{proof}
+
+\begin{corollary}[転置側での次数二の次元]\label{fod-transpose}
+任意の $\tau$ で $Q_{d,k+1}(C,\tau)$ と $Q_{d,2}(C,\tau)$ も
+次数二の次元が $\binom{d+1}{2}$ である．
+\end{corollary}
+\begin{proof}
+$\tau\notin C[d]$ では \cite[Lem.~7.3]{CKSR}により
+$Q_{d,k+1}(C,-\tau)$ の二次関係の次元は $\Phi(\tau)$ の転置の階数
+$dk$ に等しい．$\tau\in C[d]$ には \cite[Thm.~5.10]{CKSR}を使い，
+さらに \cite[Prop.~3.21]{CKS18}を使えばよい．
+この転置の議論だけで高次のHilbert関数やKoszul性は従わない．
+\end{proof}

@@ -1,0 +1,159 @@
+% !TeX root = ../as-decidability.tex
+\subsection{二つの小さい二次双対による最高対合の帰納}
+\label{sec:fo-pairing}
+
+全次数のHilbert級数が得られた後は，二次関係の交叉と射影から
+最高次数への対合を構成できる．この段階では切断の具体式を必要としない．
+まず二次代数についての一般的な形で示す．二次双対は各文字の順序を
+保って取る．
+
+\begin{lemma}[二次双対の濾過と最高対合]\label{fop-layers}
+有限次元空間 $V,V_-,V_+$ と二次関係空間
+$R\subset V^{\otimes 2}$，$R_\pm\subset V_\pm^{\otimes 2}$ に対し，
+\[
+ E=T(V^*)/(R^\perp),\qquad
+ E_\pm=T(V_\pm^*)/(R_\pm^\perp)
+\]
+とする．非空集合上の可換な二つの全単射 $s,t$ と，各点 $a$ での完全列
+\[
+ 0\longrightarrow V_-\xrightarrow{I_a}V
+    \xrightarrow{P_a}V_+\longrightarrow 0,\qquad H_a=\im I_a
+\]
+があり，次を満たすとする．
+\begin{equation}\label{fop-hyp}
+ \begin{aligned}
+ R\cap(H_a\otimes V)&=R\cap(V\otimes H_{s(a)})
+                     =(I_a\otimes I_{s(a)})R_-,\\
+ (P_a\otimes P_{t(a)})R&=R_+ .
+ \end{aligned}
+\end{equation}
+$H_E(z)=H_{E_+}(z)H_{E_-}(z)$ なら，$E_i$ は各層が
+$(E_+)_j\otimes(E_-)_{i-j}$（$0\le j\le i$）に同型な下降濾過を持つ．
+さらに $E_+,E_-$ がそれぞれ最高次数 $m_+,m_-$ の有限次元Frobenius代数なら，
+$E$ は最高次数 $m_++m_-$ のFrobenius代数である．
+\end{lemma}
+\begin{proof}
+$B_a=P_a^*(V_+^*)=H_a^\perp\subset E_1$ とする．
+積は部分空間の積の線型包を表す．$E_2^*=R$ の中で $B_a E_1$ と
+$E_1 B_{s(a)}$ の零化空間は \eqref{fop-hyp} 一行目の二つの交叉なので，
+\begin{equation}\label{fop-shift}
+                  B_a E_1=E_1 B_{s(a)}
+\end{equation}
+が成り立つ．$Z_a^0=\kk$，$E_{-1}=0$ と約束し，
+\[
+ Z_a^j=B_a B_{t(a)}\cdots B_{t^{j-1}(a)},\qquad
+ Y_a^b=E_b/(B_a E_{b-1}),\qquad
+ F_i^j(a)=Z_a^j E_{i-j}
+\]
+と置く．$F_i^0(a)=E_i$，$F_i^{i+1}(a)=0$ である．
+
+まず全射
+\[
+ (E_+)_j\twoheadrightarrow Z_a^j,\qquad
+ (E_-)_b\twoheadrightarrow Y_a^b
+\]
+を作る．第一の射は $V_+^*$ の文字を左から
+$P_a^*,P_{t(a)}^*,\ldots$ で移して掛ける．
+\eqref{fop-hyp} の二行目により
+$(P_a^*\otimes P_{t(a)}^*)R_+^\perp\subseteq R^\perp$ であり，
+どの隣接二位置の関係も零になる．
+第二の射では $V_-^*$ の文字を順に
+$I_a^*,I_{s(a)}^*,\ldots$ によって $E_1$ に持ち上げて掛ける．
+\eqref{fop-shift} より $E_j B_{s^j(a)}=B_a E_j$ なので，
+$Y_a^b$ での値は持ち上げに依存しない．また
+\[
+                (I_a^*\otimes I_{s(a)}^*)R^\perp=R_-^\perp
+\]
+である．実際，左辺の零化空間は
+$(I_a\otimes I_{s(a)})^{-1}R$ であり，\eqref{fop-hyp} の一行目から
+これは $R_-$ に等しい．従って第二の射でも隣接二位置の関係が零になる．
+
+$j+b=i$ とすれば $Z_a^j B_{t^j(a)}=Z_a^{j+1}$ より，積で全射の列
+\begin{equation}\label{fop-graded}
+ (E_+)_j\otimes(E_-)_b
+   \longrightarrow Z_a^j\otimes Y_{t^j(a)}^b
+   \longrightarrow F_i^j(a)/F_i^{j+1}(a)
+\end{equation}
+を得る．両端の次元を $j$ にわたって足せばHilbert級数の仮定から等しい．
+従って全ての射は同型である．特に $b=0$ または $j=0$ と取ることで，
+$Z_a^j,Y_a^b$ への各全射も同型である．
+
+次に両因子のFrobenius性を仮定する．左socleの非零斉次元
+$x\in E_i$ を取り，$a$ を固定して $x\in F_i^j(a)$ となる最大の $j$ を取る．
+$r=t^{-1}(a)$ と置くと $B_r$ の左乗法は
+$F_i^j(a)$ を $F_{i+1}^{j+1}(r)$ に送る．層の上では \eqref{fop-graded} により
+\[
+ (E_+)_1\otimes(E_+)_j\otimes(E_-)_{i-j}
+             \longrightarrow (E_+)_{j+1}\otimes(E_-)_{i-j}
+\]
+であり，最初の二因子の積である．実際，$t^{j+1}(r)=t^j(a)$ なので
+最後の因子の持ち上げは変わらない．次数一で生成されるFrobenius代数では
+最高次数未満の非零斉次元には左から掛けて非零となる一次の元がある．
+従って $j<m_+$ なら，最後の因子の線型汎関数で $x$ の類の非零な係数を
+一つ取ることにより，$B_r x\ne0$ となる．ゆえに $j=m_+$ である．
+
+$b=i-m_+$ と置く．$Z_a^{m_+}$ は一次元であり，
+$Z_a^{m_++1}=0$ なので，その基底 $z_a\in Z_a^{m_+}$ を用いて
+$x=z_a y$（$y\in E_b$）と書け，$y$ の $Y_{t^{m_+}(a)}^b$ での類は非零である．
+$u=s^{-1}(a)$ とすると \eqref{fop-shift} と $s,t$ の可換性より
+\[
+             E_1 Z_a^{m_+}=Z_u^{m_+}E_1 .
+\]
+従って $E_1x=0$ から $Z_u^{m_+} E_1 y=0$ を得る．
+\eqref{fop-graded} を $u$ の最終層 $j=m_+$ で用いれば，
+$E_1 y$ は $Y_{t^{m_+}(u)}^{b+1}$ で零である．
+ここで $p=t^{m_+}(u)$ とすると $s(p)=t^{m_+}(a)$ なので，この左乗法は
+\[
+ (E_1/B_p)\otimes Y_{s(p)}^b\longrightarrow Y_p^{b+1}
+\]
+を経由し，構成から $E_-$ の左乗法
+$(E_-)_1\otimes(E_-)_b\to(E_-)_{b+1}$ に一致する．
+従って $b=m_-$ となる．
+
+以上より左socleは一次元の $E_{m_++m_-}$ に等しい．各非零斉次元の
+生成する左イデアルの最高非零次数の部分は左socleに入る．
+従って最高次数の係数を取る積対合は右の変数について非退化であり，
+有限次元性から完全対合である．
+\end{proof}
+
+\begin{theorem}[全パラメータでの最高対合とAS正則性]\label{fop-main}
+$n>k\ge1$，$\gcd(n,k)=1$ とする．全ての複素楕円曲線
+$C=\kk/\Lambda$ と全ての $\tau\in\kk$ に対し，
+$A=Q_{n,k}(C,\tau)$ の二次双対は最高次数 $n$ のFrobenius代数である．
+$A$ は大域次元 $n$ の二項係数型AS正則代数である．
+\end{theorem}
+\begin{proof}
+$n$ に関して帰納する．帰納の末端で一次元の生成空間に対応する代数は
+一変数の多項式環であり，その二次双対は一文字の外積代数である．
+$n\tau\in\Lambda$ では $A$ は多項式環の次数付き自己同型による捩りである
+\cite[Cor.~5.2]{CKS18}．
+このとき次数付き加群圏の捩りは単純加群を保ち，自由加群の各移動を
+同じ移動の自由加群に送る．両側でこれを適用すれば，最小分解の線型性と
+各内部次数での環へのExtの次元は多項式環の場合と一致する．
+従ってこの場合のAS正則性と二次双対のFrobenius性を得る．
+
+$n\tau\notin\Lambda$ とする．定理\ref{fot-split}の記号を用いる．
+$a\in\kk$ 上の二つの平行移動
+\[
+       s(a)=a+(k+1)\tau,\qquad t(a)=a+(k+1-n)\tau
+\]
+は可換な全単射である．定理\ref{foge-rank}で得た二次関係の交叉と射影は
+ちょうど \eqref{fop-hyp} である．小さい二つの代数の生成元数は
+$n_-=n-k$ と $n_+=k$ で，いずれも $n$ より小さい．
+生成元数が一を超えるとき，第二の添字はそれぞれ $k\bmod(n-k)$ と
+$-n\bmod k$ で，対応する生成元数と互いに素である．
+また $n_\pm\tau_\pm=n\tau$ である．従って帰納法から
+$E_\pm$ は最高次数 $n_\pm$ のFrobenius代数である．
+定理\ref{foge-koszul}のKoszul性とHilbert級数から
+\[
+          H_E(z)=(1+z)^n=(1+z)^{n_+}(1+z)^{n_-}
+                 =H_{E_+}(z)H_{E_-}(z)
+\]
+となるので，補題\ref{fop-layers}から $E=A^!$ のFrobenius性を得る．
+
+最後に，Koszul性と $\dim E_i=\binom ni$ から単純加群の最小分解は
+二項係数型であり，大域次元は $n$ である．増大度は
+$H_A(z)=(1-z)^{-n}$ から分かり，最高対合によってKoszul分解の環への
+双対が反対側の分解の移動になるので，両側のAS--Gorenstein性が成立する
+（\cite[Thm.~10.1の証明, Thm.~10.2]{CKSR}）．
+\end{proof}

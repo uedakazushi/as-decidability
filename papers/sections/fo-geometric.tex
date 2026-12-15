@@ -1,0 +1,356 @@
+% !TeX root = ../as-decidability.tex
+\subsection{対称積への商の線型分解と右加群の再帰}
+\label{sec:fo-geometric}
+
+第\ref{sec:fo-flags}節の $C$，$k\ge2$，$d=2k+1$，
+$X=S^k C$，$[L]=D+2F$，$\sigma=\sigma_\tau$ の記号を使う．
+任意の $\tau\in C$ に対し，グラフの二次代数 $A=A_\tau$ からの全射
+\[
+ A\twoheadrightarrow B=B(X,\sigma,L)
+       =\bigoplus_{m\ge0}H^0(X,L_m),\qquad
+ x\cdot y=x\,(\sigma^m)^*y\quad(x\in B_m)
+\]
+の核を $I$ とする．ここで $L_0=\mathcal O_X$，
+$L_{m+1}=L_m\otimes(\sigma^m)^*L$ とし，負の $m$ にも延長する．
+この射は定義から次数一と二で同型であり，
+\cite[Thm.~7.5]{CKSGeom}から $I$ は両側イデアルとして三次で生成される．
+ここでは旗の定理を使って片側生成と高次の関係を決定し，
+さらに商の側でも定義\ref{mr-data}の再帰を構成する．
+以下の結果を $Q_{d,k}(C,\tau)$ に適用するときは，
+\eqref{fof-rank}の次数二の次元条件を課す．
+
+\subsubsection{対称積上の消滅とKoszul複体}
+
+$[N]=u(D+2F)$ となる任意の直線束 $N$ について，次が成り立つ．
+\begin{enumerate}
+\item $u>0$ ならば高次コホモロジーは消え，
+      $h^0(X,N)=d\binom{u+k-1}{k}$ である．
+\item $u=0$ ならば次数二以上のコホモロジーは消える．
+\item $u<0$ ならば非零のコホモロジーがあり得るのは
+      $u\le-k$ かつ次数 $k$ の場合だけである．
+\end{enumerate}
+実際，$X$ は階数 $k$，次数一の半安定束 $\mathcal E$ による
+射影束で，$\pi_*\mathcal O_X(1)=\mathcal E$，$[\mathcal O_X(1)]=D$ である
+（\cite[\S5.1, \S5.3]{CKSGeom}）．
+$u\ge0$ では高次順像は消え，$\pi_*N$ は
+$\operatorname{Sym}^u\mathcal E$ に次数 $2u$ の直線束を掛けたものである．
+標数零での半安定性により，$u>0$ では傾き $u/k+2u$ が正なので
+$H^1$ が消え，Riemann--Rochから次元式が従う．
+$u<0$ では $N^{-1}$ が豊富なのでSerre双対と小平消滅を使い，
+$-k<u<0$ ではさらに全ファイバー上で全コホモロジーが消えることを使う．
+平行移動は数値類を保つから
+\[
+                   H_B(t)=1+\frac{dt}{(1-t)^{k+1}} .
+\]
+
+$W_p=(A^!_p)^*$ とし，左Koszul複体を
+$K_p=A(-p)\otimes_\kk W_p$ と書く．定理\ref{fof-flags}から
+これは自明加群の分解で，$\dim W_p=\binom dp$ である．
+
+\begin{lemma}[点加群からの束複体の完全性]\label{fog-bundles}
+全ての $\tau\in C$ と任意の整数 $n$ に対し
+次の複体が局所分裂完全となる．
+\[
+ \mathcal K_n^{-p}=L_{n-p}\otimes_\kk W_p\qquad(0\le p\le d).
+\]
+微分は $W_p\subset V\otimes W_{p-1}$ の第一文字を
+$(\sigma^{n-p})^*$ で引き戻して掛ける．反対代数と $\sigma^{-1}$ でも
+同じ結論が成り立つ．
+\end{lemma}
+\begin{proof}
+隣接二文字の積が $R_\tau$ 上で零なので，表示した写像は複体をなす．
+$x\in X$ に対して
+\[
+ T(x)=\bigoplus_{m\ge0}L_m|_x,\qquad
+ Z_x=\ker\bigl(V\longrightarrow L|_x\bigr)
+\]
+と置く．$T(x)$ は $B$ の積と同じ引戻しで右 $A$ 加群となり，
+$L$ の大域生成性から各次数で $B$ の評価は全射である．
+$x\in F_u$ ならば $H_u\subseteq Z_x$ であり，$\dim Z_x=d-1$ である．
+従って定理\ref{fof-flags}により $A/Z_x A$ の各次数は一次元で，
+$A/Z_x A\to T(x)$ は同型となり，$T(x)$ は線型分解を持つ．
+
+$n=d$ での束複体の $x$ におけるファイバーは
+$(T(x)\otimes_A K)_d$ である．そのホモロジー
+$\Tor^A_p(T(x),\kk)_d$ は $p\ne d$ では線型性により零であり，
+$p=d$ でも $\binom{d-1}d=0$ により零である．
+全ての閉点でファイバー上完全な有界ベクトル束複体だから局所分裂完全である．
+任意の $n$ には
+\[
+       \mathcal K_n=L_{n-d}\otimes(\sigma^{n-d})^*\mathcal K_d
+\]
+を使う．また \cite[Prop.~2.2]{CKSGeom} により
+$B^{\mathrm{op}}\simeq B(X,\sigma^{-1},L)$ であり，
+次数二の積から $A_\tau^{\mathrm{op}}\simeq A_{-\tau}$ も従うので，
+反対代数にも適用できる．
+\end{proof}
+
+\begin{theorem}[商の核の両側での線型分解]\label{fog-linear}
+$I=I_3 A=A I_3$，$\dim I_3=k(k+1)(2k+1)/6$ である．
+さらに右加群 $B$ の最小分解は，
+段 $p\ge1$ では次数 $p+2$ のみに生成項を持ち，
+その個数は
+\[
+          \beta_{p,p+2}=\binom{d}{p+2}-d\binom{k}{p+1}
+\]
+である．左加群でも同じである．特に $k=2$ の場合の右分解は
+\[
+ 0\longrightarrow A(-5)\longrightarrow A(-4)^5
+    \longrightarrow A(-3)^5\longrightarrow A\longrightarrow B\longrightarrow0
+\]
+となる．
+\end{theorem}
+\begin{proof}
+後にも使うため，$Y\subset X$ を閉部分スキームとして，
+$\mathcal K_n$ の $Y$ への制限の超コホモロジーを取る．局所分裂完全性から
+\[
+ E_1^{-p,q}=H^q(Y,L_{n-p}|_Y)\otimes W_p\ \Longrightarrow\ 0,\qquad
+ d_r:E_r^{a,q}\longrightarrow E_r^{a+r,q-r+1}.
+\]
+まず $Y=X$ とする．負の添字では大域切断が零であり，$q=0$ の行は
+$B\otimes_A K$ の次数 $n$ 部分である．
+従って $E_2^{-p,0}=\Tor^A_p(B,\kk)_n$ である．
+$n\ge p+3$ ならば $r\ge2$ に対して
+$m=n-p-r\ge 2-(r-1)$ なので，先の消滅により
+$H^{r-1}(X,L_m)=0$ である．従ってこの項に流入も流出もなく，項自体が零となる．
+一方，$I$ の最低次数は三以上なので，最小分解では $p\ge1$ の生成次数は
+$p+2$ 以上である．特に $I/IA_+\simeq\Tor^A_1(B,\kk)$ は次数三に集中し，
+$I=I_3 A$ となる．各次数の有限次元性と上の消滅より各段は有限階数であり，
+$W_p=0$ となる $p>d$ では終了する．従って
+\[
+  1+\sum_{p\ge1}(-1)^p\beta_{p,p+2}t^{p+2}
+   =H_B(t)(1-t)^d=(1-t)^d+dt(1-t)^k
+\]
+から公式を得る．$p=1$ が $\dim I_3$ を与える．反対代数にも同じ証明を適用する．
+\end{proof}
+
+\subsubsection{平行移動する切断による再帰}
+
+\begin{theorem}[対称積の商の正確な再帰]\label{fog-recursion}
+$B$ は右 $A$ 加群として定義\ref{mr-data}の正確な再帰を持つ．
+終端を含む全型の全点 $M$ で，全ての $p\ge0$ について
+\[
+              \Tor^A_p(M,\kk)_n=0\qquad(n>p+k+2)
+\]
+である．$A$ の右Noether性は仮定しない．
+\end{theorem}
+\begin{proof}
+$0\le c\le k$ について，$L$ の超平面切断の平行移動を $c$ 個取り，
+順次有効Cartier因子を切り出すものに限る．そのスキーム論的交叉を
+$Y$ とし，$c=0$ では $Y=X$ とする．この族は平行移動に閉じている．
+$b_c=c+2$ として，右作用を $B$ の積と同じ引戻しで定めた
+\[
+       M(Y)=\bigoplus_{n\ge b_c} H^0(Y,L_n|_Y)
+\]
+を次数を保って使う．
+
+\paragraph{生成次数と関係次数}
+$q>0$ に対して
+\[
+             H^q(Y,L_m|_Y)=0 \qquad(m\ge c+2-q)
+\]
+である．実際，$Y$ の通常のKoszul解消に $L_m$ を掛けたとき，
+段 $i$ に現れる直線束の類は $(m-i)(D+2F)$ で，
+$m-i\ge 2-(q+i)$ よりその $H^{q+i}$ は零である．
+また $n\ge b_c$ のとき，同じ解消のEuler標数から
+\[
+ \dim M(Y)_n=d\sum_{i=0}^c(-1)^i\binom ci\binom{n-i+k-1}{k}
+            =d\binom{n+k-c-1}{k-c}.
+\]
+これは有理なHilbert級数を与える．
+
+定理\ref{fog-linear}の証明で用いたスペクトル系列で
+$n\ge b_c+p+1$ とする．
+段 $p$ とその両隣の $q=0$ の項は
+切断次数に達しているので $E_2^{-p,0}=\Tor^A_p(M(Y),\kk)_n$ である．
+全ての $r\ge2$ に対して $n-p-r\ge c+2-(r-1)$ より流入はなく，
+この項は零である．$n<b_c+p$ ではテンソル積の段 $p$ が零である．
+従って $M(Y)$ の最小分解全体が $b_c$ から線型である．
+
+\paragraph{有限表示の族}
+切断のパラメータは $(C\times\mathbb P(V))^c$ に取れる．
+各初期部分の交叉が所定の余次元を持つ条件は固有射のファイバー次元から
+可構成で，滑らかな $X$ 上では順次の正則列の条件を与える．
+ここで各因子は豊富なので正次元の射影的な成分と必ず交わる．
+普遍交叉を平坦な族に有限層別し，次数 $b_c,b_c+1$ の切断空間と
+$V$ の右作用を取る．上の消滅と基底変換から，これはベクトル束と
+その間の写像で与えられる．$\Tor_0,\Tor_1$ の次数より，
+次数 $b_c$ の空間を生成空間とし，それと $V$ のテンソル積から
+次数 $b_c+1$ の空間への積の核を関係空間とすれば有限表示になる．
+束と核の基底を有限個のアフィン開集合で取り，必要な分母の逆元を
+変数に加えれば定義\ref{mr-data}の表示が得られる．
+
+\paragraph{各層の同定}
+$c<k$ ならば $Y$ 上で非零因子となる $s\in V$ を選び，
+$Z=Y\cap V(s)$ とする．$c=k$ では台の各点で消えない $s$ を選び，
+$Z$ は空，$M(Z)=0$ とする．これらの選択は大域生成性と
+随伴点の有限性から可能である．各次数 $n\ge b_c+1$ において
+\[
+ 0\longrightarrow H^0(\sigma Y,L_{n-1}|_{\sigma Y})
+ \xrightarrow{\ u\mapsto s\,\sigma^*u\ } H^0(Y,L_n|_Y)
+ \longrightarrow H^0(Z,L_n|_Z)\longrightarrow0
+\]
+は完全である．実際，制限の核の層は
+$\sigma^*(L_{n-1}|_{\sigma Y})$ で，その $H^1$ は既に消えている．
+左の写像は $\sigma^*(u\,(\sigma^{n-1})^*y)
+=(\sigma^*u)(\sigma^n)^*y$ により右 $A$ 線型である．
+従って $M(Y)$ の濾過の層は順に $M(\sigma Y)(-1)$，
+$M(Z)$，次数 $b_c$ の単純加群の有限個のコピーとなる．
+ここで $b_{c+1}=b_c+1$ を使った．
+根 $B$ では $M(X)=B_{\ge2}$ と残る次数一，零の単純加群を使う．
+移動零の非終端の子に進むと，根から $M(X)$ に移るか余次元が増す．
+これで正確な再帰が得られ，主張する上界は上の線型性，
+定理\ref{fog-linear}および $\kk$ の左Koszul複体の対応する段から従う．
+\end{proof}
+
+\subsubsection{旗を商に写したときの核}
+
+旗の完全列を $B$ に移すと左端で核が生じ得る．
+その核を含めて再帰を閉じるため，次の形で切断の議論を拡張する．
+連接層の族が有界とは，有限型のパラメータ空間上の有限個の
+連接層のファイバーとして与えられることとする．
+
+\begin{lemma}[層の切断に一致する加群の族]\label{fog-family}
+非負次数の右 $A$ 加群の有限型の族について，各有限幅までの
+ベクトル空間と一次の作用が有限層別の後に代数的に与えられ，
+ある一様な次数以上では有界な族の連接層 $\mathcal F$ に対して
+\[
+                 H^0(X,\mathcal F\otimes L_n)
+\]
+と，右作用も含めて一致するとする．層のパラメータは加群と同じ
+基底上に取る．この族は有限層別の後，正確な再帰の型にでき，
+全ての補助の族も含めた一様な定数 $h$ について
+$\Tor^A_p(-,\kk)_n=0$ が $n>p+h$ で成立する．
+\end{lemma}
+\begin{proof}
+まず $\mathcal F$ の全ての平行移動を加える．非零な層には
+随伴点で消えない $s\in V$ を取り，$\mathcal F/s(\mathcal F\otimes L^{-1})$
+を次の族に入れ，これも平行移動で閉じる．各元から次に得られる層の台の次元は真に下がる．
+各段でパラメータは有限型のままである．実際，移動は $C$ で，
+切断は $\mathbb P(V)$ でパラメータ付けられ，普遍写像の余核を作れる．
+基底を有限層別して始域，終域，余核を平坦にすれば，
+ファイバーでの核も層の核から得られる．その台の射影の補集合で
+ファイバーごとの単射性を課せる．零の層は以後省く．
+
+$L_n\otimes L^{-n}$ は $\operatorname{Pic}^0(X)$ に属する．
+従ってこのPicard多様体上の普遍直線束もパラメータに加え，
+平坦層別と相対Serre消滅を使えば，全ての段の層 $\mathcal G$ に対し
+$H^{>0}(X,\mathcal G\otimes L_n)=0$ となる共通の下限 $b$ がある．
+$b$ は仮定の一致する次数以上に取る．段 $c$ の切断加群を
+次数 $b+c$ から使えば，定理\ref{fog-recursion}と同じく
+同じ段の $\sigma_*\mathcal G$ の切断加群を一つ移動して
+$u\mapsto s\,\sigma^*u$ で入れることができる．
+次数 $b+c+1$ 以上の商は次の段の切断加群である．
+残る次数 $b+c$ と，元の族で除いた低次数は単純加群で濾過する．
+
+局所分裂完全な $\mathcal K_n$ に $\mathcal G$ を掛けると，
+$n\ge b+c+d$ では全項の高次コホモロジーが消え，
+大域切断の複体が完全である．この幅では全項が切断次数に達するので，
+切断加群の全Torがこの幅で消える．元の族についても低次数部分の
+組成因子の線型性と長完全列を使えばよい．従って生成元と関係を
+一様な有限幅で取り出せる．各幅での線型代数と基底変換により
+定義\ref{mr-data}の有限表示の族が得られる．また高い次数での次元は
+Euler標数であり，平坦層別の上では $L_n$ を $L^n$ に替えても
+変わらない．これは $\operatorname{Pic}^0(X)$ が連結だからである．
+従って有限層別で予算を有理関数に固定できる．元の族から切断加群に移った後は，
+移動零の非終端の子では段が増すので，移動零の閉路もない．
+\end{proof}
+
+\begin{theorem}[商の核そのものの再帰]\label{fog-ideal}
+$I$ は右 $A$ 加群として正確な再帰を持ち，全ての型で
+$n>p+h$ における $\Tor^A_p(-,\kk)_n$ の消滅が一様な $h$ で成立する．
+特に $0\subset I\subset A$ から始める正確な再帰を選べる．
+\end{theorem}
+\begin{proof}
+定理\ref{fof-flags}の各部分空間 $Z$ について
+\[
+ M_Z=A/ZA,\quad N_Z=B/ZB,\quad J_Z=\ker(M_Z\to N_Z)
+\]
+と置く．特に $J_0=I$，$J_V=0$ である．旗の一段 $Z\subset Z'$ と
+$x,Z^+$ を \eqref{fof-successor} のように選び，
+\[
+     \Delta=\ker\bigl(N_{Z^+}(-1)\xrightarrow{x\cdot}N_Z\bigr)
+\]
+とする．右側の写像は $xZ^+\subset ZA$ により定義でき，余核は
+$N_{Z'}$ である．\eqref{fof-ses}との比較で，$J_Z$ は順に
+\[
+                     J_{Z^+}(-1),\qquad \Delta,\qquad J_{Z'}
+\]
+を層とする濾過を持つ．実際，$M_{Z^+}(-1)$ の中での $J_Z$ の逆像は
+$\Delta$ の逆像であり，$J_Z\to J_{Z'}$ は，持ち上げた元の $N_Z$ での像を
+$N_{Z^+}(-1)$ から修正できるので全射である．
+
+$N_Z$ と $\Delta$ に補題\ref{fog-family}を適用する．
+$\mathcal F_Z=\operatorname{coker}(Z\otimes L^{-1}\to\mathcal O_X)$ と置くと，
+十分大きな $n$ で
+\[
+ (N_Z)_n=H^0(X,\mathcal F_Z\otimes L_n).
+\]
+実際，層の表示に $L_n$ を掛け，核と像に同補題の一様な
+Serre消滅を使えばよい．ここで
+$L^{-1}\otimes L_n=\sigma^*L_{n-1}$ である．同様に $\Delta$ の高次数は
+\[
+ \ker\bigl(L^{-1}\otimes\sigma^*\mathcal F_{Z^+}
+                 \xrightarrow{x\cdot}\mathcal F_Z\bigr)
+\]
+に $L_n$ を掛けた大域切断である．層の射は
+$x\,\sigma^*Z^+\subset Z\,\sigma^*V$ により定義できる．
+これらの同一視は右作用と両立する．旗のデータは
+命題\ref{fof-certificate}の有限型の族にあり，核と像を取るときは
+平坦層別を行えばよい．低次数の余核や核は有限行列で与えられる．
+
+最後に $J_Z$ 自身の一様なTor上界は，$M_Z$ の線型性と $N_Z$ の上界から
+長完全列で従う．これにより有限表示を有限幅の行列から得られ，
+予算は $M_Z$ と $N_Z$ の予算の差である．上の濾過で移動零の子は
+$\dim Z$ を増すか，補題\ref{fog-family}の族のみに移る．
+従ってこれらの濾過で正確な再帰を得る．
+\end{proof}
+
+\subsubsection{商を通した初回失敗の検出と正規元による方法の限界}
+
+この議論のうち，商と左Koszul複体のテンソル積の高い幅での
+消滅を，もとの代数のKoszul性とは独立に示せる場合の帰結を記す．
+例えば上の束複体の完全性を直接確認できれば，
+大域切断の行の消滅には $A$ のKoszul性は要らない．
+
+\begin{proposition}[商の最小分解による初回失敗の検出]\label{fog-first}
+一般に，$A$ を連結局所有限な二次代数，$B$ をその非零な次数付き商代数，
+$K$ を $A$ の左Koszul複体とし，$K_p=0$ が $p>d$ で成立するとする．
+ある $N$ に対し幅 $N$ まで $K$ の正の段が完全であり，
+全ての $n>N$ で $(B\otimes_A K)_n$ が完全ならば，
+\[
+ A\text{ がKoszul}
+ \quad\Longleftrightarrow\quad
+ \Tor^A_i(B,\kk)_n=0\quad(3\le i\le d+1,\ n>N).
+\]
+正の段で $K$ が初めて完全でない幅 $w>N$ があれば，
+\[
+        \Tor^A_{j+1}(B,\kk)_w\simeq H_j(K)_w\qquad(1\le j\le d).
+\]
+\end{proposition}
+\begin{proof}
+順方向は $K$ でTorを計算すればよい．逆には $w$ が存在すると仮定して
+上の同型を示す．$K$ は有界な自由複体なので
+\[
+ E^2_{i,j}=\Tor^A_i(B,H_j(K))_w
+              \ \Longrightarrow\ H_{i+j}(B\otimes_A K)_w=0
+\]
+を使える．$j>0$ では $H_j(K)$ が幅 $w$ 未満で零だから，
+正規化bar複体の正の長さの部分はこの幅に寄与しない．
+従って $i,j>0$ の項は零，$E^2_{0,j}=H_j(K)_w$ である．
+$H_0(K)=\kk$ より，二軸を結ぶ唯一の微分
+$d_{j+1}:E^{j+1}_{j+1,0}\to E^{j+1}_{0,j}$ が同型となる．
+$A$ が二次代数なので $H_1(K)=0$ であり，右辺の消滅条件の下では
+全ての正の段でホモロジーが零となり矛盾する．
+\end{proof}
+
+\begin{remark}\label{fog-limit}
+対称積の場合に戻る．定理\ref{fog-ideal}では旗の完全列と商の比較を用いた．
+定理\ref{fog-linear}の自由分解は交代和を与えるため，
+そのままでは定義\ref{mr-data}の非負の分解にならない．
+特に $k\ge2$ では，この商を正則な斉次正規元の列で直接実現する
+こともできない．実際，もし可能なら $H_B/H_A$ は
+$\prod_j(1-t^{a_j})$ の形であり，各 $a_j\ge3$ かつ $t=1$ の
+零点の位数から因子の数は $k$ となる．しかしこの積の次数は
+$3k$ 以上であり，実際の次数 $2k+1$ を超える．
+\end{remark}

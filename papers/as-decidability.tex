@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.99}
+\date{2026年12月15日\quad v0.100}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -290,6 +290,12 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 （定理\ref{ctai-family}，\ref{pb-pure}）．
 級数と移動量だけで任意の分解の木を有界にすることはできない
 （系\ref{ub-root}）．
+動く旗に沿う右完全列の単射性は三次で認識できる（定理\ref{fr-cubic}）．
+これを使い，任意の互いに素な $n>k\ge1$，複素楕円曲線 $C$，
+全ての $\tau\in C$ でFeigin--Odesskii代数 $Q_{n,k}(C,\tau)$ の
+二項係数型AS正則性を示す．曲線を動かした全族のindexed同型類を
+次元二以下の有効可構成集合で表示し，$n=2k+1$ では対称積への商の
+核の最小分解を求める（定理\ref{fop-main}，\ref{fom-moduli}，\ref{fog-linear}）．
 同じ正則点で，認識用の加群にはこの証明書があっても，一般の斉次元で
 割った巡回加群にはない例を与える（定理\ref{orc-main}，命題\ref{orc-positive}）．
 また，半素商の分数環の単純成分が自己同型で置換される場合に，
@@ -1773,6 +1779,51 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/tc-zero}
 \input{sections/aux-local}
 \input{sections/sklyanin-slide}
+\section{動く旗による有限認識とFeigin--Odesskii代数}
+\label{sec:fo}
+本節の目的は，二次関係の移動から全次数の完全性を認識し，
+その方法を任意の次元で楕円代数に適用することである．
+$Q_{n,k}(C,\tau)$ の定義には \cite[\S5.4.1]{CKSR}を使う．
+本節の文献番号は各arXiv版による．以下では候補空間 $Q_d$ とこの代数を区別する．
+
+\paragraph{主結果と依存関係}
+Odesskiiは \cite[pp.~3--4，式(2)の直後]{OdeEll}で，
+全ての楕円曲線と全パラメータについて各次数の次元が
+多項式環と同じになると予想した．同文献のPBW条件はこの次元条件の意味である．
+定理\ref{foge-koszul}は分母が消える点にも上記の定義を採用してこれを与える．
+$k=1$，$n\ge3$ では全点での正則性に加え，Noether性等も
+\cite[Thm.~1.1, Cor.~1.3]{TVdB96Ell}で知られている．
+一般の $k$ についてここでNoether性は主張しない．
+\cite[Thms.~1.1--1.4, Prop.~1.5]{CKSR}は固定した $(n,k,C)$ について，
+非捩れ点と $C[n]$ でのHilbert級数，Koszul性と大域次元，
+有限個を除く点での双対のFrobenius性，および高々可算個を除く点での
+AS正則性を与える．以下では全ての点を扱う．
+\begin{enumerate}
+\item 定理\ref{fr-cubic}は，一般の二次代数の旗の間の
+右完全列が短完全列になることを三次で判定する．
+\item 定理\ref{fot-split}は \cite[Thm.~5.8]{CKSChar}の恒等式を使い，
+$n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分ける．
+定理\ref{foge-rank}と補題\ref{foge-flags}で旗を作り，
+定理\ref{foge-koszul}で全次数を決定する．
+補題\ref{fop-layers}で二次双対の最高対合を帰納し，
+定理\ref{fop-main}で全点のAS正則性を得る．
+定理\ref{fom-moduli}は曲線も動かしてindexed同型類を有効に記述する．
+\item 第\ref{sec:fo-flags}節以下は対称積における幾何学的な別証明である．
+ここでは非捩れ点でのHilbert級数を外部入力とし，関係束の半安定性と，
+幾何学的商の核の三次から始まる左右の線型分解も得る．
+一般の二分割の証明はこの別証明に依存しない．
+\end{enumerate}
+
+\input{sections/flag-recognition}
+\input{sections/fo-theta}
+\input{sections/fo-general}
+\input{sections/fo-pairing}
+\input{sections/fo-moduli}
+\input{sections/fo-flags}
+\input{sections/fo-socle}
+\input{sections/fo-determinant}
+\input{sections/fo-semistan}
+\input{sections/fo-geometric}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}

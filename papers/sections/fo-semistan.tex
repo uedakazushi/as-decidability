@@ -1,0 +1,229 @@
+% !TeX root = ../as-decidability.tex
+\subsection{任意の対称積のグラフの関係束と二次関係行列の階数}
+\label{sec:fo-semistan}
+
+$C/\kk$ を楕円曲線，$r,k\ge2$，$d=kr+1$ とする．
+このとき $Q_{d,r}$ と転置側の $Q_{d,k}$ の両方に対称積の表示がある．
+どちらでも行列の像がグラフの全関係を尽くすとは限らない．
+両方のグラフの関係束の半安定性を示し，傾きから像の階数を決定する．
+鍵は $k$ によらない束を取り出し，補助的に $k=1$ に相当する
+切断の積でその半安定性を判定することである．
+
+\subsubsection{被覆上でのグラフへの制限}
+
+$X=S^r C$，$\pi:X\to C$ を和写像，$D_0$ を原点を含む因子のなす超曲面，
+$D,F$ を $D_0$ と $\pi^{-1}(0)$ の数値類とする．
+$h=1,k$ に対し
+\[
+        L_h=\mathcal O_X(D_0)\otimes\pi^*N_h,\quad
+        \deg N_h=h,\quad d_h=hr+1,\quad G_h=\pi_*L_h
+\]
+と置く．$\sigma_z$ は各点に $z$ を加える自己同型である．
+$B=C[r]$，$Y=\pi^{-1}(0)\simeq\mathbb P^{r-1}$ とすると
+\[
+       q:C_x\times Y\longrightarrow X,\qquad (x,u)\longmapsto \sigma_x u
+\]
+は $\pi$ を $[r]$ で基底変換した被覆である．被覆変換は
+$(x,u)\mapsto(x+e,\sigma_{-e}u)$（$e\in B$）である．
+$D_0$ は各ファイバーの超平面を切るので
+\[
+       q^*L_h=M_h\boxtimes\mathcal O_Y(1),\qquad
+       \deg M_h=r+hr^2=rd_h .
+\]
+実際，一般の $u$ について $\sigma_xu$ が原点を含む条件は
+$x$ の $r$ 点を与える．$W=H^0(Y,\mathcal O_Y(1))$ とすれば
+$[r]^*G_h\simeq M_h\otimes W$ であり，$G_h$ は階数 $r$，次数 $d_h$
+の半安定束である．また $\pi_*L_h^2=\operatorname{Sym}^2 G_h$ である．
+$\operatorname{Pic}^0(C)$ で $a$ に対応する束を $P_a=\mathcal O_C((a)-(0))$
+と書くと
+\[
+             \sigma_z^* L_h\simeq L_h\otimes\pi^*P_{-d_hz}.
+\]
+実際，$D_0$ の平行移動による差は，固定した $r-1$ 点に動点を加える
+曲線に制限すると $-z$ に対応する．$N_h$ の引き戻しの差は $-hrz$ である．
+
+二つの被覆の曲線座標を $x,y$ とし，$\delta(x,y)=y-x=w$ と置く．
+$C_w$ 上の束
+\[
+                 \mathcal D_h=\delta_*(M_h\boxtimes M_h)
+\]
+の階数は $2rd_h$，傾きは $rd_h/2$ である．実際，$w=2v$，
+$x=b-v,\ y=b+v$ とすると，$M_h(b-v)\otimes M_h(b+v)$ は
+$M_h^2(b)$ と $I_h(v)$ の外積で，$\deg I_h=2rd_h$ である．
+ここで引数はその写像による引き戻しを表す．$b$ 方向で平行移動による
+差が相殺するのでseesaw原理が使える．従って
+\[
+                    [2]^*\mathcal D_h\simeq H^0(C,M_h^2)\otimes I_h .
+\]
+
+$e\in B$ に対し，$Y$ 上の $\sigma_{-e}$ の引き戻しを
+$W$ 上の可逆行列 $\rho_e$ で表し，スカラーは任意に選ぶ．
+$C_w$ 上の束 $\mathcal F_r$ を次の完全列で定める．
+\[
+ 0\longrightarrow\mathcal F_r\longrightarrow W^{\otimes2}\otimes\mathcal O_C
+  \xrightarrow{\ \oplus_e m_e\ }
+   \bigoplus_{e\in B}\operatorname{Sym}^2 W\otimes\kk(e)\longrightarrow0,
+ \qquad m_e(s\otimes t)=s\,\rho_e(t).
+\]
+各成分は $e$ で評価してから表示の積を取る．従って核はスカラーの
+選択に依存せず，階数 $r^2$，傾き $-r(r+1)/2$ である．
+この束は $h$ に依存しない．
+
+グラフ $\Gamma_{\sigma_z}$ の $q\times q$ による逆像は
+\[
+        y=x+z+e,\qquad v=\sigma_{-e}u\qquad(e\in B)
+\]
+で与えられる互いに素な成分の和である．ここで $u,v$ は二つの $Y$ の座標である．
+従って被覆上でこの逆像に消える $q^*L_h\boxtimes q^*L_h$ の切断は
+\begin{equation}\label{fos-cover}
+         H^0\big(C_w,\mathcal D_h(w)\otimes\mathcal F_r(w-z)\big)
+\end{equation}
+と同一視される．実際，$w=z+e$ では曲線方向の切断を残し，
+射影空間方向で $m_e$ を取るのがその成分への制限である．
+この空間には被覆による $B\times B$ の作用があり，
+不変部分はもとのグラフに消える切断の空間である．
+
+\begin{lemma}[補助的な次数での消滅]\label{fos-transform}
+$h=1$ のとき，一般の $z$ で \eqref{fos-cover} は零である．
+特に $\mathcal F_r$ は半安定である．
+\end{lemma}
+\begin{proof}
+$q_*\mathcal O$ の指標成分は $\pi^*P_a$（$a\in C[r]$）である．
+実際，$[r]_*\mathcal O_C$ の分解を引き戻せばよく，各 $P_a$ は
+$[r]^*$ で自明になるので随伴により現れ，これで全指標を尽くす．
+従って \eqref{fos-cover} の指標成分は，
+$L_1\otimes\pi^*P_a$ と $L_1\otimes\pi^*P_b$ の外積の切断で
+$\Gamma_{\sigma_z}$ に消えるものからなる．これはグラフの逆像への
+制限も同じ有限平坦な被覆の基底変換で計算できることによる．
+
+$G=G_1\otimes P_a$，$V=H^0(C,G)$ と置く．
+$G$ は階数 $r$，次数 $r+1$ の半安定束なので $\dim V=r+1$ であり，
+任意の点 $p$ で $H^1(G(-p))=0$ となる．従って評価は全射で核が直線束である．
+このとき次の列が完全である．
+\[
+   0\longrightarrow\bigwedge^2 V\otimes\mathcal O_C
+     \longrightarrow V\otimes G\longrightarrow\operatorname{Sym}^2G
+     \longrightarrow0 .
+\]
+実際，第一射は交代テンソルの第二因子を評価する．各点で
+$V\otimes\ker(V\to G|_p)$ に入る交代テンソルは，
+評価の核が一次元であるため零である．従って単射であり，階数が合う．
+
+上の指標成分は $P=P_{b-a-(r+1)z}$ として
+\[
+            V\otimes H^0(C,G\otimes P)
+            \longrightarrow H^0(C,\operatorname{Sym}^2 G\otimes P)
+\]
+の核である．完全列に $P$ を掛ければ，これは
+$\bigwedge^2V\otimes H^0(C,P)$ である．一般の $z$ なら有限個の
+全ての組で $P$ が非自明となるので，各指標成分が消える．
+
+$\mathcal D_1(w)\otimes\mathcal F_r(w-z)$ の傾きは零である．
+$\mathcal F_r$ にその傾きより大きい傾きの部分束があれば，
+平行移動して $\mathcal D_1$ を掛けると正次数の部分束になる．
+Riemann--Rochにより非零切断が生じ，今の消滅に反する．
+\end{proof}
+
+\subsubsection{全ての平行移動での半安定性と階数}
+
+\begin{theorem}[対称積のグラフの関係束]\label{fos-semistable}
+$L=L_k$，$V=H^0(X,L)$，$c=d-r-1=r(k-1)$ とする．
+全ての $z\in C$ について
+\[
+      K_z=\ker\bigl(V^{\otimes2}\longrightarrow
+           H^0(X,L\otimes\sigma_z^*L),\
+                    s\otimes t\longmapsto s\,\sigma_z^*t\bigr)
+\]
+は定数束の部分束 $\mathcal K_{r,k}$ をなし，これは半安定で
+\[
+          \rank\mathcal K_{r,k}=dc,\qquad
+          \mu(\mathcal K_{r,k})=-\frac{rd(r+1)}{2c}.
+\]
+特に $z=\pm(k-1)\tau$ として引き戻すと，傾きは $-d(r+1)(k-1)/2$ となる．
+\end{theorem}
+\begin{proof}
+楕円曲線上の半安定束は非零の整数倍写像による引き戻しで半安定である．
+実際，不安定なら最大不安定化部分束は一意性から被覆変換で保たれ，
+降下して矛盾する．また，整数傾きの半安定束はその傾きと同じ次数の
+直線束の逐次拡大である．直線束を掛けて傾き零の $H$ に帰着すると，
+$H(p)$ の切断数は階数に等しく，評価は行列式の正次数性から
+ある点 $q$ で同型でない．従って $H(p-q)$ に非零切断があり，
+半安定性によって零点を持たない．得た次数零の部分直線束で割って
+帰納すればよい．
+
+補題\ref{fos-transform}と $[2]^*\mathcal D_k$ の表示から，
+各 $z$ で $\mathcal D_k(w)\otimes\mathcal F_r(w-z)$ は
+傾き $rc/2>0$ の半安定束である．従って $C_z$ への高次順像は消え，
+\eqref{fos-cover} は束 $\widetilde{\mathcal K}$ となる．
+グラフへの制限の核の記述は $z$ を動かしても成り立つので，
+$\mathcal K_{r,k}$ はこの束の $B\times B$ 不変直和因子である．
+また上の一次コホモロジーの消滅により，被覆上のグラフの全成分への
+同時制限は全射である．不変部分を取ればもとのグラフへの制限も全射となり，
+目標の切断数は $(r+1)d$ である．実際，
+$\operatorname{Sym}^2G_k\otimes P_{-dz}$ は $[r]^*$ で
+同一の正次数の直線束の直和になるので一次コホモロジーが消え，
+次数は $(r+1)d$ である．これと $\dim V=d$ から
+所定の階数を得る．
+
+$z=2cb$ で基底変換し，さらに $w=2v$ で引き戻す．後者のトレースの
+分裂により，$[2c]^*\widetilde{\mathcal K}$ は
+\[
+              ([2]^*\mathcal D_k)(v)\otimes
+                  ([2]^*\mathcal F_r)(v-cb)
+\]
+の $C_b$ への順像の直和因子である．二つの束はそれぞれ次数 $2rd$，
+$-2r(r+1)$ の直線束の逐次拡大である．対応する直線束を $J,P$ とし，
+$v'=v+(r+1)b$ と置くと，個々の層は
+\[
+                   J(v'-(r+1)b)\otimes P(v'-db)
+\]
+となる．$v'$ 方向での制限の差は $\operatorname{Pic}^0(C)$ で
+$2rd(r+1)b-2r(r+1)db=0$ だから，seesaw原理で外積に分かれる．
+$v'$ 方向の次数は $2rc$，$b$ 方向の次数は
+\[
+        2rd(r+1)^2-2r(r+1)d^2=-2rd(r+1)c .
+\]
+各層の高次順像は消え，順像は同じ次数の直線束の逐次拡大となる．
+よって半安定で，直和因子の傾きも同じである．
+基底変換の次数 $4c^2$ で割れば主張を得る．
+\end{proof}
+
+\begin{corollary}[二次関係の全点での階数]\label{fos-allrank}
+$d=kr+1$，$k,r\ge2$ とする．全ての $\tau$ で
+\[
+       \rank R_{d,r,\tau}(\tau)=\binom d2,\qquad
+       \dim Q_{d,r}(C,\tau)_2=\binom{d+1}{2}.
+\]
+第二式は添字 $r$ を $k,d-k,d-r$ に替えても成り立つ．
+\end{corollary}
+\begin{proof}
+定理\ref{fod-main}の証明と同じく $\Phi(\tau)=R_{d,r,\tau}(\tau)$ は
+次数 $d(d-2)$ の直線束 $J_1$ を係数に持つ行列である．
+$d/r=[k+1,2,\ldots,2]$（長さ $r$）だから，
+\cite[Prop.~7.2, Lem.~7.4, Cor.~7.6]{CKSGeom}により，像は
+$\mathcal R=[k-1]^*\mathcal K_{r,k}$ に $J_1$ を掛けた束に入る．
+一方，\cite[Lem.~7.3]{CKSR} と \cite[Prop.~3.21]{CKS18} を使うと，
+$(d-r)k\equiv1\bmod d$ より転置側では $Q_{d,k}(C,-\tau)$ の
+グラフを使える．従って $\mathcal T=[-(r-1)]^*\mathcal K_{k,r}$
+として，定数の基底変換の下で $\Phi$ は
+\[
+             \mathcal T^\vee\longrightarrow\mathcal R\otimes J_1
+\]
+を通る．実際，一般点での像の包含は部分束への包含なので全点に延び，
+転置側の包含は元の射が $\mathcal T$ の零化部分束を殺すことを意味する．
+両束は半安定で，傾きは
+\[
+          \frac{d(k+1)(r-1)}2
+                 =d(d-2)-\frac{d(r+1)(k-1)}2
+\]
+と一致する．従って像層は飽和している．実際，像層の傾きは商として
+この値以上であり，その飽和の傾きは部分束としてこの値以下である．
+よってファイバーでの階数は一定となり，
+\cite[Thm.~5.10]{CKSR}による一般階数が全点で保たれる．
+\cite[\S5.4.1]{CKSR}で二次関係の次元を得る．
+$k,r$ の交換および上記の逆元による同型で残る主張が従う．
+\end{proof}
+
+$k>2$ では $dc>\binom d2$ であり，グラフの核の次元だけから
+この階数は決まらない．この場合の全点での高次のHilbert関数や
+AS正則性は，この系からは従わない．

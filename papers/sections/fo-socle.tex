@@ -1,0 +1,139 @@
+% !TeX root = ../as-decidability.tex
+\subsection{二つの外積によるグラフの二次代数の最高対合}
+\label{sec:fo-socle}
+
+第\ref{sec:fo-flags}節のグラフから定めた二次代数 $A_\tau=T(V)/(R_\tau)$ を扱う．
+$X=S^k C$，$d=2k+1$ とし，$s(p)=p-(k+1)\tau$，$t(p)=p+k\tau$，
+$H_p,\phi_p,\theta_p$ は補題\ref{fof-quadratic}の記号を用いる．
+二つの平行移動 $s,t$ は可換である．このことと二次関係の両端での
+記述により，二次双対には各層が二つの外積空間のテンソル積になる濾過が入る．
+
+\begin{theorem}[全ての平行移動での最高対合]\label{fos-main}
+全ての $\tau\in C$ で，$E=A_\tau^!$ は最高次数 $d$ のFrobenius代数である．
+従って $A_\tau$ は二項係数型のAS正則代数である．
+\end{theorem}
+
+ここでは二次双対を $E=T(V^*)/(R_\tau^\perp)$ とし，積の順序を保つ．
+次の空間と同型を使う．
+\[
+\begin{aligned}
+ P_p&=H_p^\perp=(V/H_p)^*\subset E_1,&
+ \alpha_p&=\theta_p^*:P_p\xrightarrow{\ \sim\ }P_{t(p)},\\
+ Q_p&=E_1/P_p=H_p^*,&
+ \beta_p&=(\phi_p^*)^{-1}:Q_p\xrightarrow{\ \sim\ }Q_{s(p)}.
+\end{aligned}
+\]
+従って $\dim P_p=k$，$\dim Q_p=k+1$ である．
+部分空間の積は積の線型包を表す．$a,b\ge0$ に対し，
+\[
+ Z_p^a=P_p P_{t(p)}\cdots P_{t^{a-1}(p)}\subseteq E_a,\qquad
+ Y_p^b=E_b/(P_p E_{b-1})
+\]
+と置く．$Z_p^0=\kk$，$E_{-1}=0$ とする．$Y_p^b$ は右加群の次数成分である．
+
+\begin{lemma}[積の移動と外積への分解]\label{fos-layers}
+任意の $p\in C$ に対し，
+\[
+                       P_p E_1=E_1P_{s(p)}
+\]
+である．また $E_i$ の下降濾過
+\[
+ F_i^a(p)=Z_p^a E_{i-a}\quad(0\le a\le i),\qquad F_i^{i+1}(p)=0
+\]
+において，積は $a+b=i$ のとき同型
+\[
+ \bigwedge^a P_p\otimes\bigwedge^b Q_{t^a(p)}
+   \xrightarrow{\ \sim\ } Z_p^a\otimes Y_{t^a(p)}^b
+   \xrightarrow{\ \sim\ } F_i^a(p)/F_i^{a+1}(p)
+\]
+を与える．最初の射では各外積の文字を順に $\alpha$ または $\beta$ で
+対応する位置まで移してから掛ける．
+\end{lemma}
+\begin{proof}
+$E_2^*=R_\tau$ の中で $P_p E_1$ と $E_1P_{s(p)}$ の零化空間は
+それぞれ
+\[
+ R_\tau\cap(H_p\otimes V),\qquad R_\tau\cap(V\otimes H_{s(p)})
+\]
+である．補題\ref{fof-quadratic}でいずれも
+$u\otimes\phi_p(v)-v\otimes\phi_p(u)$（$u,v\in H_p$）の張る空間だから，
+積の移動の等式を得る．
+
+同じ補題で，$R_\tau$ の $(V/H_p)\otimes(V/H_{t(p)})$ への像は
+第二因子を $\theta_p$ で移せば交代テンソルの空間となる．従って
+\[
+                 x\alpha_p(y)+y\alpha_p(x)=0\quad(x,y\in P_p)
+\]
+が $E_2$ で成り立つ．隣接する全ての位置でこれを用いれば，
+$\bigwedge^a P_p$ から $Z_p^a$ への全射が得られる．
+例えば第三の文字は $\alpha_{t(p)}\alpha_p$ で移す．
+
+一方，$E_1^j P_{s^j(p)}=P_p E_1^j$ より，$E_1^{\otimes b}$ から $Y_p^b$
+への射は順に $Q_p,Q_{s(p)},\ldots,Q_{s^{b-1}(p)}$ のテンソル積を経由する．
+$R_\tau^\perp$ の $Q_p\otimes Q_{s(p)}$ への像は
+$R_\tau\cap(H_p\otimes H_{s(p)})$ の零化空間であるから，
+$x\otimes\beta_p(y)+y\otimes\beta_p(x)$（$x,y\in Q_p$）で張られる．
+よってここでも $\bigwedge^b Q_p$ から $Y_p^b$ への全射を得る．
+
+$Z_p^a P_{t^a(p)}=Z_p^{a+1}$ なので，主張の二番目の射も定義でき，全射である．
+各層の次元は $\binom{k}{a}\binom{k+1}{i-a}$ 以下となる．
+一方，定理\ref{fof-flags}と系\ref{fof-regular}から
+\[
+             \dim E_i=\binom{2k+1}{i}
+                     =\sum_{a=0}^i\binom{k}{a}\binom{k+1}{i-a}
+\]
+である．従ってどの層でも等号で，主張の両射は同型である．特に
+$b=0$ と $a=0$ の場合を取ると，二種類の外積からの全射は
+各々単独でも同型である．
+\end{proof}
+
+\begin{proof}[定理\ref{fos-main}の証明]
+左socleの非零斉次元 $x\in E_i$ を取る．$p$ を固定し，
+$x\in F_i^a(p)$ となる最大の $a$ を取る．まず $a=k$ を示す．
+$r=t^{-1}(p)$ とすると，$P_r$ の左乗法は
+$F_i^a(p)$ を $F_{i+1}^{a+1}(r)$ に，次の段をその次の段に送る．
+補題\ref{fos-layers}により，層の間でこれは
+\[
+ P_r\otimes\bigwedge^a P_p\otimes\bigwedge^{i-a} Q_{t^a(p)}
+ \longrightarrow
+ \bigwedge^{a+1} P_r\otimes\bigwedge^{i-a} Q_{t^a(p)}
+\]
+であり，$P_p$ を $\alpha_r^{-1}$ で戻して外積を取る写像である．
+実際，先頭に一文字を加えても $t^{a+1}(r)=t^a(p)$ なので，
+第二の外積の位置は変わらない．$a<k$ なら第一の外積の非零元には
+左から掛けて非零となる文字がある．第二の外積に線型汎関数を施して
+$x$ の非零な係数を取れば，$P_r x\ne0$ となり矛盾する．
+$a>k$ もあり得ない．
+
+従って $b=i-k$ とし，一次元の $Z_p^k$ の基底を $z_p$ とすると，
+$x=z_p y$（$y\in E_b$）と書け，$y$ の $Y_{t^k(p)}^b$ での類は非零である．
+$u=s^{-1}(p)$ と置く．積の移動と $s,t$ の可換性により
+\[
+                E_1 Z_p^k=Z_u^k E_1 .
+\]
+よって $E_1x=0$ から $Z_u^k E_1 y=0$ となる．補題\ref{fos-layers}の
+$a=k$ の層はその下が零なので，$E_1 y$ は $Y_{t^k(u)}^{b+1}$ で零である．
+ところが $s(t^k(u))=t^k(p)$ であるから，この積は
+\[
+        Q_{t^k(u)}\otimes Y_{t^k(p)}^b
+                          \longrightarrow Y_{t^k(u)}^{b+1}
+\]
+において，第二因子を $\bigwedge^b Q_{t^k(p)}$ と同一視した後，
+$\bigwedge^b(\beta_{t^k(u)}^{-1})$ で移し，先頭に一文字を加える外積である．
+従って $b<k+1$ なら
+ある文字での積は非零となる．以上から $b=k+1$，すなわち $i=d$ である．
+
+左socleは一次元の $E_d$ に等しい．各非零斉次元の生成する左イデアルは
+最高の非零次数で左socleに入るので，最高次数への積は右の変数について
+非退化である．相補次数の次元は等しいから完全対合となる．
+これでFrobenius性が従い，Koszul双対性とこの対合によって
+単純加群の最小分解の環への双対は反対側の分解の移動となる．
+従って両側のAS--Gorenstein性が成立し，大域次元 $d$ と
+多項式増大を合わせて主張を得る．
+\end{proof}
+
+ここで全ての平行移動について扱ったのは，グラフで消える二次式の全体を
+定義関係とする代数である．別の関係式から定義した代数に適用する際には，
+二次関係空間の一致が必要である．特に系\ref{fof-regular}の有限検査では
+\eqref{fof-Frob} が自動となり，$Q_{d,k}(C,\tau)$ の二項係数型AS正則性は
+\eqref{fof-rank} の次数二の次元条件だけと同値になる．

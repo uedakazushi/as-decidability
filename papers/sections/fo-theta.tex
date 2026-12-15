@@ -1,0 +1,284 @@
+% !TeX root = ../as-decidability.tex
+\subsection{多変数テータ関数による二次関係の二分割}
+\label{sec:fo-theta}
+
+$C=\kk/\Lambda$，$\Lambda=\ZZ+\ZZ\eta$，$\operatorname{Im}\eta>0$ とし，
+$n>k\ge1$ は互いに素とする．この節では $\tau\in\kk$ を取り，
+$T=n\tau\notin\Lambda$ と仮定する．$Q_{n,k}(C,\tau)$ の生成空間を $V$，
+二次関係の空間を $R\subset V^{\otimes2}$ とする．以下の議論では
+$R$ の次元を仮定しない．
+
+\subsubsection{二次関係を与える恒等式}
+
+$\frac nk=[n_1,\ldots,n_g]$ を全ての $n_i$ が二以上の負の連分数とする．
+対角に $n_i$，その両隣に $-1$，他に零を並べた行列を $M$ とし，
+標準基底を $e_i$ と書く．次の列ベクトルを用いる．
+\[
+ K=nM^{-1}e_1,\qquad L=nM^{-1}e_g .
+\]
+$\det M=n$，$K_1=k$，$L_1=1$ であり，$K_i$ は $i$ より後の区間，
+$L_i$ は $i$ より前の区間の主小行列式である．空区間では一とする
+\cite[Lem.~2.4, \S2.5]{CKSChar}．
+
+$e(u)=\exp(2\pi\sqrt{-1}\,u)$ とする．$\Theta(M,c)$ は
+$\kk^g$ 上の正則関数で各変数について周期一を持ち，
+\[
+             f(x+\eta e_i)=e(-(Mx)_i+c_i)f(x)
+\]
+を満たすものの空間とする．$\theta$ には
+\cite[(2-15)]{CKSChar}の一次のテータ関数を使う．その零点は
+$\Lambda$ の各点で単純であり，
+\[
+ \theta(u+\eta)=e(-u+1/2)\theta(u),\qquad
+ \theta(-u)=-e(-u)\theta(u)
+\]
+である．$\Theta(M,c)$ の次元は $n$ で，$c$ を任意に固定して
+\cite[Prop.~2.13, \S5.1.1]{CKSChar}の基底 $w_\alpha$ により
+$V$ をこの空間と同一視する．
+
+$y,z\in\kk^g$ に対し $d_i=y_i-z_i$ と置き，
+$y^{(j)}$ は初めの $j$ 座標を $z$ から，残りを $y$ から取った点，
+$z^{(j)}$ はその逆とする．係数を
+\[
+ A_T(u)=\frac{\theta(u-T)}{\theta(-T)\theta(u)},\qquad
+ B(u,v)=\frac{\theta(v-u)}{\theta(-u)\theta(v)}
+\]
+と書く．$f,h\in\Theta(M,c)$ に対し
+\begin{equation}\label{fot-operator}
+ \begin{aligned}
+  \mathcal D_{M,\tau}(f,h)(y,z+(K+L)\tau)
+      &=\sum_{j=0}^g b_j f(y^{(j)}+K\tau)h(z^{(j)}+L\tau),\\
+ b_0&=A_T(d_1),\qquad b_g=-A_T(d_g),\\
+ b_j&=B(d_j,d_{j+1})\qquad(1\le j<g)
+ \end{aligned}
+\end{equation}
+と定める．第二変数を $(K+L)\tau$ だけ動かして評価していることに注意する．
+
+\cite[Thm.~5.8]{CKSChar}のOdesskiiの恒等式で $u=v=\tau$ とすると，
+$f=w_\alpha,h=w_\beta$ に対する $\mathcal D_{M,\tau}(f,h)$ は
+\cite[Def.~3.1]{CKS18}の関係 $r_{\alpha\beta}(\tau)$ に
+$n^{-1}\prod_{j=1}^{n-1}\theta(j/n)$ を掛けたものである．
+最後の項には $\theta(-u)$ の公式を使った．従って上式は正則に延び，
+$f,h$ を動かしたときの線型包はちょうど $R$ である．
+以下では極を避けた開集合で式を比較し，正則性によって等号を延ばす．
+
+\subsubsection{先頭の一の除去}
+
+計算の途中に，先頭だけが一で他の対角成分が二以上の行列も現れる．
+この場合も $\det M=n$ として同じ式で $K,L$ と
+\eqref{fot-operator}を定義する．
+
+\begin{lemma}[先頭の一の除去]\label{fot-one}
+$n_1=1$，$g\ge2$ とし，$\widehat M$ は対角成分が
+$n_2-1,n_3,\ldots,n_g$ で両隣が $-1$ の三重対角行列とする．
+$x^\circ=(x_2,\ldots,x_g)$ と書く．
+$c=(0,\widehat c-\eta e_1)$ とすれば
+\[
+             (\iota f)(x)=\chi(x)f(x^\circ),\qquad
+             \chi(x)=\theta(x_1-x_2+1/2)
+\]
+は $\Theta(\widehat M,\widehat c)$ から $\Theta(M,c)$ への同型で，
+\[
+ \mathcal D_{M,\tau}(\iota f,\iota h)
+       =(\iota\otimes\iota)\mathcal D_{\widehat M,\tau}(f,h)
+\]
+となる．右辺は関数の二変数それぞれに $\iota$ を施す意味である．
+\end{lemma}
+\begin{proof}
+第一変数に関する一次のテータ関数の空間は一次元であるから，
+$x^\circ$ を固定した各切断は $\chi$ の定数倍である．
+係数は第一変数を局所的に $\chi\ne0$ となるように選べば正則である．
+$x_2$ を $\eta$ だけ動かすと $\chi$ には $e(x_1-x_2-\eta)$ が掛かるので，
+残る係数の変換則はちょうど $\Theta(\widehat M,\widehat c)$ のものとなる．
+
+第一成分を消去すると
+\[
+ \det\widehat M=n,\quad \widehat K=K^\circ,\quad
+ \widehat L=L^\circ,\quad K_1-K_2=n,\quad L_1-L_2=0
+\]
+を得る．従って \eqref{fot-operator} の $j\ge2$ の項は
+$\chi(y)\chi(z+(K+L)\tau)$ を括ると，短い式の $j-1$ 番目の項になる．
+$j=0,1$ では残る $f,h$ の引数が両項で等しい．これらの係数について
+$Y=y_1-y_2+1/2$，$Z=z_1-z_2+1/2$ と置くと，必要な等式は
+\begin{equation}\label{fot-fay}
+ \begin{aligned}
+ &A_T(d_1)\theta(Y+T)\theta(Z)\\
+ &\quad +B(d_1,d_2)\theta(z_1-y_2+1/2+T)\theta(y_1-z_2+1/2)\\
+ &=A_T(d_2)\theta(Y)\theta(Z+T)
+ \end{aligned}
+\end{equation}
+である．他の変数を一般に固定し $y_1$ の関数と見る．
+左辺の両項は周期一で，$y_1\mapsto y_1+\eta$ でともに
+$e(-y_1+y_2)$ 倍される．$y_1=z_1$ で $A_T(d_1)$ と $B(d_1,d_2)$
+の主要部が逆符号で，それに掛かる二因子の積は一致する．
+よって和は正則であり，$\theta(Y)$ の定数倍である．
+$y_1=z_2-1/2$ とすると第二項は消え，$d_1=-Z$，$Y=-d_2$ となる．
+$\theta(-u)$ の公式で第一項を変形すれば右辺と一致し，証明を終える．
+\end{proof}
+
+従って先頭の一を順次除去できる．最後に残る行列が $(1)$ のときは
+$K=L=(1)$ で二つの項が相殺する．実際，一次のテータ関数 $f,h$ は比例する．
+この場合には一次元の生成空間，零の関係空間を対応させる．
+
+\subsubsection{二つの小さい関係空間}
+
+もとの $n>k\ge1$，$n_i\ge2$ に戻る．
+\[
+ \begin{aligned}
+ n_-&=n-k,& k_-&=k\bmod (n-k),& \tau_-&=T/(n-k),\\
+ n_+&=k,& k_+&=(-n)\bmod k,& \tau_+&=T/k
+ \end{aligned}
+\]
+と置き，剰余は最小非負剰余とする．
+$n_\pm>1$ のとき $(V_\pm,R_\pm)$ を
+$Q_{n_\pm,k_\pm}(C,\tau_\pm)$ の生成空間と関係空間とする．
+$n_\pm=1$ のときは $(\kk,0)$ とする．以下では大きい方と
+二つの小さい方の通常の連分数に対して，いずれも定数ベクトルを零とする．
+$a\in\kk$ に対し
+\[
+ H_a=\{f\in V:f(a,-)\equiv0\},
+ \quad s(a)=a+(k+1)\tau,\quad t(a)=s(a)-T
+\]
+と書く．すなわち $H_a$ は第一座標 $a$ のファイバー上で消える切断の空間である．
+$g=1$ では一点での消滅を表す．
+
+\begin{theorem}[二次関係の二分割]\label{fot-split}
+$T=n\tau\notin\Lambda$ とする．$a\in\kk$ の全てについて同時に，
+正則に依存する線型写像
+\[
+ 0\longrightarrow V_-\xrightarrow{I_a} V
+              \xrightarrow{P_a} V_+\longrightarrow0
+\]
+が取れて，この列は完全で $\im I_a=H_a$ となる．これらは
+\begin{equation}\label{fot-parts}
+ (I_a\otimes I_{s(a)})R_-\subseteq R,\qquad
+ (P_a\otimes P_{t(a)})R=R_+
+\end{equation}
+を満たす．さらに
+\begin{equation}\label{fot-mixed}
+ \begin{aligned}
+ (P_a\otimes1)R&=(1\otimes P_{t(a)})^{-1}(R_+)
+                              &&\subseteq V_+\otimes V,\\
+ (1\otimes P_{s(a)})R&=(P_{a+T}\otimes1)^{-1}(R_+)
+                              &&\subseteq V\otimes V_+
+ \end{aligned}
+\end{equation}
+となる．
+\end{theorem}
+\begin{proof}
+\proofstep{第一座標での除法と評価．}
+$M_-=M-e_1e_1^{\mathsf T}$ とすると $\det M_-=n-k$ である．
+先頭が一なら補題\ref{fot-one}で除去を繰り返す．
+この操作で行列式は変わらず，先頭を除いた残りの行列式は，
+その時点の全行列式を引いた値になる．実際，先頭が一のとき
+全行列式は第二成分以後の行列式と第三成分以後の行列式の差である．
+従って残りの行列式は最初の $k$ から $n-k$ ずつ減り，
+通常の連分数に戻れば分母は $k_-$ となる．
+最後が $(1)$ のときは $n_-=1$ である．
+最後の定数ベクトルを零とし，補題を逆向きにたどって $c_-$ を定めれば，
+$V_-$ を $\Theta(M_-,c_-)$ と同一視でき，
+$\mathcal D_{M_-,\tau_-}$ の像の線型包が $R_-$ になる．
+
+\[
+ b(a)=M_-^{-1}\bigl(c_-+(1/2+a)e_1\bigr),\qquad
+                (I_a f)(x)=\theta(x_1-a)f(x+b(a))
+\]
+とする．平行移動で定数ベクトルは $c_--M_-b(a)$ となるから，
+変換則より $I_a f\in V$ である．また $H_a$ の切断は
+$\theta(x_1-a)$ の全ての零点で消える．この関数で割って平行移動を戻せば
+$\Theta(M_-,c_-)$ に属するから，$I_a$ は $V_-$ と $H_a$ の同型を与える．
+
+$g\ge2$ なら $N$ を $M$ の第一行と第一列を除いた行列とする．
+$\det N=k$ で，$n=n_1 k-K_2$ から $K_2=k_+$ である．従って
+$V_+=\Theta(N,0)$ と取れる．
+\[
+           d(a)=-a N^{-1}e_1,\qquad
+           (P_a f)(x^\circ)= f(a,x^\circ-d(a))
+\]
+とする．第一座標を $a$ に固定したときの定数ベクトル $ae_1$ は
+この平行移動で零になる．$g=1$ では $P_a f=f(a)$ とする．
+いずれも核が $H_a$ であり，次元から全射となる．
+全ての写像は $a$ に正則に依存する．実際，各関数空間の双対基底として
+有限個の点での評価を選べばよい．
+
+\proofstep{二つの因子に共通の零点を課す．}
+$K_-=K$，$L_-=(n-k)M_-^{-1}e_g$ とすると
+\[
+ M_-K=(n-k)e_1,\qquad M_-L=ne_g-e_1 .
+\]
+$D=K(\tau_--\tau)$，$J=L_-\tau_--L\tau$ と置けば
+\[
+ M_-D=k\tau e_1,\quad M_-J=\tau e_1,\quad
+ b(a+k\tau)=b(a)+D,\quad b(a+\tau)=b(a)+J .
+\]
+\eqref{fot-operator}に $I_{a+k\tau}f,I_{a+\tau}h$ を入れる．
+$j=0$ の項では $\theta(y_1-a)\theta(z_1-a)$ が現れ，
+$j\ge1$ の全ての項では逆の順序で同じ二因子が現れる．
+残りは $y,z$ をともに $b(a)$ だけ平行移動した
+$\mathcal D_{M_-,\tau_-}$ の式である．実際，係数は $T$ と差 $d_i$ のみで決まり，
+入力の移動量はそれぞれ $K\tau+D=K_-\tau_-$，$L\tau+J=L_-\tau_-$ である．
+出力の第二変数の第一座標は $z_1+(k+1)\tau$ であり，
+$b(s(a))=b(a)+D+J$ だから
+\[
+ \mathcal D_{M,\tau}(I_{a+k\tau}f,I_{a+\tau}h)
+            =(I_a\otimes I_{s(a)})\mathcal D_{M_-,\tau_-}(f,h).
+\]
+これで \eqref{fot-parts} の包含を得る．
+
+\proofstep{二つの因子の評価．}
+$y_1=a,\ z_1=a-T$ と置く．$b_0=A_T(T)=0$ である．
+$g=1$ では最後の係数も零であり，$R_+=0$ と一致する．
+$g\ge2$ では $b_1=B(T,d_2)=A_T(d_2)$ となり，
+残りの係数も $N$ に対する式のものと一致する．
+\[
+ K_+=K^\circ,\qquad L_+=kN^{-1}e_{g-1},\qquad
+ NK^\circ=k e_1,\qquad NL^\circ=ne_{g-1}+e_1 .
+\]
+従って $D'=K_+\tau_+-K^\circ\tau$，$J'=L_+\tau_+-L^\circ\tau$ と置けば
+\[
+ ND'=(n-k)\tau e_1,\qquad NJ'=-\tau e_1 .
+\]
+残った全ての項の第一座標は，第一入力で $a+(k-n)\tau$，
+第二入力で $a+\tau$ である．
+$d(a+(k-n)\tau)=d(a)+D'$，$d(a+\tau)=d(a)+J'$，
+$d(t(a))=d(a)+D'+J'$ であるから，
+$Y=y^\circ+d(a)$，$Z=z^\circ+d(a)$ とすれば
+$Z+(K_++L_+)\tau_+-d(t(a))=z^\circ+(K^\circ+L^\circ)\tau$ となる．
+従って $Y,Z$ での式と比較して
+\[
+ (P_a\otimes P_{t(a)})\mathcal D_{M,\tau}(f,h)
+      =\mathcal D_{N,\tau_+}(P_{a+(k-n)\tau}f,P_{a+\tau}h)
+\]
+を得る．右辺の二入力はいずれも全空間を動く．これで
+\eqref{fot-parts} の等号が従う．
+
+\proofstep{一方を評価して他方に零点を課す．}
+$y_1=a$ のみを固定し，$h\in H_{a+\tau}$ とする．
+$j\ge1$ では第二入力の第一座標が $a+\tau$ なので全て消える．
+残る項は，$y=(a,y^\circ)$ と書いて
+\[
+       f(y+K\tau)\cdot A_T(a-z_1)h(z+L\tau)
+\]
+となる．第一因子は $f$ を動かせば評価後の全空間を張る．
+実際，その核は $H_{a+k\tau}$ である．第二因子を
+$x=z+(K+L)\tau$ の関数と見る．分母 $\theta(a-z_1)$ は
+$h(z+L\tau)$ の零点で消去され，分子により $x_1=t(a)$ で消える．
+この因子は $V$ に属する．実際，出力は $V\otimes V$ に属し，
+第一因子が非零となるように $f$ と評価点を選べるからである．
+零でない有理型関数の乗法と平行移動からなるので $h$ について単射であり，
+次元から像は $H_{t(a)}$ に等しい．よって
+$(P_a\otimes1)R$ は $V_+\otimes H_{t(a)}$ を含む．
+
+今度は $z_1=a$ を固定し，$f\in H_{a+k\tau}$ とする．
+$j\ge1$ の項は第一入力により全て消え，残る項は
+\[
+             A_T(y_1-a)f(y+K\tau)\cdot h(z+L\tau)
+\]
+である．第一因子では分母が消去され，$y_1=a+T$ で消える．
+先ほどと同様に $f$ について単射なので $H_{a+T}$ 全体が得られ，
+第二因子は評価の核が $H_{a+\tau}$ なので全空間を張る．
+出力の第二変数の第一座標は $s(a)$ である．従って
+$(1\otimes P_{s(a)})R$ は $H_{a+T}\otimes V_+$ を含む．
+$t(a+T)=s(a)$ だから，これら二つの包含と \eqref{fot-parts} の等号から
+\eqref{fot-mixed} が従う．
+\end{proof}
