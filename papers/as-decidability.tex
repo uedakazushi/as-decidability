@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.96}
+\date{2026年12月15日\quad v0.97}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -266,12 +266,20 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 全候補で，初回幅の正の欠損は無条件に $d-2$ 以下である．
 $d-2$ が現れ，接続可能な非零斉次経路の積が常に非零なら，
 二本の自由な閉路がある（定理\ref{fd-top}，\ref{fd-free}）．
+積の仮定がなくても，劣指数増大なら $d-2$ の障害は
+各幅の次元が有界な右イデアルに値を取る一次のExtで表せる．
+素環で各幅の次元が非有界ならこの障害はない（定理\ref{ti-end}，系\ref{ti-prime}）．
 さらに，基底環上の一次のExtで初回幅を検出できる
 （定理\ref{fx-test}）．任意の位置で切れ目を残す比較により，
 全候補の認識を密度を任意に小さくできる一つの周期的制限の第三から
 第 $d$ 段の非対角Torの消滅に帰着する（系\ref{rcu-only}）．
 一頂点でも，有限幅の検査と二つの加群の間の第 $d-2$ 段までの
 Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界が残る．
+この両端に余核を配分して，三頂点の二次代数の重み付きHilbert関数の
+上界に帰着する（定理\ref{bep-algebra}）．上界は加群の可構成な族を使う
+証明書で検査できる場合がある（定理\ref{mr-search}，\ref{mr-critical}）．
+同じ正則点で，認識用の加群にはこの証明書があっても，一般の斉次元で
+割った巡回加群にはない例を与える（定理\ref{orc-main}，命題\ref{orc-positive}）．
 また，半素商の分数環の単純成分が自己同型で置換される場合に，
 正の列の有限濾過から冪零核を制約する（定理\ref{twf-main}）．
 
@@ -1731,8 +1739,12 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/saturation-depth}
 \input{sections/common-lift}
 \input{sections/first-derivation}
+\input{sections/thin-ideal}
 \input{sections/first-extension}
 \input{sections/retained-cuts}
+\input{sections/balanced-endpoints}
+\input{sections/module-recursion}
+\input{sections/ore-recursion}
 \input{sections/twisted-fractions}
 \input{sections/weight-face-descent}
 \input{sections/three-cert}

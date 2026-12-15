@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.96。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.97。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 加群の族と再帰の制約
+
+[加群の族](../papers/sections/module-recursion.tex) の mr-critical は可算可構成被覆の有限化と臨界濾過から論証した。末尾で一点の強いNoether性から表示の有界性を族の条件に移す際だけ、下記で一次確認した Artin–Small–Zhang の Theorem 0.1 を使う。表示の有界性自体は追加条件である。[Ore拡大](../papers/sections/ore-recursion.tex) の不変曲線を持たない導分は古典的なJouanolou型の例であり、ここでは必要な不変因子の非存在を七点での重複度から証明した。葉層の分類定理への依存はない。[両端の余核](../papers/sections/balanced-endpoints.tex) と [低増大のイデアル](../papers/sections/thin-ideal.tex) も既出の内部比較を用いた。証明書の適用限界とこれらの帰結の新規性は未確定。
 
 ## 初回幅、区間の制限と分数環の成分
 

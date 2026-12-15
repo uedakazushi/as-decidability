@@ -1,0 +1,223 @@
+% !TeX root = ../as-decidability.tex
+\subsection{二重導分と各幅の次元が有界なイデアル}
+\label{sec:thin-ideal}
+
+第\ref{sec:first-derivation}節の $E,C,P,H_j,w$ を使い，$d\ge3$ とする．
+接続可能な非零斉次経路の積が非零という仮定を外し，
+欠損 $d-2$ が初回幅に現れるための条件を調べる．
+鍵は，命題\ref{fd-derive}の二重導分のうち第二因子の幅を $m$ に
+固定した部分が，有限次元の代数の作用を与えることである．
+
+各幅の次元が有界とは，次数付き空間 $Y$ に対し
+$\sup_n\dim_k Y_n<\infty$ をいう．次の次数付き両側イデアルを取る．
+\[
+       J_{\mathrm r}=\bigoplus_{a\ge0}
+       \{y\in C_a:\ \sup_{n\ge0}\dim_k y C_n<\infty\}.
+\]
+実際，同じ幅での和と左からの斉次元の積では次元の上界が保たれ，
+右からの積では調べる幅を移せばよい．ここで上界は $y$ ごとに取る．
+$J_{\mathrm r}$ 自体の各幅の次元が有界とは仮定しない．
+
+\begin{theorem}[初回幅での端点の行き先]\label{ti-end}
+$C$ が劣指数増大で，初回幅 $w$ に欠損 $d-2$ が現れるとする．
+$m=w-d$ と置く．全ての頂点 $s,t$ に対し，右加群の一次のExtを用いて
+\[
+ e_s(H_{d-2})_w e_t
+   \simeq \Ext^1_{\mathrm{mod}\text{-}C}(e_t S,e_s C)_m
+   \simeq \Ext^1_{\mathrm{mod}\text{-}C}(e_t S,e_s J_{\mathrm r})_m
+\]
+となる．添字 $m$ は写像が幅を $m$ 増すことを表し，右から中央への射は
+包含による．特に幅 $w-d+1$ の非零な斉次元 $y$ で $yC$ の各幅の次元が
+有界なものがある．
+\end{theorem}
+
+\subsubsection{有限次元代数の作用と増大の検査}
+
+命題\ref{fd-derive}の $\delta,\sigma,\psi,s,t,m$ を取る．
+$x\in e_t C_l$，$l\ge1$ に対し
+\[
+          \delta(x)_{0,m+l}=e_t\otimes\psi_l(x)
+\]
+と書く．積の公式から，これらは $\psi_1=\psi$ を延長する
+右 $C$ 加群射 $e_t C_+\to e_s C$ である．
+$X_n=C_n e_t$，$h_n=\dim_k X_n$ とし，
+$B=e_s C_m e_t$ の基底を $\mathcal B$ とする．
+$n\ge m+1$，$z\in X_n$ に対して
+\[
+      (\sigma^{-1}\otimes\operatorname{id})\delta(z)_{n,m}
+              =\sum_{b\in\mathcal B}U_b(z)\otimes b
+\]
+と置く．$U_b$ は $X=C_{\ge m+1}e_t$ の次数零の左 $C$ 加群自己準同型である．
+実際，$\delta(az)$ の項 $\delta(a)z$ は第二因子の幅が $m$ を超える．
+
+これらの $U_b$ と恒等射で生成される代数を $\Gamma$ とする．
+$X$ は左 $C$ 加群として $X_{m+1}$ で生成されるので，
+$\Gamma$ の $X_{m+1}$ への制限は忠実であり，$\Gamma$ は有限次元である．
+さらに各 $X_n$（$n\ge m+1$）は $\Gamma$ 加群として
+$X_{m+1}$ の有限個の直和の商である．
+実際，$C_{n-m-1}$ の基底元による左乗法の像の和を取ればよい．
+$X_{m+1}$ に現れる相異なる単純組成因子の代表の集合を $\mathcal L$ とし，
+\[
+             b_*=\sum_{L\in\mathcal L}\dim_k L,\qquad
+             1\le b_*\le h_{m+1}=\binom{m+d}{d-1}
+\]
+と置く．最後の等号は $m+1<w$ による．
+
+有限次元左 $\Gamma$ 加群 $V$ と $l>0$ に対し，$k$ 線型写像
+\[
+ \begin{aligned}
+ F_l(V): V\otimes e_t C_l&\longrightarrow V\otimes e_s C_{m+l},\\
+       z\otimes x&\longmapsto z\otimes\psi_l(x)
+                   +\sum_{b\in\mathcal B} U_b z\otimes bx
+ \end{aligned}
+\]
+を定める．この写像は $\Gamma$ 加群の射に関して自然である．
+写像自体の $\Gamma$ 線型性は用いない．
+
+\begin{proposition}[有限個の階数による指数増大の判定]\label{ti-rank}
+全ての $L\in\mathcal L$ に対して，ある正の $d$ の倍数 $l_L$ で
+$\rank F_{l_L}(L)>b_*$ が成り立てば，$C$ は指数増大する．
+\end{proposition}
+\begin{proof}
+$V=X_n$ のとき，$F_l(X_n)$ は積 $zx$ に
+$(\sigma^{-1}\otimes\operatorname{id})\delta(-)_{n,m+l}$ を施したものである．
+実際，$\sigma(z)\delta(x)$ から第一項，$\delta(z)x$ から残りの項を得る．
+従って $l$ が $d$ の倍数ならば $zx\in X_{n+l}$ であり，
+\[
+ h_{n+l}\ \ge\ \rank F_l(X_n)
+       \ \ge\ \sum_{L\in\mathcal L}[X_n:L]\,\rank F_l(L).
+\]
+第二の不等式は組成列で両辺の空間を濾過して得る．すなわち
+ブロック三角行列の階数は対角ブロックの階数の和以上である．
+
+$n\ge m+1$ ごとに重複度 $[X_n:L]$ が最大の $L$ を選ぶ．
+この重複度は $h_n/b_*$ 以上だから，
+\[
+                h_{n+l_L}\ge (1+1/b_*)h_n
+\]
+である．$h_{m+1}>0$ から出発して反復すれば，幅の増分は
+$\max_L l_L$ 以下のため，累積次元に指数増大の下界を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{ti-end}の証明]
+まず左の同型を確かめる．定理\ref{fd-top}の証明で
+$I\otimes_P^{\mathbf L}C$ の第二変数を $S$ に替えても，
+幅 $w$ では長さ零の項から来る同じ $(H_j)_w$ が残る．
+従って $C\to S$ による
+\[
+            \Tor_{d-1}^P(C,C)_w\longrightarrow\Tor_{d-1}^P(C,S)_w
+\]
+は同型である．対角分解でこの射は右幅零の成分を取る．
+命題\ref{fd-derive}の対合でその成分を $\psi:V_t\to e_s C_{m+1}e_{t+1}$
+と書くと，サイクル条件は
+$\sum_\beta\psi(v_\beta)u_\beta=0$ が全ての
+$\sum_\beta v_\beta\otimes u_\beta\in R_t$ に対して成立することである．
+これは $e_t C_+$ の右加群としての定義関係を保つ条件である．
+境界は $v\mapsto bv$（$b\in B$）なので，
+$0\to e_t C_+\to e_t C\to e_t S\to0$ から左の同型を得る．
+
+任意の非零な類を表すサイクルから，命題\ref{fd-derive}のように
+二重導分を取る．劣指数増大の仮定と命題\ref{ti-rank}から，
+ある $L\in\mathcal L$ について全ての正の $d$ の倍数 $l$ で
+$\rank F_l(L)\le b_*$ である．
+$z\in L$，$f\in L^\vee$ を $f(z)=1$ となるように取り，
+\[
+        b_0=\sum_{b\in\mathcal B}f(U_bz)b,\qquad
+        \phi(x)=\psi_l(x)+b_0x\quad(x\in e_t C_l,\ l\ge1)
+\]
+とする．$\phi$ は元と同じ類を表す右加群射で，
+$\phi(x)=(f\otimes\operatorname{id})F_l(L)(z\otimes x)$ である．
+従って $\dim_k\phi(e_t C_l)\le b_*$ が $d$ の正の倍数で成り立つ．
+その間は $0\le i<d$ に対して
+$\phi(e_t C_{l+i})=\phi(e_t C_l)C_i$ を使えばよい．
+最初の $d-1$ 幅も有限次元なので，像の各幅の次元は有界である．
+この像は右イデアルだから $e_s J_{\mathrm r}$ に入る．
+$\phi(V_t)\ne0$ により，所要の幅の $y$ も得る．
+
+これで右のExtから中央への全射を得た．単射性は
+$C/J_{\mathrm r}$ の右socleが零であることから従う．
+実際，斉次元 $a$ が $aC_1\subseteq J_{\mathrm r}$ を満たせば，
+$aC_+$ は $aC_1$ の有限個の基底元で右から生成されるので，
+各幅の次元は有界である．従って $a\in J_{\mathrm r}$ である．
+\end{proof}
+
+特に，有効な係数体の上で，初回幅と二重導分が与えられたとき，
+単純組成因子を求めずに使える十分条件もある．正の $d$ の倍数の有限集合
+$D$ に対し，
+\[
+  \forall b\in B\quad \exists l\in D\quad
+  \rank\big(e_t C_l\longrightarrow e_s C_{m+l},\
+                       x\longmapsto\psi_l(x)+bx\big)>h_{m+1}
+\]
+ならば指数増大する．実際，任意の $L\in\mathcal L$ に対し上と同じ
+$z,f,b_0$ を取れば，$b=b_0$ で得られる $l$ が命題\ref{ti-rank}の条件を満たす．
+この検査は複素数体上で有限個の小行列式と量化消去で行える．
+条件を満たす $D$ の存在も，その最大幅の計算可能な上界も仮定しない．
+
+\subsubsection{半素環での両側への移行}
+
+\begin{lemma}[各幅の次元が有界な右イデアル]\label{ti-ideal}
+$C$ は非負次数付き，局所有限次元，一次生成の半素環とする．
+正幅の斉次元 $0\ne y\in J_{\mathrm r}$ に対し，両側イデアル $CyC$ の
+各幅の次元は有界である．さらに $C$ が素環ならば $C$ 自身の
+各幅の次元が有界である．
+\end{lemma}
+\begin{proof}
+非零な正幅の斉次元 $x$ に対し，$xC_n$ は全ての $n\ge0$ で非零である．
+ある幅で零なら一次生成性からそれ以降も零であり，$CxC$ の十分高い冪が
+零となって半素性に反する．そこで
+\[
+                 r(x)=\limsup_{n\to\infty}\dim_k xC_n
+\]
+と置くと，$yC$ の非零斉次元では正整数値を取る．その最小値を与える
+$a\in yC$ を取る．半素性から $aca\ne0$ となる斉次元 $c\in C$ がある．
+実際，$aCa=0$ なら $(CaC)^2=0$ である．
+
+$aC$ への $ac$ の左乗法を $T$ とする．核に非零斉次元 $u$ があれば，
+その核は $uC$ を含み，十分大きい全ての $n$ で $aC_n$ と非零に交わる．
+従って $\dim_k aca C_n\le\dim_k a C_n-1$ となり，
+$r(aca)<r(a)$ を得て矛盾する．よって $T$ は単射である．
+正の整数 $q=\deg(ac)$ の各剰余類で次元は非減少かつ有界だから，
+十分大きい $n$ で $T:aC_n\to aC_{n+q}$ は同型である．従って $aC$ は
+$k[T]$ 上で有限個の斉次元から生成される．
+
+$I=\operatorname{ann}_{\mathrm r}(aC)$ とする．これは斉次両側イデアルである．
+右乗法は $T$ と可換なので，$C/I$ の各幅の元は上の有限個の生成元上の
+右乗法の値だけで決まる．各値が属する $aC$ の幅別次元は有界だから，
+$C/I$ の各幅の次元は有界である．$C$ が素環なら $(CaC)I=0$ から
+$I=0$ となり，後半を得る．
+
+一般の半素環について前半を $r(y)$ に関する帰納法で示す．
+$G=\operatorname{ann}_{\mathrm r}I$ とする．$I(CaC)=0$ は
+$(I(CaC))^2=0$ と半素性から従うので，$CaC\subseteq G$ である．
+また $(I\cap G)^2=0$ より $I\cap G=0$ である．
+$\bar C=C/G$ も半素である．実際，両側イデアル $H$ が $H^2\subseteq G$ を
+満たせば $(I\cap H)^2\subseteq I\cap G=0$ となり，
+$IH=0$，すなわち $H\subseteq G$ を得る．
+
+$yC$ から $\bar y\bar C$ への写像の核は $aC$ を含むので，
+十分大きい全ての幅で非零である．従って $\bar y=0$ または
+$1\le r(\bar y)\le r(y)-1$ である．$r(y)=1$ なら前者であり，
+後者なら帰納法を適用できる．よって $\bar C\bar y\bar C$ の各幅の次元は有界である．
+次数を保つ単射 $C\hookrightarrow (C/I)\times\bar C$ を $CyC$ に制限すると，
+第一成分も第二成分も各幅の次元が有界であり，結論を得る．
+\end{proof}
+
+\begin{corollary}[経路の積を仮定しない初回の制約]\label{ti-prime}
+$Q_d$ の候補で $C$ が劣指数増大とする．
+$C$ が半素で各幅の次元が有界な非零斉次両側イデアルを持たない場合，
+または $C$ が素で $\dim_k C_n$ が非有界の場合，
+非Koszulならば初回幅の正の欠損は $d-3$ 以下である．
+特に $C$ が素で全幅の経路次元が標準値ならば，
+非Koszulの場合には $d\ge5$ が必要である．
+\end{corollary}
+\begin{proof}
+定理\ref{fd-top}で残る最大の欠損 $d-2$ は，
+定理\ref{ti-end}と補題\ref{ti-ideal}で排除される．
+経路次元が標準値ならば $\dim_k C_n$ は非有界で多項式増大し，
+初回幅ではEuler標数により正の欠損の両偶奇が必要である．
+\end{proof}
+
+素性は周期で折り畳んだ環に課している．幅別次元の非有界性は
+素性と別に使う条件である．また標準の経路次元だけから，
+各幅の次元が有界な非零両側イデアルの不存在は示していない．

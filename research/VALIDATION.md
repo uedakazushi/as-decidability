@@ -1,6 +1,13 @@
 # 検証範囲
 
-2026-12-15 / v0.96
+2026-12-15 / v0.97
+
+## 生成の再帰と一般の切断による障害
+
+- [ti-end〜ti-prime](../papers/sections/thin-ideal.tex) の左線型な自己準同型の有限次元性、組成列での三角化、指数増大を与える階数、半素環での帰納を点検した。[bep-delta、bep-algebra](../papers/sections/balanced-endpoints.tex) は $a\ge d-2>m$、$p+q\ge a$ の境界、$X_d,Y_d$ からの重複項とEuler標数を照合した。
+- [mr-data〜mr-critical](../papers/sections/module-recursion.tex) は移動量零、頂点ごとの関係、臨界濾過と可構成な被覆の有限化を点検した。[orc-invariant〜orc-main、orc-positive、orc-restrict](../papers/sections/ore-recursion.tex) では七点での重複度、多項式環上の零化イデアル、補空間の基底、錐での移動と作用の制限を照合した。低増大、両端の余核、生成の再帰と orc-main までの反例には独立のAIによる点検も用いた。[整数検算](../code/verify_endpoint_series.py) をルートで `python3 -B code/verify_endpoint_series.py` により実行し、超過の係数と境界を $3\le d\le200$、錐と cor-width の級数を $4\le d\le30$ の各幅 $2d$ まで確認した。計算の対象は数式である。全被覆、一様打切りの有効計算、形式証明、新規性の確定は未達。
+
+v0.97をルートの `latexmk papers/as-decidability.tex` で881頁に組版。PDFの4、444〜447、454〜462頁の表示、SyncTeXの生成と圧縮整合性、225 TeXファイル・1836ラベルの重複と参照、変更Markdownのローカルリンク先を確認した。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。既存の旧式フォント命令の警告は残る。
 
 ## 初回幅と区間の制限
 
