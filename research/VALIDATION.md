@@ -1,6 +1,14 @@
 # 検証範囲
 
-2026-12-15 / v0.104
+2026-12-15 / v0.105
+
+## 旗の極限と最高次の比較
+
+- [fl-main、fl-grade](../papers/sections/flag-limits.tex) で、対角Torの交叉、移動先の相対射影性、二次の像の次元の比較、最初の核と巡回部分加群の極位数を確認。[fl-product、fl-gap](../papers/sections/flag-products.tex) では二色の次元差、低い濾過の補正が縮約後に消えること、三次元への制限の微分、部分代数上の自由性、任意の巡回商の一次部分を点検した。点加群は集合として扱う。
+- [mt-main、mt-ci、mt-size、mt-pi](../papers/sections/matrix-transfer.tex) では末尾の全射性、部分転置の積順、双対の関係、Clifford自由加群の極小分解、無限小安定化、反復表示での行列恒等式を照合した。[mb-main、mb-uniform](../papers/sections/clifford-bounds.tex) では偶部分の作用、無限次元の最小最終次元、位置ごとの局所化と一般階数の区別を点検。De Laet の一次資料を確認した。以上の論理点検には他のAIによる独立検討を含む。専門家の査読、形式検証、比較先の全被覆は未了。
+- [検算](../code/verify_matrix_transfer.py) を NumPy 2.3.5 で `python3 -B code/verify_matrix_transfer.py` により実行した。$\mathbb F_{1009}$ 上の三変数8組で、幅三の交叉と幅四の消滅、16次の反交換行列、48次の一文字の同型、最高次での順逆の作用を検算した。$5\le n\le100$、$0\le a\le20$ で巡回商の範囲などの整数式も照合。一般次元の証明や最小の行列サイズの計算を代替しない。
+
+v0.105はルートで `latexmk papers/as-decidability.tex` により979頁に組版。PDFの4–5、521–526、582–587頁の表示、SyncTeX、259 TeXファイル・2010ラベルと参照、変更Markdownのローカルリンクを確認した。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。旧式フォント命令の警告は残る。
 
 ## 特異化する曲線と標点
 

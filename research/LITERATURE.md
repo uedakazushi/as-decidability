@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.104。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.105。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 二次式の階数と有界巡回商
+
+Kevin De Laet, *Character series and Sklyanin algebras at points of order 2*, [arXiv:1412.7001v2](https://arxiv.org/pdf/1412.7001v2) の Definition 3.1、§3.2 Proposition 3.4 とその直後を確認した。行列式が恒等的に零でない次数付きClifford代数でAS正則性を課した場合、中心部分環の射影点で階数 $r$ が奇数なら一つ、偶数なら二つの類があり、多重度は $2^{\lfloor(r-1)/2\rfloor}$。同所で Le Bruyn, *Central singularities of quantumspaces*, J. Algebra 177 (1995), 142–153, Proposition 9 に帰属する。後者の原文の照合は未了。ここで使う系では基点なしとBertiniから行列式は非零である。
+
+[mb-main、mb-uniform](../papers/sections/clifford-bounds.tex) はこの多重度公式の新規性を主張しない。任意の有界な有限生成右加群の整除性、初めの次数を含む巡回商の最小上界、全正則点を覆うための必要量と、[mt-main](../papers/sections/matrix-transfer.tex) の補助空間に必要な一般階数での整除性を別に示す。比較における二次関係の式は Manin の準同型代数と関係し、行列構成には通常のClifford表現を使う。最高次条件による双方向移送、[fl-gap](../papers/sections/flag-products.tex) の全ての巡回商に関する範囲、これらの組合せの先取性は未確定。可換二次完全交叉そのもののKoszul性とClifford表示は下記 CRV01、CV10 を参照。
 
 ## 捩りと閉包の比較
 

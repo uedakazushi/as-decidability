@@ -1,0 +1,170 @@
+% !TeX root = ../as-decidability.tex
+\subsection{動く旗の特殊化と巡回加群のgrade}
+\label{sec:flag-limits}
+
+$w\in Q_d$，$A=E(w)^!$ とし，スカラーの旗を扱う．
+$V_p$ は $A$ の位置 $p$ の文字，$R_p$ はその二次関係とする．
+$\mathcal F_d$ を，全位置で式\eqref{fr-move}を満たす旗の族がある点の集合とする．
+族に可構成性は課さない．この集合を含む閉集合を，右側の巡回加群に
+対する条件で正則性を判定できるように作る．その閉集合は
+命題\ref{bp-closed}の $P_1$ より一般に真に小さい．
+
+\subsubsection{二次の像が縮むことを許す対応}
+
+$W_{p,i}=E_{p,p+i}^*\subset V_p\otimes\cdots\otimes V_{p+i-1}$ は
+隣り合う二文字に関係を置いた部分空間の交叉である．
+完全旗 $F_\bullet$ の各段について
+\[
+ h_i=id-\binom i2,\qquad
+ \delta(F_i)=h_i-\dim(F_i V_{p+1})
+  =\dim\bigl(R_p\cap(F_i\otimes V_{p+1})\bigr)-\binom i2
+\]
+と置く．添字 $i$ は $F_i$ の次元を表す．初期条件を
+\begin{equation}\label{fl-initial}
+ \delta(F_i)\ge0,\qquad
+ W_{p,i}\cap(F_i\otimes V_{p+1}\otimes\cdots\otimes V_{p+i-1})\ne0
+                       \qquad(1\le i\le d)
+\end{equation}
+とする．次位置の旗 $F'_\bullet$ への第 $i$ 段の移動には
+\begin{equation}\label{fl-weak}
+         \dim\bigl(F_{i-1}V_{p+1}+F_i F'_{i-1}\bigr)\le h_{i-1}
+\end{equation}
+を課す．積は $A$ の幅二で取る．$\delta(F_{i-1})=0$ なら，これは
+$F_i F'_{i-1}\subset F_{i-1}V_{p+1}$，従って式\eqref{fr-move}である．
+
+全位置で式\eqref{fl-initial}から始め，各段で式\eqref{fl-weak}により
+次位置の現集合へ移れる旗だけを残す．段により次の旗は異なってよい．
+停止後に残る相対旗の集合を $X_p$ とし，本節と次節に限り
+\[
+\begin{aligned}
+ \mathcal T_d&=\{w\in Q_d:\ X_p(w)\ne\varnothing\ \text{が全位置で成立}\},\\
+ \mathcal B_d&=\{w\in\mathcal T_d:\ \text{ある }p,\ F_\bullet\in X_p(w),\
+                         i\ \text{で }\delta(F_i)>0\}
+\end{aligned}
+\]
+とする．
+
+\begin{theorem}[閉じた対応による旗の判定]\label{fl-main}
+この反復は $Q_d$ 全体で有限回で停止し，$\mathcal T_d,\mathcal B_d$ は
+$d$ から計算できる群不変な相対閉集合である．
+\[
+ \mathcal T_d\setminus\mathcal B_d\ \subseteq\
+ \mathcal F_d\ \subseteq\ \overline{\mathcal F_d}^{\,Q_d}
+          \ \subseteq\ \mathcal T_d\ \subseteq\ P_1,
+ \qquad \mathcal F_d\subseteq K_d .
+\]
+特に $Q_d\setminus\mathcal B_d$ 上では，任意の族による旗の存在域が
+有効な相対閉集合である．$\mathcal B_d$ の各点では
+式\eqref{fr-bound}も式\eqref{st-rank-cond}も破れる．
+\end{theorem}
+\begin{proof}
+式\eqref{fl-initial}は束の写像の階数で検査できる閉条件である．
+式\eqref{fl-weak}も，二つの積の元を合わせた行列の階数の上限である．
+従って相対射影的な旗多様体での閉条件と固有射の像だけで反復できる．
+命題\ref{fr-effective}と同じく，旗を残したまま全位置での連続二段の
+等号を検査すれば停止が分かる．二集合も閉条件の射影で得られる．
+位置ごとの基底変換は全ての検査を保つ．
+
+式\eqref{fr-move}を満たす族では系\ref{fr-binomial}から $\delta=0$ であり，
+第 $i$ 段の商 $M_i=e_pA/F_iA$ の対角 $\Tor_i$ は一次元である．
+この空間は式\eqref{fl-initial}の交叉である．実際，簡約bar複体の
+内部次数 $i$ の左端で，第一の乗法の核は先頭文字を $F_i$ に制限し，
+残りの乗法の核は隣接二文字を $R$ に制限する．各乗法の行先は
+異なる直和因子である．従ってこの族は全段で残る．逆に
+$\mathcal T_d\setminus\mathcal B_d$ では残った旗がそのまま
+式\eqref{fr-move}を満たす．正則性は系\ref{fr-binomial}による．
+
+最後の移動で $h_{d-1}=\dim e_p A_2-1$ だから
+$F_{d-1}V_{p+1}+V_p F'_{d-1}$ は幅二の全体にならない．
+二つの超平面を消す一次形式のテンソル積は $R_p$ を消す．
+実際，二文字の空間を二つの超平面による和で割った商は一次元で，
+さらに $R_p$ で割っても非零である．最後の移動を繰り返せば点加群を得る．
+
+式\eqref{fr-bound}は全ての $\delta$ を非正にする．
+式\eqref{st-rank-cond}の下では，初期条件だけで $\delta=0$ となる．
+実際，式\eqref{fl-initial}の交叉の非零元 $u_i$ の第一切断の台は
+$F_i$ 全体である．$i\ge2$ とし，$F_{i-1}$ を消し $F_i$ を消さない
+一次形式 $\lambda$ で先頭を縮約する．得られる $W_{p+1,i-1}$ の非零元の
+第一切断の台は
+\[
+     (\lambda\otimes1)\bigl(R_p\cap(F_i\otimes V_{p+1})\bigr)
+\]
+に含まれる．従ってこの像の次元は $i-1$ 以上である．これは
+$i-1+\delta(F_i)-\delta(F_{i-1})$ であり，
+$\delta(F_0)=\delta(F_d)=0$ より結論を得る．
+\end{proof}
+
+\subsubsection{正則な特殊点に残る障害}
+
+以下のgradeは右加群から $A$ への全内部次数の $\Ext$ が初めて
+非零になる次数である．有限階数の有限次数付き射影分解を持つ非零加群
+$U$ について，$g(U)$ はHilbert級数の $1$ における極位数とし，
+非零の多項式では零とする．
+
+\begin{theorem}[巡回加群のgradeによる特殊化]\label{fl-grade}
+$w\in\mathcal B_d\cap K_d$ とする．ある $1\le i\le d-1$ と，
+各々射影次元が $i-1$ 以下の有限表示加群に埋め込める
+二つの非零の次数付き巡回右加群 $U,U'$ があり，
+\[
+ \operatorname{grade}U,\ \operatorname{grade}U'\le i-1,\qquad
+ H_U(t)+H_{U'}(t)\ \le\ \frac{t}{(1-t)^{d-i+1}}
+\]
+となる．不等式は係数ごとに取る．特に $A$ が右次数付きcoherentなら，
+二つの少なくとも一方は有限表示で
+\[
+                        \operatorname{grade}U<d-g(U)
+\]
+を満たす（必要なら名前を入れ替える）．
+\end{theorem}
+\begin{proof}
+全位置の残った旗について，$i$ の昇順に調べる．
+$i-1$ まで全ての商 $M_j$ が長さ $j$ の線型分解を持ち，
+$H_{M_j}(t)=(1-t)^{j-d}$ であったとする．$j=0$ では正則性から成り立つ．
+幅二の次元を比べると $\delta(F_j)=0$ である．従って第 $i$ 段の
+残った移動は全て式\eqref{fr-move}の包含を満たし，$x\in F_i\setminus F_{i-1}$ を選んで
+\[
+      M'_{i-1}(-1)\longrightarrow M_{i-1}
+                    \longrightarrow M_i\longrightarrow0
+\]
+を得る．第一の写像は $1$ を $x$ の類に送る．全ての移動でこれが
+単射なら，級数の差と短完全列の $\Tor$ により帰納を進められる．
+$i=d$ では行先の正次数部分へ全射で，級数から単射でもある．
+全段を通れば $\delta=0$ となり仮定に反する．
+
+そこで最初に単射でない移動を取り，その像を $U$，核内の非零斉次元の
+生成する部分加群を $U'$ とする．像は次数一で非零で，二つの級数の
+上界は始域の級数から従う．いずれも長さ $i-1$ 以下の有限階数の
+射影分解を持つ加群 $M$ に埋め込まれる．もし $\Ext^r(U,A)=0$ が
+$r\le i-1$ で成り立てば，$M$ の分解に沿う次元移動で
+$\Hom(U,M)=0$ となる．$U'$ でも同様である．
+
+右次数付きcoherentなら二つは有限表示加群内の有限生成部分加群なので
+有限表示である．有限大域次元により有限階数の有限射影分解を持ち，
+各頂点射影の級数から，両級数は整数係数の分子を $(1-t)^d$ で割った形である．
+従って極位数はともに $d-i+1$ 以下で，同じ最高位に達すれば係数は
+正の整数である．上界の係数が一なので一方は $g\le d-i$ となる．
+\end{proof}
+
+\begin{corollary}[閉集合上の停止探索]\label{fl-recognize}
+有効可構成な群不変部分 $Y\subseteq\mathcal T_d$ において，
+$Y\cap\mathcal B_d$ の正則点で右次数付きcoherent性と
+有限表示の非零次数付き巡回右加群に対する
+$\operatorname{grade}U\ge d-g(U)$ が成り立つと仮定する．このとき
+\[
+          Y\cap K_d=Y\setminus\mathcal B_d=Y\cap U_{d,N}
+\]
+となる $N$ を計算でき，indexed同型類も有効に記述できる．
+\end{corollary}
+\begin{proof}
+定理\ref{fl-grade}が $Y\cap\mathcal B_d$ に正則点がないことを示す．
+その有限個の既約局所閉部分に補題\ref{cr-generic}を適用し，
+$Y\cap\mathcal B_d\cap U_{d,N}$ の空性を順に調べれば停止する．
+残りは定理\ref{fl-main}と系\ref{oc-as-parameters}による．
+\end{proof}
+
+特に $Y=\mathcal T_d$ で使う場合でも，あらかじめ旗の族を
+パラメータ付けしたり，一般点における旗を指定したりする必要はない．
+ただし $\mathcal T_d=\overline{\mathcal F_d}^{\,Q_d}$ は示していない．
+定理\ref{fl-main}の二つの階数条件はいずれも単独で
+$\mathcal B_d$ を避ける十分条件である．系\ref{fl-recognize}の
+加群論の仮定の全正則点での成立も，その有限判定も未証明である．

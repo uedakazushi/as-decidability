@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.104}
+\date{2026年12月15日\quad v0.105}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -291,6 +291,11 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 級数と移動量だけで任意の分解の木を有界にすることはできない
 （系\ref{ub-root}）．
 動く旗に沿う右完全列の単射性は三次で認識できる（定理\ref{fr-cubic}）．
+スカラーの旗の極限を含む閉集合を有効に計算し，残る正則点の問題を
+巡回加群のgradeと右次数付きcoherent性に帰着する
+（定理\ref{fl-main}，\ref{fl-grade}）．
+全ての $d\ge6$ で，各増大次元に所定の線型巡回商を持っても
+この閉集合に入らない正則点がある（定理\ref{fl-gap}）．
 奇数 $m\ge3$，$d=m^2$ で行列の旗がスカラーの旗より真に広い範囲を認識し，
 その最小の段差と有界巡回商の最小上界はともに $m$ となる例がある．
 この族の与える既約成分では，多安定点を決定し，境界を含む全候補を
@@ -299,6 +304,12 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 アーベル群による捩りの軌道和の閉包でも有限認識ができる．
 任意の認識域には一回の捩りを同じ判定次数で加えられる
 （定理\ref{fta-all}，\ref{tu-all}）．
+最高次直線の間の行列係数による比較も全ての有限bar判定を保つ．
+この方法は可換二次完全交叉の双対全体を多項式環に結び，
+一回のアーベル群による捩りで有限個の同型類にしか届かない点からも
+正次元の族に届く（定理\ref{mt-main}，\ref{mt-ci}，系\ref{mt-size}）．
+さらに全正則点を覆う有界巡回商の上界には
+$2^{d/2-O(\sqrt d)}$ が必要となる（系\ref{mb-uniform}）．
 また全候補の軌道関係の閉包で両端の有限bar条件から
 不変式を比較する一様な幅を与える（定理\ref{psep-main}）．
 また三次判定を使い，任意の互いに素な $n>k\ge1$，複素楕円曲線 $C$，
@@ -1832,6 +1843,8 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \end{enumerate}
 
 \input{sections/flag-recognition}
+\input{sections/flag-limits}
+\input{sections/flag-products}
 \input{sections/fo-theta}
 \input{sections/fo-general}
 \input{sections/fo-pairing}
@@ -1854,6 +1867,8 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/flag-specialization}
 \input{sections/flag-abelian}
 \input{sections/twist-universal}
+\input{sections/matrix-transfer}
+\input{sections/clifford-bounds}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}
