@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.121
+2026-12-15 / v0.122
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -95,6 +95,7 @@
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
 | 初回の上端での積 | [tpw-product、tpw-growth、tpw-five](sections/top-products.tex) | 両側で定義域を変えた飽和による積の非消滅。五次元の有限比較で片側第四段以上の仮定を除く |
 | 初回幅の上界 | [fct-main、fct-survive、fct-four、fct-local、fct-expand、fct-chart](sections/fraction-cutoff.tex) | 分数環内の量子多項式変数と両側切断。劣指数増大と積の条件、六以上で初回に上端が現れない場合が残る |
+| 分数斜体と対角複体 | [ffr-main、ffr-recognize、ffr-finite、ffr-chart、ffr-weyl](sections/filtered-fractions.tex) | 重み付きの補正、有限拡大の上界、双対による増分の維持。左右の飽和と局所化後の消滅の条件を区別する。 |
 | 初回幅からの有効な比較 | [fp-square、fp-cycle、fp-drop、fp-long、fp-height、fp-test、fp-semi](sections/finite-propagation.tex) | 有限幅での二段の比較と二つの厚みの間での捩れ指数の降下。曲線の次数を入力する[整数計算](../code/finite_propagation.py)。 |
 | 経路と欠損の増大 | [fp-growth、fp-low、fp-four、fp-five](sections/finite-propagation.tex) | 経路次元の増加による高い列の増大。初回の上端での乗法の単射、四次元の有限切断と五次元のBetti数。 |
 | 欠損の列を指定した判定 | [ri-interval、ri-five、ri-search](sections/rank-intersection.tex) | 係数環上の自己Torと高い欠損の制御。正則部分の計算が別にある場合の検査幅探索。 |

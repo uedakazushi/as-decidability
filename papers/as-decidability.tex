@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.121}
+\date{2026年12月15日\quad v0.122}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -292,6 +292,10 @@ $d$ 変数量子多項式環が入り，各変数の式の長さが $L$ 以下�
 初回に欠損 $d-3$ が現れる場合の初回幅を $d,L$ から計算した上界で抑える．
 分数環での対角複体から得た独立な積の個数と，初回未満の複体を
 両側から入れて得る上界を比較する（定理\ref{fct-main}）．
+分数の交換式には低い重みの補正を許せる．標準次元の有限区間から
+斜体の拡大次数を抑え，対角複体の双対により，飽和と局所化での
+消滅の下で初回のより低い段にも上界を延ばす
+（補題\ref{ffr-finite}，定理\ref{ffr-main}）．
 分数環の条件の自動成立や全候補での初回幅の上界は未解決である．
 
 別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
@@ -1891,6 +1895,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/finite-propagation}
 \input{sections/top-products}
 \input{sections/fraction-cutoff}
+\input{sections/filtered-fractions}
 \input{sections/bar-retract}
 \input{sections/first-extension}
 \input{sections/retained-cuts}
