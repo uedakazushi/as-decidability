@@ -1,0 +1,333 @@
+% !TeX root = ../fo-domains.tex
+\subsection{動く旗の部分商と幾何学的商で検出できる正則元}
+\label{sec:fo-critical}
+
+$A=Q_{n,k}(C,\tau)$ とし，定理\ref{fot-split}の記号を用いる．
+元が正則であるとは左右の乗法がともに単射であることをいう．
+$T=n\tau\in\Lambda$ なら $A$ は多項式環の次数付き自己同型による捩りだから，
+両側Noether整域である\cite[Cor.~5.2]{CKS18}．
+実際，\cite[\S4.1]{CKS18}の積 $x*y=\varphi^{\deg y}(x)y$ に対し，
+次数 $j$ で $\varphi^{-j}$ を施すと右捩りの積
+$x\star y=x\varphi^{-\deg x}(y)$ に移る．右捩りでは
+次数付き右イデアルの束は変わらず，非零斉次元同士の積は非零のままである．
+左側には反対環の記述\cite[Prop.~3.22]{CKS18}を使えばよい．
+以下，断らない限り $T\notin\Lambda$ とする．
+
+\subsubsection{小さい代数による部分商の記述}
+
+二つの子の代数を $D=A_-$，$B=A_+$ と書く．
+一文字の子は一変数多項式環である．各 $a\in\kk$ に対して
+\[
+ \iota_{a,p}\colon D_p\longrightarrow A_p,\qquad
+ \pi_{a,q}\colon A_q\longrightarrow B_q
+\]
+をそれぞれ $I_a,I_{s(a)},\ldots,I_{s^{p-1}(a)}$ と
+$P_a,P_{t(a)},\ldots,P_{t^{q-1}(a)}$ のテンソル積から誘導する．
+次数零では恒等写像とする．これは \eqref{fot-parts} により定義でき，
+$\pi_{a,q}$ は全射である．積について
+\begin{equation}\label{focrit-products}
+ \iota_{a,p+r}(uv)=\iota_{a,p}(u)\iota_{s^p(a),r}(v),\qquad
+ \pi_{a,q+r}(xy)=\pi_{a,q}(x)\pi_{t^q(a),r}(y)
+\end{equation}
+となる．ここで各因子の次数は右辺の添字で指定した．
+
+$B$ の非負次数付き右加群 $U$ に対し，次数付きベクトル空間を変えず，
+$u\in U_q$ に $x\in A_r$ を $u\pi_{t^q(a),r}(x)$ で作用させた
+右 $A$ 加群を $T_a(U)$ と書く．結合則は \eqref{focrit-products} である．
+$\pi_{b,r}$ が全ての $b,r$ で全射だから，$U$ と $T_a(U)$ の
+次数付き部分加群は全く同じである．
+
+補題\ref{foge-flags}の旗の項 $Z$ に対して $M(A,Z)=A/ZA$ と置く．
+\[
+ H_a^{[p]}=H_a H_{s(a)}\cdots H_{s^{p-1}(a)}=\im\iota_{a,p},
+ \qquad H_a^{[0]}=\kk .
+\]
+ここで部分空間の積には積の線型包を取る．
+
+\begin{proposition}[旗の上下の部分商]\label{focrit-filtration}
+$Z_\pm$ をそれぞれの子の旗の項とする．
+\begin{enumerate}
+\item $Z=P_a^{-1}Z_+$ なら
+\[
+                  M(A,Z)\simeq T_a(M(B,Z_+)).
+\]
+特に $\ker\pi_{a,q}=H_a A_{q-1}$ である．
+\item $Z=I_a Z_-$ なら $M=M(A,Z)$ に右部分加群による下降濾過
+\[
+        (F_a^p M)_m=(H_a^{[p]}A_{m-p}+ZA_{m-1})/ZA_{m-1}
+\]
+があり，次の次数付き右加群の同型がある．
+\begin{equation}\label{focrit-layers}
+ F_a^p M/F_a^{p+1}M
+   \simeq M(D,Z_-)_p\otimes_\kk T_{s^p(a)}(B)(-p).
+\end{equation}
+ここで第一因子は次数零に置く．特に全ての $\iota_{a,p}$ は単射である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一の全射は \eqref{focrit-products} から従い，両辺のHilbert級数は
+定理\ref{foge-koszul}の級数公式により $(1-z)^{\dim Z_+-k}$ で等しい．
+$Z_+=0$ とすれば核の式を得る．負次数成分は零とする．
+
+第二の場合，$m=p+q$ とし，右辺から左辺へ
+$u\otimes v$ を $\iota_{a,p}(\widetilde u)\widetilde v$ の類に送る．
+$\widetilde u\in D_p$ は $u$ の持ち上げ，
+$\pi_{s^p(a),q}(\widetilde v)=v$ とする．
+第一の持ち上げの差の寄与は \eqref{focrit-products} から $ZA$ に入り，
+第二の差は $H_{s^p(a)}A_{q-1}$ に入るので次の濾過項に消える．
+この写像は明らかに全射で，\eqref{focrit-products} により右加群の射である．
+各次数で濾過の長さは有限である．右辺の級数を $p$ について加えると
+\[
+       (1-z)^{\dim Z_--(n-k)}(1-z)^{-k}=(1-z)^{\dim Z-n}
+\]
+となり，左辺の和と等しいから各射は同型である．最後は $Z_-=0$，
+$q=0$ とすればよい．
+\end{proof}
+
+\begin{corollary}\label{focrit-left-sub}
+$u\in D_r$ による左乗法が単射ならば
+$\iota_{a,r}(u)$ による $A$ 上の左乗法も単射である．
+\end{corollary}
+\begin{proof}
+$F_{s^r(a)}^p A$ を $F_a^{r+p} A$ に移すこの乗法は，
+\eqref{focrit-layers} で第一因子には $u$ による左乗法，
+第二因子には恒等写像を誘導する．各次数で濾過は有限なので従う．
+\end{proof}
+
+\subsubsection{幾何学的商と零因子}
+
+$\boldsymbol{1}=(1,\ldots,1)^{\mathsf T}$，
+$\delta=(K+L)\tau-T\boldsymbol{1}$ と置く．文字を $\Theta(M,0)$ の元と見て
+\begin{equation}\label{focrit-phi}
+ \Phi_r(f_1\cdots f_r)(y)=
+        \prod_{j=0}^{r-1} f_{j+1}(y+j\delta)
+\end{equation}
+とする．これは \cite[\S3.1.4，Cor.~3.6]{CKSGeom} の写像を
+普遍被覆上の関数で書いたものである．ここで
+\cite[\S5.2]{CKSChar}の定数ベクトル $c_*=(n_i/2)_i\bmod\Lambda^g$
+への変更は，代表元を固定して
+$f(y)\mapsto f(y-M^{-1}c_*)$ で行える．
+\cite[(5-5)]{CKSChar}よりこの写像は二つの標準作用を絡め，
+従って基底を共通のスカラーを除いて移す．この平行移動は
+$\delta$ による移動と可換である．また，\eqref{fot-operator} で
+$z=y-T\boldsymbol{1}$ とすれば全ての係数が零になるので，
+二次関係は $(y,y+\delta)$ で消える．よって $\Phi_r$ は $A_r$ 上に定まり，
+\[
+        \Phi_{r+l}(xy)(y')=\Phi_r(x)(y')\,\Phi_l(y)(y'+r\delta)
+\]
+である．従って $J=\bigoplus_r\ker\Phi_r$ は両側イデアルで $A/J$ は整域である．
+ここでは切断環全体への全射性を使わない．
+
+\begin{theorem}[幾何学的商の外での正則性]\label{focrit-regular}
+$\Phi_r(x)\ne0$ である全ての斉次元 $x\in A_r$ は正則である．
+特に任意の $n,k,C,\tau$ について非零一次斉次元は全て正則である．
+\end{theorem}
+\begin{proof}
+$n$ に関する帰納法で，まず右乗法を扱う．一文字の端では明らかである．
+$g=1$ の場合は $B$ は一変数多項式環で，$\pi_{a,r}(x)$ の係数は
+$\Phi_r(x)(a)$ である．$g\ge2$ では子 $B$ に対応する写像を
+$\Phi_r^+$，移動量を $\delta_+$ とする．定理\ref{fot-split}の証明の
+$N,d(a)$ を用いれば
+\[
+ \delta_1=t(a)-a,\qquad
+ \delta_+=\delta^\circ+d(t(a))-d(a),\qquad
+ \Phi_r^+(\pi_{a,r}x)(w)=\Phi_r(x)(a,w-d(a)).
+\]
+実際，$NK^\circ=ke_1$，$NL^\circ=ne_{g-1}+e_1$，
+$d(a)=-aN^{-1}e_1$ から第二式が従い，$P_a$ の式を各文字に使えば
+第三式を得る．従っていずれの場合にも，$a$ の稠密な解析的開集合で
+$\pi_{a,r}(x)$ による $B$ 上の右乗法は単射である．ここで開集合は
+$\Phi_r(x)$ が非零になる一点の第一座標以外を固定しても取れる．
+
+$0\ne y\in A_m$ を取る．全ての $0\le p\le m$ について
+$t^{m-p}s^p(a)$ がこの開集合に入るように $a$ を選ぶ．
+$y\in F_a^p A$ となる最大の $p$ を取ると，
+\eqref{focrit-layers} で $y$ の類は $D_p\otimes B_{m-p}$ の非零元である．
+$x$ による右乗法はこの部分商では第二因子に
+$\pi_{t^{m-p}s^p(a),r}(x)$ を右から掛けるから $yx\ne0$ を得る．
+
+\cite[Prop.~3.22]{CKS18}により同一の文字を用いて
+$A^{\mathrm{op}}=Q_{n,k}(C,-\tau)$ である．語の順を反転すると
+\[
+ \Phi_{r,-\tau}(x^{\mathrm{op}})(y)=\Phi_{r,\tau}(x)(y-(r-1)\delta)
+\]
+だから，反対環への適用で左乗法も単射となる．最後は $\Phi_1$ が単射であり，
+$T\in\Lambda$ は既に扱ったことによる．
+\end{proof}
+
+\begin{corollary}[主イデアルの増大]\label{focrit-growth}
+全てのパラメータについて，$0\ne y\in A$ と $q\ge0$ に対し
+\[
+       \dim y A_q,\ \dim A_q y\ \ge \binom{q+g}{g}
+\]
+となる．従って任意の非零片側イデアルはGK次元が少なくとも $g+1$ である．
+$n=2k+1$ ならさらに，非零二次斉次元も全て正則である．
+\end{corollary}
+\begin{proof}
+$T\in\Lambda$ では整域性と $g\le n-1$ による．
+他の場合には乗法の核は $\ker\Phi_q$ に含まれる．
+一次の切断による $C^g$ からの射は有限群による商と閉埋め込みの合成である
+\cite[Thm.~3.2]{CKSGeom}．従って標数零では一般点で微分の階数が $g$ である．
+$y_0+j\delta$ が $0\le j<q$ について全てこの条件を満たすように
+$y_0\in\kk^g$ を取る．各点で定数項が一の切断と，定数項が零で
+一次項がそれぞれ局所座標 $u_1,\ldots,u_g$ となる $g$ 個の切断を選べる．
+局所座標には平行移動で同一視した被覆の座標を使う．
+\eqref{focrit-phi} の積の最低次項として，次数 $q$ 以下の全ての単項式が
+得られる．各単項式につき一つの積を取れば線型独立であり，下界を得る．
+各片側イデアルは非零元で生成される巡回加群を含み，
+その次数 $q$ 以下の増大の下界には $y$ の最高次成分に対して
+上の不等式を加えればよい．
+
+$n=2k+1$，$k\ge2$ では \cite[Thm.~7.5，Cor.~7.6，補題7.7の証明]{CKSGeom}
+から，$\Phi_2$ の像は対称積上の切断空間を引き戻したもので，
+次元は $(2k+1)(k+1)=\dim A_2$ である．被覆への引き戻しは単射であり，
+ここで使うのは切断環の一次生成と切断次元公式だけである．
+$k=1$，$n=3$ でも平面三次曲線上の次数三の線束 $L$ と
+平行移動による引き戻し $L'$ の積写像は全射である．
+実際，$L\not\simeq L'$ なら $L$ の基点のない二次元線型系を取り，
+評価列を $L'$ で捩ると $H^1(L'\otimes L^{-1})=0$ である．
+$L\simeq L'$ なら平面三次曲線は二次式上にない．
+従ってこの場合も像の次元は六となる．
+\end{proof}
+
+\subsubsection{線型加群の臨界性と濾過の限界}
+
+有限生成加群が臨界であるとは，零でなく，任意の非零部分加群による
+商でGK次元が真に下がることとする．次数付き有限生成加群では
+臨界性とNoether性はいずれも次数付き部分加群で判定できる．
+実際，次数による増大濾過を使えば任意の部分加群の最高次項のなす
+部分加群が得られる．その有限個の斉次生成元を持ち上げれば，次数を
+下げる帰納法によりもとの部分加群も生成される．また商の誘導濾過の
+随伴次数加群は最高次項による商であり，誘導濾過と斉次生成元の像による
+増大濾過とは有界な添字のずれを除いて互いを含む．
+
+\begin{proposition}\label{focrit-critical}
+次が成り立つ．
+\begin{enumerate}
+\item $M(A,P_a^{-1}Z_+)$ の臨界性，Noether性はそれぞれ
+$M(B,Z_+)$ の同じ性質と同値である．特に $A/H_a A$ が臨界であることと
+$B$ が整域であることは同値である．
+\item $M=M(A,I_a Z_-)$ とする．$B$ が右Noetherなら各 $M/F_a^p M$
+の全ての部分加群は有限生成である．$B$ が整域なら $M$ の任意の非零部分加群は
+GK次元が少なくとも $k$ である．
+\item $k\mid n-1$ なら $B$ は多項式環である．このとき $H_a$ 以上の旗の項に
+対応する商は全て臨界かつNoetherであり，第二項の両方の結論も成立する．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一の主張は命題\ref{focrit-filtration}と $T_a$ が次数付き部分加群と
+その商の増大を保つことによる．$B$ が整域なら任意の次数 $r$ の非零斉次元
+$b$ について $B/bB$ の級数は $(1-z^r)(1-z)^{-k}$ だから $B$ は臨界である．
+逆に $B$ が臨界で $b$ が非零斉次元を右零化元に持つと仮定する．
+$B/bB$ と $B/\operatorname{Ann}_r(b)$ のGK次元はいずれも $k$ より小さい．
+後者は次数移動を除いて $bB$ に等しく，各次数で次元を加えても
+$B$ の増大が得られない．一般の零因子は最高次項に移せばよい．
+
+第二の有限生成性は \eqref{focrit-layers} の有限回の拡大から従う．
+斉次元 $0\ne v\in M$ の最後の非零の類をこの式の第二因子の一つに射影すれば，
+その生成する右加群は $B$ の非零主右イデアルを $T_{s^p(a)}$ で移したものとなる．
+$B$ が整域ならそのGK次元は $k$ である．非斉次元には最高次項で同じ下界を使う．
+最後に $k>1$ で $k\mid n-1$ なら $k_+=k-1$ であり
+\cite[Prop.~5.5]{CKS18}を使える．一次部分空間による多項式環の商は
+再び多項式環だから結論を得る．$k=1$ でも同様である．
+\end{proof}
+
+\begin{proposition}[全ての位置で交わした濾過]\label{focrit-intersection}
+$\mathfrak a_p=\bigcap_{a\in\kk}F_a^p A$ と置く．これらは斉次両側イデアルで
+\[
+ \mathfrak a_p\mathfrak a_u\subseteq\mathfrak a_{p+u},\qquad
+ \bigcap_{p\ge0}\mathfrak a_p=0,\qquad \mathfrak a_1\subseteq J .
+\]
+$k\mid n-1$ なら $\mathfrak a_1=J$ である．
+\end{proposition}
+\begin{proof}
+\eqref{fot-mixed} から $V H_{t(a)}\subseteq H_a V$ である．
+定理\ref{foge-rank}の二つの交叉をそれぞれ $s^{-1}t(a)$ と $a$ で使うと
+両辺の次元は $n(n-k)-\binom{n-k}{2}$ で等しい．
+$s,t$ は可換なので反復により $A_q H_{t^q(a)}^{[u]}=H_a^{[u]} A_q$ を得る．従って
+\[
+      (F_a^p A)_{p+q}\,(F_{s^p t^q(a)}^u A)_{u+v}
+                      =(F_a^{p+u} A)_{p+q+u+v}.
+\]
+全ての $a$ での所属条件を課せば積の包含が従う．$p=0$ または $u=0$ とすれば
+両側性も従い，分離性は各次数で濾過が有限なことによる．
+$\mathfrak a_1$ は全ての $\pi_{a,q}$ の次数ごとの共通核であるから，
+定理\ref{focrit-regular}の証明の評価式により $J$ に含まれる．
+$k\mid n-1$ なら子の幾何学的商は忠実である．実際 $k>1$ では
+\cite[Cor.~3.8の証明]{CKSGeom}の通り，像は $\mathbb P^{k-1}$ 全体で移動量は零である．
+$k=1$ なら単なる一点での評価であり，いずれも逆包含が従う．
+\end{proof}
+
+\begin{remark}
+直前の積の等号から各 $F_a$ の部分商上の積を作るには，第一因子を
+$F_a^{p+1}$ だけ変更するとき第二因子の位置が $T$ だけ変わることが問題になる．
+例えば $n=3$，$k=1$ で $p=v=0$，$q=u=1$ とする．
+$H_a H_{t(a)}\subseteq H_a H_{s(a)}$ であれば，$H_a\otimes V$ 上の積の核は
+$H_a\otimes H_{s(a)}$ に入るので $H_{t(a)}\subseteq H_{s(a)}$ となる．
+しかし次数三の線束は異なる二点を分離し，$T\notin\Lambda$ だからこれは成立しない．
+従って \eqref{focrit-layers} の両因子の整域性からの単純な帰納はできない．
+また各 $M/F_a^p M$ のNoether性から無限濾過を持つ $M$ のNoether性はまだ従わない．
+\end{remark}
+
+\subsubsection{全域での整域性に残る条件}
+
+\begin{proposition}\label{focrit-exceptions}
+$C,n,k$ を固定する．非零斉次元同士の積が零になるパラメータの集合は，
+二つの次数を指定すれば有限である．特に高々可算個の例外を除き $A$ は整域である．
+さらに任意の $\tau$ に対し，$A$ が右Noetherなら $A$ は整域である．
+\end{proposition}
+\begin{proof}
+関係空間は $C$ 上の部分束であり，その各次数でのイデアル成分は
+関係を各位置に入れる束写像の像である．定理\ref{foge-koszul}の次元公式により
+これらは一定階数だから，各 $A_m$ はベクトル束のファイバーになる．
+二つの次数を $r,l$ とし，対応する二つの射影束の $C$ 上の積で，
+乗法が零となる閉部分集合を取る．固有性により $C$ での像は閉であり，
+可換多項式環となる $\tau=0$ を含まない．従って有限である．
+最高次項を取れば第二の主張も従う．
+
+右Noether性があれば \cite[Prop.~3.22]{CKS18} の反自己同型により左Noetherでもある．
+従って両側Noether性を仮定するChen--Liuの定理
+\cite[Def.~2.1，Thm.~1.2]{ChenLiu26}がAS正則性から適用できる．
+\end{proof}
+
+\begin{remark}[Chen--Liuの還元での両側有限性]\label{focrit-chen}
+\cite{ChenLiu26}の第2版で用いられる局所化を本件に即して確認する．
+両側Noether性の下では平衡双対化複体は可逆双加群を用いて
+$\omega_A[n]$ と書ける．斉次素イデアル $\mathfrak p$ に対し
+$S=A/\mathfrak p$，$Q=Q(S)$ をその古典商環とする．
+有限射の双対性\cite[Thm.~4.16，Cor.~6.7]{YZ99}と
+素環の局所化\cite[Lemmas~4.1，4.8，補題6.3の証明]{YZ06}から
+$\Ext_A^j(S,\omega_A)\otimes_S Q$ はただ一つの非負次数 $\zeta$ でのみ非零で，
+その値は可逆 $Q$ 双加群 $\omega_Q$ を制限したものである．
+ここで $S$ の有限階数の次数付き自由分解を使えば次数を忘れても
+$\Ext$ の計算は保たれ，$A\to S$ は全射なので右 $S$ 作用も保たれる．
+有限生成右加群 $U$ の有限射影分解をこの局所化した双対複体に
+テンソルすると，一行だけのスペクトル系列から
+\[
+ \Tor_i^A(U,Q)\simeq
+       \Ext_A^{\zeta-i}(S,U\otimes_A\omega_A)\otimes_S\omega_Q^{-1}
+\]
+となる\cite[Lemmas~3.3--3.4]{ChenLiu26}．
+従って $\zeta=0$ なら左 $A$ 加群 $Q$ は平坦である．
+任意の右加群には有限生成部分加群の帰納極限を使える．
+
+非零の斉次両側イデアル $I$ で $I^2=0$ となるものがあれば，
+$0\ne N\subseteq I$ なる斉次部分双加群の中で
+$\mathfrak p=\operatorname{Ann}_r N$ が極大となるものを選ぶ．
+$N\mathfrak b\ne0$ となる斉次両側イデアル $\mathfrak b$ について
+$\operatorname{Ann}_r(N\mathfrak b)=\mathfrak p$ なので $\mathfrak p$ は斉次素である．
+商で最高次項を取れば通常の素性も従う．$N$ の有限個の左生成元による
+$S\hookrightarrow N^{\oplus h}$ から $N\otimes_S Q\ne0$ である．
+従って $\Hom_A(S,A)\otimes_S Q\ne0$ であり，$\omega_A$ は右生成加群なので
+$\Hom_A(S,\omega_A)\otimes_S Q\ne0$ でもある．すると $\zeta=0$ だから
+$N\subseteq A$ を $Q$ とテンソルしても単射であるが，$N\subseteq I\subseteq\mathfrak p$
+のため像は零となり矛盾する\cite[Lemma~3.5，Prop.~3.6]{ChenLiu26}．
+非斉次の平方零イデアルでも最高次項から斉次のものが得られるので $A$ は半素である．
+
+ここからは半単純Artin環 $Q(A)$ への平坦な局所化だけで足りる．
+非零斉次元 $b$ に対して $bA$ の有限階数の有限次数付き自由分解から，
+$bQ(A)$ の右加群としての組成長は $Q(A)$ の組成長の正の整数倍となる．
+従って $bQ(A)=Q(A)$ で，$b$ はこの環の単元である．これが整域性を与える．
+この議論では部分双加群の左有限生成性と右零化イデアルの昇鎖条件の双方を使う．
+AS正則性やCalabi--Yau性だけではこれらの条件は得られていない．
+\end{remark}

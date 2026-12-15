@@ -1,0 +1,377 @@
+% !TeX root = ../fo-domains.tex
+\subsection{対称積の場合の全パラメータでの整域性}
+\label{sec:fo-symmetric-domain}
+
+\begin{theorem}\label{fosd-main}
+複素楕円曲線 $C$，$k\ge2$，$n=2k+1$ とする．
+全ての $\tau\in C$ について $Q_{n,k}(C,\tau)$ は整域である．
+\end{theorem}
+
+
+$k^{-1}\equiv n-2\pmod n$ なので，\cite[Prop.~3.21]{CKS18}により
+$Q_{n,n-2}(C,\tau)$ にも同じ結論が従う．
+以下では第\ref{sec:fo-flags}節の対称積の表示を使う．
+$\tau$ の位数には制限を課さない．証明の要点は，一つのファイバーでの
+濾過の部分商に積を入れる代わりに，隣り合う二つの濾過の間の写像の核を計算し，
+その核に属する元を掛けることである．以下 $T=n\tau$ は $C$ 上の点を表す．
+$T$ が捩れ点のときは
+この核に余分な項が現れる．それらにも積の公式がある．
+
+\subsubsection{各位置での束と濾過}
+
+$X=S^k C$，$\pi:X\to C$ を和写像，$\sigma$ を各点に $\tau$ を加える
+自己同型とする．\eqref{fof-rank}と定理\ref{foge-rank}により
+$A=Q_{n,k}(C,\tau)$ は全点でグラフの二次代数である．
+$G=\pi_*L$ は階数 $k$，次数 $2k+1$ の半安定束で，
+$\sigma^*L\simeq L\otimes\pi^*P$，$P\in\operatorname{Pic}^0(C)$ は
+$-T$ に対応する．従って第 $i$ 位置の文字を $(\sigma^i)^*$ によって
+\[
+       V_i=H^0(C,G\otimes P^i)
+\]
+と同一視できる．各 $i$ で二次関係は
+\[
+ V_i\otimes V_{i+1}\longrightarrow
+ H^0(C,(\operatorname{Sym}^2 G)\otimes P^{2i+1})
+\]
+の核である．実際，グラフ上での積を $(\sigma^i)^*$ で引き戻したものである．
+特に隣接二文字の積の等号を示すには，この束の切断として比較すればよい．
+位置 $i$ から $m-1$ までの語の空間を二次関係で割ったものを $A[i,m)$ と書く．
+これは $A_{m-i}$ と同一視され，隣接区間の連結は $A$ の積を与える．
+
+$p\in C$ を選び，整数 $a,b$ に対して
+\[
+ U_a=G(-p)\otimes P^a,\qquad W_a=H^0(C,U_a),\qquad p_b=p-bT
+\]
+と置く．$\ell_b$ は $\mathcal O_C(p_b)$ の非零切断とする．
+$V_i=H^0(C,U_a(p_{i-a}))$ である．以下，直線束の同一視および
+一次元空間の基底に由来する非零スカラーは適宜省略する．
+$0\le r\le m-i$ に対し
+\[
+ F_a^r[i,m)=
+    (\ell_{i-a}W_a)(\ell_{i+1-a}W_a)\cdots
+    (\ell_{i+r-1-a}W_a) A[i+r,m)
+\]
+とし，区間の長さを超えた濾過項を零とする．$p$ への依存は省略した．
+最初の $r$ 文字の積は $W_a$ について対称である．実際，
+隣り合う二因子を交換しても，直線束の因子を除くと同じ対称積切断を与える．
+
+\begin{lemma}\label{fosd-layer}
+$G_a^r[i,m)=F_a^r[i,m)/F_a^{r+1}[i,m)$ とすると
+\begin{equation}\label{fosd-sym}
+ G_a^r[i,m)\simeq
+ \operatorname{Sym}^r W_a\otimes
+ \operatorname{Sym}^{m-i-r}(U_a)_{p_{i+r-a}} .
+\end{equation}
+左辺の代表元を最初の $r$ 文字と残りに分け，残りを全て
+$p_{i+r-a}$ で評価して右辺を得る．また
+\begin{equation}\label{fosd-step}
+    V_i F_{a+1}^r[i+1,m)=F_a^r[i,m)\qquad(0\le r<m-i).
+\end{equation}
+従って包含 $F_{a+1}^r[i,m)\subseteq F_a^{r-1}[i,m)$ は
+$r\ge1$ について写像
+\[
+       d_a^r:G_{a+1}^r[i,m)\longrightarrow G_a^{r-1}[i,m)
+\]
+を誘導する．この両辺の第二因子の評価点は同じである．
+\end{lemma}
+\begin{proof}
+$V_i$ で点 $b$ において消える部分空間を $H_i(b)$ と書く．
+補題\ref{fof-quadratic}の射影の式を $(\sigma^i)^*$ で移すと
+$V_i H_{i+1}(b)\subseteq H_i(b)V_{i+1}$ を得る．
+両辺の次元は交叉の式により等しい．これを反復すれば
+\eqref{fosd-step} となる．同じ射影の式より $j<m$ のとき $A[j,m)$ を
+$H_j(b)A[j+1,m)$ で割ると，全ての文字を $b$ で評価した対称冪になる．
+実際，どの位置で $b$ において消えてもこの右イデアルに入り，
+二次関係の両因子の評価は交代テンソル全体である．
+空区間のときには単に次数零の対称冪を取る．
+これを $j=i+r$，$b=p_{i+r-a}$ で使えば
+\eqref{fosd-sym} の右辺から左辺への全射が得られる．
+$\dim W_a=k+1$ なので，右辺の次元を $r$ について加えると
+$(1-z)^{-(k+1)}(1-z)^{-k}$ の次数 $m-i$ の係数となる．
+これは定理\ref{foge-koszul}により $\dim A[i,m)$ に等しい．
+従って全て同型である．最後は最初の一文字を外して
+\eqref{fosd-step} を使えばよい．
+\end{proof}
+
+式\eqref{fosd-sym}の第二因子を一般の共変ベクトル $\lambda$ で評価し，
+第一因子に値を持つ記号を考える．評価点が同じなら直線束の因子を除き
+$(U_a)_b$ と $(U_{a+1})_b$ を同一視する．
+$d_a^r$ は $r$ 文字の積に適用してから残りの文字の評価値を掛ければよいから，
+この評価後にも $\operatorname{Sym}^r W_{a+1}$ から
+$\operatorname{Sym}^{r-1} W_a$ への線型写像を与える．
+同じ理由で \eqref{fosd-step} の左からの一文字の乗法も
+評価後の記号に作用する．より詳しくは，$f\in V_i$ に対し長さ $r+1$ の
+区間で $f$ を左から掛け，
+$\operatorname{Sym}^r W_{a+1}\to\operatorname{Sym}^r W_a\otimes (U_a)_{p_{i+r-a}}$
+を計算すればよい．その後に任意の文字列を置いても，
+第二因子に同じ点でのその文字列の評価を対称積で掛けるだけである．
+以下 $d_a^0$ は零写像とする．
+
+\subsubsection{一般の共変ベクトルと対称冪の基底}
+
+$U=U_a$，$W=W_a$ とする．半安定性と傾き $(k+1)/k$ から，
+任意の $q\in C$ で $H^0(U(-q))$ は一次元である．その非零元を
+$J^a_q\in W_a$ と書く．$H^0(U(-q-q'))=0$ なので，
+この切断は $q$ だけで単純に消える．$\vartheta_q$ を
+$\mathcal O_C(q)$ の非零切断とすれば
+\begin{equation}\label{fosd-shift}
+           J^{a+1}_{q-T}=
+             J^a_q\,\frac{\vartheta_{q-T}}{\vartheta_q}
+\end{equation}
+が非零定数倍を除いて成り立つ．
+
+評価列 $0\to(\det U)^{-1}\to W\otimes\mathcal O_C\to U\to0$ の双対により，
+$W^*\simeq H^0(\det U)$ で，$\lambda_Y\in U_Y^*$ の引き戻しは
+$Y$ で消える切断に対応する．実際 $H^0(U^*)=0$ で次元はともに $k+1$ である．
+この切断の $q$ での値は $J_q^a$ への線型汎関数の値である．
+従って一般の $\lambda_Y$ に対してその零因子は
+\[
+                       Y+q_1+\cdots+q_k
+\]
+と書ける．$q_i$ は相異なる一般の点であり，和についての条件
+$\mathcal O_C(Y+\sum q_i)\simeq\det U_a$ だけを課す．
+ここで $k\ge2$ だから，有限個の指定された平行移動を施しても，
+異なる添字間の衝突や固定点との衝突を避けられる．
+同じ $\lambda_Y$ を $U_{a+1}$ で表すと $q_i$ は一斉に
+$q_i-T$ となる．これは \eqref{fosd-shift} による．
+
+補助点 $z\in C$ を一般に選ぶ．多重指数 $\alpha\in\mathbb N^k$ と
+$h\ge0$ に対して
+\[
+ E_a(\boldsymbol q,\alpha)=
+       \prod_{\nu=1}^k\prod_{j=0}^{\alpha_\nu-1}J^a_{q_\nu-jT},
+ \qquad
+ Z_a(z,h)=\prod_{j=0}^{h-1}J^a_{z-jT}
+\]
+を $\operatorname{Sym} W_a$ で取る．
+
+\begin{lemma}\label{fosd-basis}
+$|\alpha|+h=r$ を満たす
+$E_a(\boldsymbol q,\alpha)Z_a(z,h)$ は $\operatorname{Sym}^r W_a$ の基底である．
+ここで $r$ は任意に固定する．
+\end{lemma}
+\begin{proof}
+各列から一つずつ選んだ $k+1$ 本は独立である．実際，対応する
+$k+1$ 点は相異なり，一つは一般の $z$ の平行移動なので，
+その和が $\det U_a$ の因子を与える有限個の条件を避けられる．
+この独立性は有限の範囲でよく，同じ列での反復を許す．
+
+一般に $d$ 次元空間に $d$ 列のベクトルがあり，各列から一本ずつ選べば
+基底になるとする．各列の先頭から幾つかを取って掛けた総次数 $r$ の積は，
+対称冪の基底になる．実際，第一列を使わない積は，その先頭のベクトルを
+殺した商で次元に関する帰納法により基底である．残る積は，
+第一列の先頭を取り除いた列について次数 $r-1$ での帰納法を使い，
+そのベクトルを掛ければよい．次元一と次数零では明らかである．
+\end{proof}
+
+\subsubsection{一文字の移動と二つの濾過のずれ}
+
+以下，$\boldsymbol q-\alpha T=(q_\nu-\alpha_\nu T)_\nu$，
+$\boldsymbol q-T=(q_\nu-T)_\nu$ と書く．
+
+\begin{lemma}[一文字の移動]\label{fosd-cross}
+$V_i$ の文字 $f$ を左から $G_{a+1}^r[i+1,m)$ に掛け，
+$G_a^r[i,m)$ で考える．$X=p_{i-a}$，$Y=p_{i+r-a}=X-rT$ とし，
+$\lambda_Y$ の $U_a$ での点を $\boldsymbol q$ とする．
+$|\alpha|+h=r$，$hT=0$ とする．
+$\lambda_Y$ で評価したとき，この乗法は
+\begin{equation}\label{fosd-move}
+  E_{a+1}(\boldsymbol q-T,\alpha) Z_{a+1}(z-T,h)
+     \longmapsto
+  c\,\lambda_X^\alpha(f(X))\, E_a(\boldsymbol q,\alpha) Z_a(z,h)
+\end{equation}
+で与えられる．ここで $c$ は $f$ に依存しない非零スカラー，
+$\lambda_X^\alpha\in(U_a)_X^*$ は点 $\boldsymbol q-\alpha T$ に対応する
+非零共変ベクトルである．
+\end{lemma}
+
+\begin{lemma}[ずれの核]\label{fosd-kernel}
+$d_a^r$ を $Y=p_{i+r-1-a}$ で一般の $\lambda_Y$ により評価し，
+その $U_a$ での点を $\boldsymbol q$ とする．$|\alpha|+h=r$ の基底
+\[
+           E_{a+1}(\boldsymbol q-T,\alpha)Z_{a+1}(z-T,h)
+\]
+のうち $hT=0$ となるものが核の基底である．
+\end{lemma}
+
+\begin{proof}[二つの補題の証明]
+まず補題\ref{fosd-cross}を $h=0$ の場合に証明し，これと同時に
+補題\ref{fosd-kernel}の $h=0$ に対する消滅を証明する．
+$r=0$ の場合は定義である．
+
+\proofstep{長さ $r-1$ の移動から長さ $r$ の消滅へ．}
+$d_a^r$ の始域で $\alpha_\nu>0$ を取り，
+$J^{a+1}_{q_\nu-\alpha_\nu T}$ を先頭にする．
+残る $r-1$ 文字には補題\ref{fosd-cross}を
+$\beta=\alpha-e_\nu$ で使える．従って先頭の文字
+$f=\ell_{i-a-1}J^{a+1}_{q_\nu-\alpha_\nu T}$ を
+$X=p_{i-a}$ で $\lambda_X^\beta$ により評価すればよい．
+\eqref{fosd-shift} よりそこでの $J^{a+1}_{q_\nu-\alpha_\nu T}$ の値は
+$J^a_{q_\nu-\beta_\nu T}$ の値に比例するので，この評価は零である．
+
+\proofstep{長さ $r$ の消滅から長さ $r$ の移動へ．}
+今度は補題\ref{fosd-cross}の添字を用いる．$f$ を
+$\ell_{i-a} W_a$ だけ変えても出力は変わらない．実際，その差の寄与は
+$f$ の変更分を $\ell_{i-a}w$，後続の語を $y$ と書けば，
+記号の上で $w\,d_a^r([y])$ となる．ここで $d_a^r$ は区間
+$[i+1,m)$ の写像であり，
+直前の消滅が適用できる．$\alpha_\nu>0$ とし，
+$u=q_\nu-(\alpha_\nu-1)T$ と置く．$W_a$ は $U_a$ を生成し，
+$u\ne X$ なので $f$ を $u$ で消えるように選び直せる．
+最初の二文字に \eqref{fosd-shift} を使うと，二次関係により
+\begin{equation}\label{fosd-swap}
+ f\,(\ell_{i-a} J^{a+1}_{u-T})
+   =(\ell_{i-a}J^a_u)\,f',\qquad
+           f'=f\,\frac{\vartheta_{u-T}}{\vartheta_u}\in V_{i+1}
+\end{equation}
+となる．この式も直線束の同一視の非零定数倍を除いた等号である．
+残る $r-1$ 文字に帰納法を使うと，$X'=X-T$ での
+$\lambda_{X'}^\beta(f'(X'))$ が得られる．
+これは $f(X)$ に関する非零線型形式である．実際，$u$ で消える $f$ を動かすと
+$f'$ は $u-T$ で消える切断全体を動き，それらの $X'$ での評価は全射である．
+これは $U_a$ に次数零の線束を掛けても傾きが一より大きいことによる．
+また $f(X)$ だけに依存することは先ほどの消滅で示した．
+
+この線型形式の点を求める．$\mu\ne\nu$，$v=q_\mu-\beta_\mu T$ に対して，
+\[
+        f=J^a_v\,\frac{\vartheta_u\vartheta_{X+v-u}}{\vartheta_v}
+\]
+と取れる．実際，$J^a_v$ は $v$ で消え，右辺は $U_a(X)$ の切断である．
+$f(X)$ は $J_v^a(X)$ の非零定数倍で，
+$f'(X')$ は $J_v^a(X')$ に比例するので評価は零になる．
+従って $k-1$ 個の点 $v$ は変わらない．残る一点は，零因子の
+直線束が $\det U_a$ のまま，$X'$ が $X$ に替わるので $u-T$ である．
+これで $h=0$ の帰納が閉じる．
+
+\proofstep{補助点を含むときの $d_a^r$．}
+$h\ge1$ とし，$Z_{a+1}(z-T,h)$ の $h$ 文字を先頭から順に並べ，
+後ろに $E_{a+1}(\boldsymbol q-T,\alpha)$ を置く．先頭の文字は
+\[
+          f=\ell_{i-a-1}J^{a+1}_{z-T}.
+\]
+これは $z-T$ で消える．そこで \eqref{fosd-swap} を $u=z-T$ で使うと，
+移動後の文字は $z-2T$ で消える．順次 $h-1$ 回繰り返せる．
+$Z_a(z-T,h-1)$ が取り出され，残る一文字は
+\[
+  \ell_{i-a-1} J^{a+1}_{z-T}
+             \frac{\vartheta_{z-hT}}{\vartheta_{z-T}}
+   =\ell_{i-a-1} J^a_z\,\frac{\vartheta_{z-hT}}{\vartheta_z}
+\]
+である．ここからは既に示した $h=0$ の移動を使う．
+評価点は $p_{i+h-1-a}$，その共変ベクトルの点は
+$\boldsymbol q-\alpha T$ である．$z$ は一般なので，この値が零になるのは
+$\ell_{i-a-1}$ がこの点で消えるとき，すなわち $hT=0$ のときに限る．
+非零の場合の像は
+\[
+             E_a(\boldsymbol q,\alpha)\, Z_a(z-T,h-1)
+\]
+の非零定数倍であり，これらは補題\ref{fosd-basis}により独立である．
+これで補題\ref{fosd-kernel}を得る．
+
+\proofstep{補助点を含むときの移動．}
+$h>0$，$hT=0$ とする．直前に示した核の記述により，
+最初の文字 $f$ を $\ell_{i-a}W_a$ だけ変えて $z$ で消えるようにできる．
+\eqref{fosd-swap} を $u=z,z-T,\ldots,z-(h-1)T$ の順で使えば，
+$Z_a(z,h)$ が取り出され，移動後の文字は
+$f\vartheta_{z-hT}/\vartheta_z$，すなわち $f$ の非零定数倍となる．
+評価すべき点も $X-hT=X$ である．残る移動には $h=0$ の場合を使えばよい．
+\end{proof}
+
+\subsubsection{積の非消滅}
+
+\begin{proof}[定理\ref{fosd-main}の証明]
+$A[i,m)$ において，全ての $p\in C$ に対する $F_a^r[i,m)$ の交叉を
+$\mathfrak a^r[i,m)$ と書く．これは $a$ に依存しない．実際，
+$p$ を $p+aT$ として添字を零に戻すだけである．
+$u,l,r\ge0$，$i+u+l+r\le m$ のとき，\eqref{fosd-step} の反復により
+\[
+ F_a^u[i,i+u+l)\, F_{a+l}^r[i+u+l,m)
+                         =F_a^{u+r}[i,m)
+\]
+を得る．また $A[i,m)\simeq A_{m-i}$ で戻したとき，位置 $i+j$ の消滅点は
+$p_{i+j-a}+(i+j)k\tau=p_{i-a}+ik\tau-j(k+1)\tau$ となる．
+初めの点は $p$ とともに全ての点を動くので，交叉は区間の長さだけで決まる．
+従って $\mathfrak a^u\mathfrak a^r\subseteq\mathfrak a^{u+r}$ である．
+$0\ne x\in A[0,u+l)$，$0\ne y\in A[u+l,m)$ がそれぞれ
+$\mathfrak a^u$，$\mathfrak a^r$ に入り，次の段に入らないとする．
+一般の $p$ で，これらの $G_0^u[0,u+l)$ と $G_l^r[u+l,m)$ における
+記号はともに非零である．実際，部分空間は $p$ に代数的に依存し，
+次元は一定である．また $x\in F_{-1}^u[0,u+l)$，
+$y\in F_{l-1}^r[u+l,m)$ なので，これらの記号はそれぞれ $d_{-1}^u$，
+$d_{l-1}^r$ の核に入る．この最後の点に，全ての $p$ で交わしたことを使った．
+
+$Y=p_{u+r}$ とし，そこでの一般の $\lambda_Y$ を $U_0$ で表す点を
+$\boldsymbol q$ とする．$U_l$ での点は $\boldsymbol q-lT$ である．
+補題\ref{fosd-kernel}から，$y$ の記号を $\lambda_Y$ で評価すると
+\[
+ \sum_{|\alpha|+h=r,\ hT=0} y_{\alpha,h}\,
+ E_l(\boldsymbol q-lT,\alpha)\, Z_l(z-lT,h)
+\]
+となる．ここで $z$ は一般に選ぶ．同じく $X=p_u$ において，
+一般の $\lambda_X$ を $U_0$ で表す点を $\boldsymbol v$ とすると，
+$x$ の記号の評価値は
+\[
+ \sum_{|\beta|+b=u,\ bT=0} x_{\beta,b}(\boldsymbol v)\,
+ E_0(\boldsymbol v,\beta)\,Z_0(z,b)
+\]
+と書ける．両式の係数のうち一般に非零となるものがそれぞれ存在する．
+実際，対称冪の元の全ての評価は元を決定し，基底を取る前後の変換は
+稠密開集合上で可逆である．点の順序を付けたパラメータ空間は
+和を指定した $C^k$ のファイバーであり，$C^{k-1}$ と同型で既約である．
+各直線の基底を局所的に取れば，係数の非消滅はこの空間および補助点の
+稠密開条件として扱える．
+
+$xy$ の $G_0^{u+r}[0,m)$ での記号を $\lambda_Y$ で評価する．
+$y$ は上の各項に分けてよい．実際，$F_l^{r+1}$ の寄与はこの空間が零なら自明に，
+そうでなければ $r+1$ について積の等号を使うことにより消える．
+その後の写像は第二因子の評価に関して線型である．
+$x$ を初めの $u$ 文字と残り $l$ 文字の積の和に持ち上げる．
+後ろの $l$ 文字を右端から一つずつ $y$ の記号の各項に掛けると，
+補題\ref{fosd-cross}により $E_l Z_l$ は $E_0 Z_0$ に移り，
+$l$ 文字は全て $X$ で，点
+\[
+                    \boldsymbol v=\boldsymbol q-\alpha T
+\]
+に対応する共変ベクトルで評価される．実際，移動の各回に
+$i=u+j$，$a=j$ と取れば，$X=p_u$，$Y=p_{u+r}$ は変わらず，
+$U_j$ の表示で点が $-jT$ だけ移る．これは常に $U_0$ で表示した同じ
+共変ベクトルを表す．各回で $hT=0$ を保ち，次の核の基底項へ移る．
+また各回の比例定数は掛ける文字に依存しないので，
+持ち上げにおける和を取る前に共通に括れる．従ってこの手順では $x$ についても
+上の記号だけが寄与する．各 $\alpha,h$ に対し
+$\boldsymbol q\mapsto\boldsymbol q-\alpha T$ は点に順序を付けた二つの
+パラメータ空間の間の同型である．実際，$hT=0$ かつ $Y=X-rT$ なので
+$\mathcal O_C(X+\sum_\nu(q_\nu-\alpha_\nu T))\simeq\det U_0$ となる．
+従って全ての項に必要な一般性を同時に課すことができる．
+
+最初の $u$ 文字の因子を掛けると
+\[
+ \begin{aligned}
+ E_0(\boldsymbol q-\alpha T,\beta)E_0(\boldsymbol q,\alpha)
+                    &= E_0(\boldsymbol q,\alpha+\beta),\\
+ Z_0(z,b)Z_0(z,h)&= Z_0(z,b+h)
+ \end{aligned}
+\]
+が非零定数倍を除き成り立つ．第二式では $hT=0$ を使った．
+従って各組の寄与は
+\[
+ c_{\alpha,h,\beta,b}\ y_{\alpha,h}\,
+ x_{\beta,b}(\boldsymbol q-\alpha T)\,
+ E_0(\boldsymbol q,\alpha+\beta)Z_0(z,b+h)
+\]
+であり，$c_{\alpha,h,\beta,b}\ne0$ である．
+一般に非零となる添字のうち，$(\alpha,h)$ と $(\beta,b)$ をそれぞれ
+辞書式順序で最大に取る．その和を与える非零の項はこの一組だけである．
+補題\ref{fosd-basis}によりその寄与は消えない．
+よって $xy\notin\mathfrak a^{u+r+1}$ であり，特に $xy\ne0$ である．
+各次数で濾過は有限なので全ての非零斉次元の組に適用できる．
+最高次項に移れば結論を得る．
+\end{proof}
+
+\begin{remark}
+この証明は $\bigoplus_{r\ge0}\mathfrak a^r/\mathfrak a^{r+1}$ の整域性も示す．
+$T$ の位数が有限なら，その倍数の $h$ について補題\ref{fosd-kernel}の
+追加の基底元が現れる．この補題は一つの位置での核を計算するものであり，
+各基底元が全ての位置で交わした濾過の大域的な記号から来ることは要しない．
+またこの積の非消滅だけからNoether性は従わない．
+\end{remark}

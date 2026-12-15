@@ -1,0 +1,146 @@
+% !TeX root = ../fo-domains.tex
+\subsection{有限体への特殊化と全パラメータでのNoether性}
+\label{sec:fo-symmetric-special}
+
+\begin{theorem}\label{foss-main}
+$k\ge2,\ n=2k+1$ とする．任意の複素楕円曲線 $C$ と
+$\tau\in C$ に対し，$Q_{n,k}(C,\tau)$ および $Q_{n,n-2}(C,\tau)$ は
+両側Noetherである．
+\end{theorem}
+
+証明は一つの良い特殊化だけを使う．特殊化の前後で標点の位数が
+変わってよく，中心上の生成元数について標数や位数によらない上界は要らない．
+
+\begin{lemma}[次数ごとの持ち上げ]\label{foss-valuation}
+$R$ を付値環，$K$ をその商体，$\kappa$ を剰余体とする．
+$\mathcal A$ は非負次数付き $R$ 代数で各次数が有限生成 $R$ 加群とする．
+$\mathcal A\otimes_R\kappa$ が右Noetherなら，
+$\mathcal A\otimes_R K$ も右Noetherである．左でも同様である．
+\end{lemma}
+\begin{proof}
+$A=\mathcal A\otimes_R K$，$\Lambda=\im(\mathcal A\to A)$ と置く．
+$\Lambda\otimes_R\kappa$ は $\mathcal A\otimes_R\kappa$ の商なので右Noetherである．
+付値環上の有限生成で捩れのない加群は自由である．実際，極小個数の
+生成元に非自明な関係があれば，他の全係数を割る非零係数を一つ取り，
+捩れがないことからこれで割れるので，その生成元を省ける．
+
+$A$ の任意の斉次右イデアル $I$ に対し $J=I\cap\Lambda$ とする．
+$\Lambda/J\subseteq A/I$ は各次数で有限生成かつ捩れがないので，
+$J$ は各次数で $\Lambda$ の直和因子であり，特に各次数有限生成である．
+従って $J\otimes_R\kappa$ は $\Lambda\otimes_R\kappa$ の斉次右イデアルである．
+その有限個の斉次生成元を $J$ に持ち上げて，それらが生成する
+$\Lambda$ の右イデアルを $J'$ とする．$(J/J')\otimes_R\kappa=0$ だから，
+各次数に中山の補題を適用して $J'=J$ を得る．分母を払えば
+$J\otimes_R K=I$ であり，$I$ は有限生成である．
+任意の右イデアルには最高次項の生成元を持ち上げる次数帰納を使う．
+左の場合も同じである．
+\end{proof}
+
+\begin{lemma}[代数的なグラフの入力]\label{foss-graph}
+代数閉体上で，$C$ を楕円曲線，$G$ を階数 $k$，次数 $2k+1$ の
+半安定束とする．$\pi:X\to C$ を対応する射影束とし，
+$L=\mathcal O_X(1)$，$\pi_*L=G$ とする．
+$\sigma$ が $X$ の有限位数の自己同型で，基底の平行移動を覆い，
+$\sigma^*L\simeq L\otimes\pi^*P$，$P\in\operatorname{Pic}^0(C)$ とする．
+このとき $V=H^0(X,L)$ と
+\[
+       \ker\bigl(V^{\otimes2}\longrightarrow H^0(X,L\otimes\sigma^*L),
+                           \quad f\otimes g\longmapsto f\,\sigma^*g\bigr)
+\]
+で定める二次代数は，中心の有限生成部分代数上で有限である．
+\end{lemma}
+\begin{proof}
+$\sigma$ の位数を $D$ とすれば，平行移動は $\operatorname{Pic}^0(C)$ 上で
+自明に作用し，$\pi^*$ は単射なので $P^D\simeq\mathcal O_C$ である．
+$P$ に対応する点を $-T$ とする．定理\ref{fosn-main}の証明を
+この $D,T$ で繰り返す．標数および正則性定理への依存を確認する．
+
+各位置の二次関係は $V_i=H^0(C,G\otimes P^i)$ を使った
+対称積切断への積の核となる．$p$ で消える部分空間を $H_i(p)$ とすると，
+$V_i H_{i+1}(p)=H_i(p)V_{i+1}$ であり，また
+$A[i,m)/H_i(p) A[i+1,m)$ は $p$ での評価による対称冪となる．
+実際，補題\ref{fof-quadratic}の交叉計算は
+$G\otimes P^i(-p)$ の評価核が直線束であることと
+二次の対称冪の核が交代テンソルであることを使うだけで，同じ次元が得られる．
+射影像の次元についても，二次関係の次元は少なくとも
+$(2k+1)k$ で十分である．この下界は
+\[
+       h^0(C,\operatorname{Sym}^2G\otimes P)=(2k+1)(k+1)
+\]
+から従う．実際，$G$ は大域生成され，従って
+$\operatorname{Sym}^2G\otimes P$ は $G\otimes P$ の有限直和の商なので
+$H^1$ が消える．あとは次数を計算してRiemann--Rochを用いる．
+射影像は式\eqref{fof-bottom}の評価積の核に含まれる一方，
+その次元は $(2k+1)k-\binom{k+1}2$ 以上となるから，全射性が従う．
+左右を交換しても同じ計算が成り立つ．
+
+従って式\eqref{fosd-step}と，式\eqref{fosd-sym}の右辺から左辺への
+全射が得られる．中心上の有限性にはこの全射だけで足りる．
+$J^i_y$ と評価列の双対に関する計算は，半安定性と曲線上での
+双対性，Riemann--Rochだけを使う．補題\ref{fosn-commute}からの交換と
+共通零点の議論にも標数の制約はない．特に $D$ が標数で割れても
+基本対称式を使うので，群の位数で割る必要はない．
+\end{proof}
+
+\begin{proof}[定理\ref{foss-main}の証明]
+複素数上で $Q_{n,k}(C,\tau)$ を式\eqref{fof-rank}と全点での二次関係の
+次元からグラフの二次代数として表示する．まずこの有限な表示の
+幾何学的入力を，有限生成 $\ZZ$ 部分代数 $S\subset\mathbb C$ 上に広げる．
+以下，必要に応じて $S$ の非零元を有限個逆にする．
+
+\proofstep{束と二次関係の特殊化．}
+楕円曲線，点 $\tau$，対称積，和写像，$L$，射影束としての同一視，
+$\sigma$ および線束の同型 $\sigma^*L\simeq L\otimes\pi^*P$ を取る．
+これらはいずれも有限表示のデータで，曲線の滑らかさを保ち，
+$k!$ も逆にしてよい．$\sigma$ は各点に $\tau$ を加える写像のまま取る．
+各幾何学的ファイバーで $G$ を半安定に保つには，乗法 $[k]:C\to C$
+による
+\[
+                    [k]^*G\simeq M^{\oplus k}
+\]
+という直線束 $M$ を使った同型も同時に広げればよい．
+実際，複素数上で $[k]$ による射影束の引き戻しは，各点に同じ点を
+加えることにより $C\times\pi^{-1}(0)$ と同型である．
+$L$ の引き戻しは $M$ と $\mathcal O_{\mathbb P^{k-1}}(1)$ の外積だから
+この同型が従う．ファイバー上で不安定化する部分束があれば，
+その引き戻しが同じ次数の直線束の直和を不安定化してしまう．
+
+$X$ の構造射を $f:X\to\operatorname{Spec}S$ とする．
+固有射のコホモロジーと基底変換により，局所化後
+$\mathcal V=f_*L$，$\mathcal W=f_*(L\otimes\sigma^*L)$ は有限自由で，
+幾何学的ファイバーでの切断空間と両立する．上の $H^1$ の消滅も使える．
+積 $\mathcal V^{\otimes2}\to\mathcal W$ は複素数上で全射であり，
+極大小行列式を一つ逆にすれば分裂全射となる．従ってその核
+$\mathcal R$ は平坦で，基底変換後にも正確にグラフの二次関係空間を与える．
+こうして
+\[
+                   \mathcal B=T_S(\mathcal V)/(\mathcal R)
+\]
+が得られ，各次数が有限生成 $S$ 加群である．全次数での平坦性を
+一つの局所化で確保する必要はない．
+
+\proofstep{有限体閉点を中心とする付値．}
+$S$ の閉点 $\mathfrak m$ を一つ取る．有限生成 $\ZZ$ 代数の閉点なので
+剰余体は有限体であり，この上で $\tau$ は捩れ点，従って $\sigma$ は
+有限位数となる．$S_{\mathfrak m}$ を支配し，商体が $\mathbb C$ である
+付値環 $R$ を取る．念のため，$\mathbb C$ 内で $S_{\mathfrak m}$ を
+支配する局所環のうち支配関係で極大のものを取ればよい．
+鎖の和により存在し，その極大イデアルを $\mathfrak n$ とすると，
+$x\in\mathbb C\setminus R$ なら $\mathfrak n R[x]=R[x]$ である．
+さもなければ極大イデアルで局所化してさらに支配できるからである．
+従って $1=\sum_i a_i x^i,\ a_i\in\mathfrak n$ となり，
+$1-a_0$ が単元なので $x^{-1}$ は $R$ 上整である．
+有限拡大 $R[x^{-1}]$ も極大イデアルの上で局所化すれば $R$ を支配するから
+$x^{-1}\in R$ である．これで付値環の性質と商体の主張が従う．
+またその剰余体は代数閉である．実際，モニック多項式を $R$ に持ち上げると，
+$\mathbb C$ 内の根は $R$ 上整なので $R$ に入る．
+
+$\mathcal A=\mathcal B\otimes_S R$ と置く．その特殊ファイバーは，
+補題\ref{foss-graph}により両側Noetherである．
+補題\ref{foss-valuation}を左右に適用すれば，所望の複素代数が
+両側Noetherとなる．$k$ を $n-2$ に替えた方には逆数同型を使う．
+\end{proof}
+
+以上の特殊化で持ち上げたのは各片側イデアルの有限生成性である．
+捩れ点で構成した中心元自体の持ち上げや，
+非捩れ点での中心上の有限性を主張するものではない．

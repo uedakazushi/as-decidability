@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.125}
+\date{2026年12月15日\quad v0.126}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -1967,6 +1967,11 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 ここでは非捩れ点でのHilbert級数を外部入力とし，関係束の半安定性と，
 幾何学的商の核の三次から始まる左右の線型分解も得る．
 一般の二分割の証明はこの別証明に依存しない．
+\item 全ての非零一次斉次元は正則である（定理\ref{focrit-regular}）．
+$n=2k+1,\ k\ge2$ では全パラメータで両側Noether整域となり，
+対称積の旗に沿う線型商は臨界である
+（定理\ref{fosd-main}，\ref{foss-main}，\ref{fosn-critical}）．
+捩れ点での周期積と有限自由性は定理\ref{fosn-main}，\ref{fosn-free}，\ref{fosn-span}を参照．
 \end{enumerate}
 
 \input{sections/flag-recognition}
@@ -1988,6 +1993,14 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/fo-determinant}
 \input{sections/fo-semistan}
 \input{sections/fo-geometric}
+
+\section{楕円代数の正則元と対称積の場合の整域性}
+\input{sections/fo-critical}
+\input{sections/fo-symmetric-domain}
+\input{sections/fo-symmetric-center}
+\input{sections/fo-symmetric-norms}
+\input{sections/fo-symmetric-special}
+\input{sections/fo-symmetric-critical}
 
 \input{sections/fo-local-cone}
 \input{sections/fo-node}

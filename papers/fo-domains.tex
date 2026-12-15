@@ -1,0 +1,458 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+% Proof-internal headings are text, not sectioning commands inside amsthm's list.
+\newcommand{\proofstep}[1]{\par\noindent\emph{#1}\quad}
+\AddToHook{env/proof/begin}{\let\paragraph\proofstep}
+\newcommand{\kk}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\title{Feigin--Odesskii楕円代数の正則元と\\対称積に付随するNoether整域}
+\author{}
+\date{2026年12月15日}
+\begin{document}
+\maketitle
+\begin{abstract}
+$k\ge2$ とする．任意の複素楕円曲線と任意の標点に対して
+$Q_{2k+1,k}$ が両側Noether整域であることを証明する．
+整域性は隣接する旗の間の写像の核を計算して示す．
+捩れ点では周期積が生成する可換多項式環上の斉次自由基底を与え，
+中心上の有限性を得る．この有限性の証明を正標数でも行い，
+付値環を通じて全パラメータでのNoether性を導く．
+一般の $Q_{n,k}$ に対しては，幾何学的商で非零となる斉次元が
+左右とも正則であることを示す．
+\end{abstract}
+
+\section{問題と結果}
+
+$\kk=\mathbb C$ とし，$C$ を複素楕円曲線とする．
+$n>k\ge1$ が互いに素のとき，$Q_{n,k}(C,\tau)$ は
+$\tau\in C$ に依存する $n$ 生成の二次代数である．
+関係の規約は\cite[定義3.11]{CKS18}とする．
+全標点でのHilbert級数，Koszul性，AS正則性および動く旗については
+\cite{FOReg}を使う．本稿の問題は，この族の零因子と片側イデアルを
+どう制御するかである．
+
+\begin{theorem}\label{fodom-main}
+\begin{enumerate}
+\item 任意の $n,k,C,\tau$ に対して非零一次斉次元は左右とも正則である．
+\item $n=2k+1,\ k\ge2$ とする．$A=Q_{n,k}(C,\tau)$ は
+全ての $\tau$ で両側Noether整域で，その中心上有限であることと
+$\tau$ が捩れ点であることは同値である．逆数側の $Q_{n,n-2}$ でも同様である．
+\item $\tau$ の位数が $D<\infty$ なら，$A$ は
+$D$ 次Veronese部分環の中心に含まれる次数 $D$ の $n$ 変数の
+多項式環上で階数 $D^n$ の自由左加群となる．
+$\gcd(n,D)=1$ ならこの多項式環は $A$ 自身の中心に含まれる．
+\item 対称積の一つのファイバー上で消える一次切断の空間を通る
+任意の完全旗から得られる非零の巡回線型商は臨界である．
+\end{enumerate}
+\end{theorem}
+
+第一項は定理\ref{focrit-regular}，第二項は定理\ref{fosd-main}，
+\ref{fosn-main}とその後の注意，定理\ref{foss-main}，
+第三項は定理\ref{fosn-free}と\ref{fosn-span}，
+第四項は定理\ref{fosn-critical}で示す．
+
+$k=1$ のSklyanin代数の先行結果については\cite{TVdB96Ell}と
+\cite[\S1.2]{CKSGeom}を参照されたい．
+Odesskiiの概説\cite[pp.~6--7]{OdeEll}には一般の捩れ点での
+中心上有限性の記述もある．本稿ではこれを前提にせず，対称積の場合に
+二次のグラフだけから周期積を具体的に構成する．
+重要なのは特殊ファイバーの生成次数に一様な上界を置かずに，
+その上の片側イデアルの有限生成性を標数零へ移せる点である．
+このため標数零でのみ与えられた中心上の有限性を引用するだけでは足りない．
+また，両側Noether性から整域性を導くChen--Liuの定理
+\cite{ChenLiu26}とも比較するが，積の非消滅の証明はこれに依存しない．
+
+\section{一般の楕円代数における旗}
+
+\subsection{二次関係の表示と既知の入力}
+$C=\kk/\Lambda$，$\Lambda=\ZZ+\ZZ\eta$，$\operatorname{Im}\eta>0$ とし，
+$n>k\ge1$ は互いに素とする．この節では $\tau\in\kk$ を取り，
+$T=n\tau\notin\Lambda$ と仮定する．$Q_{n,k}(C,\tau)$ の生成空間を $V$，
+二次関係の空間を $R\subset V^{\otimes2}$ とする．以下の議論では
+$R$ の次元を仮定しない．
+
+\subsubsection{二次関係を与える恒等式}
+
+$\frac nk=[n_1,\ldots,n_g]$ を全ての $n_i$ が二以上の負の連分数とする．
+対角に $n_i$，その両隣に $-1$，他に零を並べた行列を $M$ とし，
+標準基底を $e_i$ と書く．次の列ベクトルを用いる．
+\[
+ K=nM^{-1}e_1,\qquad L=nM^{-1}e_g .
+\]
+$\det M=n$，$K_1=k$，$L_1=1$ であり，$K_i$ は $i$ より後の区間，
+$L_i$ は $i$ より前の区間の主小行列式である．空区間では一とする
+\cite[Lem.~2.4, \S2.5]{CKSChar}．
+
+$e(u)=\exp(2\pi\sqrt{-1}\,u)$ とする．$\Theta(M,c)$ は
+$\kk^g$ 上の正則関数で各変数について周期一を持ち，
+\[
+             f(x+\eta e_i)=e(-(Mx)_i+c_i)f(x)
+\]
+を満たすものの空間とする．$\theta$ には
+\cite[(2-15)]{CKSChar}の一次のテータ関数を使う．その零点は
+$\Lambda$ の各点で単純であり，
+\[
+ \theta(u+\eta)=e(-u+1/2)\theta(u),\qquad
+ \theta(-u)=-e(-u)\theta(u)
+\]
+である．$\Theta(M,c)$ の次元は $n$ で，$c$ を任意に固定して
+\cite[Prop.~2.13, \S5.1.1]{CKSChar}の基底 $w_\alpha$ により
+$V$ をこの空間と同一視する．
+
+$y,z\in\kk^g$ に対し $d_i=y_i-z_i$ と置き，
+$y^{(j)}$ は初めの $j$ 座標を $z$ から，残りを $y$ から取った点，
+$z^{(j)}$ はその逆とする．係数を
+\[
+ A_T(u)=\frac{\theta(u-T)}{\theta(-T)\theta(u)},\qquad
+ B(u,v)=\frac{\theta(v-u)}{\theta(-u)\theta(v)}
+\]
+と書く．$f,h\in\Theta(M,c)$ に対し
+\begin{equation}\label{fot-operator}
+ \begin{aligned}
+  \mathcal D_{M,\tau}(f,h)(y,z+(K+L)\tau)
+      &=\sum_{j=0}^g b_j f(y^{(j)}+K\tau)h(z^{(j)}+L\tau),\\
+ b_0&=A_T(d_1),\qquad b_g=-A_T(d_g),\\
+ b_j&=B(d_j,d_{j+1})\qquad(1\le j<g)
+ \end{aligned}
+\end{equation}
+と定める．第二変数を $(K+L)\tau$ だけ動かして評価していることに注意する．
+
+\cite[Thm.~5.8]{CKSChar}のOdesskiiの恒等式で $u=v=\tau$ とすると，
+$f=w_\alpha,h=w_\beta$ に対する $\mathcal D_{M,\tau}(f,h)$ は
+\cite[Def.~3.1]{CKS18}の関係 $r_{\alpha\beta}(\tau)$ に
+$n^{-1}\prod_{j=1}^{n-1}\theta(j/n)$ を掛けたものである．
+最後の項には $\theta(-u)$ の公式を使った．従って上式は正則に延び，
+$f,h$ を動かしたときの線型包はちょうど $R$ である．
+
+\subsubsection{小さい代数への射影}
+以下の二分割と階数の公式には
+\cite[定理3.3，4.2]{FOReg}を用いる．$A=Q_{n,k}(C,\tau)$ とする．
+\[
+ \begin{aligned}
+ n_-&=n-k,& k_-&=k\bmod (n-k),& \tau_-&=T/(n-k),\\
+ n_+&=k,& k_+&=(-n)\bmod k,& \tau_+&=T/k
+ \end{aligned}
+\]
+と置き，剰余は最小非負剰余とする．
+$n_\pm>1$ のとき $(V_\pm,R_\pm)$ を
+$Q_{n_\pm,k_\pm}(C,\tau_\pm)$ の生成空間と関係空間とする．
+$n_\pm=1$ のときは $(\kk,0)$ とする．以下では大きい方と
+二つの小さい方の通常の連分数に対して，いずれも定数ベクトルを零とする．
+$a\in\kk$ に対し
+\[
+ H_a=\{f\in V:f(a,-)\equiv0\},
+ \quad s(a)=a+(k+1)\tau,\quad t(a)=s(a)-T
+\]
+と書く．すなわち $H_a$ は第一座標 $a$ のファイバー上で消える切断の空間である．
+$g=1$ では一点での消滅を表す．
+
+\begin{theorem}[二次関係の二分割]\label{fot-split}
+$T=n\tau\notin\Lambda$ とする．$a\in\kk$ の全てについて同時に，
+正則に依存する線型写像
+\[
+ 0\longrightarrow V_-\xrightarrow{I_a} V
+              \xrightarrow{P_a} V_+\longrightarrow0
+\]
+が取れて，この列は完全で $\im I_a=H_a$ となる．これらは
+\begin{equation}\label{fot-parts}
+ (I_a\otimes I_{s(a)})R_-\subseteq R,\qquad
+ (P_a\otimes P_{t(a)})R=R_+
+\end{equation}
+を満たす．さらに
+\begin{equation}\label{fot-mixed}
+ \begin{aligned}
+ (P_a\otimes1)R&=(1\otimes P_{t(a)})^{-1}(R_+)
+                              &&\subseteq V_+\otimes V,\\
+ (1\otimes P_{s(a)})R&=(P_{a+T}\otimes1)^{-1}(R_+)
+                              &&\subseteq V\otimes V_+
+ \end{aligned}
+\end{equation}
+となる．
+\end{theorem}
+$g\ge2$ なら $N$ を $M$ の第一行と第一列を除いた行列とする．
+$\det N=k$ で，$n=n_1 k-K_2$ から $K_2=k_+$ である．従って
+$V_+=\Theta(N,0)$ と取れる．
+\[
+           d(a)=-a N^{-1}e_1,\qquad
+           (P_a f)(x^\circ)= f(a,x^\circ-d(a))
+\]
+とする．第一座標を $a$ に固定したときの定数ベクトル $ae_1$ は
+この平行移動で零になる．$g=1$ では $P_a f=f(a)$ とする．
+\begin{theorem}[両側からの交叉と全点での階数]\label{foge-rank}
+全ての $n,k,C,\tau$ で $\dim R=\binom n2$ である．
+$n\tau\notin\Lambda$ のとき，任意の $a\in\kk$ について
+\begin{align*}
+ R\cap(H_a\otimes V)&=R\cap(V\otimes H_{s(a)})
+                       =(I_a\otimes I_{s(a)})R_-,\\
+ (P_a\otimes P_{t(a)})R&=R_+,\\
+ (P_a\otimes1)R&=(1\otimes P_{t(a)})^{-1}R_+ .
+\end{align*}
+\end{theorem}
+
+\cite[補題5.1，命題5.2，系5.3，定理1.1]{FOReg}から次の入力を得る．
+\begin{lemma}[完全旗の構成]\label{foge-flags}
+各 $A$ に対して $V$ の完全旗の空でない集合があり，
+任意の旗の隣接項 $Z\subset Z'=Z+\kk x$ に対して，
+同じ集合のある旗に $\dim Z$ 次元の項 $Z^+$ があって
+\[
+                x\otimes Z^+\subset R+Z\otimes V
+\]
+となる．
+\end{lemma}
+$T\notin\Lambda$ の場合には $n$ に関する帰納法で，二つの子の旗の集合を取る．
+$a$ を任意とし，$V_-$ の旗の $I_a$ による像と
+$V_+$ の旗の $P_a$ による逆像を $H_a$ でつないだ旗全体を使う．
+\begin{theorem}[全パラメータでのHilbert級数と線型性]\label{foge-koszul}
+全ての $n,k,C,\tau$ について $A$ はKoszulで，
+$H_A(z)=(1-z)^{-n}$，$H_{A^!}(z)=(1+z)^n$ である．
+補題\ref{foge-flags}の旗の各 $r$ 次元項 $Z$ に対し
+$A/ZA$ は線型分解を持ち，その級数は $(1-z)^{r-n}$，
+第 $i$ 段の階数は $\binom ri$ である．
+\end{theorem}
+
+\input{sections/fo-critical}
+
+\section{対称積に付随する代数}
+\subsection{対称積のグラフと旗}
+\label{sec:fo-flags}
+楕円曲線 $C$ と $d=2k+1$，$k\ge2$ を固定する．
+この節からは対称積上の和を基底の座標とする．
+\subsubsection{二次関係と二つの平行移動}
+
+$X=S^kC$，$\pi:X\to C$ を和写像，$F_p=\pi^{-1}(p)$，
+$D_a\subset X$ を $a$ を含む有効因子のなす因子とする．
+$F,D$ はそれぞれ $F_0,D_0$ の数値類である．
+$\sigma=\sigma_\tau$ を各点に $\tau\in C$ を加える自己同型とし，
+\cite[Prop.~7.2, Lem.~7.4]{CKSGeom}の非常に豊富な直線束
+$L=L'_{d/k}$，$[L]=D+2F$ を固定する．
+\[
+ \begin{split}
+ V&=H^0(X,L),\qquad
+ R_\tau=\ker\bigl(V^{\otimes2}\longrightarrow
+                   H^0(X,L\otimes\sigma^*L),\
+                   x\otimes y\longmapsto x\,\sigma^*y\bigr),\\
+ A_\tau&=T(V)/(R_\tau).
+ \end{split}
+\]
+この定義は全 $\tau$ で使う．
+\cite[Thm.~7.5, Cor.~7.6]{CKSGeom}より，次数一を同一視して
+\[
+ Q_{d,k}(C,\tau)\ \twoheadrightarrow\ A_\tau\
+                   \twoheadrightarrow\ B(X,\sigma,L)
+\]
+を得る．実際，右端の代数は次数一で生成され，$Q_{d,k}$ は二次代数である．
+同論文の補題7.7の証明中の切断次元公式より
+$\dim V=d$，$h^0(L\otimes\sigma^*L)=d(k+1)$ である．従って
+\begin{equation}\label{fof-rank}
+ \dim R_\tau=dk=\binom d2,\qquad
+ Q_{d,k}(C,\tau)=A_\tau
+ \ \Longleftrightarrow\
+ \dim Q_{d,k}(C,\tau)_2=\binom{d+1}2 .
+\end{equation}
+特に $\tau=0$ では $R_0=\bigwedge^2 V$ である．
+\cite[Prop.~7.8]{CKSGeom}は二次関係の一致を
+$\tau\in(C\setminus C[2])\cup\{0\}$ と述べる．
+その証明で使われる \cite[Thm.~5.10]{CKSR} の
+プレプリント第1版の次元定理の範囲は
+$(C\setminus C[2d])\cup C[d]$ である．
+ここでは定理\ref{foge-rank}により全点で等号を用いる．
+$G=\pi_*L$ と置く．射影束の記述
+\cite[\S5.1, \S5.3]{CKSGeom}により $F_p\simeq\mathbb P^{k-1}$，
+$L|_{F_p}\simeq\mathcal O(1)$，$\pi_*L^2=\operatorname{Sym}^2G$ であり，
+$G$ は階数 $k$，次数 $d$ の半安定束である．
+実際 $\pi_*\mathcal O_X(D_0)$ は階数 $k$，次数一の半安定束で，
+$L=\mathcal O_X(D_0)\otimes\pi^*N$，$\deg N=2$ と書ける．
+$\pi$ は射影束であるから，次数零の直線束 $P_\tau$ があって
+\[
+ \sigma^*L\simeq L\otimes\pi^*P_\tau,\qquad
+ P_\tau\ \longleftrightarrow\ -d\tau
+ \quad\text{in }\operatorname{Pic}^0(C)\simeq C .
+\]
+ここで $a\in C$ に $\mathcal O_C((a)-(0))$ を対応させる．
+実際，$\mathcal O_X(D_a-D_0)$ は基底からの引き戻しで，
+固定した一般の $k-1$ 点に動点を加える曲線への制限から
+対応する点は $a$ である（この曲線と $\pi$ の合成は平行移動）．
+$\sigma^*D_0=D_{-\tau}$ であり，$N$ を $k\tau$ だけの平行移動で
+引き戻したときの差は $-2k\tau$ なので表示を得る．
+
+以下の二つの平行移動を区別する．
+\[
+             s(p)=p-(k+1)\tau,\qquad t(p)=p+k\tau .
+\]
+$p\in C$ に対し $U=G(-p)$，
+$H_p=H^0(C,U)\subset V$ と置く．
+$U$ と全ての $U(-r)$，$r\in C$ は正の傾きの半安定束なので
+$H^1$ が消える．よって
+\[
+ \dim H_p=k+1,\qquad V/H_p\simeq G_p,\qquad
+ H_p\otimes\mathcal O_C\twoheadrightarrow U
+\]
+であり，最後の核は直線束である．ここで $G_p$ はファイバーを表す．
+$\sigma$ は $F_p$ を $F_{t(p)}$ へ移すので，
+切断の引き戻しによりスカラーを除き同型
+\[
+       \theta_p: V/H_{t(p)}\xrightarrow{\sim} V/H_p
+\]
+が定まる（$P_\tau|_p$ を自明化する）．
+他方，$T=P_\tau\otimes\mathcal O_C(p)$ は次数一であり，
+$0\ne f\in H^0(C,T)$ の零点は $q=p-d\tau$ である．
+\[
+ \sigma^*:V\xrightarrow{\sim}
+ H^0(C,G\otimes P_\tau)=H^0(C,U\otimes T)
+\]
+の下で $\sigma^*\phi_p(u)=u f$ と定めると，
+右辺は $q$ で消える切断全体を動く．従って $t(q)=s(p)$ より
+\[
+              \phi_p:H_p\xrightarrow{\sim} H_{s(p)}
+\]
+を得る．$\phi_p$ もスカラーの選び方は問わない．
+
+\begin{lemma}[二次関係の交叉と射影]\label{fof-quadratic}
+全ての $\tau,p\in C$ について
+\[
+ \begin{aligned}
+ R_\tau\cap(H_p\otimes V)
+ &= R_\tau\cap(V\otimes H_{s(p)})\\
+ &=\big\langle u\otimes\phi_p(v)-v\otimes\phi_p(u)
+                          \mid u,v\in H_p\big\rangle
+   \simeq\bigwedge^2 H_p .
+ \end{aligned}
+\]
+また $R_\tau$ の $(V/H_p)\otimes V$ への像は，次の写像の核全体である．
+\begin{equation}\label{fof-bottom}
+ (V/H_p)\otimes V\longrightarrow\operatorname{Sym}^2(V/H_p),
+ \qquad \bar x\otimes y\longmapsto
+               \bar x\,\theta_p(y\bmod H_{t(p)}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+評価を使うと，$C$ 上に完全列
+\[
+ 0\longrightarrow \bigwedge^2 H_p\otimes\mathcal O_C
+ \xrightarrow{\,u\wedge v\mapsto u\otimes v(-)-v\otimes u(-)\,}
+ H_p\otimes U\longrightarrow\operatorname{Sym}^2 U
+ \longrightarrow0
+\]
+を得る．実際，各点 $r$ で評価の核 $J_r\subset H_p$ は一次元なので
+$\bigwedge^2H_p\cap(H_p\otimes J_r)=0$ である．右の全射の核は
+次元 $k(k+1)/2$ だから，左の像に等しい．
+
+$H_p\otimes V$ 上の関係を計算するには，第二因子を $\sigma^*$ で移し，
+上の列に $T$ を掛けて大域切断を取ればよい．実際，得られる積の値域
+$H^0(C,\operatorname{Sym}^2 U\otimes T)$ は
+$H^0(C,\operatorname{Sym}^2 G\otimes P_\tau)$ に自然に単射し，
+この合成が元の積である．切断関手の左完全性と
+$H^0(C,T)=\kk f$ より第一の交叉の式を得る．
+$V\otimes H_{s(p)}$ の場合は第二因子を $f H_p$ に移し，
+共通因子 $f$ の乗法が単射であることを使う．残る積は
+$H^0(C,U(p))\otimes H_p\to H^0(C,(\operatorname{Sym}^2 U)\otimes\mathcal O_C(p))$
+であり，上の列に $\mathcal O_C(p)$ を掛けて因子を交換したものから
+計算できる．$\mathcal O_C(p)$ の非零切断による $H_p\to V$ は
+スカラーを除き元の包含である．従って第二の交叉も同じ空間である．
+
+最後に，グラフ上での積を $F_p$ に制限すれば，射影像は
+\eqref{fof-bottom} の核に含まれる．交叉の次元と \eqref{fof-rank} より
+射影像の次元は $dk-\binom{k+1}2$ である．
+\eqref{fof-bottom} は全射であり，核の次元もこれに等しい．
+\end{proof}
+\subsubsection{旗に沿う完全列と全次数の等号}
+
+$A=A_\tau$ と略記し，右加群
+\[
+ M(Z)=A/ZA,\qquad
+ Z\subseteq H_p\ \text{または}\ H_p\subseteq Z\subseteq V
+ \quad(p\in C)
+\]
+を考える．すなわち，ある $H_p$ を通る完全旗に現れる部分空間を
+全て許す．旗の隣り合う項を $Z\subset Z'=Z+\kk x$，$x\notin Z$
+とし，次の規則で $\dim Z^+=\dim Z$ の部分空間 $Z^+$ を定める．
+\begin{equation}\label{fof-successor}
+ \begin{array}{ll}
+ Z'\subseteq H_p:
+   & Z^+=\phi_p(Z)\subseteq H_{s(p)},\\[2pt]
+ H_p\subseteq Z:
+   & Z^+=\{y\in V\mid \theta_p(y\bmod H_{t(p)})\in Z/H_p\}
+                 \supseteq H_{t(p)} .
+ \end{array}
+\end{equation}
+特に $Z'=H_p$ では第一の規則を，$Z=H_p$ では第二の規則を使う．
+
+\begin{theorem}[旗の完全列と線型分解]\label{fof-flags}
+全 $\tau\in C$ に対し，上記の全ての旗について短完全列
+\begin{equation}\label{fof-ses}
+ 0\longrightarrow M(Z^+)(-1)
+       \xrightarrow{\ 1\mapsto x\ } M(Z)
+       \longrightarrow M(Z')\longrightarrow0
+\end{equation}
+がある．$r=\dim Z$ とすると
+\[
+ H_{M(Z)}(t)=(1-t)^{-(d-r)},\qquad
+ \dim_\kk\Tor_i^A(M(Z),\kk)_j=
+ \begin{cases}
+ \binom ri& j=i,\\
+ 0&j\ne i .
+ \end{cases}
+\]
+特に $A_\tau$ はHilbert級数 $(1-t)^{-d}$ のKoszul代数である．
+\end{theorem}
+\begin{proof}
+まず $xZ^+\subset ZA$ を示す．第一の規則では
+$x\phi_p(z)=z\phi_p(x)$ が補題\ref{fof-quadratic}から従う．
+第二の規則では，$y\in Z^+$ に対し
+$\bar z=\theta_p(y\bmod H_{t(p)})$ となる $z\in Z$ と，
+$\theta_p(v\bmod H_{t(p)})=\bar x$ となる $v\in V$ を選ぶ．
+$\bar x\otimes y-\bar z\otimes v$ は \eqref{fof-bottom} の核に入るから
+\[
+ x\otimes y-z\otimes v\ \in\ R_\tau+H_p\otimes V .
+\]
+ゆえに $xy\in ZA$ となる．従って \eqref{fof-ses} の左端の単射性を
+除く完全性が成立する．
+
+
+いま補題\ref{fof-quadratic}によりこの包含はテンソルの段階で
+$x\otimes Z^+\subset R_\tau+Z\otimes V$ として成り立つ．
+定理\ref{foge-koszul}により三次交叉は二次双対の第三成分の双対で，
+次元は $\binom d3$ である．従って\cite[命題5.2]{FOReg}を
+この旗の族に適用すれば所望の完全性と分解を得る．
+\end{proof}
+
+\input{sections/fo-symmetric-domain}
+\section{周期積と有限体への還元}
+\input{sections/fo-symmetric-center}
+\input{sections/fo-symmetric-norms}
+\input{sections/fo-symmetric-special}
+\input{sections/fo-symmetric-critical}
+
+\paragraph{執筆について}
+研究，文献の調査，執筆と検証にOpenAIのCodexによる支援を用いた．
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

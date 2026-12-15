@@ -1,0 +1,169 @@
+% !TeX root = ../fo-domains.tex
+\subsection{対称積の旗に沿う線型加群の臨界性}
+\label{sec:fo-symmetric-critical}
+
+第\ref{sec:fo-symmetric-domain}節の記号を使う．
+$H_p=\ell_0 W_0\subset V_0$ とする．$Z\subseteq H_p$ では
+$Z=\ell_0 Z'$ と書き，$Z'\subseteq W_0$ とする．
+
+\begin{theorem}\label{fosn-critical}
+$k\ge2,\ n=2k+1$ とする．
+任意の $p\in C$ で $Z\subsetneq V_0$ が $Z\subseteq H_p$ または
+$H_p\subseteq Z$ を満たすなら，線型加群 $M=A/ZA$ は臨界である．
+非捩れ点ではさらに $M$ の任意の非零斉次元 $x$ に対し
+\begin{equation}\label{fosn-lower}
+                \dim xA_m\ \ge\ \dim M_m\qquad (m\ge0)
+\end{equation}
+が成り立つ．
+\end{theorem}
+\begin{proof}
+$Z=0$ は定理\ref{fosd-main}，$Z\supseteq H_p$ は
+式\eqref{fof-bottom}から得られる多項式環の線型商の表示による．
+後者の場合，ある位置からの任意の語を $p$ で評価する写像は
+その商の各次数に全射であり，$x$ の作用は非零多項式の乗法である．
+
+\proofstep{捩れ点．}
+一般に，大域次元 $n$ の二項係数型AS正則代数が有限生成の斉次中心部分環上で
+有限であり，$M$ が射影次元 $c$，級数 $(1-z)^{c-n}$ の有限生成次数付き加群で
+あれば臨界である．本件では定理\ref{fosn-main}と定理\ref{fof-flags}により
+$c=\dim Z$ とすればよい．
+
+斉次Noether正規化により，$A$ は正次数の $n$ 元からなる
+中心多項式環 $S$ 上有限である．変数の個数は増大次元から従う．
+このとき $A$ は $S$ 上自由である．実際，$S$ の変数のKoszul複体に
+$A$ をテンソルして得る長さ $n$ の右自由複体を $K_\bullet$ とする．
+$H_i(K_\bullet)=\Tor_i^S(\kk,A)$ は有限次元なので，
+AS-Gorenstein性から
+\[
+ \Ext_A^j(H_i(K_\bullet),A)
+        \ \Longrightarrow\ H^{i+j}(\Hom_A(K_\bullet,A))
+\]
+の左辺は $j=n$ の一行に限られ，この行で非零性を検出する．
+ここでは次数付き内部Homを用い，有限次元加群には単純加群の次数移動による
+濾過を取る．右辺は $i+j>n$ で零だから $i>0$ のホモロジーは消える．
+よって $S$ 上の極小次数付き自由分解から主張を得る．
+
+従って $M$ は $S$ 上も射影次元が $c$ 以下である．
+任意の随伴素イデアル $\mathfrak p$ で局所化すれば深さ零だから，
+正則局所環上のAuslander--Buchsbaum公式により
+$\operatorname{ht}\mathfrak p\le c$ である．
+$0\ne x\in M$ が斉次なら $xA$ は $S$ 加群として $M$ の随伴素イデアルを
+少なくとも一つ持ち，従って増大次元は $n-c$ である．
+一方，$xA$ は有限階数の有限次数付き自由分解を持つから，
+そのHilbert級数は整数係数の分子と分母 $(1-z)^n$ で書ける．
+$z=1$ における極の位数は $n-c$ で，$(1-z)^{c-n}$ の係数は正整数である．
+$M$ の係数は一だから $M/xA$ の増大次元は真に小さい．
+
+\proofstep{非捩れ点．}
+以下 $1\le\dim Z\le k$ とする．$\dim Z=1$ のときには
+$Z'\ne\kk J^0_{p-aT}$ が全ての $a\ge1$ で成立すると仮定してよい．
+実際，$T$ が非捩れであり $Z'=\kk J^0_b,\ b=p-aT,\ a\ge1$ となる場合，
+$Z$ の生成元の零点は $p,b$ の二つでいずれも単純である．
+このとき $p$ の代わりに $b$ を出発点に選べば，残る零点 $p$ は
+$b-a'T,\ a'\ge1$ のどれにも属さない．
+
+$\bar W=W_0/Z'$，$t=\dim\bar W$ とすると $1\le t\le k$ である．
+$M$ には $F_0^r$ の像による濾過を入れる．その $r$ 段目の次数 $r+l$ の
+部分商は
+\begin{equation}\label{fosn-layer}
+     \operatorname{Sym}^r\bar W\otimes\operatorname{Sym}^l (U_0)_{p_r}
+\end{equation}
+である．実際，式\eqref{fosd-sym}で第一因子のうち $Z'$ の倍数は
+全て $ZA$ に入るから表示した空間からの全射があり，
+定理\ref{fof-flags}のHilbert級数と次元を比較すれば同型になる．
+
+\proofstep{商空間での列の選択．}
+$R\ge1,\ Y=p_R$ とし，$Y$ での一般の共変ベクトルに対応する
+順序付きの点 $(q_1,\ldots,q_k)$ を $U_0$ で取る．
+$\mathcal O_C(Y+\sum q_i)\simeq\det U_0$ である．
+$\bar J_y$ を $J^0_y$ の $\bar W$ への像とする．
+$1\le\nu\le t$ に対して列 $\bar J_{q_\nu-jT},\ j\ge0$ を取ると，
+\[
+ \bar J_{q_1-j_1T},\ldots,\bar J_{q_t-j_tT}
+             \quad(j_\nu\ge0,\ \sum j_\nu\le R-1)
+\]
+は全て $\bar W$ の基底となる．$t<k$ では初めの $t$ 点は自由に動き，
+$J_y^0$ が $W_0$ を張るからである．$t=k$ では $Z'$ は一次元で，
+$k$ 点 $q_\nu-j_\nu T$ の和が指定されている．これらの点は相異なり，
+$W_0^*=H^0(\det U_0)$ でそれらの $J^0$ を全て消す切断は
+定数倍を除き一つである．実際，指定された $k$ 点を引いた後の
+直線束の次数は一である．残りの零点は
+\[
+                  b=Y+\left(\sum j_\nu\right)T
+                    =p-\left(R-\sum j_\nu\right)T
+\]
+である．初めの $k$ 点の組を動かすと，この切断は $b$ で消える切断の
+一般のものを動く．それらが全て $Z'$ を消すのは $Z'=\kk J_b^0$ の場合に
+限り，これは仮定で除いた．必要な条件は有限個なので同時に成り立つ．
+従って
+\[
+        \bar E(\boldsymbol q,\alpha)=
+        \prod_{\nu=1}^t\prod_{j=0}^{\alpha_\nu-1}\bar J_{q_\nu-jT}
+                    \qquad (|\alpha|=R)
+\]
+は $\operatorname{Sym}^R\bar W$ の基底となる．
+補題\ref{fosd-basis}の帰納法は上記の範囲での独立性だけを使う．
+実際，第一列の先頭を殺すときは $j_1=0$ を使い，先頭を除いて
+次数を一つ下げるときは $j_1$ に一を加えるだけである．
+$R=0$ では空積を使う．
+
+\proofstep{右から掛けたときの行列の階数．}
+$x$ の次数を $r+l$ とし，その最後の非零の記号を
+式\eqref{fosn-layer}で取る．$X=p_r$ とする．各 $s\ge0$ で
+右から $F_l^s[r+l,r+l+s)$ の $s$ 文字を掛け，
+$r+s$ 段目の部分商で考える．この乗法は
+\[
+ L_s:\operatorname{Sym}^s W_l
+        \longrightarrow \operatorname{Sym}^{r+s}\bar W\otimes
+                             \operatorname{Sym}^l(U_0)_{p_{r+s}}
+\]
+を与える．実際，$x$ を最初の $r$ 文字と末尾の $l$ 文字に分けて表し，
+式\eqref{fosd-step}を $l$ 回使えばよい．この段階では $L_s$ は
+$x$ 自身に対する行列で，その記号だけで決まるとは仮定しない．
+
+$R=r+s$ として $Y=p_R$ で一般の共変ベクトルを取り，
+対応する点を先ほどの $\boldsymbol q$ とする．
+$\alpha\in\mathbb N^t,\ |\alpha|=s$ を末尾に零を足して
+$\mathbb N^k$ の元ともみなす．$L_s$ の入力を
+$E_l(\boldsymbol q-lT,\alpha)$ とし，出力の第二因子をこの共変ベクトルで
+評価する．末尾の $l$ 文字に補題\ref{fosd-cross}の $h=0$ を反復すれば，
+結果は非零スカラー倍を除き
+\[
+            \bar E(\boldsymbol q,\alpha)\,
+                         x(\boldsymbol q-\alpha T)
+\]
+である．ここで $x(\boldsymbol v)$ は $X$ で $\boldsymbol v$ に対応する
+共変ベクトルを使って $x$ の記号の第二因子を評価したものとする．
+各移動で同じ共変ベクトルを使うことと $x$ の表示に依存しないことは，
+定理\ref{fosd-main}の証明と同様である．
+$\boldsymbol q\mapsto\boldsymbol q-\alpha T$ は $Y$ と $X$ での
+順序を付けたパラメータ空間の同型である．
+
+$x(\boldsymbol v)$ を $\bar E(\boldsymbol v,\beta),\ |\beta|=r$ の
+基底で展開し，一般に非零となる係数の辞書式最大添字を $\beta_0$ とする．
+$x$ の記号が非零だからこのような添字があり，有限個の $\alpha$ 全てで
+同じ $\beta_0$ が使える．積の公式から出力の最大添字は
+$\alpha+\beta_0$ となり，これらは互いに異なる．従って $L_s$ を
+$(U_0)_Y^*$ 上の斉次多項式を成分とする行列とみなすと，その分数体上の
+階数は少なくとも $\binom{s+t-1}{t-1}$ である．
+
+\proofstep{全ての段の加算．}
+$L_s$ の分数体上で独立な列をこの本数だけ定数基底から選ぶ．
+それぞれの右にさらに $u$ 文字を掛けると，部分商では
+$\operatorname{Sym}^u(U_0)_Y$ 全体を掛けられる．
+分数体上の独立性により，得られる空間の次元は
+$\binom{s+t-1}{t-1}\binom{u+k-1}{k-1}$ 以上である．
+$s+u=m$ で異なる $s$ には異なる濾過段が対応するから，加えて
+\[
+       \dim xA_m\ \ge\
+       \sum_{s+u=m}\binom{s+t-1}{t-1}\binom{u+k-1}{k-1}
+       =\binom{m+t+k-1}{t+k-1}=\dim M_m
+\]
+を得る．従って $M/xA$ のGK次元は高々 $t+k-1$ となる．
+一般の部分加群には最高次項の濾過を使えばよい．
+\end{proof}
+
+\begin{remark}
+$T$ が捩れで $Z$ が同じ $T$ 軌道の二点で消える一次元部分空間のときは，
+商空間での列の選択だけでは上の議論が通らない．その場合も中心を使った証明は有効である．
+\end{remark}
