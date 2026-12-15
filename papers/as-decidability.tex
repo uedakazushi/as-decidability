@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.111}
+\date{2026年12月15日\quad v0.112}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -396,6 +396,11 @@ Koszul点での全次数の局所自由性とNoether fiberから相対stalkへ�
 $\Sigma^0_2$ 完全になる（定理\ref{cyd-smooth}）．
 二項係数型では，逆Hilbert行列の正の誤差に対する負の誤差の出現幅を抑え，
 負の誤差だけが続く場合の増大を下から評価する（命題\ref{cyd-sign}）．
+初回直前で切ると，増大の仮定なしで，非対角Torに隣接する二段を許さない範囲の
+有限認識を得る（系\ref{cyd-cutoff}，\ref{fir-gap}）．初回が十分遅ければ
+次段の生成元が短い区間内に必要である（定理\ref{fir-successor}）．
+二項係数型の外では，固定族で自己拡大代数の有限生成性と級数のD有限性も
+同じ $\Sigma^0_2$ 完全集合を与える（定理\ref{fir-series}）．
 
 補助空間を共有する行列の三文字の条件から，組紐関係を仮定せずに
 全Koszul複体の縮約を作る．非正則点でこの条件が成立すると，
@@ -1818,6 +1823,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/one-gap}
 \input{sections/central-fp-test}
 \input{sections/lifted-classes}
+\input{sections/first-relations}
 \input{sections/normal-annihilator}
 \input{sections/parameter-socle}
 \input{sections/top-projection}
