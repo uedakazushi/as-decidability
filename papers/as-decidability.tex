@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.118}
+\date{2026年12月15日\quad v0.119}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -227,6 +227,11 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 特に $Q_d$ 内の正則点の閉包に属する非Koszul点では，
 この持上げ条件の下でBetti数が少なくとも段の $d$ 乗の速さで増える
 （定理\ref{lv-betti}）．
+さらに経路次元が十分大きい幅で標準で欠損が有界なら，
+片側の第四段以上の有限次元性だけで足りる（系\ref{lp-high}）．
+経路次元が全幅で標準で第四段以上が零なら，
+非Koszul性から全ての十分大きい段でBetti数の指数増大が従う
+（定理\ref{lp-growth}，系\ref{lp-standard}）．
 
 また離散付値環上で片側の相対完全性を仮定すると，
 非平坦性は相対二次双対と閉点での二次双対の両方に
@@ -264,6 +269,9 @@ $d\ge8$ が必要である
 さらに非零な斉次経路の積が消えなければ，分数階数から距離四の交叉が
 従い，この最後の剰余類でも非正則な特殊化はない
 （定理\ref{ri-four}，系\ref{ri-special}）．
+さらに四次元の半素な閉点では欠損三の列の消滅，五次元で
+接続できる非零斉次経路の積が消えない閉点では欠損三と四の列の消滅が
+正則性と同値になる（系\ref{lp-four}，\ref{ri-five}）．
 
 別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
 持つとする．片側相対完全性の下では，正の欠損を持つ列が同じ片側で
@@ -1842,6 +1850,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/one-gap}
 \input{sections/central-fp-test}
 \input{sections/lifted-classes}
+\input{sections/lifted-pairs}
 \input{sections/first-relations}
 \input{sections/packed-cuts}
 \input{sections/simultaneous-jumps}
