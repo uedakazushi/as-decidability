@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月14日\quad v0.92}
+\date{2026年12月15日\quad v0.93}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,8 +55,8 @@ $\mathbb Z$代数について，大域次元$d$を入力とする有限認識と
 両端が一文字の三重み分解では，端の線型周期加群に対する二重barを用い，
 中央因子へのKoszul降下を双対代数の指定された一次の元の片側正則性へ帰着する．
 有限周期のindexed版も成立し，双側indexed Noether条件の下では降下を得る．
-さらに降下の失敗が双対の非素性を強制することを示し，Noether性を使わず，
-有限周期の折り畳み双対が素であるという条件下で降下を得る．
+降下の失敗は双対に非零冪零両側イデアルを強制する．従ってNoether性を使わず，
+有限周期の折り畳み双対またはその重み零環が半素なら降下を得る．
 全体がKoszulなら中央因子の全Tor欠損幅は高々一であり，
 対角外の障害は一度現れると全ての後続次数に残る．
 自己準同型環全体へのKoszul降下は，非零の混合補正があれば一次生成の段階で失敗する．
@@ -227,6 +227,16 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 特に $Q_d$ 内の正則点の閉包に属する非Koszul点では，
 この持上げ条件の下でBetti数が少なくとも段の $d$ 乗の速さで増える
 （定理\ref{lv-betti}）．
+
+また離散付値環上で片側の相対完全性を仮定すると，
+非平坦性は相対二次双対と閉点での二次双対の両方に
+指数 $\lfloor d/2\rfloor+1$ 以下の非零斉次冪零両側イデアルを強制する
+（定理\ref{na-dvr}）．導来商上のTorに二段ずつ持ち上げる操作を使う．
+滑らかな曲線での開性には，一般点のKoszul性，片側相対複体の正の
+ホモロジーの有限生成性と閉点の二次双対の半素性で足りる
+（系\ref{na-open}）．任意次元の基底での欠損一の場合と，
+正則局所基底での欠損二までの場合にも半素性を使える
+（系\ref{na-one}，定理\ref{na-surface}）．
 
 有限欠損と片側の有限表示による判定を任意個の重みの各因子に適用する．昇順基底の下で，
 $E$ がKoszulなら各色 $c$ の因子の欠損は，その色より低い文字数と
@@ -399,6 +409,9 @@ $E$ のKoszul性を重み零環の大域次元 $d-1$，AS指数 $d$ の正則性
 同じ判定には重み零環の劣指数増大とTorの内部次数 $i,i+1$ への集中だけでも足りる．
 この降下は中央因子のKoszul性や正規元の正則性を必要としない．
 系\ref{wzr-first}は最初の失敗次数も保存する．
+さらに重み零環の正規元の導来商に前述の二段の持上げを適用すると，
+中央因子への降下には $A$ または重み零環の半素性だけで足りる
+（定理\ref{na-weight}）．
 さらに，定理\ref{wsr-main}は正規化自己同型の指定した平方根があれば，
 全有限段階で幅を一つ下げ，二項係数型のまま認識を移す．
 定理\ref{wsr-two}は各位置に二頂点を許してこの追加仮定を除く．
@@ -1671,6 +1684,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/one-gap}
 \input{sections/central-fp-test}
 \input{sections/lifted-classes}
+\input{sections/normal-annihilator}
 \input{sections/weight-face-descent}
 \input{sections/three-cert}
 \input{sections/tc-period}
