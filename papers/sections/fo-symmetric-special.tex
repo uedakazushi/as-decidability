@@ -11,31 +11,6 @@ $\tau\in C$ に対し，$Q_{n,k}(C,\tau)$ および $Q_{n,n-2}(C,\tau)$ は
 証明は一つの良い特殊化だけを使う．特殊化の前後で標点の位数が
 変わってよく，中心上の生成元数について標数や位数によらない上界は要らない．
 
-\begin{lemma}[次数ごとの持ち上げ]\label{foss-valuation}
-$R$ を付値環，$K$ をその商体，$\kappa$ を剰余体とする．
-$\mathcal A$ は非負次数付き $R$ 代数で各次数が有限生成 $R$ 加群とする．
-$\mathcal A\otimes_R\kappa$ が右Noetherなら，
-$\mathcal A\otimes_R K$ も右Noetherである．左でも同様である．
-\end{lemma}
-\begin{proof}
-$A=\mathcal A\otimes_R K$，$\Lambda=\im(\mathcal A\to A)$ と置く．
-$\Lambda\otimes_R\kappa$ は $\mathcal A\otimes_R\kappa$ の商なので右Noetherである．
-付値環上の有限生成で捩れのない加群は自由である．実際，極小個数の
-生成元に非自明な関係があれば，他の全係数を割る非零係数を一つ取り，
-捩れがないことからこれで割れるので，その生成元を省ける．
-
-$A$ の任意の斉次右イデアル $I$ に対し $J=I\cap\Lambda$ とする．
-$\Lambda/J\subseteq A/I$ は各次数で有限生成かつ捩れがないので，
-$J$ は各次数で $\Lambda$ の直和因子であり，特に各次数有限生成である．
-従って $J\otimes_R\kappa$ は $\Lambda\otimes_R\kappa$ の斉次右イデアルである．
-その有限個の斉次生成元を $J$ に持ち上げて，それらが生成する
-$\Lambda$ の右イデアルを $J'$ とする．$(J/J')\otimes_R\kappa=0$ だから，
-各次数に中山の補題を適用して $J'=J$ を得る．分母を払えば
-$J\otimes_R K=I$ であり，$I$ は有限生成である．
-任意の右イデアルには最高次項の生成元を持ち上げる次数帰納を使う．
-左の場合も同じである．
-\end{proof}
-
 \begin{lemma}[代数的なグラフの入力]\label{foss-graph}
 代数閉体上で，$C$ を楕円曲線，$G$ を階数 $k$，次数 $2k+1$ の
 半安定束とする．$\pi:X\to C$ を対応する射影束とし，

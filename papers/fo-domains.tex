@@ -32,22 +32,22 @@
 \DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\im}{im}
-\title{Feigin--Odesskii楕円代数の正則元と\\対称積に付随するNoether整域}
+\title{Feigin--Odesskii楕円代数の\\Noether性，整域性と周期積}
 \author{}
 \date{2026年12月15日}
 \begin{document}
 \maketitle
 \begin{abstract}
-$k\ge2$ とする．任意の複素楕円曲線と任意の標点に対して
-$Q_{2k+1,k}$ が両側Noether整域であることを証明する．
-整域性は隣接する旗の間の写像の核を計算して示す．
-捩れ点では周期積が生成する可換多項式環上の斉次自由基底を与え，
-中心上の有限性を得る．この有限性の証明を正標数でも行い，
-付値環を通じて全パラメータでのNoether性を導く．
-一般の $Q_{n,k}$ に対しては，幾何学的商で非零となる斉次元が
-左右とも正則であることを示す．
+任意の互いに素な $1\le k<n$，複素楕円曲線 $C$ と標点 $\tau$ に対して，
+$Q_{n,k}(C,\tau)$ が両側Noether整域であることを証明する．
+$k<n-1$ ならば，中心上有限となることは $\tau$ の捩れ性と同値である．
+証明の中心は，テータ関数の一次因子から作る一周期の積と，
+それを生成元と交換するための連分数に関する帰納法である．
+有限体への特殊化により非捩れ点を扱い，
+動く旗から得られる線型加群が全て臨界であることも示す．
+周期積をパラメータ付ける完全線型系を決定し，
+対称積の場合には積の非消滅を直接示す別証明を与える．
 \end{abstract}
-
 \section{問題と結果}
 
 $\kk=\mathbb C$ とし，$C$ を複素楕円曲線とする．
@@ -59,35 +59,39 @@ $\tau\in C$ に依存する $n$ 生成の二次代数である．
 どう制御するかである．
 
 \begin{theorem}\label{fodom-main}
+任意の $n,k,C,\tau$ について $A=Q_{n,k}(C,\tau)$ と置く．
 \begin{enumerate}
-\item 任意の $n,k,C,\tau$ に対して非零一次斉次元は左右とも正則である．
-\item $n=2k+1,\ k\ge2$ とする．$A=Q_{n,k}(C,\tau)$ は
-全ての $\tau$ で両側Noether整域で，その中心上有限であることと
-$\tau$ が捩れ点であることは同値である．逆数側の $Q_{n,n-2}$ でも同様である．
-\item $\tau$ の位数が $D<\infty$ なら，$A$ は
-$D$ 次Veronese部分環の中心に含まれる次数 $D$ の $n$ 変数の
-多項式環上で階数 $D^n$ の自由左加群となる．
-$\gcd(n,D)=1$ ならこの多項式環は $A$ 自身の中心に含まれる．
-\item 対称積の一つのファイバー上で消える一次切断の空間を通る
-任意の完全旗から得られる非零の巡回線型商は臨界である．
+\item $A$ は両側Noether整域である．
+\item $k<n-1$ ならば，$A$ が中心上有限であることと
+$\tau$ が捩れ点であることは同値である．
+\item 補題\ref{foge-flags}の旗に現れる任意の $Z$ に対し，
+線型加群 $A/ZA$ は臨界である．
+\item $d=\operatorname{ord}(n\tau)$ が $1<d<\infty$ を満たすなら，
+長さ $d$ の周期積の線型包は次元 $n$ であり，
+位置を $d$ 周期で同一視した積で，これらは多項式環を生成する．
+この環の上で始点を固定した全ての長さの語の商の直和は階数
+$d^n$ の自由加群である．
 \end{enumerate}
 \end{theorem}
 
-第一項は定理\ref{focrit-regular}，第二項は定理\ref{fosd-main}，
-\ref{fosn-main}とその後の注意，定理\ref{foss-main}，
-第三項は定理\ref{fosn-free}と\ref{fosn-span}，
-第四項は定理\ref{fosn-critical}で示す．
-
+第一，第二項は定理\ref{fogn-all}，第三項は定理\ref{fogn-critical}，
+第四項は定理\ref{fogn-free}で示す．
+$k=n-1$ なら常に多項式環である\cite[Prop.~5.5]{CKS18}．
 $k=1$ のSklyanin代数の先行結果については\cite{TVdB96Ell}と
 \cite[\S1.2]{CKSGeom}を参照されたい．
 Odesskiiの概説\cite[pp.~6--7]{OdeEll}には一般の捩れ点での
-中心上有限性の記述もある．本稿ではこれを前提にせず，対称積の場合に
-二次のグラフだけから周期積を具体的に構成する．
-重要なのは特殊ファイバーの生成次数に一様な上界を置かずに，
-その上の片側イデアルの有限生成性を標数零へ移せる点である．
-このため標数零でのみ与えられた中心上の有限性を引用するだけでは足りない．
-また，両側Noether性から整域性を導くChen--Liuの定理
-\cite{ChenLiu26}とも比較するが，積の非消滅の証明はこれに依存しない．
+中心上有限性の記述もある．本稿ではこれを前提にせず，
+隣接二位置での有限個の条件を正標数に移し，そこで位数が変わっても
+周期積の構成が働くことを示す．特殊ファイバーでの生成次数の
+一様な上界は不要である．短周期では最後の二つの濾過商を用いる
+補題\ref{fogn-small-separate}が，長い周期での一次生成空間の議論を補う．
+
+整域性には両側Noether性からのChen--Liuの定理\cite{ChenLiu26}と，
+第三項の $Z=0$ の場合を用いる二通りの道がある．
+後半では $n=2k+1$，$k\ge2$ について，対称積のグラフからも
+定理\ref{fosd-main}，\ref{foss-main}を導く．
+この場合は非捩れ点で線型商の中の主部分加群の各次数の下界
+\eqref{fosn-lower}も得られる．
 
 \section{一般の楕円代数における旗}
 
@@ -238,6 +242,11 @@ $A/ZA$ は線型分解を持ち，その級数は $(1-z)^{r-n}$，
 \end{theorem}
 
 \input{sections/fo-critical}
+\input{sections/fo-period}
+\input{sections/fo-short-period}
+\input{sections/fo-all-critical}
+\input{sections/fo-period-free}
+
 
 \section{対称積に付随する代数}
 \subsection{対称積のグラフと旗}

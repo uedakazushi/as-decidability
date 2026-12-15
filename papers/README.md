@@ -1,12 +1,12 @@
 # 原稿と組版
 
-2026-12-15 / v0.126
+2026-12-15 / v0.127
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
 ## 零因子と片側イデアル
 
-[fo-domains.tex](fo-domains.tex) は第三稿。`latexmk papers/fo-domains.tex` で組版する。全点正則性と旗の分割は第一稿の固定版 FOReg を引用する。第二稿への依存はない。fodom-main が主定理。本文の fo-critical と fo-symmetric- で始まる五節は主稿と共有し、二次関係の記号と第一稿から使う入力を第三稿で明記した。
+[fo-domains.tex](fo-domains.tex) は第三稿。`latexmk papers/fo-domains.tex` で組版する。全点正則性と旗の分割は第一稿の固定版 FOReg を引用する。第二稿への依存はない。主定理 fodom-main に対して、fogn-all で全点の両側 Noether 性・整域性、fogn-critical で旗の臨界性、fogn-free で周期積の完全線型系と自由性を示す。第三稿と主稿は証明を共有する。対称積のグラフによる直接の別証明も残した。
 
 ## 楕円族の既約成分と復元
 
