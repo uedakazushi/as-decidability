@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact samples for the numerical estimates in pk-paths, pk-moments, ds-three."""
+"""Exact samples for the numerical estimates in pk-paths, pk-moments, pk-jump, ds-three."""
 from itertools import combinations_with_replacement, product
 from math import comb, factorial
 
@@ -71,7 +71,42 @@ def check_distance():
     print("PASS distance three estimates and equality case")
 
 
+def check_vertex_jumps():
+    """Reconstruct H by H^{-1}H=1, compare the two positions of each jump."""
+    count = 0
+    for d, s in product(range(3, 10), range(4, 12)):
+        def c(n):
+            return comb(n+d-1, d-1)
+
+        for u in range(1, min(s, d)):
+            for pos in range(d):
+                m = [int(i == pos) for i in range(d)]
+                corr = [(i*3+s+u) % 5-1 for i in range(d)]
+                h = [[1]*d]
+                for n in range(1, s+u+1):
+                    row = []
+                    for i in range(d):
+                        val = sum((-1)**(k+1)*comb(d, k)*h[n-k][(i+k) % d]
+                                  for k in range(1, min(n, d)+1))
+                        if n >= s:
+                            val += m[i]*h[n-s][(i+s) % d]
+                        if n == s+u:
+                            val -= corr[i]
+                        row.append(val)
+                    h.append(row)
+                for i in range(d):
+                    e = sum(c(a)*c(u-a)*m[(i+a) % d] for a in range(u+1))
+                    assert h[-1][i]-c(s+u) == e-corr[i]
+                count += 1
+        # Opposite placements of the two linear relations.
+        for u in range(s):
+            assert sum(comb(a+d-2, d-2)*comb(u-a+d-2, d-2)
+                       for a in range(u+1)) == comb(u+2*d-3, 2*d-3)
+    print("PASS cyclic jumps with vertex support and two orientations", count)
+
+
 if __name__ == "__main__":
     check_sizes()
     check_moments()
     check_distance()
+    check_vertex_jumps()
