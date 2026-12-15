@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.117}
+\date{2026年12月15日\quad v0.118}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -261,6 +261,9 @@ $d\ge8$ が必要である
 捩れ指数を問わず通常の積が非零になる（定理\ref{ds-tail}）．
 両側の生成元を組み合わせると，五次元の半素かつ欠損二以下の場合に
 残る初回幅は五を法として一である（系\ref{ds-five}，\ref{ds-two-residues}）．
+さらに非零な斉次経路の積が消えなければ，分数階数から距離四の交叉が
+従い，この最後の剰余類でも非正則な特殊化はない
+（定理\ref{ri-four}，系\ref{ri-special}）．
 
 別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
 持つとする．片側相対完全性の下では，正の欠損を持つ列が同じ片側で
@@ -1854,6 +1857,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/first-derivation}
 \input{sections/thin-ideal}
 \input{sections/derived-specialization}
+\input{sections/rank-intersection}
 \input{sections/bar-retract}
 \input{sections/first-extension}
 \input{sections/retained-cuts}

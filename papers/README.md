@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.117
+2026-12-15 / v0.118
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -92,6 +92,7 @@
 | 固定族の自己拡大代数と級数 | [fir-product、fir-witness、fir-series](sections/first-relations.tex) | 片側の自由性から積を決定。非二項係数型の同一の族で有限生成性と二つの級数の有理性・代数性・D有限性がそれぞれ $\Sigma^0_2$ 完全 |
 | 候補複体の持上げ | [最小分解とBetti数](sections/lifted-classes.tex) の lv-compute、lv-free、lv-gap、lv-high、lv-betti、lv-test | 巡回頂点で第三段からの有限性に帰着。持上げの下で各段のBetti数を制御。全幅の持上げと増大条件の有効化は未完 |
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
+| 分数階数と特殊化 | [ri-rank、ri-pivot、ri-euler、ri-four、ri-special](sections/rank-intersection.tex) | 距離四の交叉。[整数証明書](../code/verify_rank_intersection.py)。一般点で正則、特殊点で経路の積が消えず欠損二以下なら五次元・周期五で正則性を保つ。全幅の仮定が残る。 |
 | 終端への射影と通常の積 | [ds-tail、ds-ratios](sections/derived-specialization.tex) | 生成幅の大きい項を残し、距離と最小生成元数に関する有理線型不等式を得る。[整数検算](../code/verify_tor_tails.py)。 |
 | 導来積と基本因子の混在 | [ds-three、ds-both、ds-five、ds-two-residues](sections/derived-specialization.tex) | 距離二までは指数の仮定なし。五次元以上では距離三も通常の積が非零。 |
 | 係数の捩れと短い区間 | [ds-window、ds-distance](sections/derived-specialization.tex) | 標準経路次元と頂点環とのTorの条件から、片側の有限区間だけで通常のテンソル積の非消滅。相殺を許す五次元の初回剰余類の制約 |
