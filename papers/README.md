@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.93
+2026-12-15 / v0.94
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -86,6 +86,8 @@
 | 任意次元の平坦性 | [有限欠損の剛性](sections/cobar-rigidity.tex) の cr-rigidity、cr-open | 左右の候補複体の有限性、正の切断の双対、両側相対coherent性による開性の十分条件 |
 | 片側の消滅区間 | [局所コホモロジーの有限切断](sections/one-gap.tex) の og-main、og-split、og-finite、og-linear、og-one | 両側有限性を除いた剛性。片側の消滅区間が強制する欠損の増加と出現幅。最初の幅の上界は残る |
 | 候補複体の持上げ | [最小分解とBetti数](sections/lifted-classes.tex) の lv-compute、lv-free、lv-gap、lv-high、lv-betti、lv-test | 巡回頂点で第三段からの有限性に帰着。持上げの下で各段のBetti数を制御。全幅の持上げと増大条件の有効化は未完 |
+| 正の列の生成元と非平坦性 | [分数環と片側の生成元](sections/fraction-growth.tex) の frg-main、frg-local、frg-corner、frg-path、frg-thick | 特異な基底でも最小関係の初項を使う。商環と増大の条件の下で片側の生成元数だけを扱える。経路次元の一致とKoszul性を区別する |
+| 正則列と高次の障害 | [正則列](sections/parameter-socle.tex) の ps-sequence、ps-spectral、[最高段](sections/top-projection.tex) の tp-bound、tp-klein、[高次の切断](sections/higher-cuts.tex) の hc-main | 片側相対完全性の必要条件、有限幅の反証、任意個のパラメータでの高次Torの部分商 |
 | 導来商と半素性 | [零化イデアルの冪零性](sections/normal-annihilator.tex) の na-main、na-dvr、na-one、na-pair、na-surface、na-weight | 片側相対完全性の下での特殊化と三重みの中央降下。半素性を使い、coherent性は不要。全対象での仮定は未確定 |
 | 係数による判定 | [中央の係数と打切り](sections/central-fp-test.tex) の cfp-local、cfp-persistence、cfp-curve、cfp-cutoff、og-open、cfp-ms | 特異基底での片側の有限分解の段数、曲線の零化イデアル、一つの相対複体の生成次数からの打切り |
 | 全因子への降下 | [重みごとの端加群](sections/weight-face-descent.tex) の wfd-edge、wfd-main、wfd-recognize | 欠損幅の上界、片側ずつの有限性の継承、純色商を要しない条件付き有限認識 |

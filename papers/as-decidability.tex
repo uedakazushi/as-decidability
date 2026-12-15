@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.93}
+\date{2026年12月15日\quad v0.94}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -237,6 +237,21 @@ strongly right Noetherianなら，一般平坦性による有限層別化と
 （系\ref{na-open}）．任意次元の基底での欠損一の場合と，
 正則局所基底での欠損二までの場合にも半素性を使える
 （系\ref{na-one}，定理\ref{na-surface}）．
+一般の正則局所基底での非平坦性についても，特殊化の際に
+第三段または第四段以上の偶数段の係数のTorに必要な部分商を与える
+（定理\ref{hc-main}，半素な閉点の場合）．
+正則整域上で半素な相対環には係数の捩れがない
+（系\ref{ps-torsionfree}）．また，最高対合を用いると偶数次元では
+特殊像の冪零指数を改善でき，四窓の具体的な族で片側相対完全性を
+有限幅で反証できる（系\ref{tp-bound}，命題\ref{tp-klein}）．
+
+別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
+持つとする．片側相対完全性の下では，正の欠損を持つ列が同じ片側で
+有限生成であれば閉点はKoszulである．多項式増大ならば生成元の累積個数が
+幅に対して劣線型でもよい（系\ref{frg-local}）．
+有限表示やcoherent性を仮定しない．この方法は特異な局所基底にも使え，
+欠損の有界性の下では相対完全性を外しても各幅の平坦性を与える
+（定理\ref{frg-main}）．
 
 有限欠損と片側の有限表示による判定を任意個の重みの各因子に適用する．昇順基底の下で，
 $E$ がKoszulなら各色 $c$ の因子の欠損は，その色より低い文字数と
@@ -1685,6 +1700,10 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/central-fp-test}
 \input{sections/lifted-classes}
 \input{sections/normal-annihilator}
+\input{sections/parameter-socle}
+\input{sections/top-projection}
+\input{sections/higher-cuts}
+\input{sections/fraction-growth}
 \input{sections/weight-face-descent}
 \input{sections/three-cert}
 \input{sections/tc-period}

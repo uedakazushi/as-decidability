@@ -1,0 +1,202 @@
+% !TeX root = ../as-decidability.tex
+\subsection{正則列で消えるイデアルと曲線上の捩れの関係}
+\label{sec:parameter-socle}
+
+命題\ref{na-cut}と同じく，可換環 $D$ 上で $S=D^v$ とし，
+一次生成二次代数 $E$ の各幅は頂点別に有限生成射影で，
+幅 $d$ より上では零とする．相対二次双対 $A=E^!$ について，
+片側の相対Koszul候補複体が全幅で $S$ を分解すると仮定する．
+まず複数のパラメータで同時に消える元を相対環の中で調べ，
+次に一元の切断で消える部分を閉点の双加群として調べる．
+
+\subsubsection{正則列による切断}
+
+$D$ の正則列 $f_1,\ldots,f_h$（$h>0$）に対し，
+\[
+ \mathfrak a=(f_1,\ldots,f_h),\quad R=D/\mathfrak a,\quad
+ C=A/\mathfrak a A,\quad P=A\otimes_D K_D(f_1,\ldots,f_h)
+\]
+と置く．$P$ の外積生成元 $u_j$ は内部次数零で $\partial u_j=f_j$ とする．
+
+\begin{proposition}[正則列で消える部分の冪零性]\label{ps-sequence}
+$C$ が $R$ 上平坦ならば，斉次両側イデアル $Y=(0:_A\mathfrak a)$ は
+\[
+ Y^{1+b(0)}=0,\qquad
+ b(i)=
+ \begin{cases}
+  0 & (i>d),\\
+  1+\displaystyle\sum_{s=2}^{h+1} b(i+s) & (0\le i\le d)
+ \end{cases}
+\]
+を満たす．これは $A$ の中での等式である．以下，$Y^0=A$ とする．
+\end{proposition}
+\begin{proof}
+任意の左 $C$ 加群 $M$ に対し $T_i=\Tor_i^P(C,M)$ と置く．
+命題\ref{na-cut}の証明で一元の分解を正則列のKoszul分解に替える．
+$S_R=R^v$，$W_i=(E_i\otimes_D R)^\vee$ とすれば，
+対角分解に左から $C$ をテンソルした後の各層は
+右 $S_R$ 上平坦な $C\otimes_{S_R} W_i$ から誘導される．
+従って $M$ の平坦性を仮定せずに
+$C\otimes_{S_R} W_\bullet\otimes_{S_R} M$ で $T_i$ を計算でき，
+$i>d$ で $T_i=0$ となる．
+
+$K=K_D(f_1,\ldots,f_h)$ と書き，
+$P\otimes_A P=A\otimes_D K\otimes_D K$ と同一視する．
+左右の外積生成元のうち右の組を
+$\delta_j=u_j\otimes 1-1\otimes u_j$ に取り替える．
+これは二組の外積変数の可逆な一次変換であり，
+左 $P$ 上で $\delta_{j_1}\cdots\delta_{j_a}$（$j_1<\cdots<j_a$）
+を基底に取れる．差の外積次数が $a$ 以上の部分を $D^a$ とする．
+各 $\delta_j$ はサイクルであり，右の $u_j$ を左の $u_j$ に
+置き換える際の誤差は差の次数を一つ上げる．従って $D^a$ は
+DG双加群であり，
+\[
+ D^0=P\otimes_A P,\qquad D^{h+1}=0,\qquad
+ D^a/D^{a+1}\simeq P[a]^{\oplus\binom ha}\quad(0\le a\le h).
+\]
+実際，最後の同型の逆は，各添字集合について斉次元 $p$ のシフトを
+$(-1)^{a|p|}p\delta_{j_1}\cdots\delta_{j_a}$ の類に送る．
+
+$G(X)=C\otimes_P^{\mathbf L}X\otimes_P^{\mathbf L}M$ とする．
+$P$ は両側で $A$ 上有界自由であるから，包含の合成は左 $C$ 加群の射
+\[
+ T_i=H_{i+h}G(D^h)\longrightarrow H_{i+h}G(D^0)
+             =\Tor_{i+h}^A(C,M)
+\]
+を与える．$i\ge0$ のとき右辺は $Y$ の左作用で消える．
+実際，$y\in Y$ の左乗法は右 $A$ 加群射
+$C\to A$，$\bar a\mapsto ya$ と商射 $A\to C$ の合成であり，$i+h>0$ である．
+一方，$D^{a+1}\to D^a$ による第 $i+h$ ホモロジーの射の核は，
+長完全列により $T_{i+h+1-a}^{\oplus\binom ha}$ の商である．
+そこで $i$ に関する降下帰納法で $Y^{b(i)}T_i=0$ を示す．
+まず $YT_i$ は $G(D^0)$ のホモロジーに零に移る．
+$a=0,\ldots,h-1$ の順に，$G(D^a)$ で既に像が零ならば，
+さらに $Y^{b(i+h+1-a)}$ を作用させて $G(D^{a+1})$ での像も消せる．
+これで漸化式に従う消滅を得る．
+$Y$ 自身は左 $C$ 加群なので $M=Y$ と取れる．
+$H_0(P)=C$ より $T_0=Y$ であり，結論が従う．
+\end{proof}
+
+\begin{corollary}[半素な相対環の捩れの消滅]\label{ps-torsionfree}
+$D$ がNoether正則整域で $A$ が半素ならば，各 $A_n$ は $D$ 上捩れなしである．
+特に $D$ が複素数体を含む三次元正則局所環であれば，
+$A$ と閉点の二次双対の半素性から閉点のKoszul性が従う．
+\end{corollary}
+\begin{proof}
+非零捩れ元があると仮定し，そのような元の $D$ 上の零化イデアルの中で
+極大な $\mathfrak p=\operatorname{ann}_D x$ を取る．
+$ab\in\mathfrak p$，$b\notin\mathfrak p$ ならば $bx$ は非零捩れ元で，
+その零化イデアルは極大性により $\mathfrak p$ である．
+従って $a\in\mathfrak p$ であり，$\mathfrak p$ は素イデアルとなる．
+同じ極大性から $Y=(0:_A\mathfrak p)$ は $D/\mathfrak p$ 上捩れなしである．
+
+正の次元の正則局所環 $D_{\mathfrak p}$ で正則パラメータ系を取り，
+命題\ref{ps-sequence}を適用する．相対完全性は局所化で保たれ，
+パラメータ系による商は基底が体なので平坦性は自動である．
+従って $Y_{\mathfrak p}$ は冪零である．
+$Y\to Y_{\mathfrak p}$ が単射だから $Y$ 自身も冪零となり，
+$x\in Y$ と $A$ の半素性に反する．
+
+三次元の場合，正則パラメータ系の一つの元 $y$ は各 $A_n$ 上で正則である．
+従って各幅で命題\ref{rc-base}のコバール分解を $D/(y)$ に移しても
+正のホモロジーは生じない．同命題の錐の比較により片側相対完全性が保たれる．
+二次元の正則局所環 $D/(y)$ 上では閉点の欠損は高々二であり，
+閉点の代数は変わらないので定理\ref{na-surface}を使える．
+\end{proof}
+
+高次元で同じ切断を反復する際には，切断後の捩れの消滅を別に示す必要がある．
+また，上の証明は半素性を仮定しない相対環の全捩れが素根基に入ることを
+示してはいない．固定した素イデアルの外で $x$ を選ぶと，
+$bx\ne0$ でも $bx$ がその素イデアルに入る可能性がある．
+
+\subsubsection{曲線上の捩れと自己Tor}
+
+$D$ を一様化元 $z$，剰余体 $k$ の離散付値環とし，
+$C=A/zA$，$P=A\otimes_D K_D(z)$，$Y=(0:_A z)$ とする．
+$Y$ は $C$ 双加群で，各幅，各頂点対での $k$ 次元は
+捩れ基本因子の指数によらずその総数に等しい．実際，$D/(z^a)$ は
+$a\ge1$ なら $z$ の核に一次元を与える．その $C$ への像は
+$a>1$ なら零である．$C_+$ を正幅の部分，$S_k=C/C_+=k^v$ と置く．
+
+\begin{proposition}[捩れの生成元と関係に対する制約]\label{ps-spectral}
+$d\le5$ ならば内部次数を保つ双加群の同型と消滅
+\[
+ \Tor^{C}_3(Y,Y)\simeq Y\otimes_C Y\otimes_C Y,\qquad
+ \Tor^{C}_2(Y,Y)=0
+\]
+があり，$d\le4$ ならばさらに $\Tor^{C}_1(Y,Y)=0$ である．
+任意の $d$ で，$Y\ne0$ かつ $Y/C_+Y$ の始点が全頂点を含めば，
+$Y$ の左射影次元は少なくとも二である．
+$Y/YC_+$ の終点について同様の条件を置けば，右射影次元も少なくとも二である．
+また $d\le5$ で $U=Y/(C_+Y+YC_+)$ に
+$e_i U e_j,e_j U e_l,e_l U e_m$ が全て非零となる頂点 $i,j,l,m$ があれば，
+左右の射影次元はともに少なくとも三である．
+\end{proposition}
+\begin{proof}
+$T=C\otimes_P^{\mathbf L} C$，$T_q=H_q(T)$ とする．
+命題\ref{na-cut}の証明より $T_q=0$ が $q>d$ で成り立つ．
+定理\ref{na-main}の証明で $I=\ker(P\to C)$ に対して得た
+擬同型 $Y[1]\to I$ により，左 $C$ 加群の三角形
+\[
+ (T\otimes_C^{\mathbf L}Y)[1]\longrightarrow C\longrightarrow T
+              \longrightarrow (T\otimes_C^{\mathbf L}Y)[2]
+\]
+を得る．ここでは $C\otimes_P^{\mathbf L}Y\simeq T\otimes_C^{\mathbf L}Y$
+を用いた．実際，$C$ の右 $P$ 半自由分解を $L$ とすると，
+$L\otimes_P C$ は右 $C$ 半自由であり，これに $Y$ をテンソルすれば
+$L\otimes_P Y$ となる．従って $T_0=C$，$T_1=0$ であり，$n\ge0$ に対し
+\[
+             T_{n+2}\simeq H_n(T\otimes_C^{\mathbf L}Y)
+\]
+となる．この同型は右 $C$ 作用とも可換である．実際，$c\in C$ を
+$A$ に持ち上げて $I\to P\to C$ の各項に右から掛ける．
+$Y[1]$ と $C$ での作用はいずれも $c$ の右乗法なので，
+長完全列の自然性から主張が従う．三角形自体を $C$ 双加群の
+三角形と見なす必要はない．
+
+右 $C$ 加群としての $T$ のホモロジーによる切断を使うと，
+第一象限のスペクトル系列
+\[
+ E^2_{p,q}=\Tor^C_p(T_q,Y)
+ \quad\Longrightarrow\quad H_{p+q}(T\otimes_C^{\mathbf L}Y)
+                     \simeq T_{p+q+2}
+\]
+を得る．左端の $C$ への左乗法は右 $P$ 加群射なので，
+右 $C$ 加群としての $T$ の導来圏での自己射を誘導する．
+この射と $Y$ への右乗法に関する自然性から，第二頁以降は双加群の系列であり，
+各内部次数を保つ．微分 $d_r$ は $(p,q)$ から $(p-r,q+r-1)$ に向かう．
+第零行では $p=0$ だけが残り，第一行は零なので，
+総次数零，一から $T_2=Y$，$T_3=0$ を得る．
+次に総次数二，三では $(0,2),(1,2)$ だけが残り，
+流入も流出もない．従って
+\[
+             T_4\simeq Y\otimes_C Y,\qquad T_5\simeq\Tor^C_1(Y,Y).
+\]
+$(2,2)$ には非零の出入りがなく，$(3,2)$ と $(0,4)$ で可能な微分は
+\[
+ d_3\colon E^3_{3,2}=\Tor^C_3(Y,Y)\longrightarrow
+              E^3_{0,4}=Y\otimes_C Y\otimes_C Y
+\]
+だけである．$d\le5$ ならば三つの位置の極限項は全て零なので，
+$\Tor^C_2(Y,Y)=0$ であり，この $d_3$ は同型である．
+$d\le4$ での追加の消滅は $T_5=0$ による．
+
+左射影次元が高々一ならば，$p\ge2$ の列は零である．
+$T_q\ne0$ となる最大の $q$ を取ると，$(0,q)$ には流入も流出もなく，
+$T_{q+2}=0$ から $T_q\otimes_C Y=0$ となる．ところが
+\[
+ T_q\otimes_C Y\twoheadrightarrow
+ (T_q/T_q C_+)\otimes_{S_k}(Y/C_+Y)
+\]
+の右辺は始点の仮定により非零である．実際，$T_q$ の内部次数は
+対角分解から下に有界であり，最小幅の非零成分が $T_q/T_q C_+$ に残る．
+これで矛盾を得る．右射影次元については反対環を用いる．
+最後に $Y\otimes_C Y\otimes_C Y$ は
+$U\otimes_{S_k} U\otimes_{S_k} U$ に全射するから，
+三つの成分の条件の下で $\Tor^C_3(Y,Y)\ne0$ となる．
+\end{proof}
+
+特に全頂点で同じ最初の幅に捩れがあれば，
+その幅の各始点から出る非零成分は全て $U$ に残り，三つを順に接続できる．
+これらは捩れが生じたときの必要条件であり，射影次元や捩れの有無の
+有限判定を与えるものではない．

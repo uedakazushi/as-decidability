@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.93。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.94。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 片側の生成元と分数環
+
+[frg-main、frg-path](../papers/sections/fraction-growth.tex) では古典Ore局所化の基本性質（共通分母、平坦性、普遍性）を用いる。fo-fractions の両側有限生成と片側Noetherの仮定は使わず、分数環の存在を仮定する箇所と経路の積から構成する箇所を分けた。局所化した列の消滅、片側だけでの核と余核の評価、Krullの交叉定理を使う最小関係の初項は本文で論証した。[ps-sequence、ps-spectral](../papers/sections/parameter-socle.tex)、[tp-top](../papers/sections/top-projection.tex)、[hc-main](../papers/sections/higher-cuts.tex) は既存の対角分解を用いる。外部の分類結果は使用していない。先取性は未確認。
 
 ## 正規元と二元の導来商
 
