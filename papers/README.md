@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.119
+2026-12-15 / v0.120
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -93,6 +93,8 @@
 | 生成幅の濾過と増大 | [lp-width、lp-gap、lp-high、lp-growth、lp-standard、lp-every、lp-four](sections/lifted-pairs.tex) | 標準の経路次元と有界欠損で第四段以上の有限性に帰着。個数の比較から指数増大。全候補での成立は未証明。 |
 | 候補複体の持上げ | [最小分解とBetti数](sections/lifted-classes.tex) の lv-compute、lv-free、lv-gap、lv-high、lv-betti、lv-test | 巡回頂点で第三段からの有限性に帰着。持上げの下で各段のBetti数を制御。全幅の持上げと増大条件の有効化は未完 |
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
+| 初回幅からの有効な比較 | [fp-square、fp-cycle、fp-drop、fp-long、fp-height、fp-test、fp-semi](sections/finite-propagation.tex) | 有限幅での二段の比較と二つの厚みの間での捩れ指数の降下。曲線の次数を入力する[整数計算](../code/finite_propagation.py)。 |
+| 経路と欠損の増大 | [fp-growth、fp-low、fp-four、fp-five](sections/finite-propagation.tex) | 経路次元の増加による高い列の増大。初回の上端での乗法の単射、四次元の有限切断と五次元のBetti数。 |
 | 欠損の列を指定した判定 | [ri-interval、ri-five、ri-search](sections/rank-intersection.tex) | 係数環上の自己Torと高い欠損の制御。正則部分の計算が別にある場合の検査幅探索。 |
 | 分数階数と特殊化 | [ri-rank、ri-pivot、ri-euler、ri-four、ri-special](sections/rank-intersection.tex) | 距離四の交叉。[整数証明書](../code/verify_rank_intersection.py)。一般点で正則、特殊点で経路の積が消えず欠損二以下なら五次元・周期五で正則性を保つ。全幅の仮定が残る。 |
 | 終端への射影と通常の積 | [ds-tail、ds-ratios](sections/derived-specialization.tex) | 生成幅の大きい項を残し、距離と最小生成元数に関する有理線型不等式を得る。[整数検算](../code/verify_tor_tails.py)。 |

@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.119}
+\date{2026年12月15日\quad v0.120}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -272,6 +272,15 @@ $d\ge8$ が必要である
 さらに四次元の半素な閉点では欠損三の列の消滅，五次元で
 接続できる非零斉次経路の積が消えない閉点では欠損三と四の列の消滅が
 正則性と同値になる（系\ref{lp-four}，\ref{ri-five}）．
+この比較を有限幅で行うため，初回幅に対してどの幅まで調べれば
+指定した欠損を検出できるかを求めた．経路次元が増す場合には，
+二つの厚みの導来商の間で印の個数に応じて係数の付値が上がる．
+これと曲線上の経路商の次数から，閉点での所定の有限条件の下，
+検出幅を初回幅 $w$ の関数 $\exp(O_d(\log^2(w+1)))$ で抑える
+（補題\ref{fp-drop}，\ref{fp-height}，定理\ref{fp-test}）．
+正則点の閉包で接続可能な非零斉次経路の積が消えなければ，
+経路次元の増加はある高い欠損の列の各幅で $\Omega(n^d)$ の増大を伴う
+（定理\ref{fp-growth}）．初回幅自体の上界は未解決である．
 
 別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
 持つとする．片側相対完全性の下では，正の欠損を持つ列が同じ片側で
@@ -1867,6 +1876,7 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/thin-ideal}
 \input{sections/derived-specialization}
 \input{sections/rank-intersection}
+\input{sections/finite-propagation}
 \input{sections/bar-retract}
 \input{sections/first-extension}
 \input{sections/retained-cuts}
