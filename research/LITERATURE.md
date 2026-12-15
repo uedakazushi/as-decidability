@@ -1,6 +1,10 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.95。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.96。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 初回幅、区間の制限と分数環の成分
+
+[任意の切れ目](../papers/sections/retained-cuts.tex) は有限区間の分配性に関する cb-main、cb-first と関連する。切れ目を一つ以上残す部分複体の比較を直接証明し、一般のVeroneseのKoszul性を外部入力としていない。[一次のExt](../papers/sections/first-extension.tex)、[初回の最高二段](../papers/sections/first-derivation.tex) は基底の随伴素点、標準切断と対角分解から導く。[分数環](../papers/sections/twisted-fractions.tex) は両側Ore局所化の平坦性と双加群のExtの比較を用い、有限長と成分ごとの双対性を本文で論証した。類似のVeronese判定、二重導分、分数環の双対性を含む先行研究との新規性の比較は未完了。
 
 ## 両側イデアルによる検出と左右の持上げ
 

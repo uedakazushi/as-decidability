@@ -1,6 +1,14 @@
 # 検証範囲
 
-2026-12-15 / v0.95
+2026-12-15 / v0.96
+
+## 初回幅と区間の制限
+
+- [fd-top、fd-derive、fd-free](../papers/sections/first-derivation.tex) の初回幅より前の消滅、外因子の幅、反転後の符号と内導分、左加群射の切断幅、自由閉路に必要な積の仮定を照合した。[fx-test、fx-strand、fx-socle](../papers/sections/first-extension.tex) は局所化後の随伴素点、最高段の単射、可縮対の寄与、余核の一次のExtと双対のコホモロジーの対応を点検した。
+- [rcu-compare〜rcu-delta](../papers/sections/retained-cuts.tex) は切れ目の集合での交叉、比較同型の範囲、周期を保つ平行移動、一頂点への帰着と次数移動、Euler標数の符号を照合した。比較と帰着には独立したAIによる点検も用いた。ルートで `python3 -B code/verify_retained_cuts.py` を実行し、[四窓の有理数検算](../code/verify_retained_cuts.py) で幅四の全始点と全7配置を調べた。標準値は一つの切れ目で順に45、65、45、二つで15、35、15、三つで1。$t=36107/31164$ での差は各始点で順に $(-1,-1,-1,1,1,1,0)$、$t=1/2$ で全て零。
+- [twf-main、twf-grade、twf-top、twf-diagonal](../papers/sections/twisted-fractions.tex) は局所化の左右、任意直和と有限長の使用、対角複体の反転と符号、成分ごとの最高段と隅の非消滅を点検した。全候補での生成幅上界と停止性、形式証明、新規性の確認は未達。
+
+v0.96をルートの `latexmk papers/as-decidability.tex` で869頁に組版。PDFの4、441〜456頁の表示、SyncTeXの生成と圧縮整合性、221 TeXファイル・1817ラベルの重複と参照、変更Markdownのローカルリンク先を確認した。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。既存の旧式フォント命令の警告は残る。
 
 ## 両側イデアルによる検出と左右の持上げ
 

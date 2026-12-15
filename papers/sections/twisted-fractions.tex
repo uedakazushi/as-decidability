@@ -1,0 +1,387 @@
+% !TeX root = ../as-decidability.tex
+\subsection{半単純な分数環と成分を置換する双加群}
+\label{sec:twisted-fractions}
+
+定理\ref{if-main}の半素商を $B$ とする．ここでは $B$ の両側古典商環が
+半単純Artinである場合に，濾過の各層の右作用に異なる自己同型を使うことを許す．
+各自己同型が分数環の単純成分を置換してもよい．
+問題は，補題\ref{frg-corner}で使った最高段の二つの非零加群が
+異なる成分に支えを持てば，そのテンソルが零になり得ることである．
+対角分解のFrobenius双対と，単純成分を結ぶ双加群のExtを用いて，
+テンソルを取るべき成分で最高段が一致することを示す．
+
+体 $k$ 上で第\ref{sec:bounded-cobar}節の $S=k^v,E,W_i,P,C,H_j$ を用いる．
+特に $E$ は最高幅 $d\ge1$ の一次生成有限次元Frobenius代数，
+$P$ はそのコバール，$C=H_0(P)$，$H_j=H_j(P)$ である．
+以下，内部次数を忘れる．$C\twoheadrightarrow B=C/N$ を非零の半素な商とし，
+$B$ の両側古典商環が
+\[
+                    Q=\prod_{x\in X} Q_x
+\]
+と有限個の単純Artin環に分解すると仮定する．$f_x\in Q$ をその中心冪等元とする．
+頂点の冪等元 $e_p\in S$ の像とは区別する．
+両側Ore局所化の平坦性と $Q\otimes_B Q=Q$ を用いる．
+
+$B$ 双加群 $M$ について次の条件を考える．
+\begin{equation}\label{twf-length}
+ \begin{gathered}
+ L(M)=Q\otimes_B M\ \text{の右作用が右 $Q$ 作用に延び，}\\
+ L(M)\ \text{が左右それぞれ $Q$ 上有限長である．}
+ \end{gathered}
+\end{equation}
+延長は左 $Q$ 作用と可換である．この条件は双部分商で保たれる．
+実際，左局所化後に $Q$-$B$ 双部分加群上で右分母の作用は単射であり，
+左有限長により全射となるので，右からの逆元でも保たれる．
+よって双部分商は $Q$ 双加群として取れ，両側の長さも増えない．
+例えば任意の $k$ 代数自己同型 $\sigma$ で右作用を捩った
+$B_\sigma$ は，$\sigma$ が正則元を保ち $Q$ に延びるのでこの条件を満たす．
+
+\begin{theorem}[分数環上での消滅と冪零核]\label{twf-main}
+欠損が有界であり，全ての $H_j$（$j=0$ を含む）が $C$ 双加群として
+有限濾過を持ち，各層が式\eqref{twf-length}を満たす $B$ 双加群であるとする．
+このとき次が成り立つ．
+\begin{enumerate}
+ \item $\Tor_i^P(Q,Q)=0$ が全ての $i>0$ で成り立つ．
+ \item $j>0$ の $H_j$ の各層 $M$ は $L(M)=0$ を満たす．
+       また $N$ は冪零で，$L(N^r/N^{r+1})=0$ が全ての $r\ge1$ で成り立つ．
+ \item $C$ の上記の濾過の各層 $M$ で $M\to L(M)$ が単射なら，
+       $N=0$ であり，$H_j$ から $C$ への双加群射は $j>0$ で全て零である．
+       特に $C$ の各層が $B_\sigma$ の双部分加群ならこの結論が得られる．
+\end{enumerate}
+\end{theorem}
+
+\subsubsection{局所化した対角分解の有限性}
+
+$C$ 双加群 $Y$ に対し
+\[
+              F_i(Y)=\Tor_i^P(Y,Q),\qquad T_i=\Tor_i^P(Q,Q)
+\]
+と置く．前者は $C$-$Q$ 双加群，後者は $Q$ 双加群である．
+$M$ が式\eqref{twf-length}の層なら，左局所化して
+\begin{equation}\label{twf-layer}
+        Q\otimes_B F_i(M)
+         =\Tor_i^P(L(M),Q)
+         \simeq L(M)\otimes_Q T_i
+\end{equation}
+を得る．第一の等式は左 $P$ 加群 $Q$ の半自由分解と平坦性による．
+第二の同型には，$L(M)$ の右作用の延長と $Q$ の半単純性を用いた．
+特に $Q\otimes_B F_i(B)=T_i$ である．
+
+以下，$C$-$Q$ 双加群に対し，有限濾過の各層 $Z$ が
+$B$-$Q$ 双加群であり，$Q\otimes_B Z$ が左右それぞれ $Q$ 上有限長となる性質を使う．
+これは双部分商と拡大で閉じる．双部分商には誘導濾過と左局所化の平坦性を，
+拡大には両端の濾過の連結を使えばよい．もとの双加群自身が
+$B$-$Q$ 双加群であれば，その左局所化は左右有限長となる．
+
+\begin{lemma}[局所化後の両側の長さ]\label{twf-finite}
+定理\ref{twf-main}の仮定の下で，各 $T_i$ は左右それぞれ $Q$ 上有限長である．
+\end{lemma}
+\begin{proof}
+$T_0=Q\otimes_C Q=Q$ である．$T_i$ が $i\le n$ で左右有限長とする．
+式\eqref{twf-layer}により，層 $M$ に対して $F_i(M)$ は $i\le n$ で
+上記の性質を持つ．実際，テンソルの左有限長は第二因子を左射影加群として
+有限自由加群の直和因子に取ることから従い，右も同様である．
+長完全列により，そのような層の有限回の拡大にも同じ性質が従う．
+
+$J=\ker(P\to B)$ とすると，$H_0(J)=N$，$H_j(J)=H_j$（$j>0$）であり，
+$N$ には $C$ の濾過を制限できる．
+補題\ref{frg-corner}と同じホモロジー次数による標準切断で
+\[
+ E^2_{i,j}=F_i(H_j(J))\quad\Longrightarrow\quad
+                    H_{i+j}(J\otimes_P^{\mathbf L} Q)
+\]
+を得る．左 $C$ 作用は切断に残した左 $P$ 作用から，右 $Q$ 作用は
+第二変数から得られる．切断は欠損の上界により有限段で十分である．
+全次数 $n$ への寄与は $i\le n$ に限られるので，
+$H_n(J\otimes_P^{\mathbf L} Q)$ は上記の性質を持つ．
+$J\to P\to B$ の長完全列から $F_{n+1}(B)$ はこれに埋め込まれる．
+従ってその左局所化 $T_{n+1}$ は左右有限長である．
+\end{proof}
+
+\subsubsection{単純成分を結ぶ双加群のExt}
+
+$D,D'$ を単純Artinな $k$ 代数とし，
+$R_{D,D'}=D\otimes_k(D')^{\mathrm{op}}$，$D^e=R_{D,D}$ と置く．
+環 $R$ と左 $R$ 加群 $V$ に対して
+\[
+ \gamma_R(V)=\inf\{r\ge0:\ \text{ある集合 }\Lambda\text{ で }
+                      \Ext_R^r(V,R^{(\Lambda)})\ne0\},
+ \qquad g(D)=\gamma_{D^e}(D)
+\]
+と定める．空集合の下限は $+\infty$ である．
+上付きの $(\Lambda)$ は直和を表す．任意の直和を許すことで，
+$D^e$ のNoether性や，その上での $D$ の有限表示性を使わずに済む．
+
+\begin{lemma}[両成分での一致]\label{twf-grade}
+$V$ が非零の $D$-$D'$ 双加群で左右それぞれ有限長なら，
+\[
+                  g(D)=\gamma_{R_{D,D'}}(V)=g(D')
+\]
+である．
+\end{lemma}
+\begin{proof}
+$D$ の左 $D^e$ 射影分解 $U_\bullet$ に右から $V$ をテンソルすると，
+$U_\bullet\otimes_D V$ は $V$ の左 $R_{D,D'}$ 射影分解になる．
+実際，$V$ は左 $D$ 上平坦で，$D^e\otimes_D V$ に対応する
+$D\otimes_k V$ は $V$ の右 $D'$ 射影性により左 $R_{D,D'}$ 上射影的である．
+$R=R_{D,D'}$，$V^*=\Hom_{\mathrm{mod}\text{-}D'}(V,D')$ と置く．
+$V$ は右 $D'$ 上有限生成射影的なので，随伴から
+\[
+ \Hom_R(U_\bullet\otimes_D V,R^{(\Lambda)})
+ \simeq
+ \Hom_{D^e}\bigl(U_\bullet,D\otimes_k (V^*)^{(\Lambda)}\bigr)
+\]
+を得る．ここで $V^*$ への右 $D$ 作用は $V$ への左乗法の前合成である．
+$V^*$ は非零である．単純Artin環上の右加群には単純加群が同型を除き
+一種類だけなので，$(V^*)^{(\Lambda)}$ はある $D^{(\Lambda')}$ の直和因子であり，
+逆に任意の $D^{(\Lambda')}$ は十分大きい $\Lambda$ に対して
+$(V^*)^{(\Lambda)}$ の直和因子である．
+これらに左から $D\otimes_k-$ を施せば，右辺の係数と自由な $D^e$ 加群との
+間で同じ比較ができる．従ってExtが初めて非零になり得る次数は $g(D)$ である．
+左右を入れ替えて反対環を使えば，$g(D')$ との一致も従う．
+実際，二つのテンソル因子の交換により
+$g((D')^{\mathrm{op}})=g(D')$ である．
+\end{proof}
+
+\subsubsection{対角複体の反転と最高段}
+
+$g_x=g(Q_x)$ と書く．補題\ref{te-edge}の証明の対角分解を
+$P\to C\to B\to Q$ で両側から $Q$ に移した複体を
+\[
+                    K_i=Q\otimes_S W_i\otimes_S Q
+                    \qquad(0\le i\le d)
+\]
+とする．各項は $Qe_p\otimes_k e_qQ$ の有限直和で，左 $Q^e$ 加群として
+有限生成射影的である．元の対角分解が有限段の半自由分解であるため，
+内部次数を忘れても $H_i(K)=T_i$ である．
+ここでは補題\ref{te-edge}の有限表示性の仮定を必要としない．
+
+\begin{lemma}[成分ごとの最高段]\label{twf-top}
+定理\ref{twf-main}の仮定の下で，各 $x$ に対して $0\le g_x\le d$，
+\[
+                   \max\{i:f_xT_i\ne0\}=d-g_x
+\]
+である．
+\end{lemma}
+\begin{proof}
+\proofstep{両側の作用と微分の符号．}
+$E_d$ の各始点の一次元空間で非零の汎関数を選び，その和を
+他の幅では零としたものを $\lambda$ とする．
+$\lambda(ab)=\lambda(b\nu(a))$ で定めたNakayama自己同型は
+幅を保ち，$e_p$ を $e_{\nu(p)}$ に送る．ここで $\nu(p)$ は
+始点 $p$ の最高幅の終点である．
+実際，完全対合が写像 $\nu$ を一意に定め，積の結合則が乗法性を与える．
+$W_i$ 上の前合成を $\nu^* w=w\circ\nu$ と書く．
+分割と可換なので，$C$ にも自己同型を誘導する．
+$C$ の自己同型 $\alpha$ を，幅零では $\nu^*$，幅一では
+$(-1)^{d-1}\nu^*$ によって定める．
+$C$ の仮定した濾過で左から $N$ を掛けると一段下がるため，
+$N$ は冪零である．$B$ の半素性から全ての冪零両側イデアルは $N$ に含まれ，
+$\alpha(N)=N$ が従う．従って $\alpha$ は $B$ と $Q$ に自己同型を誘導する．
+
+$(K^\star)^i=\Hom_{Q^e}(K_i,Q^e)$ に余微分 $\phi\mapsto\phi\partial_{i+1}$ を入れる．
+右 $Q^e$ 加群を $Q$ 双加群に直す際，$x\phi y=\phi\cdot(y\otimes x^{\mathrm{op}})$
+とする．$u\in e_p E_i e_q$ に対応する記号 $[u]$ は，
+$1\otimes w\otimes1$ を $w(u)e_p\otimes e_q^{\mathrm{op}}$ に送る写像であり，
+$[u]\in e_q(K^\star)^ie_p$ である．$E_1$ の頂点別基底を $a$，
+その双対の $Q$ への像を $x_a$ とすると
+\[
+       \partial^*[u]=
+          \sum_a\bigl([a u]x_a+(-1)^{i+1}x_a[u a]\bigr).
+\]
+実際，$K_{i+1}$ の微分が左の文字を分けるときは，
+値の第一因子にその文字が入り，反転後の右乗法となる．
+右の文字を分けるときは第二因子に入り，符号は $(-1)^{i+1}$ である．
+
+$w_u(v)=\lambda(vu)$ と置くと
+$w_u\in e_{\nu^{-1}(q)} W_{d-i} e_p$ である．
+$K_{d-i}$ で $1\otimes w_u\otimes1$ を単に $w_u$ と書けば
+\[
+        \partial w_u
+         =\sum_a\bigl((\nu^*x_a)w_{ua}
+                          +(-1)^{d-i}w_{au}x_a\bigr).
+\]
+左の分割には $\lambda(a v u)=\lambda(vu\nu(a))$ を用いて基底を替えた．
+ここで $\nu^*x_a$ は前合成した文字を $Q$ に移したものを表す．
+$c_0=1$，$c_{i+1}=(-1)^{i+d}c_i$ とすれば
+\[
+       x[u]y\ \longmapsto\ c_i\,\alpha(x)w_u y
+           \qquad ((K^\star)^i\longrightarrow K_{d-i})
+\]
+は左作用を $\alpha$ で捩った複体の同型である．
+実際，二つの式で左の文字の係数は
+$c_{i+1}(-1)^{i+1+d-1}=c_i$，右の文字の係数は
+$c_{i+1}=c_i(-1)^{d-i}$ となる．頂点は $\alpha(e_q)=e_{\nu^{-1}(q)}$
+で整合し，全単射性は完全対合による．
+
+\proofstep{Extが出る最小次数．}
+$R_{xy}=Q_x\otimes_k Q_y^{\mathrm{op}}$，$K_{xy}=f_xKf_y$ とする．
+この成分の左 $R_{xy}$ 双対は，反転後には $f_y K^\star f_x$ の成分に対応する．
+$\alpha(f_y)=f_{\pi(y)}$ と書くと，今の同型により
+\begin{equation}\label{twf-flip}
+ H^n\Hom_{R_{xy}}(K_{xy},R_{xy})\ne0
+       \quad\Longleftrightarrow\quad
+                  f_{\pi(y)}T_{d-n}f_x\ne0 .
+\end{equation}
+$Q_y\simeq Q_{\pi(y)}$ なので $g_y=g_{\pi(y)}$ である．
+
+任意の集合 $\Lambda$ に対して，係数の入射分解を使うと
+\[
+ \Ext_{R_{xy}}^r(f_xT_i f_y,R_{xy}^{(\Lambda)})
+   \quad\Longrightarrow\quad
+ H^{i+r}\Hom_{R_{xy}}(K_{xy},R_{xy}^{(\Lambda)})
+\]
+という第一象限のスペクトル系列を得る．
+実際，$K_i$ から入射分解の第 $r$ 項への射を全次数 $i+r$ に置き，
+先に $K$ からの余微分を取ると上記の第二頁を得る．
+逆順には各項の射影性を使う．
+補題\ref{twf-finite}と補題\ref{twf-grade}により，
+$f_x T_i f_y\ne0$ なら $g_x=g_y$ であり，第二頁で $r<g_y$ の部分は零である．
+各項が有限生成射影的なので，収束先は一個の係数 $R_{xy}$ での
+コホモロジーの $\Lambda$ 個の直和である．
+
+$x=y$ とする．もし $g_y=+\infty$ なら，$K_{yy}$ の双対は完全である．
+有界な射影複体であるため可縮となり，二重双対を取ると
+$H_0(K_{yy})=Q_y\ne0$ に反する．よって $g_y$ は有限である．
+定義により適当な $\Lambda$ では $(i,r)=(0,g_y)$ に非零の項がある．
+高次微分は $(i,r)$ から $(i-s+1,r+s)$（$s\ge2$）へ向かうので，
+この項には流出がなく，流入も $r<g_y$ からであるため零である．
+従って全次数 $g_y$ で双対のコホモロジーは非零で，特に $g_y\le d$ である．
+一方，任意の $x$ に対して全次数 $g_y$ 未満では零である．
+式\eqref{twf-flip}より $f_{\pi(y)}T_i$ は $i=d-g_y$ で非零，
+それより上では零であり，主張を得る．
+\end{proof}
+
+\subsubsection{成分を揃えた標準切断}
+
+\begin{proof}[定理\ref{twf-main}の証明]
+$g_x$ の一つの値 $g$ を固定し，$f=\sum_{g_x=g}f_x$，$b=d-g$ とする．
+左 $C$ 加群で，有限濾過を持ち，各層 $Z$ が左 $B$ 加群で
+$fQ\otimes_B Z=0$ となるもののクラスを $\mathcal T_g$ とする．
+これは部分加群，商，拡大で閉じる．もとから左 $B$ 加群である場合，
+このクラスへの所属は $fQ\otimes_B-$ が零になることと同値である．
+実際，$fQ$ は右 $B$ 上平坦であり，もとの左 $B$ 加群の任意の
+左 $C$ 部分加群も左 $B$ 部分加群である．
+
+仮定の一つの層 $M$ について $U=L(M)$ と置くと，
+補題\ref{twf-grade}より $f_x U f_y\ne0$ なら $g_x=g_y$ である．
+従って $fU=fUf$ となり，式\eqref{twf-layer}から
+\[
+          fQ\otimes_B F_i(M)\simeq fU\otimes_{fQ} fT_i
+\]
+を得る．補題\ref{twf-top}により $i>b$ なら右辺は零である．
+$M\notin\mathcal T_g$ なら $fU\ne0$ であり，ある $y$ で
+$g_y=g$，$fU f_y\ne0$ となる．$f_y T_b\ne0$ だから
+単純Artin環 $Q_y$ 上の非零な右加群と非零な左加群のテンソルとして，
+この成分の $i=b$ での寄与は非零である．
+
+同じ濾過を持つ $C$ 双加群 $Y$ に対しても
+\[
+ \begin{aligned}
+ i>b&\quad\Longrightarrow\quad F_i(Y)\in\mathcal T_g,\\
+ Y\notin\mathcal T_g&\quad\Longrightarrow\quad F_b(Y)\notin\mathcal T_g
+ \end{aligned}
+\]
+が成り立つ．第一の主張は長完全列で従う．
+第二の主張には，$Y$ の濾過で初めて $\mathcal T_g$ に入らない層を取る．
+それより前の段では全ての $F_i$ が $\mathcal T_g$ に入る．
+この層を加えた段では $F_b$ が $\mathcal T_g$ に入らず，
+以降の各段へ移るときの $F_b$ 上の射の核は，
+新たに加える層の $F_{b+1}$ の商であるため $\mathcal T_g$ に入る．
+これで最後まで $F_b$ は $\mathcal T_g$ に入らない．
+なお，$Y\in\mathcal T_g$ なら全ての層が $\mathcal T_g$ に入るので，
+同じ長完全列で全ての $F_i(Y)$ が $\mathcal T_g$ に入る．
+
+ここで，右 $P$ 加群 $P$ の標準切断による左 $C$ 線型な系列
+\[
+         E^2_{i,j}=F_i(H_j)
+                \quad\Longrightarrow\quad H_{i+j}(P\otimes_P^{\mathbf L}Q)
+\]
+を取る．$H_0=C$ が $B$ に全射し，$fQ\ne0$ であり，欠損は有界なので，
+$a=\max\{j:H_j\notin\mathcal T_g\}$ が存在する．
+$(b,a)$ の項は $\mathcal T_g$ に入らない．他方，
+$i>b$ または $j>a$ の項は全て $\mathcal T_g$ に入る．
+従って命題\ref{if-corner}と同じく，この隅の項に出入りする微分の像は
+全て $\mathcal T_g$ に入り，極限の項は $\mathcal T_g$ に入らない．
+収束先は次数零の $Q$ だから $a=b=0$ となる．
+全ての $g$ に対してこの議論ができるため，$g_x=d$ が全成分で成立し，
+補題\ref{twf-top}から第一の主張を得る．
+さらに正の $H_j$ の各層 $M$ は $L(M)=0$ を満たす．
+
+補題\ref{twf-finite}の $J\to P\to B$ の長完全列で
+$Q\to B\otimes_C Q$ が同型だから，
+\[
+ F_1(B)\simeq H_0(J\otimes_P^{\mathbf L}Q)
+             =N\otimes_C Q=(N/N^2)\otimes_B Q .
+\]
+中央の等式は非負複体の第零段の計算である．従って
+\[
+      0=T_1\simeq Q\otimes_B(N/N^2)\otimes_B Q .
+\]
+$N/N^2$ は $C$ の双部分商であり，誘導される濾過の各層は
+式\eqref{twf-length}を満たす．上の両側局所化は $B$ 双加群上で完全なので，
+各層 $M$ について $L(M)\otimes_B Q=0$ である．
+右作用が $Q$ に延びるため，これは $L(M)=0$ を意味する．
+ゆえに $L(N/N^2)=0$ であり，積による全射
+$(N/N^2)^{\otimes_B r}\to N^r/N^{r+1}$ で第二の主張が従う．
+$N$ の冪零性は補題\ref{twf-top}の証明で確認した．
+
+最後に第三の主張の仮定の下で，$C$ に含まれる非零左部分加群は，
+$C$ の濾過との交わりが初めて非零になる段で，
+$L$ により零にならない部分加群を層に持つ．
+従って全ての $\mathcal T_g$ に入る左部分加群は零である．
+第二の主張で $N$ は冪による有限濾過を使えば全ての $\mathcal T_g$ に入り，
+$j>0$ の $H_j$ の像も同じ性質を持つ．従っていずれも零になる．
+$B_\sigma$ の双部分加群における単射性は $B\subset Q$ から従う．
+\end{proof}
+
+\begin{corollary}[ねじれを許した特殊化]\label{twf-local}
+定理\ref{cfp-local}の設定で，閉点の $C$ が，両側古典商環が半単純Artinである
+半素商 $B$ を持ち，$C$ の双加群としての有限濾過の各層が
+$B_\sigma$ の双部分加群であるとする．$\sigma$ は層ごとに異なってよい．
+片側相対完全性の下で，定理\ref{if-main}の三条件は同値であり，
+そのいずれかが成立すると $C\to B$ は同型である．
+特に $C$ の斉次両側イデアルの昇鎖が全て停止すれば，閉点はKoszulであり
+$C\to B$ は同型である．
+\end{corollary}
+\begin{proof}
+定理\ref{if-main}の第一条件から第二条件へ，第二条件から第三条件への証明と，
+命題\ref{id-acc}は半素性を必要としない．第三条件を仮定すれば，
+命題\ref{rc-base}と定理\ref{cfp-local}の証明により欠損は有界で，
+$H_j=\Tor_j^D(A,k)$ である．$C$ の濾過を双部分商に制限して細分すれば，
+定理\ref{twf-main}の仮定が全て満たされる．
+従って $N=0$ となり，補題\ref{frg-initial}から全幅で自由性を得る．
+片側相対完全性と命題\ref{rc-base}で閉点はKoszulとなる．
+\end{proof}
+
+例えば $C=B[t;\sigma]/(t^m)$，$tb=\sigma(b)t$ のとき，
+$t$ の冪による濾過の第 $i$ 層は $B_{\sigma^i}$ である．
+従って $m>1$ のこの形の閉点では，上記の商環の仮定の下，
+片側相対完全性と全幅での有限の厚みによる検出は両立しない．
+この結論は表示と仮定を与えた場合の制約であり，
+$Q_d$ にそのような点があることを主張しない．
+
+\begin{corollary}[各単純成分の対角双加群]\label{twf-diagonal}
+定理\ref{twf-main}の仮定の下で $\alpha$ は全ての $f_x$ を固定し，
+各 $Q_x$ は $Q_x^e$ 上長さ $d$ の有限生成射影分解を持つ．
+右 $Q_x^e$ 加群を補題\ref{twf-top}の規約で双加群に戻せば
+\[
+ \Ext^i_{Q_x^e}(Q_x,Q_x^e)\simeq
+ \begin{cases}
+       {}_{\alpha|_{Q_x}}Q_x & i=d,\\
+       0 & i\ne d .
+ \end{cases}
+\]
+ここで左作用を下添字の自己同型で捩る．
+\end{corollary}
+\begin{proof}
+定理\ref{twf-main}により $K$ は $Q$ の有限生成射影双加群分解である．
+従って $x\ne y$ なら $K_{xy}$ は有界完全な射影複体なので可縮である．
+$\pi(y)\ne y$ ならば $x=\pi(y)$ と取ると式\eqref{twf-flip}の右辺は
+$n=d$ で非零となり，矛盾する．対角成分には同じ証明の複体の同型を
+そのまま制限できる．$T_0=Q$ 以外が零であることから表示を得る．
+特に最終段のExtは非零であり，射影次元はちょうど $d$ である．
+\end{proof}
+
+特に $E$ がKoszulで $C$ 自身に半単純Artinな両側古典商環がある場合，
+$B=C$ としてこの結論が成立する．

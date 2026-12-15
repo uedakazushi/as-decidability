@@ -1,0 +1,205 @@
+% !TeX root = ../as-decidability.tex
+\subsection{初回幅の上二段と経路代数の二重導分}
+\label{sec:first-derivation}
+
+ここでは一つの候補を取り，初回幅より小さい幅での完全性だけから
+対角分解の最高二段を調べる．全幅での欠損の有界性，正の列の有限生成性，
+相対完全性は仮定しない．
+
+体 $k$ 上で $d\ge2$ とし，$Q_d$ の候補の周期 $d$ の折り畳みを $E$，
+$S=k^d$，$P$ をコバール，$C=E^!=H_0(P)$，$H_j=H_j(P)$ とする．
+頂点は $\mathbb Z/d\mathbb Z$ で添字付け，経路は左から右へ読む．
+$W_a=E_a^\vee$ は各頂点対で向きを保って双対に取り，
+$W_a(i)=e_i W_a e_{i+a}$ と置く．一次の空間は $V_i=W_1(i)$，
+$C$ の二次関係空間は $R_i=W_2(i)\subset V_i\otimes_k V_{i+1}$ である．
+以下，頂点を固定した空間の間のテンソル積は $k$ 上で取る．
+非Koszulの場合に，ある $j>0$ で $(H_j)_w\ne0$ となる最小の幅を $w$ とする．
+このとき $j$ は $\Tor^E_{w-j}(S,S)_w$ の欠損である．
+
+\begin{theorem}[初回幅の最高段の消滅]\label{fd-top}
+非Koszulならば，初回幅 $w$ での全ての正の欠損は $d-2$ 以下である．
+\end{theorem}
+\begin{proof}
+命題\ref{sd-depth}で用いた初回幅の比較を $M=C$ に対して行う．
+この比較自体には同命題の局所化や有限濾過の条件を要しない．実際，
+$I=\ker(P\to C)$ のホモロジーは正の次数の $H_j$ だけで，全て幅 $w$ 以上にある．
+$I\otimes_P^{\mathbf L}C$ を計算する $S$ 上の正規化した両側bar複体で
+長さを固定して内部微分のホモロジーを取ると，長さが正なら中央に
+正幅のブロックが入るので幅 $w$ 以下には何も残らない．
+各幅で長さは有限であり，$I\to P\to C$ の長完全列から
+\[
+        \Tor_{j+1}^P(C,C)_w\simeq (H_j)_w\qquad(j>0)
+\]
+を得る．同様に，$S\otimes_P^{\mathbf L}I$ と $I\otimes_P^{\mathbf L}S$ は
+幅 $w$ 未満でホモロジーを持たない．従って
+$S\otimes_P^{\mathbf L}C$ と $C\otimes_P^{\mathbf L}S$ は正幅 $w$ 未満で完全である．
+
+補題\ref{te-edge}の証明の対角分解により，最初のTorは
+\[
+ K_a=C\otimes_S W_a\otimes_S C,\qquad
+        \partial=\partial_L+\partial_R
+\]
+のホモロジーである．$\partial_L$ は $W_a$ の先頭の一文字を左因子の右に掛け，
+$\partial_R$ は末尾の一文字を右因子の左に掛けて $(-1)^a$ 倍する．
+外因子の一方を $S$ に替えると，先の片側の完全性をそれぞれ
+$W_\bullet\otimes_S C$ と $C\otimes_S W_\bullet$ で使える．
+特に各始点でのEuler標数と二項係数型の仮定から，
+\[
+  \dim_k e_i C_l=\dim_k C_l e_i=\binom{l+d-1}{d-1}\qquad(0\le l<w).
+\]
+実際，始点別の次元は，定数項が一で，正幅 $l<w$ では
+$\sum_{a=0}^{\min(l,d)}(-1)^a\binom da\dim_k e_{i+a}C_{l-a}=0$
+を満たす．終点を固定しても始点は一つに決まる．
+
+$K_a=0$ が $a>d$ で成立するので，残る問題は $K_d$ のサイクルである．
+$w\ge d$ とし，幅 $w$ の非零サイクル $\xi$ を仮定する．
+左因子の最小幅が $h>0$ なら，その幅の成分は $\partial_R$ の核に入る．
+ところが右の複体の総幅は $w-h<w$ で，最高段の微分は単射である．
+従って左幅零の成分が非零である．
+
+各頂点で $W_d(i)$ の基底元を $\omega_i$ とし，
+右の $C$ の頂点別斉次基底を用いて
+$\xi=\sum_{i,b} c_{i,b}\otimes\omega_i\otimes b$ と書く．
+定理\ref{tp-top}の証明と同じく，$c_{i,b}$ の張る空間 $L$ は右イデアルである．
+実際，$V_i$ の基底を $x_\alpha$ として
+$\omega_i=\sum_\alpha x_\alpha\otimes u_\alpha$ とすれば，
+最高対合により $u_\alpha$ は $W_{d-1}(i+1)$ の基底である．
+$\partial_L\xi=-\partial_R\xi$ で $u_\alpha\otimes b$ の係数を比較すると，
+$c_{i,b}x_\alpha\in L$ を得る．
+左幅零の成分から $L$ はある頂点冪等元を含む．一方 $L$ は幅 $w-d$ 以下に
+支えを持つ．その頂点から出る幅 $w-d+1<w$ の経路空間が非零であることと
+矛盾する．
+\end{proof}
+
+\subsubsection{次の段から得られる負次数の写像}
+
+$d\ge3$ とする．$W_{d-1}(i+1)$ と $V_i$ の対合を
+$\omega_i$ の最初の一文字で定める．末尾での完全対合も使うと，
+ただ一つの可逆写像 $\tau_i:V_i\to V_i$ が
+\[
+       \omega_i=\sum_\alpha x_\alpha\otimes u_\alpha,\qquad
+       \omega_{i+1}=\sum_\alpha u_\alpha\otimes\tau_i(x_\alpha)
+\]
+を満たす．この移動を二回行うと，
+$\tau_i\otimes\tau_{i+1}$ は $R_i$ を保つ．実際，$\omega_i$ の末尾
+$d-2$ 文字を縮約して得る空間と，$\omega_{i+2}$ の先頭 $d-2$ 文字を
+縮約して得る空間は，どちらも最高対合により $R_i$ である．
+従って $\sigma_i=(-1)^{d-1}\tau_i$ は頂点を固定する
+$C$ の次数付き自己同型 $\sigma$ を定める．
+
+\begin{proposition}[初回幅の二重導分と幅を一つ下げる写像]\label{fd-derive}
+初回幅 $w$ で欠損 $d-2$ が現れるとし，
+$e_s(H_{d-2})_w e_t\ne0$ とする．$m=w-d$ と置くと $m\ge1$ である．
+次数 $m$ の $S$ 上のねじれた二重導分
+\[
+ \delta:C\longrightarrow C e_t\otimes e_s C,\qquad
+ \delta(ab)=\delta(a)b+\sigma(a)\delta(b)
+\]
+で，以下の性質を持つものがある．右辺で左作用は第一因子，
+右作用は第二因子に施す．
+$v\in V_t$ に対し $\delta(v)$ の第一因子幅零の部分を
+$e_t\otimes\psi(v)$ とすると，$\psi(v)=bv$ が全ての $v$ で成立するような
+$b\in e_s C_m e_t$ は存在しない．
+また $V_t$ の任意の基底 $v_1,\ldots,v_d$ に対し，次数 $-1$ の左 $C$ 加群射
+\[
+       D_i:C_{\ge m+2}e_{t+1}\longrightarrow C_{\ge m+1}e_t
+       \qquad(1\le i\le d)
+\]
+で，$\sum_i D_i(zv_i)=z$ が全ての $z\in C_{\ge m+1}e_t$ で成り立つものがある．
+\end{proposition}
+\begin{proof}
+一次生成と二次性により，単純のTorの第零，第一，第二段には
+正の欠損がない．従って $w-(d-2)\ge3$ である．
+定理\ref{fd-top}の証明の同型により，
+$e_s K_{d-1}e_t$ で幅 $w$ の境界でないサイクル $\xi$ を取る．
+$W_{d-1}(i+1)$ を中央に持つ部分を，$\omega_i$ による
+$W_{d-1}(i+1)=V_i^\vee$ の同一視で $v\in V_i$ に評価し，
+外側の二因子を入れ替えて
+\[
+       \delta_i(v)\in e_i C e_t\otimes e_s C e_{i+1}
+\]
+を得る．両因子の幅の和は $w-(d-1)=m+1$ である．
+
+サイクル条件を $W_{d-2}(i+2)$ の成分で読むと，
+任意の $\sum_\beta v_\beta\otimes u_\beta\in R_i$ に対し
+\[
+  \sum_\beta\bigl(\delta_i(v_\beta)u_\beta+
+                 \sigma_i(v_\beta)\delta_{i+1}(u_\beta)\bigr)=0
+\]
+となる．実際，$R_i$ の基底を $r_\gamma=\sum_\beta
+v_{\gamma\beta}\otimes u_{\gamma\beta}$ とし，
+$\omega_i=\sum_\gamma r_\gamma\otimes z_\gamma$ と書くと，
+$z_\gamma$ は $W_{d-2}(i+2)$ の基底である．一回移動したテンソルは
+\[
+      \omega_{i+1}=\sum_{\gamma,\beta}
+           u_{\gamma\beta}\otimes z_\gamma\otimes\tau_i(v_{\gamma\beta})
+\]
+となる．従って $z_\gamma$ の係数に対し，$\partial_L$ からは
+入替後の第二因子への $u_{\gamma\beta}$ の右乗法，
+$\partial_R$ からは第一因子への $\tau_i(v_{\gamma\beta})$ の左乗法と
+符号 $(-1)^{d-1}$ が寄与する．
+これで関係式を得た．頂点で零，文字で $\delta_i$ と定め，
+テンソル代数上で上の積の公式を使って延ばせば，関係式により
+$C$ 上の $\delta$ が得られる．
+
+入替後の第一因子幅零の部分は，入替前の右幅零の部分に当たる．
+もし $\psi(v)=bv$ ならば，
+$\partial(b\otimes\omega_t\otimes e_t)$ を引いて右幅零の部分を消せる．
+右幅の最小値が $h>0$ となったら，その幅の成分は
+$\partial_L$ の核に入る．左側の総幅は $w-h<w$ だから，
+片側の完全性により $\partial_L$ の原始元を取れる．その全境界を引くと
+最小右幅が上がる．この操作を反復すれば $\xi$ は境界となり，矛盾する．
+
+従って有限次元空間の線型汎関数 $f_i\in(e_s C_{m+1}e_{t+1})^\vee$ を
+\[
+   \sum_i f_i(bv_i)=0\quad(b\in e_s C_m e_t),\qquad
+   \sum_i f_i(\psi(v_i))=1
+\]
+となるように選べる．$x\in C_N e_{t+1}$，$N\ge m+2$ に対し
+\[
+       D_i(x)=\sigma^{-1}\bigl((\operatorname{id}\otimes f_i)
+                         \delta(x)_{N-1,m+1}\bigr)
+\]
+と置く．添字は二因子の幅である．$\delta(ax)$ の項 $\delta(a)x$ は
+第二因子の幅が少なくとも $m+2$ なので寄与せず，
+残りの項から $D_i(ax)=aD_i(x)$ を得る．
+$z\in C_{N-1}e_t$ に対し $\delta(zv_i)$ の項 $\delta(z)v_i$ は，
+$\delta(z)_{N-1,m}$ の第二因子を $b$ として最初の等式により和で消える．
+$\sigma(z)\delta(v_i)$ の項は第二の等式により，和を取って
+$\sigma^{-1}$ を施すと $z$ を与える．
+\end{proof}
+
+\begin{theorem}[二本の自由な閉路]\label{fd-free}
+命題\ref{fd-derive}の仮定の下で，$C$ の接続可能な非零斉次経路の積が
+常に非零であるとする．このときある頂点の角に
+\[
+                  d\left\lceil\frac{w-d+2}{d}\right\rceil
+\]
+を共通の幅とする二本の閉路があり，それらが自由結合代数を生成する．
+\end{theorem}
+\begin{proof}
+$N=m+2<w$ とする．命題\ref{fd-derive}の等式から，
+ある $D_i:C_N e_{t+1}\to C_{N-1}e_t$ は非零である．
+両空間の次元は標準値であり，始域の方が大きい．従って
+$D_i(y)\ne0$，$z\ne0$，$D_i(z)=0$ となる $y,z\in C_N e_{t+1}$ がある．
+両者は同じ始点 $p=t+1-N$ を持つ．
+$C y\cap C z=0$ である．実際，非零な共通斉次元があれば，
+$a,b$ を終点 $p$ の非零斉次経路として $ay=bz$ と書ける．
+$D_i$ を施すと $aD_i(y)=0$ となり仮定に反する．
+
+$q=d\lceil N/d\rceil-N$ とすると，$t+1$ から $p$ に至る幅 $q$ の
+非零経路 $u$ が取れる．$q=0$ なら頂点冪等元を使い，
+$q>0$ なら非零の文字を続ければよい．$uy,uz$ の語の線型関係を
+幅ごとに分け，最後の閉路ごとにまとめると，二つの左イデアルの
+交わりが零なので両方の和が零となる．最後の閉路の右乗法は，
+接続できる斉次経路の空間で単射だから，語の長さによる帰納で
+全ての係数が零となる．
+\end{proof}
+
+従って接続可能な非零斉次経路の積が常に非零で $C$ が劣指数増大ならば，
+初回幅での正の欠損は $d-3$ 以下である．さらに全幅で経路次元が標準値なら
+定理\ref{sd-five}の証明末尾のEuler標数により正の欠損は両偶奇が必要であり，
+この仮定で $d\le4$ ならばKoszulとなる．
+上の導分と閉路の候補は初回幅が与えられれば有限の線型代数で得られる．
+閉路の自由性には経路の積に関する仮定を全幅で用いた．
+この仮定の全候補での成立や，初回幅そのものの上界は得ていない．
