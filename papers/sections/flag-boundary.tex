@@ -1,0 +1,111 @@
+% !TeX root = ../as-decidability.tex
+\subsection{捩った量子多項式環の成分の多安定点}
+\label{sec:flag-boundary}
+
+前節の記号で，$m\ge3$ は奇数，$H=(\ZZ/m\ZZ)^2$，$d=m^2$ とする．
+$q_0=1$，$q_a\in\kk^\times$，$q_{-a}=q_a^{-1}$ とし，
+$B(q)$ の最高次テンソル $w_B(q)$ の全ての $G_d$ 軌道の和を
+$\mathcal B_m$ と書く．$C_m$ はその $Q_d$ 内での閉包である．
+各位置の特殊線形群の積を $L$ とし，アフィン $L$ 軌道の閉性を考える．
+
+\begin{lemma}[二次性によるパラメータの境界の排除]\label{ft-boundary-quad}
+$q^{(\nu)}$ を上記のパラメータの列とし，各成分が
+$\mathbb P^1(\kk)$ で収束しているとする．
+$v_\nu\in\kk^\times w_B(q^{(\nu)})$ を取り，その列が
+$v\in Q_d$ に収束するなら，
+全ての極限は $\kk^\times$ に属し，極限パラメータ $q$ に対して
+$v\in\kk^\times w_B(q)$ となる．
+\end{lemma}
+\begin{proof}
+$V$ を二次双対の文字 $y_i$ が張る空間とし，文字の積をテンソルで書く．
+捩る前の量子外積代数の二次関係空間を $R(q)$ とする．その直和分解は
+\[
+ R(q)=
+ \bigoplus_{i\in H}\kk y_i^2
+ \ \oplus\
+ \bigoplus_{\{i,j\}\subset H,\ i\ne j}
+                 \kk\bigl(q_{j-i}y_i y_j+y_j y_i\bigr)
+\]
+である．各対にどちらの順序を使っても直線は同じである．
+各係数を射影的に取ると，$R(q^{(\nu)})$ は同じ次元の
+部分空間 $R_*$ に収束する．$R_*$ も平行移動で保たれるから，
+命題\ref{ft-transfer}の群次数について斉次である．
+
+$\beta=\alpha^{-1}$ とし，$V^{\otimes n}$ 上で命題\ref{ft-transfer}の
+係数を $\beta$ で作った対角写像を $D_n^\beta$ と書く．
+$B(q^{(\nu)})^!$ の二次関係は $(D_2^\beta)^{-1}R(q^{(\nu)})$
+であり，$E(v_\nu)$ の各始点でこれが $\ker C_{p,2}(v_\nu)$ となる．
+$v\in Q_d$ なのでこの切断の階数は極限でも一定である．従って全ての
+$p$ で
+\[
+                 \ker C_{p,2}(v)=(D_2^\beta)^{-1} R_* .
+\]
+二次性と幅 $d+1$ での消滅より，任意の隣接二位置にこの核を置いた
+部分空間の和は $V^{\otimes(d+1)}$ 全体である．これに
+$D_{d+1}^\beta$ を作用させ，命題\ref{ft-transfer}の証明と同じく
+隣り合う二文字を先にまとめれば
+\begin{equation}\label{ft-boundary-span}
+            \sum_{s=0}^{d-1}
+           V^{\otimes s}\otimes R_*\otimes V^{\otimes(d-1-s)}
+                         = V^{\otimes(d+1)}
+\end{equation}
+を得る．
+
+零または無限大に向かう成分があるなら，逆数も成分なので
+$q_a^{(\nu)}\to0$ となる $a\ne0$ がある．各 $i$ で対
+$\{i,i+a\}$ の極限の関係は $y_{i+a}y_i$ であり，逆順の
+$y_i y_{i+a}$ は $R_*$ のどの元にも現れない．従って語
+\[
+                         y_0 y_a y_{2a}\cdots y_{da}
+\]
+の係数を取る非零な線型汎関数は，\eqref{ft-boundary-span}の左辺の
+全ての項を殺す．同じ文字が離れた位置で繰り返されても，
+隣接対は常に上の形なのでこの結論は変わらない．これは矛盾である．
+よって極限は全て非零有限で $R_*=R(q)$ となる．このとき幅 $d$ で
+二次関係の生成する部分空間の余次元は一で，その零化空間は
+$\kk w_B(q)$ だから最後の主張も従う．
+\end{proof}
+
+\begin{theorem}[成分内の多安定点の有限認識]\label{ft-boundary}
+$C_m$ の多安定点全体はちょうど $\mathcal B_m$ である．
+従ってこの成分の多安定点は全て $K_d$ に属する．その集合と
+indexed同型類の集合は $m$ から有効可構成に記述できる．
+\end{theorem}
+\begin{proof}
+前節で示した均衡により $w_B(q)$ は全て $L$ 軌道でノルム最小であり，
+その軌道は閉じている（補題\ref{rig-closed}の証明(ii)）．
+$G_d$ の作用は $L$ の作用とスカラー倍で書けるので，
+$\mathcal B_m$ は多安定点のみからなる．
+
+逆に $w\in C_m$ が多安定とする．$\mathcal B_m$ は可構成なので
+その複素位相の閉包とZariski閉包は一致する．従って列
+\[
+             c_\nu h_\nu v_\nu\longrightarrow w,\qquad
+  h_\nu\in L,\quad c_\nu\in\kk^\times,\quad
+  v_\nu\in\kk^\times w_B(q^{(\nu)}),\quad \|v_\nu\|=1
+\]
+を取れる．$\|h_\nu v_\nu\|\ge1$ だから $c_\nu$ は有界である．
+部分列で $c_\nu\to c$，$v_\nu\to v$ とし，パラメータも各成分ごとに
+$\mathbb P^1(\kk)$ で収束させる．$\|v\|=1$ であり，任意の $h\in L$
+に対して $\|hv\|\ge1$ が保たれるので $v$ も多安定である．
+
+任意の $L$ 不変多項式 $f$ について
+\[
+               f(w)=\lim_{\nu\to\infty} f(c_\nu v_\nu)=f(cv)
+\]
+である．アフィン商の各ファイバーの閉軌道の一意性から $w\in L(cv)$
+となる．特に $w\ne0$ なので $c\ne0$ であり，$v\in Q_d$ である．
+補題\ref{ft-boundary-quad}を適用すると $w\in\mathcal B_m$ を得る．
+
+最後に，この集合はパラメータと基底変換を消去して計算できる．
+実際，補題\ref{ft-boundary-quad}の記号で，
+$(D_2^\beta)^{-1}R(q)$ を幅 $d$ の各隣接対に置いた
+部分空間の和を零化する非零テンソルを取れば，ちょうど
+$\kk^\times w_B(q)$ が得られる．系\ref{oc-as-parameters}を使えば
+indexed同型を分離したパラメータ集合も得られる．
+\end{proof}
+
+さらに定理\ref{oc-certificate}により，この多安定部分に退化する
+候補全体も有効に認証できる．上の証明で $w$ の閉軌道を使った箇所は，
+$v$ が $Q_d$ に残ることの確認である．一般の境界点から出発すれば，
+同じ商ファイバーの閉軌道が $Q_d$ の外に出る可能性が残る．

@@ -1,6 +1,13 @@
 # 検証範囲
 
-2026-12-15 / v0.100
+2026-12-15 / v0.101
+
+## 行列の旗を要する成分と有界巡回商
+
+- [ft-transfer、ft-example、ft-minimal、ft-all](../papers/sections/flag-twist.tex) の逆の捩りの符号、最終次元が最小の部分加群と平行移動した和の直和性、有限生成性、臨界性、四平方による全次元への移送を点検した。[ft-shift、ft-component](../papers/sections/flag-component.tex) の二つの濾過、始点依存の変形の消滅、非共鳴性、有限群平均と安定化群は別のAIによる点検を含む。[ft-boundary](../papers/sections/flag-boundary.tex) では多安定点の極限と二次双対の幅 $d+1$ で残る語を照合。閉軌道が候補空間を外れる場合は残る。
+- `python3 -B code/verify_flag_twist.py` で [整数・有限体検算](../code/verify_flag_twist.py) を実行。$m=3,5,7,9$ で行列積、共役、二元集合の軌道と三文字の選択を確認。$m=3,5$ で共鳴候補1080個、83400個を排除。$d=9$ の一辺で法1009の基底変換と四つの係数の微分の階数は順に160、追加後164。$160000\le d<1000000$ の奇数平方分解に使う整数不等式を確認。全接空間の計算や形式証明、新規性確認とは区別する。
+
+v0.101はルートの `latexmk papers/as-decidability.tex` で947頁に組版。PDFの4、546–555頁の表示、SyncTeX、245 TeXファイル・1957ラベルと参照、変更Markdownのローカルリンクを確認した。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。旧式フォント命令の警告は残る。
 
 ## 動く旗と楕円代数の全点認識
 

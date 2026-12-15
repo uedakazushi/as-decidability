@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.100。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.101。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 楕円代数と動く旗
 
@@ -412,6 +412,8 @@ Theorem 2.1とその証明、Lemma 2.2、Theorem 3.1の本文を確認した。�
 ## Davies (2016)：Klein捩り後の楕円商
 
 Andrew Davies, *Cocycle twists of 4-dimensional Sklyanin algebras*, [arXiv:1512.05717v2](https://arxiv.org/abs/1512.05717v2)、[一次本文](https://arxiv.org/pdf/1512.05717v2)。
+
+§3 と Theorems 1.3、1.4 も照合。Sklyanin 代数の捩りに20個の点加群と重複度2のfat pointがあり、点加群を持たないという結論は楕円商の捩りについてである。[ft-example、ft-minimal](../papers/sections/flag-twist.tex) の比較点は、AS正則代数自体での最終次元の整除性、最小の段差、その非有界性である。捩りによるKoszul性の保存自体の新規性を主張しない。点加群がない正則代数とこの成分の先行例の網羅的調査は残る。
 
 §§4–5、特にHypotheses 4.1、Lemma 5.2、Theorems 5.5・5.13の本文を確認した。通常gradedの四次元Sklyanin代数とKlein cocycle捩りについて、二つの中心二次元の正則列による商、Koszul性、無限位数仮定の下での点加群の不存在を扱う。本稿の同補完indexed族は同論文の代数と同定済みではない。`knp-twisted-point-curve` の空の点スキームと捩り後の楕円グラフは本repoで直接計算した結果であり、商全体の切断代数としての同定・Koszul性をDaviesの結果から移してはいない。
 

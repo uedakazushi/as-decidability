@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.100}
+\date{2026年12月15日\quad v0.101}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -291,7 +291,11 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 級数と移動量だけで任意の分解の木を有界にすることはできない
 （系\ref{ub-root}）．
 動く旗に沿う右完全列の単射性は三次で認識できる（定理\ref{fr-cubic}）．
-これを使い，任意の互いに素な $n>k\ge1$，複素楕円曲線 $C$，
+奇数 $m\ge3$，$d=m^2$ で行列の旗がスカラーの旗より真に広い範囲を認識し，
+その最小の段差と有界巡回商の最小上界はともに $m$ となる例がある．
+この族の与える既約成分では，多安定点を全て認識し分類できる
+（定理\ref{ft-minimal}，\ref{ft-component}，\ref{ft-boundary}）．
+また三次判定を使い，任意の互いに素な $n>k\ge1$，複素楕円曲線 $C$，
 全ての $\tau\in C$ でFeigin--Odesskii代数 $Q_{n,k}(C,\tau)$ の
 二項係数型AS正則性を示す．曲線を動かした全族のindexed同型類を
 次元二以下の有効可構成集合で表示し，$n=2k+1$ では対称積への商の
@@ -1824,6 +1828,10 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/fo-determinant}
 \input{sections/fo-semistan}
 \input{sections/fo-geometric}
+\section{行列の旗を要する成分と有界巡回商の下界}
+\input{sections/flag-twist}
+\input{sections/flag-component}
+\input{sections/flag-boundary}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}
