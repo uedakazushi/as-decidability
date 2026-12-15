@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.122}
+\date{2026年12月15日\quad v0.123}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -296,6 +296,13 @@ $d$ 変数量子多項式環が入り，各変数の式の長さが $L$ 以下�
 斜体の拡大次数を抑え，対角複体の双対により，飽和と局所化での
 消滅の下で初回のより低い段にも上界を延ばす
 （補題\ref{ffr-finite}，定理\ref{ffr-main}）．
+重みを固定すると局所化後の完全性を有限検査で保証できる．
+さらに片側に有限表示の補助加群を使うと，分数斜体の変数も
+反対側の加群も不要で，補助加群の増大には必要な下限がある
+（定理\ref{ftr-main}，\ref{ost-main}，命題\ref{ost-size}）．
+最少変数では有界巡回商に加えて非自明な有限次元単純加群が必要である．
+無限位数の楕円並進を用いると，通常の点加群を持つ正則点でも
+全ての階数でこの表示を排除できる（定理\ref{ost-limit}）．
 分数環の条件の自動成立や全候補での初回幅の上界は未解決である．
 
 別の判定では，閉点の二次双対が劣指数増大で単純Artinな両側古典商環を
@@ -1896,6 +1903,8 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/top-products}
 \input{sections/fraction-cutoff}
 \input{sections/filtered-fractions}
+\input{sections/fraction-transfer}
+\input{sections/one-sided-test}
 \input{sections/bar-retract}
 \input{sections/first-extension}
 \input{sections/retained-cuts}

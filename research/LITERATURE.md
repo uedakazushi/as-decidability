@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.122。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.123。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 無限位数の三次元Sklyanin代数の有限次元表現
+
+Chelsea Walton, *Representation theory of three-dimensional Sklyanin algebras*, [arXiv:1107.2953v2](https://arxiv.org/pdf/1107.2953v2) の原文で Definition 1.1 の係数条件、Theorem 1.3(i)、Lemma 3.2 とその証明を確認した。標数は2、3を除き、滑らかな楕円曲線と無限位数の自己同型を持つ場合である。原論文では中心三次式が零で作用する場合に射影的単純性を使い、他方では既存の単純対象の結果を引用する。引用先の全依存は再監査していない。
+
+[ost-elliptic](../papers/sections/one-sided-test.tex) の結論はこの既知定理。本文では ss-obstruction の中心三次式と幾何学的商から、零因子の平行移動、線型分解の行列式を使う証明を記した。ここでの用途は ost-simple の必要条件を通じて ost-limit で最少変数の全階数を除くこと。分数環の移送、片側判定とこの応用についても網羅的な優先権調査は未了。
 
 ## 濾過付き分数環の比較
 
