@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.97}
+\date{2026年12月15日\quad v0.98}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -278,6 +278,12 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 この両端に余核を配分して，三頂点の二次代数の重み付きHilbert関数の
 上界に帰着する（定理\ref{bep-algebra}）．上界は加群の可構成な族を使う
 証明書で検査できる場合がある（定理\ref{mr-search}，\ref{mr-critical}）．
+右正則加群にこの再帰があり，その型の第 $d-2$ 段までのTorの
+内部次数が有界な正則点全体を有効に列挙できる可構成集合で覆える．
+各正則点で右Noetherなら，そこでの再帰だけで足りる
+（定理\ref{psr-main}）．再帰が強制する部分商と降鎖を取り出し，
+片側に余核を集めた三頂点の代数にも再帰を移す
+（定理\ref{rc-chains}，\ref{rt-transfer}，\ref{rt-stable}）．
 同じ正則点で，認識用の加群にはこの証明書があっても，一般の斉次元で
 割った巡回加群にはない例を与える（定理\ref{orc-main}，命題\ref{orc-positive}）．
 また，半素商の分数環の単純成分が自己同型で置換される場合に，
@@ -1744,6 +1750,9 @@ McCullough--Seceleanu\cite[Theorem 5.1]{McS20}は、
 \input{sections/retained-cuts}
 \input{sections/balanced-endpoints}
 \input{sections/module-recursion}
+\input{sections/recursive-chains}
+\input{sections/projective-recursion}
+\input{sections/recursive-transfer}
 \input{sections/ore-recursion}
 \input{sections/twisted-fractions}
 \input{sections/weight-face-descent}

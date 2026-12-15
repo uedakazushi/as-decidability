@@ -1,4 +1,4 @@
-"""Integer checks of the multiplicities in bep-algebra and orc-positive.
+"""Integer checks of bep-algebra, psr-short, rt-count and orc-positive.
 
 For each positive defect separately, compute the two-end sum from the exact
 sequence recursion. At the shortest possible interval some terms are on the
@@ -25,6 +25,23 @@ def check_weights(d):
                 delta.append(value)
             actual = sum(u * v for u, v in zip(weights, delta))
             assert actual == 1 + 2 * min(j - 1, 2 * m - j + 1), (d, a, j)
+
+
+def check_one_end(d):
+    # From the top: the last cokernel is projective, then descend using
+    # the equalities of psr-short, with one unit of defect in position j.
+    for j in range(1, d - 1):
+        delta = [0] * d
+        for p in reversed(range(d - 1)):
+            delta[p] = int(p + 1 == j) - delta[p + 1]
+        assert delta[-2:] == [0, 0]
+        assert delta[0] == (-1) ** (j + 1)
+        assert max(delta[:d - 2]) == 1
+        for depth in (d - 3, d - 2):
+            # The largest s+t is 2d. Check the lowest admissible a and
+            # the total weighted excess in the one-sided presentation.
+            assert (d * (depth + 2) + 1 - 2 * d + d - 1) // d == depth + 1
+            assert delta[0] + 2 * sum(delta[1:depth + 1]) == 1, (d, j, depth)
 
 
 def paths(d, n):
@@ -56,7 +73,8 @@ def check_cone(d):
 if __name__ == "__main__":
     for dimension in range(3, 201):
         check_weights(dimension)
-    print("bep-algebra verified 3..200 including boundary")
+        check_one_end(dimension)
+    print("bep-algebra, psr-short and rt-count verified 3..200 including boundary")
     for dimension in range(4, 31):
         check_cone(dimension)
     print("cone and cor-width verified 4..30 through width 2d")

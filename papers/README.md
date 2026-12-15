@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.97
+2026-12-15 / v0.98
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -87,6 +87,8 @@
 | 片側の消滅区間 | [局所コホモロジーの有限切断](sections/one-gap.tex) の og-main、og-split、og-finite、og-linear、og-one | 両側有限性を除いた剛性。片側の消滅区間が強制する欠損の増加と出現幅。最初の幅の上界は残る |
 | 候補複体の持上げ | [最小分解とBetti数](sections/lifted-classes.tex) の lv-compute、lv-free、lv-gap、lv-high、lv-betti、lv-test | 巡回頂点で第三段からの有限性に帰着。持上げの下で各段のBetti数を制御。全幅の持上げと増大条件の有効化は未完 |
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
+| 右正則加群からの認識 | [正移動による補正](sections/projective-recursion.tex) の psr-main、psr-short | 右Noetherな正則点では右正則加群の再帰だけでよい。一般には型の有限段のTorの上界を使う |
+| 再帰が必要とする降鎖と移送 | [降鎖](sections/recursive-chains.tex) の rc-equal、rc-descent、rc-chains、rc-regular、[片側の余核](sections/recursive-transfer.tex) の rt-count、rt-tail、rt-transfer、rt-syz、rt-stable | 各極位数の部分商と降鎖、三頂点への移送と正移動の追加 |
 | 三頂点と生成本数 | [両端の余核](sections/balanced-endpoints.tex) の bep-delta、bep-algebra、[加群の族](sections/module-recursion.tex) の mr-exact、mr-search、mr-critical | 可構成な族による再帰を列挙する。全対象の被覆は未証明 |
 | 再帰を持たない部分商 | [Ore拡大](sections/ore-recursion.tex) の orc-invariant、orc-gap、orc-main、orc-positive、orc-restrict | 認識用の加群では再帰が存在し、一般の巡回商では成り立たない例 |
 | 初回障害の上限 | [二重導分と自由閉路](sections/first-derivation.tex) の fd-top、fd-derive、fd-free | 無条件の $d-2$ と積の非消滅を要する自由性を区別する |

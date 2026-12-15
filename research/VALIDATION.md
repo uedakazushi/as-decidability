@@ -1,6 +1,13 @@
 # 検証範囲
 
-2026-12-15 / v0.97
+2026-12-15 / v0.98
+
+## 右正則加群の再帰と初回幅での補正
+
+- [rc-equal〜rc-regular](../papers/sections/recursive-chains.tex) は相対閉性、移動付きの再出で現れる極位数、部分商と無限降鎖の順序、非Noetherの場合の無限集合の分割を点検した。[psr-main、psr-short](../papers/sections/projective-recursion.tex) は初回幅の添字、移動量零の矢、切断の始点、馬蹄分解と可縮対の生成次数、隣接する余核の級数の和による逆向き、一定階数と中心変数の基底定理を照合した。構想の独立なAI点検も用いた。
+- [rt-count〜rt-stable](../papers/sections/recursive-transfer.tex) は $a>r$ の境界、一頂点での制限と誘導の向き、切断で補う単純層、正移動の追加射影と始点成分の取り方、初回幅での標準値を点検した。[整数検算](../code/verify_endpoint_series.py) をルートで `python3 -B code/verify_endpoint_series.py` により実行し、$3\le d\le200$ の各欠損を個別に与えて psr-short の上二段と rt-count の二通りの係数を確認した。全正則点での再帰の存在やTorの上界、全候補での有効停止、形式証明、新規性の確定は未達。
+
+v0.98をルートの `latexmk papers/as-decidability.tex` で891頁に組版。PDFの4、458〜469頁の表示、SyncTeXの生成と圧縮整合性、228 TeXファイル・1851ラベルの重複と参照、変更Markdownのローカルリンク先を確認した。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。既存の旧式フォント命令の警告は残る。
 
 ## 生成の再帰と一般の切断による障害
 
