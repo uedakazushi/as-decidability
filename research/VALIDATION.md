@@ -1,6 +1,13 @@
 # 検証範囲
 
-2026-12-15 / v0.107
+2026-12-15 / v0.108
+
+## 比較先の制約と有界な商の有効性
+
+- [bp-closed、bp-search](../papers/sections/bounded-points.tex) の始点の扱い、切断の長さと辺数の差、可算被覆を使う向き、[mv-tails](../papers/sections/moving-targets.tex) の共通の切断と点の分離を照合した。一般の $d,B$ の検査幅の数値計算、全正則点での商の存在、被覆探索の無条件の停止は得ていない。
+- [mv-division、mv-support、mv-parameters、mv-index、mv-sizes、mv-order](../papers/sections/moving-targets.tex) の共通分母、剰余体での整域性、斜体上の左右、核と像の直和、終端射影後の次元、付値の両向き、交代形式の根基、構成の交換係数を点検した。比較先のパラメータ数の下界は整域の族に対するもの。
+- [mv-curves、mv-sklyanin、mv-four](../papers/sections/moving-targets.tex) ではSmith–Staniszkis の原論文の表示、p.58 Main Theorem、pp.60–62 を確認。有限長層の台の移動、可逆行列での評価後の次元下界、中心元による直極限と単純商への像、全中心生成元が冪零のときの商、鉛筆の次数と整除性を照合した。以上には他のAIによる独立点検を含む。依存する既存の証明全体の監査、専門家査読・形式証明・先取性の確定は未了。
+- [検算](../code/verify_moving_targets.py) を `python3 -B code/verify_moving_targets.py` で実行。一様な交換係数の52組で交代形式の像の濃度、基準の文字197通りで指数の独立性、四変数で位数が1から4の指定整数を割る全係数系から得る19,560組で三文字の行列の交換と全射性を整数演算で確認。位数 $2,3,3,2$ の混合例も検算。有限長の列だけで一般の不可能性や楕円因子の定理を検査したものではない。
 
 ## 二次関係からの一段の比較と周期を課さない列
 

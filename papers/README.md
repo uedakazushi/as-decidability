@@ -1,6 +1,6 @@
 # 原稿と組版
 
-2026-12-15 / v0.107
+2026-12-15 / v0.108
 
 主原稿は [as-decidability.tex](as-decidability.tex)。日本語LuaLaTeXの研究草稿で、**任意の大域次元dについて、二項係数型AS正則Z代数を有限認識し、有効分類すること**を主目標とする。一般次元の全対象認識と、有効可構成な正証明書の全対象被覆は未解決である。主稿の導入は、一般の有限化、任意次元で使える証明書とその適用範囲、低次元の検証例・障害・応用の順に読む構成とした。既存の定理・証明・再現資産は保持する。
 
@@ -89,6 +89,7 @@
 | 上位欠損と低増大 | [イデアル](sections/thin-ideal.tex) の ti-end、ti-rank、ti-ideal、ti-prime | 劣指数増大で生じる右イデアルと半素性を使った両側への移行 |
 | 動く旗による認識 | [fr-cubic、fr-binomial、fr-effective、fr-scalar](sections/flag-recognition.tex) | 射影した二次関係を旗の間で動かすときの三次判定と行列の段差の限界 |
 | スカラーの旗の特殊化 | [fl-main、fl-grade、fl-recognize](sections/flag-limits.tex)、[fl-product、fl-gap](sections/flag-products.tex) | 閉条件の反復、巡回加群のgrade、因子を加える操作、全増大次元の線型商があっても旗の極限に入らない例 |
+| 比較先の自由度と限界 | [mv-tails、mv-support、mv-parameters、mv-sizes、mv-sklyanin、mv-four](sections/moving-targets.tex) | 点加群の族、量子多項式環からの比較の最良下界と[検算](../code/verify_moving_targets.py)、楕円因子の積からの最大次元 |
 | 一つ低い大域次元への比較 | [oa-detect、oa-main、oa-top、oa-moving、oa-bounds、oa-neighbors](sections/one-step-action.tex) | 二文字での移送、周期なしの有効判定と両隣の復元。oa-clifford、oa-elliptic はスカラーや全有限周期との差を与える。[厳密検算](../code/verify_one_step_action.py) |
 | 片側有限な作用 | [fa-main、fa-quantum、fa-points、fa-weyl、fa-outside、fa-size、fa-twist](sections/finite-action.tex) | 商の級数と有限幅の検査。量子多項式環の全重みでの限界と基礎環の変更。[厳密検算](../code/verify_finite_action.py) |
 | 反復した捩りと閉包 | [cc-step、cc-compact、cc-order、cc-torus](sections/compact-comparisons.tex) | 有限群のリストを入力。曲線ごとの退化の閉包と非固有な族での軌道和の閉包を区別。 |
@@ -100,7 +101,7 @@
 | 同時特殊化 | [軌道関係の閉包](sections/path-separation.tex)、[楕円代数](sections/fo-separation.tex) | 全次元で二つの模型の比較に必要な幅を有効化。各滑らかな曲線上での閉包へ適用 |
 | 楕円代数の全点正則性 | [fot-split](sections/fo-theta.tex)、[foge-rank、foge-koszul、foge-certificate](sections/fo-general.tex)、[fop-main](sections/fo-pairing.tex)、[fom-moduli](sections/fo-moduli.tex) | 任意の互いに素な二添字で全曲線・全標点を認証し、indexed 同型類を有効に記述 |
 | 対称積の幾何 | [旗](sections/fo-flags.tex)、[最高対合](sections/fo-socle.tex)、[転置](sections/fo-determinant.tex)、[関係束](sections/fo-semistan.tex)、[商と核](sections/fo-geometric.tex) | 幾何学的別証明、関係束の半安定性、三次からの両側の線型分解と再帰 |
-| 再帰の幾何学的必要条件 | [有界な巡回商](sections/bounded-points.tex) の bp-closed、bp-uniform、[最終定数](sections/constant-tails.tex) の ctai-linear、ctai-window、ctai-family、ctai-recursion | 閉包全体の一様上界、一定次元の加群の有限延長と再帰 |
+| 再帰の幾何学的必要条件 | [有界な巡回商](sections/bounded-points.tex) の bp-closed、bp-uniform、bp-search、[最終定数](sections/constant-tails.tex) の ctai-linear、ctai-window、ctai-family、ctai-recursion | 上界別の有効な閉条件と閉包全体の一様上界の探索、一定次元の加群の有限延長と再帰 |
 | 表示の有界性と障害 | [純加群](sections/pure-bound.tex) の pb-pure、pb-eval、pb-acc、pb-rank、pb-small、[非有界な枝](sections/unbounded-branches.tex) の ub-tree、ub-root | 二重Extによる制御、最高位の多重度の条件、有限個の級数だけでは不足する例 |
 | 右正則加群からの認識 | [正移動による補正](sections/projective-recursion.tex) の psr-main、psr-short | 右Noetherな正則点では右正則加群の再帰だけでよい。一般には型の有限段のTorの上界を使う |
 | 再帰が必要とする降鎖と移送 | [降鎖](sections/recursive-chains.tex) の rc-equal、rc-descent、rc-chains、rc-regular、[片側の余核](sections/recursive-transfer.tex) の rt-count、rt-tail、rt-transfer、rt-syz、rt-stable | 各極位数の部分商と降鎖、三頂点への移送と正移動の追加 |

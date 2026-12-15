@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.107}
+\date{2026年12月15日\quad v0.108}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -318,7 +318,12 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 各幅の検査を上の次元に移せる．周期を課さない比較の存在も有効に判定でき，
 全ての周期を外れる楕円例にも届く
 （定理\ref{oa-main}，\ref{oa-top}，\ref{oa-moving}，\ref{oa-elliptic}）．
-さらに全正則点を覆う有界巡回商の上界には
+一般の量子多項式環から整域へ一段降りるには，比較先に
+少なくとも $\binom{d-2}2$ 個の独立なパラメータを要する．
+可換多項式環への比較では可能な全サイズを決定できる
+（系\ref{mv-parameters}，定理\ref{mv-sizes}）．
+有界巡回商の存在は上界ごとに有効な閉条件である（命題\ref{bp-closed}）．
+全正則点を覆う有界巡回商の上界には
 $2^{d/2-O(\sqrt d)}$ が必要となる（系\ref{mb-uniform}）．
 また全候補の軌道関係の閉包で両端の有限bar条件から
 不変式を比較する一様な幅を与える（定理\ref{psep-main}）．
@@ -1882,6 +1887,7 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/finite-action}
 \input{sections/compact-comparisons}
 \input{sections/one-step-action}
+\input{sections/moving-targets}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}

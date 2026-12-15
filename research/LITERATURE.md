@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.107。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.108。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 比較先の最大次元と有限次元単純
+
+Smith–Staniszkis, [Irreducible Representations of the 4-Dimensional Sklyanin Algebra at Points of Infinite Order](https://sites.math.washington.edu/~smith/Research/Joanna1.pdf), J. Algebra 160 (1993), 57–86。著者配布の原論文で p.57 の表示、p.58 Main Theorem、pp.60–62 の基本性質と中心商を確認。無限位数の並進を仮定する。次元を固定してスカラー捩りを除けば有限次元単純は有限個である。本文の二つの中心二次元とその商の記述は同論文が引用する先行結果であり、全引用先の証明を今回再監査したものではない。有限次元単純の分類と、Staniszkis の linear module の結果は区別する。
+
+[mv-curves、mv-sklyanin、mv-four](../papers/sections/moving-targets.tex) ではこの有限性を代数閉拡大体上で使い、楕円曲線の異なる因子をともに長く使う作用の消滅と合わせる。比較先の最大次元は本稿の議論である。mv-index の捩れ群環の単純次元の計算には標準的な半単純代数の理論を用い、証明を付けた。mv-parameters の定義体の下界、mv-sizes の全補助次元、これら比較の先取性は未確定。bp-closed の有効性には下記の np-path を用いた。
 
 ## 周期を要求しない次元降下
 
