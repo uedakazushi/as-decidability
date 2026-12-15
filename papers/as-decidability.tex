@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.102}
+\date{2026年12月15日\quad v0.103}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -308,6 +308,8 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 核の最小分解を求める（定理\ref{fop-main}，\ref{fom-moduli}，\ref{fog-linear}）．
 固定曲線上のこの族に退化する候補の閉包でも，曲線によらない
 有限幅で正則性を認識できる（定理\ref{fose-main}）．
+最高次直線の次数を剰余の置換から求め，$k<n-1$ では同じindexed同型類を
+与える標点が有限個であることも示す（定理\ref{fodeg-main}，系\ref{fodeg-quotient}）．
 同じ正則点で，認識用の加群にはこの証明書があっても，一般の斉次元で
 割った巡回加群にはない例を与える（定理\ref{orc-main}，命題\ref{orc-positive}）．
 また，半素商の分数環の単純成分が自己同型で置換される場合に，
@@ -1833,6 +1835,7 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/fo-pairing}
 \input{sections/fo-moduli}
 \input{sections/fo-separation}
+\input{sections/fo-degree}
 \input{sections/fo-flags}
 \input{sections/fo-socle}
 \input{sections/fo-determinant}

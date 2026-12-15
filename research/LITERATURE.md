@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.102。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.103。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 捩りと閉包の比較
 
@@ -11,7 +11,7 @@
 番号は各 arXiv 版（Tate–Van den Bergh は刊行版）。未公表の結果や先取性は未確定。
 
 - [Odesskii](https://arxiv.org/pdf/math/0303021v1) pp.3–4 の定義と式(2)直後、p.22 の式(18)直後で全曲線・全点の PBW 条件を予想する。ここでの PBW は Hilbert 関数の一致であり、固定順序での二次 Gröbner 基底を含まない。[Tate–Van den Bergh](https://doi.org/10.1007/s002220050065) p.620, Thm.1.1, Cor.1.3 は $k=1$, $n\ge3$ で任意の並進における正則性等を与える。Staniszkis は [著者自身の抄録](https://zbmath.org/0854.16026) と下記の 1903.11798 §1.1 で線型加群と短完全列の扱いを確認した。原論文全文の個別仮定は未確認で、外部入力にしていない。
-- Chirvasitu–Kanda–Smith [1812.09550v3](https://arxiv.org/pdf/1812.09550v3) Prop.2.6, Lem.2.8, Def.3.1, Prop.3.21, Cor.5.2–5.3 のテータ基底、添字逆元、$n$ 捩れでの捩りを照合。[1903.11798v4](https://arxiv.org/pdf/1903.11798v4) Lem.2.4, Prop.2.13, (2-15), (2-17), §§5.1.1,5.3, Thm.5.8 が [fot-operator](../papers/sections/fo-theta.tex) の入力。任意の定数ベクトルで $u=v=\tau$ と置く。片側評価からの混合部の全射、両端の交叉、先頭の1を除く恒等式は本文で論証した。
+- Chirvasitu–Kanda–Smith [1812.09550v3](https://arxiv.org/pdf/1812.09550v3) Prop.2.6, Lem.2.8, Def.3.1, Prop.3.21, Prop.3.22, Thm.4.3, Cor.5.2–5.3 のテータ基底、添字逆元、符号反転での同型、$n$ 捩れ点の加算に伴う捩りを照合。[fodeg-quotient](../papers/sections/fo-degree.tex) はこれらの同型を使い、全ての同一視を列挙せずに商曲線の正規化と有限性を導く。[1903.11798v4](https://arxiv.org/pdf/1903.11798v4) Lem.2.4, Prop.2.13, (2-15), (2-17), §§5.1.1,5.3, Thm.5.8 が [fot-operator](../papers/sections/fo-theta.tex) の入力。任意の定数ベクトルで $u=v=\tau$ と置く。片側評価からの混合部の全射、両端の交叉、先頭の1を除く恒等式は本文で論証した。
 - [2006.12283v1](https://arxiv.org/pdf/2006.12283v1) §5.4.1 の像による定義を採用。一般証明が使う R 行列の入力は Thm.3.7、Lem.5.1、Prop.5.2、Lem.5.5 まで。Thm.5.10 の階数の範囲は $(C\setminus C[2n])\cup C[n]$。Thm.6.5、Lem.6.11 で零点の剰余類を分離する理由、Thms.6.12,7.7,9.17,10.1–10.4 の範囲も確認。非捩れと $C[n]$ で Hilbert、Koszul、大域次元、有限個を除き双対 Frobenius、高々可算個を除き AS。[刊行版](https://doi.org/10.1007/s00029-023-00827-0) 冒頭と[神田の報告](https://doi.org/10.14989/287001) Thms.2.1–2.2 を確認した。定理番号は版間で異なる。
 - [1908.06525v3](https://arxiv.org/pdf/1908.06525v3) §§3,5,7 および [刊行版](https://doi.org/10.1017/fms.2020.60) pp.36–39。Prop.7.2, Lem.7.4, Thm.7.5, Cor.7.6 から対称積上の並進、束、商と関係次数を使う。Lem.7.7 と Prop.7.8 の記載範囲は $(C\setminus C[2])\cup\{0\}$ だが、引用される上記 Thm.5.10 の v1 より広い。そこに頼らず [fod-main](../papers/sections/fo-determinant.tex) でも全点を検証した。次数三の次元は [fog-linear](../papers/sections/fo-geometric.tex) で片側生成とともに導出。
 - 後続の [2108.09143v2](https://arxiv.org/pdf/2108.09143v2) Thm.4.5, Cor.4.8 は標点を保つ群同型が代数同型を与える。[Hua–Polishchuk](https://arxiv.org/pdf/2306.14719v1) Thm.1.3, Prop.4.4 は束の鎖と半古典 Poisson 射を扱う。[Matviichuk–Pym–Schedler](https://arxiv.org/pdf/2411.10425v1) §6 の FO 因子の可算例外、[Rogalski](https://arxiv.org/pdf/2307.03174v2) §4.2 の Noether 性・整域性の問いも区別する。単一旗と PBW 表示は [Piontkovski](https://arxiv.org/pdf/math/0301233v1) Prop.1.2, Def.4, Prop.2.1, Thm.4.1 を参照。調査範囲で今回の全点定理と同じ結論は未発見。
