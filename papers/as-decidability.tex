@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.105}
+\date{2026年12月15日\quad v0.106}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -308,6 +308,12 @@ Torでよい（定理\ref{rcu-one}）．いずれも内部次数の有効上界�
 この方法は可換二次完全交叉の双対全体を多項式環に結び，
 一回のアーベル群による捩りで有限個の同型類にしか届かない点からも
 正次元の族に届く（定理\ref{mt-main}，\ref{mt-ci}，系\ref{mt-size}）．
+右射影加群上に片側有限な作用を与える方法では，重み付き量子多項式環を
+使うと最大シフトと重みの和で判定できる．この方法の全サイズを外れる
+正則点もある（定理\ref{fa-main}，系\ref{fa-quantum}，命題\ref{fa-weyl}）．
+また非可換な有限群を含む反復した捩りについて，楕円代数への退化と
+量子多項式環の軌道和の閉包で有限認識が得られる
+（定理\ref{cc-compact}，\ref{cc-torus}）．
 さらに全正則点を覆う有界巡回商の上界には
 $2^{d/2-O(\sqrt d)}$ が必要となる（系\ref{mb-uniform}）．
 また全候補の軌道関係の閉包で両端の有限bar条件から
@@ -1869,6 +1875,8 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/twist-universal}
 \input{sections/matrix-transfer}
 \input{sections/clifford-bounds}
+\input{sections/finite-action}
+\input{sections/compact-comparisons}
 \section{全候補における射影と有限次元商}
 \input{sections/compat-basis}
 \input{sections/projection-module}
