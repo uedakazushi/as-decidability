@@ -1,0 +1,1004 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+% Proof-internal headings are text, not sectioning commands inside amsthm's list.
+\newcommand{\proofstep}[1]{\par\noindent\emph{#1}\quad}
+\AddToHook{env/proof/begin}{\let\paragraph\proofstep}
+\newcommand{\kk}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\title{Feigin--Odesskii楕円代数の全パラメータでの正則性と\\Calabi--Yau性}
+\author{}
+\date{2026年12月15日}
+\begin{document}
+\maketitle
+\begin{abstract}
+全ての複素楕円曲線とその上の全ての点について，互いに素な
+$n>k\ge1$ に対する $Q_{n,k}$ が多項式環と同じHilbert級数を持つことを示す．
+これによりOdesskiiのPBW予想を解決する．さらにこの環はKoszulであり，
+大域次元 $n$ のArtin--Schelter正則環で，通常のCalabi--Yau環である．
+証明の中心は，多変数テータ関数の一つの座標での除法と評価によって，
+生成空間だけでなく二次関係を二つの小さい楕円代数に分けることにある．
+この分割から線型生成右イデアルの動く旗と二次双対の濾過を構成する．
+楕円行列の融合は三次でしか使わず，捩れ点での融合行列の階数を必要としない．
+\end{abstract}
+
+\section{序論}
+
+楕円曲線 $C=\kk/\Lambda$，$\Lambda=\ZZ+\ZZ\eta$，
+$\operatorname{Im}\eta>0$ を固定する．$\kk=\mathbb C$ とする．
+FeiginとOdesskiiの楕円代数は，二つの互いに素な整数 $n>k\ge1$ と
+曲線上の点 $\tau$ に依存する $n$ 生成の二次代数である．
+原点では可換多項式環となる．Odesskiiはこの変形で全ての次数の
+次元が保たれることを予想した\cite[pp.~3--4，式(18)の直後]{OdeEll}．
+本稿でPBW条件とはこの意味であり，一つの単項式順序に関する
+二次Gröbner基底の存在までは主張しない．
+
+\begin{theorem}\label{fo-main}
+任意の $C,n,k$ と任意の $\tau\in C$ に対し，
+$A=Q_{n,k}(C,\tau)$ は次を満たす．
+\begin{enumerate}
+\item $H_A(z)=(1-z)^{-n}$ で，左右の自明加群の極小分解は線型，
+第 $i$ 項の階数は $\binom ni$ である．
+\item 二次双対 $A^!$ は最高次数 $n$ のFrobenius代数であり，
+その中山自己同型は第 $i$ 成分で $(-1)^{(n-1)i}$ 倍である．
+\item $A$ の左右大域次元は $n$ で，両側のAS--Gorenstein条件を満たす．
+$A$ は双加群として有限階数の有限自由分解を持ち，
+$A^e=A\otimes A^{\mathrm{op}}$ として
+\[
+ \Ext^i_{A^e}(A,A^e)\simeq
+ \begin{cases} A(n)&i=n,\\0&i\ne n\end{cases}
+\]
+が次数付き双加群として成立する．
+\end{enumerate}
+\end{theorem}
+
+次数の移動は $M(b)_i=M_{b+i}$ とする．AS正則性には有限大域次元，
+両側のAS--Gorenstein条件，多項式増大を用いる．
+最後の同型で次数を忘れると捩りのないCalabi--Yau性を得る．
+
+\paragraph{先行結果と証明の方針}
+$k=1$ のSklyanin代数についてはTateとVan den Berghによる全点での
+正則性の定理がある\cite[Thm.~1.1，Cor.~1.3]{TVdB96Ell}．
+一般の $k$ に対しChirvasitu，Kanda，Smithは，関係の定義を
+$n$ 捩れ点にも延長し\cite{CKS18}，多変数テータ関数による
+恒等式を詳述し\cite{CKSChar}，幾何学的な商を構成した\cite{CKSGeom}．
+楕円 $R$ 行列を用いた同著者らの論文
+\cite[Thms.~6.12，7.7，9.17，10.1，10.4，Prop.~10.3]{CKSR}は
+非捩れ点と $C[n]$ でHilbert級数，Koszul性，大域次元を決定し，
+二次双対のFrobenius性には高々有限個，AS正則性には
+高々可算個の例外を残した．ここでの番号は参考文献のarXiv版による．
+
+本稿では，連分数の二つの操作に対応する次数一の完全列
+$0\to V_-\to V\to V_+\to0$ を使う．次元は順に $n-k,n,k$ である．
+肝要なのは，関係の片方の文字だけを射影したときに，もう一方の
+文字の空間のうち何が自由に現れるかを決定できることである．
+これで左右の交叉を決め，旗の各段で移動先を選ぶ．
+Koszul filtrationの方法\cite[Prop.~2.1]{Piontkovski03}に関連するが，
+全次数のcolonの等号を最初から要求せず，三次での交叉から導く．
+二次双対には同じ分割の二つの異なる移動が同時に現れる．
+これらが可換であることを使って左socleを求め，最後に曲線の完備性から
+中山自己同型を決める．以下では証明に使うテータ恒等式と
+$R$ 行列の性質も導出する．
+
+\section{関係の定義とスペクトル変数}
+\label{fo-kernel}
+
+$e(z)=\exp(2\pi\sqrt{-1}\,z)$ とし，
+\[
+ \theta(z)=\sum_{m\in\ZZ}(-1)^m e\big(mz+m(m-1)\eta/2\big).
+\]
+正規収束と添字の置換から
+$\theta(z+1)=\theta(z)$，
+$\theta(z+\eta)=-e(-z)\theta(z)$，
+$\theta(-z)=-e(-z)\theta(z)$ である．
+原点で零になり，対数微分を基本平行四辺形の境界で積分すれば
+零点は $\Lambda$ に限られ各点で単純である．
+添字は $\ZZ/n$ で取り，\cite[Prop.~2.6]{CKS18}に合わせて
+\[
+ \theta_j(z)=
+ e\left(jz+\frac{j}{2n}+\frac{j(j-n)}{2n}\eta\right)
+ \prod_{b=0}^{n-1}\theta\left(z+\frac b n+\frac{j\eta}{n}\right)
+\]
+と置く．積の各因子を移せば $\theta_{j+n}=\theta_j$ で，
+\[
+ \theta_j(z+1/n)=e(j/n)\theta_j(z),\qquad
+ \theta_j(z+\eta/n)=
+ e\left(-z-\frac1{2n}+\frac{n-1}{2n}\eta\right)\theta_{j+1}(z).
+\]
+零点は $-j\eta/n+\frac1n\ZZ+\ZZ\eta$ で全て単純である．
+
+$V$ は基底 $x_i$ を持つ $n$ 次元空間，$Sx_i=e(i/n)x_i$，
+$Ux_i=x_{i+1}$，$P$ は $V^{\otimes2}$ の因子交換とする．
+$nu,nv\notin\Lambda$ に対し，
+$c_n=\theta'_0(0)/(n\theta'(0))$ として次の有理型作用素を取る．
+\begin{equation}\label{fo-D}
+ D(u,v)(x_i\otimes x_j)=
+ c_n\sum_{r\in\ZZ/n}
+ \frac{\theta_{p+kr}(v-u)}
+      {\theta_p(-u)\theta_{kr}(v)}
+ x_{j-r}\otimes x_{i+r},\qquad p=j-i-r .
+\end{equation}
+$n\tau\notin\Lambda$ で $R(\tau)=\im D(\tau,\tau)$ とし，
+\[
+                    Q_{n,k}(C,\tau)=T(V)/(R(\tau))
+\]
+と定める．これは\cite[Def.~3.1]{CKS18}の表示そのものである．
+$C[n]$ での定義は下で与える．点とその持上げを同じ文字で書く．
+
+\begin{lemma}\label{fo-shifts}
+$G_i$ は $i$ 番目の因子への作用を表す．
+$D=D(u,v)$ は $S_1S_2,U_1U_2$ と可換であり，
+$h=k^{-1}\bmod n$ として
+\begin{align*}
+ D(u+1/n,v)&=S_2^{-k}D S_1^k,&
+ D(u+\eta/n,v)&=e(v)U_2^{-1}D U_1,\\
+ D(u,v+1/n)&=S_1 D S_1^{-1},&
+ D(u,v+\eta/n)&=e(u)U_2^{-h}D U_2^h .
+\end{align*}
+また $u=0$ での留数は $-I/(n\theta'(0))$ で，
+$m=1,2,-1$ に対し
+\[
+        \lim_{\tau\to0}(-mn\tau\theta'(0))D(m\tau,\tau)= I-mP .
+\]
+\end{lemma}
+\begin{proof}
+対角作用については添字の和と差を見ればよい．
+$1/n$ の移動では係数が順に $e(-kr/n),e(p/n)$ 倍になる．
+$\eta/n$ の移動では，$u$ 側は $p$ を $p-1$ にして $e(v)$ 倍，
+$v$ 側は $r$ を $r+h$ にして $p$ を変えず $e(u)$ 倍になる．
+留数に寄与するのは $p=0$ だけである．最後の極限では
+$p=0$ と $r=0$ の項がそれぞれ恒等作用と交換に対応する．
+両方が零なら $\theta_0((1-m)\tau)$ を一次まで展開して $1-m$ を得る．
+\end{proof}
+
+$\tau$ の $1/n,\eta/n$ の移動では，像はそれぞれ
+$S_1 S_2^{-k},U_2^{-1-h}$ で移る．従って $R$ は $\Lambda$ 周期である．
+原点では交代空間 $\bigwedge^2 V$ を取り，その移動で $C[n]$ 上の $R$ を定める．
+移動の順序による差はスカラーで，これは原点の極限行列の像を移したものになる．
+特に $C[n]$ 上で $R=(1\otimes\phi)\bigwedge^2 V$ と書ける
+（$\phi\in\GL(V)$）．後に階数を決めてから，
+関係直線の延長による定義とも一致することを示す．
+
+\subsection{反転積と三文字の恒等式}
+
+\begin{lemma}\label{fo-ybe}
+$v$ を固定し $D(u)=D(u,v)$ と略記する．
+$D(u)D(-u)$ はスカラー行列であり，
+\[
+  D_{12}(u)D_{23}(u+w)D_{12}(w)
+       =D_{23}(w)D_{12}(u+w)D_{23}(u)
+\]
+が有理型恒等式として成り立つ．
+\end{lemma}
+\begin{proof}
+$(a,G,\rho)=(1/n,S^k,1),(\eta/n,U,e(v))$ と取る．
+$D(u+a)=\rho G_2^{-1}D(u)G_1$ であり，$G_1G_2$ は $D$ と可換である．
+従って $J(u)=D(u)D(-u)$ は $J(u+a)=G_1J(u)G_1^{-1}$ を満たす．
+$u=0$ で二重極の係数はスカラー，単純極の係数は零である．
+よって $J$ のトレース零部分は全ての極が消え，周期 $1,\eta$ から定数になる．
+その定数は $S_1^k,U_1$ と可換で，対角作用との可換性から
+$S_2^k,U_2$ とも可換である．$S^k$ は単純スペクトルを持ち
+$U$ はその固有直線を巡回させるので，定数はスカラー，従って零である．
+トレースを取れば $J(-u)=J(u)$ でもある．
+
+次に恒等式の左辺から右辺を引いたものを $Y(u)$ とする．
+隣接する二因子上の対角作用を移せば両辺とも同じ変換を受け，
+\[
+           Y(u+a)=\rho^2 G_2^{-1}G_3^{-1}Y(u)G_1G_2 .
+\]
+$w$ を一般に取る．$u=0$ で両辺の留数は等しく，
+$u=-w$ でも $J(w)=J(-w)$ がスカラーなので等しい．
+従って $Y$ は整関数で周期一，$\eta$ の移動で $e(2nv)$ 倍となる．
+周期一の整関数のFourier展開で非零な係数があれば
+$e(b\eta)=e(2nv)$ となる整数 $b$ がある．
+$2nv\notin\Lambda$ で $Y=0$ となり，解析接続で主張が従う．
+\end{proof}
+
+\section{テータ恒等式と二分割}
+\label{sec:fo-theta}
+\subsection{切断空間}
+
+$\frac nk=[n_1,\ldots,n_g]$ を全ての $n_i$ が二以上の負の連分数
+$n_1-1/(n_2-\cdots)$ とする．天井関数を用いた互除法で得られる．
+対角に $n_i$，その両隣に $-1$，他に零を並べた行列を $M$ とし，
+標準基底を $e_i$ と書く．次の列ベクトルを用いる．
+\[
+ K=nM^{-1}e_1,\qquad L=nM^{-1}e_g .
+\]
+先頭行での展開から区間の行列式には負の連分数の分子と同じ漸化式があり，
+隣り合う二つの値は互いに素である．従って $\det M=n$ で，余因子を取ると
+$K_i$ は $i$ より後の区間，$L_i$ は $i$ より前の区間の行列式である．
+空区間では一とする．特に $K_1=k,\ L_1=1$ である．
+
+$c\in\kk^g$ に対し $\Theta(M,c)$ を，$\kk^g$ 上の整関数で
+各変数について周期一を持ち
+\[
+             f(x+\eta e_i)=e(-(Mx)_i+c_i)f(x)
+\]
+を満たすものの空間とする．この次元は $n$ である．実際，
+$f(x)=\sum_{b\in\ZZ^g}a_b e(b^{\mathsf t}x)$ と書くと
+\[
+           a_{b+Me_i}=e(b_i\eta-c_i)a_b .
+\]
+対称性から異なる方向の漸化式は可換であり，各剰余類の係数を一つずつ
+自由に選べる．$b$ を $b+Mm$ に動かしたとき乗数の指数の二次項は
+$\eta m^{\mathsf t}Mm/2$ で，$M$ の正定値性により正規収束する．
+
+この空間上で $S^k$ を $x\mapsto x+K/n$ による引戻し，
+$U$ を $f\mapsto e(x_1+c_0)f(x+K\eta/n)$ で実現する．
+$MK=ne_1$ からいずれも変換則を保ち，前者の $n$ 乗は恒等，
+後者の $n$ 乗はスカラーなので $c_0$ を選び恒等にできる．
+交換係数は $e(k/n)$ である．従って前者の固有値は
+$n$ 乗根の全てで，固有値一の非零固有関数 $w_0$ から
+$w_i=U^i w_0$ とすれば，$x_i\mapsto w_i$ が $V$ との同一視を与える．
+
+\subsection{Odesskiiの恒等式}
+
+$y,z\in\kk^g$ に対し $d_i=y_i-z_i$ と置き，
+$y^{(j)}$ は初めの $j$ 座標を $z$ から，残りを $y$ から取った点，
+$z^{(j)}$ はその逆とする．
+\[
+ A_T(u)=\frac{\theta(u-T)}{\theta(-T)\theta(u)},\qquad
+ B(u,v)=\frac{\theta(v-u)}{\theta(-u)\theta(v)} .
+\]
+\begin{lemma}[{\cite[Thm.~5.8]{CKSChar}}]\label{fo-identity}
+$f,h\in\Theta(M,c)$ に対し，式\eqref{fo-D}は
+\begin{equation}\label{fot-operator}
+ \begin{aligned}
+ D(u,v)(f\otimes h)(y,z+Ku+Lv)
+      &=\sum_{j=0}^g b_j f(y^{(j)}+Ku)h(z^{(j)}+Lv),\\
+ b_0&=A_{nu}(d_1),\qquad b_g=-A_{nv}(d_g),\\
+ b_j&=B(d_j,d_{j+1})\qquad(1\le j<g)
+ \end{aligned}
+\end{equation}
+で与えられる．
+\end{lemma}
+\begin{proof}
+右辺から定まる作用素を $D'(u,v)$ と書く．まず出力が
+$V\otimes V$ に属することを確かめる．$y_i$ を $\eta$ だけ動かすと
+各項の乗数は $e(-(My)_i+c_i)$ である．実際，内部の項では
+$f h$ の積に余分に掛かる因子は $i=j,j+1$ のときだけで，
+順に $e(-d_{j+1}),e(-d_j)$ である．
+$B$ の変換でこれらが消える．両端ではそれぞれ $e(-nu),e(-nv)$ が
+先頭，末尾で生じて $A$ の変換で消える．
+$z_i$ では座標を交換した同じ計算により，乗数は
+$e(-(Mz)_i+c_i-nu\delta_{i1}-nv\delta_{ig})$ である．
+これは $z+Ku+Lv$ での所要の変換則である．周期一は明らかである．
+$d_i=0$ では第 $i-1,i$ 項の二つの入力が一致し，係数の留数は
+順に $1/\theta'(0),-1/\theta'(0)$ である．
+従って極は打ち消され，格子移動で他の極も消える．
+先に $\theta(-nu)$ を掛ければ，交わりでも共通分母の各対角因子で
+分子が割れるから全変数で正則である．
+各変数群での切断を基底に展開すれば主張を得る．
+その際，固定評価点 $(y,x)$ に対して $z=x-Ku-Lv$ と置く．
+展開には有限個の固定点での評価を使えるので，
+$u$ についても候補の極は $\frac1n\Lambda$ における単純極だけである．
+
+補題\ref{fo-ybe}の証明の $(a,G,\rho)$ について
+$D'(u+a,v)=\rho G_2^{-1}D'(u,v)G_1$ である．
+両辺を $(y,z+K(u+a)+Lv)$ で評価すれば，$a=1/n$ では
+第一入力が同じだけずれ，係数は不変である．
+$a=\eta/n$ では右辺で $G_1$ と $G_2^{-1}$ と $\rho$ による因子の積は
+\[
+       e\big(v+y^{(j)}_1+ku-(z+Ku+Lv)_1\big)
+                   =e(y^{(j)}_1-z_1).
+\]
+これは $j=0$ では $e(d_1)$，他では一で，$A_{nu}$ の変換に一致する．
+$u=0$ では第零項だけに極があり，留数は
+$-I/(n\theta'(0))$ である．従って $D'-D$ は $u$ の整関数であり，
+周期一で $\eta$ の移動で $e(nv)$ 倍となる．
+$nv\notin\Lambda$ だからFourier展開から零である．
+\end{proof}
+
+以後 $u=v=\tau$，$T=n\tau\notin\Lambda$ として，
+$D(\tau,\tau)(f\otimes h)$ を $\mathcal D_{M,\tau}(f,h)$ と書く．
+$R=R(\tau)$ はその値の線型包である．
+\subsection{先頭の一の除去}
+
+計算の途中に，先頭だけが一で他の対角成分が二以上の行列も現れる．
+この場合は $M=(1)$ も含め，$n=\det M$ として同じ式で $K,L$ を定め，
+$\mathcal D_{M,\tau}$ は式\eqref{fot-operator}の右辺で直接定義する．
+
+\begin{lemma}[先頭の一の除去]\label{fot-one}
+$n_1=1$，$g\ge2$ とし，$\widehat M$ は対角成分が
+$n_2-1,n_3,\ldots,n_g$ で両隣が $-1$ の三重対角行列とする．
+$x^\circ=(x_2,\ldots,x_g)$ と書く．
+$c=(0,\widehat c-\eta e_1)$ とすれば
+\[
+             (\iota f)(x)=\chi(x)f(x^\circ),\qquad
+             \chi(x)=\theta(x_1-x_2+1/2)
+\]
+は $\Theta(\widehat M,\widehat c)$ から $\Theta(M,c)$ への同型で，
+\[
+ \mathcal D_{M,\tau}(\iota f,\iota h)
+       =(\iota\otimes\iota)\mathcal D_{\widehat M,\tau}(f,h)
+\]
+となる．右辺は関数の二変数それぞれに $\iota$ を施す意味である．
+\end{lemma}
+\begin{proof}
+第一変数に関する一次のテータ関数の空間は一次元であるから，
+$x^\circ$ を固定した各切断は $\chi$ の定数倍である．
+係数は第一変数を局所的に $\chi\ne0$ となるように選べば正則である．
+$x_2$ を $\eta$ だけ動かすと $\chi$ には $e(x_1-x_2-\eta)$ が掛かるので，
+残る係数の変換則はちょうど $\Theta(\widehat M,\widehat c)$ のものとなる．
+
+第一成分を消去すると
+\[
+ \det\widehat M=n,\quad \widehat K=K^\circ,\quad
+ \widehat L=L^\circ,\quad K_1-K_2=n,\quad L_1-L_2=0
+\]
+を得る．従って \eqref{fot-operator} の $j\ge2$ の項は
+$\chi(y)\chi(z+(K+L)\tau)$ を括ると，短い式の $j-1$ 番目の項になる．
+$j=0,1$ では残る $f,h$ の引数が両項で等しい．これらの係数について
+$Y=y_1-y_2+1/2$，$Z=z_1-z_2+1/2$ と置くと，必要な等式は
+\begin{equation}\label{fot-fay}
+ \begin{aligned}
+ &A_T(d_1)\theta(Y+T)\theta(Z)\\
+ &\quad +B(d_1,d_2)\theta(z_1-y_2+1/2+T)\theta(y_1-z_2+1/2)\\
+ &=A_T(d_2)\theta(Y)\theta(Z+T)
+ \end{aligned}
+\end{equation}
+である．他の変数を一般に固定し $y_1$ の関数と見る．
+左辺の両項は周期一で，$y_1\mapsto y_1+\eta$ でともに
+$e(-y_1+y_2)$ 倍される．$y_1=z_1$ で $A_T(d_1)$ と $B(d_1,d_2)$
+の主要部が逆符号で，それに掛かる二因子の積は一致する．
+よって和は正則であり，$\theta(Y)$ の定数倍である．
+$y_1=z_2-1/2$ とすると第二項は消え，$d_1=-Z$，$Y=-d_2$ となる．
+$\theta(-u)$ の公式で第一項を変形すれば右辺と一致し，証明を終える．
+\end{proof}
+
+従って先頭の一を順次除去できる．最後に残る行列が $(1)$ のときは
+$K=L=(1)$ で二つの項が相殺する．実際，一次のテータ関数 $f,h$ は比例する．
+この場合には一次元の生成空間，零の関係空間を対応させる．
+
+\subsection{二つの小さい関係空間}
+
+もとの $n>k\ge1$，$n_i\ge2$ に戻る．
+\[
+ \begin{aligned}
+ n_-&=n-k,& k_-&=k\bmod (n-k),& \tau_-&=T/(n-k),\\
+ n_+&=k,& k_+&=(-n)\bmod k,& \tau_+&=T/k
+ \end{aligned}
+\]
+と置き，剰余は最小非負剰余とする．
+$n_\pm>1$ のとき $(V_\pm,R_\pm)$ を
+$Q_{n_\pm,k_\pm}(C,\tau_\pm)$ の生成空間と関係空間とする．
+$n_\pm=1$ のときは $(\kk,0)$ とする．以下では大きい方と
+二つの小さい方の通常の連分数に対して，いずれも定数ベクトルを零とする．
+$a\in\kk$ に対し
+\[
+ H_a=\{f\in V:f(a,-)\equiv0\},
+ \quad s(a)=a+(k+1)\tau,\quad t(a)=s(a)-T
+\]
+と書く．すなわち $H_a$ は第一座標 $a$ のファイバー上で消える切断の空間である．
+$g=1$ では一点での消滅を表す．
+
+\begin{theorem}[二次関係の二分割]\label{fot-split}
+$T=n\tau\notin\Lambda$ とする．$a\in\kk$ の全てについて同時に，
+正則に依存する線型写像
+\[
+ 0\longrightarrow V_-\xrightarrow{I_a} V
+              \xrightarrow{P_a} V_+\longrightarrow0
+\]
+が取れて，この列は完全で $\im I_a=H_a$ となる．これらは
+\begin{equation}\label{fot-parts}
+ (I_a\otimes I_{s(a)})R_-\subseteq R,\qquad
+ (P_a\otimes P_{t(a)})R=R_+
+\end{equation}
+を満たす．さらに
+\begin{equation}\label{fot-mixed}
+ \begin{aligned}
+ (P_a\otimes1)R&=(1\otimes P_{t(a)})^{-1}(R_+)
+                              &&\subseteq V_+\otimes V,\\
+ (1\otimes P_{s(a)})R&=(P_{a+T}\otimes1)^{-1}(R_+)
+                              &&\subseteq V\otimes V_+
+ \end{aligned}
+\end{equation}
+となる．
+\end{theorem}
+\begin{proof}
+\proofstep{第一座標での除法と評価．}
+$M_-=M-e_1e_1^{\mathsf T}$ とすると $\det M_-=n-k$ である．
+先頭が一なら補題\ref{fot-one}で除去を繰り返す．
+この操作で行列式は変わらず，先頭を除いた残りの行列式は，
+その時点の全行列式を引いた値になる．実際，先頭が一のとき
+全行列式は第二成分以後の行列式と第三成分以後の行列式の差である．
+従って残りの行列式は最初の $k$ から $n-k$ ずつ減り，
+通常の連分数に戻れば分母は $k_-$ となる．
+最後が $(1)$ のときは $n_-=1$ である．
+最後の定数ベクトルを零とし，補題を逆向きにたどって $c_-$ を定めれば，
+$V_-$ を $\Theta(M_-,c_-)$ と同一視でき，
+$\mathcal D_{M_-,\tau_-}$ の像の線型包が $R_-$ になる．
+
+\[
+ b(a)=M_-^{-1}\bigl(c_-+(1/2+a)e_1\bigr),\qquad
+                (I_a f)(x)=\theta(x_1-a)f(x+b(a))
+\]
+とする．平行移動で定数ベクトルは $c_--M_-b(a)$ となるから，
+変換則より $I_a f\in V$ である．また $H_a$ の切断は
+$\theta(x_1-a)$ の全ての零点で消える．この関数で割って平行移動を戻せば
+$\Theta(M_-,c_-)$ に属するから，$I_a$ は $V_-$ と $H_a$ の同型を与える．
+
+$g\ge2$ なら $N$ を $M$ の第一行と第一列を除いた行列とする．
+$\det N=k$ で，$n=n_1 k-K_2$ から $K_2=k_+$ である．従って
+$V_+=\Theta(N,0)$ と取れる．
+\[
+           d(a)=-a N^{-1}e_1,\qquad
+           (P_a f)(x^\circ)= f(a,x^\circ-d(a))
+\]
+とする．第一座標を $a$ に固定したときの定数ベクトル $ae_1$ は
+この平行移動で零になる．$g=1$ では $P_a f=f(a)$ とする．
+いずれも核が $H_a$ であり，次元から全射となる．
+全ての写像は $a$ に正則に依存する．実際，各関数空間の双対基底として
+有限個の点での評価を選べばよい．
+
+\proofstep{二つの因子に共通の零点を課す．}
+$K_-=K$，$L_-=(n-k)M_-^{-1}e_g$ とすると
+\[
+ M_-K=(n-k)e_1,\qquad M_-L=ne_g-e_1 .
+\]
+$D_-=K(\tau_--\tau)$，$J=L_-\tau_--L\tau$ と置けば
+\[
+ M_-D_-=k\tau e_1,\quad M_-J=\tau e_1,\quad
+ b(a+k\tau)=b(a)+D_-,\quad b(a+\tau)=b(a)+J .
+\]
+\eqref{fot-operator}に $I_{a+k\tau}f,I_{a+\tau}h$ を入れる．
+$j=0$ の項では $\theta(y_1-a)\theta(z_1-a)$ が現れ，
+$j\ge1$ の全ての項では逆の順序で同じ二因子が現れる．
+残りは $y,z$ をともに $b(a)$ だけ平行移動した
+$\mathcal D_{M_-,\tau_-}$ の式である．実際，係数は $T$ と差 $d_i$ のみで決まり，
+入力の移動量はそれぞれ $K\tau+D_-=K_-\tau_-$，$L\tau+J=L_-\tau_-$ である．
+出力の第二変数の第一座標は $z_1+(k+1)\tau$ であり，
+$b(s(a))=b(a)+D_-+J$ だから
+\[
+ \mathcal D_{M,\tau}(I_{a+k\tau}f,I_{a+\tau}h)
+            =(I_a\otimes I_{s(a)})\mathcal D_{M_-,\tau_-}(f,h).
+\]
+これで \eqref{fot-parts} の包含を得る．
+
+\proofstep{二つの因子の評価．}
+$y_1=a,\ z_1=a-T$ と置く．$b_0=A_T(T)=0$ である．
+$g=1$ では最後の係数も零であり，$R_+=0$ と一致する．
+$g\ge2$ では $b_1=B(T,d_2)=A_T(d_2)$ となり，
+残りの係数も $N$ に対する式のものと一致する．
+\[
+ K_+=K^\circ,\qquad L_+=kN^{-1}e_{g-1},\qquad
+ NK^\circ=k e_1,\qquad NL^\circ=ne_{g-1}+e_1 .
+\]
+従って $D_+=K_+\tau_+-K^\circ\tau$，$J'=L_+\tau_+-L^\circ\tau$ と置けば
+\[
+ ND_+=(n-k)\tau e_1,\qquad NJ'=-\tau e_1 .
+\]
+残った全ての項の第一座標は，第一入力で $a+(k-n)\tau$，
+第二入力で $a+\tau$ である．
+$d(a+(k-n)\tau)=d(a)+D_+$，$d(a+\tau)=d(a)+J'$，
+$d(t(a))=d(a)+D_++J'$ であるから，
+$Y=y^\circ+d(a)$，$Z=z^\circ+d(a)$ とすれば
+$Z+(K_++L_+)\tau_+-d(t(a))=z^\circ+(K^\circ+L^\circ)\tau$ となる．
+従って $Y,Z$ での式と比較して
+\[
+ (P_a\otimes P_{t(a)})\mathcal D_{M,\tau}(f,h)
+      =\mathcal D_{N,\tau_+}(P_{a+(k-n)\tau}f,P_{a+\tau}h)
+\]
+を得る．右辺の二入力はいずれも全空間を動く．これで
+\eqref{fot-parts} の等号が従う．
+
+\proofstep{一方を評価して他方に零点を課す．}
+$y_1=a$ のみを固定し，$h\in H_{a+\tau}$ とする．
+$j\ge1$ では第二入力の第一座標が $a+\tau$ なので全て消える．
+残る項は，$y=(a,y^\circ)$ と書いて
+\[
+       f(y+K\tau)\cdot A_T(a-z_1)h(z+L\tau)
+\]
+となる．第一因子は $f$ を動かせば評価後の全空間を張る．
+実際，その核は $H_{a+k\tau}$ である．第二因子を
+$x=z+(K+L)\tau$ の関数と見る．分母 $\theta(a-z_1)$ は
+$h(z+L\tau)$ の零点で消去され，分子により $x_1=t(a)$ で消える．
+この因子は $V$ に属する．実際，出力は $V\otimes V$ に属し，
+第一因子が非零となるように $f$ と評価点を選べるからである．
+零でない有理型関数の乗法と平行移動からなるので $h$ について単射であり，
+次元から像は $H_{t(a)}$ に等しい．よって
+$(P_a\otimes1)R$ は $V_+\otimes H_{t(a)}$ を含む．
+
+今度は $z_1=a$ を固定し，$f\in H_{a+k\tau}$ とする．
+$j\ge1$ の項は第一入力により全て消え，残る項は
+\[
+             A_T(y_1-a)f(y+K\tau)\cdot h(z+L\tau)
+\]
+である．第一因子では分母が消去され，$y_1=a+T$ で消える．
+先ほどと同様に $f$ について単射なので $H_{a+T}$ 全体が得られ，
+第二因子は評価の核が $H_{a+\tau}$ なので全空間を張る．
+出力の第二変数の第一座標は $s(a)$ である．従って
+$(1\otimes P_{s(a)})R$ は $H_{a+T}\otimes V_+$ を含む．
+$t(a+T)=s(a)$ だから，これら二つの包含と \eqref{fot-parts} の等号から
+\eqref{fot-mixed} が従う．
+\end{proof}
+
+\section{二次と三次の階数}
+
+\subsection{特殊化で保つべき不等式}
+
+\begin{lemma}\label{fo-upper}
+$n\tau\notin\Lambda$ で $\dim R(\tau)\le\binom n2$ である．
+\end{lemma}
+\begin{proof}
+式\eqref{fot-operator}で全ての $d_i$ を $T$ とすると全係数が零となる．
+両出力の評価汎関数は $y$ を一般に取ればともに非零である．
+従って $D(\tau,\tau)$ は非可逆である．
+補題\ref{fo-ybe}から $D(\tau,\tau)D(-\tau,\tau)$ は零となる．
+補題\ref{fo-shifts}から，原点近傍の原点以外では $D(-\tau,\tau)$ の
+階数は $I+P$ の階数 $\binom{n+1}2$ 以上である．
+従ってそこで主張が成り立つ．$D(\tau,\tau)$ の小行列式の消滅を
+解析接続すれば全域で従う．
+\end{proof}
+
+\begin{theorem}[両側からの交叉と全点での階数]\label{foge-rank}
+全ての $n,k,C,\tau$ で $\dim R=\binom n2$ である．
+$n\tau\notin\Lambda$ のとき，任意の $a\in\kk$ について
+\begin{align*}
+ R\cap(H_a\otimes V)&=R\cap(V\otimes H_{s(a)})
+                       =(I_a\otimes I_{s(a)})R_-,\\
+ (P_a\otimes P_{t(a)})R&=R_+,\\
+ (P_a\otimes1)R&=(1\otimes P_{t(a)})^{-1}R_+ .
+\end{align*}
+\end{theorem}
+\begin{proof}
+$n\tau\in\Lambda$ では原点の交代空間を移した定義から従う．
+他の点では補題\ref{fo-upper}の上界がある．
+$n$ に関する帰納法を用いる．二つの子でも $n_\pm\tau_\pm=n\tau$
+なので同じ場合分けが使える．定理\ref{fot-split}から，
+第一因子を射影した像の次元と核の次元について
+\[
+ \dim(P_a\otimes 1)R=\binom{k}{2}+k(n-k),\qquad
+ \dim\big(R\cap(H_a\otimes V)\big)\ge\binom{n-k}{2}
+\]
+を得る．和がちょうど上界なので全て等号であり，核は既知の部分空間に等しい．
+第二因子を $P_{s(a)}$ で射影しても，$t(a+n\tau)=s(a)$ であり，
+同じ定理の逆側の式で同じ次元を得る．従って両交叉は一致する．
+\end{proof}
+
+
+\begin{corollary}\label{fo-bundle}
+$R(\tau)$ は $C$ 上の自明束 $V^{\otimes2}\otimes\mathcal O_C$ の
+正則部分束であり，$C[n]$ での値は非恒零の各関係直線を射影的に
+延長して張った空間\cite[Def.~3.11]{CKS18}に等しい．
+\end{corollary}
+\begin{proof}
+$C[n]$ 以外では一定階数から従う．原点では
+$-n\tau\theta'(0)D(\tau,\tau)$ を用いると正則で，極限も階数 $\binom n2$
+である．他の $n$ 捩れ点でも補題\ref{fo-shifts}による移動で同じことがいえる．
+特に，部分束に入る関係直線の極限はそのファイバーに入る．
+逆に極限行列の非零列はこれらの直線の値であり，ファイバーを張る．
+\end{proof}
+
+\begin{lemma}\label{fo-cube}
+全点で $\dim ((R\otimes V)\cap(V\otimes R))\ge\binom n3$ である．
+\end{lemma}
+\begin{proof}
+原点近傍で $\tau\ne0,\ 2n\tau\notin\Lambda$ とし $D(u)=D(u,\tau)$ とする．
+補題\ref{fo-ybe}により
+$D_{12}(\tau)D_{23}(2\tau)D_{12}(\tau)$ の像は両方に入る．
+補題\ref{fo-shifts}の因子をそれぞれ掛けて原点に近づけると
+\[
+ (I-P_{12})(I-2P_{23})(I-P_{12})
+     =2\sum_{\rho\in\mathfrak S_3}\operatorname{sgn}(\rho)\rho
+\]
+となる．従って原点の十分近くで所要の下界を得る．
+系\ref{fo-bundle}により交叉は二つの部分束の直和から和を取る写像の核と同型で，
+この下界は小行列式の消滅である．連結な曲線上で解析接続すればよい．
+\end{proof}
+
+\begin{remark}
+\cite[Thm.~6.5，Lem.~6.11]{CKSR}では高次の融合行列に対して
+$-\tau,0,\ldots,(j-1)\tau$ の $C[n]$ による剰余類を分離し，
+核の次元の下界を別々の零点で加える．$n\tau$ の位数が小さいと
+この分離ができない．上の証明では $2n\tau\in\Lambda$ の点でも
+極を持ち得る $D(2\tau,\tau)$ を代入しない．延長したのは交叉次元の
+下界であって，融合行列自身の階数の下界ではない．
+\end{remark}
+
+\section{動く旗と線型分解}
+
+\begin{lemma}[完全旗の構成]\label{foge-flags}
+各 $A=Q_{n,k}(C,\tau)$ に対して $V$ の完全旗の空でない集合があり，
+任意の旗の隣接項 $Z\subset Z'=Z+\kk x$ に対して，
+同じ集合のある旗に $\dim Z$ 次元の項 $Z^+$ があって
+\[
+                x\otimes Z^+\subset R+Z\otimes V
+\]
+となる．
+\end{lemma}
+\begin{proof}
+多項式環なら全ての旗を使える．その自己同型による捩りでも
+二次関係を一方の因子の基底変更で移せばよいので，
+補題\ref{fo-shifts}の直後の記述から $n\tau\in\Lambda$ でも従う．
+
+他の場合には $n$ に関する帰納法で，二つの子の旗の集合を取る．
+$a$ を任意とし，$V_-$ の旗の $I_a$ による像と
+$V_+$ の旗の $P_a$ による逆像を $H_a$ でつないだ旗全体を使う．
+$Z'\subseteq H_a$ なら，子の旗の移動先の項 $U^+\subset V_-$ を
+$I_{s(a)}$ で移したものを $Z^+$ とする．
+$(I_a\otimes I_{s(a)})R_-\subset R$ から所要の包含を得る．
+$H_a\subseteq Z$ なら，$P_a Z\subset P_a Z'$ について
+子の移動先の項 $U^+\subset V_+$ を取り，
+$Z^+=P_{t(a)}^{-1}U^+$ とする．実際，$y\in Z^+$ なら
+\[
+ P_a x\otimes P_{t(a)}y\in R_++(P_a Z)\otimes V_+ .
+\]
+第二項を $(P_a Z)\otimes V$ に持ち上げて引けば，残りは
+定理\ref{foge-rank}の最後の式で $(P_a\otimes1)R$ に入る．
+第一因子で $H_a\subseteq Z$ だから結論を得る．
+移動先の旗はそれぞれ $s(a),t(a)$ で残る側の任意の旗とつなげばよい．
+\end{proof}
+
+
+
+\subsection{三次だけで核を決める}
+
+\begin{proposition}\label{fo-fl}
+$n$ 生成の任意の二次代数 $A=T(V)/(R)$ が
+$\dim R=\binom n2$ と補題\ref{fo-cube}の下界を満たし，
+補題\ref{foge-flags}の性質を持つ旗の族があるとする．
+各旗 $0=Z_0\subset\cdots\subset Z_n=V$ の第 $i$ 段の移動先を
+$W_i=Z'_{i-1}$ と書く．$x_i\in Z_i\setminus Z_{i-1}$ とすると
+\begin{equation}\label{fo-short}
+ 0\longrightarrow (A/W_i A)(-1)
+  \xrightarrow{x_i\cdot} A/Z_{i-1}A\longrightarrow A/Z_i A\longrightarrow0
+\end{equation}
+は完全である．全ての $A/Z_i A$ が線型分解を持ち，
+Hilbert級数は $(1-z)^{i-n}$，第 $j$ 項の自由階数は $\binom ij$ である．
+\end{proposition}
+\begin{proof}
+$\mathcal R_i=R\cap(Z_i\otimes V)$ と置く．
+第一因子を $Z_i/Z_{i-1}=\kk\bar x_i$ に射影した
+$\mathcal R_i$ の像は $\bar x_i\otimes W_i$ を含む．
+次元の総和が両方とも $\binom n2$ なので一致し，
+$\dim\mathcal R_i=\binom i2$ である．
+
+$q\ge2$ について
+\[
+ T_i(q)=\im(\mathcal R_i\otimes A_{q-2}\longrightarrow V\otimes A_{q-1})
+\]
+とする．$T_n(q)$ は積 $V\otimes A_{q-1}\to A_q$ の核である．
+第二文字以後の関係は既に $A_{q-1}$ で割ってあるからである．
+射影による全射
+\[
+       T_i(q)/T_{i-1}(q)\twoheadrightarrow W_i A_{q-2}
+\]
+が全て同型であることを示す．これは
+\begin{equation}\label{fo-strict}
+       T_n(q)\cap(Z_i\otimes A_{q-1})=T_i(q)
+                         \qquad(0\le i\le n)
+\end{equation}
+と同値である．実際，単射性は $T_i(q)$ と $Z_{i-1}\otimes A_{q-1}$ の
+交叉が $T_{i-1}(q)$ であることであり，順に下げればよい．
+
+$q=2$ では定義から従う．$q=3$ で左辺の次元の総和は
+$n\binom n2-\dim((R\otimes V)\cap(V\otimes R))$ である．
+右辺の総和は
+\[
+ \sum_i\big(n(i-1)-\dim((W_i\otimes V)\cap R)\big)
+             =n\binom n2-\binom n3
+\]
+である．実際，移動先の旗において最初の次元計算を使える．
+三次の仮定と全射性から各段で等号を得る．
+
+$q\ge4$ とし，全ての旗で $q-1$ の主張を仮定する．
+射影 $\mathcal R_i\to W_i$ の線型な切断を選ぶ．
+全射の核の元は，この切断によって
+$\ker(W_i\otimes A_{q-2}\to A_{q-1})$ から持ち上げられる．
+切断の像以外は $\mathcal R_{i-1}$ から来るからである．
+移動先の旗に式\eqref{fo-strict}を使うと，この核は
+$((W_i\otimes V)\cap R)\otimes A_{q-3}$ の像である．
+交叉の元を切断で持ち上げて $V\otimes A_2$ に送ると，
+$T_i(3)$ の中で第一因子の射影が零になるので $T_{i-1}(3)$ に入る．
+従って元の核の代表も $T_{i-1}(3)A_{q-3}\subset T_{i-1}(q)$ に入る．
+これで帰納法が閉じる．
+
+$x_i b\in Z_{i-1}A_{q-1}$ なら，
+$x_i\otimes b$ から $Z_{i-1}\otimes A_{q-1}$ の元を引いて
+$T_n(q)$ に入れられる．式\eqref{fo-strict}と射影から
+$b\in W_i A_{q-2}$ となり，式\eqref{fo-short}を得る．
+次数一では直接従う．
+
+各次数の次元を低い次数から求め，同じ次数では $Z_n$ から降りると，
+式\eqref{fo-short}は級数を一意に決める．表示した級数はこの式を満たす．
+次に $\Tor_j^A(A/Z_i A,\kk)$ は内部次数 $j$ に集中する．
+$j=0$ または $i=0$ から始め，$j$ を先に，次に $i$ を増す帰納法で
+式\eqref{fo-short}の長完全列を使えばよい．
+従って極小分解は線型である．その階数は級数を $H_A(z)$ で割った
+$(1-z)^i$ の係数から得られる．
+\end{proof}
+
+\begin{corollary}\label{foge-koszul}
+全ての $Q_{n,k}(C,\tau)$ について定理\ref{fo-main}の第一項が成り立ち，
+$H_{A^!}(z)=(1+z)^n$ である．
+\end{corollary}
+\begin{proof}
+命題\ref{fo-fl}を $Z_n=V$ として使う．左右の単純加群の
+極小分解の生成元は同じ $\Tor_i^A(\kk,\kk)$ である．
+正規化bar複体の内部次数 $i$ での第 $i$ ホモロジーは
+\[
+ W^{(i)}=(A^!_i)^*
+ =\bigcap_{p+2+q=i} V^{\otimes p}\otimes R\otimes V^{\otimes q}.
+\]
+実際，流入はなく，隣接二文字の積を取る各項の行先は異なる直和成分である．
+ここで $A^!=T(V^*)/(R^\perp)$ とし，$W^{(0)}=\kk,\ W^{(1)}=V$ とする．
+\end{proof}
+
+\section{二次双対の最高対合}
+全次数のHilbert級数が得られた後は，二次関係の交叉と射影から
+最高次数への対合を構成できる．この段階では切断の具体式を必要としない．
+まず二次代数についての一般的な形で示す．二次双対は各文字の順序を
+保って取る．以下，有限次元の連結次数付き代数がFrobeniusであるとは，
+最高成分が一次元で，そこへの全ての相補次数の積が完全対合となることをいう．
+
+\begin{lemma}[二次双対の濾過と最高対合]\label{fop-layers}
+有限次元空間 $V,V_-,V_+$ と二次関係空間
+$R\subset V^{\otimes 2}$，$R_\pm\subset V_\pm^{\otimes 2}$ に対し，
+\[
+ E=T(V^*)/(R^\perp),\qquad
+ E_\pm=T(V_\pm^*)/(R_\pm^\perp)
+\]
+とする．非空集合上の可換な二つの全単射 $s,t$ と，各点 $a$ での完全列
+\[
+ 0\longrightarrow V_-\xrightarrow{I_a}V
+    \xrightarrow{P_a}V_+\longrightarrow 0,\qquad H_a=\im I_a
+\]
+があり，次を満たすとする．
+\begin{equation}\label{fop-hyp}
+ \begin{aligned}
+ R\cap(H_a\otimes V)&=R\cap(V\otimes H_{s(a)})
+                     =(I_a\otimes I_{s(a)})R_-,\\
+ (P_a\otimes P_{t(a)})R&=R_+ .
+ \end{aligned}
+\end{equation}
+$H_E(z)=H_{E_+}(z)H_{E_-}(z)$ なら，$E_i$ は各層が
+$(E_+)_j\otimes(E_-)_{i-j}$（$0\le j\le i$）に同型な下降濾過を持つ．
+さらに $E_+,E_-$ がそれぞれ最高次数 $m_+,m_-$ の有限次元Frobenius代数なら，
+$E$ は最高次数 $m_++m_-$ のFrobenius代数である．
+\end{lemma}
+\begin{proof}
+$B_a=P_a^*(V_+^*)=H_a^\perp\subset E_1$ とする．
+積は部分空間の積の線型包を表す．$E_2^*=R$ の中で $B_a E_1$ と
+$E_1 B_{s(a)}$ の零化空間は \eqref{fop-hyp} 一行目の二つの交叉なので，
+\begin{equation}\label{fop-shift}
+                  B_a E_1=E_1 B_{s(a)}
+\end{equation}
+が成り立つ．$Z_a^0=\kk$，$E_{-1}=0$ と約束し，
+\[
+ Z_a^j=B_a B_{t(a)}\cdots B_{t^{j-1}(a)},\qquad
+ Y_a^b=E_b/(B_a E_{b-1}),\qquad
+ F_i^j(a)=Z_a^j E_{i-j}
+\]
+と置く．$F_i^0(a)=E_i$，$F_i^{i+1}(a)=0$ である．
+
+まず全射
+\[
+ (E_+)_j\twoheadrightarrow Z_a^j,\qquad
+ (E_-)_b\twoheadrightarrow Y_a^b
+\]
+を作る．第一の射は $V_+^*$ の文字を左から
+$P_a^*,P_{t(a)}^*,\ldots$ で移して掛ける．
+\eqref{fop-hyp} の二行目により
+$(P_a^*\otimes P_{t(a)}^*)R_+^\perp\subseteq R^\perp$ であり，
+どの隣接二位置の関係も零になる．
+第二の射では $V_-^*$ の文字を順に
+$I_a^*,I_{s(a)}^*,\ldots$ によって $E_1$ に持ち上げて掛ける．
+\eqref{fop-shift} より $E_j B_{s^j(a)}=B_a E_j$ なので，
+$Y_a^b$ での値は持ち上げに依存しない．また
+\[
+                (I_a^*\otimes I_{s(a)}^*)R^\perp=R_-^\perp
+\]
+である．実際，左辺の零化空間は
+$(I_a\otimes I_{s(a)})^{-1}R$ であり，\eqref{fop-hyp} の一行目から
+これは $R_-$ に等しい．従って第二の射でも隣接二位置の関係が零になる．
+
+$j+b=i$ とすれば $Z_a^j B_{t^j(a)}=Z_a^{j+1}$ より，積で全射の列
+\begin{equation}\label{fop-graded}
+ (E_+)_j\otimes(E_-)_b
+   \longrightarrow Z_a^j\otimes Y_{t^j(a)}^b
+   \longrightarrow F_i^j(a)/F_i^{j+1}(a)
+\end{equation}
+を得る．両端の次元を $j$ にわたって足せばHilbert級数の仮定から等しい．
+従って全ての射は同型である．特に $b=0$ または $j=0$ と取ることで，
+$Z_a^j,Y_a^b$ への各全射も同型である．
+
+次に両因子のFrobenius性を仮定する．左socleの非零斉次元
+$x\in E_i$ を取り，$a$ を固定して $x\in F_i^j(a)$ となる最大の $j$ を取る．
+$r=t^{-1}(a)$ と置くと $B_r$ の左乗法は
+$F_i^j(a)$ を $F_{i+1}^{j+1}(r)$ に送る．層の上では \eqref{fop-graded} により
+\[
+ (E_+)_1\otimes(E_+)_j\otimes(E_-)_{i-j}
+             \longrightarrow (E_+)_{j+1}\otimes(E_-)_{i-j}
+\]
+であり，最初の二因子の積である．実際，$t^{j+1}(r)=t^j(a)$ なので
+最後の因子の持ち上げは変わらない．次数一で生成されるFrobenius代数では
+最高次数未満の非零斉次元には左から掛けて非零となる一次の元がある．
+従って $j<m_+$ なら，最後の因子の線型汎関数で $x$ の類の非零な係数を
+一つ取ることにより，$B_r x\ne0$ となる．ゆえに $j=m_+$ である．
+
+$b=i-m_+$ と置く．$Z_a^{m_+}$ は一次元であり，
+$Z_a^{m_++1}=0$ なので，その基底 $z_a\in Z_a^{m_+}$ を用いて
+$x=z_a y$（$y\in E_b$）と書け，$y$ の $Y_{t^{m_+}(a)}^b$ での類は非零である．
+$u=s^{-1}(a)$ とすると \eqref{fop-shift} と $s,t$ の可換性より
+\[
+             E_1 Z_a^{m_+}=Z_u^{m_+}E_1 .
+\]
+従って $E_1x=0$ から $Z_u^{m_+} E_1 y=0$ を得る．
+\eqref{fop-graded} を $u$ の最終層 $j=m_+$ で用いれば，
+$E_1 y$ は $Y_{t^{m_+}(u)}^{b+1}$ で零である．
+ここで $p=t^{m_+}(u)$ とすると $s(p)=t^{m_+}(a)$ なので，この左乗法は
+\[
+ (E_1/B_p)\otimes Y_{s(p)}^b\longrightarrow Y_p^{b+1}
+\]
+を経由し，構成から $E_-$ の左乗法
+$(E_-)_1\otimes(E_-)_b\to(E_-)_{b+1}$ に一致する．
+従って $b=m_-$ となる．
+
+以上より左socleは一次元の $E_{m_++m_-}$ に等しい．各非零斉次元の
+生成する左イデアルの最高非零次数の部分は左socleに入る．
+従って最高次数の係数を取る積対合は右の変数について非退化であり，
+有限次元性から完全対合である．
+\end{proof}
+
+\begin{theorem}\label{fop-main}
+全ての $Q_{n,k}(C,\tau)$ の二次双対は最高次数 $n$ のFrobenius代数である．
+\end{theorem}
+\begin{proof}
+$n$ に関して帰納する．一変数の場合は外積代数である．
+$n\tau\in\Lambda$ のときは $R=(1\otimes\phi)\bigwedge^2 V$ である．
+このとき二次双対の第 $i$ 成分は各位置に順に
+$1,\phi^*,\ldots,(\phi^*)^{i-1}$ を施してから外積を取れば
+$\bigwedge^i V^*$ と同一視できる．実際，隣接二位置の直交関係は
+対称テンソルに移る．積は $\alpha\wedge(\phi^*)^{\deg\alpha}\beta$
+で与えられ，完全対合が従う．
+
+$n\tau\notin\Lambda$ とする．定理\ref{fot-split}の記号を用いる．
+$a\in\kk$ 上の二つの平行移動
+\[
+       s(a)=a+(k+1)\tau,\qquad t(a)=a+(k+1-n)\tau
+\]
+は可換な全単射である．定理\ref{foge-rank}で得た二次関係の交叉と射影は
+ちょうど \eqref{fop-hyp} である．小さい二つの代数の生成元数は
+$n_-=n-k$ と $n_+=k$ で，いずれも $n$ より小さい．
+生成元数が一を超えるとき，第二の添字はそれぞれ $k\bmod(n-k)$ と
+$-n\bmod k$ で，対応する生成元数と互いに素である．
+また $n_\pm\tau_\pm=n\tau$ である．従って帰納法から
+$E_\pm$ は最高次数 $n_\pm$ のFrobenius代数である．
+系\ref{foge-koszul}のKoszul性とHilbert級数から
+\[
+          H_E(z)=(1+z)^n=(1+z)^{n_+}(1+z)^{n_-}
+                 =H_{E_+}(z)H_{E_-}(z)
+\]
+となるので，補題\ref{fop-layers}から $E=A^!$ のFrobenius性を得る．
+
+\end{proof}
+
+\section{曲線上の中山自己同型と捩りのない双対性}
+\label{sec:fo-cy}
+
+\begin{proposition}\label{focy-constant}
+連結コンパクト複素多様体 $X$ 上で，固定した生成空間 $V$ と
+$V^{\otimes2}$ の自明束の正則部分束 $\mathcal R$ が与えられているとする．
+二次双対 $E_x=T(V^*)/(\mathcal R_x^\perp)$ の各次数の次元は一定で，
+全ての $E_x$ が同じ最高次数 $n$ のFrobenius代数であるとする．
+このとき中山自己同型の一次成分は一定である．
+特に $X=C$ で上の楕円代数の二次双対を取ると，その中山自己同型は
+次数 $i$ で $(-1)^{(n-1)i}$ 倍である．
+\end{proposition}
+\begin{proof}
+$\mathcal E_i$ を $(V^*)^{\otimes i}$ の自明束から，隣接二位置に
+$\mathcal R^\perp$ を入れた部分の和を割って作る．
+割る部分は直和からの一定階数の写像の像だから，$\mathcal E_i$ は
+ベクトル束であり，テンソルの連接による積は正則である．
+$\mathcal L=\mathcal E_n$ は直線束である．左右の積は束の同型
+\[
+ \ell,r:\mathcal E_1\longrightarrow \mathcal E_{n-1}^\vee\otimes\mathcal L,
+ \qquad \ell(x)(y)=xy,\quad r(x)(y)=yx
+\]
+を与える．従って $r^{-1}\ell$ は自明束 $V^*\otimes\mathcal O_X$ の
+自己同型である．各行列成分は定数である．
+最高成分の任意の非零な汎関数を他の成分で零に延長して $\lambda$ とし，
+$\lambda(xy)=\lambda(y\nu(x))$ と定めた中山自己同型 $\nu$ の
+一次成分はこの比較に等しい．実際，完全対合が $\nu$ を一意に定め，
+結合則から $\nu(xx')=\nu(x)\nu(x')$ である．
+比較には $\mathcal L$ の大域的な基底を必要としない．
+
+楕円代数の場合は関係部分束と各次数の一定性，最高対合を既に示した．
+これらの正則ベクトル束は射影曲線上なので代数的でもある．
+$\tau=0$ の二次双対は外積代数だから，$\nu$ は一次で
+$(-1)^{n-1}$ 倍である．一次生成性から全次数の式が従う．
+\end{proof}
+
+\begin{theorem}\label{focy-main}
+$A=Q_{n,k}(C,\tau)$ は通常の意味で $n$ 次元Calabi--Yauである．
+すなわち $A^e=A\otimes A^{\mathrm{op}}$ 上で有限階数の有限自由分解を持ち，
+$\Ext^i_{A^e}(A,A^e)$ は $i\ne n$ で零，$i=n$ で双加群 $A(n)$ である．
+\end{theorem}
+\begin{proof}
+$E=A^!$，$W^{(i)}=E_i^*$ とし，$W^{(i)}$ を二次関係を全ての隣接二文字に
+置いた交叉として $V^{\otimes i}$ に入れる．
+$W^{(0)}=\kk,\ W^{(1)}=V$ である．
+双加群複体
+\[
+ K_i=A\otimes W^{(i)}\otimes A,\qquad
+ \partial_i=L+(-1)^iR
+\]
+を取り，$L$ は最初の文字を左に，$R$ は最後の文字を右に掛ける．
+二次関係と両端の操作の可換性から複体になり，零次の増大写像は積である．
+片側のKoszul複体は左右とも単純加群を分解する．実際，線型な極小分解で
+各段の生成空間は前の微分の核の最小次数部分であり，
+帰納的にちょうど上の交叉となる．右端の $A$ の次数が一定値以上の部分で
+濾過すると，各層の微分は $L$ だけになる．内部次数ごとに有限の濾過なので，
+正の段で完全である．零次では文字を両端の間で移せるので余核は $A$ である．
+
+以下の $\Hom,\Ext$ は全内部次数を含む．双対側で $E_p$ を
+内部次数 $-p$ に置き，外係数の左右を入れ替え，
+$\Hom_{A^e}(K_p,A^e)$ を $A\otimes E_p\otimes A$ と同一視する．
+すなわち $a\otimes\xi\otimes b$ は $1\otimes w\otimes1$ を
+$\xi(w)b\otimes a^{\mathrm{op}}$ に送る．
+双対基底 $x_i,x_i^*$ を使えば，双対微分 $\delta_p$ は
+\[
+ \sum_i\big(a\otimes x_i^*\xi\otimes x_i b+
+             (-1)^{p+1} a x_i\otimes\xi x_i^*\otimes b\big)
+\]
+を値に取る．$D_p(\xi)(y)=\lambda(\xi y)$ として
+$E_p$ を $W^{(n-p)}$ に移し，外係数上で恒等に延ばす．
+$\xi x_i^*$ の項は左の文字の抽出になり，$x_i^*\xi$ の項は
+命題\ref{focy-constant}によって右の文字の抽出に $(-1)^{n-1}$ を掛けたものになる．
+従って
+\[
+           D_{p+1}\delta_p=(-1)^{p+1}\partial_{n-p}D_p .
+\]
+段ごとの符号を調整すれば双対は $K_{n-\bullet}(n)$ に同型である．
+従って所要の双加群同型を得る．
+\end{proof}
+
+同じ計算で一方の外係数を単純加群に替えると，片側の分解の環への双対は
+反対側の分解の移動である．従って環を係数とする左右の自明加群のExtは
+第 $n$ 段の $\kk(n)$ のみである．また双加群分解は左右各々に分裂するので，
+任意の加群にテンソルして長さ $n$ 以下の自由分解を与える．
+単純加群の最終Torは非零だから左右大域次元は $n$ である．
+Hilbert級数から増大も多項式であり，これでAS正則性を得る．
+
+以上で定理\ref{fo-main}の証明を終える．
+各捩れ点について，$C[n]$ では交代空間の像，それ以外では
+$T=n\tau$ が二つの子にそのまま引き継がれる分割を用いた．
+帰納は平行移動の軌道長に依存しない．
+
+\paragraph{執筆について}
+本稿の研究，先行文献の調査，執筆および証明の点検には
+OpenAIのCodexによる支援を用いた．
+
+\small
+\AddToHook{cmd/thebibliography/after}{\setlength{\itemsep}{2pt}}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

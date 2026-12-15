@@ -34,7 +34,7 @@
 \DeclareMathOperator{\im}{im}
 \title{AS正則\texorpdfstring{$\mathbb Z$}{Z}代数の有限認識と有効分類}
 \author{}
-\date{2026年12月15日\quad v0.123}
+\date{2026年12月15日\quad v0.124}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -1955,6 +1955,9 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 定理\ref{foge-koszul}で全次数を決定する．
 補題\ref{fop-layers}で二次双対の最高対合を帰納し，
 定理\ref{fop-main}で全点のAS正則性を得る．
+さらに曲線上の最高対合の比較から通常のCalabi--Yau性も従う
+（定理\ref{focy-main}）．独立稿「Feigin--Odesskii楕円代数の全パラメータでの
+正則性とCalabi--Yau性」にはテータ恒等式と楕円行列の証明を含めた．
 定理\ref{fom-moduli}は曲線も動かしてindexed同型類を有効に記述する．
 \item 第\ref{sec:fo-flags}節以下は対称積における幾何学的な別証明である．
 ここでは非捩れ点でのHilbert級数を外部入力とし，関係束の半安定性と，
@@ -1968,6 +1971,7 @@ $n$ 文字の関係を $n-k$ 文字，$k$ 文字の関係と混合部分に分�
 \input{sections/fo-theta}
 \input{sections/fo-general}
 \input{sections/fo-pairing}
+\input{sections/fo-calabi-yau}
 \input{sections/fo-moduli}
 \input{sections/fo-separation}
 \input{sections/fo-degree}

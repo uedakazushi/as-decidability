@@ -1,6 +1,12 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.123。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.124。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+
+## 全点定理の独立稿での依存
+
+Odesskii [math/0303021v1](https://arxiv.org/pdf/math/0303021v1) pp. 3–4 と式 (18) 直後の PBW 条件、Chirvasitu–Kanda–Smith [1812.09550v3](https://arxiv.org/pdf/1812.09550v3) のテータ規約、Definition 3.11、Lemma 4.1、Corollary 5.2、[1903.11798v4](https://arxiv.org/pdf/1903.11798v4) Theorem 5.8 の多変数恒等式と比較した。[2006.12283v1](https://arxiv.org/pdf/2006.12283v1) の §5.4.1、Theorems 6.12, 7.7, 9.17, 10.1、Proposition 10.3、Theorem 10.4 を区別する。特に二次双対の Frobenius 性の例外上界は有限、AS 正則性の例外上界は可算である。
+
+[独立稿](../papers/fo-regularity.tex) は既知のテータ恒等式や反転・Yang–Baxter 恒等式も必要な形で導く。論証の中心は両方の子を結ぶ射影と旗、三次の交叉の延長、最高対合と中山自己同型である。文献上の優先権は主張しない。
 
 ## 無限位数の三次元Sklyanin代数の有限次元表現
 
