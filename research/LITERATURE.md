@@ -1,6 +1,6 @@
 # 一次資料と適用箇所
 
-2026-12-15 / v0.103。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
+2026-12-15 / v0.104。以下の一次資料の確認箇所と適用範囲を保持する。版の更新は一次資料の新たな再確認を意味せず、関連文献の網羅的な調査や新規性の確定とも区別する。書誌の正本は[papers/references.bib](../papers/references.bib)。既存の自研究は固定commit・命題・仮定・確認範囲を区別して参照する。
 
 ## 捩りと閉包の比較
 
@@ -15,6 +15,8 @@
 - [2006.12283v1](https://arxiv.org/pdf/2006.12283v1) §5.4.1 の像による定義を採用。一般証明が使う R 行列の入力は Thm.3.7、Lem.5.1、Prop.5.2、Lem.5.5 まで。Thm.5.10 の階数の範囲は $(C\setminus C[2n])\cup C[n]$。Thm.6.5、Lem.6.11 で零点の剰余類を分離する理由、Thms.6.12,7.7,9.17,10.1–10.4 の範囲も確認。非捩れと $C[n]$ で Hilbert、Koszul、大域次元、有限個を除き双対 Frobenius、高々可算個を除き AS。[刊行版](https://doi.org/10.1007/s00029-023-00827-0) 冒頭と[神田の報告](https://doi.org/10.14989/287001) Thms.2.1–2.2 を確認した。定理番号は版間で異なる。
 - [1908.06525v3](https://arxiv.org/pdf/1908.06525v3) §§3,5,7 および [刊行版](https://doi.org/10.1017/fms.2020.60) pp.36–39。Prop.7.2, Lem.7.4, Thm.7.5, Cor.7.6 から対称積上の並進、束、商と関係次数を使う。Lem.7.7 と Prop.7.8 の記載範囲は $(C\setminus C[2])\cup\{0\}$ だが、引用される上記 Thm.5.10 の v1 より広い。そこに頼らず [fod-main](../papers/sections/fo-determinant.tex) でも全点を検証した。次数三の次元は [fog-linear](../papers/sections/fo-geometric.tex) で片側生成とともに導出。
 - 後続の [2108.09143v2](https://arxiv.org/pdf/2108.09143v2) Thm.4.5, Cor.4.8 は標点を保つ群同型が代数同型を与える。[Hua–Polishchuk](https://arxiv.org/pdf/2306.14719v1) Thm.1.3, Prop.4.4 は束の鎖と半古典 Poisson 射を扱う。[Matviichuk–Pym–Schedler](https://arxiv.org/pdf/2411.10425v1) §6 の FO 因子の可算例外、[Rogalski](https://arxiv.org/pdf/2307.03174v2) §4.2 の Noether 性・整域性の問いも区別する。単一旗と PBW 表示は [Piontkovski](https://arxiv.org/pdf/math/0301233v1) Prop.1.2, Def.4, Prop.2.1, Thm.4.1 を参照。調査範囲で今回の全点定理と同じ結論は未発見。
+
+[一辺の安定性](../papers/sections/fo-stability.tex) では 1903.11798v4 の Cor.4.19、Def.5.3、Prop.5.4、§5.1.1、§5.3 と (5-7) を照合した。有限群による商の既知の記述を、先頭の一を全て除いた子に適用する。行列の無限小作用を二つの評価で分離する部分は本稿の議論。[節点](../papers/sections/fo-cusp.tex) では 1812.09550v3 の Prop.2.6 (2-6)、反転と捩れによる基底変更に Prop.3.22、Thm.4.3、[一般点の一様化](../papers/sections/fo-reduction.tex) では 2108.09143v2 の Thm.4.5、Cor.4.8 を確認。指数の比較で節点を除くことと、特定の三角関数極限を得ることの先行性は別に監査する。全依存の独立査読、先取性の確定は残る。
 
 ## 判定不能性の独立監査
 

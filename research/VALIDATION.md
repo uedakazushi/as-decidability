@@ -1,6 +1,13 @@
 # 検証範囲
 
-2026-12-15 / v0.103
+2026-12-15 / v0.104
+
+## 特異化する曲線と標点
+
+- [fost-edge](../papers/sections/fo-stability.tex) で二つの評価を分離する零点、テータ関数の因子の相殺、有限群の商、安定化群の位数と中山自己同型を照合した。[foa-height](../papers/sections/fo-annulus.tex) の一周期の全零点、一次補間と微小変形、[foc-growth](../papers/sections/fo-cusp.tex) の転倒対の符号と語ごとの規格化、[fore-no、fore-main](../papers/sections/fo-reduction.tex) の二つの行列式の双対の向き、全始点の比較と有限探索を点検した。別のAIによる独立点検を含む。$n\tau=O$ では安定性を使わず行列式点を扱う。
+- `python3 -B code/verify_elliptic_cusp.py` を実行。[整数検算](../code/verify_elliptic_cusp.py) は $3\le n\le100$ の互いに素な3042組で最高次の指数幅を照合し、各 $n$ で混合項の指数、幅 $2n+4$ までの経路の次数と符号を検査した。$3\le n\le9$ の26組で全置換の極値と長さ9までの各文字数の極値を再帰計算し、長さ四の全語の隣接交換も確認した。解析的な零点の議論、全幅での増大、停止探索の実行とは区別する。
+
+v0.104はルートの `latexmk papers/as-decidability.tex` で968頁に組版。PDFの4–5、535–542頁の表示、SyncTeX、255 TeXファイル・1991ラベルと参照、変更Markdownのローカルリンクを確認。最終ログに欠字、未解決参照・引用、重複ラベル、overfull、LaTeXエラーなし。旧式フォント命令の警告は残る。
 
 ## 標点から最高次直線への射の次数
 
